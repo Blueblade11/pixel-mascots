@@ -7,6 +7,8 @@
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew. They look and move as before.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
+- Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
+- More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
 - Making one of your own is much easier: [the page for it](https://dumiflex.github.io/pixel-mascots/make.html) is a workshop now. Put it together from parts or turn a drawing into one, draw in the browser, drag hats to where they belong, and pick tricks, secrets and clothes instead of writing them. Then add it under Settings as before.
 
 ## 1.3.0 — 2026-12-25
