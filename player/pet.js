@@ -2170,6 +2170,7 @@ export class Pet {
     if (this.air || this.busy === 'secret' || this.busy === 'moment' || (this.busy === 'tap' && this.taps < 4)) return;
     const woke = this.asleep;
     if (woke) w.count(this, 'wake');
+    if (this.taps >= 4 && w.manners.dub(this)) return;
     this.go(async () => {
       await this.act(woke ? 'waking' : this.taps >= 4 ? 'tickle' : 'tap');
       await this.back();

@@ -7,13 +7,13 @@ import { ease, hill, lerp, now } from './util.js';
 import { paint } from './animator.js';
 import { everyone, face, hop, put, stand, teller } from './plays.js';
 
+export const GOLD = ['#a8661a', '#f2b632', '#ffe48a'];
 const INK = '#2a1a22',
-  GOLD = ['#a8661a', '#f2b632', '#ffe48a'],
   RED = ['#8f1d33', '#c8283f', '#ec5b62'],
   VIOLET = ['#3d2470', '#5e3aa3', '#8560cf'],
   CLOTH = ['#bcae9c', '#fbf4e4', '#ffffff'];
 
-const royal = p => !p.suits || p.suits(['court']),
+export const royal = p => !p.suits || p.suits(['court']),
   is = id => p => p.pack.id === id && royal(p);
 
 /* ---- drawing ---- */
@@ -243,7 +243,12 @@ const carrier = (pack, dress, f, a, open) => {
     part((u, v) => Math.hypot(u + 5, v) < 2, () => GOLD[1]); // prettier-ignore
   });
 };
-class Page {
+/* where its beak has to be for the tip of the sword to be there, coming from the side d and from above at an angle */
+export const tipTo = (d, u, x, y, a) => [
+  x + d * Math.cos((a * Math.PI) / 180) * (BLADE - 2) * u,
+  y - Math.sin((-a * Math.PI) / 180) * (BLADE - 2) * u,
+];
+export class Page {
   constructor(s, king) {
     Object.assign(this, { s, king, dir: king.dir, x: king.x, y: king.y - king.high * 0.75, a: undefined, bob: 0 });
     const first = carrier(king.pack, king.player.dress, 0);
@@ -443,8 +448,8 @@ const knighting = async (s, { king, knight, tell, still, d, seat, line }) => {
   const bird = new Page(s, king);
   bird.dir = -d;
   const back = [king.x + d * 14 * u, king.y - 14 * u],
-    /* the tip of the sword on his shoulder, from up there at an angle */
-    over = (x, y, a) => [x + d * Math.cos((a * Math.PI) / 180) * (BLADE - 2) * u, y - Math.sin((-a * Math.PI) / 180) * (BLADE - 2) * u],
+    /* the tip of the sword on his shoulder */
+    over = (x, y, a) => tipTo(d, u, x, y, a),
     near = [spot + d * 3 * u, s.ground.y - 19 * u],
     rump = [spot - d * 9 * u, s.ground.y - 20 * u];
   s.sound('flap', { loud: 0.5 });

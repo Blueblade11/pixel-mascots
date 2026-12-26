@@ -12,6 +12,7 @@ import { Crew } from './little.js';
 import { Ball, Things } from './things.js';
 import { Tag } from './tag.js';
 import { Together } from './together.js';
+import { Manners } from './manners.js';
 import { Sounds } from './sound.js';
 import { Odds } from './odds.js';
 import { order } from './order.js';
@@ -111,6 +112,7 @@ export class World {
     this.post = new Post(this, mail);
     this.crew = new Crew(this);
     this.together = new Together(this);
+    this.manners = new Manners(this);
     this.sounds = new Sounds(this);
     this.offs = [];
     const on = (name, fn, o) => {
@@ -831,6 +833,7 @@ export class World {
     this.thought = t;
     this.yield(); // it may have walked there while the pointer stood still
     for (const p of this.pets) this.safely(() => p.think(t), p);
+    this.safely(() => this.manners.step());
     this.ask();
     this.safely(() => this.post.step(t));
     if (this.settings.tidy) this.things.old(this.settings.tidy * 60000);
