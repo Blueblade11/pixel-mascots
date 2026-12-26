@@ -31,7 +31,7 @@ export const TAKES = {
     start: together('court'),
   },
   /* the knight and the dragon who thinks he is a dog */
-  dragon: { cast: ['moby', 'cobble', 'bruno', 'gus'], at: { moby: 0.08, cobble: 0.2, bruno: 0.3, gus: 0.42 }, wear: 'court', before: 1, seconds: 72, start: together('dragon') },
+  dragon: { cast: ['moby', 'cobble', 'bruno', 'gus'], at: { moby: 0.08, cobble: 0.2, bruno: 0.3, gus: 0.42 }, wear: 'court', before: 1, seconds: 76, start: together('dragon') },
   /* the knight's own secret, close up: --width 450 --height 123 */
   joust: { cast: ['gus'], wear: 'court', before: 1, seconds: 11, start: `film.pet('gus').secret('joust')` },
   /* everybody else's, the same way */
@@ -54,6 +54,11 @@ export const TAKES = {
   halt: { cast: ['gus', 'brick'], wear: 'court', before: 1, seconds: 13, start: `void film.pet('gus').go(() => film.pet('gus').walk(720))` },
   mimic: { cast: ['rollo', 'bruno'], at: { rollo: 0.12, bruno: 0.3 }, wear: 'court', before: 1, seconds: 13, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(600))` },
   dub: { cast: ['bruno'], wear: 'court', before: 6, seconds: 12, start: `film.stroke('bruno')` },
+  late: { cast: ['bruno', 'moby', 'nook'], wear: { bruno: 'court', moby: 'pirate', nook: 'igloo' }, before: 1, seconds: 13, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(720))` },
+  rival: { cast: ['bruno', 'gus'], wear: { bruno: 'court', gus: 'crown' }, before: 1, seconds: 14, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(720))` },
+  ninja: { cast: ['rollo', 'brick'], wear: { rollo: 'ninja', brick: 'court' }, before: 1, seconds: 18, start: `void film.pet('rollo').go(() => film.pet('rollo').walk(720))` },
+  same: { cast: ['nimbo', 'cobble'], wear: { nimbo: 'santa', cobble: 'santa' }, before: 1, seconds: 12, start: `void film.pet('nimbo').go(() => film.pet('nimbo').walk(720))` },
+  tophats: { cast: ['gus', 'rollo'], wear: { gus: 'tophat', rollo: 'top' }, before: 1, seconds: 12, start: `void film.pet('gus').go(() => film.pet('gus').walk(720))` },
   band: { cast: LINE, seconds: 34, start: together('band') },
   /* only this one was made for the film. It has nothing behind it, to be laid over the others */
   title: { page: 'title.html', clear: true, cast: [], before: 0.1, seconds: 1.2, start: `document.body.className = 'go'` },

@@ -71,7 +71,7 @@
     Object.assign(mascots.save.pets[id], { at: at[id] ?? (cast.indexOf(id) + 0.5) / cast.length, place: 'ground' });
   if (wear) {
     mascots.award('tip');
-    for (const id of cast) mascots.wear(id, wear);
+    for (const id of cast) mascots.wear(id, wear[id] || wear);
   }
   mascots.mount($('layer'));
   mascots.world.sounds.touch();

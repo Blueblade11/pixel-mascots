@@ -2,6 +2,7 @@
      lead(p)      who may start it
      with(p)      who it can be done to
      several      `play` gets everybody else as guests, not one of them
+     longest      how many milliseconds it may take, when that is more than for the others
      mood         what it does to how they get along: more than 0 brings them together
    Nothing here knows who is who. What a scene needs from a mascot is in its pack, and props are drawn here. */
 import { clamp, isOn, one, pieces, putOn } from './rules.js';

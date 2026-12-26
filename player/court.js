@@ -158,7 +158,8 @@ const DISHES = [
   (d, x, y, n) => {
     plate(d, x, y);
     const l = [[0, -4], [-4, -4], [4, -4], [-2, -7], [2, -7], [0, -10]].slice(0, [6, 4, 2][n]); // prettier-ignore
-    for (const [i, j] of l) (d.ball(x + i, y + j, 2.3, 2.3, ['#4d2a72', '#7d4bb0', '#b98ae0']), d.dot(x + i - 1, y + j - 1, '#e0c8f8'));
+    for (const [i, j] of l)
+      (d.ball(x + i, y + j, 2.3, 2.3, ['#4d2a72', '#7d4bb0', '#b98ae0']), d.dot(x + i - 1, y + j - 1, '#e0c8f8'));
     if (!n) (d.dot(x, y - 14, '#6a4a2a', 1, 2), d.dot(x + 1, y - 14, '#58a848', 3, 2));
   },
   /* a whole pumpkin */
@@ -200,7 +201,8 @@ const table = (w, dishes, candles, f) =>
     for (const x of [6, w - 10]) d.box(x, OVER + 10, 4, 5, ['#5a3a22', '#8a5a34', '#b98350']);
     d.shape(
       (x, y) => x >= 1 && x < w - 1 && y >= OVER && y <= OVER + 8 + (Math.abs((x % 10) - 4.5) < 3.4 ? 2 : 0),
-      (x, y) => (y === OVER ? CLOTH[2] : y > OVER + 6 && y < OVER + 9 ? GOLD[1] : x % 10 === 9 && y > OVER + 2 ? CLOTH[0] : CLOTH[1]),
+      (x, y) =>
+        y === OVER ? CLOTH[2] : y > OVER + 6 && y < OVER + 9 ? GOLD[1] : x % 10 === 9 && y > OVER + 2 ? CLOTH[0] : CLOTH[1],
     );
     for (const x of candles) candle(d, x, OVER, f + (x % 2));
     for (const { x, kind, left } of dishes) left > 2 ? plate(d, x, OVER) : DISHES[kind](d, x, OVER, left);
@@ -420,7 +422,16 @@ const court = {
     const xs = all.map(q => q.x);
     for (let i = 0; i < 4; i++)
       setTimeout(
-        () => s.open && s.burst(lerp(Math.min(...xs), Math.max(...xs), (i + 0.5) / 4), s.ground.y - 70 * u, [GOLD[1], GOLD[2], RED[1], VIOLET[2]], 14, 34 * u, 2 * u),
+        () =>
+          s.open &&
+          s.burst(
+            lerp(Math.min(...xs), Math.max(...xs), (i + 0.5) / 4),
+            s.ground.y - 70 * u,
+            [GOLD[1], GOLD[2], RED[1], VIOLET[2]],
+            14,
+            34 * u,
+            2 * u,
+          ),
         i * 260,
       );
     await s.all(line.map(q => tell(q, async x => (await x.act('done'), still(x)), 7000)));
@@ -538,9 +549,7 @@ const feast = async (s, { king, guard, crier, guests, minstrel, jester, knight, 
   ];
   /* one bite of what is nearest */
   const bite = async x => {
-      const it = dishes
-        .filter(q => q.left < 3)
-        .sort((p, q) => Math.abs(a + p.x * u - x.x) - Math.abs(a + q.x * u - x.x))[0];
+      const it = dishes.filter(q => q.left < 3).sort((p, q) => Math.abs(a + p.x * u - x.x) - Math.abs(a + q.x * u - x.x))[0];
       if (!it) return false;
       const at = a + it.x * u;
       face(x, at);

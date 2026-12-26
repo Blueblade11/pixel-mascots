@@ -585,7 +585,7 @@ export class Together {
     /* friends for the nice ones, rivals for the others */
     const n = make.mood ?? MOODS[id] ?? 0,
       who = make.several ? s.invite(asked) : pickBy(l, q => Math.max(1, 6 + Math.sign(n) * this.mood(s.pet, q)));
-    await s._(Promise.race([make.play(s, who), s.wait(LONGEST)]));
+    await s._(Promise.race([make.play(s, who), s.wait(make.longest ?? LONGEST)]));
     this.after(id, s.pet, make.several ? who.map(g => g.pet).filter(q => !make.with || make.with(q, s.pet)) : [who]);
   }
   /* Everybody is in it: whoever sleeps, stands somewhere else or is busy with something is called over, and who is in the

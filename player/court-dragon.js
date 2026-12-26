@@ -22,6 +22,7 @@ const dragon = {
   several: true,
   whole: true,
   mood: 2,
+  longest: 110000,
   play: async (s, l) => {
     const gus = s.pet,
       u = s.u,
@@ -38,21 +39,26 @@ const dragon = {
       quiet = q => q.loop(q.pick('quiet')),
       gusTo = id => s.play(id),
       /* how much the crowd behind him takes */
-      wide = others.reduce((n, q) => n + q.half * 1.5, 0),
+      wide = others.reduce((n, q) => n + q.half * 2, 0),
       free = Math.max(0, x1 - x0 - AHEAD * u - gus.half),
       crowd = Math.min(wide, free),
-      home = (d > 0 ? x0 : x1) + d * (crowd + gus.half * 1.2 + Math.max(0, free - crowd) * 0.35);
+      /* on a wide screen they all go nearer to where he comes from, or he would be on his way for ages */
+      home = side - d * clamp(AHEAD * u + Math.max(0, free - crowd) * 0.6, 0, AHEAD * 1.4 * u);
+
+    /* the ground shakes, but not so that anybody falls over: they all have a part in this */
+    const rumble = force => s.shake(2 + 6 * force);
 
     /* it is heard before it is seen */
     for (const force of [0.35, 0.6, 0.9]) {
-      s.quake(force);
+      rumble(force);
       if (force > 0.5) for (const q of others) tell(q, x => ((x.dir = d), x.loop(x.pick('scared'))));
       await s.wait(560);
     }
     await s.walk(home, 'run');
     gus.dir = d;
     s.set('stare');
-    const spots = row([...others].sort((a, b) => (b.x - a.x) * d), home - d * (gus.half + 12 * u), -d, Math.max(1, crowd - gus.half)); // prettier-ignore
+    const line = [...others].sort((a, b) => (b.x - a.x) * d),
+      spots = row(line, home - d * (gus.half + (line[0]?.half || 0)) * 0.95, -d, Math.max(1, crowd - gus.half));
     for (const [q, x] of spots)
       tell(q, async p => {
         if (p.key !== s.pet.key) await p.jump(s.ground, clamp(x, ...p.range()));
@@ -126,12 +132,10 @@ const dragon = {
     it.eyes = 'look';
     await s._(lost);
     s.set(gus.pick('quiet'));
-    await s._(it.sit());
-    await s.wait(350);
 
     /* he puts it down in front of him, and looks at him, and at it, and at him */
     const at = on({ x: back, y: gus.y, dir: d, cell: gus.cell }, ...GRIP);
-    const drop = async () => {
+    const drop = async (looks = 1) => {
       await s._(it.to({ hx: -7, hy: 19 }, 320));
       it.hold = '';
       const [x, y] = it.mouth;
@@ -145,7 +149,7 @@ const dragon = {
       s.sound('clink', { x });
       await s._(it.to({ hx: 0, hy: 0 }, 240));
       it.pants = true;
-      for (const e of [gus, pole, gus]) {
+      for (const e of [gus, pole, gus].slice(0, looks)) {
         it.eye = e;
         await s.wait(330);
       }
@@ -164,6 +168,8 @@ const dragon = {
       const has = gusTo('hurls');
       it.to({ sit: 0, bow: 0.8 }, 240);
       it.joy = 1;
+      const x3 = it.x; // he makes room for it
+      s.carry(420, t => (it.x = x3 + d * 34 * u * ease(t)));
       await s.wait(860);
       pole.dir = d;
       pole.show(...on(gus, 10, 28), 0.5);
@@ -181,12 +187,12 @@ const dragon = {
     await step;
     gus.dir = d;
     await s._(it.sit(200));
-    await drop();
+    await drop(3);
     for (const q of others) tell(q, x => ((x.dir = d), quiet(x)));
     await pick();
     s.says(gus, 'Shoo!', 1100);
     const spot = clamp(near + d * 150 * u, ...[x0 + 30 * u, x1 - 30 * u]);
-    const flown = hurl(spot, 900, 62);
+    const flown = hurl(spot, 1100, 126);
     await flown;
     s.sound('clink', { x: spot });
     pole.a = 0;
@@ -219,7 +225,8 @@ const dragon = {
     const search = it.run(clamp(near + d * 95 * u, x0 + 60 * u, x1 - 60 * u), { slide: 16 });
     await s._(trick);
     s.set('sniggers');
-    for (const [i, q] of others.entries()) tell(q, async x => (await x.wait(i * 140), await x.act('tickle', { rate: 1.2 }), quiet(x)), 3500);
+    for (const [i, q] of others.entries())
+      tell(q, async x => (await x.wait(i * 140), await x.act('tickle', { rate: 1.2 }), quiet(x)), 3500);
     await s._(search);
     it.joy = 0;
     it.eyes = 'look';
@@ -250,17 +257,17 @@ const dragon = {
 
     /* this time it goes where nobody finds it again */
     await s.wait(300);
-    await hurl(side + d * 60 * u, 760, 96);
+    await hurl(side + d * 60 * u, 1000, 130);
     pole.hide();
     gus.dir = d;
     s.set('proud');
     await s._(it.run(off, { speed: 230 }));
     s.sound('cricket', { loud: 0.6 });
-    await s.wait(1500);
+    await s.wait(1100);
 
     /* and he comes back with something better */
     for (const force of [0.4, 0.7]) {
-      s.quake(force);
+      rumble(force);
       await s.wait(420);
     }
     s.set('stare');
@@ -270,7 +277,7 @@ const dragon = {
     await s._(it.run(far, { slide: 26, heavy: true }));
     it.eye = gus;
     await s.wait(380);
-    await s._(it.to({ hy: 22, hx: -4 }, 260));
+    await s._(it.to({ hy: 12, hx: -4, bow: 0.5 }, 260));
     it.hold = '';
     const wood = s.prop(log(), 0, 0, 'pxm-back'),
       [wx, wy] = it.head(34, 40);
@@ -282,20 +289,20 @@ const dragon = {
       wood.el.style.clipPath = '';
     };
     await s.carry(240, t => lay(wx, wy + 8 * u + (gus.y - wy - 8 * u) * t * t));
-    s.quake(0.8);
+    rumble(0.8);
     s.sound('knock', { x: wx });
     gus.dir = d;
     await s.carry(200, t => lay(wx, gus.y - 5 * u * hill(t)));
     lay(wx, gus.y);
-    await s._(it.to({ hy: 0, hx: 0 }, 220));
+    await s._(it.to({ hy: 0, hx: 0, bow: 0 }, 220));
     await s._(it.sit());
     it.pants = true;
-    await s.wait(900);
+    await s.wait(600);
     s.says(gus, 'That is not my lance.', 1800);
     it.pants = false;
     it.joy = 0;
     it.to({ hy: 7, ear: -0.3 }, 400);
-    await s.wait(1500);
+    await s.wait(1200);
     it.to({ hy: 0, ear: 0.6 }, 160);
     it.eyes = 'wide';
     s.sound('pop', { x: it.x });
@@ -334,7 +341,7 @@ const dragon = {
         s.bit(x, y, { color: '#fff0a0', size: 2 * u, ms: 420, to: [[i * 13 * u, j * 13 * u, 0]] });
     }
     await s._(dubbed);
-    s.set('guard');
+    const put = gusTo('sheathes').then(() => s.set(gus.pick('quiet')));
     s.sound('fanfare', { loud: 0.7 });
     s.burst(it.x - d * 20 * u, s.ground.y - 80 * u, ['#f2b632', '#ffe48a', '#d62f3f', '#8563d6'], 18, 34 * u, 2 * u);
     it.joy = 1;
@@ -352,20 +359,22 @@ const dragon = {
     /* and there is only one way to say thank you */
     it.eyes = 'look';
     await s._(it.to({ sit: 0, hy: 0, hx: 0 }, 160));
+    await s._(put);
     const x2 = it.x;
     await s.carry(260, t => (it.x = x2 - d * 14 * u * ease(t)));
-    await s._(it.to({ hy: 22, hx: -9 }, 200));
+    await s._(it.to({ hy: 8, hx: -7, bow: 0.7 }, 200));
+    it.prop.el.style.zIndex = 6; // his tongue is in front of him
     it.eyes = 'happy';
     it.tongue = 'lick';
     it.lap = -0.6;
     const wet = gusTo('licked');
-    await s.carry(520, t => ((it.lap = -0.6 + 1.5 * ease(t)), (it.P.hy = 22 - 20 * ease(t))));
+    await s.carry(520, t => ((it.lap = -0.6 + 1.5 * ease(t)), (it.P.hy = 8 - 6 * ease(t)), (it.P.bow = 0.7 * (1 - ease(t)))));
     it.tongue = '';
     it.pants = true;
     await s._(it.to({ hy: 0, hx: 0 }, 220));
-    await s._(wet);
-    s.set('guard');
-    await s.wait(500);
+    it.prop.el.style.zIndex = '';
+    wet.then(() => s.set(gus.pick('quiet')));
+    await s.wait(900);
 
     /* off he goes, and he doesn't forget his stick */
     it.pants = false;
@@ -375,19 +384,18 @@ const dragon = {
     await s.wait(700);
     await s._(it.run(far, { speed: 60 }));
     it.dir = -d;
-    await s._(it.to({ hy: 22, hx: -4 }, 260));
+    await s._(it.to({ hy: 12, hx: -4, bow: 0.5 }, 260));
     it.hold = 'log';
     wood.away(0);
     s.sound('snap', { x: it.x });
-    await s._(it.to({ hy: 0, hx: 0 }, 260));
+    await s._(it.to({ hy: 0, hx: 0, bow: 0 }, 260));
     const away = it.run(off + (d * LOG * u) / 2, { speed: 170, heavy: true });
-    await gusTo('sheathes');
-    s.set(gus.pick('quiet'));
+    await s.wait(500);
     for (const q of [gus, ...others]) tell(q, async x => (await x.act('hello', { rate: 1.2 }), quiet(x)), 3000);
     await s._(away);
     it.leave();
     for (const q of [gus, ...others]) world.count(q, 'dragon');
-    await s.wait(1200);
+    await s.wait(500);
   },
 };
 

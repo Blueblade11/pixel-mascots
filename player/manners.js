@@ -1,13 +1,26 @@
 /* Manners at court: what those in royal costumes do all day without anybody asking. They bow when the king comes their way,
    the castle lets nobody past without a question, and the jester walks behind the king and copies him. And whoever strokes
-   the king long enough becomes a knight.
+   the king long enough becomes a knight. Whoever is no part of the court has to bow as well, and mostly remembers too late,
+   somebody with a crown of his own is a problem, and a ninja doesn't stop at a gate.
+   One thing is for everybody, at court or not: two who wear the same notice each other.
    Only for somebody who stands about anyway: nobody is called away from anything for it. */
 import { clamp } from './rules.js';
 import { now } from './util.js';
 import { Scene } from './scene.js';
+import { until } from './plays.js';
 import { GOLD, Page, is, royal, tipTo } from './court.js';
 
-const AGAIN = { bow: 75e3, halt: 200e3, mimic: 240e3, knight: 150e3 }; // this long until the same two do it again
+const AGAIN = { bow: 75e3, halt: 200e3, mimic: 240e3, knight: 150e3, guest: 150e3, rival: 300e3, ninja: 240e3, same: 900e3 }; // this long until the same two do it again
+
+/* what is the same on everybody, whatever it is called there */
+const SAME = { top: 'tophat', beanie: 'warm', winter: 'warm', woolly: 'warm', bowtie: 'bow' },
+  LOOKS = ['santa', 'tophat', 'party', 'straw', 'crown', 'postie', 'bow', 'scarf', 'flowers', 'bunny', 'shades', 'warm'],
+  looks = p =>
+    String(p.wears || '')
+      .split('+')
+      .map(id => SAME[id] || id)
+      .filter(id => LOOKS.includes(id)),
+  inBoth = (p, q) => looks(p).find(id => looks(q).includes(id));
 
 const about = p => !p.held && !p.air && !p.gone && !p.side && !p.sink && !p.asleep && !p.roof && !p.parting,
   /* it has nothing to do */
@@ -35,8 +48,8 @@ export class Manners {
   step() {
     const w = this.world,
       dressed = w.pets.filter(p => p.pack.wear.some(x => x.id === 'court') && royal(p));
-    for (const p of w.pets) p.first = dressed.length > 1 && is('bruno')(p); // nobody stands in front of a king
-    if (!dressed.length || w.still || w.calm() || w.together.hush?.open || w.pets.some(p => p.busy === 'group')) return;
+    for (const p of w.pets) p.first = w.pets.length > 1 && dressed.includes(p) && is('bruno')(p); // nobody stands in front of a king
+    if (w.still || w.calm() || w.together.hush?.open || w.pets.some(p => p.busy === 'group')) return;
     const king = dressed.find(is('bruno')),
       guard = dressed.find(is('brick')),
       jester = dressed.find(is('rollo')),
@@ -44,21 +57,132 @@ export class Manners {
     for (const p of w.pets) {
       if (!strolls(p)) continue;
       const near = q => q && q !== p && idle(q) && q.key === p.key && !w.together.show(q);
+      const crowned = q => q !== king && looks(q).includes('crown');
+      if (king) {
+        const other = p === king ? w.pets.find(q => crowned(q) && near(q)) : crowned(p) && near(king) && king;
+        if (other && towards(p, other) && apart(p, other) < 26 * u && this.may('rival', p === king ? other : p))
+          return this.rival(p, other);
+      }
       if (p === king) {
-        for (const q of dressed)
-          if (near(q) && towards(p, q) && apart(p, q) < 54 * u && this.may('bow', q)) this.bow(q, king);
+        for (const q of dressed) if (near(q) && towards(p, q) && apart(p, q) < 54 * u && this.may('bow', q)) this.bow(q, king);
+        /* he is almost past when they notice who that is */
+        for (const q of w.pets)
+          if (!dressed.includes(q) && !crowned(q) && near(q) && !towards(p, q) && apart(p, q) < 14 * u && this.may('guest', q))
+            this.late(q, king);
         const far = Math.abs(p.way.x - p.x);
         if (near(jester) && !towards(p, jester) && apart(p, jester) < 90 * u && far > 45 * u && this.may('mimic', jester))
           this.mimic(jester, king);
-      } else if (
-        near(guard) &&
-        towards(p, guard) &&
-        apart(p, guard) < 20 * u &&
-        Math.abs(p.way.x - p.x) > Math.abs(guard.x - p.x) &&
-        this.may('halt', p)
-      )
-        this.halt(guard, p);
+        continue;
+      }
+      if (near(guard) && towards(p, guard) && Math.abs(p.way.x - p.x) > Math.abs(guard.x - p.x)) {
+        const ninja = p.pack.id === 'rollo' && p.suits(['ninja']);
+        if (ninja && apart(p, guard) < 40 * u && this.may('ninja', p)) return this.ninja(guard, p);
+        if (!ninja && apart(p, guard) < 20 * u && this.may('halt', p)) return this.halt(guard, p);
+      }
+      const twin = w.pets.find(q => near(q) && towards(p, q) && apart(p, q) < 24 * u && inBoth(p, q));
+      if (twin && this.may('same', ...[p, twin].sort((a, b) => (a.id < b.id ? -1 : 1))))
+        return this.same(p, twin, inBoth(p, twin));
     }
+  }
+  /* somebody who isn't from the court: a fright, and then the quickest bow there is */
+  late(q, king) {
+    q.go(async () => {
+      turn(q, king);
+      q.say('Oh! The king!', null, 1500);
+      await q.play(q.pick('scared'), { cycles: 1, rate: 2 });
+      turn(q, king);
+      await q.act('homage', { rate: 2.1 });
+      still(q);
+      await q.wait(500);
+      await q.act('homage', { rate: 2.1 });
+      still(q);
+      await q.wait(600);
+    });
+  }
+  /* Two crowns. A king doesn't bow first, and the other one doesn't either */
+  rival(p, q) {
+    const to = p.way.x,
+      each = async (x, y, wait, line) => {
+        turn(x, y);
+        still(x);
+        await x.wait(700 + wait);
+        x.say(line, null, 1500);
+        await x.wait(3600 - wait);
+        /* and then both of them at the very same moment */
+        await x.wait(500);
+        const t = x.pack.total(x.pick('homage')) / x.pack.fps(x.pick('homage'));
+        await x.act('homage', { rate: t / 2.4 });
+        still(x);
+        await x.wait(400);
+        x.say('Hm.', null, 1300);
+        await x.wait(1500);
+      };
+    q.go(() => each(q, p, 1700, 'No, you first.'));
+    p.go(async () => {
+      await each(p, q, 0, 'You first.');
+      await p.walk(to);
+    });
+  }
+  /* He goes on tiptoe. When the castle looks his way he stands as still as a flower pot, and it is none the wiser */
+  ninja(guard, p) {
+    const to = p.way.x,
+      u = this.world.unit,
+      d = Math.sign(guard.x - p.x) || 1,
+      tiptoe = { ...p.pack.moves.sneak, rate: 1.7 },
+      beside = guard.x - d * (guard.half + p.half + 12 * u);
+    p.go(async () => {
+      p.dir = d;
+      still(p);
+      await p.wait(300);
+      if ((beside - p.x) * d > 0) await p.stride(beside, tiptoe);
+      still(p);
+      guard.go(async () => {
+        guard.dir = -d;
+        still(guard);
+        guard.say('?', null, 900);
+        await guard.wait(1500);
+        guard.dir = d;
+        still(guard);
+        /* until he is well past it */
+        await until(guard, () => (p.x - guard.x) * d > guard.half + p.half + 14 * u || p.busy !== 'act');
+        await guard.wait(500);
+        guard.dir = d;
+        guard.say('Halt! Who went there?', null, 1900);
+        await guard.play('stomp', { cycles: 1, rate: 1.3 });
+        still(guard);
+        await guard.wait(1600);
+      });
+      await p.wait(2000);
+      const past = guard.x + d * (guard.half + p.half + 26 * u);
+      await p.walk(clamp(d > 0 ? Math.max(to, past) : Math.min(to, past), ...p.range()), tiptoe);
+      still(p);
+      await p.wait(500);
+      await p.play('tickle-giggle', { rate: 1.1 });
+    });
+  }
+  /* The same hat! Most are pleased about it. Only one of them can be the real one with the red hat */
+  same(p, q, look) {
+    const to = p.way.x,
+      santa = look === 'santa',
+      [a, b] = santa ? ['I am the real one!', 'No, I am!'] : ['You have good taste.', 'So do you.'],
+      each = async (x, y, wait, line) => {
+        turn(x, y);
+        still(x);
+        await x.wait(500 + wait);
+        x.say(line, null, 1700);
+        await x.wait(2300 - wait);
+        if (santa) {
+          x.dir = -x.dir;
+          await x.act('snubbed', { rate: 1.3 });
+        } else await x.act('done', { rate: 1.3 });
+        still(x);
+        await x.wait(300);
+      };
+    q.go(() => each(q, p, 1300, b));
+    p.go(async () => {
+      await each(p, q, 0, a);
+      await p.walk(to);
+    });
   }
   bow(q, king) {
     q.go(async () => {

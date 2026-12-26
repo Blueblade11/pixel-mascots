@@ -50,7 +50,11 @@ const smooth = (p, closed, n) => {
       out.push(
         b.map(
           (_, k) =>
-            0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3),
+            0.5 *
+            (2 * b[k] +
+              (c[k] - a[k]) * t +
+              (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t +
+              (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3),
         ),
       );
     }
@@ -88,7 +92,8 @@ class Sheet {
         if (b > c !== g > c) cuts.push(a + ((c - b) / (g - b)) * (e - a));
       }
       cuts.sort((a, b) => a - b);
-      for (let i = 0; i + 1 < cuts.length; i += 2) for (let x = Math.ceil(cuts[i] - 0.5); x < cuts[i + 1] - 0.5; x++) this.mark(m, x, y);
+      for (let i = 0; i + 1 < cuts.length; i += 2)
+        for (let x = Math.ceil(cuts[i] - 0.5); x < cuts[i + 1] - 0.5; x++) this.mark(m, x, y);
     }
     return m;
   }
@@ -257,7 +262,21 @@ const neckOf = ({ sit = 1, bow = 0, hx = 0, hy = 0, lift = 0 }) => {
 };
 
 export function draw(P) {
-  const { sit = 1, run, bow = 0, fly = 0, wag = 0, wing: up = 0, nod = 0, tongue = '', eyes = 'look', lx = 0, ly = 0, hold, lift = 0 } = P,
+  const {
+      sit = 1,
+      run,
+      bow = 0,
+      fly = 0,
+      wag = 0,
+      wing: up = 0,
+      nod = 0,
+      tongue = '',
+      eyes = 'look',
+      lx = 0,
+      ly = 0,
+      hold,
+      lift = 0,
+    } = P,
     s = new Sheet(W, H),
     t = 1 - sit,
     base = ([x, y]) => [x + LEFT, y + TOP],
@@ -271,7 +290,10 @@ export function draw(P) {
 
   /* ---- behind him: the far wing, the tail ---- */
   const at = [chest[0] - 74, chest[1] - 63],
-    spread = (up >= 0 ? mix(FOLDED, RAISED, up) : mix(FOLDED, LOWERED, -up)).map(([x, y]) => [x + at[0] + 7 * t, y + at[1] - 1 * t]);
+    spread = (up >= 0 ? mix(FOLDED, RAISED, up) : mix(FOLDED, LOWERED, -up)).map(([x, y]) => [
+      x + at[0] + 7 * t,
+      y + at[1] - 1 * t,
+    ]);
   wing(
     s,
     spread.map(([x, y], i) => [x + (i ? 6 : 3), y - (i ? 6 : 3)]),
@@ -429,7 +451,8 @@ export function draw(P) {
         /* left to himself he looks two ways at once */
         [a, b] = P.lx === undefined ? [[-2.4, -1.4], [2.2, 2.2]][i] : [lx * (r - 3), ly * (r - 3)], // prettier-ignore
         [u, v] = s.to([x, y]);
-      for (let j = 0; j < n; j++) for (let q = 0; q < n; q++) s.dot(Math.round(u + a - n / 2) + q, Math.round(v + b - n / 2) + j, INK);
+      for (let j = 0; j < n; j++)
+        for (let q = 0; q < n; q++) s.dot(Math.round(u + a - n / 2) + q, Math.round(v + b - n / 2) + j, INK);
       if (n > 2) s.dot(u + a - n / 2, v + b - n / 2, WHITE);
     });
   return { w: W, h: H, px: s.px };
@@ -478,7 +501,15 @@ export class Dragon {
   tongue = '';
   constructor(s, x, dir, of) {
     const first = draw((this.P = { sit: 0, bow: 0, hx: 0, hy: 0, nod: 0, wing: 0, ear: 0, lift: 0 }));
-    Object.assign(this, { s, x, dir, y: s.ground.y, prop: s.prop(first, x, s.ground.y, '', { of }), kept: new Map(), mind: Math.random() * 9 });
+    Object.assign(this, {
+      s,
+      x,
+      dir,
+      y: s.ground.y,
+      prop: s.prop(first, x, s.ground.y, '', { of }),
+      kept: new Map(),
+      mind: Math.random() * 9,
+    });
     this.show();
     s.tick(() => !this.gone && (this.show(), true));
   }
