@@ -15,6 +15,9 @@ const inFrame = (dx, dy, a, cx, cy, fn) => {            // moved by (dx, dy), tu
    would wobble on its way */
 const planted = (x, y, fn) => { const o = M, a = Math.round(x), b = Math.round(y), [u, v] = at(x, y); M = [...o.slice(0, 4), Math.round(u) - o[0] * a - o[2] * b, Math.round(v) - o[1] * a - o[3] * b]; try { return fn(a, b); } finally { M = o; } };
 const still = fn => { const o = M; M = [1, 0, 0, 1, 0, 0]; fn(); M = o; };
+/* A face is made of single pixels, and turned a little they would come out different in every picture. So it goes where the turn takes
+   it, but stays as it is drawn: upright, or turned by a quarter when he lies on his side */
+const level = (x, y, fn) => { const o = M, [u, v] = at(x, y), k = Math.round(Math.atan2(o[1], o[0]) / Math.PI * 2) * Math.PI / 2, c = Math.round(Math.cos(k)), s = Math.round(Math.sin(k)), X = Math.round(x), Y = Math.round(y); if (!o[1] && o[0] > 0) return fn(x, y); M = [c, s, -s, c, Math.round(u) - c * X + s * Y, Math.round(v) - s * X - c * Y]; try { return fn(X, Y); } finally { M = o; } };
 const raw = (l, x, y, c) => { x = Math.round(x) + OX; y = Math.round(y) + OY; if (x >= 0 && y >= 0 && x < W && y < H) l[y * W + x] = c; };
 const put = (l, x, y, c) => { const [u, v] = at(x, y); raw(l, u, v, c); };
 const cell = (l, x, y) => { x = Math.round(x) + OX; y = Math.round(y) + OY; return x >= 0 && y >= 0 && x < W && y < H ? l[y * W + x] : null; };
@@ -390,7 +393,7 @@ function head(d, P, o, [B, N, MZ], [F] = [B]) {
     part(d, l => blob(l, T([[10, 29], [14, 26], [18, 28], [19, 34], [16, 40 - (b > .1 ? 2 : 0)], [11, 40 - (b > .1 ? 2 : 0)], [9, 35]])), MZ, { ink: null }); if (suitOf(o)?.snout) suitOf(o).snout(d, X); else { R(11, 30, 2, 2, INK); R(16, 30, 2, 2, INK); }
     if (b > .1) { part(d, l => poly(l, T([[11, 39], [24.6, 39], [21, 40 + b * 2.4], [13.4, 40 + b * 4]])), ['#5c1f2e'], { tidy: false }); if (b > .4) { line(d, X(14.6), 39.4 + b * 3.4, X(20), 39 + b * 2.6, '#f08a92', 1); R(11, 39, 2, 2, WHITE); } o.held?.(d); }
     else { o.held?.(d); const c = Math.round(P.chew); R(10 + c, 38 + (c > 0 ? 1 : 0), 12, 1, INK); if (P.cheek) { ell(d, X(24.5), 40, 2.8, 2.2, B[0]); ell(d, X(24), 39.4, 2.6, 2, B[1]); } }
-    if (iron) mask(d, T, R, e, b, P); else { eye(d, 24, 30, e, lx, ly, s, skin, 6, X); R(25, 36, 4, 1, '#e8907a'); } if (P.shades) shades(d, P.shades, X(s > 0 ? 18 : 36), X(s > 0 ? 36 : 18), 29);
+    if (iron) { mask(d, T, R, e, b, P); o.held?.(d); } else { eye(d, 24, 30, e, lx, ly, s, skin, 6, X); R(25, 36, 4, 1, '#e8907a'); } if (P.shades) shades(d, P.shades, X(s > 0 ? 18 : 36), X(s > 0 ? 36 : 18), 29);
   }
   const suit = suitOf(o); if (wears(o).includes('frog')) hood(d, X, front, e, ear); if (suit?.hood) hood(d, X, front, e, ear, suit.c[0]); if (e === 'wide' && (suit?.hood || wears(o).includes('frog'))) { if (front) for (const x of [17, 31]) eye(d, x, 28, e, lx * s, ly, 1, skin, 4); else eye(d, 24, 30, e, lx, ly, s, skin, 6, X); } /* wide eyes lie over the edge of a hood */
   FLAT = Math.max(.35, 1 - .65 * Math.max(clamp(-M[0]), P.wig ? 1 : 0)); hat?.(d, front ? x => x + 1.5 : X, front); if (!P.nohat) { suit?.top?.(d, X, front, P); suit?.tag?.(d, X); } P.wig?.(d, X, front); o.onHead?.(d, X);
@@ -413,6 +416,7 @@ const shades = (d, k, x0, x1, y) => inFrame(0, -10 * (1 - k), 0, 0, 0, () => { c
 let LEVEL = null;     // eyes made of single pixels stay straight when he tilts, or lies upside down
 function eye(d, x, y, e, lx, ly, s, skin, w, X = a => a) {
   if (M !== LEVEL && (M[1] || M[0] < 0) && (M[0] > .8 || e === 'x')) { const [u, v] = at(X(x + 2), y); return still(() => { LEVEL = M; const U = Math.round(u), V = Math.round(v), z = s > 0 ? 1 : -1; eye(d, 0, V, e, lx, ly, s, skin, w, a => U + z * (a - 2)); }); }
+  if (M !== LEVEL && M[1]) return level(X(x + 2), y, (u, v) => { LEVEL = M; const z = s > 0 ? 1 : -1; eye(d, 0, v, e, lx, ly, s, skin, w, a => u + z * (a - 2)); });
   const R = (a, b, n, h, c) => rect(d, s > 0 ? X(a) : X(a) - n + 1, b, n, h, c), m = w > 5 ? 0 : -1;
   if (e === 'calm') { R(x, y - 2, w, 2, skin); R(x - 1, y, w + 1, 1, INK); R(x + lx, y + 1, w - 2, 2, INK); R(x + lx, y + 1, 2, 1, WHITE); }
   else if (e === 'half') { R(x, y - 1, w, 2, skin); R(x - 1, y + 1, w + 1, 1, INK); R(x + lx, y + 2, w - 2, 1, INK); }

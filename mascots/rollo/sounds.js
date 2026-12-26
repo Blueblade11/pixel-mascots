@@ -73,8 +73,8 @@
           [0, 1, 2, 3, 4].map(i => eep(k, i * 0.09, 0.06, 1047 - i * 60, 1480 - i * 70)),
           { loud: 0.75 },
         ),
-      coo: k => k.mix([eep(k, 0, 0.3, 523, 659, 587, { duty: 0.5, vib: [14, 0.7], g: 0.8 })], { loud: 0.6 }),
-      eek: k => k.mix(eep(k, 0, 0.22, 880, 2093, 1568, { duty: 0.125, arp: [1, 1.06] }), { loud: 0.85 }),
+      coo: k => k.mix([eep(k, 0, 0.3, 523, 659, 587, { duty: 0.5, vib: [7, 0.4], g: 0.8 })], { loud: 0.6 }),
+      eek: k => k.mix(eep(k, 0, 0.22, 880, 2093, 1568, { duty: 0.5, vib: [11, 0.5] }), { loud: 0.85 }),
       yawn: k => k.mix(eep(k, 0, 0.7, 440, 830, 330, { duty: 0.5, env: k.SWELL }), { loud: 0.6 }),
       sneeze: k =>
         k.mix([
@@ -157,7 +157,7 @@
               [0.9, 466],
               [1, 370],
             ],
-            { duty: 0.125, arp: [1, 0.97] },
+            { duty: 0.5, vib: [8, 0.4] },
           ),
           { loud: 0.75 },
         ),
@@ -166,6 +166,17 @@
           [0, 0.05, 0.11, 0.18, 0.27, 0.38].map((t, i) => k.chip(t, 0.03, 3000 - (i % 3) * 700, { w: 'metal', env: k.FADE })),
           { loud: 0.55 },
         ),
+    },
+    bag: { first: { 7: 'rustle' }, last: { 7: 'rustle' } }, // from behind him, with a foot or his tail
+    ends: {
+      tunes: { first: { 5: 'rustle', 12: 'tick' }, last: { 2: 'tick', 8: 'rustle' } },
+      hide: { first: {}, last: {} },
+      snowman: { last: { 1: 'snow' } },
+      'work-laptop': { first: { 7: 'rustle', 17: 'creak', 27: 'tick' }, last: { 9: 'tick', 20: 'rustle' } },
+      'work-pencil': { first: { 6: 'rustle', 21: 'rustle' }, last: { 14: 'rustle', 34: 'rustle' } },
+      'search-book': { first: { 6: 'rustle', 21: 'rustle', 34: 'page' }, last: { 8: 'page', 18: 'rustle', 36: 'rustle' } },
+      'hang-read': { first: { 6: 'rustle', 21: 'rustle', 34: 'page' }, last: { 8: 'page', 18: 'rustle', 36: 'rustle' } },
+      'build-hammer': { first: { 6: 'rustle', 21: 'rustle', 34: 'clink' }, last: { 5: 'clink', 18: 'rustle', 36: 'rustle' } },
     },
     cues: {
       tunes: { 0: 'groove' },
@@ -176,7 +187,7 @@
       'team-thanks': { 12: 'coo', 36: 'giggle', 60: 'glad' },
       'hungry-shows': { 10: 'tummy', 42: 'tummy', 74: 'tummy', 86: 'eek' },
       'hungry-bowl': { 14: 'clink', 23: 'clink', 59: 'munch', 80: 'sad' },
-      'hungry-lolly': { 38: 'slurp', 46: 'slurp', 58: 'eek' },
+      'hungry-lolly': { 38: 'slurp', 46: 'slurp', 58: 'eek', 74: 'sad' },
       marimba: { 0: 'part' },
       'tap-blep': { 0: 'tongue', 20: 'giggle' },
       'tap-hearts': { 1: 'coo', 16: 'coo', 30: 'coo' },
@@ -307,9 +318,6 @@
       'egg-eyes': { 2: 'tiptoe', 42: 'eek' },
     },
     /* what he does all day: softer, unless you asked to see it */
-    ends: {
-      tunes: { first: { 5: 'rustle', 12: 'tick' }, last: { 2: 'tick', 8: 'rustle' } },
-    },
     soft: {
       'idle-calm': { 13: 'coo' },
       'idle-sway': { 13: 'coo' },

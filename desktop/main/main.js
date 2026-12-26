@@ -5,6 +5,7 @@ import {
   app,
   BrowserWindow,
   Menu,
+  Notification,
   Tray,
   ipcMain,
   nativeImage,
@@ -23,6 +24,7 @@ import { newest } from './newest.js';
 import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
 import { thief } from './thief.js';
+import * as clocks from './timer.js';
 import * as win from './win.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url)),
@@ -31,6 +33,7 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   ALL = 250; // ms between two looks at everything
 const icon = f => path.join(here, '../icons', f);
 
+app.setAppUserModelId('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (process.env.PIXEL_MASCOTS_DATA) app.setPath('userData', process.env.PIXEL_MASCOTS_DATA); // for tests
 const store = files(path.join(app.getPath('userData'), 'mascots'));
@@ -45,6 +48,7 @@ function start() {
     hwnd = 0,
     ready = false,
     panel = false,
+    solid = false, // the pointer is on something of ours
     out = store.read('settings')?.on !== false, // the first switch in the settings, and the one in the tray
     rest = false, // they were switched off and the last one has left: nothing runs until you open the panel
     timer = 0,
@@ -57,11 +61,19 @@ function start() {
     ceilings = [],
     count = 0,
     said = '',
+    playing = false, // a game is in front
+    game = false, // that, or something has a screen to itself
     shown = null,
     music = false,
     listener = null,
+    time = clocks.clean(store.read('time'), Date.now()), // the focus timer and the reminders
     tray = null;
-  const send = (kind, value) => ready && !overlay.isDestroyed() && overlay.webContents.send(kind, value);
+  /* what the page is told while it is still being read waits for it: that you opened the panel, or want them back */
+  const waiting = new Map();
+  const send = (kind, value) => {
+    if (ready && overlay && !overlay.isDestroyed()) overlay.webContents.send(kind, value);
+    else if (['panel', 'out'].includes(kind)) waiting.set(kind, value);
+  };
 
   /* ---- the window ---- */
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
@@ -100,7 +112,7 @@ function start() {
     page.session.setPermissionRequestHandler((_, what, ok) => ok(false));
     page.on('render-process-gone', () => {
       ready = false;
-      setTimeout(() => app.quitting || page.reload(), 1000);
+      setTimeout(() => app.quitting || page.isDestroyed() || page.reload(), 1000);
     });
     if (process.env.PIXEL_MASCOTS_LOG) page.on('console-message', e => console.log('page:', e.message));
     overlay.on('close', e => {
@@ -110,10 +122,22 @@ function start() {
     overlay.on('blur', () => panel && !app.quitting && typing(false));
     overlay.loadFile(path.join(here, '../page/index.html'));
   }
+  /* Nobody is out: the page goes too, and gives back what it took. It is read again when you open the panel or call them */
+  function shut() {
+    ready = solid = false;
+    panel = false;
+    shown = null;
+    sized = '';
+    riding = [];
+    overlay?.destroy();
+    overlay = null;
+    hwnd = 0;
+  }
   /* Over the screens they can be on, or away when there is none. While the panel is open it stays the way it is, whatever
      fills a screen meanwhile (a program for screenshots does, for as long as you choose): the panel would jump with it */
   let sized = '';
   function place(free) {
+    if (!overlay) return;
     const now = JSON.stringify(all()),
       rect = rest || locked ? null : panel && shown && sized === now ? shown : around(free);
     sized = now;
@@ -147,8 +171,11 @@ function start() {
   /* ---- what the page has to know ---- */
   function look(fresh) {
     if (!ready) return false;
-    if (fresh) cached = win.windows([hwnd]).map(shakes.still);
-    else {
+    if (fresh) {
+      cached = win.windows([hwnd]).map(shakes.still);
+      playing = win.playing();
+      if (shown) win.above(hwnd);
+    } else {
       /* only the ones that matter right now: what they stand on, and what you may be dragging */
       const front = win.front();
       cached = cached.map(w => (riding.includes(w.id) || w.id === front ? shakes.still({ ...w, ...win.rectOf(w.id) }) : w));
@@ -156,6 +183,7 @@ function start() {
     const s = scale(),
       o = all(),
       map = survey({ windows: cached, screens: monitors, stayOff: x => staysOff(own, x), closed: own.closed, scale: s });
+    game = map.full || playing;
     edges = name(map.edges, edges, () => `w${++count}`);
     /* a floor belongs to its screen and keeps its name while other screens come and go, so nobody is moved along with it */
     const named = (l, was) =>
@@ -177,6 +205,7 @@ function start() {
       h: (o.y1 - o.y0) / s,
       at: shown ? [x(shown.x0), y(shown.y0)] : null,
       full: map.full,
+      game,
       screens: map.free.map(m => ({ id: m.id, ...rect(m), work: rect(m.work) })),
       floors: floors.map(line),
       ceilings: ceilings.map(line),
@@ -209,8 +238,7 @@ function start() {
     timer = setTimeout(turn, t - lastMove < 1500 ? FAST : locked ? ALL : SLOW);
   }
   /* The pointer, while clicks pass through and the page hears nothing of it */
-  let point = '',
-    solid = false;
+  let point = '';
   setInterval(() => {
     if (!shown || solid) return;
     const p = win.cursor(),
@@ -221,7 +249,7 @@ function start() {
   }, 33);
 
   const pointerBusy = () => {
-    const why = win.pointerBusy();
+    const why = game ? 'in a game' : win.pointerBusy();
     if (why && process.env.PIXEL_MASCOTS_LOG) console.log('pointer in use:', why);
     return why;
   };
@@ -266,6 +294,51 @@ function start() {
     }
   }
 
+  /* ---- the focus timer and the reminders ---- */
+  const minutes = () => Math.ceil(clocks.leftOf(time.run, Date.now()) / 60000);
+  let tip = '';
+  const tell = () => {
+    const { run } = time,
+      now = !run
+        ? 'Pixel Mascots'
+        : `Pixel Mascots: ${run.part === 'rest' ? 'break' : 'focus'}, ${minutes()} min left${run.left ? ', paused' : ''}`;
+    if (tip !== now) tray.setToolTip((tip = now));
+  };
+  const timed = next => {
+    if (next === time) return;
+    time = next;
+    store.write('time', time);
+    send('time', time);
+    menu();
+  };
+  /* Nobody is out to bring it, so Windows says it. A mascot has it too as soon as they are back, until you answer */
+  let note = null;
+  const announce = ({ text, clock }) => {
+    const n = new Notification({ title: text, body: clock, icon: icon('app.ico') });
+    n.on('click', () => settings());
+    note = n; // or it is tidied away before you click it
+    n.show();
+  };
+  setInterval(() => {
+    const [next, news] = clocks.step(time, Date.now());
+    timed(next);
+    for (const x of news) {
+      if (x.kind === 'due' && !out) announce(next.reminders.find(q => q.id === x.id));
+      send('news', x.kind);
+    }
+    tell();
+  }, 1000);
+  const asked = (what, value) => {
+    /* they are out, but nobody can see them: in full screen or in quiet hours */
+    if (what === 'note') {
+      const r = time.reminders.find(x => x.id === value && x.due);
+      if (r && out) announce(r);
+      return;
+    }
+    timed(clocks.ask(time, what, value, Date.now()));
+    tell();
+  };
+
   /* ---- what the page asks for ---- */
   const mine =
     fn =>
@@ -287,6 +360,10 @@ function start() {
       ready = true;
       said = '';
       send('music', music);
+      send('time', time);
+      look(true); // where everything is comes first
+      for (const [kind, value] of waiting) send(kind, value);
+      waiting.clear();
     }),
   );
   ipcMain.on(
@@ -300,14 +377,15 @@ function start() {
       menu();
     }),
   );
-  /* The page says when nobody is out anymore. The window goes, and with it every look at windows, pointer and music */
+  /* The page says when nobody is out anymore. The window goes with its page, and with it every look at windows, pointer and music */
   const sleep = on => {
     if (rest === on) return;
     rest = on;
     said = '';
     listen();
-    if (rest) return place([]);
+    if (rest) return shut();
     lastAll = lastScreens = 0;
+    open();
     turn();
   };
   ipcMain.on(
@@ -369,6 +447,10 @@ function start() {
       set(typeof program === 'string' ? choose(own, program, !!off) : change);
     }),
   );
+  ipcMain.on(
+    'time',
+    mine((what, value) => asked(what, value)),
+  );
   /* asked once a day by the page, unless you don't want to know */
   ipcMain.handle('newest', e =>
     e.sender === overlay?.webContents
@@ -411,6 +493,7 @@ function start() {
   };
   const settings = tab => {
     sleep(false);
+    if (!ready) return send('panel', tab || true);
     setTimeout(() => send('panel', tab || true), 120);
   };
   function menu() {
@@ -421,6 +504,10 @@ function start() {
         { type: 'separator' },
         { label: out ? 'Send them away' : 'Bring them back', click: () => show(!out) },
         { label: 'Everybody back home', enabled: out, click: () => send('home') },
+        { type: 'separator' },
+        time.run
+          ? { label: time.run.part === 'rest' ? 'Stop the break' : 'Stop focusing', click: () => asked('stop') }
+          : { label: `Focus for ${time.focus.minutes} minutes`, enabled: out, click: () => asked('start') },
         { type: 'separator' },
         { label: 'Quit', click: () => app.quit() },
       ]),
@@ -435,7 +522,7 @@ function start() {
     app.quitting = true;
     shakes.stop();
   });
-  app.on('window-all-closed', () => app.quit());
+  app.on('window-all-closed', () => rest || app.quit());
   open();
   listen();
   turn();

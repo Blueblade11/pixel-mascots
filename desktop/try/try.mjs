@@ -167,6 +167,24 @@ try {
   const back = await steal([-30, 0, 200]);
   check('a firm pull always has it back', back.took && back.freed > 0 && back.freed < 2800, back);
   await until(async () => !(await spotted()).busy, 15000);
+  /* but never while you play: a game that keeps the pointer in, one in a window, and one that fills another screen */
+  const tries = () => page.run(() => pixelMascots.life.play('pointer')),
+    inGame = () => page.run(() => pixelMascots.desk.now.game);
+  await tell('fence 100 100 400 300');
+  await tell('mouse 200 200');
+  await wait(400);
+  const penned = await page.run(() => window.desktop.take());
+  await tell('unfence');
+  check('Gus gets no pointer that a program keeps in', penned === false, penned);
+  await tell('front two');
+  await wait(400);
+  const plain = await inGame();
+  await tell('game on');
+  const game = await until(inGame, 70000);
+  const refused = game && !(await tries());
+  await tell('game off');
+  check('and none while a game is in front, in a window too', !plain && !!game && refused, [plain, game, refused]);
+  check('and may again afterwards', !!(await until(async () => !(await inGame()), 70000)));
   /* carried over to the other window */
   await climb('cobble', one.id);
   Object.assign(
@@ -392,14 +410,19 @@ try {
   const seen = () => page.run(() => document.visibilityState === 'visible'),
     outs = () => page.run(() => pixelMascots.store.world.pets.length);
   await page.run(() => pixelMascots.store.set({ on: false }));
-  check('switched off, they leave and the window goes', !!(await until(async () => !(await seen()), 30000)), await outs());
+  /* the whole page goes, so there is nobody left to ask */
+  const pages = async () => (await (await fetch('http://127.0.0.1:9333/json')).json()).filter(t => t.type === 'page').length;
+  check('switched off, they leave and the window goes', !!(await until(async () => !(await pages()), 30000)), await pages());
+  page.close();
   await wait(1000);
   const nothing = await cost(6);
   check('and nothing runs meanwhile', nothing.processor < 3, nothing);
   launch();
+  page = await connect();
   check('the panel still opens', !!(await until(() => page.run(() => !!document.querySelector('.pxm-panel')), 8000)));
   await wait(1200);
   await shot('12d-switched-off');
+  check('with everything they had', (await page.run(() => pixelMascots.store.nameOf('cobble'))) === 'Boulder');
   check('without bringing them back', (await outs()) === 0 && (await page.run(() => !pixelMascots.store.settings.on)));
   await page.run(() => document.querySelector('.pxm-panel .pxm-switch').click());
   check('the switch there does', !!(await until(async () => (await outs()) === 4, 8000)), await outs());
