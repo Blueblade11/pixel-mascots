@@ -752,7 +752,7 @@ d96b5","#cfd6e8",WHITE],{tidy:!1});const[e,r]=at2(11);part(d,t=>ell(t,e,r,2.6,2.
 c,w=Math.max(1.4,6*Math.abs(z)+2.4);line(d,u,18,u,23,WOOD[0],1),part(d,l=>ell(l,u,29,w,6.4),["#8a1424","#d62f3f","#f0616a"],{tidy:!1}),w>3&&ell(d,u,29,w*.45,3,WHITE)},sack=()=>{const u=-1-
 c-sway;line(d,-1-c,18,u,22,WOOD[0],1),part(d,l=>{ell(l,u,28,4.6,5.4),rect(l,u-1.5,21,3,3)},["#8a6238","#c39a5f","#e6c795"],{tidy:!1}),rect(d,u-2,24,4,1,"#7a4d24")},arm=()=>part(d,l=>line(
 l,-1-c,17,-1+c,17,1,3),WOOD,{tidy:!1}),back2=z<0;(back2?board:sack)(),part(d,l=>{rect(l,-2,13,3,43),rect(l,-8,54,15,3)},WOOD,{tidy:!1}),arm(),rect(d,-2,16,3,2,GOLD[1]),(back2?sack:
-board)()};add("joust",EGG,"The other end of it",{len:152,once:1,keep:1,pose:f=>{const hit=f>=70,w=f<54?31*go(f,22,40):f<70?lerp2(31,24,ramp(f,54,70)**1.5):f<80?lerp2(24,1,ramp(f,70,
+board)()};add("joust",EGG,"The other end of it",{len:152,once:1,keep:1,pose:f=>{const hit=f>=70,w=f<54?28*go(f,22,40):f<70?lerp2(28,23,ramp(f,54,70)**1.5):f<80?lerp2(23,1,ramp(f,70,
 80)):lerp2(1,16,go(f,80,90))-16*go(f,128,146),st=bump(f,2,9,12,22)+bump(f,128,134,138,146),run=f>54&&f<79,back2=f>22&&f<40||f>128&&f<146,a=f>40&&f<54?bump(f,40,43,50,54):0,o=bump(f,
 79,82,88,96),zz2=f>90&&f<124;return{...pose(STASH,st),...run?step(f,2.6,6,3):back2?step(-f,1.4,12,2):{},...st>.1?{}:{hx:(run?-4:0)+7*o,hy:(run?5:0)+6*o+(zz2?1.2*wave(f,3):0),lean:(run?
 -7:0)+9*o+5*a*wave(f,6),ha:20*o},dx:w,wing:st>.1?.3*st:run?.35:.9*o,far:.8*o,eye:st>.4?"shut":run||a?"mad":hit&&f<80?"happy":o>.3?"shut":zz2?f<108?"x":"half":"calm"}},bg:(d,f)=>{const k=bump(
