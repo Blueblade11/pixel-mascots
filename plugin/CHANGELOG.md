@@ -7,6 +7,7 @@
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew. They look and move as before.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
+- Making one of your own is much easier: [the page for it](https://dumiflex.github.io/pixel-mascots/make.html) is a workshop now. Put it together from parts or turn a drawing into one, draw in the browser, drag hats to where they belong, and pick tricks, secrets and clothes instead of writing them. Then add it under Settings as before.
 
 ## 1.3.0 — 2026-12-25
 

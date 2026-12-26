@@ -642,12 +642,12 @@ pitch:1.5}),this.way=[a,x],await this.over(420,t=>{this.x=lerp(...this.way,t),th
 opts,b=this.lift;this.set("happy"),await this.over(420,t=>{this.lift=b+high*hill(t)}),this.state==="happy"&&this.set(was,o)}async leave(){if(this.leaving)return;this.leaving=!0,this.
 moves=[];let b=this.lift;b&&await this.over(260,t=>{this.lift=b*(1-t*t)}),await this.duck(this.on),this.remove()}remove(){this.alive=!1,this.world.littles.delete(this),this.canvas.
 remove()}step(t){if(this.moves.length){let l=this.moves;this.moves=[];for(let m of l){let k2=Math.min(1,(t-m.t0)/m.ms);m.fn(k2),k2<1?this.moves.push(m):m.ok()}}if(!this.alive)return;
-let p=this.pack,f=this.world.still?20:Math.floor((t-this.start)/1e3*p.fps*this.pace),k=this.cell*this.size,s=this.ground,c=this.canvas.style;if(f>=this.left){let d=this.done;this.done=
-null,this.left=1/0,this.set("resting"),d?.();return}if(f!==this.seen||k!==this.wide){let calls=Math.min(3,Math.floor(f/TALK)+1);TALKS.test(this.state)&&(this.seen<0||Math.floor(this.
-seen/TALK)+1<calls)&&this.world.sounds.small(this),this.seen=f,this.wide=k;let pic2=p.draw(this.look,this.state,f,{dir:this.dir,like:this.pet.player?.dress,...this.opts});paint(this.
-canvas,pic2.w,pic2.h,pic2.px),c.width=pic2.w*k+"px",this.flip=pic2.flip}if(!s){c.visibility="hidden";return}let low=ease(this.sink)*p.feet.y*k;c.visibility=this.sink>=1?"hidden":"",
-c.transform=`translate(${crisp(this.x-p.feet.x*k)}px,${crisp(s.y-p.feet.y*k-this.lift-this.back+low)}px)${this.flip?` translateX(${2*p.feet.x*k}px) scaleX(-1)`:""}`,c.clipPath=cutAt(
-{left:this.x-(this.flip?p.w-p.feet.x:p.feet.x)*k,wide:p.w*k,side:this.side,edge:this.side>0?s.x1:s.x0,flip:this.flip,low:low&&Math.max(0,(p.h-p.feet.y)*k+low)})}},Crew=class{constructor(world){
+let p=this.pack,f=this.world.still?20:Math.max(0,Math.floor((t-this.start)/1e3*p.fps*this.pace)),k=this.cell*this.size,s=this.ground,c=this.canvas.style;if(f>=this.left){let d=this.
+done;this.done=null,this.left=1/0,this.set("resting"),d?.();return}if(f!==this.seen||k!==this.wide){let calls=Math.min(3,Math.floor(f/TALK)+1);TALKS.test(this.state)&&(this.seen<0||
+Math.floor(this.seen/TALK)+1<calls)&&this.world.sounds.small(this),this.seen=f,this.wide=k;let pic2=p.draw(this.look,this.state,f,{dir:this.dir,like:this.pet.player?.dress,...this.
+opts});paint(this.canvas,pic2.w,pic2.h,pic2.px),c.width=pic2.w*k+"px",this.flip=pic2.flip}if(!s){c.visibility="hidden";return}let low=ease(this.sink)*p.feet.y*k;c.visibility=this.sink>=
+1?"hidden":"",c.transform=`translate(${crisp(this.x-p.feet.x*k)}px,${crisp(s.y-p.feet.y*k-this.lift-this.back+low)}px)${this.flip?` translateX(${2*p.feet.x*k}px) scaleX(-1)`:""}`,c.
+clipPath=cutAt({left:this.x-(this.flip?p.w-p.feet.x:p.feet.x)*k,wide:p.w*k,side:this.side,edge:this.side>0?s.x1:s.x0,flip:this.flip,low:low&&Math.max(0,(p.h-p.feet.y)*k+low)})}},Crew=class{constructor(world){
 this.world=world,this.jobs=new Map,this.trail=new WeakMap}sync(ids2){let w=this.world,pet=w.pets[0];for(let[id,l]of this.jobs)(!pet||!ids2.includes(id)||l.pet!==pet)&&(this.jobs.delete(
 id),this.home(l));if(pet){for(let id of ids2)if(!this.jobs.has(id)){let slots=[...this.jobs.values()].map(l2=>l2.slot),slot=0;for(;slots.includes(slot);)slot++;let l=new Little(w,pet,
 {look:w.nextLook()});l.slot=slot,l.on=this.trail.get(pet)?.dir?-this.trail.get(pet).dir:slot%2?-1:1,l.x=pet.x+l.on*1e4,this.jobs.set(id,l),l.due=!0}this.jobs.size&&w.most(pet,"crew",
