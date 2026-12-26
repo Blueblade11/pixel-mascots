@@ -48,10 +48,10 @@ export const TAKES = {
     ]),
   ),
   /* what they do at court without being asked: the king goes for a walk past everybody, and each of them has manners of its own */
-  bows: { cast: ['bruno', 'moby', 'cobble', 'gus'], wear: 'court', before: 1, seconds: 14, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(720))` },
+  bows: { cast: ['bruno', 'moby', 'cobble', 'gus'], wear: 'court', before: 1, seconds: 11, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(720))` },
   halt: { cast: ['gus', 'brick'], wear: 'court', before: 1, seconds: 13, start: `void film.pet('gus').go(() => film.pet('gus').walk(720))` },
-  mimic: { cast: ['rollo', 'bruno'], at: { rollo: 0.12, bruno: 0.3 }, wear: 'court', before: 1, seconds: 16, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(600))` },
-  dub: { cast: ['bruno'], wear: 'court', before: 4, seconds: 12, start: `film.stroke('bruno')` },
+  mimic: { cast: ['rollo', 'bruno'], at: { rollo: 0.12, bruno: 0.3 }, wear: 'court', before: 1, seconds: 13, start: `void film.pet('bruno').go(() => film.pet('bruno').walk(600))` },
+  dub: { cast: ['bruno'], wear: 'court', before: 6, seconds: 12, start: `film.stroke('bruno')` },
   band: { cast: LINE, seconds: 34, start: together('band') },
   /* only this one was made for the film. It has nothing behind it, to be laid over the others */
   title: { page: 'title.html', clear: true, cast: [], before: 0.1, seconds: 1.2, start: `document.body.className = 'go'` },

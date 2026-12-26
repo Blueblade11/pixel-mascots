@@ -35,6 +35,7 @@ export class Manners {
   step() {
     const w = this.world,
       dressed = w.pets.filter(p => p.pack.wear.some(x => x.id === 'court') && royal(p));
+    for (const p of w.pets) p.first = dressed.length > 1 && is('bruno')(p); // nobody stands in front of a king
     if (!dressed.length || w.still || w.calm() || w.together.hush?.open || w.pets.some(p => p.busy === 'group')) return;
     const king = dressed.find(is('bruno')),
       guard = dressed.find(is('brick')),
@@ -45,7 +46,7 @@ export class Manners {
       const near = q => q && q !== p && idle(q) && q.key === p.key && !w.together.show(q);
       if (p === king) {
         for (const q of dressed)
-          if (near(q) && towards(p, q) && apart(p, q) < 34 * u && this.may('bow', q)) this.bow(q, king);
+          if (near(q) && towards(p, q) && apart(p, q) < 54 * u && this.may('bow', q)) this.bow(q, king);
         const far = Math.abs(p.way.x - p.x);
         if (near(jester) && !towards(p, jester) && apart(p, jester) < 90 * u && far > 45 * u && this.may('mimic', jester))
           this.mimic(jester, king);
@@ -107,7 +108,7 @@ export class Manners {
     jester.go(async () => {
       const { m, v } = pace(jester),
         k = clamp((pace(king, king.player.id).v / v) * 1.2, 0.8, 3),
-        gap = king.half + jester.half + 7 * u;
+        gap = king.half + jester.half + 17 * u;
       jester.dir = king.dir;
       jester.loop(m.id, { rate: (m.rate || 1) * k });
       await jester.each(n => {
@@ -117,7 +118,7 @@ export class Manners {
       });
       still(jester);
       await jester.wait(350);
-      if (!idle(king) || king.key !== jester.key || apart(king, jester) > 40 * u) return;
+      if (!idle(king) || king.key !== jester.key || apart(king, jester) > 55 * u) return;
       const d = Math.sign(king.x - jester.x) || 1;
       jester.dir = d;
       king.go(async () => {
@@ -143,7 +144,7 @@ export class Manners {
   }
   /* Stroked for long enough, the king sends his bird for the sword: one tap to the left of your pointer, one to the right */
   dub(king) {
-    if (this.world.still || !is('bruno')(king) || king.roof || !this.may('knight', king)) return false;
+    if (this.world.still || !is('bruno')(king) || !about(king) || !this.may('knight', king)) return false;
     king.hush();
     king.go(async () => {
       const s = (king.scene = new Scene(king)),
