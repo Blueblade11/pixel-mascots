@@ -3,7 +3,7 @@
    are, and some have better things to do and only look up now and then. */
 import { clamp, one } from './rules.js';
 import { now } from './util.js';
-import { middle, showOf } from './order.js';
+import { middle, outside, showOf } from './order.js';
 
 /* `onlooker` in a pack. wakes: seconds until it notices, more or less; nosy: 0 doesn't care, 1 has to see everything;
    shy: 0 to 1, how easily it backs off; own: small things it goes on with meanwhile */
@@ -109,6 +109,15 @@ export class Onlooker {
       x = clearOf(p, d < 0 ? a - gap : b + gap, d, others, p.range(), w.unit);
     return Number.isFinite(x) && Math.abs(p.x - x) > p.half && (p.x - x) * d > 0 ? x : undefined;
   }
+  /* where it has to go when it stands in the way. When it is only a little in the way and the next free spot is behind
+     somebody else, it stays: nobody climbs over a neighbour for a few pixels */
+  get out() {
+    const { pet: p, scene: s } = this,
+      out = p.world.together.inMiddle(p);
+    if (out === undefined || Math.abs(out - p.x) < p.half * 1.5) return out;
+    const edge = outside(p, middle(s, p.world.pets), p.range());
+    return edge !== undefined && Math.abs(edge - p.x) < p.half * 0.7 ? undefined : out;
+  }
   /* a little further off, when there is room behind it */
   get further() {
     const p = this.pet,
@@ -131,7 +140,7 @@ export class Onlooker {
       w = p.world,
       t = now();
     /* the scene has come its way. Whoever only walks past will be gone in a moment */
-    const out = w.together.inMiddle(p);
+    const out = this.out;
     if (out === undefined) this.pressed = 0;
     else if (!this.pressed) this.pressed = t + rnd(250, 500 + wakes * 500);
     else if (t > this.pressed + 2000 || (t > this.pressed && !w.pets.some(q => q.way && showOf(q) === s))) {

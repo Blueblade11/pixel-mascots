@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
-import { clearOf, makeRoom } from '../player/crowd.js';
+import { clearOf, makeRoom, Onlooker } from '../player/crowd.js';
 
 const at = x => ({ x, half: 20 }),
   page = () => [20, 980];
@@ -23,6 +23,22 @@ test('they go to their own side, and not onto somebody who stands there', () => 
 test('nobody finds a spot where there is none', () => {
   assert.equal(makeRoom([at(100)], [30, 960], page), null);
   assert.equal(clearOf(at(0), 300, 1, [[320, 400]], [0, 500]), undefined);
+});
+test('nobody climbs over a neighbour for being a few pixels in the way', () => {
+  /* the one who plays takes up 480 to 520, and the next free spot is at `free` */
+  const out = (x, free) => {
+    const world = { unit: 1, pets: [], together: { inMiddle: () => free } },
+      scene = { world, open: true },
+      actor = { x: 500, half: 20, key: 'a', busy: 'group', part: scene, pack: { body: {} } },
+      p = { ...at(x), key: 'a', world, pack: {}, range: page };
+    scene.pet = actor;
+    world.pets.push(actor, p);
+    return new Onlooker(p, scene, { eyes: () => 500 }).out;
+  };
+  assert.equal(out(465, 300), undefined, 'only just in the way');
+  assert.equal(out(490, 300), 300, 'right in the middle of it');
+  assert.equal(out(465, 450), 450, 'a small step costs nothing');
+  assert.equal(out(465, undefined), undefined);
 });
 test('everybody has a way of watching, and what they do meanwhile is short and can be drawn', () => {
   const seen = new Set();
