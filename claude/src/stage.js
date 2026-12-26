@@ -181,6 +181,7 @@ function start(surface) {
     },
     quakes: () => null,
     naps: () => false, // it naps in its own way, see beat
+    glides: false, // every place is a message to the app
     places: [
       { id: 'box', elements: () => under.filter(e => e.kind === 'box') },
       { id: 'floor' },

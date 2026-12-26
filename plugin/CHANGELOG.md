@@ -7,6 +7,7 @@
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew, and while nobody moves they rest between two pictures. They look and move as before.
 - Gus's book, laptop, scroll, tome and horn are always whole. Now and then he carried a thin slice of one, or one lay on the floor.
+- Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
 
 ## 1.3.0 — 2026-12-25
 
