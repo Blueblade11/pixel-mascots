@@ -1,6 +1,7 @@
 /* The desktop app. One see-through window lies over all screens and lets every click pass, except on a mascot. This file
    keeps it in place and tells its page (../page) where the windows and the screens are, what the pointer does, and what
-   else is going on. Places are worked out in places.js, Windows is asked in win.js. */
+   else is going on. Places are worked out in places.js, the system is asked in win.js on Windows and
+   in linux.js on Linux. */
 import {
   app,
   BrowserWindow,
@@ -25,24 +26,37 @@ import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
 import { thief } from './thief.js';
 import * as clocks from './timer.js';
-import * as win from './win.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url)),
   FAST = 16, // ms between two looks while a window moves
   SLOW = 60, // and while nothing does
   ALL = 250; // ms between two looks at everything
-const icon = f => path.join(here, '../icons', f);
+const icon = f => path.join(here, '../icons', f),
+  linux = process.platform === 'linux',
+  win = await import(linux ? './linux.js' : './win.js');
 
-app.setAppUserModelId('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
+/* An AppImage unpacks itself somewhere new each time it starts, so it is the file itself that has to be started again */
+const again = more =>
+  app.relaunch({ ...(process.env.APPIMAGE && { execPath: process.env.APPIMAGE }), args: [...process.argv.slice(1), ...more] });
+/* Under Wayland no program may say where its window goes. On the X server that comes with it ours can, but that is only
+   heard at the very start */
+const X11 = '--ozone-platform=x11',
+  moves = linux && process.env.WAYLAND_DISPLAY && !process.argv.includes(X11);
+
+app.setAppUserModelId?.('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (process.env.PIXEL_MASCOTS_DATA) app.setPath('userData', process.env.PIXEL_MASCOTS_DATA); // for tests
 const store = files(path.join(app.getPath('userData'), 'mascots'));
 /* With animations turned off in Windows they hold still. Whoever wants them to move all the same says so in the settings */
 if (cleanOwn(store.read('app')).move) app.commandLine.appendSwitch('force-prefers-no-reduced-motion');
-if (!app.requestSingleInstanceLock()) app.quit();
+if (moves) {
+  again([X11]);
+  app.exit();
+} else if (!app.requestSingleInstanceLock()) app.quit();
 else app.whenReady().then(start);
 
-function start() {
+async function start() {
+  await win.begin();
   let own = cleanOwn(store.read('app')),
     overlay = null,
     hwnd = 0,
@@ -79,6 +93,7 @@ function start() {
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
   const scale = () => screen.getPrimaryDisplay().scaleFactor,
     all = () => around(monitors);
+  const touchable = on => (win.solid ? win.solid(hwnd, on) : overlay.setIgnoreMouseEvents(!on));
   function open() {
     overlay = new BrowserWindow({
       show: false,
@@ -88,20 +103,21 @@ function start() {
       height: 300,
       frame: false,
       transparent: true,
-      resizable: false,
+      resizable: !!win.managed, // or the desktop would hold it to this size
       thickFrame: false,
       hasShadow: false,
       roundedCorners: false,
       skipTaskbar: true,
-      focusable: false,
+      focusable: !!win.managed, // on an X server that also means: no desktop puts it anywhere or lists it
+      ...(linux && { type: 'dock' }), // a panel: on every desktop, never in a list of windows
       title: 'Pixel Mascots',
-      icon: icon('app.ico'),
+      icon: icon(linux ? 'app.png' : 'app.ico'),
       webPreferences: { preload: path.join(here, 'preload.cjs'), sandbox: true, contextIsolation: true, spellcheck: false },
     });
     hwnd = win.handleOf(overlay);
     win.modest(hwnd);
     overlay.setAlwaysOnTop(true, 'screen-saver');
-    overlay.setIgnoreMouseEvents(true);
+    touchable(false);
     overlay.setContentProtection(own.private);
     const { webContents: page } = overlay;
     page.setWindowOpenHandler(({ url }) => {
@@ -260,8 +276,12 @@ function start() {
     freed: () => send('freed'),
     tug: (x, y) => send('tug', { x: x / scale(), y: y / scale() }),
   });
-  ipcMain.handle('take', e => e.sender === overlay?.webContents && !!shown && !locked && beak.take());
-  ipcMain.on('carry', (e, x, y) => {
+  ipcMain.handle('take', async e => {
+    if (e.sender !== overlay?.webContents || !shown || locked || !win.can.pointer) return false;
+    return !(await win.taken?.()) && beak.take();
+  });
+  ipcMain.on('carry', async (e, x, y) => {
+    await win.fresh?.(); // where you have pulled it since
     if (e.sender === overlay?.webContents && shown) beak.carry(shown.x0 + x * scale(), shown.y0 + y * scale());
   });
   ipcMain.on('shake', (e, id, force) => {
@@ -270,16 +290,27 @@ function start() {
   ipcMain.on('drop', e => e.sender === overlay?.webContents && beak.drop());
 
   /* ---- what else is going on ---- */
-  setInterval(() => shown && send('idle', powerMonitor.getSystemIdleTime()), 1000);
+  setInterval(async () => shown && send('idle', (await win.idle?.()) ?? powerMonitor.getSystemIdleTime()), 1000);
   const lock = on => () => {
     locked = on;
     send('locked', on);
   };
+  win.watch?.(on => lock(on)());
   powerMonitor.on('lock-screen', lock(true));
   powerMonitor.on('unlock-screen', lock(false));
   powerMonitor.on('suspend', lock(true));
   powerMonitor.on('resume', lock(false));
+  let plays = false;
+  win.music?.(on => {
+    plays = on;
+    listen();
+  });
   function listen() {
+    if (linux) {
+      const on = own.music && !rest && plays;
+      if (on !== music) send('music', (music = on));
+      return;
+    }
     if (own.music && !rest && !listener) {
       const p = (listener = utilityProcess.fork(path.join(here, 'media.js'), [], { serviceName: 'Pixel Mascots music' }));
       p.on('message', on => send('music', (music = on)));
@@ -314,7 +345,7 @@ function start() {
   /* Nobody is out to bring it, so Windows says it. A mascot has it too as soon as they are back, until you answer */
   let note = null;
   const announce = ({ text, clock }) => {
-    const n = new Notification({ title: text, body: clock, icon: icon('app.ico') });
+    const n = new Notification({ title: text, body: clock, icon: icon(linux ? 'app.png' : 'app.ico') });
     n.on('click', () => settings());
     note = n; // or it is tidied away before you click it
     n.show();
@@ -346,7 +377,8 @@ function start() {
       e.sender === overlay?.webContents && fn(...a);
   const about = () => ({
     ...own,
-    startup: app.isPackaged ? app.getLoginItemSettings().openAtLogin : null,
+    can: win.can,
+    startup: !app.isPackaged ? null : win.startup ? win.startup.get() : app.getLoginItemSettings().openAtLogin,
     still: systemPreferences.getAnimationSettings().prefersReducedMotion,
     version: app.getVersion(),
     monitors: monitors.map((m, i) => ({ id: m.id, n: i + 1, main: m.main, w: m.x1 - m.x0, h: m.y1 - m.y0 })),
@@ -395,8 +427,13 @@ function start() {
   ipcMain.on(
     'solid',
     mine(on => {
-      solid = !!on;
-      overlay.setIgnoreMouseEvents(!solid);
+      solid = on === true;
+      const s = scale();
+      touchable(
+        Array.isArray(on)
+          ? on.filter(b => b.length === 4 && b.every(Number.isFinite)).map(b => b.map(v => Math.round(v * s)))
+          : solid,
+      );
     }),
   );
   ipcMain.on(
@@ -411,6 +448,7 @@ function start() {
     overlay.setFocusable(on);
     overlay.setSkipTaskbar(true);
     if (on) overlay.focus();
+    if (on) win.focus?.(hwnd);
   };
   ipcMain.on(
     'panel',
@@ -419,7 +457,13 @@ function start() {
       panel = !!on;
       if (panel) sleep(false);
       typing(panel);
-      if (!panel) overlay.blur();
+      if (panel) return;
+      if (!win.back) overlay.blur();
+      else if (!win.back(hwnd) && shown) {
+        overlay.hide();
+        overlay.showInactive();
+        win.put(hwnd, shown);
+      }
     }),
   );
   ipcMain.on(
@@ -431,7 +475,7 @@ function start() {
     own = cleanOwn({ ...own, ...change });
     store.write('app', own);
     if (own.move !== move) {
-      app.relaunch(); // only known when it starts
+      again([]); // only known when it starts
       app.quit();
       return;
     }
@@ -443,7 +487,10 @@ function start() {
   ipcMain.on(
     'own',
     mine(({ startup, app: program, off, ...change }) => {
-      if (typeof startup === 'boolean') app.setLoginItemSettings({ openAtLogin: startup });
+      if (typeof startup === 'boolean') {
+        if (win.startup) win.startup.set(startup);
+        else app.setLoginItemSettings({ openAtLogin: startup });
+      }
       set(typeof program === 'string' ? choose(own, program, !!off) : change);
     }),
   );
@@ -454,7 +501,16 @@ function start() {
   /* asked once a day by the page, unless you don't want to know */
   ipcMain.handle('newest', e =>
     e.sender === overlay?.webContents
-      ? newest((...a) => net.fetch(...a), existsSync(path.join(path.dirname(process.execPath), 'Uninstall Pixel Mascots.exe')))
+      ? newest(
+          (...a) => net.fetch(...a),
+          linux
+            ? process.env.APPIMAGE
+              ? 'appimage'
+              : 'deb'
+            : existsSync(path.join(path.dirname(process.execPath), 'Uninstall Pixel Mascots.exe'))
+              ? 'setup'
+              : 'folder',
+        )
       : null,
   );
   /* the programs that are open, and the ones you have chosen something for */
@@ -467,8 +523,7 @@ function start() {
       if (!icons.has(file))
         icons.set(
           file,
-          await app.getFileIcon(file, { size: 'normal' }).then(
-            i => i.toDataURL(),
+          await (win.iconOf ? win.iconOf(file) : app.getFileIcon(file, { size: 'normal' }).then(i => i.toDataURL())).catch(
             () => '',
           ),
         );
@@ -513,7 +568,7 @@ function start() {
       ]),
     );
   }
-  tray = new Tray(nativeImage.createFromPath(icon('tray.ico')));
+  tray = new Tray(nativeImage.createFromPath(icon(linux ? 'tray.png' : 'tray.ico')));
   tray.setToolTip('Pixel Mascots');
   tray.on('click', () => settings());
   menu();
@@ -521,6 +576,7 @@ function start() {
   app.on('before-quit', () => {
     app.quitting = true;
     shakes.stop();
+    win.end?.();
   });
   app.on('window-all-closed', () => rest || app.quit());
   open();

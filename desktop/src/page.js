@@ -11,9 +11,10 @@ import { createAsk } from './ask.js';
 import { createDesk } from './desk.js';
 import { createFocus } from './focus.js';
 import { createLife } from './life.js';
+import { reach } from './reach.js';
 import { extra } from './settings.js';
 import { timePage } from './time.js';
-import { WORDS as MINE } from './words.js';
+import { LINUX, NO_WINDOWS, WORDS as MINE } from './words.js';
 
 const { desktop } = window,
   $ = id => document.getElementById(id);
@@ -37,7 +38,10 @@ window.cancelAnimationFrame = id => (id < 0 ? never(-id) : clearTimeout(id));
 async function begin() {
   const kept = await desktop.begin(),
     layer = $('mascots'),
-    desk = createDesk({ layer, marks: $('desk') });
+    desk = createDesk({ layer, marks: $('desk') }),
+    { can } = kept.own;
+  if (can.linux) Object.assign(WORDS, LINUX);
+  if (!can.windows) Object.assign(WORDS, NO_WINDOWS);
   let own = kept.own,
     life = null,
     time = null, // the focus timer and the reminders, see main/timer.js
@@ -51,7 +55,7 @@ async function begin() {
     key: 'pixel-mascots-desktop',
     t: say,
     starter: true,
-    places: desk.places,
+    places: desk.places.filter(p => can.windows || p.id !== 'windows'),
     screens: desk.screens,
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
@@ -180,7 +184,14 @@ async function begin() {
     at = null,
     down = false;
   const touch = () => {
-    if (down || !at) return;
+    if (down) return;
+    if (can.boxes) {
+      const l = reach(),
+        now = JSON.stringify(l);
+      if (now !== solid) desktop.say('solid', ((solid = now), l));
+      return;
+    }
+    if (!at) return;
     const e = document.elementFromPoint(at.x, at.y),
       on = !!e && e !== document.documentElement && e !== document.body;
     if (on !== solid) desktop.say('solid', (solid = on));
@@ -218,11 +229,12 @@ async function begin() {
   for (const x of ['pointerout', 'blur'])
     addEventListener(x, e =>
       setTimeout(() => {
-        if (at && !e.relatedTarget && store.world) store.world.pointer ||= { ...at, down: false, touch: false };
+        if (at && !can.blind && !e.relatedTarget && store.world) store.world.pointer ||= { ...at, down: false, touch: false };
       }),
     );
-  setInterval(touch, 100); // somebody walked under a pointer that stands still
+  setInterval(touch, can.boxes ? 50 : 100); // somebody walked under a pointer that stands still
   desktop.on('pointer', p => {
+    if (down) return;
     at = p;
     /* on what it is over, so that things say what they are */
     (document.elementFromPoint(p.x, p.y) || document.documentElement).dispatchEvent(

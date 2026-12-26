@@ -12993,17 +12993,17 @@ p.inspiredBy&&t("inspiredBy",{name:p.name,what:p.inspiredBy})].filter(Boolean).j
 {off:off2})),sizes(),tick("season",t("season")),s.shelf&&h(Field,{label:t("sOwn"),tall:!0},h(Own,{off:off2})),others(s,off2)],where:()=>[h(Field,{label:t("places"),help:t("placesHe\
 lp"),tall:!0},h(Map2,{off:off2})),...guests(s,off2),pick("wander",t("wander")),pick("side",t("side"),void 0,t("sideHelp")),h(Field,{label:t("forget"),help:t("forgetHelp")},h("butto\
 n",{type:"button",onClick:()=>s.goHome()},t("forgetDo")))],does:()=>[pick("surprises",t("surprisesOften")),slide("things",t("things"),MAX_THINGS,t("thingsHelp")),pick("tidy",t("tid\
-y"),minutesOr),pick("sleep",t("sleep"),minutesOr),tick("hunger",t("hunger")),tick("bubbles",t("bubbles")),tick("eyes",t("eyes")),tick("shake",t("shake"),t("shakeHelp")),!kit2.alone&&
-slide("helpers",t("helpers"),MAX_HELPERS),s.rival?.here&&h(Switch,{label:t("rival"),help:t("rivalHelp"),off:off2,on:s.rival.on,set:x=>s.rival.turn(x)})],sound:()=>[h(Field,{label:t(
-"sound"),help:t("soundHelp")},h(Level,{off:off2}),h("output",null,v.sound?v.volume:0)),pick("ears",t("ears"),void 0,t("earsHelp")),pick("quiet",t("quiet")),hours(),!kit2.alone&&tick(
-"quietTyping",t("quietTyping"))],progress:()=>[tick("unlocked",t("unlocked"),t("unlockedHelp")),tick("snacks",t("earn"))],app:()=>[!kit2.alone&&pick("panel",t("panel"),void 0,t("pa\
-nelHelp"))]},now2=picked.settings,More=extra[now2],turn=id3=>{picked.settings=id3,s.tell();let page=ref.current.closest(".pxm-body");page&&(page.scrollTop=0)};return v.on?h("div",{
-ref,className:"pxm-settings"},h(Kinds,{className:"pxm-top",label:t("settings"),list:Object.keys(GROUPS2).map(id3=>[id3,t(`group_${id3}`)]),now:now2,pick:turn}),h("div",{key:now2,className:"\
-pxm-set",role:"tabpanel","aria-label":t(`group_${now2}`)},...GROUPS2[now2](),More&&h(More,{off:off2}),now2==="progress"&&h(Again,{off:off2}),now2==="app"&&h(React.Fragment,null,s.version&&
-h(Field,{label:t("version",{v:s.version}),help:s.newer?h(React.Fragment,null,newer(s.newer)," ",h(Notes,{x:s.newer})):s.newest&&t("newest")},s.newer&&h(Update,{x:s.newer})),s.asks&&
-tick("updates",t("updates"),t("updatesHelp",{who:s.asks})),h(Field,{label:t("reset"),help:t("resetHelp")},h("button",{type:"button",disabled:off2,onClick:()=>s.reset()},t("resetDo"))),
-h(Field,{label:t("sCredits"),tall:!0},h("div",{className:"pxm-credits"},based(),h("p",null,t("credits")," ",h("a",{href:CREDITS,target:"_blank",rel:"noreferrer"},t("creditsAll")))))))):
-h("div",{ref,className:"pxm-settings"},h("div",{className:"pxm-set"},tick("on",t("on"),t("away"))))}}var DOT=3,GROUND2=12,UNIT=2,LAND={winter:{far:"#a5d0e4",near:"#7fb8a4",tree:"#3f7f63",cap:"#ffffff",top:"#ffffff",low:"#dcebf5",dots:"#c5dcec"},spring:{far:"#a9d6cf",near:"#86c48a",
+y"),minutesOr),pick("sleep",t("sleep"),minutesOr),tick("hunger",t("hunger")),tick("bubbles",t("bubbles")),tick("eyes",t("eyes")),kit2.shakes!==!1&&tick("shake",t("shake"),t("shakeH\
+elp")),!kit2.alone&&slide("helpers",t("helpers"),MAX_HELPERS),s.rival?.here&&h(Switch,{label:t("rival"),help:t("rivalHelp"),off:off2,on:s.rival.on,set:x=>s.rival.turn(x)})],sound:()=>[
+h(Field,{label:t("sound"),help:t("soundHelp")},h(Level,{off:off2}),h("output",null,v.sound?v.volume:0)),pick("ears",t("ears"),void 0,t("earsHelp")),pick("quiet",t("quiet")),hours(),
+!kit2.alone&&tick("quietTyping",t("quietTyping"))],progress:()=>[tick("unlocked",t("unlocked"),t("unlockedHelp")),tick("snacks",t("earn"))],app:()=>[!kit2.alone&&pick("panel",t("pa\
+nel"),void 0,t("panelHelp"))]},now2=picked.settings,More=extra[now2],turn=id3=>{picked.settings=id3,s.tell();let page=ref.current.closest(".pxm-body");page&&(page.scrollTop=0)};return v.
+on?h("div",{ref,className:"pxm-settings"},h(Kinds,{className:"pxm-top",label:t("settings"),list:Object.keys(GROUPS2).map(id3=>[id3,t(`group_${id3}`)]),now:now2,pick:turn}),h("div",
+{key:now2,className:"pxm-set",role:"tabpanel","aria-label":t(`group_${now2}`)},...GROUPS2[now2](),More&&h(More,{off:off2}),now2==="progress"&&h(Again,{off:off2}),now2==="app"&&h(React.
+Fragment,null,s.version&&h(Field,{label:t("version",{v:s.version}),help:s.newer?h(React.Fragment,null,newer(s.newer)," ",h(Notes,{x:s.newer})):s.newest&&t("newest")},s.newer&&h(Update,
+{x:s.newer})),s.asks&&tick("updates",t("updates"),t("updatesHelp",{who:s.asks})),h(Field,{label:t("reset"),help:t("resetHelp")},h("button",{type:"button",disabled:off2,onClick:()=>s.
+reset()},t("resetDo"))),h(Field,{label:t("sCredits"),tall:!0},h("div",{className:"pxm-credits"},based(),h("p",null,t("credits")," ",h("a",{href:CREDITS,target:"_blank",rel:"norefer\
+rer"},t("creditsAll")))))))):h("div",{ref,className:"pxm-settings"},h("div",{className:"pxm-set"},tick("on",t("on"),t("away"))))}}var DOT=3,GROUND2=12,UNIT=2,LAND={winter:{far:"#a5d0e4",near:"#7fb8a4",tree:"#3f7f63",cap:"#ffffff",top:"#ffffff",low:"#dcebf5",dots:"#c5dcec"},spring:{far:"#a9d6cf",near:"#86c48a",
 tree:"#4d9a5c",cap:"#f6b9cf",top:"#a4d67a",low:"#8cc466",dots:"#fdf0f5"},summer:{far:"#9fd0c9",near:"#6fb36f",tree:"#3c8a4c",cap:"#5aa85c",top:"#93cb62",low:"#7bb851",dots:"#ffe27a"},
 autumn:{far:"#d9c3a8",near:"#c99a5e",tree:"#b4602f",cap:"#e08a3a",top:"#d8b36a",low:"#c79c54",dots:"#b4602f"}},NIGHT={winter:{far:"#2e2856",near:"#251f47",tree:"#173336",cap:"#e4e8\
 ff",top:"#c9d0f2",low:"#aab3df",dots:"#e4e8ff"},spring:{far:"#2e2856",near:"#24303f",tree:"#1d4038",cap:"#8d6a94",top:"#3f6a4c",low:"#345a42",dots:"#b9a3cc"},summer:{far:"#2e2856",

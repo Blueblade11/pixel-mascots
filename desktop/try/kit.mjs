@@ -1,10 +1,11 @@
-/* What the try-outs share: windows of their own to move about (windows.ps1), the app with an empty memory, and its page */
+/* What the try-outs share: windows of their own to move about (windows.ps1, on Linux windows.mjs), the app with an empty memory, and its page */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export const linux = process.platform === 'linux';
 export const wait = ms => new Promise(ok => setTimeout(ok, ms));
 export const until = async (fn, ms = 15000) => {
   for (const t = Date.now(); Date.now() - t < ms; await wait(100)) {
@@ -24,20 +25,22 @@ export function begin({ exe, port, own, more = [] }) {
     data = path.join(dir, 'data');
   fs.mkdirSync(path.join(data, 'mascots'), { recursive: true });
   fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify(own));
-  const ps = spawn(
-    'powershell',
-    [
-      '-NoProfile',
-      '-ExecutionPolicy',
-      'Bypass',
-      '-File',
-      fileURLToPath(new URL('windows.ps1', import.meta.url)),
-      '-Dir',
-      dir,
-      ...more,
-    ],
-    { stdio: 'inherit' },
-  );
+  const ps = linux
+    ? spawn('node', [fileURLToPath(new URL('windows.mjs', import.meta.url)), dir], { stdio: 'inherit' })
+    : spawn(
+        'powershell',
+        [
+          '-NoProfile',
+          '-ExecutionPolicy',
+          'Bypass',
+          '-File',
+          fileURLToPath(new URL('windows.ps1', import.meta.url)),
+          '-Dir',
+          dir,
+          ...more,
+        ],
+        { stdio: 'inherit' },
+      );
   const tell = async line => {
     fs.writeFileSync(path.join(dir, 'do.tmp'), line);
     fs.renameSync(path.join(dir, 'do.tmp'), path.join(dir, 'do.txt'));
@@ -49,7 +52,7 @@ export function begin({ exe, port, own, more = [] }) {
     return x;
   };
   const launch = () =>
-    spawn(exe, [`--remote-debugging-port=${port}`, '--mute-audio'], {
+    spawn(exe, [...(linux && !process.getuid() ? ['--no-sandbox'] : []), `--remote-debugging-port=${port}`, '--mute-audio'], {
       env: {
         ...process.env,
         PIXEL_MASCOTS_DATA: data,
@@ -141,7 +144,23 @@ export async function scrolling(page, roll) {
 }
 /* processor in % of one core, memory in MB */
 export async function cost(seconds) {
-  const ask = () =>
+  /* on Linux in ticks, a hundred of them a second */
+  const ours = () =>
+    fs
+      .readdirSync('/proc')
+      .filter(n => /^\d+$/.test(n))
+      .flatMap(n => {
+        try {
+          if (!/pixel-mascots|electron/.test(fs.readlinkSync(`/proc/${n}/exe`))) return [];
+          const l = fs.readFileSync(`/proc/${n}/stat`, 'utf8').split(') ')[1].split(' ');
+          return [[(Number(l[11]) + Number(l[12])) / 100, Number(l[21]) * 4096]];
+        } catch {
+          return []; // gone meanwhile
+        }
+      })
+      .reduce((a, [c, m]) => [a[0] + c, a[1] + m], [0, 0]);
+  const ask = async () => (linux ? ours() : theirs());
+  const theirs = () =>
     new Promise(ok => {
       let s = '';
       const p = spawn('powershell', [

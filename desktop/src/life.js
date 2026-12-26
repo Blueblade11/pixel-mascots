@@ -441,7 +441,7 @@ export function createLife({ store, desk, own, say, desktop, hush = () => false 
       w = world(),
       { wander } = store.settings;
     if (music && may('music') && idle < 600 && t - danced > (danced ? between(1.5, 3.5) * MINUTE : 0)) dance();
-    const g = own().pointer && !desk.now?.game && wander !== 'none' && t > stole && goose();
+    const g = own().pointer && own().can.pointer && !desk.now?.game && wander !== 'none' && t > stole && goose();
     /* you are there, but the pointer rests */
     if (g && free(g) && idle < 60 && w.pointer && !w.pointer.down && t - (w.moved || 0) > 4000 && t - (w.moved || 0) < 60000) {
       stole = t + between(20, 45) * MINUTE * w.odds.busy;

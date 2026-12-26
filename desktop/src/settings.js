@@ -69,7 +69,11 @@ export const extra =
         h(
           'div',
           { className: 'pxm-row' },
-          ['catch', 'hide', 'dance', ...(life()?.goose ? ['pointer'] : [])].map(x =>
+          [
+            ...(own().can.windows ? ['catch', 'hide'] : []),
+            'dance',
+            ...(life()?.goose && own().can.pointer ? ['pointer'] : []),
+          ].map(x =>
             h(
               'button',
               { key: x, type: 'button', disabled: off, onClick: () => (set(!life().play(x)), acted()) },
@@ -77,7 +81,7 @@ export const extra =
             ),
           ),
         ),
-        h('p', null, t(no ? 'cannot' : 'showMeHelp')),
+        h('p', null, no ? t('cannot') : own().can.windows && t('showMeHelp')),
       );
     }
     const tick = (off, k, help) =>
@@ -108,15 +112,15 @@ export const extra =
         )
       );
     }
-    const Where = p => h(React.Fragment, null, h(Screens, p), h(Programs, p));
+    const Where = p => h(React.Fragment, null, h(Screens, p), own().can.windows && h(Programs, p));
     /* what they do by themselves */
     const Does = ({ off }) =>
       h(
         React.Fragment,
         null,
-        tick(off, 'windows', 'windowsHelp'),
+        own().can.windows && tick(off, 'windows', 'windowsHelp'),
         tick(off, 'music', 'musicHelp'),
-        life()?.goose && tick(off, 'pointer', 'pointerHelp'),
+        life()?.goose && own().can.pointer && tick(off, 'pointer', 'pointerHelp'),
         tick(off, 'night'),
         life()?.battery && tick(off, 'power'),
       );
@@ -127,12 +131,13 @@ export const extra =
         null,
         own().startup !== null && tick(off, 'startup'),
         (own().still || own().move) && tick(off, 'move', 'moveHelp'),
-        tick(off, 'private', 'privateHelp'),
+        own().can.private && tick(off, 'private', 'privateHelp'),
       );
     return {
       extra: { care: ShowMe, where: Where, does: Does, app: Desk },
       acted,
       page: { id: 'time', View: page(kit) },
       alone: true,
+      shakes: own().can.shake,
     };
   };
