@@ -9,8 +9,10 @@ import { createUi } from '../../plugin/src/ui.js';
 import { WORDS, say } from '../../plugin/src/words.js';
 import { createAsk } from './ask.js';
 import { createDesk } from './desk.js';
+import { createFocus } from './focus.js';
 import { createLife } from './life.js';
 import { extra } from './settings.js';
+import { timePage } from './time.js';
 import { WORDS as MINE } from './words.js';
 
 const { desktop } = window,
@@ -21,12 +23,16 @@ for (const p of packs)
   for (const a of p.achievements)
     if (a.id === 'answers-100') Object.assign(a, { name: 'By your side', how: 'Keep you company for 40 hours' });
 
-/* About 60 pictures a second are enough for them, also on a screen that shows 180: every one of them costs something, and
-   this app is always open */
+/* About 60 pictures a second are enough while they walk about or stand, also on a screen that shows 180: every one of them costs
+   something, and this app is always open. But whoever runs, flies or falls gets every picture there is, or its edges look
+   doubled on such a screen */
 const LEAST = 12, // ms, and then the next picture the screen shows
-  picture = window.requestAnimationFrame.bind(window);
-window.requestAnimationFrame = fn => setTimeout(() => picture(fn), LEAST);
-window.cancelAnimationFrame = clearTimeout;
+  FAST = 70, // pixels a second: a run is 80 to 120
+  picture = window.requestAnimationFrame.bind(window),
+  never = window.cancelAnimationFrame.bind(window);
+let world = null;
+window.requestAnimationFrame = fn => (world?.pace > FAST ? -picture(fn) : setTimeout(() => picture(fn), LEAST));
+window.cancelAnimationFrame = id => (id < 0 ? never(-id) : clearTimeout(id));
 
 async function begin() {
   const kept = await desktop.begin(),
@@ -34,6 +40,7 @@ async function begin() {
     desk = createDesk({ layer, marks: $('desk') });
   let own = kept.own,
     life = null,
+    time = null, // the focus timer and the reminders, see main/timer.js
     locked = false;
   const style = document.createElement('style');
   style.textContent = `@font-face{font-family:'Pixel Mascots';src:url(${font}) format('woff2')}${css}${look}`;
@@ -46,6 +53,7 @@ async function begin() {
     starter: true,
     places: desk.places,
     screens: desk.screens,
+    naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
     heard: () => !locked && !!desk.now?.at && !desk.now.full,
     /* the real window they came down on, and only when you want it: some scenes ask for it by themselves */
@@ -85,7 +93,13 @@ async function begin() {
     store,
     { box: new Set(), sidebar: new Set() },
     () => {},
-    extra({ own: () => own, life: () => life, desktop, acted }),
+    extra({
+      own: () => own,
+      life: () => life,
+      desktop,
+      acted,
+      page: timePage({ time: () => time, say: (...x) => desktop.say('time', ...x) }),
+    }),
   );
   createRoot($('panel')).render(React.createElement(ui.Panel));
   let open = false,
@@ -248,10 +262,13 @@ async function begin() {
   setInterval(() => ask(open), 500);
   desktop.on('freed', () => life?.freed());
   desktop.on('tug', p => life?.tugged(p));
+  let playing = false; // it may have started before anybody was here
   const start = () => {
     store.mount(layer);
+    world = store.world;
     shelf.start();
-    life = createLife({ store, desk, own: () => own, say, desktop });
+    life = createLife({ store, desk, own: () => own, say, desktop, hush: () => focus.on });
+    life.music(playing);
     store.known = true;
     store.tell();
     let was = '';
@@ -259,7 +276,10 @@ async function begin() {
       const l = [...new Set(store.world.pets.map(p => desk.under(p)?.win).filter(Boolean))];
       if (was !== (was = l.join())) desktop.say('riding', l);
       /* switched off, and the last one has left */
-      if (store.world.empty && !store.world.raf && !open) desktop.say('rest');
+      if (store.world.empty && !store.world.raf && !open) {
+        store.push(); // this page goes, so nothing may still wait to be written down
+        desktop.say('rest');
+      }
     }, 120);
   };
   desktop.on('desk', d => {
@@ -271,21 +291,32 @@ async function begin() {
       life.ride(moved);
       life.opened(fresh);
     }
+    store.world?.wake();
     if (open) frame();
   });
   desktop.on('idle', s => life?.idle(s));
-  desktop.on('music', on => life?.music(on));
+  desktop.on('music', on => {
+    playing = on;
+    life?.music(on);
+  });
   desktop.on('locked', on => (locked = on));
   desktop.on('own', o => {
     own = o;
     store.tell();
   });
+  desktop.on('time', x => {
+    time = x;
+    store.tell();
+  });
+  const focus = createFocus({ store, time: () => time, say, desktop });
+  desktop.on('news', focus.news);
   desktop.on('panel', show);
   desktop.on('home', () => store.goHome());
   desktop.on('out', on => store.set({ on }));
   window.pixelMascots = {
     store,
     desk,
+    focus,
     get life() {
       return life;
     },

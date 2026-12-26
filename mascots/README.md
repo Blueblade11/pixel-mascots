@@ -54,6 +54,8 @@ PIXEL_MASCOTS.pip = {
   fps: id => number,
   // intro and outro: getting a prop out and putting it away again
   // undo (optional): true when the intro looks right backwards. Whoever is interrupted while still getting it out puts it back that way
+  // hold (optional): id => [from, to, thrown] or nothing: from which to which frame of the part that repeats the thing is in his hand.
+  //   Until `from` he is still taking it out, from `to` on he puts it away. After `thrown` it is in the air and has to land first
 
   states,
   moves,
@@ -71,7 +73,7 @@ PIXEL_MASCOTS.pip = {
 };
 ```
 
-`draw` gets `cycles`, `dir`, `lx` and `ly` (where to look, -1 to 1, only for a pack with `gaze: { eyes: true }`), `gaze` (looking at the pointer, see below), `item` (what it holds), `from` and `mix` (the last drawing and how far to have moved on from it, for smooth changes), `flip` (true while the player shows the drawing mirrored, so mirror letters and they can be read), and whatever `dress` returned.
+`draw` gets `cycles`, `dir`, `lx` and `ly` (where to look, -1 to 1, only for a pack with `gaze: { eyes: true }`), `gaze` (looking at the pointer, see below), `item` (what it holds), `lying` (that thing is on the ground in front of him: the first frame after the `intro` shows it there, and he picks it up), `from` and `mix` (the last drawing and how far to have moved on from it, for smooth changes), `flip` (true while the player shows the drawing mirrored, so mirror letters and they can be read), and whatever `dress` returned.
 
 ### Looking at the pointer
 
@@ -168,6 +170,7 @@ PIXEL_MASCOTS.gus.sounds = {
 ```
 
 - `cues`: frames count from where the animation itself begins, without taking a prop out, so they are the ones in `art.js`. One that goes round and round is only heard the first time
+- `bag`: `{ first: { 5: 'rustle' }, last: { 8: 'rustle' } }`, what taking a thing out and putting it away sounds like, for every animation with an `intro` or `outro` of 12 frames or more. `first` counts from the start, `last` back from the end. `ends: { read: { first: { 40: 'page' } } }` is for one that differs, and `first: {}` there is silence
 - `make`: `k.chip(start, seconds, pitch, { w, duty, arp, vib, env, g })` is one voice. `w` is `'pulse'`, `'noise'`, `'metal'`, `k.TRI`, or a wave of your own from `k.table(fn)` or `k.throat(pitch, form)`. A pitch or `env` can be a line, `[[0, 300], [1, 500]]`. `k.tune(start, [[note, frames], ...])` plays a melody, and `k.mix(parts, { loud, echo })` puts it all together, as loud as everybody else
 - About 60 sounds are there for everybody, from `coin` and `thump` to `camera` and `thunder` (`SHARED` in `player/sound.js`)
 - Tunes for easter eggs are in `player/tunes.js`, all of them our own: no known melodies, not even a few notes. A tune stops when its animation ends

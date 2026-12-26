@@ -1,6 +1,8 @@
 /* Everything on one transparent layer over a page: the mascots, their helpers, the things they bring and the ball.
    It knows nothing about the page it is on, and nothing about any one mascot. */
 import { sharpen } from './animator.js';
+import { nap } from './nap.js';
+import { NEAR } from './gaze.js';
 import { density, el, now, unitOf } from './util.js';
 import { LUCKY, MAX_SNACKS, TOOLS, XP, bought, carriedAlong, levelCoins, levelOf, one, quietMode } from './rules.js';
 import { coinIcon } from './coin.js';
@@ -63,6 +65,8 @@ export class World {
     heard,
     avoid = () => [],
     mail = null,
+    naps = null,
+    glides = true,
   }) {
     Object.assign(this, {
       layer,
@@ -82,6 +86,9 @@ export class World {
       screens,
       heard,
       avoid,
+      naps, // while the page calls wake() for whatever moves on it: () => how many ms before a frame it has to be asked for one, else false
+      glides, // false: the host lets them glide from one place to the next by itself
+      stirred: now(),
       pets: [],
       parting: new Set(), // switched off, and on their way out
       littles: new Set(),
@@ -130,6 +137,9 @@ export class World {
         this.pointer = { x: e.clientX, y: e.clientY, down: e.buttons > 0, touch: e.pointerType === 'touch' };
         this.yield();
         this.tag.point(e.target);
+        const { x, y } = this.look;
+        if (this.tag.on || this.pets.some(p => Math.hypot(p.x - x, p.y - y) < NEAR * Math.max(1, this.unit) + p.high))
+          this.wake();
       },
       { passive: true },
     );
@@ -185,10 +195,25 @@ export class World {
     );
     const tick = t2 => {
       this.raf = requestAnimationFrame(tick);
-      this.step(t2);
-      if (this.empty && !this.parting.size) this.rest();
+      /* the first frame after a nap may say it began before the picture was due, and then nobody would change it */
+      this.step(this.dozed ? Math.max(t2, now()) : t2);
+      this.dozed = false;
+      if (this.empty && !this.parting.size) return this.rest();
+      const early = this.naps?.() ?? false,
+        ms = early === false ? 0 : nap(this, this.last);
+      if (!ms) return;
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      this.dozed = true;
+      /* a browser is only exact about short waits, so the last bit is one of its own */
+      const due = this.last + ms - early;
+      this.dozes = setTimeout(() => (this.dozes = setTimeout(this.wake, due - now())), due - now() - 25);
     };
-    this.wake = () => (this.raf ||= requestAnimationFrame(tick));
+    /* something moves, or is about to */
+    this.wake = () => {
+      clearTimeout(this.dozes);
+      if (!this.gone) this.raf ||= requestAnimationFrame(tick);
+    };
     this.apply(settings);
     this.wake();
   }
@@ -197,10 +222,16 @@ export class World {
     return this.settings.on === false;
   }
   rest() {
+    clearTimeout(this.dozes);
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.sounds.close();
     this.layer.classList.add('pxm-hidden');
+  }
+  /* How fast the fastest of them is on the screen, in pixels a second. A stroll doesn't count, however quick somebody's is */
+  get pace() {
+    const l = [...this.pets, ...this.parting].filter(p => p.air || p.player.id !== p.pack.moves.walk.id);
+    return Math.max(0, ...l.map(p => p.pace || 0)) * density();
   }
   /* asked every time, so a switch on the page works right away */
   get still() {
@@ -221,9 +252,7 @@ export class World {
         this.parting.add(p);
         p.leave();
         this.pets.splice(this.pets.indexOf(p), 1);
-        this.things.set.forEach(t => {
-          if (t.pet === p) this.things.lift(t, true);
-        });
+        for (const t of [...this.things.set, ...this.things.meals]) if (t.pet === p) this.things.lift(t, true);
       }
     for (const pack of this.packs)
       if (pets.includes(pack.id) && !this.pets.some(p => p.id === pack.id)) {
@@ -387,10 +416,15 @@ export class World {
     const off = q => (x === undefined ? 0 : Math.max(q.x0 - x, x - q.x1, 0));
     return l.filter(q => q.place === 'floor').reduce((a, q) => (!a || off(q) < off(a) ? q : a), undefined);
   }
-  /* how far down somebody can fall there: to the bottom of the lowest screen */
+  /* how far down somebody can fall there: to the bottom of the lowest screen, or to its taskbar */
   bottom(x) {
     const l = (this.screens?.() || []).filter(s => x >= s.x0 && x <= s.x1);
-    return l.length ? Math.max(...l.map(s => s.y1)) : this.layer.clientHeight;
+    return l.length ? Math.max(...l.map(s => s.work?.y1 ?? s.y1)) : this.layer.clientHeight;
+  }
+  /* How much of something at x whose feet are at y is behind the taskbar: whoever jumps down there, or comes up from there, is
+     never in front of it. A page has nothing like that, there the window itself is the end */
+  behind(x, y) {
+    return this.screens?.()?.length ? Math.max(0, y - this.bottom(x)) : 0;
   }
   /* The part of the layer you can see around this point: all of it, or the screen it is on with the ones that go on to its
      left and right at this height. `y0` and `y1` are those of the screen itself. Past every screen it is the nearest one */
@@ -415,10 +449,12 @@ export class World {
     if (all?.length) return all.some(q => x + side * 14 > q.x0 && x + side * 14 < q.x1 && s.y - 20 > q.y0 && s.y - 20 < q.y1);
     return s.place !== 'floor' && (side > 0 ? x < this.layer.clientWidth - 12 : x > 12);
   }
-  /* by which end somebody at x leaves, or comes back: the nearer one, unless something is in the way there */
+  /* By which end somebody at x leaves, or comes back: the nearer one, unless something is in the way there. From the taskbar they
+     walk out where the screens end and don't jump off it onto the next one, as long as there is such an end */
   nearer(s, x) {
     const side = x - s.x0 < s.x1 - x ? -1 : 1,
       [l, r] = s.shut || [];
+    if (s.place === 'floor' && !this.exits(s, side) && this.exits(s, -side)) return -side;
     return (side < 0 ? l && !r : r && !l) ? -side : side;
   }
   /* is that end the way out: neither an edge to jump off, nor is something in the way? */
@@ -562,7 +598,8 @@ export class World {
       { waiting: w, here, name } = this.state;
     if (w !== this.answered) this.answered = null;
     const due = !!w && !this.answered;
-    for (const q of this.pets) if (q.asking && (q !== p || !due || q.asking !== w)) q.hush();
+    /* but what has answers of its own is no chat's question */
+    for (const q of this.pets) if (q.asking && !q.bubble?.own && (q !== p || !due || q.asking !== w)) q.hush();
     if (due && p && !p.asking && !p.silent && !p.air && !p.scene)
       p.say(name && !here ? this.t('needsYouIn', { name }) : this.t('needsYou'), () => this.answer(), here ? 5000 : 0, w);
   }
@@ -843,7 +880,9 @@ export class World {
   dispose() {
     this.water?.end();
     this.sounds.close();
+    for (const t of [...this.things.meals]) this.things.lift(t);
     this.gone = true;
+    clearTimeout(this.dozes);
     cancelAnimationFrame(this.raf);
     for (const f of this.offs) f();
     for (const p of [...this.pets, ...this.parting]) p.remove();

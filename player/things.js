@@ -11,13 +11,17 @@ export class Things {
   constructor(world) {
     this.world = world;
     this.set = new Set();
-    this.meal = null;
+    this.meals = new Set(); // what they were given and haven't eaten yet
     this.coins = new Set();
+    this.taken = new Set();
     this.mail = null; // the parcel, see post.js. It is nobody's, so nobody plays with it or tidies it away
+    /* The same for what the host has them bring. Such a thing says itself what happens to it: `keeper` { open(t) a click,
+       toss(t) the other button, tip() what a click does }. It stays until the host takes it away */
+    this.kept = new Set();
   }
   /* everything that lies there */
   get all() {
-    return [...this.set, ...this.coins, this.meal, this.mail].filter(Boolean);
+    return [...this.set, ...this.coins, ...this.kept, ...this.meals, this.mail].filter(Boolean);
   }
   get size() {
     return this.set.size;
@@ -27,7 +31,7 @@ export class Things {
     const edge = 14 * this.world.unit;
     return clamp(x, s.x0 + edge, Math.max(s.x0 + edge, s.x1 - edge));
   }
-  /* puts something down beside a mascot; a meal can't be clicked, and there is only one */
+  /* puts something down beside a mascot; a meal can't be clicked, and stays until it is eaten */
   drop(
     pet,
     thing,
@@ -35,6 +39,7 @@ export class Things {
       x = pet.x + pet.dir * pet.lays,
       falls = false,
       meal = false,
+      flip = !!pet.flip, // the way round it was carried
       on = pet.key,
       alt = falls && !this.world.still ? 130 : 0,
     } = {},
@@ -42,9 +47,9 @@ export class Things {
     const w = this.world,
       dress = pet.player?.dress,
       pic = thing.pic || pet.pack.thing(thing.id, dress),
-      { mail } = thing;
+      { mail, keeper } = thing;
     if (mail) this.lift(this.mail);
-    else if (!meal) this.trim(Math.max(1, w.settings.things) - 1);
+    else if (!meal && !keeper) this.trim(Math.max(1, w.settings.things) - 1);
     const b = el(meal ? 'div' : 'button', 'pxm-thing', w.layer),
       c = el('canvas', 'pxm-art', b),
       t = {
@@ -62,24 +67,26 @@ export class Things {
         w: pic.w,
         h: pic.h,
       };
-    this.turn(t, !meal && pet.flip); // the way round it was carried
+    this.turn(t, flip);
+    t.even = pic.px.every((c, i) => (c || null) === (pic.px[i - 2 * (i % pic.w) + pic.w - 1] || null));
     paint(c, pic.w, pic.h, pic.px);
-    if (meal) {
-      this.lift(this.meal);
-      this.meal = t;
-    } else {
+    if (meal) this.meals.add(t);
+    else {
       b.ariaLabel = thing.name;
       b.onclick = () => {
         w.touched = now();
-        if (mail) w.post.open(t);
+        if (keeper) keeper.open(t);
+        else if (mail) w.post.open(t);
         else this.press(t);
       };
       b.oncontextmenu = e => {
         e.preventDefault();
-        if (mail) w.post.toss(t);
+        if (keeper) keeper.toss(t);
+        else if (mail) w.post.toss(t);
         else this.lift(t, true);
       };
-      if (mail) {
+      if (keeper) this.kept.add(t);
+      else if (mail) {
         this.mail = t;
         w.post.opens = null;
       } else this.set.add(t);
@@ -140,17 +147,25 @@ export class Things {
     t.v = -up;
     t.vx = vx;
   }
-  lift(t, fade) {
+  /* somebody has it now: it goes in the same picture in which they are drawn with it, so it is never gone in between */
+  take(t) {
+    if (!t.live) return;
+    this.taken.add(t.el);
+    this.meals.delete(t); // eaten, or given back by whoever holds it
+    this.lift(t, false, true);
+  }
+  lift(t, fade, taken) {
     if (!t?.live) return;
     t.live = false;
     this.set.delete(t);
     this.coins.delete(t);
-    if (this.meal === t) this.meal = null;
+    this.kept.delete(t);
+    if (this.meals.delete(t)) t.pet.giveBack(t.thing); // nobody gets to it any more
     if (this.mail === t) this.mail = null;
     if (fade && !this.world.still) {
       t.el.classList.add('pxm-fade');
       setTimeout(() => t.el.remove(), 300);
-    } else t.el.remove();
+    } else if (!taken) t.el.remove();
   }
   trim(n) {
     if (!n) this.lift(this.mail, true);
@@ -176,7 +191,7 @@ export class Things {
       t.el.style.opacity = t.drawn ? 0 : '';
       if (t.drawn && t.flip !== p.flip) this.turn(t, p.flip);
       const [x, y] = t.drawn ? holds(p) : mouth(p);
-      t.el.style.transform = `translate(${crisp(x - (t.w * k) / 2)}px,${crisp(y - k)}px)`;
+      t.el.style.transform = `translate(${crisp(x + (p.lag || 0) - (t.w * k) / 2)}px,${crisp(y - k)}px)`;
       return;
     }
     if (s && (w.settings.places.includes(s.place) || s.place !== t.place)) {
@@ -193,7 +208,7 @@ export class Things {
     if (!s) return;
     t.x = this.room(t.x, s);
     /* put down behind somebody, it stays behind him until he has gone. But the parcel is there to be seen */
-    if (t === this.mail && !t.by) t.el.style.zIndex = 3;
+    if ((t === this.mail || this.kept.has(t)) && !t.by) t.el.style.zIndex = 3;
     else if (
       t.el.style.zIndex &&
       !w.pets.some(p => !p.gone && p.key === t.surface && Math.abs(p.x - t.x) < p.half + (t.w * k) / 2)
@@ -222,6 +237,8 @@ export class Things {
     this.place(t);
   }
   step(dt) {
+    for (const el of this.taken) el.remove();
+    this.taken.clear();
     for (const t of this.coins) if (now() - t.born > 9000) this.pick(t);
     for (const t of this.all) {
       if (t.by && (t.by.dead || t.by.run !== t.held)) {
@@ -250,10 +267,11 @@ export class Things {
     }
   }
   clear() {
+    for (const el of this.taken) el.remove();
     this.trim(0);
-    this.lift(this.meal);
+    for (const t of [...this.meals]) this.lift(t);
     this.lift(this.mail);
-    for (const t of [...this.coins]) this.lift(t);
+    for (const t of [...this.coins, ...this.kept]) this.lift(t);
   }
 }
 
