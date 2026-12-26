@@ -30,6 +30,8 @@ export const TAKES = {
     seconds: 58,
     start: together('court'),
   },
+  /* the knight's own secret, close up: --width 450 --height 123 */
+  joust: { cast: ['gus'], wear: 'court', before: 1, seconds: 11, start: `film.pet('gus').secret('joust')` },
   band: { cast: LINE, seconds: 34, start: together('band') },
   /* only this one was made for the film. It has nothing behind it, to be laid over the others */
   title: { page: 'title.html', clear: true, cast: [], before: 0.1, seconds: 1.2, start: `document.body.className = 'go'` },

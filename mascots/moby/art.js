@@ -255,11 +255,8 @@ const HATS = {
 };
 /* the admiral's two-cornered hat, with an anchor and white feathers all along it */
 const COAT = ['#151b42', '#26306b', '#4a58a8'];
-const ANCHOR = (u, v) => v >= 0 && v < 7 && (v === 0 && !u || v === 1 && u < 3 || v > 1 && !u || v === 4 && u === 3 || v === 5 && (u === 3 || u === 2) || v === 6 && u < 3), ADMIRAL = { k: COAT[1], h: COAT[2], q: COAT[0], y: GOLD[1], o: GOLD[0], w: WHITE, v: '#c3cce6', r: REDS[1], n: '#23253a', m: '#4a4d6e' };
-const bicorne = plot(33, 18, (i, j) => { const x = i - 16, a = Math.abs(x) / 16, top = 1 + 11.6 * a ** 1.7, low = 13.4 + 3.6 * a ** 2; if (j > low || j < top) return 0; if (j < top + 1.4) return x < 0 ? 'y' : 'o'; if (j > low - 1.3) return x < 3 ? 'y' : 'o'; return ANCHOR(Math.abs(x), j - 4) ? 'y' : x < -8 ? 'h' : x > 7 ? 'q' : 'k'; });
-const peaked = plot(31, 18, (i, j) => { const x = i - 15, a = Math.abs(x); if ((x / 5) ** 2 + ((j - 7) / 5) ** 2 <= 1) return ANCHOR(a, j - 4) ? 'y' : 'k'; if (j < 9) return ((x / 15) ** 2 + ((j - 6) / 6.2) ** 2 <= 1) ? (x > 8 || j === 8 && x > 2 ? 'v' : 'w') : 0; if (j < 13 && a <= 13) return j === 9 || j === 12 ? (x < 4 ? 'y' : 'o') : x > 7 ? 'q' : x < -8 ? 'h' : 'k'; const e = 16.6 - (a / 12) ** 2 * 3; return a <= 12 && j <= e && j > 11 ? (j > e - 1 ? 'q' : x < -2 && j === 13 ? 'm' : 'n') : 0; });
-const plumed = plot(33, 26, (i, j0) => { const j = j0 - 8, x = i - 16, a = Math.abs(x) / 16; { const t = (13 - j0) / 13, c = 23 + 5 * Math.sin(t * 3), r = 1.4 + 2.6 * Math.sin(Math.PI * clamp(t * .9)); if (t >= 0 && t < 1 && Math.abs(i - c) < r) return i - c > r * .3 ? 'v' : 'w'; } const top = 1 + 11.6 * a ** 1.7, low = 13.4 + 3.6 * a ** 2; if (j > low || j < top - 1.6) return 0; if (j < top) return x > 6 ? 'v' : 'w'; if (j < top + 1.2) return x < 0 ? 'y' : 'o'; if (j > low - 1.3) return x < 3 ? 'y' : 'o'; const q = (i - 23) ** 2 + (j - 8) ** 2; if (q < 6) return q < 1 ? 'y' : q < 3 ? 'w' : 'r'; return ANCHOR(Math.abs(x), j - 4) ? 'y' : x < -8 ? 'h' : x > 7 ? 'q' : 'k'; });
-const MV = () => globalThis.MV || 1; Object.defineProperty(HATS, 'court', { enumerable: true, get: () => [[bicorne, ADMIRAL, 13, 4], [peaked, ADMIRAL, 12, 6], [plumed, ADMIRAL, 13, 4]][MV() - 1] });
+const ANCHOR = ['....#....', '...#.#...', '....#....', '..#####..', '....#....', '#...#...#', '##..#..##', '.###.###.', '...###...'];
+HATS.court = [plot(33, 22, (i, j) => { const x = i - 16, a = Math.abs(x) / 16, top = 4.4 + 11.8 * a ** 1.7, low = 17.4 + 3.6 * a ** 2, wisp = top - 2.6 - 1.2 * Math.abs(Math.sin(x * .62)); if (j > low || j < wisp) return 0; if (j < top) return j > top - 1.2 || x > 8 ? 'v' : 'w'; if (j < top + 1.8) return x < 0 ? 'y' : 'o'; if (j > low - 1.2) return x < 3 ? 'y' : 'o'; return ANCHOR[j - 7]?.[x + 4] === '#' ? 'y' : x < -7 && j < top + 4 ? 'h' : x > 7 ? 'q' : 'k'; }), { k: COAT[1], h: COAT[2], q: COAT[0], y: GOLD[1], o: GOLD[0], w: WHITE, v: '#c3cce6' }, 13, 4];
 function water(d, f, x, y, k, o = {}) {                   // a fountain from (x, y), k 1 is 22 pixels high
   const h = Math.round(22 * k); if (h < 2) return; const w = o.w || 1.5, top = y - h, dark = '#4aa8f0', mid = '#8fd6ff';
   still(() => {
@@ -351,7 +348,7 @@ function figure(d, P, o = {}) {
   inAll(P, () => {
     const e = (P.eye || 'calm');
     if (on.includes('cupid')) wing(d, P, f, 1);
-    const far = fin(d, P, 22.6, 48, 18 + P.n2x, 54.4 + P.n2y, on.includes('court') ? [mix(CLOTH()[0], INK, .3), CLOTH()[0]] : FAR, 5.6); if (on.includes('court')) sleeve(d, P, far, [22.6, 48, 18 + P.n2x, 54.4 + P.n2y], [mix(CLOTH()[0], INK, .3), CLOTH()[0]], FAR);
+    const far = fin(d, P, 22.6, 48, 18 + P.n2x, 54.4 + P.n2y, on.includes('court') ? [mix(COAT[0], INK, .3), COAT[0]] : FAR, 5.6); if (on.includes('court')) sleeve(d, P, far, [22.6, 48, 18 + P.n2x, 54.4 + P.n2y], [mix(COAT[0], INK, .3), COAT[0]], FAR);
     /* the tail and its two halves */
     const tail = l => curve(l, [B(P, 47, 45), swing(P, 58, 50.5), swing(P, 65, 46), swing(P, 66, 34)], 17 * (1 - P.sq * .6), 4.6);
     const fq = (x, y) => { const c = (P.tail + P.fluke) * DEG, a = Math.cos(c), s = Math.sin(c), [u, v] = swing(P, 66, 34); return [u + x * a - y * s, v + x * s + y * a]; }, q = fq;
@@ -395,7 +392,7 @@ function figure(d, P, o = {}) {
       for (const [x, y, c] of [[50, 43, '#e8465a'], [54.4, 47.4, '#46b06a']]) { const [u, v] = B(P, x, y); only(d, s, l => { ell(l, u, v, 1.7, 1.7, c); rect(l, u - 1, v - 1, 1, 1, WHITE); }); }
     }
     /* the royal court (the thank-you for a tip): its admiral. The coat is open at his face and goes round him when he turns */
-    if (on.includes('court')) admiral(d, P, s, recolour, only, l => { fl(l); poly(l, [swing(P, 57, 62), swing(P, 84, 62), swing(P, 84, 12), swing(P, 57, 12)]); });
+    if (on.includes('court')) admiral(d, P, s, only, l => { fl(l); poly(l, [...HEM.map(([x, y]) => swing(P, x, y)), swing(P, 84, 62), swing(P, 84, 12)]); }, c => SKIN[Math.max(0, SKIN.indexOf(c) - 1)] || c);
     if (on.includes('bones')) skeleton(d, P, s, fq);
     if (on.includes('meadow')) recolour(l => { top(x => 32 + (x > 44 ? (x - 44) * .75 : 0), 2.6, 4)(l); }, ['#23804a', '#4cc46b', '#a5ee9a'], l => poly(l, [[57.4, -30], [95, -30], [95, 70], [57.4, 70]].map(([x, y]) => B(P, x, y))), onTail);
     if (hat === 'island') for (const [k, c] of [[33.4, ['#c99a4a', '#f6d88c', '#fff0bd']], [34.8, ['#7fd0f0', '#d4f6ff', WHITE]]]) recolour(top(x => k + (x > 42 ? (x - 42) * .4 : 0), 1.5, 9), c, l => poly(l, [[50, -30], [90, -30], [90, 60], [50, 60]].map(([x, y]) => B(P, x, y))), onTail);
@@ -456,24 +453,27 @@ function figure(d, P, o = {}) {
     for (const k of on) if (LENT[k]) { const p = LENT[k]; hung(d, ...rest(swing(P, 63, 42.6), p.w / 2, p.h - p.y), p); }
     if (down) under.forEach((c, i) => { d[(FLOOR + OY + 1) * W + i] = c; });   // nothing on his tail goes through the floor
     o.onHim?.(d, P);
-    { const q = 9 * (1 - clamp(P.face)), near = fin(d, P, 43 + 4 * (1 - clamp(P.face / .42)), 48.6, 52.4 + 3 * (1 - clamp(P.face / .42)) + P.n1x, 54.4 + P.n1y, on.includes('court') ? SLEEVE() : SKIN, 7); if (on.includes('court')) sleeve(d, P, near, [43 + 4 * (1 - clamp(P.face / .42)), 48.6, 52.4 + 3 * (1 - clamp(P.face / .42)) + P.n1x, 54.4 + P.n1y], SLEEVE(), SKIN), epaulette(d, ...B(P, 44.4 + 4 * (1 - clamp(P.face / .42)), 46)), epaulette(d, ...B(P, 22.4, 46), clamp(1.1 - P.face)); if (on.includes('bones')) paw(d, P); if (on.includes('ginger')) { const k = 1 - clamp(P.face / .42), [a, b] = B(P, 43 + 4 * k, 48.6), x = 52.4 - 43 + 3 * k - 4 * k + P.n1x, y = 5.8 + P.n1y, e = onFloor(P) ? Math.min(b + y, 54) : b + y; for (const q of [.5, .72]) { const u = lerp(a, a + x, q), v = lerp(b, e, q), n = Math.hypot(x, e - b) || 1, p = -(e - b) / n * 2, w = x / n * 2; line(d, u - p, v - w, u + p, v + w, WHITE, 1); } } };
+    { const q = 9 * (1 - clamp(P.face)), near = fin(d, P, 43 + 4 * (1 - clamp(P.face / .42)), 48.6, 52.4 + 3 * (1 - clamp(P.face / .42)) + P.n1x, 54.4 + P.n1y, on.includes('court') ? SLEEVE : SKIN, 7); if (on.includes('court')) sleeve(d, P, near, [43 + 4 * (1 - clamp(P.face / .42)), 48.6, 52.4 + 3 * (1 - clamp(P.face / .42)) + P.n1x, 54.4 + P.n1y], SLEEVE, SKIN), epaulette(d, ...B(P, 44.4 + 4 * (1 - clamp(P.face / .42)), 46)), epaulette(d, ...B(P, 22.4, 46), clamp(1.1 - P.face)); if (on.includes('bones')) paw(d, P); if (on.includes('ginger')) { const k = 1 - clamp(P.face / .42), [a, b] = B(P, 43 + 4 * k, 48.6), x = 52.4 - 43 + 3 * k - 4 * k + P.n1x, y = 5.8 + P.n1y, e = onFloor(P) ? Math.min(b + y, 54) : b + y; for (const q of [.5, .72]) { const u = lerp(a, a + x, q), v = lerp(b, e, q), n = Math.hypot(x, e - b) || 1, p = -(e - b) / n * 2, w = x / n * 2; line(d, u - p, v - w, u + p, v + w, WHITE, 1); } } };
     o.over?.(d, P);
   });
   for (let i = 0; i < d.length; i++) if (d[i] === INK && !theirs.has(i)) d[i] = NAVY;     // softer lines than plain ink
 }
 /* His coat. He has no neck, so it goes round him under his face: a collar all the way round, open over his white belly, and the
    shoulders are where his fins come out */
-const COLLAR = a => 45.4 - 5.4 * clamp((Math.abs(a) - 34) / 50), OPEN = y => lerp(30, 13, clamp((y - 45) / 11)), GALA = ['#aab6d6', '#eef1fb', WHITE], CLOTH = () => MV() === 3 ? GALA : COAT, SLEEVE = () => MV() === 3 ? GALA : [COAT[1], COAT[2], mix(COAT[2], WHITE, .35)];
-const admiral = (d, P, s, recolour, only, off) => {
-  const v = MV(), C = CLOTH(), shut = v > 1, F = P.face * 62, R = (a, y) => turned(P, clamp(a, F - 88, F + 88), y, 19.4).slice(0, 2), away = 1 - clamp((-P.face - .4) / .3), dip = shut ? 4.4 * away : 0;
-  const rim = dy => { const l = []; for (let a = F - 88; a <= F + 88; a += 8) l.push(R(a, COLLAR(a) + dy + (Math.abs(a) < 34 ? dip * Math.cos(a / 34 * Math.PI / 2) : 0))); return l; };
-  const cloth = dy => l => { poly(l, [...rim(dy), B(P, 62, 40 + dy), B(P, 62, 60), B(P, 10, 60), B(P, 10, 46 + dy)]); if (!shut && away > .5) poly(l, [...[40, 45, 49, 53, 57].map(y => R(-OPEN(y), y)), ...[57, 53, 49, 45, 40].map(y => R(OPEN(y), y))], null); };
+const HEM = [[54, 12], [54, 36], [57.6, 39], [61, 42.6], [62.6, 46.4], [62.2, 50], [59.6, 53.6], [55.6, 57], [54, 62]];
+const COLLAR = a => 45.4 - 5.4 * clamp((Math.abs(a) - 34) / 50), OPEN = y => lerp(30, 13, clamp((y - 45) / 11)), SLEEVE = [COAT[1], COAT[2], mix(COAT[2], WHITE, .35)];
+const admiral = (d, P, s, only, off, SHADE) => {
+  const F = P.face * 62, R = (a, y) => turned(P, clamp(a, F - 88, F + 88), y, 19.4).slice(0, 2), away = 1 - clamp((-P.face - .4) / .3);
+  const rim = dy => { const l = []; for (let a = F - 88; a <= F + 88; a += 8) l.push(R(a, COLLAR(a) + dy)); return l; };
+  const cloth = dy => l => { poly(l, [...rim(dy), B(P, 62, 40 + dy), B(P, 62, 60), B(P, 10, 60), B(P, 10, 46 + dy)]); if (away > .5) poly(l, [...[40, 45, 49, 53, 57].map(y => R(-OPEN(y), y)), ...[57, 53, 49, 45, 40].map(y => R(OPEN(y), y))], null); };
   const all = layer(), low = layer(), no = layer(); cloth(0)(all); cloth(3)(low); off(no);
   /* over the skin and over the white of his belly */
-  for (let i = 0; i < d.length; i++) if (all[i] && s[i] && s[i] !== INK && !no[i]) d[i] = !all[i - W] ? GOLD[1] : !low[i] ? C[2] : !s[i + 1] || !s[i + W] || !s[i + 2 * W] || s[i + 1] === INK || s[i + W] === INK ? C[0] : C[1];
-  if (!shut && away > .5) for (const m of [1, -1]) if (Math.cos((m * 24 - F) * DEG) > .06) only(d, s, l => { const p = [46, 49, 52, 56].map(y => R(m * OPEN(y), y)); for (let i = 1; i < p.length; i++) line(l, ...p[i - 1], ...p[i], GOLD[1], 1); });
-  if (v === 3) for (let i = 0; i < d.length; i++) if (all[i] && s[i] && s[i] !== INK && !no[i] && all[i - W]) { /* the sash */ const [x, y] = [i % W - OX, (i / W | 0) - OY], t = (x - R(4, 51)[0]) + (y - 51) * 1.5; if (t > -3.6 && t < 3.8 && away > .5) d[i] = t < -2 ? REDS[2] : t > 2.2 ? REDS[0] : REDS[1]; }
-  for (const m of v === 3 ? [] : [1, -1]) for (const y of [51, 54.6]) { const a = m * (shut ? 13 : OPEN(y) + 13), z = Math.cos((a - F) * DEG), [x, q] = R(a, y); if (z > .3) only(d, s, l => rect(l, Math.round(x) - 1, Math.round(q) - 1, 2, 2, GOLD[2])); }
+  for (let i = 0; i < d.length; i++) if (all[i] && s[i] && s[i] !== INK && !no[i]) d[i] = !all[i - W] ? GOLD[1] : !low[i] ? COAT[2] : !s[i + 1] || !s[i + W] || !s[i + 2 * W] || s[i + 1] === INK || s[i + W] === INK ? COAT[0] : COAT[1];
+  /* it ends in a hem of gold braid that goes round the root of his tail, and throws a little shadow on it */
+  const end = (i, n) => [n, -n, n * W, -n * W].some(k => no[i + k] && s[i + k] && s[i + k] !== INK), worn = i => all[i] && s[i] && s[i] !== INK && !no[i], him = d.slice();
+  for (let i = 0; i < d.length; i++) if (worn(i)) d[i] = end(i, 1) ? COAT[0] : end(i, 2) ? GOLD[0] : end(i, 3) ? GOLD[1] : d[i]; else if (no[i] && s[i] && s[i] !== INK && [1, -1, 2, -2, W, -W].some(k => worn(i + k))) d[i] = SHADE(him[i]);
+  if (away > .5) for (const m of [1, -1]) if (Math.cos((m * 24 - F) * DEG) > .06) only(d, s, l => { const p = [46, 49, 52, 56].map(y => R(m * OPEN(y), y)); for (let i = 1; i < p.length; i++) line(l, ...p[i - 1], ...p[i], GOLD[1], 1); });
+  for (const m of [1, -1]) for (const y of [51, 54.6]) { const a = m * (OPEN(y) + 13), z = Math.cos((a - F) * DEG), [x, q] = R(a, y); if (z > .3) only(d, s, l => rect(l, Math.round(x) - 1, Math.round(q) - 1, 2, 2, GOLD[2])); }
 };
 /* a gold shoulder piece, right on top of where a fin comes out */
 const epaulette = (d, x, y, k = 1) => { if (k < .3) return; x = Math.round(x); y = Math.round(y); const w = Math.round(4 * k); part(d, l => { rect(l, x - w, y, 2 * w + 1, 3); rect(l, x - w + 1, y - 1, 2 * w - 1, 1); }, [GOLD[1], GOLD[1], GOLD[2]], { tidy: false }); for (let i = -w; i <= w; i++) rect(d, x + i, y + 1, 1, 2, (i + w) % 2 ? GOLD[0] : GOLD[2]); };
