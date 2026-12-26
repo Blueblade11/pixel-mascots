@@ -54,7 +54,7 @@ test('after a tip everybody who lives here wears his royal costume, once and for
     assert.equal(store.wears(p) === best.id, ['gus', 'bruno'].includes(p.id), p.id);
   }
   assert.ok(crewOf(packs, store.tipped).every((x, i) => x.looks[0] === packs[i].wear.find(w => w.reward === 'tip').id));
-  store.wear('gus', 'crown');
+  store.wear('gus', 'plain');
   assert.equal(store.thank(), false, 'a second press changes nothing');
-  assert.equal(store.wears(packs.find(p => p.id === 'gus')), 'crown');
+  assert.equal(store.wears(packs.find(p => p.id === 'gus')), 'plain');
 });
