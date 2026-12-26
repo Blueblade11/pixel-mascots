@@ -30,6 +30,8 @@ export const TAKES = {
     seconds: 58,
     start: together('court'),
   },
+  /* the knight and the dragon who thinks he is a dog */
+  dragon: { cast: ['moby', 'cobble', 'bruno', 'gus'], at: { moby: 0.08, cobble: 0.2, bruno: 0.3, gus: 0.42 }, wear: 'court', before: 1, seconds: 72, start: together('dragon') },
   /* the knight's own secret, close up: --width 450 --height 123 */
   joust: { cast: ['gus'], wear: 'court', before: 1, seconds: 11, start: `film.pet('gus').secret('joust')` },
   /* everybody else's, the same way */

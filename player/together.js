@@ -14,6 +14,7 @@ import { PESKY } from './pesky.js';
 import { MISCHIEF } from './mischief.js';
 import { HOUSECALLS } from './neighbours.js';
 import { COURT } from './court.js';
+import { DRAGON } from './court-dragon.js';
 import { TWISTS } from './twists.js';
 
 const COLOURS = ['#ff5f6d', '#ffd45e', '#5fd0c0', '#c39bff', '#7fd46a', '#6cc4ec'];
@@ -309,7 +310,7 @@ export const GROUP = {
 };
 
 /* everything somebody has in mind with somebody else */
-const SCENES = { ...PRANKS, ...PLAYS, ...PESKY, ...MISCHIEF, ...HOUSECALLS, ...COURT };
+const SCENES = { ...PRANKS, ...PLAYS, ...PESKY, ...MISCHIEF, ...HOUSECALLS, ...COURT, ...DRAGON };
 /* who a scene of a custom mascot can be with; anything else is the id of a mascot */
 const KIND = {
   anyone: () => true,
@@ -487,6 +488,7 @@ export class Together {
       ...['behind', 'shove'].map(id => [id, sour ? 6 : 2]),
       ['ice', 3],
       ['court', 8],
+      ['dragon', 5],
       ['carol', isChristmas(new Date()) && this.world.settings.season ? 9 : 0],
       ...[...this.brought].map(([id, x]) => [id, x.lead(lead) ? x.often * 2 : 0]),
     ].filter(([id, k]) => k > 0 && can(id));

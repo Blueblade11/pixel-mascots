@@ -265,6 +265,10 @@ export const SHARED = {
   bleeps: () => mix([tune(0, [[72, 4], [79, 4], [76, 4], [84, 8]], { duty: 0.5 })], { loud: 0.45 }), // prettier-ignore
   lose: () => mix([tune(0, [[71, 7], [67, 7], [64, 7], [59, 20]], { duty: 0.5 })], { loud: 0.55 }), // prettier-ignore
   aww: () => mix([tune(0, [[62, 14], [61, 14], [60, 14]], { duty: 0.25, vib: [5, 0.2] }), chip(0.7, 0.7, [[0, note(59)], [1, note(56)]], { duty: 0.25, vib: [7, 0.8], env: DOWN })], { loud: 0.55 }), // prettier-ignore
+  /* a very large dog, and what comes out when it wanted to roar */
+  woof: () => mix([0, 0.2].flatMap(t => [chip(t, 0.13, [[0, 190], [0.25, 340], [1, 120]], { duty: 0.25, arp: [1, 1.06], env: DOWN }), chip(t, 0.09, [[0, 1500], [1, 600]], { w: 'noise', env: FADE, g: 0.6 })]), { loud: 0.65 }), // prettier-ignore
+  yip: () => mix([chip(0, 0.11, [[0, 620], [0.4, 1500], [1, 900]], { duty: 0.5, env: DOWN }), chip(0.1, 0.12, [[0, 900], [0.3, 1250], [1, 700]], { duty: 0.25, env: DOWN, g: 0.5 })], { loud: 0.55 }), // prettier-ignore
+  pant: () => mix([0, 0.17, 0.34].map((t, i) => chip(t, 0.12, i % 2 ? [[0, 1500], [1, 900]] : [[0, 1100], [1, 2100]], { w: 'noise', env: SWELL })), { loud: 0.28 }), // prettier-ignore
   slurp: () => mix([chip(0, 0.4, [[0, 900], [0.8, 3800], [1, 5200]], { w: 'noise', arp: [1, 0.6], env: SWELL })], { loud: 0.45 }), // prettier-ignore
   scrape: () => mix([chip(0, 0.4, [[0, 900], [0.5, 1500], [1, 800]], { w: 'metal', arp: [1, 0.8], env: SWELL })], { loud: 0.4 }), // prettier-ignore
   buzz: () => mix([chip(0, 0.45, [[0, 190], [0.5, 230], [1, 175]], { duty: 0.125, vib: [22, 0.7], env: SWELL })], { loud: 0.4 }), // prettier-ignore

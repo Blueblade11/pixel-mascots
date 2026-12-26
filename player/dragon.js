@@ -1,0 +1,607 @@
+/* The dragon who thinks he is a dog. He belongs to nobody and only comes by for a scene, see court-dragon.js.
+   He looks to the left, y counts down, and his feet are on FLOOR. draw(P) gives a picture of him:
+     sit      1 sits, 0 stands on all four, in between he is on the way
+     run      how far through a leap he is, 0 to 1; leave it out and he stands still
+     bow      0 to 1: chest on the ground and tail in the air, he wants to play
+     fly      legs up, belly free
+     wag      -1 to 1, where the tail is
+     wing     0 folded, 1 up; below 0 on the way down
+     hx, hy   where the head has gone, nod how far the snout points up, in radians
+     tongue   '' in, 'out' hangs down, 'side' flies behind, 'lick' far out
+     eyes     'look' with lx and ly, 'happy', 'wide', 'shut'
+     hold     what he has in his mouth: 'lance' or 'log' */
+import { clamp } from './rules.js';
+import { crisp, ease, hill, lerp, now } from './util.js';
+import { paint } from './animator.js';
+
+export const W = 184,
+  H = 118,
+  FLOOR = 106,
+  MIDDLE = 92; // where he stands, from the left of his picture
+const LEFT = 16,
+  TOP = FLOOR - 82; // the numbers below are from an older, smaller sheet
+
+const INK = '#1a1424',
+  WHITE = '#ffffff',
+  SKIN = ['#5a3f9e', '#8563d6', '#b79cf5'],
+  BELLY = ['#d9a0b8', '#ffd0dc', '#fff0f3'],
+  FIN = ['#1f8f96', '#38c4c0', '#8cebdf'],
+  FAR = ['#176a72', '#1f8f96', '#38c4c0'],
+  NOSE = ['#2a1f45', '#3d2f63', '#7f6cb5'],
+  HORN = ['#bf9a6b', '#f0dcae', '#fffbe8'],
+  TONGUE = ['#c9446a', '#ff7f9c', '#ffb3c1'],
+  TOOTH = ['#c9c6da', WHITE, WHITE],
+  MOUTH = ['#5e1a30', '#7e2439', '#7e2439'],
+  EYE = ['#cfd0e6', WHITE, WHITE];
+const POLE = ['#cbbfa8', '#f7efe0', WHITE],
+  STEEL = ['#8d96b5', '#cfd6e8', WHITE],
+  GOLD = ['#a8661a', '#f2b632', '#ffe48a'],
+  RED = '#d62f3f';
+
+/* ---- a small set of brushes. A shape is a list of rows, so nothing looks at more than it covers ---- */
+const smooth = (p, closed, n) => {
+  const out = [],
+    L = p.length,
+    at = i => (closed ? p[(i + L) % L] : p[clamp(i, 0, L - 1)]);
+  for (let i = 0; i < (closed ? L : L - 1); i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    for (let s = 0; s < n; s++) {
+      const t = s / n;
+      out.push(
+        b.map(
+          (_, k) =>
+            0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3),
+        ),
+      );
+    }
+  }
+  if (!closed) out.push(p[L - 1]);
+  return out;
+};
+class Sheet {
+  constructor(w, h) {
+    this.w = w;
+    this.h = h;
+    this.px = Array(w * h).fill(null);
+    this.to = p => p;
+  }
+  shape() {
+    return { on: new Uint8Array(this.w * this.h), x0: this.w, y0: this.h, x1: -1, y1: -1 };
+  }
+  mark(m, x, y) {
+    if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
+    m.on[y * this.w + x] = 1;
+    if (x < m.x0) m.x0 = x;
+    if (x > m.x1) m.x1 = x;
+    if (y < m.y0) m.y0 = y;
+    if (y > m.y1) m.y1 = y;
+  }
+  poly(points, m = this.shape()) {
+    const p = points.map(this.to),
+      ys = p.map(q => q[1]);
+    for (let y = Math.max(0, Math.floor(Math.min(...ys))); y < Math.min(this.h, Math.max(...ys) + 1); y++) {
+      const c = y + 0.5,
+        cuts = [];
+      for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+        const [a, b] = p[i],
+          [e, g] = p[j];
+        if (b > c !== g > c) cuts.push(a + ((c - b) / (g - b)) * (e - a));
+      }
+      cuts.sort((a, b) => a - b);
+      for (let i = 0; i + 1 < cuts.length; i += 2) for (let x = Math.ceil(cuts[i] - 0.5); x < cuts[i + 1] - 0.5; x++) this.mark(m, x, y);
+    }
+    return m;
+  }
+  blob(p, m) {
+    return this.poly(smooth(p, true, 10), m);
+  }
+  oval(x, y, a, b = a, turn = 0, m) {
+    const c = Math.cos(turn),
+      s = Math.sin(turn);
+    return this.poly(
+      Array.from({ length: 32 }, (_, i) => {
+        const q = (i / 16) * Math.PI,
+          u = a * Math.cos(q),
+          v = b * Math.sin(q);
+        return [x + u * c - v * s, y + u * s + v * c];
+      }),
+      m,
+    );
+  }
+  /* a line as thick as the third number of each point says */
+  tube(p, m = this.shape()) {
+    for (const q of smooth(p, false, 12)) {
+      const [x, y] = this.to(q),
+        r = q[2];
+      for (let v = Math.floor(y - r); v <= y + r; v++)
+        for (let u = Math.floor(x - r); u <= x + r; u++) if ((u + 0.5 - x) ** 2 + (v + 0.5 - y) ** 2 <= r * r) this.mark(m, u, v);
+    }
+    return m;
+  }
+  /* one part of him: flat, with light along the top left, shade along the bottom right and a dark line round it */
+  part(m, [low, mid, high], { deep = 1, flat = false } = {}) {
+    const { w, h, px } = this,
+      at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && m.on[y * w + x];
+    for (let y = Math.max(0, m.y0 - 1); y <= Math.min(h - 1, m.y1 + 1); y++)
+      for (let x = Math.max(0, m.x0 - 1); x <= Math.min(w - 1, m.x1 + 1); x++) {
+        const i = y * w + x;
+        if (!m.on[i]) {
+          if (at(x + 1, y) || at(x - 1, y) || at(x, y + 1) || at(x, y - 1)) px[i] = INK;
+          continue;
+        }
+        let shade = false;
+        for (let k = 1; k <= deep; k++) shade ||= !at(x + k, y + k) || !at(x, y + k);
+        px[i] = flat ? mid : shade ? low : !at(x - 1, y - 1) && (!at(x, y - 1) || !at(x - 1, y)) ? high : mid;
+      }
+    return m;
+  }
+  dot(x, y, c) {
+    x = Math.round(x);
+    y = Math.round(y);
+    if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.px[y * this.w + x] = c;
+  }
+  box(x, y, w, h, c) {
+    const [a, b] = this.to([x, y]);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) this.dot(Math.round(a) + i, Math.round(b) + j, c);
+  }
+  /* only: just on top of these colours */
+  line(p, c, only) {
+    for (let k = 0; k + 1 < p.length; k++) {
+      const [a, b] = this.to(p[k]),
+        [e, g] = this.to(p[k + 1]),
+        n = Math.max(1, Math.ceil(Math.max(Math.abs(a - e), Math.abs(b - g))));
+      for (let i = 0; i <= n; i++) {
+        const x = Math.round(a + ((e - a) * i) / n),
+          y = Math.round(b + ((g - b) * i) / n);
+        if (!only || only.includes(this.px[y * this.w + x])) this.dot(x, y, c);
+      }
+    }
+  }
+  curve(p, c, only) {
+    this.line(smooth(p, false, 8), c, only);
+  }
+  /* these colours become that one, inside a shape: a shadow, or two parts that are one */
+  swap(m, from, to) {
+    for (let y = m.y0; y <= m.y1; y++)
+      for (let x = m.x0; x <= m.x1; x++) {
+        const i = y * this.w + x;
+        if (m.on[i] && from.includes(this.px[i])) this.px[i] = to;
+      }
+  }
+  join(x, y, r) {
+    this.swap(this.oval(x, y, r), [INK], SKIN[1]);
+  }
+  foot(x, y, w, h) {
+    this.part(this.blob([[x - w, y], [x - w + 0.5, y - h * 0.7], [x - w * 0.2, y - h], [x + w * 0.7, y - h * 0.8], [x + w, y]]), SKIN); // prettier-ignore
+    for (let i = 0; i < 3; i++) this.box(x - w + 1 + i * Math.round(w * 0.62), y - 2, 1, 2, WHITE);
+  }
+  spike(x, y, a, w, h) {
+    const c = Math.cos(a),
+      s = Math.sin(a);
+    this.part(this.poly([[-1, w / 2], [h, 0], [-1, -w / 2]].map(([u, v]) => [x + u * c - v * s, y + u * s + v * c])), FIN); // prettier-ignore
+  }
+}
+
+const mix = (a, b, t) => a.map((p, i) => p.map((v, k) => v + (b[i][k] - v) * t));
+/* root at the shoulder, elbow, wrist, three fingers, and where the skin meets the back again */
+const FOLDED = [[76, 51], [83, 43], [91, 36], [111, 41], [111, 51], [103, 59], [88, 61]], // prettier-ignore
+  RAISED = [[76, 51], [82, 38], [92, 25], [115, 13], [120, 28], [112, 43], [89, 58]], // prettier-ignore
+  LOWERED = [[76, 51], [87, 48], [98, 50], [120, 62], [112, 69], [102, 70], [90, 60]]; // prettier-ignore
+const wing = (s, q, c, arm) => {
+  const [root, elbow, wrist, ...rest] = q,
+    end = rest.pop(),
+    out = [root, elbow, wrist];
+  rest.forEach((t, i) => {
+    const n = rest[i + 1] || end,
+      m = [0, 1].map(k => ((t[k] + n[k]) / 2) * 0.7 + wrist[k] * 0.3);
+    for (let j = 0; j < 7; j++) {
+      const v = j / 7;
+      out.push([0, 1].map(k => (1 - v) ** 2 * t[k] + 2 * v * (1 - v) * m[k] + v * v * n[k]));
+    }
+  });
+  s.part(s.poly([...out, end]), c);
+  for (const t of rest.slice(1)) s.line([wrist, [0, 1].map(k => t[k] + (wrist[k] - t[k]) * 0.08)], c[0], c);
+  s.part(s.tube([[...root, arm ? 3.4 : 2], [...elbow, arm ? 2.5 : 2], [...wrist, arm ? 1.9 : 1.6]]), arm || c); // prettier-ignore
+  if (arm) s.part(s.tube([[...wrist, 1.2], [(wrist[0] + rest[0][0]) / 2, (wrist[1] + rest[0][1]) / 2 - 0.3, 1], [rest[0][0] - 2, rest[0][1], 0.7]]), arm); // prettier-ignore
+};
+/* Gus's lance, as long as in his beak. (x, y) is its grip, a how far the tip points up, in radians, and it points to the left */
+export const lanceOn = (s, x, y, a = 0) => {
+  const c = Math.cos(a),
+    z = Math.sin(a),
+    at = (i, side = 0) => [x - (i - 4) * c - side * z, y - (i - 4) * z + side * c];
+  s.part(s.poly([at(0, -1.5), at(20, -1.5), at(20, 1.5), at(0, 1.5)]), POLE);
+  for (let i = 0; i < 20; i += 8) s.swap(s.poly([at(i, -1.5), at(i + 4, -1.5), at(i + 4, 1.5), at(i, 1.5)]), POLE, RED);
+  s.part(s.poly([at(20, 2.9), at(26.5), at(20, -2.9)]), STEEL);
+  s.part(s.oval(...at(7), 2.6), GOLD);
+};
+/* a whole tree trunk, which is what he thinks a stick is. (x, y) is its middle */
+const BARK = ['#5a3a22', '#8a5a34', '#b98350'],
+  LEAF = ['#2f7a3c', '#55b04a', '#a6e07a'];
+export const LOG = 104;
+const logOn = (s, x, y) => {
+  const h = LOG / 2 - 3;
+  s.part(s.tube([[x + 18, y - 3, 2.6], [x + 22, y - 11, 2], [x + 28, y - 15, 1.4]]), BARK); // prettier-ignore
+  s.part(s.blob([[x + 26, y - 15], [x + 28, y - 22], [x + 35, y - 23], [x + 33, y - 16]]), LEAF); // prettier-ignore
+  s.part(s.blob([[x + 28, y - 13], [x + 35, y - 15], [x + 40, y - 10], [x + 33, y - 9]]), LEAF); // prettier-ignore
+  s.part(s.poly([[x - h, y - 6], [x + h - 2, y - 5], [x + h, y], [x + h - 2, y + 5], [x - h, y + 6]]), BARK, { deep: 2 }); // prettier-ignore
+  for (const [i, j, n] of [[-38, -2, 11], [-20, 2, 14], [-6, -3, 9], [8, 1, 16], [30, -2, 12], [-34, 3, 7]]) s.line([[x + i, y + j], [x + i + n, y + j]], BARK[0], BARK); // prettier-ignore
+  s.part(s.oval(x - h, y, 3.6, 6.2), ['#c99a5c', '#ecc88e', '#fff0cc']);
+  s.part(s.oval(x - h, y, 1.4, 2.6), ['#a8743c', '#c99a5c', '#c99a5c']);
+};
+let timber = null;
+export const log = () => {
+  if (!timber) {
+    const s = new Sheet(LOG, 34);
+    logOn(s, LOG / 2, 26);
+    timber = { w: s.w, h: s.h, px: s.px };
+  }
+  return timber;
+};
+export const LANCE = 34;
+const lances = new Map();
+/* the lance by itself, its grip in the middle of the picture */
+export const lance = a => {
+  const k = Math.round(a * 12);
+  if (!lances.has(k)) {
+    const s = new Sheet(LANCE * 2, LANCE * 2);
+    lanceOn(s, LANCE - 9 * Math.cos(k / 12), LANCE - 9 * Math.sin(k / 12), k / 12);
+    lances.set(k, { w: s.w, h: s.h, px: s.px });
+  }
+  return lances.get(k);
+};
+
+/* the middle of his head, the point it turns round */
+const neckOf = ({ sit = 1, bow = 0, hx = 0, hy = 0, lift = 0 }) => {
+  const t = 1 - sit;
+  return [62 - 14 * t - 4 * bow + hx, 36 - 2 * t + 20 * bow + hy - lift];
+};
+
+export function draw(P) {
+  const { sit = 1, run, bow = 0, fly = 0, wag = 0, wing: up = 0, nod = 0, tongue = '', eyes = 'look', lx = 0, ly = 0, hold, lift = 0 } = P,
+    s = new Sheet(W, H),
+    t = 1 - sit,
+    base = ([x, y]) => [x + LEFT, y + TOP],
+    high = p => [p[0], p[1] - lift, ...p.slice(2)],
+    [nx, ny] = neckOf(P);
+  s.to = base;
+  const lerp = (a, b) => a + (b - a) * t,
+    /* the two ends of his body: chest and hip */
+    chest = [lerp(74, 69) - 2 * bow, lerp(63, 57) + 13 * bow - lift],
+    hip = [lerp(87, 100), lerp(71, 57) - 3 * bow - lift];
+
+  /* ---- behind him: the far wing, the tail ---- */
+  const at = [chest[0] - 74, chest[1] - 63],
+    spread = (up >= 0 ? mix(FOLDED, RAISED, up) : mix(FOLDED, LOWERED, -up)).map(([x, y]) => [x + at[0] + 7 * t, y + at[1] - 1 * t]);
+  wing(
+    s,
+    spread.map(([x, y], i) => [x + (i ? 6 : 3), y - (i ? 6 : 3)]),
+    FAR,
+  );
+  const sway = 9 * wag,
+    root = [hip[0] + 3, hip[1] + lerp(5, 0)],
+    tail = [
+      [...root, 6.4],
+      [root[0] + lerp(14, 13), root[1] + lerp(1, -3) - 5 * bow, 5],
+      [root[0] + lerp(26, 25) + sway * 0.3, root[1] + lerp(-3, -8) - 9 * bow - Math.abs(sway) * 0.1, 3.9],
+      [root[0] + lerp(30, 34) + sway, root[1] + lerp(-13, -15) - 12 * bow + Math.abs(sway) * 0.35, 2.9],
+    ],
+    along = smooth(tail, false, 10);
+  for (const k of [8, 14, 20, 26]) {
+    const q = along[k],
+      n = along[k + 1],
+      a = Math.atan2(n[1] - q[1], n[0] - q[0]) - Math.PI / 2;
+    s.spike(q[0] + Math.cos(a) * q[2], q[1] + Math.sin(a) * q[2], a, 5, 6);
+  }
+  const [ex, ey] = tail[3],
+    [px, py] = tail[2],
+    turn = Math.atan2(ey - py, ex - px) + Math.PI / 2 - 0.25,
+    c = 1.15 * Math.cos(turn),
+    z = 1.15 * Math.sin(turn);
+  s.part(s.poly([[-2, 3], [-6, 1], [-4, -5], [0, -12], [5, -5], [6, 1], [2, 3]].map(([u, v]) => [ex + u * c - v * z, ey - 1 + u * z + v * c])), FIN); // prettier-ignore
+  s.part(s.tube(tail), SKIN, { deep: 2 });
+
+  /* ---- legs. Where a foot is: on the ground, or on its way in a leap ---- */
+  const leap = (front, late) => {
+    if (fly) return [front ? 5 : 9, 14 + late * 20];
+    if (run === undefined) return [0, 0];
+    const a = (run + (front ? 0 : 0.42) + late) * 2 * Math.PI;
+    return [-13 * Math.cos(a), Math.max(0, Math.sin(a)) * 9];
+  };
+  const leg = (front, far) => {
+    const [dx, dy] = leap(front, far ? 0.1 : 0),
+      [bx, by] = front ? [chest[0] - (far ? 1 : 6), chest[1] + 1] : hip,
+      fx = (front ? lerp(far ? 71 : 61, far ? 72 : 62) - 9 * bow : lerp(far ? 90 : 83, far ? 104 : 96)) + dx,
+      fy = 79 - dy - (fly ? lift : 0),
+      kx = (bx + fx) / 2 + (front ? -1.5 - 2 * bow : lerp(5, 5)),
+      ky = (by + fy) / 2 + (front ? 0 : -1),
+      thick = far ? [5, 4.4, 3.9] : front ? [6, 4.8, 4.1] : [7, 5, 4.2],
+      m = s.tube([[bx, by + (far ? 2 : 0), thick[0]], [kx, ky, thick[1]], [fx, fy, thick[2]]]); // prettier-ignore
+    s.part(m, SKIN, { deep: far ? 2 : 1 });
+    if (far) s.swap(m, [SKIN[1], SKIN[2]], SKIN[0]);
+    s.foot(fx - 2, fy + 3, far ? 6.4 : 7, 5.2);
+    if (!far) s.join(fx, fy - 2, 2.2);
+    return [bx, by];
+  };
+  /* the spikes down his back */
+  for (const [x, y, a] of [
+    [nx + 9, ny + 2, -0.35],
+    [(nx + chest[0]) / 2 + 9, (ny + chest[1]) / 2 - 2, -0.5],
+    [chest[0] + 6, chest[1] - lerp(11, 11), lerp(-0.8, -1.3)],
+    [(chest[0] + hip[0]) / 2 + 6, (chest[1] + hip[1]) / 2 - lerp(8, 10), lerp(-0.6, -1.5)],
+  ])
+    s.spike(x, y, a, 7, 8);
+  leg(true, true);
+  if (sit < 0.6) leg(false, true);
+
+  /* ---- neck and body are one ---- */
+  const trunk = s.tube([
+    [chest[0] + 1, chest[1] + 1, lerp(12.5, 12)],
+    [chest[0] * 0.55 + nx * 0.45, chest[1] * 0.6 + ny * 0.4, 10],
+    [nx, ny + 6, 8.4],
+    [nx, ny - 6, 9],
+  ]);
+  if (sit > 0.6) s.blob([[61, 60], [74, 51], [88, 59], [96, 75], [91, 82], [66, 82], [59, 72]].map(high), trunk); // prettier-ignore
+  else s.tube([[...chest, 12.4], [(chest[0] + hip[0]) / 2, (chest[1] + hip[1]) / 2 + 1, 11], [...hip, 10.5]], trunk); // prettier-ignore
+  s.part(trunk, SKIN, { deep: 2 });
+  /* the soft side of it */
+  const soft = s.shape(),
+    front =
+      sit > 0.6
+        ? [[nx - 10, ny], [nx - 4, ny + 4], [(nx + chest[0]) / 2 - 6, (ny + chest[1]) / 2 + 1], ...[[66, 61], [67, 72], [64, 82], [54, 80], [49, 62]].map(high)] // prettier-ignore
+        : [[nx - 10, ny], [nx - 3, ny + 5], [chest[0] - 4, chest[1] - 2], [chest[0] + 8, chest[1] + 7], [hip[0] - 2, hip[1] + 6], [hip[0] - 4, hip[1] + 14], [chest[0], chest[1] + 16], [chest[0] - 16, chest[1] + 4]]; // prettier-ignore
+  s.blob(front, soft);
+  for (let y = soft.y0; y <= soft.y1; y++)
+    for (let x = soft.x0; x <= soft.x1; x++) {
+      const i = y * W + x;
+      if (!soft.on[i] || !trunk.on[i]) continue;
+      s.px[i] = y % 5 === 3 ? BELLY[0] : trunk.on[i - 1] ? BELLY[1] : BELLY[2];
+    }
+  s.swap(s.oval(nx - 2, ny + 6, 12, 4.6), [SKIN[1], SKIN[2]], SKIN[0]);
+  s.swap(s.oval(nx - 2, ny + 6, 12, 4.6), [BELLY[1], BELLY[2]], BELLY[0]);
+  if (sit > 0.6) {
+    s.part(s.oval(87, 72 - lift, 9.6, 9.8, 0.2), SKIN, { deep: 2 });
+    s.join(85, 63 - lift, 2.6);
+    s.join(91, 64 - lift, 2.4);
+    s.foot(81, 82, 8.8, 6);
+    s.join(86, 78, 2.6);
+  } else {
+    const [bx, by] = leg(false, false);
+    s.join(bx, by, 7);
+  }
+  {
+    const [bx, by] = leg(true, false);
+    s.join(bx + 2, by - 4, 5);
+    s.join(bx + 3, by, 3.6);
+  }
+  for (const [x, y] of [[4, -5], [10, 5], [5, 1]]) for (const [i, j] of [[0, 0], [1, 1], [2, 0]]) s.box(chest[0] + x + i, chest[1] + y + j, 1, 1, SKIN[0]); // prettier-ignore
+  wing(s, spread, FIN, SKIN);
+  s.join(spread[0][0] - 1, spread[0][1] + 2, 3.4);
+
+  /* ---- his head, round the top of the neck ---- */
+  const cn = Math.cos(nod),
+    sn = Math.sin(nod);
+  s.to = ([x, y]) => {
+    const u = x - 62,
+      v = y - 36;
+    return base([nx + u * cn - v * sn, ny + u * sn + v * cn]);
+  };
+  s.part(s.tube([[56, 12, 3], [57, 4, 2.4], [63, -2, 1.8], [69, -3, 1]]), HORN); // prettier-ignore
+  s.part(s.tube([[66, 14, 3.4], [71, 6, 2.8], [79, 1, 2], [86, 2, 1.1]]), HORN); // prettier-ignore
+  for (const p of [[[68, 8], [73, 11]], [[74, 3], [77, 7]]]) s.line(p, HORN[0], HORN); // prettier-ignore
+  s.part(s.blob([[66, 31], [46, 32], [29, 33], [24, 37], [28, 42], [42, 44], [58, 43], [69, 36]]), BELLY); // prettier-ignore
+  s.part(s.poly([[28, 31], [60, 31], [58, 37], [45, 40], [31, 39]]), MOUTH, { flat: true }); // prettier-ignore
+  const licks = {
+    out: [[38, 37, 3.4], [35, 44, 3.8], [35 + 3 * (P.flap || 0), 53, 4.2], [36 + 5 * (P.flap || 0), 59, 4.2]],
+    side: [[38, 37, 3.4], [46, 43, 3.8], [55, 46 + 3 * (P.flap || 0), 4.1], [64, 47 + 7 * (P.flap || 0), 4]],
+    lick: [[38, 37, 3.4], [26, 41, 4], [13, 40 - 8 * (P.flap || 0), 4.4], [4, 36 - 22 * (P.flap || 0), 4.6]],
+  }[tongue]; // prettier-ignore
+  if (licks) {
+    s.part(s.tube(licks), TONGUE);
+    s.curve([[licks[0][0] - 1, licks[0][1] + 2], ...licks.slice(1).map(q => q.slice(0, 2))], TONGUE[0], TONGUE); // prettier-ignore
+  }
+  const skull = s.blob([[70, 19], [72, 30], [64, 37], [48, 35], [32, 36], [18, 34], [14, 28], [20, 23], [33, 23], [42, 17], [53, 12], [64, 13]]); // prettier-ignore
+  s.part(s.oval(62, 28, 9.6, 8.6, 0, skull), SKIN, { deep: 2 });
+  s.curve([[33, 24], [25, 24], [21, 25]], SKIN[2], SKIN); // prettier-ignore
+  s.curve([[52, 35], [58, 34], [62, 31]], INK); // prettier-ignore
+  s.part(s.blob([[13, 27], [15, 21], [21, 19], [27, 22], [27, 27], [20, 30]]), NOSE); // prettier-ignore
+  s.box(18, 22, 3, 1, '#efe6ff');
+  s.box(17, 26, 2, 1, '#15102a');
+  const teeth = (l, y) => l.forEach(([x, n]) => s.part(s.poly([[x, y], [x + 3, y], [x + 1.5, y + n]]), TOOTH, { flat: true })); // prettier-ignore
+  if (hold) {
+    if (hold === 'log') logOn(s, 34, 40);
+    else lanceOn(s, 29, 38, 0.02);
+    teeth([[25, 3.4], [31, 3.4]], 34.6); // prettier-ignore
+  } else teeth([[25, 3.4], [30, 4.4], [44, 4.4], [50, 3.4]], 34.6); // prettier-ignore
+  s.box(56, 30, 5, 2, '#ff9dbb');
+  const e = P.ear || 0;
+  s.part(s.blob([[67, 16], [76, 14 - e], [86, 18 - 4 * e], [82, 24 - 2 * e], [87, 31 - 5 * e], [80, 33 - 3 * e], [80 + 2 * e, 41 - 6 * e], [72, 35], [66, 25]]), FIN); // prettier-ignore
+  for (const p of [[[70, 21], [83, 19 - 4 * e]], [[71, 24], [84, 30 - 5 * e]], [[71, 27], [78 + 2 * e, 38 - 6 * e]]]) s.line(p, FIN[0], FIN); // prettier-ignore
+  const pair = [[43, 15.5, 6.4], [55, 13.5, 7]]; // prettier-ignore
+  if (eyes === 'happy' || eyes === 'shut') {
+    for (const [x, y, r] of pair) s.part(s.oval(x, y + 1.5, r, r * 0.95), SKIN);
+    s.swap(s.poly([[34, 18], [66, 16], [66, 25], [34, 25]]), [INK], SKIN[1]); // prettier-ignore
+    const k = eyes === 'happy' ? 1 : -0.6;
+    for (const [x, y] of [[43, 16], [55.5, 14.5]]) for (const o of [0, 1]) s.curve([[x - 4, y + 2 * k + o], [x - 1.6, y - 2 * k + o], [x + 1.6, y - 2 * k + o], [x + 4, y + 2 * k + o]], INK); // prettier-ignore
+  } else
+    pair.forEach(([x, y, r], i) => {
+      s.part(s.oval(x, y, r, r * 1.05), EYE);
+      const n = eyes === 'wide' ? 2 : 3,
+        /* left to himself he looks two ways at once */
+        [a, b] = P.lx === undefined ? [[-2.4, -1.4], [2.2, 2.2]][i] : [lx * (r - 3), ly * (r - 3)], // prettier-ignore
+        [u, v] = s.to([x, y]);
+      for (let j = 0; j < n; j++) for (let q = 0; q < n; q++) s.dot(Math.round(u + a - n / 2) + q, Math.round(v + b - n / 2) + j, INK);
+      if (n > 2) s.dot(u + a - n / 2, v + b - n / 2, WHITE);
+    });
+  return { w: W, h: H, px: s.px };
+}
+
+/* ---- on the stage of a scene ---- */
+const LEAP = 74, // how far one leap takes him, in drawn pixels
+  round = (v, n) => Math.round(v * n) / n;
+
+/* Something that flies, falls and lies about: the lance, turning round its grip. a is how far its tip points up */
+export class Lance {
+  constructor(s, of) {
+    Object.assign(this, { s, x: 0, y: 0, a: 0, dir: 1, prop: s.prop(lance(0), 0, 0, '', { of }) });
+    this.hide();
+  }
+  hide() {
+    this.prop.el.style.visibility = 'hidden';
+  }
+  show(x = this.x, y = this.y, a = this.a) {
+    Object.assign(this, { x, y, a });
+    const e = this.prop.el,
+      { u, ground } = this.s,
+      p = lance(a),
+      half = (p.w * u) / 2,
+      /* the grip is where it is held, the picture has its middle in the middle */
+      m = x + this.dir * Math.cos(a) * 9 * u,
+      [l, r] = [Math.max(0, ground.x0 - m + half), Math.max(0, m + half - ground.x1)];
+    paint(e, p.w, p.h, p.px);
+    e.style.visibility = '';
+    e.style.transformOrigin = '50% 50%';
+    e.style.transform = `translate(${crisp(m - half)}px,${crisp(y - Math.sin(a) * 9 * u - half)}px) scaleX(${-this.dir})`;
+    e.style.clipPath = `inset(0 ${this.dir < 0 ? r : l}px 0 ${this.dir < 0 ? l : r}px)`;
+  }
+  fly(x, y, ms, { high = 30, a = this.a } = {}) {
+    const [x0, y0, a0] = [this.x, this.y, this.a];
+    return this.s.carry(ms, t => this.show(lerp(x0, x, t), lerp(y0, y, t) - high * this.s.u * hill(t), lerp(a0, a, t)));
+  }
+}
+
+export class Dragon {
+  joy = 0; // how much he wags
+  pants = false;
+  eyes = 'look';
+  eye = null; // what he looks at: { x, y }. Nothing, and each eye goes its own way
+  hold = '';
+  tongue = '';
+  constructor(s, x, dir, of) {
+    const first = draw((this.P = { sit: 0, bow: 0, hx: 0, hy: 0, nod: 0, wing: 0, ear: 0, lift: 0 }));
+    Object.assign(this, { s, x, dir, y: s.ground.y, prop: s.prop(first, x, s.ground.y, '', { of }), kept: new Map(), mind: Math.random() * 9 });
+    this.show();
+    s.tick(() => !this.gone && (this.show(), true));
+  }
+  /* a point of his head as it is when he sits, on the page */
+  head(x, y) {
+    const { u } = this.s,
+      [nx, ny] = neckOf(this.P);
+    return [this.x - this.dir * (LEFT + nx + x - 62 - MIDDLE) * u, this.y + (TOP + ny + y - 36 - FLOOR) * u];
+  }
+  get mouth() {
+    return this.head(29, 38);
+  }
+  /* for whoever wants to give him a bubble */
+  get top() {
+    const it = this;
+    return {
+      get x() {
+        return it.head(46, 0)[0];
+      },
+      get y() {
+        return it.head(46, 2)[1];
+      },
+    };
+  }
+  show() {
+    const t = now() / 1000 + this.mind,
+      { P, s } = this,
+      { u, ground } = s,
+      q = {
+        sit: round(P.sit, 5),
+        bow: round(P.bow, 5),
+        nod: round(P.nod, 20),
+        wing: round(P.wing + (this.flaps ? this.flaps * Math.sin(t * 15) : 0), 6),
+        ear: round(P.ear, 4),
+        hx: Math.round(P.hx),
+        hy: Math.round(P.hy + (this.pants ? Math.sin(t * 16) > 0 : Math.sin(t * 2.2) > 0.3)),
+        wag: round(this.joy * Math.sin(t * (9 + 6 * this.joy)), 4),
+        lift: 0,
+        eyes: this.eyes === 'look' && t % 3.7 < 0.13 ? 'shut' : this.eyes,
+        hold: this.hold,
+        tongue: this.hold ? '' : this.tongue || (this.pants ? 'out' : ''),
+      };
+    if (this.stride !== undefined) {
+      q.run = round(this.stride % 1, 10) % 1;
+      q.lift = Math.round(5 * Math.max(0, Math.sin((q.run + 0.62) * 2 * Math.PI)));
+      q.ear = 0.75;
+      if (!this.hold) q.tongue = 'side';
+    }
+    if (q.tongue) q.flap = q.tongue === 'lick' ? round(this.lap ?? 0, 6) : round(Math.sin(t * (q.tongue === 'side' ? 17 : 8)), 2);
+    if (this.eye) {
+      const [hx, hy] = this.head(49, 15),
+        a = Math.atan2(this.eye.y - hy, (this.eye.x - hx) * -this.dir);
+      q.lx = round(Math.cos(a), 3);
+      q.ly = round(Math.sin(a), 3);
+    }
+    const key = JSON.stringify(q),
+      e = this.prop.el;
+    if (key !== this.last) {
+      let p = this.kept.get((this.last = key));
+      if (!p) this.kept.set(key, (p = draw(q)));
+      paint(e, W, H, p.px);
+    }
+    /* he comes from behind the side of what they stand on */
+    const a = this.x - this.dir * (this.dir > 0 ? W - MIDDLE : MIDDLE) * u * this.dir,
+      l = Math.max(0, ground.x0 - a),
+      r = Math.max(0, a + W * u - ground.x1);
+    e.style.transformOrigin = '50% 50%';
+    e.style.transform = `translate(${crisp(a)}px,${crisp(this.y - FLOOR * u)}px) scaleX(${-this.dir})`;
+    e.style.clipPath = `inset(0 ${this.dir < 0 ? r : l}px 0 ${this.dir < 0 ? l : r}px)`;
+  }
+  /* what changes glides there */
+  to(o, ms = 260) {
+    const from = { ...this.P };
+    return this.s.carry(ms, t => {
+      for (const k in o) this.P[k] = lerp(from[k], o[k], ease(t));
+    });
+  }
+  /* he runs there in leaps, and slides the last bit when he was fast */
+  async run(x, { speed = 190, slide = 0, heavy = false } = {}) {
+    const { s } = this,
+      { u } = s;
+    if (this.P.sit || this.P.bow || this.P.hy) await this.to({ sit: 0, bow: 0, hx: 0, hy: 0, nod: 0, wing: 0 }, 160);
+    this.dir = x < this.x ? -1 : 1;
+    this.eye = null;
+    const x0 = this.x,
+      end = x - this.dir * slide * u,
+      far = Math.abs(end - x0) / u;
+    let leap = 0;
+    await s.carry((far / speed) * 1000, t => {
+      this.x = lerp(x0, end, t);
+      this.stride = (t * far) / LEAP;
+      if (this.stride + 0.4 > leap + 1) {
+        leap++;
+        s.sound('gallop', { loud: heavy ? 0.7 : 0.45, x: this.x });
+        this.dust(2);
+      }
+    });
+    this.stride = undefined;
+    if (!slide) return;
+    s.sound('scrape', { loud: 0.5, x });
+    this.P.bow = 0.4;
+    let n = 0;
+    await s.carry(420, t => {
+      this.x = lerp(end, x, 1 - (1 - t) ** 2);
+      this.P.bow = 0.4 * (1 - t);
+      if (t > n / 5) (n++, this.dust(2));
+    });
+  }
+  dust(n) {
+    const { s } = this,
+      { u } = s;
+    for (let i = 0; i < n; i++) {
+      const x = this.x + this.dir * (i * 26 - 20) * u;
+      if (x > s.ground.x0 && x < s.ground.x1)
+        s.bit(x, this.y - 2 * u, { color: ['#b8b0c4', '#8f8a9a'][i % 2], size: (3 - (i % 2)) * u, ms: 460, to: [[-this.dir * (6 + 4 * i) * u, -(4 + 3 * i) * u, 0.7], [-this.dir * (11 + 5 * i) * u, -(5 + 3 * i) * u, 0]] }); // prettier-ignore
+    }
+  }
+  sit(ms = 260) {
+    return this.to({ sit: 1, bow: 0 }, ms);
+  }
+  leave() {
+    this.gone = true;
+    this.kept.clear();
+    this.prop.away(0);
+  }
+}
