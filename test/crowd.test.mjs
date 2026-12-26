@@ -1,6 +1,7 @@
 /* What those do who only watch: player/crowd.js */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { packs } from '../dist/pixel-mascots.mjs';
 import { clearOf, makeRoom, Onlooker } from '../player/crowd.js';
 import { middle } from '../player/order.js';
@@ -92,4 +93,17 @@ test('Gus stays down with what he has just put there, instead of coming up and g
     const high = Math.min(top(id, from), top(id, to));
     for (let f = from; f <= to; f++) assert.ok(top(id, f) >= high - 2, `${id}: up again in picture ${f}`);
   }
+});
+test('nothing a mascot remembers has the name of something it can do', async () => {
+  const { Pet } = await import('../player/pet.js'),
+    kept = new Set(
+      [...readFileSync(new URL('../player/pet.js', import.meta.url), 'utf8').matchAll(/\bthis\.(\w+) (?:\?\?|\|\|)?= /g)].map(
+        m => m[1],
+      ),
+    ),
+    can = Object.entries(Object.getOwnPropertyDescriptors(Pet.prototype)).filter(([, d]) => typeof d.value === 'function');
+  assert.deepEqual(
+    can.map(([k]) => k).filter(k => kept.has(k)),
+    [],
+  );
 });

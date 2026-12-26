@@ -2328,7 +2328,7 @@ export class Pet {
               ly: clamp((look.y - this.y + this.pack.body.h * this.cell * 0.6) / 160, -1, 1),
             }
           : undefined,
-      flip = this.turned(t, this.mirrored);
+      flip = this.swung(t, this.mirrored);
     const gaze = this.watch(dt, look);
     if (flip !== this.flip) this.player.redraw = true; // letters in the drawing have to turn round with it
     this.flip = flip;
@@ -2477,7 +2477,7 @@ export class Pet {
   }
   /* Turning round takes a moment: it gets narrow, and wide again the other way round. Only while it stands or walks about; in
      anything else what it holds would come off its hand. Gives which way round it is shown now */
-  turned(t, flip) {
+  swung(t, flip) {
     const { pack: P } = this,
       id = this.player.id,
       q = this.turning;
@@ -2535,7 +2535,7 @@ export class Pet {
     const thin = this.turning ? this.turning.thin : 1;
     const lag = (this.lag = this.behind(w.last)),
       at = this.x + lag; // where it is seen
-    if (dt > 0) this.pace = Math.hypot(at - (this.was?.[0] ?? at), this.y - (this.was?.[1] ?? this.y)) / dt;
+    if (dt > 0) this.going = Math.hypot(at - (this.was?.[0] ?? at), this.y - (this.was?.[1] ?? this.y)) / dt;
     this.was = [at, this.y];
     const key = [
       this.close,
