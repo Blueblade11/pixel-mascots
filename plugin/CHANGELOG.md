@@ -7,6 +7,8 @@
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew. They look and move as before.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
+- When something happens, they no longer all run out of the way at once and stare. Everybody notices in their own time and looks first. Only who is in the way makes room. Gus comes as close as he can, Nook does the housework in between, Bruno has a scratch, Rollo's eyes are there at once and the rest of him isn't so sure. Some exchange a look, some have seen enough and go on with their day.
+- Softer moves: they get going and slow down when they walk, with their legs in time, and turning round takes a moment.
 
 ## 1.3.0 — 2026-12-25
 

@@ -677,9 +677,10 @@ export class Sounds {
     this.tune = voice;
     return { stop: quit, slow: (k, s) => from.playbackRate.setTargetAtTime(k, c.currentTime, s / 3) };
   }
-  /* whoever is in the choir or the band makes only music. What the others get up to meanwhile is still heard */
+  /* whoever is in the choir or the band makes only music. What the others get up to meanwhile is still heard,
+     but not what somebody does for itself while everybody else watches a scene */
   sings(pet) {
-    return !!(this.song?.pets.has(pet) || this.muted.has(pet));
+    return !!(this.song?.pets.has(pet) || this.muted.has(pet) || pet.hushed);
   }
   /* Everything goes through here. When a lot of them are loud at once it leans on the loudest bits instead of letting the
      speakers crack; on its own a sound passes unchanged. */
