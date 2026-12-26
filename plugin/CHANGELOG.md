@@ -28,6 +28,8 @@
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
 - Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
 - More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
+- Moby heaves himself along like a seal now, fins ahead and then a flop on his belly, waddles when he paces, and waves with the fin you can see all of.
+- Every meal of Moby's is a little show: he juggles the shrimp on his fountain, sucks the krill in and lets the water out at the top, slurps long seaweed until it slaps his nose, finds out about wasabi, and gets a cold head from ice cream.
 
 ## 1.3.0 — 2026-12-25
 
