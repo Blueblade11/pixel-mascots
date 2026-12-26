@@ -9,6 +9,13 @@
 .workshop [type='color'] { width: 46px; height: 40px; padding: 3px; border: 2px solid var(--line); background: #fff; cursor: pointer; }
 .workshop [type='checkbox'] { width: 22px; height: 22px; margin: 0; accent-color: var(--red); flex: none; }
 .workshop [type='range'] { width: 100%; accent-color: var(--red); }
+.workshop [type='range']::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--red); }
+.workshop [type='range']::-moz-range-track { height: 7px; border: 1px solid #a99b86; border-radius: 4px; background: #efefef; }
+.workshop [type='range']::-moz-range-progress { height: 7px; border-radius: 4px; background: var(--red); }
+/* the browser's own arrows look different everywhere; the arrow keys still count up and down */
+.workshop [type='number'] { appearance: textfield; }
+.workshop [type='number']::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.workshop :is(.anims, .film, .strip, pre, textarea) { scrollbar-width: thin; scrollbar-color: #b99a70 transparent; }
 .workshop h3 { margin: 30px 0 12px; }
 .workshop h4 { margin: 0 0 8px; font: 400 27px/1 "Jersey 10", monospace; }
 .main.small { min-height: 42px; padding: 5px 16px 8px; font-size: 25px; }
@@ -67,7 +74,7 @@
 #bench { padding: 24px clamp(14px, 2.2vw, 28px) 28px; background: var(--paper); box-shadow: var(--card); }
 #bench > div > h3:first-child { margin-top: 0; }
 .next { display: flex; justify-content: end; margin-top: 16px; }
-#said { position: fixed; z-index: 30; left: 50%; bottom: 20px; translate: -50%; max-width: min(560px, calc(100vw - 32px)); padding: 12px 20px; background: var(--night); color: #fff; }
+#said { pointer-events: none; position: fixed; z-index: 30; left: 50%; bottom: 20px; translate: -50%; max-width: min(560px, calc(100vw - 32px)); padding: 12px 20px; background: var(--night); color: #fff; }
 #said:empty { display: none; }
 #drop { position: fixed; inset: 16px; z-index: 40; display: grid; place-items: center; border: 6px dashed var(--gold); background: #241a26e0; color: #fff; font: 46px "Jersey 10", monospace; text-align: center; }
 

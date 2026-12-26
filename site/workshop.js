@@ -112,6 +112,14 @@ const state = {
     return busy;
   },
 };
+/* the new one stands where the old one stood, at once: you want to see what you changed, not how it walks in */
+function swap(old, pet) {
+  if (!pet || pet === old) return;
+  old.remove();
+  const s = pet.fallback();
+  Object.assign(pet, { on: s.key, x: pet.free(old.x, s), y: s.y, dir: old.dir, side: 0, sink: 0, air: false, gone: false });
+  pet.go(async () => {});
+}
 async function update() {
   const { work, key } = state,
     bytes = await work.bytes(),
@@ -132,9 +140,11 @@ async function update() {
     now = { ...r, key, pack: Object.assign(now.pack, r.pack) };
     mascots.tell?.();
   } else {
+    const old = own();
     for (const p of mascots.packs.filter(x => x.custom && x.id !== r.pack.id)) mascots.remove(p.id);
     now = { ...r, key };
     mascots.add(r.pack, true);
+    if (old) swap(old, own());
   }
   $('who-name').textContent = r.pack.name;
   keep({ key, name: work.raw.name, bytes, choice: state.choice || null }).then(ok => ($('safe').textContent = ok ? 'Kept in this browser' : 'Not kept: save it before you go')); // prettier-ignore
