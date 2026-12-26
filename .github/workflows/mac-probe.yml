@@ -1,0 +1,28 @@
+name: mac-probe
+on:
+  push:
+    branches: [chore/mac-probe]
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy: { fail-fast: false, matrix: { os: [macos-26, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd probe
+          for f in list move click; do swiftc -O $f.swift -o $f; done
+          open -a TextEdit LICENSE 2>/dev/null || open -a TextEdit ../LICENSE; sleep 4
+          npm i --no-save electron@45.8.2 2>&1 | tail -1
+          sips -Z 384 "$PWD/../mascots/rollo/emojis/rollo_love.png" --out pic.png >/dev/null
+          DIR=$PWD PIC=$PWD/pic.png npx electron . 2>&1 | grep -v "^\s*$" || true
+          ls -la shot.png && sips -Z 1300 -s format jpeg shot.png --out s.jpg >/dev/null && echo "PIC $(base64 -i s.jpg | tr -d '\n')" | fold -w 4000 | sed 's/^/P:/'
+      - run: |
+          cd probe
+          cp -R node_modules/electron/dist/Electron.app Try.app
+          codesign -dv Try.app 2>&1 | head -8 || true
+          codesign --force --deep -s - Try.app && xattr -w com.apple.quarantine "0081;00000000;Firefox;" Try.app
+          spctl -a -vv Try.app || true
+          echo "KOFFI"; npm i --no-save koffi@3.5.1 2>&1 | tail -1; node -e "const k=require('koffi');const u=k.load('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics');console.log('main display', u.func('uint32_t CGMainDisplayID()')())"

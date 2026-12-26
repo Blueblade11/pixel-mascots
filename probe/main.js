@@ -1,0 +1,27 @@
+const { app, BrowserWindow, screen } = require('electron'), { execFileSync } = require('child_process'), fs = require('fs');
+const run = (f, ...a) => execFileSync(f, a).toString().trim(), wait = ms => new Promise(r => setTimeout(r, ms));
+app.whenReady().then(async () => {
+  app.dock?.hide();
+  const under = new BrowserWindow({ x: 200, y: 260, width: 500, height: 320, title: 'under' });
+  under.loadURL('data:text/html,<body style="background:lightsteelblue;font:20px sans-serif"><script>n=0;onmousedown=()=>document.body.textContent="clicks "+ ++n</script>');
+  await wait(1500);
+  const d = screen.getPrimaryDisplay(), b = d.bounds;
+  const o = new BrowserWindow({ ...b, transparent: true, frame: false, hasShadow: false, focusable: false, type: 'panel', show: false });
+  o.setAlwaysOnTop(true, 'screen-saver'); o.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true }); o.setIgnoreMouseEvents(true, { forward: true });
+  const png = fs.readFileSync(process.env.PIC).toString('base64');
+  await o.loadURL('data:text/html,<body style="margin:0;overflow:hidden"></body>');
+  o.setBounds(b); o.showInactive();
+  await wait(1000);
+  const l = JSON.parse(run(process.env.DIR + '/list'));
+  console.log('LIST', JSON.stringify(l));
+  console.log('DISPLAY', JSON.stringify(d.bounds), JSON.stringify(d.workArea), d.scaleFactor, 'overlay', JSON.stringify(o.getBounds()));
+  const ws = l.windows.filter(w => w.layer === 0);
+  const [ox, oy] = o.getPosition();
+  await o.webContents.executeJavaScript(ws.map(w => `document.body.insertAdjacentHTML('beforeend', '<img src="data:image/${process.env.PIC.split('.').pop()};base64,${png}" style="position:fixed;height:96px;left:${w.bounds.X + w.bounds.Width / 2 - ox}px;top:${w.bounds.Y - 96 - oy}px">');`).join('') + '0');
+  await wait(800);
+  console.log(run(process.env.DIR + '/move'));
+  run(process.env.DIR + '/click', '450', '450'); await wait(500);
+  console.log('UNDER', await under.webContents.executeJavaScript('document.body.textContent'));
+  run('screencapture', '-x', process.env.DIR + '/shot.png');
+  app.exit(0);
+}).catch(e => { console.log('ERR', e.stack); app.exit(1); });
