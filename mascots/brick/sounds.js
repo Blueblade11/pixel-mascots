@@ -147,6 +147,7 @@
         ),
     },
     cues: {
+      salute: { 2: 'creak', 14: 'creak', 34: 'scratch', 44: 'crackle', 107: 'boom', 112: 'tada', 140: 'rustle', 160: 'creak' },
       run: { 20: 'click' },
       flee: { 2: 'yelp', 14: 'knock', 26: 'yelp', 38: 'knock' },
       story: { 6: 'page', 25: 'page', 49: 'page', 60: 'happy', 73: 'page' },

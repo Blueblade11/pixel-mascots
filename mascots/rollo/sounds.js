@@ -168,6 +168,7 @@
         ),
     },
     cues: {
+      'egg-juggle': { 8: 'pop', 20: 'pop', 34: 'boing', 52: 'boing', 70: 'boing', 93: 'gulp', 99: 'gulp', 105: 'gulp', 111: 'gulp', 117: 'gulp' },
       'team-call': { 6: 'coo', 28: 'coo', 56: 'glad' },
       'team-watch': { 68: 'eek' },
       'team-teach': { 14: 'colours', 34: 'colours', 47: 'coo', 66: 'colours' },

@@ -1574,6 +1574,10 @@ export class Pet {
   muted(id) {
     return this.own.secrets.includes(id) && this.world.settings.muted.includes(`${this.id}:${id}`);
   }
+  /* what came with a costume is only played in it, also when somebody asks for it */
+  dressed(s) {
+    return !s.reward || this.suits(s.wear);
+  }
   secrets() {
     const w = this.world;
     return this.pack.secrets.filter(
@@ -1639,7 +1643,10 @@ export class Pet {
     }
   }
   trick() {
-    const l = this.own.secrets.filter(id => !this.muted(id) && !this.pack.secrets.find(s => s.id === id).on);
+    const l = this.own.secrets.filter(id => {
+      const s = this.pack.secrets.find(x => x.id === id);
+      return !this.muted(id) && !s.on && this.dressed(s);
+    });
     if (l.length && Math.random() < 0.5) this.secret(one(l));
     else this.idly();
   }

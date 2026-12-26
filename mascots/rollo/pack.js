@@ -58,6 +58,8 @@ Object.assign(R, {
     { id: 'sleigh', name: 'Rollo Claus', hint: 'The Santa hat on, and presents to bring', wear: ['santa'] }, { id: 'eyes', name: 'Eyes in the dark', hint: 'Someone is watching you' }, { id: 'gold', name: 'Solid gold', hint: 'He is worth more today' }, { id: 'firefly', name: 'That was not a fly', hint: 'He should look before he eats', play: 'egg-firefly' },
     { id: 'hat-rabbit', name: 'That was not a rabbit', hint: 'Never trust the hat (1 of 3)', play: s => s.play('egg-hat', { who: 'rabbit' }) }, { id: 'hat-tentacle', name: 'It has arms', hint: 'Never trust the hat (2 of 3)', play: s => s.play('egg-hat', { who: 'tentacle' }) }, { id: 'hat-snake', name: 'On a spring', hint: 'Never trust the hat (3 of 3)', play: s => s.play('egg-hat', { who: 'snake' }) },
     { id: 'dodge', name: 'Takes his time', hint: 'Everything gets very slow' }, { id: 'giant', name: 'Something enormous', hint: 'The ground shakes' }, { id: 'pipe', name: 'Through the pipe', hint: 'It comes out somewhere else' }, { id: 'chomp', name: 'Eats all the dots', hint: 'Round and hungry' }, { id: 'runner', name: 'No internet', hint: 'What he does when the connection is gone' }, { id: 'wire', name: 'Secret agent', hint: 'Nobody touches the floor', needs: 'ceiling' },
+    /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
+    { id: 'juggle', name: 'Five at once', hint: 'The jester has something up his sleeve', wear: ['court'], reward: 'tip', play: 'egg-juggle' },
   ].map(s => ({ play: SCENES[s.id], ...s })),
   achievements: [
     { id: 'hats', name: 'Well dressed', how: 'Try on every hat', when: { each: SLOTS.head.filter(x => !['bunny', 'toadstool', 'wreath', 'witch'].includes(x)).map(x => 'wear:' + x) } },

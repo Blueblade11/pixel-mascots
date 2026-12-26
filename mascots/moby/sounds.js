@@ -348,6 +348,7 @@
         ),
     },
     cues: {
+      lookout: { 8: 'gulp', 33: 'tick', 42: 'pop', 97: 'splash', 116: 'sting', 150: 'gulp' },
       tuba: { 0: 'part' },
       run: { 2: 'waves', 14: 'splash', 26: 'call', 31: 'waves' },
       roll: { 2: 'thump', 25: 'thump' },

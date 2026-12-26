@@ -154,7 +154,8 @@ o.mix<1?1-o.mix:0,eatProp=item2=>(d,f,P,o)=>{let it=o.item&&CRUMB[o.item]?o.item
 226)),glance=(f,l)=>{let v=l[0][1];for(let[t,x]of l)v+=(x-v)*ease(ramp(f,t,t+5));return v},SCOPE=(d,k,turn)=>{let l=layer(),y=27+26*(1-k);for(let i=0;i<=30;i++)disc(l,53-2*Math.sin(
 i/30*Math.PI),y+28-i*28/30,4.6-i/30);for(let i=0;i<=90;i++){let g=i/90*TAU*1.05,r2=5-i/90*3.4;disc(l,53+(turn<0?1:-1)*(Math.max(.35,Math.abs(turn))*(r2*Math.cos(g)-5)),y-r2*Math.sin(
 g),3.6-i/90*1.2)}l.forEach((v,i)=>{v&&(l[i]=i<FLOOR*68?SKIN(i%68,Math.floor(i/68)):null)});let q=layer();stamp(q,l),q.forEach((c,i)=>{c&&i<FLOOR*68&&(d[i]=c)})},peeping=(d,P,a2,f,o)=>{
-let l=layer(),k=Math.round(P.sunk)*68;a2.edge?.(l,f,P,o);for(let i=0;i+k<FLOOR*68;i++)d[i]&&(l[i+k]=d[i]);l.forEach((c,i)=>{d[i]=c})},A={"idle-calm":{group:"idle",name:"Calm",pose:f=>({
+let l=layer(),k=Math.round(P.sunk)*68;a2.edge?.(l,f,P,o);for(let i=0;i+k<FLOOR*68;i++)d[i]&&(l[i+k]=d[i]);l.forEach((c,i)=>{d[i]=c})},BALLWAY=t=>t<.68?[10+46*t/.68,28-25*arc(t/.68)]:
+[56-46*(t-.68)/.32,28+9*arc((t-.68)/.32)],JUGGLED=f=>f>124?-1:f>92?Math.min(4,Math.floor((f-93)/6)):f>30?Math.floor((f-30)/10)%5:-1,A={"idle-calm":{group:"idle",name:"Calm",pose:f=>({
 lx:f<16?-1:f<26?1:-1,ly:f>15&&f<26?-1:0,curl:.15*wave(f),track:!0})},"idle-sway":{group:"idle",name:"Swaying",pose:f=>({hx:Math.round(1.4*wave(f)),ty:Math.round(wave(f,1,.25)),curl:.5*
 wave(f,1,.3),eye:f>38&&f<45?"half":void 0,lx:Math.round(-1.3*wave(f)),track:!0})},stare:{group:"idle",name:"Stares at you",pose:f=>({front:!0,eye:f%48>43?"shut":"open",lx:0,ly:0,l2:[
 0,0],curl:.15*wave(f)})},"idle-front":{group:"idle",name:"Facing you",pose:f=>({front:!0,lx:f<14?1:f<28?-1:0,ly:f<14?0:-1,l2:f<20?[-1,0]:f<34?[1,1]:[0,-1],curl:.2*wave(f),track:!0})},
@@ -625,108 +626,112 @@ ell(l,x,y,4.6,4.4,"#e0a02c"),rect(l,x-3,y+4,7,4,"#b8791c"),rect(l,x-3,y-3,4,1,"#
 i*2,y-2]:i<5?[x,y+1]:[x+3,y+1];put(d,u,v,glow&&(f+i*2)%12<6?mix(c,"#ffffff",.6):c)})},SNAP={hand:f=>{let up=ease(ramp(f,2,12)),back=ease(ramp(f,80,90)),pick=ease(ramp(f,72,78));return f<
 60?[lerp2([17],[12],up)[0],lerp2([39],[22],up)[0]-(f>21&&f<24?2:0)]:lerp2(lerp2([17,39],[13,41],pick),[17,39],back)},glove:f=>{if(f<40){let[x2,y2]=SNAP.hand(f);return[x2,y2-5]}if(f<
 78){let t=f-40,y2=t<7?17+24*(t/7)**2:41-Math.round(4*arc(ramp(t,7,13)));return[12,Math.min(41,y2)]}let[x,y]=SNAP.hand(f),k=ease(ramp(f,78,84));return[12+(x-12)*k,41+(y-5-41)*k]}};Object.
-assign(A,{"steal-mirror":{group:"egg",once:1,len:96,name:"The mirror is better at it",about:"Takes over the mirror of Gus",pose:f=>{let mine=f<40?fadeTo(SKIN,solid("#fbbf24"),ramp(
-f,22,28)):f<60?fadeTo(solid("#fbbf24"),solid("#a78bfa"),ramp(f,40,46)):f<74?fadeTo(solid("#a78bfa"),bands(f*2),ramp(f,58,63)):f<84?fadeTo(bands(f*2),solid("#d9d6ea"),ramp(f,74,78)):
-fadeTo(solid("#d9d6ea"),SKIN,ramp(f,84,94)),near2=ease(ramp(f,8,14))*(1-ease(ramp(f,50,54)));return{fill:mine,hx:Math.round(-1*near2+2*ease(ramp(f,70,74))*(1-ease(ramp(f,86,94)))),
-lx:-1.2,ly:0,eye:f>50&&f<58||f>69&&f<84?"wide":f>59&&f<68?"angry":f>28&&f<38?"half":"open",mouth:f>71&&f<84?"open":f>58&&f<70?"grit":f>28&&f<40?"smile":"flat",blush:!1,dx:Math.round(
-2*ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))))+(f>60&&f<69&&f%4<2?1:0),curl:f<60?.3*wave(f):0,uncurl:.7*ease(ramp(f,70,74))*(1-ease(ramp(f,86,94)))}},under:(d,f,P,o)=>{let g=f<30?void 0:
-f<50?fadeTo(SKIN,solid("#fbbf24"),ramp(f,29,33)):f<66?fadeTo(solid("#fbbf24"),DOTS,ramp(f,49,52)):fadeTo(DOTS,PLAID,ramp(f,66,69));GLASS(d,ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))),
-f,g,f>68,o)},after:(d,f,P)=>{if(f>68&&f<80)for(let[x,y,t]of[[3,12,68],[15,17,71]]){let k=f-t;k>=0&&k<8&&star(d,x,y,k>1&&k<6?2:1,"#ffffff")}f>50&&f<58&&mark(d,P.head[0]+16,P.head[1]-
-13,"?","#ffffff")}},"steal-fine":{group:"egg",once:1,stash:1,len:72,name:"It is a bit warm",about:"Takes over the burning room of Bruno",pose:f=>{let sip=f>46&&f<60,k=ramp(f,20,40)*
-(1-ramp(f,62,71));return{front:!0,eye:sip?"shut":f>28&&f<36?"open":"half",lx:f>28&&f<36?f<32?-1:1:0,ly:f>28&&f<36?0:1,mouth:"flat",hold:38-Math.round(5*ease(ramp(f,43,47))*(1-ease(
-ramp(f,58,62)))),br:0,fill:fadeTo(SKIN,burning(f),k)}},prop:(d,f,P,o)=>A["long-coffee"].prop(d,f,P,o),under:(d,f,P,o)=>{(o.t??1)<1||flames(d,f,ease(ramp(f,0,14))*(1-ease(ramp(f,60,
-71))),34,3,64)},after:(d,f,P,o)=>{if((o.t??1)<1)return;let k=ease(ramp(f,4,18))*(1-ease(ramp(f,58,69)));flames(d,f,k,15,3,19,2),flames(d,f,k,15,47,64,5);for(let i=0;i<4;i++){let q=(f+
-i*9)%36;k>.5&&q<24&&put(d,8+i*17+Math.round(2*Math.sin(q/3)),30-q,i%2?"#ffd166":"#ff8a3c")}}},"steal-saber":{group:"egg",once:1,len:84,name:"A more civilized tongue",about:"Takes o\
-ver the elegant staff of Salty",pose:f=>{let[on,a2]=BLADE(f),back=ease(ramp(f,2,10))*(1-ease(ramp(f,74,83))),hit=SHOTS.some(([t])=>f>=t+3&&f<t+5),hot=f>62&&f<76;return{dx:Math.round(
-3*back)+(hit?1:0)+(hot&&f<70&&f%4<2?1:0),hy:Math.round(on*1.6*Math.sin((a2-2.6)*2)),low:2.2*back,lx:-1.2,ly:on>.5?(a2-2.7)*1.2:0,eye:hot?f<70?"wide":"half":f>10&&f<60?"angry":"open",
-mouth:f>11&&f<63?"open":hot?"blep":"flat",blush:!1,uncurl:.5*back,curl:.3*wave(f,2)}},after:(d,f,P,o)=>{let[on,a2]=BLADE(f),m=[P.head[0]-5,P.head[1]+4],tip=n=>[m[0]+Math.cos(a2)*n,
-m[1]-Math.sin(a2)*n];if(o.duel||SHOTS.forEach(([t,dir])=>{let k=f-t;if(k<0||k>12)return;let g=BLADE(t+3)[1],[x1,y1]=[18+Math.cos(g)*14,35-Math.sin(g)*14],y=y1;if(k<3){let x=-4+k*4;
-line(d,x,y,x+5,y,"#ff5a5a")}else{k<5&&star(d,x1,y1,k<4?3:2,"#ffffff");let q=k-3,x=x1+q*6,v=y1-q*(4+dir);line(d,x,v,x+4,v-4-dir,"#ff5a5a")}}),on>.05){let[x,y]=tip(19*on),l=layer();line(
-l,m[0],m[1],x,y,"#ff6b9d",3),l.forEach((c,i)=>{c&&(d[i]=f%4<2?c:mix(c,"#ffffff",.15))}),line(d,m[0],m[1],x,y,"#fff0f6")}if(f>63&&f<80)for(let i=0;i<3;i++){let q=(f+i*5)%15;f-q>60&&
-rect(d,m[0]-2+Math.round(1.5*Math.sin(q/2+i))-i,m[1]-3-q,q<10?3:2,q<10?3:2,q<7?"#c9c6de":"#8f8bb8")}}},"steal-snap":{group:"egg",once:1,stash:1,len:96,name:"Half of everything",about:"\
-Takes over the six stones of Salty",pose:f=>{let gone=ramp(f,28,42)*(1-ramp(f,60,74));return{paw:SNAP.hand(f),lx:f>44&&f<50?-1:f>50&&f<56?1:-1,ly:f<20?-.6:f>44?1.2:0,eye:f>24&&f<34?
-"wide":f>48&&f<50?"shut":f>6&&f<22?"half":"open",mouth:f>24&&f<60?"dot":f<20?"smile":"flat",blush:!1,fade:gone||void 0}},grip:[f=>SNAP.hand(f)],prop:(d,f)=>{let[x,y]=SNAP.glove(f);
-GAUNTLET(d,x,y,f,f>8&&f<24)},after:(d,f,P,o)=>{if(!((o.t??1)<1)){if(f>22&&f<28){let[x,y]=SNAP.glove(22),r2=(f-22)*4;for(let i=0;i<12;i++){let a2=i*TAU/12;line(d,x+Math.cos(a2)*r2,y+
-Math.sin(a2)*r2,x+Math.cos(a2)*(r2+3),y+Math.sin(a2)*(r2+3),"#ffffff")}}if(f>30&&f<50)for(let i=0;i<12;i++){let q=f-30-i;q>0&&q<12&&put(d,26+i*3+q*1.4,40-i*7%16-q*.8,i%2?mix(GREEN,
-"#8f8bb8",.5):"#8f8bb8")}}}}});let TOT=["...oo......",".ooooo..oo.","oooooo.o..o","oooooooo..o",".oooooooooo","..oooooooo.","..o....o..."],tot=(d,x,y,c,k=1,o={})=>{if(k<=0)return;x=
-Math.round(x),y=Math.round(y);let l=layer(),n=11*ramp(k,.25,1),at2=i=>o.flip?x+10-i:x+i;n>0&&(TOT.forEach((r2,j)=>[...r2].forEach((q,i)=>{q==="o"&&i<n&&put(l,at2(i),y-6+j-(j>5&&i===
-2&&o.step?1:0),typeof c=="function"?c(i,j):c)})),stamp(d,l));let e2=Math.min(at2(1),at2(3)),right=(o.look??(o.flip?1:-1))>0?1:0;if(k<.12||o.eye==="shut"){rect(d,e2,y-4,3,1,INK);return}
-if(o.eye==="happy"){put(d,e2,y-3,INK),put(d,e2+1,y-4,INK),put(d,e2+2,y-3,INK);return}rect(d,e2,y-5,3,3,"#ffffff"),rect(d,e2+right,y-(o.down?4:5),2,2,INK),put(d,e2+right,y-(o.down?4:
-5),"#ffffff")},TINTS2=["#22d3ee","#fbbf24","#f472b6"],SPOTS=P=>[[1,47],[41,28+(P.bob||0)],[P.head[0]-3,P.head[1]-9]],cameleon=(f,on,off)=>Math.min(ramp(f,on,on+14),1-ramp(f,off,off+
-12)),FOODS=[(x,y)=>y<25&&x>22&&x<40?"#4fb84a":(x+3*(Math.floor(y/4)%2))%6<1&&y%4<2?"#ffe39a":"#ff4f6d",(x,y)=>!(x>20&&x<32&&y>24&&y<38)&&hash(Math.floor(x/2),Math.floor(y/2))>.8?"#\
-5a3420":"#dba45c",(x,y)=>y>38&&y<44&&x>30&&x<45?"#ff5a6a":Math.sin(x*.9+Math.sin(y*.7))>.25?"#2f8f3f":"#7fd65f"],shown=f=>fadeTo(SKIN,FOODS[Math.floor(f/32)%3],Math.min(ramp(f%32,2,
-9),1-ramp(f%32,24,31))),BOWL=(d,x,y,a2)=>{let l=layer(),c=Math.cos(a2),s=Math.sin(a2);for(let j=0;j<52;j++)for(let i=0;i<68;i++){let p=i+.5-x,q=j+.5-y,u=p*c+q*s,v=-p*s+q*c;v>-3&&v<
-3&&Math.abs(u)<7.4-Math.max(0,v)*1.1&&put(l,i,j,v<-1.7?"#dff1ff":Math.abs(u)<1.6&&v>-.6&&v<1.6?"#ffffff":"#5b9dff")}stamp(d,l,{shade:!1})},PLEA=f=>{let bang2=bump2(f,8,12,13,15)+bump2(
-f,17,21,22,24),up=ease(ramp(f,34,42))*(1-ease(ramp(f,70,78)));return{x:10,y:44-7*bang2-13*up,a:Math.PI*ease(ramp(f,40,48))*(1-ease(ramp(f,66,74)))}},bump2=(f,a2,b,c,d)=>ease(ramp(f,
-a2,b))*(1-ramp(f,c,d));Object.assign(A,{"team-call":{group:"Using subagents",name:"They were there all along",about:"He calls the little ones",once:1,len:88,pose:f=>{let see=f<14?0:
-f<28?1:f<42?2:f<56?3:0,joy=f>50&&f<70;return{hx:f<14?Math.round(1.5*Math.sin(f/3)):0,hy:see===1||see===3?2:0,lx:f<14?1.6*Math.sin(f/2.4):see===1?-1.4:see===2?1.6:0,ly:see===1?1.2:see===
-2?-.2:see===3?-1.6:0,eye:joy?"happy":f>40&&f<50?"wide":"open",mouth:f>2&&f<12?f%5<3?"dot":"flat":"smile",tap:f<14&&f%6<3?2:0,curl:.3*wave(f,2)}},after:(d,f,P)=>{if(f>2&&f<14)for(let i=0;i<
-2;i++){let n=f-3-i*4;n>=0&&n<7&&art(d,8-n,24-n-i*2,[".##",".#.","##."],{"#":GOLD})}SPOTS(P).forEach(([x,y],i)=>{let j=f>52&&f<72?3*arc((f+i*3)%9/9):0;tot(d,x,y-j,TINTS2[i],cameleon(
-f,14+i*13,72+i*2),{eye:j?"happy":f%40===30?"shut":"open",flip:i===1&&f<50})})}},"team-watch":{group:"Using subagents",name:"One eye on each of them",about:"The little ones are at w\
-ork",pop:14,len:96,pose:f=>{let nap=f>44&&f<78,jolt=f>66&&f<72;return{front:!0,lx:nap?0:-1.7,ly:nap?-1.7:1,l2:nap?[0,-1.7]:[1.7,1],eye:jolt?"shut":"open",hy:jolt?f%4<2?2:-1:0,mouth:nap?
-"dot":"flat",curl:.3*wave(f,2)}},after:(d,f,P,o)=>{let k=o.t??1,a2=f%12,hit=a2>5&&a2<8,y=47,z=f>26&&f<68,at2=ease(ramp(k,.4,1));if(k>.4&&fromBelow(d,10*(1-at2),l=>flat(l,1,44,5,4,kind(
-Math.floor(f/24)))),k>.85){let l=layer();line(l,10,43,hit?6:10,hit?42:37,"#c98a3a"),rect(l,hit?4:8,hit?41:35,4,2,"#cfd3ea"),stamp(d,l,{shade:!1}),hit&&(put(d,1,41,GOLD),put(d,6,40,
-GOLD))}if(tot(d,8,y,TINTS2[0],k,{step:a2<6}),k>.4&&fromBelow(d,12*(1-at2),l=>flat(l,61,39,6,8,PAPER)),k>=1){let n=Math.floor(f/8)%6;for(let i=0;i<3;i++)n>i&&rect(d,62,40+i*2,i===2?
-2:4,1,"#8b86a8")}tot(d,49,y,TINTS2[1],k,{flip:1,step:f%16<8});let[u,v]=P.head;if(tot(d,u-4,v-13-(f>67&&f<76?4*arc((f-67)/9):0),TINTS2[2],k,{eye:z?"shut":"open",look:f%24<12?-1:1}),
-z){let n=(f-28)%16;n<12&&art(d,u+6+Math.round(n/3),v-17-Math.round(n/2),n<5?["##","##"]:["###",".#.","###"],{"#":"#b9b2e6"})}}},"team-teach":{group:"Using subagents",name:"Teaches \
-them to change colour",about:"One of them gets it wrong",once:1,len:104,pose:f=>{let c=[SKIN,solid("#f472b6"),solid("#5b9dff"),bands(f*2),SKIN],t=[14,34,66,92],i=t.filter(q=>f>=q).
-length,wrong=f>44&&f<58;return{fill:i?fadeTo(c[i-1],c[i],ramp(f,t[i-1],t[i-1]+5)):SKIN,hy:[14,34,66].some(q=>f>=q-4&&f<q)?1:[14,34,66].some(q=>f>=q&&f<q+5)?-2:0,lx:wrong?1.6:-1.2,ly:wrong?
-0:.8,eye:wrong&&f<54?"half":f>74&&f<88?"happy":"open",mouth:wrong?"flat":"smile",curl:.3*wave(f,2)}},after:(d,f,P)=>SPOTS(P).forEach(([x,y],i)=>{let own=TINTS2[i],lag=5+i*2,bad=i===
-1&&f>=34+lag&&f<56,c=f<14+lag?own:f<34+lag?"#f472b6":bad?"#fbbf24":f<66+lag?"#5b9dff":f<92?(u,v)=>kind((u+v+f/2)/2):own,j=f>72&&f<90?3*arc((f+i*3)%9/9):bad&&f>50?1.5*arc((f-50)/6):
-0;tot(d,x,y-j,c,Math.min(cameleon(f,i*2-4,90+i),1),{eye:j>1?"happy":bad&&f>47&&f<50?"shut":"open",look:i===1&&f<50?1:-1,down:bad}),bad&&f>44&&mark(d,x+12,y-14,"?","#f59e0b")})},"te\
-am-thanks":{group:"Using subagents",name:"A pat for each of them",about:"The little ones are done",once:1,len:96,pose:f=>{let n=bump2(f,6,13,22,28),t=ease(ramp(f,26,34))*(1-ease(ramp(
-f,52,60))),up=f>58&&f<70;return{hx:-2*n,hy:6*n+(up?1+Math.round(Math.sin(f)):0),lx:n>.3?-1.2:t>.3?1.6:up?0:f>80?-1.4:0,ly:n>.3?1:up?-1.6:f>80?1:0,eye:n>.7||up?"happy":"open",blush:2,
-tailTo:t>.02?[47,21+Math.round(1.6*Math.sin(f/1.6)),t,"pat"]:void 0}},after:(d,f,P)=>{SPOTS({...P,head:[P.head[0],P.head[1]]}).forEach(([x,y],i)=>{let t=[13,34,58][i],pat=f>t&&f<t+
-14;tot(d,x,y+(pat&&f%4<2&&i===1?1:0),TINTS2[i],i?cameleon(f,i*2-4,70+i*3):Math.min(1,Math.max(1-ramp(f,72,82),f<92?.2:0)),{eye:pat?"happy":!i&&(f===86||f===87||f>90)?"shut":"open"});
-let k=f-t-3;heart(d,x+(i?12:1),y-10-k/2,k,17-k)})}},"hungry-shows":{group:"Hungry",name:"You can see what he thinks of",about:"He does not say it, his skin does",len:96,pose:f=>{let g=f%
-32,on=g>8&&g<25,last=f>64;return{fill:shown(f),fat:on?.7*Math.abs(Math.sin(g*.8)):0,hy:1,lx:last&&g>14&&on?1.6:-.4,ly:last&&g>14&&on?.8:-1.2,eye:last&&g>14&&g<22?"wide":last&&g>21&&
-g<27?"shut":on?"happy":"half",mouth:last&&g>14?"flat":on?"blep":"flat",blush:last?2:1,curl:.3*wave(f,2)}},after:(d,f,P)=>{let k=f%32-11;if(k>0&&k<12){let x=P.head[0]-6,y=P.head[1]+
-7+(k>5?(k-5)**2*.5:0);y<46&&rect(d,x,y,1,Math.min(3,k),"#6cc4ec")}}},"hungry-bowl":{group:"Hungry",name:"Shows you his empty bowl",about:"One crumb is left in it",stash:1,len:96,pose:f=>{
-let b=PLEA(f),up=b.a>1,eat=f>54&&f<66,you=f>22&&f<36||f>78&&f<92;return{paw:[Math.round(b.x)+5,Math.round(b.y)-1],lx:you?0:-1.2,ly:you?0:f>50&&f<58?1.4:up?-.2:1,eye:you?f%14<2?"shu\
-t":"open":eat&&f>58?"happy":up&&f<56?"wide":"half",mouth:you?"sad":f>54&&f<58?"open":f>58&&f<66&&f%4<2?"dot":"flat",hy:you?2:1,curl:-.2,blush:!1}},prop:(d,f)=>{let b=PLEA(f);if(BOWL(
-d,b.x,b.y,b.a),Math.abs(b.y-44)<1&&(f===14||f===15||f===23||f===24))for(let x of[0,19])put(d,x,42,GOLD)},after:(d,f,P,o)=>{if((o.t??1)<1)return;let m=[P.head[0]-7,P.head[1]+4],k=f-
-48,y=Math.min(46,35+k*k*.3);if(k<0)return;let out=f<54?0:f<57?(f-53)/3:Math.max(0,1-(f-56)/3),at2=[10,46],e2=[m[0]+(at2[0]-m[0])*out,m[1]+(at2[1]-m[1])*out];out>0&&(line(d,m[0],m[1],
-e2[0],e2[1],"#ff6b8f"),rect(d,e2[0]-1,e2[1]-1,2,2,"#ff6b8f")),f<57?rect(d,10,y,2,2,"#dba45c"):out>0&&rect(d,e2[0],e2[1],2,2,"#dba45c")}},"hungry-lolly":{group:"Hungry",name:"Takes \
-his own tail for a lollipop",about:"It was not a good idea",once:1,len:100,pose:f=>{let near2=ease(ramp(f,14,28))*(1-ease(ramp(f,66,78))),lick=f>36&&f<56,ew=f>57&&f<76;return{tailTo:near2>
-.02?[9,29,near2,"lolly"]:void 0,lx:f<14?1.6:near2>.3?-1.2:0,ly:f<14?.4:0,hy:f<12||lick&&f%8<4?1:0,hx:ew?1:0,eye:f>6&&f<34?"wide":lick?"happy":ew?f<62?"wide":"shut":"half",mouth:ew?
-f<62?"flat":"blep":f>20&&f<36?"open":"flat",dx:ew&&f>62&&f%4<2?1:0,blush:!1}},after:(d,f,P)=>{let near2=ease(ramp(f,14,28))*(1-ease(ramp(f,66,78))),k=Math.min(ramp(f,4,10),1-ramp(f,
-56,60));if(P.tip&&k>0){let[x,y]=P.tip,l=layer(),r2=5.2*k;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){let h=Math.hypot(i,j);h<=r2&&!(x>15&&P.over?.[Math.round(y+j)*68+Math.round(x+
-i)])&&put(l,x+i,y+j,Math.floor((Math.atan2(j,i)/TAU+h/7+3)*4)%2?"#ff6b9d":"#fff6fa")}stamp(d,l,{shade:!1})}if(f>36&&f<56&&f%8<5){let m=[P.head[0]-7,P.head[1]+4];line(d,m[0],m[1],14,
-28+f%8,"#ff6b8f",2)}}}}),A["hang-dangle"]={group:"roof",name:"Dangles by his tail",pose:f=>({front:!0,hang:!0,air:!0,notail:!0,armL:1+.3*wave(f,2),armR:1-.3*wave(f,2),dx:Math.round(
-2.4*wave(f)),dy:9,eye:f%48>40&&f%48<44?"shut":"open"}),under:(d,f)=>{let l=layer(),x=34+Math.round(2.4*wave(f));for(let i=0;i<=30;i++){let t=i/30;ell(l,34+(x-34)*t*t+Math.sin(t*6.2)*
-1.6,7+16*t,1.5,1.5,GREEN)}ell(l,31,8,3.6,1.6,GREEN),part("body"),l.forEach((c,i)=>{c&&(l[i]=SKIN(i%68,Math.floor(i/68)))}),stamp(d,l)}};let CACTUS=(d,x,y)=>{x=Math.round(x);let l=layer(),
-c="#c9cbdc";rect(l,x,y-11,3,11,c),rect(l,x-3,y-8,2,4,c),rect(l,x-3,y-5,4,2,c),rect(l,x+4,y-9,2,4,c),rect(l,x+2,y-6,4,2,c),stamp(d,l)},CACTI=(d,f)=>{let x=-8+f%24*3.3;CACTUS(d,x,48)},
-DIGIT=Object.fromEntries("###|#.#|#.#|#.#|### .#.|##.|.#.|.#.|### ###|..#|###|#..|### ###|..#|###|..#|### #.#|#.#|###|..#|..# ###|#..|###|..#|### ###|#..|###|#.#|### ###|..#|..#|.#\
-.|.#. ###|#.#|###|#.#|### ###|#.#|###|..#|###".split(" ").map((g,i)=>[i,g.split("|")])),VISITORS={rabbit:(d,f)=>{let l=layer(),t=f%8<4?1:0;rect(l,4,8+t,3,12,"#f3f6ff"),rect(l,11,7-
-t,3,13,"#f3f6ff"),ell(l,9,22,8,7,"#f3f6ff"),rect(l,4,27,11,12,"#f3f6ff"),stamp(d,l),rect(d,5,11+t,1,8,"#ff8fb1"),rect(d,12,10-t,1,9,"#ff8fb1");for(let x of[4,11])rect(d,x,18,4,4,"#\
-e8374a"),rect(d,x+1,19,2,2,INK),put(d,x+1,19,"#fff");line(d,3,16,7,18,INK),line(d,14,16,10,18,INK),rect(d,3,24,13,5,INK);for(let i=0;i<6;i++)rect(d,4+i*2,24,1,2,"#fff"),rect(d,5+i*
-2,27,1,2,"#fff")},tentacle:(d,f)=>{let l=layer(),p=[];for(let i=0;i<=50;i++){let t=i/50,g=t>.6?(t-.6)*11:0,x=9+Math.sin(t*4+f*.45)*3.4*t+(t>.6?-Math.sin(g)*4:0),y=38-29*Math.min(t,
-.66)/.66+(t>.6?4-Math.cos(g)*4:0);p.push([x,y]),disc(l,x,y,7.4-4.6*t)}l.forEach((v,i)=>{v&&(l[i]="#8b5cf6")}),stamp(d,l),p.forEach(([x,y],i)=>{i%6===2&&rect(d,x-2,y,2,2,"#f7c6ff")})},
-snake:(d,f)=>{let l=layer();for(let y=14;y<40;y++){let x=9+Math.round(4*Math.sin((y+f*.3)*.75));rect(l,x-2,y,5,1,Math.floor((y+60)/4)%2?"#fbbf24":"#e8507a")}stamp(d,l);let h=layer();
-ell(h,8,11,7,5,"#7ed957"),stamp(d,h);for(let x of[4,10])rect(d,x,8,3,3,"#fff"),put(d,x+1,9,INK);rect(d,3,13,10,1,INK),f%8<5&&(rect(d,6,14,1,4,"#ff4f6d"),put(d,5,18,"#ff4f6d"),put(d,
-7,18,"#ff4f6d"))}},saucer=(d,f,y)=>{let l=layer();ell(l,34,y,25,5,"#8f8bd6"),stamp(d,l);let b=layer();ell(b,34,y+4,11,3,"#6b63c4"),stamp(d,b);for(let i=0;i<6;i++)rect(d,13+i*8,y,2,
-2,(i+Math.floor(f/4))%3?"#4a4080":kind(i))},canopy=d=>{let l=layer();for(let y=0;y<11;y++)for(let x=14;x<55;x++)((x-34)/20)**2+((y-10)/10)**2<=1&&put(l,x,y,Math.floor((x-14)/8)%2?"\
-#fff":"#e8374a");stamp(d,l)},WEB=(x,y,head)=>y>36&&!head?"#3f63e8":(x+y)%6===0||(x-y+60)%6===0?"#a81c35":"#e8374a";Object.assign(A,{"egg-spider":{group:"egg",name:"Spider Rollo",about:"\
-Swings past on his tail",pose:f=>({air:!0,dangle:!0,paddle:!0,tailTo:[65,38,1,"rope"],lx:-1,ly:.4,fill:WEB,eye:"mask",mouth:"none",blush:!1}),prop:(d,f,P,o)=>{if(!o.plain)for(let y=0;y<
-4;y++)put(d,34,y,"#f3f6ff")}},"egg-spin":{group:"part",name:"Spider roll",pose:f=>({air:!0,ball:Math.floor(f/1.5),fill:WEB})},"hang-shiver":{group:"roof",name:"Clings on, terrified",
-pose:f=>({air:!0,hang:!0,dx:f%4<2?1:0,eye:"wide",lx:-1,ly:-.6,mouth:"open",fill:()=>mix(GREEN,"#ffffff",.45)}),prop:(d,f,P)=>sweat(d,f,P.head[0]-13,P.head[1]-8)},"egg-run":{group:"\
-part",name:"Runs for his life",pose:f=>({walk:f*1.5,bob:f%4<2?0:1,eye:"wide",mouth:"open",lx:1,hx:-1,uncurl:.6})},"egg-worry":{group:"part",name:"Worried",pose:f=>({eye:"wide",mouth:"\
-flat",lx:-1,dx:f%6<3?1:0,curl:.5,hy:1})},"egg-hit":{group:"part",once:1,name:"Hit by a snowball",pose:f=>({eye:f<6?"shut":"open",mouth:f<6?"open":"flat",hx:f<3?2:0,dx:f<3?1:0,fill:(x,y)=>y<
-24+4*Math.sin(x)+4?"#f3f6ff":GREEN})},"egg-nose":{group:"part",once:1,name:"Looks at it closely",pose:f=>({hx:-Math.round(3*ramp(f,4,10)*(1-ramp(f,40,46))),hy:Math.round(3*ramp(f,4,
-10)*(1-ramp(f,40,46))),lx:-1.4,ly:.8,eye:f>34?"wide":"open",mouth:"flat"})},"egg-lick":{group:"part",name:"Licks your pointer",pose:f=>({mouth:"yawn",eye:"wide",hx:-1,track:!0})},"\
-egg-ew":{group:"part",once:1,name:"That was not a fly",pose:f=>({mouth:f<26?"blep":"sad",eye:f<6?"wide":f<26?"shut":"half",dx:f>5&&f<24&&f%4<2?1:0,hy:f<26?1:0})},"egg-egg":{group:"\
-egg",raw:1,name:"A strange egg",about:"He hatches it by accident",pose:()=>({air:!0}),prop:(d,f,P,o)=>{let l=layer();ell(l,34,38,7.6,9.6,"#fff6e2"),stamp(d,l);for(let[x,y,r2]of[[30,
-35,2],[37,40,2.4],[35,32,1.4],[30,43,1.4]])ell(d,x,y,r2,r2,o.tone||"#22d3ee");if(o.crack)for(let[i,j]of[[27,37],[28,36],[29,37],[30,38],[31,37],[32,36],[33,37],[34,38],[35,37],[36,
-36],[37,37],[38,38],[39,37],[40,36],[41,37]].slice(0,o.crack*5))put(d,i,j,INK)}},"egg-yarn":{group:"part",raw:1,name:"Runaway yarn",pose:()=>({air:!0}),prop:d=>{let l=layer();ell(l,
-34,26,23,23,"#e8507a"),stamp(d,l);for(let[cx2,cy2,r2]of[[20,14,14],[20,14,18],[20,14,22],[50,40,15],[50,40,19],[46,8,12],[46,8,16],[16,44,14],[16,44,18]])for(let i=0;i<160;i++){let x=cx2+
-Math.cos(TAU*i/160)*r2,y=cy2+Math.sin(TAU*i/160)*r2;Math.hypot(x-34,y-26)<21.5&&put(d,x,y,r2%4?"#ff8fb1":"#b83560")}}},"egg-snowed":{group:"egg",once:1,name:"Snowed under",about:"T\
-he little ones started it",pose:f=>({eye:f<14?"half":f<32?"shut":"open",mouth:f<32?"flat":"smile",dx:f>15&&f<32?f%4<2?2:-2:0,curl:f>15&&f<32?.6*wave(f,8):0,fill:(x,y)=>{let k=1-ramp(
-f,18,30);return k>0&&y<24+15*k+2*Math.sin(x*1.1)?"#f3f6ff":GREEN}}),after:(d,f)=>{if(f>16&&f<36)for(let i=0;i<16;i++){let k=(f-16+i*3)%14,s=i%2?1:-1;f-16>k&&rect(d,32+s*(10+k*1.6+i%
-5),26+i%4*3-5*arc(k/9)+k*k*.1,2,2,"#fff")}}},"egg-fin":{group:"egg",name:"Shark?",about:"Look closer",pose:f=>({low:5,hy:9,lx:-1,walk:void 0,eye:"open"}),prop:d=>{let l=layer();poly(
-l,[[31,38],[35,18],[45,6],[43,18],[49,38]],"#8d93c4"),stamp(d,l),rect(d,37,24,1,10,"#6d679c"),rect(d,40,20,1,14,"#6d679c")}},"egg-land":{group:"egg",once:1,name:"Hero landing",about:"\
-After the swing",pose:f=>{let up=ramp(f,14,22),y=60-ramp(f,24,42)*50;return{low:4*(1-up),hy:Math.round(4*(1-up)),uncurl:.8*(1-up),eye:f<34?"mask":f<38?"shut":"open",mouth:f<34?"non\
-e":"flat",blush:f>34,paw:f<18?[15,43]:void 0,lx:-1,fill:(a2,b)=>b<y?WEB(a2,b):SKIN(a2,b)}},prop:(d,f)=>{if(f<10)for(let s of[-1,1])for(let i=0;i<3;i++)rect(d,32+s*(14+f*1.3+i*3),46-
-i*(f/5),2,2,"#8f8bb8")}},"egg-rocket":{group:"egg",name:"Rocket Rollo",about:"Late for something",pose:f=>({air:!0,dy:-8+(f%6<3?0:1),lx:-1.4,ly:0,eye:"wide",mouth:"open",glasses:!0}),
+assign(A,{"egg-juggle":{group:"egg",once:1,len:132,name:"Five at once",about:"Only in his jester suit",pose:f=>{let up=ease(ramp(f,2,8))*(1-ease(ramp(f,109,117))),eat=f>84&&f<118,n=JUGGLED(
+f);return{front:!0,armL:up*(1.5+.35*wave(f,8)),armR:up*(1.5+.35*wave(f,8,.5)),lx:eat?0:1.6*wave(f,4),ly:f>6&&f<116?-1.4:0,eye:f>118&&f<126?"happy":"open",mouth:eat?"open":f>117&&f<
+122?"dot":"grin",br:eat&&(f-86)%6<2?1:0,blush:!1,fill:()=>n<0?GREEN:KINDS2[n]}},prop:(d,f)=>{for(let i=0;i<5;i++){let s=6+i*5,e2=84+i*6;if(f<s||f>=e2+9)continue;let k=(f-s)/25,t=k%
+1,x,y;if(f<s+4){let u=(f-s)/4;x=34+-24*u,y=40+-12*u}else if(f>=e2){let u=(f-e2)/9,[a2,b]=BALLWAY((e2-s)/25%1);x=a2+(34-a2)*u,y=b+(31-b)*u*u-3*arc(u)}else[x,y]=BALLWAY(t);let l=layer();
+ell(l,x,y,2.6,2.6,KINDS2[i]),stamp(d,l),put(d,x-1,y-1,"#ffffff")}}},"steal-mirror":{group:"egg",once:1,len:96,name:"The mirror is better at it",about:"Takes over the mirror of Gus",
+pose:f=>{let mine=f<40?fadeTo(SKIN,solid("#fbbf24"),ramp(f,22,28)):f<60?fadeTo(solid("#fbbf24"),solid("#a78bfa"),ramp(f,40,46)):f<74?fadeTo(solid("#a78bfa"),bands(f*2),ramp(f,58,63)):
+f<84?fadeTo(bands(f*2),solid("#d9d6ea"),ramp(f,74,78)):fadeTo(solid("#d9d6ea"),SKIN,ramp(f,84,94)),near2=ease(ramp(f,8,14))*(1-ease(ramp(f,50,54)));return{fill:mine,hx:Math.round(-1*
+near2+2*ease(ramp(f,70,74))*(1-ease(ramp(f,86,94)))),lx:-1.2,ly:0,eye:f>50&&f<58||f>69&&f<84?"wide":f>59&&f<68?"angry":f>28&&f<38?"half":"open",mouth:f>71&&f<84?"open":f>58&&f<70?"\
+grit":f>28&&f<40?"smile":"flat",blush:!1,dx:Math.round(2*ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))))+(f>60&&f<69&&f%4<2?1:0),curl:f<60?.3*wave(f):0,uncurl:.7*ease(ramp(f,70,74))*(1-
+ease(ramp(f,86,94)))}},under:(d,f,P,o)=>{let g=f<30?void 0:f<50?fadeTo(SKIN,solid("#fbbf24"),ramp(f,29,33)):f<66?fadeTo(solid("#fbbf24"),DOTS,ramp(f,49,52)):fadeTo(DOTS,PLAID,ramp(
+f,66,69));GLASS(d,ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))),f,g,f>68,o)},after:(d,f,P)=>{if(f>68&&f<80)for(let[x,y,t]of[[3,12,68],[15,17,71]]){let k=f-t;k>=0&&k<8&&star(d,x,y,k>1&&
+k<6?2:1,"#ffffff")}f>50&&f<58&&mark(d,P.head[0]+16,P.head[1]-13,"?","#ffffff")}},"steal-fine":{group:"egg",once:1,stash:1,len:72,name:"It is a bit warm",about:"Takes over the burni\
+ng room of Bruno",pose:f=>{let sip=f>46&&f<60,k=ramp(f,20,40)*(1-ramp(f,62,71));return{front:!0,eye:sip?"shut":f>28&&f<36?"open":"half",lx:f>28&&f<36?f<32?-1:1:0,ly:f>28&&f<36?0:1,
+mouth:"flat",hold:38-Math.round(5*ease(ramp(f,43,47))*(1-ease(ramp(f,58,62)))),br:0,fill:fadeTo(SKIN,burning(f),k)}},prop:(d,f,P,o)=>A["long-coffee"].prop(d,f,P,o),under:(d,f,P,o)=>{
+(o.t??1)<1||flames(d,f,ease(ramp(f,0,14))*(1-ease(ramp(f,60,71))),34,3,64)},after:(d,f,P,o)=>{if((o.t??1)<1)return;let k=ease(ramp(f,4,18))*(1-ease(ramp(f,58,69)));flames(d,f,k,15,
+3,19,2),flames(d,f,k,15,47,64,5);for(let i=0;i<4;i++){let q=(f+i*9)%36;k>.5&&q<24&&put(d,8+i*17+Math.round(2*Math.sin(q/3)),30-q,i%2?"#ffd166":"#ff8a3c")}}},"steal-saber":{group:"e\
+gg",once:1,len:84,name:"A more civilized tongue",about:"Takes over the elegant staff of Salty",pose:f=>{let[on,a2]=BLADE(f),back=ease(ramp(f,2,10))*(1-ease(ramp(f,74,83))),hit=SHOTS.
+some(([t])=>f>=t+3&&f<t+5),hot=f>62&&f<76;return{dx:Math.round(3*back)+(hit?1:0)+(hot&&f<70&&f%4<2?1:0),hy:Math.round(on*1.6*Math.sin((a2-2.6)*2)),low:2.2*back,lx:-1.2,ly:on>.5?(a2-
+2.7)*1.2:0,eye:hot?f<70?"wide":"half":f>10&&f<60?"angry":"open",mouth:f>11&&f<63?"open":hot?"blep":"flat",blush:!1,uncurl:.5*back,curl:.3*wave(f,2)}},after:(d,f,P,o)=>{let[on,a2]=BLADE(
+f),m=[P.head[0]-5,P.head[1]+4],tip=n=>[m[0]+Math.cos(a2)*n,m[1]-Math.sin(a2)*n];if(o.duel||SHOTS.forEach(([t,dir])=>{let k=f-t;if(k<0||k>12)return;let g=BLADE(t+3)[1],[x1,y1]=[18+Math.
+cos(g)*14,35-Math.sin(g)*14],y=y1;if(k<3){let x=-4+k*4;line(d,x,y,x+5,y,"#ff5a5a")}else{k<5&&star(d,x1,y1,k<4?3:2,"#ffffff");let q=k-3,x=x1+q*6,v=y1-q*(4+dir);line(d,x,v,x+4,v-4-dir,
+"#ff5a5a")}}),on>.05){let[x,y]=tip(19*on),l=layer();line(l,m[0],m[1],x,y,"#ff6b9d",3),l.forEach((c,i)=>{c&&(d[i]=f%4<2?c:mix(c,"#ffffff",.15))}),line(d,m[0],m[1],x,y,"#fff0f6")}if(f>
+63&&f<80)for(let i=0;i<3;i++){let q=(f+i*5)%15;f-q>60&&rect(d,m[0]-2+Math.round(1.5*Math.sin(q/2+i))-i,m[1]-3-q,q<10?3:2,q<10?3:2,q<7?"#c9c6de":"#8f8bb8")}}},"steal-snap":{group:"e\
+gg",once:1,stash:1,len:96,name:"Half of everything",about:"Takes over the six stones of Salty",pose:f=>{let gone=ramp(f,28,42)*(1-ramp(f,60,74));return{paw:SNAP.hand(f),lx:f>44&&f<
+50?-1:f>50&&f<56?1:-1,ly:f<20?-.6:f>44?1.2:0,eye:f>24&&f<34?"wide":f>48&&f<50?"shut":f>6&&f<22?"half":"open",mouth:f>24&&f<60?"dot":f<20?"smile":"flat",blush:!1,fade:gone||void 0}},
+grip:[f=>SNAP.hand(f)],prop:(d,f)=>{let[x,y]=SNAP.glove(f);GAUNTLET(d,x,y,f,f>8&&f<24)},after:(d,f,P,o)=>{if(!((o.t??1)<1)){if(f>22&&f<28){let[x,y]=SNAP.glove(22),r2=(f-22)*4;for(let i=0;i<
+12;i++){let a2=i*TAU/12;line(d,x+Math.cos(a2)*r2,y+Math.sin(a2)*r2,x+Math.cos(a2)*(r2+3),y+Math.sin(a2)*(r2+3),"#ffffff")}}if(f>30&&f<50)for(let i=0;i<12;i++){let q=f-30-i;q>0&&q<12&&
+put(d,26+i*3+q*1.4,40-i*7%16-q*.8,i%2?mix(GREEN,"#8f8bb8",.5):"#8f8bb8")}}}}});let TOT=["...oo......",".ooooo..oo.","oooooo.o..o","oooooooo..o",".oooooooooo","..oooooooo.","..o....\
+o..."],tot=(d,x,y,c,k=1,o={})=>{if(k<=0)return;x=Math.round(x),y=Math.round(y);let l=layer(),n=11*ramp(k,.25,1),at2=i=>o.flip?x+10-i:x+i;n>0&&(TOT.forEach((r2,j)=>[...r2].forEach((q,i)=>{
+q==="o"&&i<n&&put(l,at2(i),y-6+j-(j>5&&i===2&&o.step?1:0),typeof c=="function"?c(i,j):c)})),stamp(d,l));let e2=Math.min(at2(1),at2(3)),right=(o.look??(o.flip?1:-1))>0?1:0;if(k<.12||
+o.eye==="shut"){rect(d,e2,y-4,3,1,INK);return}if(o.eye==="happy"){put(d,e2,y-3,INK),put(d,e2+1,y-4,INK),put(d,e2+2,y-3,INK);return}rect(d,e2,y-5,3,3,"#ffffff"),rect(d,e2+right,y-(o.
+down?4:5),2,2,INK),put(d,e2+right,y-(o.down?4:5),"#ffffff")},TINTS2=["#22d3ee","#fbbf24","#f472b6"],SPOTS=P=>[[1,47],[41,28+(P.bob||0)],[P.head[0]-3,P.head[1]-9]],cameleon=(f,on,off)=>Math.
+min(ramp(f,on,on+14),1-ramp(f,off,off+12)),FOODS=[(x,y)=>y<25&&x>22&&x<40?"#4fb84a":(x+3*(Math.floor(y/4)%2))%6<1&&y%4<2?"#ffe39a":"#ff4f6d",(x,y)=>!(x>20&&x<32&&y>24&&y<38)&&hash(
+Math.floor(x/2),Math.floor(y/2))>.8?"#5a3420":"#dba45c",(x,y)=>y>38&&y<44&&x>30&&x<45?"#ff5a6a":Math.sin(x*.9+Math.sin(y*.7))>.25?"#2f8f3f":"#7fd65f"],shown=f=>fadeTo(SKIN,FOODS[Math.
+floor(f/32)%3],Math.min(ramp(f%32,2,9),1-ramp(f%32,24,31))),BOWL=(d,x,y,a2)=>{let l=layer(),c=Math.cos(a2),s=Math.sin(a2);for(let j=0;j<52;j++)for(let i=0;i<68;i++){let p=i+.5-x,q=j+
+.5-y,u=p*c+q*s,v=-p*s+q*c;v>-3&&v<3&&Math.abs(u)<7.4-Math.max(0,v)*1.1&&put(l,i,j,v<-1.7?"#dff1ff":Math.abs(u)<1.6&&v>-.6&&v<1.6?"#ffffff":"#5b9dff")}stamp(d,l,{shade:!1})},PLEA=f=>{
+let bang2=bump2(f,8,12,13,15)+bump2(f,17,21,22,24),up=ease(ramp(f,34,42))*(1-ease(ramp(f,70,78)));return{x:10,y:44-7*bang2-13*up,a:Math.PI*ease(ramp(f,40,48))*(1-ease(ramp(f,66,74)))}},
+bump2=(f,a2,b,c,d)=>ease(ramp(f,a2,b))*(1-ramp(f,c,d));Object.assign(A,{"team-call":{group:"Using subagents",name:"They were there all along",about:"He calls the little ones",once:1,
+len:88,pose:f=>{let see=f<14?0:f<28?1:f<42?2:f<56?3:0,joy=f>50&&f<70;return{hx:f<14?Math.round(1.5*Math.sin(f/3)):0,hy:see===1||see===3?2:0,lx:f<14?1.6*Math.sin(f/2.4):see===1?-1.4:
+see===2?1.6:0,ly:see===1?1.2:see===2?-.2:see===3?-1.6:0,eye:joy?"happy":f>40&&f<50?"wide":"open",mouth:f>2&&f<12?f%5<3?"dot":"flat":"smile",tap:f<14&&f%6<3?2:0,curl:.3*wave(f,2)}},
+after:(d,f,P)=>{if(f>2&&f<14)for(let i=0;i<2;i++){let n=f-3-i*4;n>=0&&n<7&&art(d,8-n,24-n-i*2,[".##",".#.","##."],{"#":GOLD})}SPOTS(P).forEach(([x,y],i)=>{let j=f>52&&f<72?3*arc((f+
+i*3)%9/9):0;tot(d,x,y-j,TINTS2[i],cameleon(f,14+i*13,72+i*2),{eye:j?"happy":f%40===30?"shut":"open",flip:i===1&&f<50})})}},"team-watch":{group:"Using subagents",name:"One eye on ea\
+ch of them",about:"The little ones are at work",pop:14,len:96,pose:f=>{let nap=f>44&&f<78,jolt=f>66&&f<72;return{front:!0,lx:nap?0:-1.7,ly:nap?-1.7:1,l2:nap?[0,-1.7]:[1.7,1],eye:jolt?
+"shut":"open",hy:jolt?f%4<2?2:-1:0,mouth:nap?"dot":"flat",curl:.3*wave(f,2)}},after:(d,f,P,o)=>{let k=o.t??1,a2=f%12,hit=a2>5&&a2<8,y=47,z=f>26&&f<68,at2=ease(ramp(k,.4,1));if(k>.4&&
+fromBelow(d,10*(1-at2),l=>flat(l,1,44,5,4,kind(Math.floor(f/24)))),k>.85){let l=layer();line(l,10,43,hit?6:10,hit?42:37,"#c98a3a"),rect(l,hit?4:8,hit?41:35,4,2,"#cfd3ea"),stamp(d,l,
+{shade:!1}),hit&&(put(d,1,41,GOLD),put(d,6,40,GOLD))}if(tot(d,8,y,TINTS2[0],k,{step:a2<6}),k>.4&&fromBelow(d,12*(1-at2),l=>flat(l,61,39,6,8,PAPER)),k>=1){let n=Math.floor(f/8)%6;for(let i=0;i<
+3;i++)n>i&&rect(d,62,40+i*2,i===2?2:4,1,"#8b86a8")}tot(d,49,y,TINTS2[1],k,{flip:1,step:f%16<8});let[u,v]=P.head;if(tot(d,u-4,v-13-(f>67&&f<76?4*arc((f-67)/9):0),TINTS2[2],k,{eye:z?
+"shut":"open",look:f%24<12?-1:1}),z){let n=(f-28)%16;n<12&&art(d,u+6+Math.round(n/3),v-17-Math.round(n/2),n<5?["##","##"]:["###",".#.","###"],{"#":"#b9b2e6"})}}},"team-teach":{group:"\
+Using subagents",name:"Teaches them to change colour",about:"One of them gets it wrong",once:1,len:104,pose:f=>{let c=[SKIN,solid("#f472b6"),solid("#5b9dff"),bands(f*2),SKIN],t=[14,
+34,66,92],i=t.filter(q=>f>=q).length,wrong=f>44&&f<58;return{fill:i?fadeTo(c[i-1],c[i],ramp(f,t[i-1],t[i-1]+5)):SKIN,hy:[14,34,66].some(q=>f>=q-4&&f<q)?1:[14,34,66].some(q=>f>=q&&f<
+q+5)?-2:0,lx:wrong?1.6:-1.2,ly:wrong?0:.8,eye:wrong&&f<54?"half":f>74&&f<88?"happy":"open",mouth:wrong?"flat":"smile",curl:.3*wave(f,2)}},after:(d,f,P)=>SPOTS(P).forEach(([x,y],i)=>{
+let own=TINTS2[i],lag=5+i*2,bad=i===1&&f>=34+lag&&f<56,c=f<14+lag?own:f<34+lag?"#f472b6":bad?"#fbbf24":f<66+lag?"#5b9dff":f<92?(u,v)=>kind((u+v+f/2)/2):own,j=f>72&&f<90?3*arc((f+i*
+3)%9/9):bad&&f>50?1.5*arc((f-50)/6):0;tot(d,x,y-j,c,Math.min(cameleon(f,i*2-4,90+i),1),{eye:j>1?"happy":bad&&f>47&&f<50?"shut":"open",look:i===1&&f<50?1:-1,down:bad}),bad&&f>44&&mark(
+d,x+12,y-14,"?","#f59e0b")})},"team-thanks":{group:"Using subagents",name:"A pat for each of them",about:"The little ones are done",once:1,len:96,pose:f=>{let n=bump2(f,6,13,22,28),
+t=ease(ramp(f,26,34))*(1-ease(ramp(f,52,60))),up=f>58&&f<70;return{hx:-2*n,hy:6*n+(up?1+Math.round(Math.sin(f)):0),lx:n>.3?-1.2:t>.3?1.6:up?0:f>80?-1.4:0,ly:n>.3?1:up?-1.6:f>80?1:0,
+eye:n>.7||up?"happy":"open",blush:2,tailTo:t>.02?[47,21+Math.round(1.6*Math.sin(f/1.6)),t,"pat"]:void 0}},after:(d,f,P)=>{SPOTS({...P,head:[P.head[0],P.head[1]]}).forEach(([x,y],i)=>{
+let t=[13,34,58][i],pat=f>t&&f<t+14;tot(d,x,y+(pat&&f%4<2&&i===1?1:0),TINTS2[i],i?cameleon(f,i*2-4,70+i*3):Math.min(1,Math.max(1-ramp(f,72,82),f<92?.2:0)),{eye:pat?"happy":!i&&(f===
+86||f===87||f>90)?"shut":"open"});let k=f-t-3;heart(d,x+(i?12:1),y-10-k/2,k,17-k)})}},"hungry-shows":{group:"Hungry",name:"You can see what he thinks of",about:"He does not say it,\
+ his skin does",len:96,pose:f=>{let g=f%32,on=g>8&&g<25,last=f>64;return{fill:shown(f),fat:on?.7*Math.abs(Math.sin(g*.8)):0,hy:1,lx:last&&g>14&&on?1.6:-.4,ly:last&&g>14&&on?.8:-1.2,
+eye:last&&g>14&&g<22?"wide":last&&g>21&&g<27?"shut":on?"happy":"half",mouth:last&&g>14?"flat":on?"blep":"flat",blush:last?2:1,curl:.3*wave(f,2)}},after:(d,f,P)=>{let k=f%32-11;if(k>
+0&&k<12){let x=P.head[0]-6,y=P.head[1]+7+(k>5?(k-5)**2*.5:0);y<46&&rect(d,x,y,1,Math.min(3,k),"#6cc4ec")}}},"hungry-bowl":{group:"Hungry",name:"Shows you his empty bowl",about:"One\
+ crumb is left in it",stash:1,len:96,pose:f=>{let b=PLEA(f),up=b.a>1,eat=f>54&&f<66,you=f>22&&f<36||f>78&&f<92;return{paw:[Math.round(b.x)+5,Math.round(b.y)-1],lx:you?0:-1.2,ly:you?
+0:f>50&&f<58?1.4:up?-.2:1,eye:you?f%14<2?"shut":"open":eat&&f>58?"happy":up&&f<56?"wide":"half",mouth:you?"sad":f>54&&f<58?"open":f>58&&f<66&&f%4<2?"dot":"flat",hy:you?2:1,curl:-.2,
+blush:!1}},prop:(d,f)=>{let b=PLEA(f);if(BOWL(d,b.x,b.y,b.a),Math.abs(b.y-44)<1&&(f===14||f===15||f===23||f===24))for(let x of[0,19])put(d,x,42,GOLD)},after:(d,f,P,o)=>{if((o.t??1)<
+1)return;let m=[P.head[0]-7,P.head[1]+4],k=f-48,y=Math.min(46,35+k*k*.3);if(k<0)return;let out=f<54?0:f<57?(f-53)/3:Math.max(0,1-(f-56)/3),at2=[10,46],e2=[m[0]+(at2[0]-m[0])*out,m[1]+
+(at2[1]-m[1])*out];out>0&&(line(d,m[0],m[1],e2[0],e2[1],"#ff6b8f"),rect(d,e2[0]-1,e2[1]-1,2,2,"#ff6b8f")),f<57?rect(d,10,y,2,2,"#dba45c"):out>0&&rect(d,e2[0],e2[1],2,2,"#dba45c")}},
+"hungry-lolly":{group:"Hungry",name:"Takes his own tail for a lollipop",about:"It was not a good idea",once:1,len:100,pose:f=>{let near2=ease(ramp(f,14,28))*(1-ease(ramp(f,66,78))),
+lick=f>36&&f<56,ew=f>57&&f<76;return{tailTo:near2>.02?[9,29,near2,"lolly"]:void 0,lx:f<14?1.6:near2>.3?-1.2:0,ly:f<14?.4:0,hy:f<12||lick&&f%8<4?1:0,hx:ew?1:0,eye:f>6&&f<34?"wide":lick?
+"happy":ew?f<62?"wide":"shut":"half",mouth:ew?f<62?"flat":"blep":f>20&&f<36?"open":"flat",dx:ew&&f>62&&f%4<2?1:0,blush:!1}},after:(d,f,P)=>{let near2=ease(ramp(f,14,28))*(1-ease(ramp(
+f,66,78))),k=Math.min(ramp(f,4,10),1-ramp(f,56,60));if(P.tip&&k>0){let[x,y]=P.tip,l=layer(),r2=5.2*k;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){let h=Math.hypot(i,j);h<=r2&&!(x>15&&
+P.over?.[Math.round(y+j)*68+Math.round(x+i)])&&put(l,x+i,y+j,Math.floor((Math.atan2(j,i)/TAU+h/7+3)*4)%2?"#ff6b9d":"#fff6fa")}stamp(d,l,{shade:!1})}if(f>36&&f<56&&f%8<5){let m=[P.head[0]-
+7,P.head[1]+4];line(d,m[0],m[1],14,28+f%8,"#ff6b8f",2)}}}}),A["hang-dangle"]={group:"roof",name:"Dangles by his tail",pose:f=>({front:!0,hang:!0,air:!0,notail:!0,armL:1+.3*wave(f,2),
+armR:1-.3*wave(f,2),dx:Math.round(2.4*wave(f)),dy:9,eye:f%48>40&&f%48<44?"shut":"open"}),under:(d,f)=>{let l=layer(),x=34+Math.round(2.4*wave(f));for(let i=0;i<=30;i++){let t=i/30;
+ell(l,34+(x-34)*t*t+Math.sin(t*6.2)*1.6,7+16*t,1.5,1.5,GREEN)}ell(l,31,8,3.6,1.6,GREEN),part("body"),l.forEach((c,i)=>{c&&(l[i]=SKIN(i%68,Math.floor(i/68)))}),stamp(d,l)}};let CACTUS=(d,x,y)=>{
+x=Math.round(x);let l=layer(),c="#c9cbdc";rect(l,x,y-11,3,11,c),rect(l,x-3,y-8,2,4,c),rect(l,x-3,y-5,4,2,c),rect(l,x+4,y-9,2,4,c),rect(l,x+2,y-6,4,2,c),stamp(d,l)},CACTI=(d,f)=>{let x=-8+
+f%24*3.3;CACTUS(d,x,48)},DIGIT=Object.fromEntries("###|#.#|#.#|#.#|### .#.|##.|.#.|.#.|### ###|..#|###|#..|### ###|..#|###|..#|### #.#|#.#|###|..#|..# ###|#..|###|..#|### ###|#..|#\
+##|#.#|### ###|..#|..#|.#.|.#. ###|#.#|###|#.#|### ###|#.#|###|..#|###".split(" ").map((g,i)=>[i,g.split("|")])),VISITORS={rabbit:(d,f)=>{let l=layer(),t=f%8<4?1:0;rect(l,4,8+t,3,12,
+"#f3f6ff"),rect(l,11,7-t,3,13,"#f3f6ff"),ell(l,9,22,8,7,"#f3f6ff"),rect(l,4,27,11,12,"#f3f6ff"),stamp(d,l),rect(d,5,11+t,1,8,"#ff8fb1"),rect(d,12,10-t,1,9,"#ff8fb1");for(let x of[4,
+11])rect(d,x,18,4,4,"#e8374a"),rect(d,x+1,19,2,2,INK),put(d,x+1,19,"#fff");line(d,3,16,7,18,INK),line(d,14,16,10,18,INK),rect(d,3,24,13,5,INK);for(let i=0;i<6;i++)rect(d,4+i*2,24,1,
+2,"#fff"),rect(d,5+i*2,27,1,2,"#fff")},tentacle:(d,f)=>{let l=layer(),p=[];for(let i=0;i<=50;i++){let t=i/50,g=t>.6?(t-.6)*11:0,x=9+Math.sin(t*4+f*.45)*3.4*t+(t>.6?-Math.sin(g)*4:0),
+y=38-29*Math.min(t,.66)/.66+(t>.6?4-Math.cos(g)*4:0);p.push([x,y]),disc(l,x,y,7.4-4.6*t)}l.forEach((v,i)=>{v&&(l[i]="#8b5cf6")}),stamp(d,l),p.forEach(([x,y],i)=>{i%6===2&&rect(d,x-
+2,y,2,2,"#f7c6ff")})},snake:(d,f)=>{let l=layer();for(let y=14;y<40;y++){let x=9+Math.round(4*Math.sin((y+f*.3)*.75));rect(l,x-2,y,5,1,Math.floor((y+60)/4)%2?"#fbbf24":"#e8507a")}stamp(
+d,l);let h=layer();ell(h,8,11,7,5,"#7ed957"),stamp(d,h);for(let x of[4,10])rect(d,x,8,3,3,"#fff"),put(d,x+1,9,INK);rect(d,3,13,10,1,INK),f%8<5&&(rect(d,6,14,1,4,"#ff4f6d"),put(d,5,
+18,"#ff4f6d"),put(d,7,18,"#ff4f6d"))}},saucer=(d,f,y)=>{let l=layer();ell(l,34,y,25,5,"#8f8bd6"),stamp(d,l);let b=layer();ell(b,34,y+4,11,3,"#6b63c4"),stamp(d,b);for(let i=0;i<6;i++)
+rect(d,13+i*8,y,2,2,(i+Math.floor(f/4))%3?"#4a4080":kind(i))},canopy=d=>{let l=layer();for(let y=0;y<11;y++)for(let x=14;x<55;x++)((x-34)/20)**2+((y-10)/10)**2<=1&&put(l,x,y,Math.floor(
+(x-14)/8)%2?"#fff":"#e8374a");stamp(d,l)},WEB=(x,y,head)=>y>36&&!head?"#3f63e8":(x+y)%6===0||(x-y+60)%6===0?"#a81c35":"#e8374a";Object.assign(A,{"egg-spider":{group:"egg",name:"Spi\
+der Rollo",about:"Swings past on his tail",pose:f=>({air:!0,dangle:!0,paddle:!0,tailTo:[65,38,1,"rope"],lx:-1,ly:.4,fill:WEB,eye:"mask",mouth:"none",blush:!1}),prop:(d,f,P,o)=>{if(!o.
+plain)for(let y=0;y<4;y++)put(d,34,y,"#f3f6ff")}},"egg-spin":{group:"part",name:"Spider roll",pose:f=>({air:!0,ball:Math.floor(f/1.5),fill:WEB})},"hang-shiver":{group:"roof",name:"\
+Clings on, terrified",pose:f=>({air:!0,hang:!0,dx:f%4<2?1:0,eye:"wide",lx:-1,ly:-.6,mouth:"open",fill:()=>mix(GREEN,"#ffffff",.45)}),prop:(d,f,P)=>sweat(d,f,P.head[0]-13,P.head[1]-
+8)},"egg-run":{group:"part",name:"Runs for his life",pose:f=>({walk:f*1.5,bob:f%4<2?0:1,eye:"wide",mouth:"open",lx:1,hx:-1,uncurl:.6})},"egg-worry":{group:"part",name:"Worried",pose:f=>({
+eye:"wide",mouth:"flat",lx:-1,dx:f%6<3?1:0,curl:.5,hy:1})},"egg-hit":{group:"part",once:1,name:"Hit by a snowball",pose:f=>({eye:f<6?"shut":"open",mouth:f<6?"open":"flat",hx:f<3?2:
+0,dx:f<3?1:0,fill:(x,y)=>y<24+4*Math.sin(x)+4?"#f3f6ff":GREEN})},"egg-nose":{group:"part",once:1,name:"Looks at it closely",pose:f=>({hx:-Math.round(3*ramp(f,4,10)*(1-ramp(f,40,46))),
+hy:Math.round(3*ramp(f,4,10)*(1-ramp(f,40,46))),lx:-1.4,ly:.8,eye:f>34?"wide":"open",mouth:"flat"})},"egg-lick":{group:"part",name:"Licks your pointer",pose:f=>({mouth:"yawn",eye:"\
+wide",hx:-1,track:!0})},"egg-ew":{group:"part",once:1,name:"That was not a fly",pose:f=>({mouth:f<26?"blep":"sad",eye:f<6?"wide":f<26?"shut":"half",dx:f>5&&f<24&&f%4<2?1:0,hy:f<26?
+1:0})},"egg-egg":{group:"egg",raw:1,name:"A strange egg",about:"He hatches it by accident",pose:()=>({air:!0}),prop:(d,f,P,o)=>{let l=layer();ell(l,34,38,7.6,9.6,"#fff6e2"),stamp(d,
+l);for(let[x,y,r2]of[[30,35,2],[37,40,2.4],[35,32,1.4],[30,43,1.4]])ell(d,x,y,r2,r2,o.tone||"#22d3ee");if(o.crack)for(let[i,j]of[[27,37],[28,36],[29,37],[30,38],[31,37],[32,36],[33,
+37],[34,38],[35,37],[36,36],[37,37],[38,38],[39,37],[40,36],[41,37]].slice(0,o.crack*5))put(d,i,j,INK)}},"egg-yarn":{group:"part",raw:1,name:"Runaway yarn",pose:()=>({air:!0}),prop:d=>{
+let l=layer();ell(l,34,26,23,23,"#e8507a"),stamp(d,l);for(let[cx2,cy2,r2]of[[20,14,14],[20,14,18],[20,14,22],[50,40,15],[50,40,19],[46,8,12],[46,8,16],[16,44,14],[16,44,18]])for(let i=0;i<
+160;i++){let x=cx2+Math.cos(TAU*i/160)*r2,y=cy2+Math.sin(TAU*i/160)*r2;Math.hypot(x-34,y-26)<21.5&&put(d,x,y,r2%4?"#ff8fb1":"#b83560")}}},"egg-snowed":{group:"egg",once:1,name:"Sno\
+wed under",about:"The little ones started it",pose:f=>({eye:f<14?"half":f<32?"shut":"open",mouth:f<32?"flat":"smile",dx:f>15&&f<32?f%4<2?2:-2:0,curl:f>15&&f<32?.6*wave(f,8):0,fill:(x,y)=>{
+let k=1-ramp(f,18,30);return k>0&&y<24+15*k+2*Math.sin(x*1.1)?"#f3f6ff":GREEN}}),after:(d,f)=>{if(f>16&&f<36)for(let i=0;i<16;i++){let k=(f-16+i*3)%14,s=i%2?1:-1;f-16>k&&rect(d,32+
+s*(10+k*1.6+i%5),26+i%4*3-5*arc(k/9)+k*k*.1,2,2,"#fff")}}},"egg-fin":{group:"egg",name:"Shark?",about:"Look closer",pose:f=>({low:5,hy:9,lx:-1,walk:void 0,eye:"open"}),prop:d=>{let l=layer();
+poly(l,[[31,38],[35,18],[45,6],[43,18],[49,38]],"#8d93c4"),stamp(d,l),rect(d,37,24,1,10,"#6d679c"),rect(d,40,20,1,14,"#6d679c")}},"egg-land":{group:"egg",once:1,name:"Hero landing",
+about:"After the swing",pose:f=>{let up=ramp(f,14,22),y=60-ramp(f,24,42)*50;return{low:4*(1-up),hy:Math.round(4*(1-up)),uncurl:.8*(1-up),eye:f<34?"mask":f<38?"shut":"open",mouth:f<
+34?"none":"flat",blush:f>34,paw:f<18?[15,43]:void 0,lx:-1,fill:(a2,b)=>b<y?WEB(a2,b):SKIN(a2,b)}},prop:(d,f)=>{if(f<10)for(let s of[-1,1])for(let i=0;i<3;i++)rect(d,32+s*(14+f*1.3+
+i*3),46-i*(f/5),2,2,"#8f8bb8")}},"egg-rocket":{group:"egg",name:"Rocket Rollo",about:"Late for something",pose:f=>({air:!0,dy:-8+(f%6<3?0:1),lx:-1.4,ly:0,eye:"wide",mouth:"open",glasses:!0}),
 prop:(d,f)=>{let o=f%6<3?0:1,l=layer();ell(l,32,43+o,21,4.4,"#ece9ff"),poly(l,[[48,39+o],[57,33+o],[54,44+o]],"#e8374a"),stamp(d,l);let n=layer();ell(n,14,43+o,5,3.6,"#e8374a"),stamp(
 d,n);for(let x of[26,34,42])rect(d,x,42+o,3,2,"#22d3ee");let w=f%4<2?12:8;for(let x=0;x<w;x++)for(let y=-2;y<=2;y++)Math.abs(y)<=2.4*(1-x/w)&&put(d,54+x,43+o+y,x<4?"#fff3cf":x<8?GOLD:
 "#ff7a3d")}},"egg-ufo":{group:"egg",name:"Taken for a ride",about:"They only wanted to say hello",pose:f=>({air:!0,front:!0,dy:-2+Math.round(wave(f)),notail:!0,headOnly:!0,lx:1.4*wave(
@@ -971,58 +976,60 @@ firefly",name:"That was not a fly",hint:"He should look before he eats",play:"eg
 play("egg-hat",{who:"rabbit"})},{id:"hat-tentacle",name:"It has arms",hint:"Never trust the hat (2 of 3)",play:s=>s.play("egg-hat",{who:"tentacle"})},{id:"hat-snake",name:"On a spr\
 ing",hint:"Never trust the hat (3 of 3)",play:s=>s.play("egg-hat",{who:"snake"})},{id:"dodge",name:"Takes his time",hint:"Everything gets very slow"},{id:"giant",name:"Something en\
 ormous",hint:"The ground shakes"},{id:"pipe",name:"Through the pipe",hint:"It comes out somewhere else"},{id:"chomp",name:"Eats all the dots",hint:"Round and hungry"},{id:"runner",
-name:"No internet",hint:"What he does when the connection is gone"},{id:"wire",name:"Secret agent",hint:"Nobody touches the floor",needs:"ceiling"}].map(s=>({play:SCENES[s.id],...s})),
-achievements:[{id:"hats",name:"Well dressed",how:"Try on every hat",when:{each:SLOTS.head.filter(x=>!["bunny","toadstool","wreath","witch"].includes(x)).map(x=>"wear:"+x)}},{id:"ha\
-t",name:"Never trust the hat",how:"See all three things that live in it",when:{secretsOf:["hat-rabbit","hat-tentacle","hat-snake"]}},{id:"coffee-10",name:"Coffee break",how:"Give h\
-im 10 coffees",when:{count:"item:mug",of:10}},{id:"fish-1",name:"Something bit",how:"See him catch a fish",when:{count:"anim:fish-catch",of:1}},{id:"fish-huff-5",name:"Not his day",
-how:"See him catch nothing 5 times",when:{count:"anim:fish-huff",of:5}},{id:"colours",name:"Every colour",how:"Try on all of his colours",when:{each:["green","teal","amber","pink",
-"violet","coral","blue"].map(c=>"colour:"+c)}}],copies:{"gus:mirror":"steal-mirror","bruno:fine":"steal-fine","cobble:saber":"steal-saber","cobble:snap":"steal-snap"},moments:{fishing:SCENES.
-fishing},post:["A small surprise, and it has your name on it."],sayings:["Every wildcard is a small surprise.","If in doubt, change colour.","Patience catches the fly."],little:{names:TINT_OF,
-w:R.W,h:R.H,feet:{x:34,y:48},gap:46,scale:.5,speed:1.75*12*2.5,fps:12,total:(i,state)=>R.total(stateOf(i,state)),draw:(i,state,f,{dir,...o})=>{let id=stateOf(i,state),n=R.total(id);
-return{w:R.W,h:R.H,px:tinted(null,()=>OWN.draw(id,f%n,{shadow:!1,tint:TINT_OF[i%TINT_OF.length],...o})),flip:dir>0}}}}),PIXEL_MASCOTS.rollo.acts=[{id:"up",name:"Hang from the top",
-play:async s=>{let roof=s.over();roof?await s.jump(roof,s.pet.x):await s.play("wait-hop")}},{id:"yarn",name:"Lose the yarn",play:SCENES.yarn},{id:"gum",name:"Blow a bubble",play:"g\
-um"},{id:"paint",name:"Paint something",play:"art"},{id:"fish",name:"Go fishing",play:"fishing"},{id:"party",name:"Party blower",play:async s=>{await s.play(s.pet.pick("party"),{cycles:2})}}];
-{let again=(l,what)=>Object.fromEntries(l.map(f=>[f,what])),eep=(k,at,d,a2,b,c=a2,o={})=>k.chip(at,d,[[0,a2],[.5,b],[1,c]],{duty:.25,env:k.DOWN,...o}),munch=again([3,16,29],"munch");
-PIXEL_MASCOTS.rollo.sounds={hello:"glad",little:"kid",tone:69,sing:(k,n,d)=>eep(k,0,d,k.note(n+(n<72?12:0)),k.note(n+(n<72?12:0)),void 0,{vib:[6,.2],env:k.sung(d)}),make:{kid:k=>k.
-mix([eep(k,0,.07,1175,1760),eep(k,.1,.1,1397,2093,1568)],{loud:.5}),hello:k=>k.mix([eep(k,0,.09,659,880,784),eep(k,.12,.17,784,1175,988)],{loud:.75,echo:[.1,.2]}),tongue:k=>k.mix([
-k.chip(0,.11,[[0,240],[1,1760]],{duty:.25}),k.chip(.11,.03,7e3,{w:"metal"}),k.chip(.14,.11,[[0,1760],[1,220]],{duty:.25,env:k.DOWN}),k.chip(.27,.05,[[0,330],[1,660]],{w:k.TRI})],{loud:.75}),
-colours:k=>k.mix([72,76,79,84,88,91,96].map((n,i)=>k.chip(i*.067,.11,k.note(n),{duty:[.5,.25,.125],arp:[1,1.26,1.5],env:k.FADE,g:1-i*.07})),{loud:.6,echo:[.13,.35]}),glad:k=>k.mix(
-[eep(k,0,.08,784,1047),eep(k,.1,.08,988,1319),eep(k,.2,.2,1175,1760,1568,{vib:[12,.6]})],{loud:.85,echo:[.1,.2]}),giggle:k=>k.mix([0,1,2,3,4].map(i=>eep(k,i*.09,.06,1047-i*60,1480-
-i*70)),{loud:.75}),coo:k=>k.mix([eep(k,0,.3,523,659,587,{duty:.5,vib:[14,.7],g:.8})],{loud:.6}),eek:k=>k.mix(eep(k,0,.22,880,2093,1568,{duty:.125,arp:[1,1.06]}),{loud:.85}),yawn:k=>k.
-mix(eep(k,0,.7,440,830,330,{duty:.5,env:k.SWELL}),{loud:.6}),sneeze:k=>k.mix([eep(k,0,.15,587,784,880,{env:[[0,.2],[1,.8]]}),k.chip(.2,.12,[[0,14e3],[1,4e3]],{w:"noise",env:k.FADE}),
-eep(k,.2,.1,1568,880,523),[84,91,96].map((n,i)=>k.chip(.36+i*.05,.06,k.note(n),{duty:.5,g:.4,env:k.FADE}))]),munch:k=>k.mix([0,.08].map((t,i)=>k.chip(t,.045,4600-i*1400,{w:"noise",
-env:k.FADE})),{loud:.55}),hammer:k=>k.mix([k.chip(0,.05,2600,{w:"metal",env:k.FADE}),k.chip(0,.09,[[0,330],[1,130]],{w:k.TRI,env:k.FADE})],{loud:.7}),sad:k=>k.mix([eep(k,0,.16,659,
-622,587,{duty:.5}),eep(k,.19,.34,523,494,349,{duty:.5,vib:[8,.5]})],{loud:.7}),fire:k=>k.mix([eep(k,0,.12,880,1760),k.chip(.12,.75,[[0,900],[.2,2600],[1,1e3]],{w:"noise",vib:[9,2],
-env:[[0,1],[.7,.7],[1,0]]})],{loud:.75}),toot:k=>k.mix(k.chip(0,.5,[[0,392],[.1,466],[.9,466],[1,370]],{duty:.125,arp:[1,.97]}),{loud:.75}),roll:k=>k.mix([0,.05,.11,.18,.27,.38].map(
-(t,i)=>k.chip(t,.03,3e3-i%3*700,{w:"metal",env:k.FADE})),{loud:.55})},cues:{"team-call":{6:"coo",28:"coo",56:"glad"},"team-watch":{68:"eek"},"team-teach":{14:"colours",34:"colours",
-47:"coo",66:"colours"},"team-thanks":{12:"coo",36:"giggle",60:"glad"},"hungry-shows":{10:"tummy",42:"tummy",74:"tummy",86:"eek"},"hungry-bowl":{14:"clink",23:"clink",59:"munch",80:"\
-sad"},"hungry-lolly":{38:"slurp",46:"slurp",58:"eek"},marimba:{0:"part"},"tap-blep":{0:"tongue",20:"giggle"},"tap-hearts":{1:"coo",16:"coo",30:"coo"},"tap-nuzzle":{3:"coo",20:"coo"},
-"tickle-giggle":{1:"giggle",22:"giggle",40:"giggle"},"tickle-roll":{6:"giggle",24:"giggle",38:"giggle"},"think-colours":{2:"colours"},"done-cheer":{6:"glad",7:"hop",19:"hop"},"done\
--party":{1:"glad",2:"disco",13:"pop",28:"pop"},"done-flip":{6:"whoosh",25:"glad",38:"thump"},"done-card":{8:"fanfare",30:"coo"},party:{10:"toot"},snack:{20:"tongue",30:"munch"},"ha\
-ng-snack":{20:"tongue",36:"munch"},yawn:{8:"yawn",28:"coo"},"hang-yawn":{8:"yawn"},sneeze:{7:"sneeze",22:"colours"},"hang-sneeze":{7:"sneeze",30:"colours"},"hang-tap":{1:"coo",22:"\
-coo"},"wait-hop":{0:"hop",12:"hop"},"wait-wave":{4:"hello"},"wait-sign":{4:"hello"},hello:{5:"hello",25:"coo"},"build-hammer":again([7,19,31],"hammer"),dice:{6:"roll",13:"knock",26:"\
-knock",38:"glad"},gum:{13:"squeak",22:"squeak",34:"pop"},"hang-gum":{14:"squeak",22:"squeak",34:"pop"},eat:munch,"eat-cookie":munch,"eat-berry":munch,sip:{4:"gulp",20:"gulp",34:"co\
-o"},chilli:{2:"munch",12:"fire",25:"fire",36:"fire"},hungry:{13:"tummy"},full:{4:"coo",22:"coo"},"tidy-eat":{8:"gulp"},"stuck-dizzy":{2:"sad"},"stuck-shrug":{6:"sad"},"stuck-faint":{
-1:"eek",14:"thump"},"wake-jump":{0:"eek",12:"thump",24:"coo"},"wake-stretch":{6:"yawn",28:"creak",38:"coo"},fright:{0:"eek",18:"coo"},faint:{0:"eek",13:"thump",30:"coo"},flattened:{
-0:"thump",20:"squeak",34:"boing"},"drag-paddle":{1:"eek"},landing:{0:"thump",20:"coo"},leap:{3:"hop",27:"glad"},slip:{1:"eek",21:"thump",34:"coo"},"egg-worry":{1:"eek"},"fish-catch":{
-4:"eek",18:"glad",34:"thump"},"fish-robbed":{4:"sad",20:"sad",36:"sad"},coin:{34:"coin"},grow:{10:"squeak",20:"squeak",32:"levelup"},hero:{2:"fanfare"},tailchase:{13:"thump",25:"th\
-ump",37:"thump"},"work-catch":{8:"tongue",20:"tongue",32:"tongue",44:"tongue"},"build-blocks":{13:"knock",25:"knock",37:"knock"},"long-music":{1:"lofi"},"long-coffee":{15:"gulp"},"\
-tidy-sweep":{13:"rustle",25:"rustle",37:"rustle"},shaken:{1:"eek"},woozy:{7:"sad"},ball:{6:"boing",30:"thump"},float:{5:"squeak",28:"wind",40:"wind"},jump:{0:"hop",26:"coo"},"off-b\
-indle":{12:"rustle",26:"thump",36:"sad"},"off-hide":{13:"colours",30:"giggle"},fishing:{13:"whoosh",37:"drip"},"fish-boot":{18:"splash",37:"sad"},"fish-huff":{12:"toot",24:"toot",36:"\
-fire"},"play-ball":{3:"knock",24:"knock",37:"glad"},take:{5:"rustle",12:"coo"},groove:{1:"disco"},snowman:{1:"snowtune",13:"snow",30:"snow",37:"glad"},"hat-on":{25:"rustle",40:"coo"},
-"cap-off":{25:"rustle"},give:{7:"coo",23:"thump",36:"glad"},art:{13:"scribble",25:"colours",37:"scribble"},"hang-music":{1:"lofi"},"hang-wave":{6:"hello"},slide:{6:"ice",18:"ice",30:"\
-ice",42:"ice"},hide:{13:"colours",30:"colours"},"fish-show":{13:"glad"},revive:{9:"eek",26:"coo"},edge:{17:"eek",34:"coo"},"steal-mirror":{14:"accordion",25:"coo",44:"twinkle",68:"\
-colours",90:"glad"},"steal-fine":{5:"fire",21:"crackle",29:"coo",36:"fire",50:"crackle",63:"sad"},"steal-saber":{6:"saber",27:"tongue",49:"saber",79:"giggle"},"steal-snap":{11:"twi\
-nkle",25:"pop",46:"wind",66:"splat",85:"giggle"},"hang-dangle":{9:"creak",19:"creak",30:"creak",41:"eek"},"egg-spider":{4:"temple",6:"whoosh",30:"hello"},"egg-spin":{5:"whoosh"},"h\
-ang-shiver":{4:"eek",16:"tick",30:"tick",42:"tick"},"egg-run":{1:"chase",2:"eek",24:"step"},"egg-hit":{3:"splat",14:"snow",25:"sad"},"egg-nose":{13:"coo",30:"gulp"},"egg-lick":{13:"\
-slurp"},"egg-ew":{8:"splat",20:"eek",34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"snow",13:"thump",30:"eek"},"e\
-gg-fin":{2:"tiptoe"},"egg-land":{9:"boom",25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"fire",33:"glad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"egg-saucer":{4:"space",5:"ufo"},
-"egg-chute":{2:"wind",4:"romance",30:"glad"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleigh":{2:"snowtune",5:"bell",28:"bell",36:"glad"},"egg-firefly":{5:"buzz",25:"tongue",39:"tw\
-inkle"},"egg-rein":{2:"snowtune",4:"bell",28:"bell"},"egg-bubble":{1:"bubbles",4:"musicbox",36:"pop"},"egg-ghost":{7:"ufo",24:"giggle",38:"giggle"},"egg-magic":{1:"drum",2:"magicsh\
-ow",25:"pop",37:"twinkle"},"egg-hat":{1:"magicshow",22:"pop",36:"eek"},"egg-dodge":{6:"dojo",7:"whoosh",20:"whoosh",33:"giggle"},"egg-bullet":{1:"space",4:"whoosh"},"egg-pipe":{4:"\
-slide"},"egg-coin":{4:"coin"},"egg-chomp":{1:"munch",2:"arcade",16:"munch",32:"munch"},"egg-spook":{2:"tiptoe"},"egg-runner":{2:"arcade",30:"hop"},"egg-over":{5:"lose",28:"sad"},"e\
-gg-cut":{1:"eek"},"egg-cut-end":{1:"splat",17:"sad",38:"colours"},"egg-wire":{1:"spy",30:"tick"},"egg-disco":{1:"disco"},"egg-plane":{2:"romance",4:"whoosh"},"egg-eyes":{2:"tiptoe",
-42:"eek"}},soft:{"idle-calm":{13:"coo"},"idle-sway":{13:"coo"},"idle-front":{13:"hello"},look:{13:"coo",30:"coo"},"think-slots":{7:"tick",25:"tick"},"think-eyes":{13:"coo"},"work-l\
-aptop":{3:"keys",13:"keys",24:"keys",34:"keys",43:"keys"},"work-pencil":{1:"scribble",13:"scribble",25:"scribble",37:"scribble",47:"scribble"},"search-glass":{13:"coo"},"search-boo\
-k":{13:"page",25:"page",37:"page"},"sleep-flat":{10:"snore"},"sleep-cap":{10:"snore"},sneak:{8:"step",20:"step",32:"step"},hang:{22:"coo"},"hang-sleep":{10:"snore"},hold:{13:"coo"},
-"hang-front":{13:"hello"},"hang-read":{13:"page",37:"page"}}}}})(HOME,void 0,(...a2)=>later(...a2));exports.pack=PIXEL_MASCOTS.rollo;exports.clock=fn=>{later=fn};
+name:"No internet",hint:"What he does when the connection is gone"},{id:"wire",name:"Secret agent",hint:"Nobody touches the floor",needs:"ceiling"},{id:"juggle",name:"Five at once",
+hint:"The jester has something up his sleeve",wear:["court"],reward:"tip",play:"egg-juggle"}].map(s=>({play:SCENES[s.id],...s})),achievements:[{id:"hats",name:"Well dressed",how:"T\
+ry on every hat",when:{each:SLOTS.head.filter(x=>!["bunny","toadstool","wreath","witch"].includes(x)).map(x=>"wear:"+x)}},{id:"hat",name:"Never trust the hat",how:"See all three th\
+ings that live in it",when:{secretsOf:["hat-rabbit","hat-tentacle","hat-snake"]}},{id:"coffee-10",name:"Coffee break",how:"Give him 10 coffees",when:{count:"item:mug",of:10}},{id:"\
+fish-1",name:"Something bit",how:"See him catch a fish",when:{count:"anim:fish-catch",of:1}},{id:"fish-huff-5",name:"Not his day",how:"See him catch nothing 5 times",when:{count:"a\
+nim:fish-huff",of:5}},{id:"colours",name:"Every colour",how:"Try on all of his colours",when:{each:["green","teal","amber","pink","violet","coral","blue"].map(c=>"colour:"+c)}}],copies:{
+"gus:mirror":"steal-mirror","bruno:fine":"steal-fine","cobble:saber":"steal-saber","cobble:snap":"steal-snap"},moments:{fishing:SCENES.fishing},post:["A small surprise, and it has \
+your name on it."],sayings:["Every wildcard is a small surprise.","If in doubt, change colour.","Patience catches the fly."],little:{names:TINT_OF,w:R.W,h:R.H,feet:{x:34,y:48},gap:46,
+scale:.5,speed:1.75*12*2.5,fps:12,total:(i,state)=>R.total(stateOf(i,state)),draw:(i,state,f,{dir,...o})=>{let id=stateOf(i,state),n=R.total(id);return{w:R.W,h:R.H,px:tinted(null,()=>OWN.
+draw(id,f%n,{shadow:!1,tint:TINT_OF[i%TINT_OF.length],...o})),flip:dir>0}}}}),PIXEL_MASCOTS.rollo.acts=[{id:"up",name:"Hang from the top",play:async s=>{let roof=s.over();roof?await s.
+jump(roof,s.pet.x):await s.play("wait-hop")}},{id:"yarn",name:"Lose the yarn",play:SCENES.yarn},{id:"gum",name:"Blow a bubble",play:"gum"},{id:"paint",name:"Paint something",play:"\
+art"},{id:"fish",name:"Go fishing",play:"fishing"},{id:"party",name:"Party blower",play:async s=>{await s.play(s.pet.pick("party"),{cycles:2})}}];{let again=(l,what)=>Object.fromEntries(
+l.map(f=>[f,what])),eep=(k,at,d,a2,b,c=a2,o={})=>k.chip(at,d,[[0,a2],[.5,b],[1,c]],{duty:.25,env:k.DOWN,...o}),munch=again([3,16,29],"munch");PIXEL_MASCOTS.rollo.sounds={hello:"gla\
+d",little:"kid",tone:69,sing:(k,n,d)=>eep(k,0,d,k.note(n+(n<72?12:0)),k.note(n+(n<72?12:0)),void 0,{vib:[6,.2],env:k.sung(d)}),make:{kid:k=>k.mix([eep(k,0,.07,1175,1760),eep(k,.1,.1,
+1397,2093,1568)],{loud:.5}),hello:k=>k.mix([eep(k,0,.09,659,880,784),eep(k,.12,.17,784,1175,988)],{loud:.75,echo:[.1,.2]}),tongue:k=>k.mix([k.chip(0,.11,[[0,240],[1,1760]],{duty:.25}),
+k.chip(.11,.03,7e3,{w:"metal"}),k.chip(.14,.11,[[0,1760],[1,220]],{duty:.25,env:k.DOWN}),k.chip(.27,.05,[[0,330],[1,660]],{w:k.TRI})],{loud:.75}),colours:k=>k.mix([72,76,79,84,88,91,
+96].map((n,i)=>k.chip(i*.067,.11,k.note(n),{duty:[.5,.25,.125],arp:[1,1.26,1.5],env:k.FADE,g:1-i*.07})),{loud:.6,echo:[.13,.35]}),glad:k=>k.mix([eep(k,0,.08,784,1047),eep(k,.1,.08,
+988,1319),eep(k,.2,.2,1175,1760,1568,{vib:[12,.6]})],{loud:.85,echo:[.1,.2]}),giggle:k=>k.mix([0,1,2,3,4].map(i=>eep(k,i*.09,.06,1047-i*60,1480-i*70)),{loud:.75}),coo:k=>k.mix([eep(
+k,0,.3,523,659,587,{duty:.5,vib:[14,.7],g:.8})],{loud:.6}),eek:k=>k.mix(eep(k,0,.22,880,2093,1568,{duty:.125,arp:[1,1.06]}),{loud:.85}),yawn:k=>k.mix(eep(k,0,.7,440,830,330,{duty:.5,
+env:k.SWELL}),{loud:.6}),sneeze:k=>k.mix([eep(k,0,.15,587,784,880,{env:[[0,.2],[1,.8]]}),k.chip(.2,.12,[[0,14e3],[1,4e3]],{w:"noise",env:k.FADE}),eep(k,.2,.1,1568,880,523),[84,91,96].
+map((n,i)=>k.chip(.36+i*.05,.06,k.note(n),{duty:.5,g:.4,env:k.FADE}))]),munch:k=>k.mix([0,.08].map((t,i)=>k.chip(t,.045,4600-i*1400,{w:"noise",env:k.FADE})),{loud:.55}),hammer:k=>k.
+mix([k.chip(0,.05,2600,{w:"metal",env:k.FADE}),k.chip(0,.09,[[0,330],[1,130]],{w:k.TRI,env:k.FADE})],{loud:.7}),sad:k=>k.mix([eep(k,0,.16,659,622,587,{duty:.5}),eep(k,.19,.34,523,494,
+349,{duty:.5,vib:[8,.5]})],{loud:.7}),fire:k=>k.mix([eep(k,0,.12,880,1760),k.chip(.12,.75,[[0,900],[.2,2600],[1,1e3]],{w:"noise",vib:[9,2],env:[[0,1],[.7,.7],[1,0]]})],{loud:.75}),
+toot:k=>k.mix(k.chip(0,.5,[[0,392],[.1,466],[.9,466],[1,370]],{duty:.125,arp:[1,.97]}),{loud:.75}),roll:k=>k.mix([0,.05,.11,.18,.27,.38].map((t,i)=>k.chip(t,.03,3e3-i%3*700,{w:"met\
+al",env:k.FADE})),{loud:.55})},cues:{"egg-juggle":{8:"pop",20:"pop",34:"boing",52:"boing",70:"boing",93:"gulp",99:"gulp",105:"gulp",111:"gulp",117:"gulp"},"team-call":{6:"coo",28:"\
+coo",56:"glad"},"team-watch":{68:"eek"},"team-teach":{14:"colours",34:"colours",47:"coo",66:"colours"},"team-thanks":{12:"coo",36:"giggle",60:"glad"},"hungry-shows":{10:"tummy",42:"\
+tummy",74:"tummy",86:"eek"},"hungry-bowl":{14:"clink",23:"clink",59:"munch",80:"sad"},"hungry-lolly":{38:"slurp",46:"slurp",58:"eek"},marimba:{0:"part"},"tap-blep":{0:"tongue",20:"\
+giggle"},"tap-hearts":{1:"coo",16:"coo",30:"coo"},"tap-nuzzle":{3:"coo",20:"coo"},"tickle-giggle":{1:"giggle",22:"giggle",40:"giggle"},"tickle-roll":{6:"giggle",24:"giggle",38:"gig\
+gle"},"think-colours":{2:"colours"},"done-cheer":{6:"glad",7:"hop",19:"hop"},"done-party":{1:"glad",2:"disco",13:"pop",28:"pop"},"done-flip":{6:"whoosh",25:"glad",38:"thump"},"done\
+-card":{8:"fanfare",30:"coo"},party:{10:"toot"},snack:{20:"tongue",30:"munch"},"hang-snack":{20:"tongue",36:"munch"},yawn:{8:"yawn",28:"coo"},"hang-yawn":{8:"yawn"},sneeze:{7:"snee\
+ze",22:"colours"},"hang-sneeze":{7:"sneeze",30:"colours"},"hang-tap":{1:"coo",22:"coo"},"wait-hop":{0:"hop",12:"hop"},"wait-wave":{4:"hello"},"wait-sign":{4:"hello"},hello:{5:"hell\
+o",25:"coo"},"build-hammer":again([7,19,31],"hammer"),dice:{6:"roll",13:"knock",26:"knock",38:"glad"},gum:{13:"squeak",22:"squeak",34:"pop"},"hang-gum":{14:"squeak",22:"squeak",34:"\
+pop"},eat:munch,"eat-cookie":munch,"eat-berry":munch,sip:{4:"gulp",20:"gulp",34:"coo"},chilli:{2:"munch",12:"fire",25:"fire",36:"fire"},hungry:{13:"tummy"},full:{4:"coo",22:"coo"},
+"tidy-eat":{8:"gulp"},"stuck-dizzy":{2:"sad"},"stuck-shrug":{6:"sad"},"stuck-faint":{1:"eek",14:"thump"},"wake-jump":{0:"eek",12:"thump",24:"coo"},"wake-stretch":{6:"yawn",28:"crea\
+k",38:"coo"},fright:{0:"eek",18:"coo"},faint:{0:"eek",13:"thump",30:"coo"},flattened:{0:"thump",20:"squeak",34:"boing"},"drag-paddle":{1:"eek"},landing:{0:"thump",20:"coo"},leap:{3:"\
+hop",27:"glad"},slip:{1:"eek",21:"thump",34:"coo"},"egg-worry":{1:"eek"},"fish-catch":{4:"eek",18:"glad",34:"thump"},"fish-robbed":{4:"sad",20:"sad",36:"sad"},coin:{34:"coin"},grow:{
+10:"squeak",20:"squeak",32:"levelup"},hero:{2:"fanfare"},tailchase:{13:"thump",25:"thump",37:"thump"},"work-catch":{8:"tongue",20:"tongue",32:"tongue",44:"tongue"},"build-blocks":{
+13:"knock",25:"knock",37:"knock"},"long-music":{1:"lofi"},"long-coffee":{15:"gulp"},"tidy-sweep":{13:"rustle",25:"rustle",37:"rustle"},shaken:{1:"eek"},woozy:{7:"sad"},ball:{6:"boi\
+ng",30:"thump"},float:{5:"squeak",28:"wind",40:"wind"},jump:{0:"hop",26:"coo"},"off-bindle":{12:"rustle",26:"thump",36:"sad"},"off-hide":{13:"colours",30:"giggle"},fishing:{13:"who\
+osh",37:"drip"},"fish-boot":{18:"splash",37:"sad"},"fish-huff":{12:"toot",24:"toot",36:"fire"},"play-ball":{3:"knock",24:"knock",37:"glad"},take:{5:"rustle",12:"coo"},groove:{1:"di\
+sco"},snowman:{1:"snowtune",13:"snow",30:"snow",37:"glad"},"hat-on":{25:"rustle",40:"coo"},"cap-off":{25:"rustle"},give:{7:"coo",23:"thump",36:"glad"},art:{13:"scribble",25:"colour\
+s",37:"scribble"},"hang-music":{1:"lofi"},"hang-wave":{6:"hello"},slide:{6:"ice",18:"ice",30:"ice",42:"ice"},hide:{13:"colours",30:"colours"},"fish-show":{13:"glad"},revive:{9:"eek",
+26:"coo"},edge:{17:"eek",34:"coo"},"steal-mirror":{14:"accordion",25:"coo",44:"twinkle",68:"colours",90:"glad"},"steal-fine":{5:"fire",21:"crackle",29:"coo",36:"fire",50:"crackle",
+63:"sad"},"steal-saber":{6:"saber",27:"tongue",49:"saber",79:"giggle"},"steal-snap":{11:"twinkle",25:"pop",46:"wind",66:"splat",85:"giggle"},"hang-dangle":{9:"creak",19:"creak",30:"\
+creak",41:"eek"},"egg-spider":{4:"temple",6:"whoosh",30:"hello"},"egg-spin":{5:"whoosh"},"hang-shiver":{4:"eek",16:"tick",30:"tick",42:"tick"},"egg-run":{1:"chase",2:"eek",24:"step"},
+"egg-hit":{3:"splat",14:"snow",25:"sad"},"egg-nose":{13:"coo",30:"gulp"},"egg-lick":{13:"slurp"},"egg-ew":{8:"splat",20:"eek",34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},
+"egg-yarn":{4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"snow",13:"thump",30:"eek"},"egg-fin":{2:"tiptoe"},"egg-land":{9:"boom",25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"\
+fire",33:"glad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"egg-saucer":{4:"space",5:"ufo"},"egg-chute":{2:"wind",4:"romance",30:"glad"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleig\
+h":{2:"snowtune",5:"bell",28:"bell",36:"glad"},"egg-firefly":{5:"buzz",25:"tongue",39:"twinkle"},"egg-rein":{2:"snowtune",4:"bell",28:"bell"},"egg-bubble":{1:"bubbles",4:"musicbox",
+36:"pop"},"egg-ghost":{7:"ufo",24:"giggle",38:"giggle"},"egg-magic":{1:"drum",2:"magicshow",25:"pop",37:"twinkle"},"egg-hat":{1:"magicshow",22:"pop",36:"eek"},"egg-dodge":{6:"dojo",
+7:"whoosh",20:"whoosh",33:"giggle"},"egg-bullet":{1:"space",4:"whoosh"},"egg-pipe":{4:"slide"},"egg-coin":{4:"coin"},"egg-chomp":{1:"munch",2:"arcade",16:"munch",32:"munch"},"egg-s\
+pook":{2:"tiptoe"},"egg-runner":{2:"arcade",30:"hop"},"egg-over":{5:"lose",28:"sad"},"egg-cut":{1:"eek"},"egg-cut-end":{1:"splat",17:"sad",38:"colours"},"egg-wire":{1:"spy",30:"tic\
+k"},"egg-disco":{1:"disco"},"egg-plane":{2:"romance",4:"whoosh"},"egg-eyes":{2:"tiptoe",42:"eek"}},soft:{"idle-calm":{13:"coo"},"idle-sway":{13:"coo"},"idle-front":{13:"hello"},look:{
+13:"coo",30:"coo"},"think-slots":{7:"tick",25:"tick"},"think-eyes":{13:"coo"},"work-laptop":{3:"keys",13:"keys",24:"keys",34:"keys",43:"keys"},"work-pencil":{1:"scribble",13:"scrib\
+ble",25:"scribble",37:"scribble",47:"scribble"},"search-glass":{13:"coo"},"search-book":{13:"page",25:"page",37:"page"},"sleep-flat":{10:"snore"},"sleep-cap":{10:"snore"},sneak:{8:"\
+step",20:"step",32:"step"},hang:{22:"coo"},"hang-sleep":{10:"snore"},hold:{13:"coo"},"hang-front":{13:"hello"},"hang-read":{13:"page",37:"page"}}}}})(HOME,void 0,(...a2)=>later(...a2));
+exports.pack=PIXEL_MASCOTS.rollo;exports.clock=fn=>{later=fn};

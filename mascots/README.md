@@ -182,6 +182,7 @@ PIXEL_MASCOTS.gus.sounds = {
 `{ id, name, hint, play }`. Without `play` the animation with the same id runs. The name is shown once found, the hint before that.
 
 - `level`, `wear`, `needs: 'ceiling'`: only then
+- `reward: 'tip'`: belongs to the costume with the same `reward`, which `wear` names. It plays only in that costume, and nobody without it hears of it: it isn't in the lists and isn't counted
 - `on: 'wall'` or `'space'`: found by throwing it there
 - `byHand: true`: the scene calls `s.found()` itself, for a secret you have to do something for
 

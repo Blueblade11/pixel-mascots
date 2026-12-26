@@ -69,6 +69,8 @@ Object.assign(own, {
     { id: 'anvil', name: 'Harder than it looks', hint: 'In cartoons it always hits somebody' }, { id: 'kiln', name: 'A thousand degrees', hint: 'He goes in dull and comes out shiny' }, { id: 'rival', name: 'The one with the screen', hint: 'There is somebody he does not like to talk about', play: SCENES.rival }, { id: 'stack', name: 'A straight tower', hint: 'Help him, with a steady finger', play: SCENES.stack, byHand: true },
     { id: 'wall', name: 'Among friends', hint: 'Throw him at the side of the window, hard', on: 'wall', play: SCENES.wall }, { id: 'space', name: 'Seen from very far away', hint: 'Throw him straight up, out of sight', on: 'space', play: SCENES.space }, { id: 'igloo', name: 'Bricks of snow', hint: 'He needs something warm to wear', wear: SNOWY }, { id: 'snowcube', name: 'A snowman with corners', hint: 'Dress him for a whole day in the snow', wear: SNOWY },
     { id: 'right', name: 'He never says no', hint: 'Tell him that two and two is five' }, { id: 'tungsten', name: 'Management of a very small shop', hint: 'He sells one thing, and it is heavy' }, { id: 'bridge', name: 'For one day he was a bridge', hint: 'It is long, it is orange, and it is often in the fog' },
+    /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
+    { id: 'salute', name: 'One shot for the king', hint: 'A castle has its own way to say good day', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
   copies: { 'cobble:sword': 'steal-sword', 'moby:blocks': 'steal-blocks', 'bruno:slab': 'steal-slab', 'cobble:boulder': 'steal-boulder' },

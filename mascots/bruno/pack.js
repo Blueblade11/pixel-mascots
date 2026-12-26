@@ -52,6 +52,8 @@ Object.assign(own, {
     { id: 'yuzus', name: 'The tower of yuzus', hint: 'The bird has a plan and he holds still' }, { id: 'flock', name: 'Popular', hint: 'The bird told its friends', play: SCENES.flock }, { id: 'flood', name: 'High water', hint: 'He does not mind at all', play: SCENES.flood }, { id: 'rain', name: 'One in a hundred', hint: 'It rains fruit. Catch the golden one', play: SCENES.rain, byHand: true },
     { id: 'wall', name: 'Made friends with the wall', hint: 'Throw him at the side of the window, hard', on: 'wall', play: SCENES.wall }, { id: 'space', name: 'Did not come back alone', hint: 'Throw him straight up, out of sight', on: 'space', play: SCENES.space },
     { id: 'flake', name: 'A snowflake on his nose', hint: 'He needs something warm to wear', wear: SNOWY }, { id: 'snowcap', name: 'Snowed in', hint: 'Dress him for a whole day in the snow', wear: SNOWY },
+    /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
+    { id: 'fanfare', name: 'His Majesty is not impressed', hint: 'The bird has practised for days', wear: ['court'], reward: 'tip' },
   ],
   achievements: [
     { id: 'baths-10', name: 'Squeaky clean', how: 'Run him 10 baths', when: { count: 'item:bucket', of: 10 } }, { id: 'tea-10', name: 'Tea time', how: 'Give him 10 bowls of tea', when: { count: 'item:tea', of: 10 } }, { id: 'pups-5', name: 'Room for one more', how: 'Open 5 baskets', when: { count: 'item:basket', of: 5 } }, { id: 'sit-5', name: 'End of discussion', how: 'Make him sit down 5 times', when: { count: 'anim:sit', of: 5 } },

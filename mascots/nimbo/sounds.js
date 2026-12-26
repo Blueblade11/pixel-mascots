@@ -186,6 +186,7 @@
         ),
     },
     cues: {
+      ballad: { 14: 'whoosh', 28: 'strings', 63: 'pop', 86: 'pop', 128: 'knock', 131: 'boing', 150: 'whoosh' },
       run: { 20: 'data' },
       flee: { 2: 'yelp', 14: 'whoosh', 26: 'yelp', 38: 'whoosh' },
       story: { 6: 'page', 25: 'page', 49: 'page', 60: 'happy', 73: 'page' },

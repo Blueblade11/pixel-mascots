@@ -53,6 +53,8 @@ Object.assign(own, {
     { id: 'rmrf', name: 'Read it before you press enter', hint: 'The shortest way to a very big garden' }, { id: 'rubber', name: 'The best colleague he has', hint: 'It never says a word, and it is always right' }, { id: 'demons', name: 'Yes, it runs on him', hint: 'It runs on everything with a screen' }, { id: 'football', name: 'Can we have it back?', hint: 'The children next door have a good left foot' },
     { id: 'balcony', name: 'Wherefore', hint: 'A window, a moon, and somebody below with a lute' }, { id: 'parcel', name: 'We missed you today', hint: 'He was in the whole day' },
     { id: 'wall', name: 'Semi-detached', hint: 'Throw him at the side of the window, hard', on: 'wall', play: SCENES.wall }, { id: 'space', name: 'A room with a view', hint: 'Throw him straight up, out of sight', on: 'space', play: SCENES.space }, { id: 'advent', name: 'One for every day', hint: 'Dress him warmly, and count to twenty-four', wear: SNOWY }, { id: 'narnia', name: 'Through the wardrobe', hint: 'In the cold months the wardrobe is longer than it looks', wear: SNOWY },
+    /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
+    { id: 'decree', name: 'By order of the king', hint: 'It is a very long letter', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
   copies: { 'gus:door': 'steal-door', 'nimbo:hal': 'steal-hal', 'cobble:pass': 'steal-pass', 'brick:qblock': 'steal-qblock' },

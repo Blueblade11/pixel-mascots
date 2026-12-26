@@ -94,6 +94,8 @@ PIXEL_MASCOTS.cobble = {
     { id: 'crystals', name: 'What is inside', hint: 'A crack in the rock' },
     { id: 'lava', name: 'The floor is lava', hint: 'Everybody else would mind' }, { id: 'green', name: 'Behind you', hint: 'Do you hear a fuse?' }, { id: 'rps', name: 'Always the same', hint: 'Rock, paper, scissors' },
     { id: 'mount', name: 'The fifth one', hint: 'There is still room in the mountain' }, { id: 'press', name: 'Under pressure', hint: 'What coal turns into' },
+    /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
+    { id: 'foresee', name: 'He saw it coming', hint: 'The ball on his staff knows more than he does', wear: ['court'], reward: 'tip' },
   ],
   achievements: [
     { id: 'movies', name: 'Film night', how: 'See all nine famous scenes', when: { secretsOf: ['pass', 'champ', 'moai', 'sword', 'boulder', 'broom', 'saber', 'snap', 'uphill'] } }, { id: 'lava-10', name: 'Served hot', how: 'Give him 10 mugs of lava', when: { count: 'item:mug', of: 10 } },

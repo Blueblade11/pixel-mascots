@@ -311,6 +311,7 @@
         ),
     },
     cues: {
+      joust: { 14: 'rustle', 40: 'step', 55: 'gallop', 70: 'clang', 80: 'boing', 92: 'twinkle', 134: 'rustle' },
       mend: { 18: 'creak', 32: 'creak', 46: 'creak', 57: 'mutter', 67: 'pop', 97: 'thump', 100: 'mutter' },
       mic: { 10: 'clink', 14: 'feedback' },
       early: { 0: 'honk', 8: 'honk', 16: 'honk', 57: 'sorry' },

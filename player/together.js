@@ -825,7 +825,9 @@ export class Together {
     const l = this.world.pets
       .filter(p => (!star || p === star) && !p.held)
       .flatMap(p =>
-        p.pack.secrets.filter(egg => !p.muted(egg.id)).flatMap(egg => this.turns(p, egg, asked).map(x => ({ ...x, star: p }))),
+        p.pack.secrets
+          .filter(egg => !p.muted(egg.id) && p.dressed(egg))
+          .flatMap(egg => this.turns(p, egg, asked).map(x => ({ ...x, star: p }))),
       );
     if (!l.length) return;
     const kinds = [...new Set(l.map(x => x.id))],

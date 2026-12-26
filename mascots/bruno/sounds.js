@@ -218,6 +218,7 @@
         ),
     },
     cues: {
+      fanfare: { 8: 'rustle', 64: 'fanfare', 96: 'crowd', 150: 'rustle' },
       trumpet: { 0: 'part' },
       run: { 20: 'tweet' },
       load: { 2: 'patter', 8: 'tweet', 20: 'patter', 32: 'tweet', 40: 'patter' },

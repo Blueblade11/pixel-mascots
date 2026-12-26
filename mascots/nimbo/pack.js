@@ -57,6 +57,8 @@ Object.assign(own, {
     { id: 'corner', name: 'Exactly in the corner', hint: 'Everybody has waited for this in front of a television', play: SCENES.corner }, { id: 'rival', name: 'The one with the corners', hint: 'There is somebody he does not like to talk about', play: SCENES.rival }, { id: 'popups', name: 'You have won nothing', hint: 'Close them all, quickly', play: SCENES.popups, byHand: true },
     { id: 'wall', name: 'Not a scratch', hint: 'Throw him at the side of the window, hard', on: 'wall', play: SCENES.wall }, { id: 'space', name: 'Higher than weather goes', hint: 'Throw him straight up, out of sight', on: 'space', play: SCENES.space }, { id: 'snowfall', name: 'It comes out white', hint: 'He needs something warm to wear', wear: SNOWY }, { id: 'angel', name: 'An angel with no shoulders', hint: 'Dress him for a whole day in the snow', wear: SNOWY },
     { id: 'strawberry', name: 'A hard question about a berry', hint: 'He can count. Letters are something else' }, { id: 'goblins', name: 'A word he may not say', hint: 'He was asked never to talk about them' }, { id: 'chart', name: 'Bigger is a feeling', hint: 'He has prepared a slide' },
+    /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
+    { id: 'ballad', name: 'Requests are not taken', hint: 'The minstrel only knows one song', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
   copies: { 'bruno:rain': 'steal-rain', 'rollo:runner': 'steal-runner', 'gus:singin': 'steal-singin', 'moby:rainbow': 'steal-rainbow' },

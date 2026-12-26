@@ -218,7 +218,7 @@ function buttons() {
       ...group(
         'Secrets',
         'Easter eggs happen by themselves now and then. In the plugin people have to find them.',
-        pack.secrets.map(x => ({
+        pack.secrets.filter(x => !x.reward).map(x => ({
           label: x.name,
           go: () => {
             if (x.wear && !mascots.isOn(pack.id, x.wear[0])) mascots.putOn(pack.id, x.wear[0]);

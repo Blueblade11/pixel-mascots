@@ -218,6 +218,7 @@
         ),
     },
     cues: {
+      foresee: { 16: 'magic', 81: 'sting', 102: 'magic', 123: 'knock' },
       run: { 34: 'grunt' },
       roll: { 4: 'crumble', 16: 'thump', 24: 'crumble' },
       hello: { 6: 'hello', 24: 'rustle', 40: 'rustle' },
