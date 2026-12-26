@@ -22,6 +22,8 @@ To try them without installing, take the zip file instead, unpack it and start *
 - **Settings › Places** has the screens they may use, and says for each program, under **Programs**, whether they may stand on its windows. DeepSeek Harness is left out from the start, because it can have mascots of its own.
 - **Settings › App** has whether they start with Windows.
 - When something fills the screen, a game or a film, they leave it and come back afterwards.
+- **Care** in the panel has **Keep this moment**: a postcard, an instant photo or a collecting card of what they just did, still or moving. What you keep goes into a book with a page for every day and pockets for the cards.
+- **Settings › App** has a shortcut to send them away or bring them back, one to keep a moment, and a backup of everything in one file.
 - **Time** in the panel has a focus timer with breaks: one of them works beside you with an hourglass while the others sleep. Reminders are there too. Somebody brings a letter at the time you set, and it lies there until you answer.
 - Rather nobody at all? Turn off **Settings › Mascots › Show mascots**, and they all leave until you switch it on again. Levels and clothes stay.
 

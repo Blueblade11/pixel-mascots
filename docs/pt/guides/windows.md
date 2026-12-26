@@ -22,6 +22,8 @@ Para experimentar sem instalar, escolha o arquivo zip, descompacte e abra o **Pi
 - **Settings › Places** diz, para cada programa em **Programs**, se eles podem ficar nas janelas dele. O DeepSeek Harness fica de fora desde o início, porque pode ter seus próprios mascotes.
 - As telas que eles podem usar também ficam lá. **Settings › App** diz se começam junto com o Windows.
 - Quando algo ocupa a tela toda, um jogo ou um filme, eles saem e voltam depois.
+- **Care**, no painel, tem **Keep this moment**: um cartão-postal, uma foto instantânea ou uma figurinha do que eles acabaram de fazer, parada ou em movimento. O que você guarda vai para um livro com uma página para cada dia e bolsos para as figurinhas.
+- **Settings › App** tem um atalho de teclado para mandá-los embora ou chamá-los de volta, outro para guardar um momento e um backup de tudo em um só arquivo.
 - **Time**, no painel, tem um temporizador de foco com pausas: um dos mascotes trabalha ao seu lado com uma ampulheta enquanto os outros dormem. Os lembretes também estão lá. Na hora marcada, alguém traz uma carta, e ela fica ali até você responder.
 - Prefere não ver ninguém? Desligue **Settings › Mascots › Show mascots** e todos vão embora até você ligar de novo. Os níveis e as roupas ficam.
 

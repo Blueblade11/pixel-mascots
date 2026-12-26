@@ -19,7 +19,7 @@ export const check = (what, ok, more = '') => {
   if (!ok) failed.push(what);
 };
 /* own: what the app is to know when it starts */
-export function begin({ exe, port, own, more = [] }) {
+export function begin({ exe, port, own, more = [], env = {} }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mascots-')),
     data = path.join(dir, 'data');
   fs.mkdirSync(path.join(data, 'mascots'), { recursive: true });
@@ -52,6 +52,7 @@ export function begin({ exe, port, own, more = [] }) {
     spawn(exe, [`--remote-debugging-port=${port}`, '--mute-audio'], {
       env: {
         ...process.env,
+        ...env,
         PIXEL_MASCOTS_DATA: data,
         PIXEL_MASCOTS_LOG: '1',
         PIXEL_MASCOTS_NO_MOUSE: '1',
