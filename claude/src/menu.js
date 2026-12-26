@@ -21,7 +21,7 @@ import { speak as t } from './player.js';
 
 /* what they can do together, by what kind of evening it is; anything else is a prank. As in plugin/src/pages.js */
 const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes', 'copy', 'fountain', 'ride'],
-  COSY = ['party', 'campfire', 'carol', 'band', 'bath', 'story', 'photo', 'sit', 'lullaby', 'share', 'yawn', 'setfree'];
+  COSY = ['party', 'campfire', 'carol', 'band', 'bath', 'story', 'photo', 'sit', 'lullaby', 'share', 'yawn', 'setfree', 'court', 'dragon'];
 
 /* the words of the settings, the same as everywhere else (docs/panel.md). The hooks have no words of their own */
 const WORDS = Object.fromEntries(
@@ -56,6 +56,9 @@ const WORDS = Object.fromEntries(
       'againYes',
       'againNo',
       'sTips',
+      'tipAsk',
+      'tipped',
+      'tipThanks',
       'sCredits',
       'letterTo',
       'letter',
@@ -135,7 +138,8 @@ export function menuOf(s, pet) {
     ],
     tips: TIPS.map(x => ({ ...x, stamp: stampOf(x.id, 3) })),
     links: LINKS.map(([k, href]) => ({ href, label: t(k) })),
-    crew: crewOf(s.packs), // who signs the letter
+    crew: crewOf(s.packs, s.tipped), // who signs the letter
+    tipped: s.tipped,
     credits: [
       ...s.packs
         .filter(p => p.basedOn || p.inspiredBy)

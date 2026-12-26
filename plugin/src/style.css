@@ -975,6 +975,31 @@
   border-color: #b9772f;
   background: #fffaf0;
 }
+.pxm-tipped {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+.pxm-ui .pxm-tipped button {
+  flex: none;
+  padding: 7px 12px 6px;
+  border: 0;
+  border-radius: 3px;
+  background: #b3243c;
+  box-shadow: 0 3px 0 #7a1428;
+  color: #fff;
+  font: 18px/1 var(--pxm-pixel);
+  cursor: pointer;
+}
+.pxm-ui .pxm-tipped button:hover {
+  background: #c42f49;
+}
+.pxm-ui .pxm-tipped button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
 .pxm-links {
   display: flex;
   flex-wrap: wrap;

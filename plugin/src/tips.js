@@ -14,9 +14,11 @@ export const LINKS = [
 ];
 /* who signs the letter: everybody who comes with the project, and nobody somebody added */
 export const signed = packs => packs.filter(p => !p.custom && !p.from);
+/* in what: his best after a tip */
+export const dressed = (p, tipped) => ((tipped && p.wear.find(x => x.reward === 'tip')) || p.wear[0]).id;
 /* and as much of them as their picture under it needs */
-export const crewOf = packs =>
-  signed(packs).map(p => ({ id: p.id, name: p.name, looks: [p.wear[0].id, p.colours[0]?.id || ''] }));
+export const crewOf = (packs, tipped) =>
+  signed(packs).map(p => ({ id: p.id, name: p.name, looks: [dressed(p, tipped), p.colours[0]?.id || ''] }));
 
 /* a heart, a cup and a coin: 12 by 11, a letter for each colour */
 export const INKS = {

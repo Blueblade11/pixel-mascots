@@ -633,24 +633,24 @@ x=Math.round(x),y=Math.round(y)-1;const l=layer();ell(l,x,y,4.6,4.4,"#e0a02c"),r
 shade:!1}),GEMS.forEach((c,i)=>{const[u,v]=i<4?[x-3+i*2,y-2]:i<5?[x,y+1]:[x+3,y+1];put(d,u,v,glow&&(f+i*2)%12<6?mix(c,"#ffffff",.6):c)})},SNAP={hand:f=>{const up=ease(ramp(f,2,12)),
 back=ease(ramp(f,80,90)),pick=ease(ramp(f,72,78));return f<60?[lerp2([17],[12],up)[0],lerp2([39],[22],up)[0]-(f>21&&f<24?2:0)]:lerp2(lerp2([17,39],[13,41],pick),[17,39],back)},glove:f=>{
 if(f<40){const[x2,y2]=SNAP.hand(f);return[x2,y2-5]}if(f<78){const t=f-40,y2=t<7?17+24*(t/7)**2:41-Math.round(4*arc(ramp(t,7,13)));return[12,Math.min(41,y2)]}const[x,y]=SNAP.hand(f),
-k=ease(ramp(f,78,84));return[12+(x-12)*k,41+(y-5-41)*k]}};Object.assign(A,{dine:{group:"eat",once:1,len:36,name:"Eats at a table",pose:f=>{const k=ease(ramp(f,0,6))*(1-ease(ramp(f,
-9,14))),ch=f>12&&f<31;return{hy:Math.round(6*k),hx:Math.round(-3*k),mouth:f>2&&f<10?"open":ch&&f%5<2?"dot":"smile",br:ch&&f%5<2?1:0,eye:f>11&&f<33?"happy":"open"}}},bow:{group:"cha\
-t",once:1,len:46,name:"Bows far too deep",pose:f=>{const a2=ease(ramp(f,2,9)),b=ease(ramp(f,11,18)),z=ease(ramp(f,35,43)),k=b*(1-ease(ramp(f,32,40)));return{low:2*k,hy:Math.round(9*
-k-2*a2*(1-b)),hx:Math.round(-k),eye:f>6&&f<40?"happy":"open",mouth:"grin",...f>1&&f<43?{paw:[Math.round(22-12*a2+2*b+10*z),Math.round(43-12*a2*(1-b)+b*(1-z))]}:{},curl:.3*k}}},"egg\
--juggle":{group:"egg",once:1,len:132,name:"Five at once",about:"Only in his jester suit",pose:f=>{const up=ease(ramp(f,2,8))*(1-ease(ramp(f,109,117))),eat=f>84&&f<118,n=JUGGLED(f);
-return{front:!0,armL:up*(1.5+.35*wave(f,8)),armR:up*(1.5+.35*wave(f,8,.5)),lx:eat?0:1.6*wave(f,4),ly:f>6&&f<116?-1.4:0,eye:f>118&&f<126?"happy":"open",mouth:eat?"open":f>117&&f<122?
-"dot":"grin",br:eat&&(f-86)%6<2?1:0,blush:!1,fill:()=>n<0?GREEN:KINDS2[n]}},prop:(d,f)=>{for(let i=0;i<5;i++){const s=6+i*5,e2=84+i*6;if(f<s||f>=e2+9)continue;const k=(f-s)/25,t=k%
-1;let x,y;if(f<s+4){const u=(f-s)/4;x=34+-24*u,y=40+-12*u}else if(f>=e2){const u=(f-e2)/9,[a2,b]=BALLWAY((e2-s)/25%1);x=a2+(34-a2)*u,y=b+(31-b)*u*u-3*arc(u)}else[x,y]=BALLWAY(t);const l=layer();
-ell(l,x,y,2.6,2.6,KINDS2[i]),stamp(d,l),put(d,x-1,y-1,"#ffffff")}}},"steal-mirror":{group:"egg",once:1,len:96,name:"The mirror is better at it",about:"Takes over the mirror of Gus",
-pose:f=>{const mine=f<40?fadeTo(SKIN,solid("#fbbf24"),ramp(f,22,28)):f<60?fadeTo(solid("#fbbf24"),solid("#a78bfa"),ramp(f,40,46)):f<74?fadeTo(solid("#a78bfa"),bands(f*2),ramp(f,58,
-63)):f<84?fadeTo(bands(f*2),solid("#d9d6ea"),ramp(f,74,78)):fadeTo(solid("#d9d6ea"),SKIN,ramp(f,84,94)),near2=ease(ramp(f,8,14))*(1-ease(ramp(f,50,54)));return{fill:mine,hx:Math.round(
--1*near2+2*ease(ramp(f,70,74))*(1-ease(ramp(f,86,94)))),lx:-1.2,ly:0,eye:f>50&&f<58||f>69&&f<84?"wide":f>59&&f<68?"angry":f>28&&f<38?"half":"open",mouth:f>71&&f<84?"open":f>58&&f<70?
-"grit":f>28&&f<40?"smile":"flat",blush:!1,dx:Math.round(2*ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))))+(f>60&&f<69&&f%4<2?1:0),curl:f<60?.3*wave(f):0,uncurl:.7*ease(ramp(f,70,74))*(1-
-ease(ramp(f,86,94)))}},under:(d,f,P,o)=>{const g=f<30?void 0:f<50?fadeTo(SKIN,solid("#fbbf24"),ramp(f,29,33)):f<66?fadeTo(solid("#fbbf24"),DOTS,ramp(f,49,52)):fadeTo(DOTS,PLAID,ramp(
-f,66,69));GLASS(d,ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))),f,g,f>68,o)},after:(d,f,P)=>{if(f>68&&f<80)for(const[x,y,t]of[[3,12,68],[15,17,71]]){const k=f-t;k>=0&&k<8&&star(d,x,y,k>
-1&&k<6?2:1,"#ffffff")}f>50&&f<58&&mark(d,P.head[0]+16,P.head[1]-13,"?","#ffffff")}},"steal-fine":{group:"egg",once:1,stash:1,len:72,name:"It is a bit warm",about:"Takes over the bu\
-rning room of Bruno",pose:f=>{const sip=f>46&&f<60,k=ramp(f,20,40)*(1-ramp(f,62,71));return{front:!0,eye:sip?"shut":f>28&&f<36?"open":"half",lx:f>28&&f<36?f<32?-1:1:0,ly:f>28&&f<36?
-0:1,mouth:"flat",hold:38-Math.round(5*ease(ramp(f,43,47))*(1-ease(ramp(f,58,62)))),br:0,fill:fadeTo(SKIN,burning(f),k)}},prop:(d,f,P,o)=>A["long-coffee"].prop(d,f,P,o),under:(d,f,P,o)=>{
+k=ease(ramp(f,78,84));return[12+(x-12)*k,41+(y-5-41)*k]}};Object.assign(A,{dine:{reward:"tip",group:"eat",once:1,len:36,name:"Eats at a table",pose:f=>{const k=ease(ramp(f,0,6))*(1-
+ease(ramp(f,9,14))),ch=f>12&&f<31;return{hy:Math.round(6*k),hx:Math.round(-3*k),mouth:f>2&&f<10?"open":ch&&f%5<2?"dot":"smile",br:ch&&f%5<2?1:0,eye:f>11&&f<33?"happy":"open"}}},bow:{
+reward:"tip",group:"chat",once:1,len:46,name:"Bows far too deep",pose:f=>{const a2=ease(ramp(f,2,9)),b=ease(ramp(f,11,18)),z=ease(ramp(f,35,43)),k=b*(1-ease(ramp(f,32,40)));return{
+low:2*k,hy:Math.round(9*k-2*a2*(1-b)),hx:Math.round(-k),eye:f>6&&f<40?"happy":"open",mouth:"grin",...f>1&&f<43?{paw:[Math.round(22-12*a2+2*b+10*z),Math.round(43-12*a2*(1-b)+b*(1-z))]}:
+{},curl:.3*k}}},"egg-juggle":{group:"egg",once:1,len:132,name:"Five at once",about:"Only in his jester suit",pose:f=>{const up=ease(ramp(f,2,8))*(1-ease(ramp(f,109,117))),eat=f>84&&
+f<118,n=JUGGLED(f);return{front:!0,armL:up*(1.5+.35*wave(f,8)),armR:up*(1.5+.35*wave(f,8,.5)),lx:eat?0:1.6*wave(f,4),ly:f>6&&f<116?-1.4:0,eye:f>118&&f<126?"happy":"open",mouth:eat?
+"open":f>117&&f<122?"dot":"grin",br:eat&&(f-86)%6<2?1:0,blush:!1,fill:()=>n<0?GREEN:KINDS2[n]}},prop:(d,f)=>{for(let i=0;i<5;i++){const s=6+i*5,e2=84+i*6;if(f<s||f>=e2+9)continue;const k=(f-
+s)/25,t=k%1;let x,y;if(f<s+4){const u=(f-s)/4;x=34+-24*u,y=40+-12*u}else if(f>=e2){const u=(f-e2)/9,[a2,b]=BALLWAY((e2-s)/25%1);x=a2+(34-a2)*u,y=b+(31-b)*u*u-3*arc(u)}else[x,y]=BALLWAY(
+t);const l=layer();ell(l,x,y,2.6,2.6,KINDS2[i]),stamp(d,l),put(d,x-1,y-1,"#ffffff")}}},"steal-mirror":{group:"egg",once:1,len:96,name:"The mirror is better at it",about:"Takes over\
+ the mirror of Gus",pose:f=>{const mine=f<40?fadeTo(SKIN,solid("#fbbf24"),ramp(f,22,28)):f<60?fadeTo(solid("#fbbf24"),solid("#a78bfa"),ramp(f,40,46)):f<74?fadeTo(solid("#a78bfa"),bands(
+f*2),ramp(f,58,63)):f<84?fadeTo(bands(f*2),solid("#d9d6ea"),ramp(f,74,78)):fadeTo(solid("#d9d6ea"),SKIN,ramp(f,84,94)),near2=ease(ramp(f,8,14))*(1-ease(ramp(f,50,54)));return{fill:mine,
+hx:Math.round(-1*near2+2*ease(ramp(f,70,74))*(1-ease(ramp(f,86,94)))),lx:-1.2,ly:0,eye:f>50&&f<58||f>69&&f<84?"wide":f>59&&f<68?"angry":f>28&&f<38?"half":"open",mouth:f>71&&f<84?"o\
+pen":f>58&&f<70?"grit":f>28&&f<40?"smile":"flat",blush:!1,dx:Math.round(2*ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))))+(f>60&&f<69&&f%4<2?1:0),curl:f<60?.3*wave(f):0,uncurl:.7*ease(ramp(
+f,70,74))*(1-ease(ramp(f,86,94)))}},under:(d,f,P,o)=>{const g=f<30?void 0:f<50?fadeTo(SKIN,solid("#fbbf24"),ramp(f,29,33)):f<66?fadeTo(solid("#fbbf24"),DOTS,ramp(f,49,52)):fadeTo(DOTS,
+PLAID,ramp(f,66,69));GLASS(d,ease(ramp(f,0,8))*(1-ease(ramp(f,88,95))),f,g,f>68,o)},after:(d,f,P)=>{if(f>68&&f<80)for(const[x,y,t]of[[3,12,68],[15,17,71]]){const k=f-t;k>=0&&k<8&&star(
+d,x,y,k>1&&k<6?2:1,"#ffffff")}f>50&&f<58&&mark(d,P.head[0]+16,P.head[1]-13,"?","#ffffff")}},"steal-fine":{group:"egg",once:1,stash:1,len:72,name:"It is a bit warm",about:"Takes ove\
+r the burning room of Bruno",pose:f=>{const sip=f>46&&f<60,k=ramp(f,20,40)*(1-ramp(f,62,71));return{front:!0,eye:sip?"shut":f>28&&f<36?"open":"half",lx:f>28&&f<36?f<32?-1:1:0,ly:f>
+28&&f<36?0:1,mouth:"flat",hold:38-Math.round(5*ease(ramp(f,43,47))*(1-ease(ramp(f,58,62)))),br:0,fill:fadeTo(SKIN,burning(f),k)}},prop:(d,f,P,o)=>A["long-coffee"].prop(d,f,P,o),under:(d,f,P,o)=>{
 (o.t??1)<1||flames(d,f,ease(ramp(f,0,14))*(1-ease(ramp(f,60,71))),34,3,64)},after:(d,f,P,o)=>{if((o.t??1)<1)return;const k=ease(ramp(f,4,18))*(1-ease(ramp(f,58,69)));flames(d,f,k,15,
 3,19,2),flames(d,f,k,15,47,64,5);for(let i=0;i<4;i++){const q=(f+i*9)%36;k>.5&&q<24&&put(d,8+i*17+Math.round(2*Math.sin(q/3)),30-q,i%2?"#ffd166":"#ff8a3c")}}},"steal-saber":{group:"\
 egg",once:1,len:84,name:"A more civilized tongue",about:"Takes over the elegant staff of Salty",pose:f=>{const[on,a2]=BLADE(f),back=ease(ramp(f,2,10))*(1-ease(ramp(f,74,83))),hit=SHOTS.

@@ -1,12 +1,12 @@
 /* The page About: a letter from everybody, with the ways to leave a tip as its stamps, whose they are, which version runs,
    and where to read more. */
-import { LINKS, TIPS, partsOf, signed } from './tips.js';
+import { LINKS, TIPS, dressed, partsOf, signed } from './tips.js';
 
 export function createAbout(kit) {
   const { React, h, t, useStore, Portrait, Field, newer, Notes, Update } = kit;
   const away = { target: '_blank', rel: 'noreferrer' };
 
-  const Letter = ({ packs }) =>
+  const Letter = ({ packs, s }) =>
     h(
       'section',
       { className: 'pxm-letter' },
@@ -19,7 +19,7 @@ export function createAbout(kit) {
           h(
             'li',
             { key: p.id },
-            h(Portrait, { pack: p, wear: p.wear[0].id, colour: p.colours[0]?.id, pad: 8, k: 1 }),
+            h(Portrait, { pack: p, wear: dressed(p, s.tipped), colour: p.colours[0]?.id, pad: 8, k: 1 }),
             h('b', null, p.name),
           ),
         ),
@@ -40,6 +40,12 @@ export function createAbout(kit) {
           ),
         ),
       ),
+      h(
+        'div',
+        { className: 'pxm-tipped', 'aria-live': 'polite' },
+        h('p', null, t(s.tipped ? 'tipThanks' : 'tipAsk')),
+        !s.tipped && h('button', { type: 'button', onClick: () => s.thank() }, t('tipped')),
+      ),
     );
 
   return function About() {
@@ -48,7 +54,7 @@ export function createAbout(kit) {
     return h(
       'div',
       { className: 'pxm-about' },
-      h(Letter, { packs: signed(s.packs) }),
+      h(Letter, { packs: signed(s.packs), s }),
       s.version &&
         h(
           Field,

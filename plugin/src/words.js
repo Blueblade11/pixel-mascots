@@ -138,6 +138,8 @@ export const WORDS = {
   all_behind: 'Tap and hide',
   all_shove: 'Shove somebody along',
   all_steal: 'Steal the show',
+  all_court: 'Spend a day at court',
+  all_dragon: 'Meet the dragon',
   friendsWith: 'Friends with {names}.',
   rivalsWith: 'Not on speaking terms with {names}.',
   noTies: 'Nobody is a friend or a rival yet. That comes with what they do together.',
@@ -190,6 +192,9 @@ export const WORDS = {
   letter:
     'we live here for free, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.',
   letterFrom: 'From all of us',
+  tipAsk: 'Did you leave one? Then we dress up for you.',
+  tipped: 'I left a tip',
+  tipThanks: 'Thank you! We put on our finest: a royal costume for each of us, under Outfits.',
   website: 'Website',
   problem: 'Report a problem',
   impressum: 'Impressum',

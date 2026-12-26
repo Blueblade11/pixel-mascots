@@ -1089,6 +1089,17 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
             ),
           ),
         ),
+        row([
+
+          ui.col({ grow: 1, minW: 0 }, [say(t(menu.tipped ? 'tipThanks' : 'tipAsk'), { color: PAPER.ink, lineHeight: 20 })]),
+          !menu.tipped &&
+            press('left-a-tip', t('tipped'), () => show(null, 'thank'), {
+              fill: '#b3243c',
+              hover: '#c42f49',
+              press: '#7a1428',
+              children: [pixels(t('tipped'), 1, '#ffffff')],
+            }),
+        ], { key: 'tipped', w: 'full', gap: 12, justify: 'between' }),
       ],
     );
   };

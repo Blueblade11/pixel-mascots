@@ -136,6 +136,8 @@
     "all_behind": "戳一下就躲",
     "all_shove": "把谁推开",
     "all_steal": "抢风头",
+    "all_court": "在宫廷度过一天",
+    "all_dragon": "遇见巨龙",
     "friendsWith": "和{names}是朋友。",
     "rivalsWith": "和{names}闹别扭。",
     "noTies": "还没有朋友或对手。一起做的事多了，自然就有了。",
@@ -186,6 +188,9 @@
     "letterTo": "亲爱的你：",
     "letter": "我们免费住在这里，以后也一样。DumiFlex 画我们、做我们的玩具，还跟在 Gus 后面收拾。如果你喜欢有我们陪着，一份打赏会让我们大家都很自豪。",
     "letterFrom": "我们大家",
+    "tipAsk": "已经打赏了吗？那我们就为你盛装打扮。",
+    "tipped": "我已经打赏了",
+    "tipThanks": "谢谢！我们换上了最好的衣服：每位都有一套皇家服装，就在“服装”里。",
     "website": "网站",
     "problem": "报告问题",
     "impressum": "Impressum",
@@ -1589,6 +1594,17 @@
     "A parcel for you. Very good corners.": "有你的包裹。边角非常棒。",
     "Air mail for you.": "你的航空邮件。",
     "It did not fit through my door. So it must be yours.": "它进不了我的门，那一定是你的。",
-    "A parcel for you!": "有你的包裹！"
+    "A parcel for you!": "有你的包裹！",
+    "A dragon! Stand behind me!": "有龙！都站到我身后！",
+    "Woof!": "汪！",
+    "Shoo!": "去！",
+    "That is not my lance.": "这不是我的长枪。",
+    "Good boy.": "好孩子。",
+    "Oh! The king!": "啊！是国王！",
+    "Halt! Who went there?": "站住！刚才是谁？",
+    "Halt! Who goes there?": "站住！来者何人？",
+    "Oh, it is you. You may pass.": "哦，是你。过去吧。",
+    "Me!": "我！",
+    "Arise! From now on you are a knight.": "起来吧！从现在起你就是骑士了。"
   }
 }

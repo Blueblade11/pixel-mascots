@@ -136,6 +136,8 @@
     "all_behind": "Tocar y esconderse",
     "all_shove": "Empujar a alguien",
     "all_steal": "Robar el protagonismo",
+    "all_court": "Pasar un día en la corte",
+    "all_dragon": "Conocer al dragón",
     "friendsWith": "Amigos: {names}.",
     "rivalsWith": "No se habla con {names}.",
     "noTies": "Todavía no hay amigos ni rivales. Eso llega con lo que hacen juntos.",
@@ -186,6 +188,9 @@
     "letterTo": "Hola:",
     "letter": "vivimos aquí gratis, y así seguirá siendo. DumiFlex nos dibuja, construye nuestros juguetes y limpia lo que Gus va dejando. Si te gusta tenernos cerca, una propina nos llena a todos de orgullo.",
     "letterFrom": "De parte de todos",
+    "tipAsk": "¿Has dejado una? Entonces nos ponemos guapos para ti.",
+    "tipped": "He dejado una propina",
+    "tipThanks": "¡Gracias! Nos hemos puesto nuestras mejores galas: un traje real para cada uno, en Atuendos.",
     "website": "Sitio web",
     "problem": "Informar de un problema",
     "impressum": "Impressum",
@@ -1589,6 +1594,17 @@
     "A parcel for you. Very good corners.": "Un paquete para ti. Muy buenas esquinas.",
     "Air mail for you.": "Correo aéreo para ti.",
     "It did not fit through my door. So it must be yours.": "No cabía por mi puerta. Así que será tuyo.",
-    "A parcel for you!": "¡Un paquete para ti!"
+    "A parcel for you!": "¡Un paquete para ti!",
+    "A dragon! Stand behind me!": "¡Un dragón! ¡Poneos detrás de mí!",
+    "Woof!": "¡Guau!",
+    "Shoo!": "¡Fuera!",
+    "That is not my lance.": "Esa no es mi lanza.",
+    "Good boy.": "Buen chico.",
+    "Oh! The king!": "¡Oh! ¡El rey!",
+    "Halt! Who went there?": "¡Alto! ¿Quién iba?",
+    "Halt! Who goes there?": "¡Alto! ¿Quién va?",
+    "Oh, it is you. You may pass.": "Ah, eres tú. Puedes pasar.",
+    "Me!": "¡Yo!",
+    "Arise! From now on you are a knight.": "¡Levántate! Desde ahora eres caballero."
   }
 }

@@ -13,6 +13,8 @@
      quakes()  the element that shakes when something heavy lands (the setting "shake"). It is told { on, force }: the
                key of the place it came down on, and how hard, from 0 to 1
      screens(), heard()  for a layer over several screens, see world.js
+     naps()        for a page that calls store.world.wake() whenever something they stand on moves: then no step is taken while
+                   nobody does, see nap.js. Gives how many ms it takes there from asking for a frame to getting one, or false
      version, asks   what runs here, and who is asked for a newer one, for the settings; both are up to the host
      offer(news)  there is a newer version of what they live in: { version, notes, update, key } or null. notes is an address,
                update() starts it, and without a version `key` names it. newer: that, with `hid` when you closed the line about
@@ -65,6 +67,7 @@ export function createMascots({
   quakes,
   screens,
   heard,
+  naps,
   starter = false,
   cast = [],
 }) {
@@ -173,6 +176,24 @@ export function createMascots({
         );
       return [...got.values()].some(l => l.length);
     },
+    /* "I left a tip", on trust: whoever lives here puts on what comes with it, and they celebrate. False when it was known */
+    get tipped() {
+      return s.save.awards.includes('tip');
+    },
+    thank() {
+      if (s.tipped) return false;
+      s.award('tip');
+      for (const p of packs) {
+        const best = p.wear.find(x => x.reward === 'tip');
+        if (best && s.met.includes(p.id)) s.wear(p.id, best.id);
+      }
+      for (const p of s.world?.pets || []) if (!p.gone && !p.held)
+          p.go(async () => {
+            await p.down();
+            await p.act('party');
+          });
+      return true;
+    },
     /* the levels there are, and how many the next one waits for; null when everybody is here */
     get next() {
       return moved() < home().length ? { n: levelsOf(s.save), of: roomAt(Math.max(1, moved())) } : null;
@@ -192,6 +213,7 @@ export function createMascots({
     set(change) {
       /* one that isn't there yet keeps its place */
       const later = (k, known) => [...(change[k] || s.settings[k]), ...wish[k].filter(id => !known.includes(id))];
+      if ('ears' in change) change = { ...change, ownEars: true };
       wish = cleanSettings({ ...wish, ...change, pets: later('pets', rules.ids), places: later('places', rules.places) }, rules);
       write('settings', wish);
       remote?.write('settings', wish);
@@ -400,6 +422,7 @@ export function createMascots({
         heard,
         avoid: addons.avoid,
         mail,
+        naps,
       }));
       today();
       const day = setInterval(today, 600000),

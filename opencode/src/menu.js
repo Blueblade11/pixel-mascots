@@ -22,7 +22,7 @@ import { say as t } from '../../plugin/src/words.js';
 
 /* what they can do together, by what kind of evening it is; anything else is a prank. As in plugin/src/pages.js */
 const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes', 'copy', 'fountain', 'ride'],
-  COSY = ['party', 'campfire', 'carol', 'band', 'bath', 'story', 'photo', 'sit', 'lullaby', 'share', 'yawn', 'setfree'];
+  COSY = ['party', 'campfire', 'carol', 'band', 'bath', 'story', 'photo', 'sit', 'lullaby', 'share', 'yawn', 'setfree', 'court', 'dragon'];
 
 const goods = (s, pack, own, kind, more) =>
   byRarity(pack[kind].filter(x => onShow(kind, x, own))).map(x => {
@@ -85,6 +85,7 @@ const ASKS = {
   reset: s => s.reset(),
   news: hearNews,
   dismiss: s => s.dismiss(),
+  thank: s => s.thank(),
   receive: (s, kind, value) => s.receive(kind, value),
 };
 export const ask = (s, what, ...rest) => Object.hasOwn(ASKS, what) && ASKS[what](s, ...rest);
@@ -97,7 +98,8 @@ export function menuOf(s, pet) {
     roomPrice: s.roomPrice,
     ball: !!s.world?.toy,
     version: s.version || '',
-    crew: crewOf(s.packs), // who signs the letter
+    crew: crewOf(s.packs, s.tipped), // who signs the letter
+    tipped: s.tipped,
     looks: !!s.asks, // whether somebody looks for newer ones
     newer: s.newer && { hid: s.newer.hid },
     settings: Object.fromEntries(

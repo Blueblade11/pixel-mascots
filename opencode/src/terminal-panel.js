@@ -543,6 +543,8 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
             TIPS.map(x => press(`tip-${x.id}`, x.name, () => visit(x.url), { main: true })),
             { marginTop: 1 },
           ),
+          say(t(menu.tipped ? 'tipThanks' : 'tipAsk'), { marginTop: 1 }),
+          !menu.tipped && press('left-a-tip', t('tipped'), () => show('thank')),
         ),
         menu.version &&
           line(

@@ -115,7 +115,7 @@ const names = (play, k) => (typeof play === 'function' ? new RegExp(`["'\`]${k}[
 export function pieces(pack) {
   const eggs = Object.keys(pack.anims).filter(k => kindOf(pack, k) === 'Easter eggs'),
     shown = new Set(),
-    out = new Set(),
+    out = new Set(Object.keys(pack.anims).filter(k => pack.anims[k].reward)),
     /* what a secret is called after comes first, then what isn't marked as a piece */
     first = k => (pack.secrets.some(s => (s.play || s.id) === k) ? 0 : pack.anims[k].group === 'part' ? 2 : 1);
   for (const k of eggs.sort((a, b) => first(a) - first(b))) {

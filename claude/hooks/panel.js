@@ -1031,11 +1031,27 @@ export function panel({ Box, Text, Button, Svg, Link }, { menu, see, to, columns
           ),
         }),
     ];
+    const asks = menu.tipped ? w.tipThanks : w.tipAsk,
+      beside = width - (menu.tipped ? 0 : 130);
+    const tipped = [
+      Math.max(menu.tipped ? 0 : 32, Math.ceil((asks.length * 7.6) / beside) * 20),
+      () =>
+        Box({
+          flexDirection: 'row',
+          alignItems: 'center',
+          columnGap: 10 / cell.w,
+          children: [
+            Box({ width: (beside - 10) / cell.w, children: [say(asks)] }),
+            !menu.tipped && press('tipped', w.tipped, () => to.ask('thank'), { variant: 'primary' }),
+          ].filter(Boolean),
+        }),
+    ];
     return [
       rowsIn(
         [
           letter,
           tips,
+          tipped,
           menu.newer
             ? [
                 20 + 20 + written(HOW) + 44 + 12,
