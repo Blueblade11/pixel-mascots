@@ -29,7 +29,7 @@ test('nobody climbs over a neighbour for being a few pixels in the way', () => {
   const out = (x, free) => {
     const world = { unit: 1, pets: [], together: { inMiddle: () => free } },
       scene = { world, open: true },
-      actor = { x: 500, half: 20, key: 'a', busy: 'group', part: scene, pack: { body: {} } },
+      actor = { x: 500, half: 20, key: 'a', busy: 'group', part: scene, cell: 1, pack: { body: {} } },
       p = { ...at(x), key: 'a', world, pack: {}, range: page };
     scene.pet = actor;
     world.pets.push(actor, p);

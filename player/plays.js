@@ -1558,6 +1558,7 @@ export const PLAYS = {
         await s.carry(1500, t => (big = lerp(from, to, ease(t))));
         await s.wait(500);
       }
+      s.sound('sting', { x: p.x, loud: 0.9 });
       await s.carry(260, t => (open = lerp(0.4, 1, t)));
       s.each(l, x => x.loop(x.pick('scared')), 260);
       await s.wait(1100);
