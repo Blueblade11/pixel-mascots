@@ -379,6 +379,7 @@ export class Together {
     this.ice = new Ice(world);
     this.brought = brought(world.packs);
     this.score = new Map(); // who has been at the others lately, and how often
+    this.spots = new WeakMap(); // where they were a moment ago
   }
   /* a mascot moved in or out */
   know() {
@@ -710,6 +711,19 @@ export class Together {
         );
     for (let x = out; x >= x0 && x <= x1; x += d * 8 * this.world.unit) if (free(x)) return x;
     return out;
+  }
+  /* is somebody of the scene it stands in the way of on the move just now, walking or being carried along? */
+  passing(q) {
+    const s = this.show(q),
+      t = now();
+    let any = false;
+    for (const p of s ? this.world.pets.filter(p => showOf(p) === s) : []) {
+      const was = this.spots.get(p);
+      if (!was || t - was.t > 400) this.spots.set(p, { x: p.x, t, moves: true });
+      else if (t - was.t > 90) this.spots.set(p, { x: p.x, t, moves: Math.abs(p.x - was.x) > 2 * this.world.unit });
+      any ||= !!p.way || this.spots.get(p).moves;
+    }
+    return any;
   }
   /* how far from p it has to stand so as not to be in its drawing */
   beside(q, p) {

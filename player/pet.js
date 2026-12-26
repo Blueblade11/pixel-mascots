@@ -1409,8 +1409,11 @@ export class Pet {
     if (!this.busy && this.status === 'idle' && !this.roof && w.together.attend(this)) return;
     /* not in the middle of what the others play */
     const out = this.busy || this.status !== 'idle' || this.roof || t < (this.outAt || 0) ? undefined : w.together.inMiddle(this);
+    this.pressed = out === undefined ? 0 : this.pressed || t;
+    if (this.pressed && t < this.pressed + 2000 && w.together.passing(this)) return; // they will be past in a moment
     if (out !== undefined) {
       this.outAt = t + 1500;
+      this.pressed = 0;
       this.go(async () => {
         await this.wait(Math.random() * 500);
         await this.walk(out);

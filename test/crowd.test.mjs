@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
 import { clearOf, makeRoom, Onlooker } from '../player/crowd.js';
+import { middle } from '../player/order.js';
 
 const at = x => ({ x, half: 20 }),
   page = () => [20, 980];
@@ -53,4 +54,42 @@ test('everybody has a way of watching, and what they do meanwhile is short and c
     seen.add([wakes, nosy, shy].join());
   }
   assert.equal(seen.size, packs.length, 'no two of them alike');
+});
+test("whoever is up in the air is in nobody's way", () => {
+  const scene = { open: true, world: { unit: 1 } },
+    p = {
+      x: 500,
+      y: 300,
+      high: 40,
+      half: 20,
+      key: 'a',
+      busy: 'group',
+      part: scene,
+      cell: 1,
+      pack: { body: {} },
+      world: { surface: () => ({ y: 300 }) },
+    };
+  scene.pet = p;
+  assert.ok(middle(scene, [p])[0] < 500);
+  p.y = 200;
+  assert.equal(middle(scene, [p])[0], Infinity);
+});
+test('Gus stays down with what he has just put there, instead of coming up and going down again', () => {
+  const p = packs.find(q => q.id === 'gus'),
+    top = (id, f) => {
+      const i = p.draw(id, f, { shadow: false }).findIndex(Boolean);
+      return Math.floor(i / p.W);
+    };
+  for (const [id, from, to] of [
+    ['boots', 26, 40],
+    ['story', 26, 44],
+    ['story', 110, 129],
+    ['letter', 26, 42],
+    ['bucket', 26, 40],
+    ['bucket', 140, 157],
+    ['dig', 20, 34],
+  ]) {
+    const high = Math.min(top(id, from), top(id, to));
+    for (let f = from; f <= to; f++) assert.ok(top(id, f) >= high - 2, `${id}: up again in picture ${f}`);
+  }
 });
