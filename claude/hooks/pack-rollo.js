@@ -827,12 +827,12 @@ Math.max(0,1-(n-end+1)/e2):1}}const setColour=c=>{GREEN=c},itemBox={},drawItem=(
 const f=(Math.floor(frame2)%48+48)%48,b=itemBox[id]??=(()=>{let x0=68,y0=52,x1=0,y1=0;for(let k=0;k<48;k++)drawItem(id,k).forEach((c,i)=>{if(!c)return;const x=i%68,y=(i-x)/68;x0=Math.
 min(x0,x),x1=Math.max(x1,x),y0=Math.min(y0,y),y1=Math.max(y1,y)});return[x0,y0,x1-x0+1,y1-y0+1]})(),d=drawItem(id,f),px=[];for(let y=0;y<b[3];y++)for(let x=0;x<b[2];x++)px.push(d[(b[1]+
 y)*68+b[0]+x]||null);return{w:b[2],h:b[3],px}},rollo={id:"rollo",name:"Rollo",W:68,H:52,feet:{x:34,y:48},facing:"left",anims:Object.fromEntries(Object.entries(A).map(([k,a2])=>[k,{
-name:a2.name,group:a2.group,once:!!a2.once,about:a2.about}])),draw:(id,frame2,opts={})=>{const n=lengthOf(id),q=at(id,(Math.floor(frame2)%n+n)%n,1,opts.cut);return draw(id,q.f,{...opts,
-t:q.t})},total:id=>lengthOf(id),loop:loopOf,intro:id=>inOf(A[id]),outro:id=>outOf(A[id]),fps:()=>12,states:{idle:"idle-calm",thinking:"think-slots",writing:"work-pencil",tool:"buil\
-d-hammer",search:"search-glass",subagents:"wait-wave",waiting:"wait-sign",done:"done-cheer",failed:"stuck-dizzy",asleep:"sleep-cap",hungry:"hungry",eating:"eat",full:"full",playing:"\
-play-ball",growing:"grow",quiet:"quiet"},items:Object.keys(ITEMS),ITEMS,rect,item,setColour,tailor,little:{scale:.5,tints:["#22d3ee","#fbbf24","#f472b6","#a78bfa","#fb7a5b"],states:{
-arriving:"walk",searching:"search-glass",reading:"search-book",writing:"work-pencil",coding:"work-laptop",thinking:"think-slots",result:"hold",done:"done-cheer",waiting:"wait-hop",
-failed:"stuck-dizzy",asleep:"sleep-flat"}}};(root.PIXEL_MASCOTS??={}).rollo=rollo,typeof module<"u"&&(module.exports=rollo)})(typeof globalThis<"u"?globalThis:window);const TINTS=[
+name:a2.name,group:a2.group,once:!!a2.once,about:a2.about,reward:a2.reward}])),draw:(id,frame2,opts={})=>{const n=lengthOf(id),q=at(id,(Math.floor(frame2)%n+n)%n,1,opts.cut);return draw(
+id,q.f,{...opts,t:q.t})},total:id=>lengthOf(id),loop:loopOf,intro:id=>inOf(A[id]),outro:id=>outOf(A[id]),fps:()=>12,states:{idle:"idle-calm",thinking:"think-slots",writing:"work-pe\
+ncil",tool:"build-hammer",search:"search-glass",subagents:"wait-wave",waiting:"wait-sign",done:"done-cheer",failed:"stuck-dizzy",asleep:"sleep-cap",hungry:"hungry",eating:"eat",full:"\
+full",playing:"play-ball",growing:"grow",quiet:"quiet"},items:Object.keys(ITEMS),ITEMS,rect,item,setColour,tailor,little:{scale:.5,tints:["#22d3ee","#fbbf24","#f472b6","#a78bfa","#\
+fb7a5b"],states:{arriving:"walk",searching:"search-glass",reading:"search-book",writing:"work-pencil",coding:"work-laptop",thinking:"think-slots",result:"hold",done:"done-cheer",waiting:"\
+wait-hop",failed:"stuck-dizzy",asleep:"sleep-flat"}}};(root.PIXEL_MASCOTS??={}).rollo=rollo,typeof module<"u"&&(module.exports=rollo)})(typeof globalThis<"u"?globalThis:window);const TINTS=[
 "#22d3ee","#fbbf24","#f472b6","#a78bfa","#fb7a5b"],rnd=n=>Math.random()*n,FROM=Math.PI*2,smooth=t=>t*t*(3-2*t),arch=t=>4*t*(1-t),DOWN=23,away=async(s,show)=>{const p=s.pet,on=s.ground,
 x=p.x;await s.duck(),await s.wait(400),await show(on),await s.wait(400),p.gone&&(s.land(on,x),p.sink=1,await s.rise())},loopFor=(s,id,n)=>s.play(id,{cycles:n}),littles=(s,list)=>list.
 map(o=>s.little(o)),SCENES={spider:s=>away(s,async on=>{const p=s.pet,u=s.u,dir=rnd(1)<.5?-1:1,L=Math.min(s.w*.42,330,s.h*.6),ax=p.x-dir*40,ay=Math.max(-60,on.y-L-90*u),lx2=s.inside(

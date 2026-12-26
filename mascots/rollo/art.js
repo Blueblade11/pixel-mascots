@@ -1063,7 +1063,7 @@ const item = (id, frame = 0) => {
 };
 const rollo = {
   id: 'rollo', name: 'Rollo', W, H, feet: { x: 34, y: 48 }, facing: 'left',
-  anims: Object.fromEntries(Object.entries(A).map(([k, a]) => [k, { name: a.name, group: a.group, once: !!a.once, about: a.about }])),
+  anims: Object.fromEntries(Object.entries(A).map(([k, a]) => [k, { name: a.name, group: a.group, once: !!a.once, about: a.about, reward: a.reward }])),
   draw: (id, frame, opts = {}) => { const n = lengthOf(id), q = at(id, ((Math.floor(frame) % n) + n) % n, 1, opts.cut); return draw(id, q.f, { ...opts, t: q.t }); },
   total: id => lengthOf(id), loop: loopOf, intro: id => inOf(A[id]), outro: id => outOf(A[id]), fps: () => FPS,
   states: { idle: 'idle-calm', thinking: 'think-slots', writing: 'work-pencil', tool: 'build-hammer', search: 'search-glass', subagents: 'wait-wave', waiting: 'wait-sign', done: 'done-cheer', failed: 'stuck-dizzy', asleep: 'sleep-cap', hungry: 'hungry', eating: 'eat', full: 'full', playing: 'play-ball', growing: 'grow', quiet: 'quiet' },

@@ -189,7 +189,8 @@ export function createMascots({
         const best = p.wear.find(x => x.reward === 'tip');
         if (best && s.met.includes(p.id)) s.wear(p.id, best.id);
       }
-      for (const p of s.world?.pets || []) if (!p.gone && !p.held)
+      for (const p of s.world?.pets || [])
+        if (!p.gone && !p.held)
           p.go(async () => {
             await p.down();
             await p.act('party');

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { packs } from '../dist/pixel-mascots.mjs';
+import { createMascots, packs } from '../dist/pixel-mascots.mjs';
 import { LINKS, STAMPS, TIPS, crewOf, partsOf } from '../plugin/src/tips.js';
 
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -37,4 +37,24 @@ test('the Windows app opens every one of them in the browser, and nothing that o
     'http://paypal.me/DumiFlex',
   ])
     assert.ok(!ours.test(url) && !tip.test(url), url);
+});
+
+test('after a tip everybody who lives here wears his royal costume, once and for good, and the letter shows it', () => {
+  globalThis.localStorage = { getItem: () => null, setItem() {} };
+  const store = createMascots({ packs, key: 't', places: [{ id: 'floor' }], t: k => k, starter: true });
+  store.edit(v => {
+    v.met = ['gus', 'bruno'];
+  });
+  assert.equal(store.tipped, false);
+  assert.equal(store.thank(), true);
+  assert.equal(store.tipped, true);
+  for (const p of packs) {
+    const best = p.wear.find(x => x.reward === 'tip');
+    assert.ok(store.owns(p.id, 'wear', best.id), p.id);
+    assert.equal(store.wears(p) === best.id, ['gus', 'bruno'].includes(p.id), p.id);
+  }
+  assert.ok(crewOf(packs, store.tipped).every((x, i) => x.looks[0] === packs[i].wear.find(w => w.reward === 'tip').id));
+  store.wear('gus', '');
+  assert.equal(store.thank(), false, 'a second press changes nothing');
+  assert.equal(store.wears(packs.find(p => p.id === 'gus')), '');
 });

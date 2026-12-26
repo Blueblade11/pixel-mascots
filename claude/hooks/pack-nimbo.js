@@ -934,42 +934,42 @@ y1;y++)for(let x=x0;x<=x1;x++)px.push(l[y*W+x]);return{w:x1-x0+1,h:y1-y0+1,px}},
 2;for(let y=0;y<h;y++)for(let x=0;x<w;x++)px.push(x+a>=0?l[(y+b)*W+x+a]:null);return{w,h,px}},task:(d,i,x,y,f)=>{const n=i%3;if(n===0)part(d,l=>rect(l,x-4,y,7,1),GREY,{tidy:!1}),part(
 d,l=>line(l,x-4,y-1,x-6,y-6,1,2),GREY,{tidy:!1}),f%12<7&&put(d,x-4,y-4,"#8fd6ff");else if(n===1)part(d,l=>{rect(l,x-5,y-1,9,2)},["#8b62e0"],{tidy:!1}),rect(d,x-4,y-2,3,1,PAPER),rect(
 d,x,y-2,3,1,PAPER),f%24<5&&line(d,x-1,y-2,x-1+f%24-2,y-5,WHITE);else{const u=x-2+Math.round(2*Math.sin(f/6));part(d,l=>{rect(l,u-2,y-4,4,4),line(l,u+2,y,u+4,y+1)},["#a9e0ff"],{tidy:!1})}},
-infoOf:()=>Object.fromEntries(ANIMS.map(k=>[k,{name:A[k].name,group:A[k].group,once:!!A[k].once}])),introOf:inLen,outroOf:outLen,...EXTRA},api={id:ID,name:NAME,OUTFITS,SLOTS,COLOURS,
-CREW:[],fpsOf,A,ANIMS,ITEMS,W,H,OX,OY,FPS,FLOOR,PULL:32,total,draw,things:(id,f,o={})=>{const P=poseAt(id,f,o),{g,phase,it,part:q}=P._,a=A[id],alone=fn=>{const l=layer();return still(
-()=>fn(l)),l};return phase!=="loop"?it&&it.size!==0?[alone(l=>ITEMS[phase==="out"&&a.back||a.item](l,it.x,it.y))]:[]:["bg","mid","held","fx"].filter(k=>q[k]).map(k=>alone(l=>q[k](l,
-g,P,o)))},seams:id=>{const a=A[id],S=a.item?32:0,I=S+(a.intro?.len||0),E=I+a.len;return[S,I,E,E+(a.outro?.len||0)]},layer,paint,Mascot,kit:kit2,tailor};typeof module<"u"?module.exports=
-api:(root.PIXEL_MASCOTS??={})[ID]=api})(typeof globalThis<"u"?globalThis:this);const rnd=n=>Math.random()*n,smooth=t=>t*t*(3-2*t),DROPS=["#8fd6ff","#5b9bec","#ffffff"],other=(s,id)=>{
-const q=s.world.together.others(s.pet,!0).find(x=>x.pack.id===id);return q&&s.invite(!0,q)[0]},fold=(v,l)=>l-Math.abs((v%(2*l)+2*l)%(2*l)-l),clear=(s,a,b)=>{const l=s.invite(),[c,d]=[
-s.ground.x0,s.ground.x1];for(const g of l){const q=g.pet,h=q.half+6*s.u;if(q.key!==s.pet.key||q.x+h<a||q.x-h>b)continue;const left=a-h>c+h,right=b+h<d-h,x=left&&(!right||q.x<(a+b)/
-2)?a-h:right?b+h:q.x;g.do(async z=>{await z.walk(x,"run"),z.dir=x<(a+b)/2?1:-1,z.loop(z.idle())})}return l},SCENES={snake:async s=>{const p=s.pet,u=s.u,on=s.ground,G=8*u,y=on.y,half=Math.
-ceil((p.half+6*u)/G),top=Math.min(9,Math.floor(y/G)-1);await s.walk(s.inside(p.x,Math.min((on.x1-on.x0)/2,14*G)));const wide=Math.min(16,Math.floor(Math.min(on.x1-p.x,p.x-on.x0)/G)-
-1),x0=p.x,d=p.dir,all=clear(s,x0-(half+6)*G,x0+(half+6)*G);s.set("snake"),await s.wait(3600),s.set("scared"),s.say("It got out.",2200);for(const g of all)g.do(x=>x.act("scared"));const way=[
-[0,3],[half+1,3],[half+1,0],[wide,0],[wide,4],[half+2,4],[half+2,top],[-half-2,top],[-half-2,5],[-wide,5],[-wide,0],[-half+1,0]],path=[way[0]];for(const[a,b]of way.slice(1))for(;;){
-const[m,n]=path[path.length-1];if(m===a&&n===b)break;path.push([m+Math.sign(a-m),n+Math.sign(b-n)])}const box=([a,b],css,k=1)=>{const e=s.box(0,0,G*k,G*k,css);return e.go=([m,n])=>e.
-at(x0+d*m*G-G/2,y-(n+1)*G),e.go([a,b]),e},food=[path.length*.22,path.length*.45,path.length*.7].map(i=>Math.floor(i)).map(i=>[i,box(path[i],`background:#e0393f;border-radius:${3*u}\
-px;box-shadow:inset 0 0 0 ${u}px #241822`)]),body=[];let long=4;const grow=i=>{for(;body.length<Math.min(long,i+1);)body.push(box(path[0],`background:${body.length?"#7fc242":"#4f9a\
-2a"};box-shadow:inset 0 0 0 ${u}px #241822`))};for(let i=0;i<path.length;i++){const hit=food.find(q=>q[0]===i);hit&&(hit[1].away(0),long+=4,s.burst(x0+d*path[i][0]*G,y-(path[i][1]+
-.5)*G,["#e0393f","#ffffff"],8,30,2*u),s.world.sounds.effect("coin",{x:x0})),grow(i),body.forEach((e,k)=>e.go(path[Math.max(0,i-k)])),i===Math.floor(path.length*.5)&&(p.dir=-d),await s.
-wait(66)}s.shake(5),s.burst(x0-d*half*G,y-6*u,DROPS,16,50,2*u);const ouch=s.play("zap");for(let i=0;i<6;i++){for(const e of body)e.el.style.opacity=i%2;await s.wait(210)}for(const e of body)
-e.away(0);s.bit(x0,y-p.high-14*u,{text:"GAME OVER",color:"#7fc242",size:11*u,ms:1900,to:[[0,-8*u],[0,-12*u,0]]}),await ouch,p.dir=d,s.say("It bit me. New high score, though.",3200),
-await s.play("proud")},hamster:async s=>{const p=s.pet,u=s.u,on=s.ground,y=on.y,d=-s.side(110*u),low=y-6*u;p.dir=-d,s.set("hamster"),await s.wait(4200);const mid=[p.x,y-p.high*.5];
-s.burst(...mid,["#e8c88a","#ffffff"],10,34,2*u);const far=-d>0?on.x1-14*u:on.x0+14*u,a=p.x-d*34*u,run=(x,z,ms2)=>s.actor("hammy",ms2,t=>({x:lerp(x,z,t),y:low-Math.abs(Math.sin(t*ms2/
-90))*u,flip:z>x}),{onclick:q=>(s.burst(q.x,q.y-8*u,["#ffd84d","#ffffff"],7,26,2*u),s.world.sounds.effect("squeak",{x:q.x}),!1)});s.set("sleep"),await s.actor("hammy",420,t=>({x:lerp(
-mid[0],a,t),y:lerp(mid[1],low,t)-16*u*4*t*(1-t),flip:a>mid[0]}));const ms=z=>Math.max(600,Math.abs(z)/(150*u)*1e3);await run(a,far,ms(far-a)),await s.wait(500);const other2=-d>0?on.
-x0+14*u:on.x1-14*u;await run(far,other2,ms(far-other2)),await run(other2,a,ms(other2-a)),s.says({x:a,y:low-12*u},"!",800),await s.actor("hammy",900,()=>({x:a,y:low,flip:d>0}),{}),await s.
-actor("hammy",420,t=>({x:lerp(a,mid[0],t),y:lerp(low,mid[1],t)-16*u*4*t*(1-t),flip:d>0,size:1-.5*t})),await s.play("wake"),s.say("I feel fast today.",2600);const back=p.x;for(const x of[
-Math.abs(far-back)>Math.abs(other2-back)?far:other2,back])await s._(p.stride(s.inside(x,p.half+4),{...p.pack.moves.flee,rate:2}));s.say("Do not ask who does the work.",3200),await s.
-play("proud")},bsod:async s=>{const p=s.pet,u=s.u,on=s.ground,y=on.y,side=s.side(118*u);(side>0?on.x1-p.x:p.x-on.x0)<112*u&&await s.walk(s.inside(side>0?on.x1-118*u:on.x0+118*u,p.half)),
-p.dir=-1;const near=p.x+side*(p.half+16*u),far=near+side*48*u,all=clear(s,Math.min(p.x-p.half,far-14*u),Math.max(p.x+p.half,far+14*u)),W=62*u,H=12*u,runs=s.play("bsod");await s.wait(
-1e3),s.shake(4);for(const g of all)g.do(q=>q.loop(q.pick("scared")));const l=[near,far].map((x,i)=>s.little({x:s.inside(x,10*u),look:i+1}));await s.all(l.map(async(q,i)=>{await s.wait(
-i*220),await s._(q.rise()),q.dir=i?-side:side,q.set("happy")}));const mid=(near+far)/2,low=y-17*u-H,e=s.box(mid-W/2,low,W,H,`box-sizing:border-box;border:${2*u}px solid #17131f;bor\
-der-radius:${2*u}px;font:700 ${7*u}px/${8*u}px ui-monospace,Menlo,Consolas,monospace;text-align:center;color:#17131f;transform:scaleX(0);transition:transform .3s;pointer-events:aut\
-o;cursor:pointer`);let n=0,over=!1;const show=()=>{e.el.textContent=n+" %",e.el.style.background=`linear-gradient(90deg,#5bb8ff ${n}%,#fbf5ea ${n}%)`};for(show(),await s.wait(30),e.
-el.style.transform="scaleX(1)",e.el.onclick=()=>{over=!0},await s.wait(350);n<99&&!over;)n=Math.min(99,n+7+Math.floor(rnd(6))),show(),e.at(mid-W/2,low+n%2*u),await s.wait(330);e.at(
-mid-W/2,low);for(let i=0;i<34&&!over;i++){if(i===6)for(const q of l)q.set("resting");i===12&&s.says({x:mid,y:low},"…",1300),await s.wait(90)}s.set("stare"),s.world.sounds.effect(
-"knock",{x:mid});const a=low;await s.carry(330,t=>{e.at(mid-W/2,lerp(a,y-H,t*t))}),s.shake(2),l[0].dir=-side,await s._(l[0].walk(p.x+side*(p.half+9*u))),await s._(l[0].over(300,t=>{
-l[0].lift=9*u*4*t*(1-t)})),l[0].lift=0,s.world.sounds.effect("click",{x:p.x}),s.burst(p.x+side*p.half,y-12*u,["#fff0a0","#ffffff"],8,30,2*u),await runs,s.set("sleep"),await s.wait(
-1100),e.away(300);for(const g of all)g.do(q=>q.loop(q.idle()));await s.play("wake"),s.say("Turned me off and on again. A classic.",3e3),l[0].set("happy"),l[1].set("happy"),await s.
+infoOf:()=>Object.fromEntries(ANIMS.map(k=>[k,{name:A[k].name,group:A[k].group,once:!!A[k].once,...A[k].reward&&{reward:A[k].reward}}])),introOf:inLen,outroOf:outLen,...EXTRA},api={
+id:ID,name:NAME,OUTFITS,SLOTS,COLOURS,CREW:[],fpsOf,A,ANIMS,ITEMS,W,H,OX,OY,FPS,FLOOR,PULL:32,total,draw,things:(id,f,o={})=>{const P=poseAt(id,f,o),{g,phase,it,part:q}=P._,a=A[id],
+alone=fn=>{const l=layer();return still(()=>fn(l)),l};return phase!=="loop"?it&&it.size!==0?[alone(l=>ITEMS[phase==="out"&&a.back||a.item](l,it.x,it.y))]:[]:["bg","mid","held","fx"].
+filter(k=>q[k]).map(k=>alone(l=>q[k](l,g,P,o)))},seams:id=>{const a=A[id],S=a.item?32:0,I=S+(a.intro?.len||0),E=I+a.len;return[S,I,E,E+(a.outro?.len||0)]},layer,paint,Mascot,kit:kit2,
+tailor};typeof module<"u"?module.exports=api:(root.PIXEL_MASCOTS??={})[ID]=api})(typeof globalThis<"u"?globalThis:this);const rnd=n=>Math.random()*n,smooth=t=>t*t*(3-2*t),DROPS=["#\
+8fd6ff","#5b9bec","#ffffff"],other=(s,id)=>{const q=s.world.together.others(s.pet,!0).find(x=>x.pack.id===id);return q&&s.invite(!0,q)[0]},fold=(v,l)=>l-Math.abs((v%(2*l)+2*l)%(2*l)-
+l),clear=(s,a,b)=>{const l=s.invite(),[c,d]=[s.ground.x0,s.ground.x1];for(const g of l){const q=g.pet,h=q.half+6*s.u;if(q.key!==s.pet.key||q.x+h<a||q.x-h>b)continue;const left=a-h>
+c+h,right=b+h<d-h,x=left&&(!right||q.x<(a+b)/2)?a-h:right?b+h:q.x;g.do(async z=>{await z.walk(x,"run"),z.dir=x<(a+b)/2?1:-1,z.loop(z.idle())})}return l},SCENES={snake:async s=>{const p=s.
+pet,u=s.u,on=s.ground,G=8*u,y=on.y,half=Math.ceil((p.half+6*u)/G),top=Math.min(9,Math.floor(y/G)-1);await s.walk(s.inside(p.x,Math.min((on.x1-on.x0)/2,14*G)));const wide=Math.min(16,
+Math.floor(Math.min(on.x1-p.x,p.x-on.x0)/G)-1),x0=p.x,d=p.dir,all=clear(s,x0-(half+6)*G,x0+(half+6)*G);s.set("snake"),await s.wait(3600),s.set("scared"),s.say("It got out.",2200);for(const g of all)
+g.do(x=>x.act("scared"));const way=[[0,3],[half+1,3],[half+1,0],[wide,0],[wide,4],[half+2,4],[half+2,top],[-half-2,top],[-half-2,5],[-wide,5],[-wide,0],[-half+1,0]],path=[way[0]];for(const[
+a,b]of way.slice(1))for(;;){const[m,n]=path[path.length-1];if(m===a&&n===b)break;path.push([m+Math.sign(a-m),n+Math.sign(b-n)])}const box=([a,b],css,k=1)=>{const e=s.box(0,0,G*k,G*
+k,css);return e.go=([m,n])=>e.at(x0+d*m*G-G/2,y-(n+1)*G),e.go([a,b]),e},food=[path.length*.22,path.length*.45,path.length*.7].map(i=>Math.floor(i)).map(i=>[i,box(path[i],`backgroun\
+d:#e0393f;border-radius:${3*u}px;box-shadow:inset 0 0 0 ${u}px #241822`)]),body=[];let long=4;const grow=i=>{for(;body.length<Math.min(long,i+1);)body.push(box(path[0],`background:${body.
+length?"#7fc242":"#4f9a2a"};box-shadow:inset 0 0 0 ${u}px #241822`))};for(let i=0;i<path.length;i++){const hit=food.find(q=>q[0]===i);hit&&(hit[1].away(0),long+=4,s.burst(x0+d*path[i][0]*
+G,y-(path[i][1]+.5)*G,["#e0393f","#ffffff"],8,30,2*u),s.world.sounds.effect("coin",{x:x0})),grow(i),body.forEach((e,k)=>e.go(path[Math.max(0,i-k)])),i===Math.floor(path.length*.5)&&
+(p.dir=-d),await s.wait(66)}s.shake(5),s.burst(x0-d*half*G,y-6*u,DROPS,16,50,2*u);const ouch=s.play("zap");for(let i=0;i<6;i++){for(const e of body)e.el.style.opacity=i%2;await s.wait(
+210)}for(const e of body)e.away(0);s.bit(x0,y-p.high-14*u,{text:"GAME OVER",color:"#7fc242",size:11*u,ms:1900,to:[[0,-8*u],[0,-12*u,0]]}),await ouch,p.dir=d,s.say("It bit me. New h\
+igh score, though.",3200),await s.play("proud")},hamster:async s=>{const p=s.pet,u=s.u,on=s.ground,y=on.y,d=-s.side(110*u),low=y-6*u;p.dir=-d,s.set("hamster"),await s.wait(4200);const mid=[
+p.x,y-p.high*.5];s.burst(...mid,["#e8c88a","#ffffff"],10,34,2*u);const far=-d>0?on.x1-14*u:on.x0+14*u,a=p.x-d*34*u,run=(x,z,ms2)=>s.actor("hammy",ms2,t=>({x:lerp(x,z,t),y:low-Math.
+abs(Math.sin(t*ms2/90))*u,flip:z>x}),{onclick:q=>(s.burst(q.x,q.y-8*u,["#ffd84d","#ffffff"],7,26,2*u),s.world.sounds.effect("squeak",{x:q.x}),!1)});s.set("sleep"),await s.actor("ha\
+mmy",420,t=>({x:lerp(mid[0],a,t),y:lerp(mid[1],low,t)-16*u*4*t*(1-t),flip:a>mid[0]}));const ms=z=>Math.max(600,Math.abs(z)/(150*u)*1e3);await run(a,far,ms(far-a)),await s.wait(500);
+const other2=-d>0?on.x0+14*u:on.x1-14*u;await run(far,other2,ms(far-other2)),await run(other2,a,ms(other2-a)),s.says({x:a,y:low-12*u},"!",800),await s.actor("hammy",900,()=>({x:a,y:low,
+flip:d>0}),{}),await s.actor("hammy",420,t=>({x:lerp(a,mid[0],t),y:lerp(low,mid[1],t)-16*u*4*t*(1-t),flip:d>0,size:1-.5*t})),await s.play("wake"),s.say("I feel fast today.",2600);const back=p.
+x;for(const x of[Math.abs(far-back)>Math.abs(other2-back)?far:other2,back])await s._(p.stride(s.inside(x,p.half+4),{...p.pack.moves.flee,rate:2}));s.say("Do not ask who does the wo\
+rk.",3200),await s.play("proud")},bsod:async s=>{const p=s.pet,u=s.u,on=s.ground,y=on.y,side=s.side(118*u);(side>0?on.x1-p.x:p.x-on.x0)<112*u&&await s.walk(s.inside(side>0?on.x1-118*
+u:on.x0+118*u,p.half)),p.dir=-1;const near=p.x+side*(p.half+16*u),far=near+side*48*u,all=clear(s,Math.min(p.x-p.half,far-14*u),Math.max(p.x+p.half,far+14*u)),W=62*u,H=12*u,runs=s.play(
+"bsod");await s.wait(1e3),s.shake(4);for(const g of all)g.do(q=>q.loop(q.pick("scared")));const l=[near,far].map((x,i)=>s.little({x:s.inside(x,10*u),look:i+1}));await s.all(l.map(async(q,i)=>{
+await s.wait(i*220),await s._(q.rise()),q.dir=i?-side:side,q.set("happy")}));const mid=(near+far)/2,low=y-17*u-H,e=s.box(mid-W/2,low,W,H,`box-sizing:border-box;border:${2*u}px soli\
+d #17131f;border-radius:${2*u}px;font:700 ${7*u}px/${8*u}px ui-monospace,Menlo,Consolas,monospace;text-align:center;color:#17131f;transform:scaleX(0);transition:transform .3s;point\
+er-events:auto;cursor:pointer`);let n=0,over=!1;const show=()=>{e.el.textContent=n+" %",e.el.style.background=`linear-gradient(90deg,#5bb8ff ${n}%,#fbf5ea ${n}%)`};for(show(),await s.
+wait(30),e.el.style.transform="scaleX(1)",e.el.onclick=()=>{over=!0},await s.wait(350);n<99&&!over;)n=Math.min(99,n+7+Math.floor(rnd(6))),show(),e.at(mid-W/2,low+n%2*u),await s.wait(
+330);e.at(mid-W/2,low);for(let i=0;i<34&&!over;i++){if(i===6)for(const q of l)q.set("resting");i===12&&s.says({x:mid,y:low},"…",1300),await s.wait(90)}s.set("stare"),s.world.sounds.
+effect("knock",{x:mid});const a=low;await s.carry(330,t=>{e.at(mid-W/2,lerp(a,y-H,t*t))}),s.shake(2),l[0].dir=-side,await s._(l[0].walk(p.x+side*(p.half+9*u))),await s._(l[0].over(
+300,t=>{l[0].lift=9*u*4*t*(1-t)})),l[0].lift=0,s.world.sounds.effect("click",{x:p.x}),s.burst(p.x+side*p.half,y-12*u,["#fff0a0","#ffffff"],8,30,2*u),await runs,s.set("sleep"),await s.
+wait(1100),e.away(300);for(const g of all)g.do(q=>q.loop(q.idle()));await s.play("wake"),s.say("Turned me off and on again. A classic.",3e3),l[0].set("happy"),l[1].set("happy"),await s.
 play("proud")},zeus:async s=>{const p=s.pet,u=s.u,on=s.ground,side=s.side(125*u);(side>0?on.x1-p.x:p.x-on.x0)<118*u&&await s.walk(s.inside(side>0?on.x1-125*u:on.x0+125*u,p.half)),p.
 dir=side;const at=i=>s.inside(p.x+side*(50+i*24)*u,10*u),l=[0,1,2].map(i=>s.little({x:at(i),look:i+1}));clear(s,Math.min(p.x,at(3)),Math.max(p.x,at(3)));const show=s.play("zeus");for(const q of l)
 s._(q.rise()).then(()=>{q.dir=-side}),await s.wait(500);await s.wait(3900),l[0].set("happy"),s.burst(l[0].x,on.y-8*u,["#2a2230","#ffd84d","#ffffff"],16,50,2*u),s.shake(4),l[0].canvas.

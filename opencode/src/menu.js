@@ -22,7 +22,22 @@ import { say as t } from '../../plugin/src/words.js';
 
 /* what they can do together, by what kind of evening it is; anything else is a prank. As in plugin/src/pages.js */
 const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes', 'copy', 'fountain', 'ride'],
-  COSY = ['party', 'campfire', 'carol', 'band', 'bath', 'story', 'photo', 'sit', 'lullaby', 'share', 'yawn', 'setfree', 'court', 'dragon'];
+  COSY = [
+    'party',
+    'campfire',
+    'carol',
+    'band',
+    'bath',
+    'story',
+    'photo',
+    'sit',
+    'lullaby',
+    'share',
+    'yawn',
+    'setfree',
+    'court',
+    'dragon',
+  ];
 
 const goods = (s, pack, own, kind, more) =>
   byRarity(pack[kind].filter(x => onShow(kind, x, own))).map(x => {
