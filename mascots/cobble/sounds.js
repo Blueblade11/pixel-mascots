@@ -218,6 +218,7 @@
         ),
     },
     cues: {
+      dine: { 8: 'chip', 18: 'munch', 26: 'munch', 34: 'munch' },
       foresee: { 16: 'magic', 81: 'sting', 102: 'magic', 123: 'knock' },
       run: { 34: 'grunt' },
       roll: { 4: 'crumble', 16: 'thump', 24: 'crumble' },

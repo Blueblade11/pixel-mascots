@@ -228,7 +228,7 @@ Object.assign(HATS, {
   fox: [['.k.....k..', '.kk...kk..', '.oik..oik.', '.ooio.oiio', '.ooooooooo'], 4, { k: '#2b2230', o: '#ee7a2e', i: '#ffd9b8' }],
 });
 /* his helmet: the visor is up, and the plume is as long as his neck */
-HATS.court = [['.......hrrrrrr........', '.....hhrrrrrrrrr......', '....hhrrrrrrrrrrrr....', '....hrrrrqqqrrrrrrr...', '.....yyyymmmmqqrrrrq..', '....wmmmymmmmmmqrrrq..', '...wwkmkmymmmmmdqrrrq.', '..wwmmmmmymmmmmmdrrrq.', '...wmkmkmymmmmmmdqrrq.', '....wmmmmymmmmmmd.qrq.', '....yyyyyyyyyyyyo.qq..', '....wmmmmmmmmmmdd.....'], 8, { r: REDS[1], h: REDS[2], q: REDS[0], y: GOLD[1], o: GOLD[0], m: '#bcc4d8', w: '#f0f3fb', d: '#7f88a8', k: '#2b2740' }];
+HATS.court = [['.......hrrrrrr........', '.....hhrrrrrrrrr......', '....hhrrrrrrrrrrrr....', '....hrrrrqqqrrrrrrr...', '.....yyyymmmmqqrrrrq..', '....wmmmymmmmmmqrrrq..', '...wwkmkmymmmmmdqrrrq.', '..wwmmmmmymmmmmmdrrrq.', '...wmkmkmymmmmmmdqrrq.', '....wmmmmymmmmmmd.qrq.', '....yyyyyyyyyyyyo.qq..', '....wmmmmmmmmmmdd.....'], 8, { r: REDS[1], h: REDS[2], q: REDS[0], y: GOLD[1], o: GOLD[0], m: '#bcc4d8', w: '#f0f3fb', d: '#7f88a8', k: '#2b2740' }, 1];
 /* the same one from the front */
 HATS.courtfront = [['......hrr......', '....hhrrrqq....', '...hhrrrrrqq...', '...hrrrrrrrq...', '...hrrrqrrrq...', '....rqrqrqr....', '.....yrrry.....', '...wmmyyymmd...', '..wmmmmymmmmd..', '..wmmmmymmmmd..', '.wkmkmkykmkmkd.', '.wmmmmmymmmmmd.', '.yyyyyyyyyyyyo.', '.wmmmmmmmmmmmd.', '.wwmmmmmmmmmdd.'], 7, HATS.court[2]];
 /* the sequins catch the light in turn */

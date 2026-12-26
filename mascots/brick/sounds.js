@@ -147,6 +147,8 @@
         ),
     },
     cues: {
+      homage: { 8: 'scrape', 46: 'click' },
+      dine: { 14: 'crunch', 22: 'crunch', 30: 'crunch', 41: 'happy' },
       salute: { 2: 'creak', 14: 'creak', 34: 'scratch', 44: 'crackle', 107: 'boom', 112: 'tada', 140: 'rustle', 160: 'creak' },
       run: { 20: 'click' },
       flee: { 2: 'yelp', 14: 'knock', 26: 'yelp', 38: 'knock' },

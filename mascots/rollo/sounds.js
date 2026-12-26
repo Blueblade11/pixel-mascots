@@ -168,6 +168,8 @@
         ),
     },
     cues: {
+      bow: { 6: 'whoosh', 38: 'glad' },
+      dine: { 6: 'tongue', 14: 'munch', 22: 'munch', 30: 'munch' },
       'egg-juggle': { 8: 'pop', 20: 'pop', 34: 'boing', 52: 'boing', 70: 'boing', 93: 'gulp', 99: 'gulp', 105: 'gulp', 111: 'gulp', 117: 'gulp' },
       'team-call': { 6: 'coo', 28: 'coo', 56: 'glad' },
       'team-watch': { 68: 'eek' },

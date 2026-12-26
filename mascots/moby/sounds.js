@@ -348,6 +348,8 @@
         ),
     },
     cues: {
+      homage: { 8: 'hm', 14: 'splash' },
+      dine: { 8: 'gulp', 18: 'munch', 28: 'munch', 40: 'happy' },
       lookout: { 8: 'gulp', 33: 'tick', 42: 'pop', 97: 'splash', 116: 'sting', 150: 'gulp' },
       tuba: { 0: 'part' },
       run: { 2: 'waves', 14: 'splash', 26: 'call', 31: 'waves' },

@@ -81,6 +81,8 @@
       nightcap: { first: { 6: 'yawn', 34: 'click' } },
     },
     cues: {
+      homage: { 8: 'creak', 46: 'hm' },
+      dine: { 14: 'munch', 22: 'munch', 30: 'munch', 41: 'happy' },
       decree: { 8: 'page', 26: 'page', 92: 'thump', 108: 'snore', 146: 'page' },
       run: { 10: 'rummage' },
       shovel: { 8: 'rustle', 18: 'whoosh', 35: 'rustle', 45: 'whoosh', 62: 'rustle', 72: 'happy', 86: 'whoosh', 92: 'floor', 99: 'grumble' },

@@ -311,6 +311,10 @@
         ),
     },
     cues: {
+      homage: { 6: 'flap', 48: 'mutter' },
+      kneel: { 2: 'scrape' },
+      knighted: { 4: 'scrape', 31: 'blare', 40: 'flap' },
+      dine: { 8: 'snap', 18: 'munch', 26: 'munch', 34: 'munch' },
       joust: { 14: 'rustle', 40: 'step', 55: 'gallop', 70: 'clang', 80: 'boing', 92: 'twinkle', 134: 'rustle' },
       mend: { 18: 'creak', 32: 'creak', 46: 'creak', 57: 'mutter', 67: 'pop', 97: 'thump', 100: 'mutter' },
       mic: { 10: 'clink', 14: 'feedback' },

@@ -186,6 +186,8 @@
         ),
     },
     cues: {
+      homage: { 6: 'whoosh', 46: 'happy' },
+      dine: { 14: 'pop', 22: 'data', 32: 'pop', 41: 'happy' },
       ballad: { 14: 'whoosh', 28: 'strings', 63: 'pop', 86: 'pop', 128: 'knock', 131: 'boing', 150: 'whoosh' },
       run: { 20: 'data' },
       flee: { 2: 'yelp', 14: 'whoosh', 26: 'yelp', 38: 'whoosh' },
