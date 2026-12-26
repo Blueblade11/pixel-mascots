@@ -32,6 +32,21 @@ export const TAKES = {
   },
   /* the knight's own secret, close up: --width 450 --height 123 */
   joust: { cast: ['gus'], wear: 'court', before: 1, seconds: 11, start: `film.pet('gus').secret('joust')` },
+  /* everybody else's, the same way */
+  ...Object.fromEntries(
+    [
+      ['brick', 'salute', 16],
+      ['nimbo', 'ballad', 15.5],
+      ['nook', 'decree', 14],
+      ['bruno', 'fanfare', 13],
+      ['moby', 'lookout', 12.5],
+      ['cobble', 'foresee', 13],
+      ['rollo', 'juggle', 10],
+    ].map(([id, trick, seconds]) => [
+      trick,
+      { cast: [id], wear: 'court', before: 4, seconds, start: `film.pet('${id}').secret('${trick}')` },
+    ]),
+  ),
   band: { cast: LINE, seconds: 34, start: together('band') },
   /* only this one was made for the film. It has nothing behind it, to be laid over the others */
   title: { page: 'title.html', clear: true, cast: [], before: 0.1, seconds: 1.2, start: `document.body.className = 'go'` },

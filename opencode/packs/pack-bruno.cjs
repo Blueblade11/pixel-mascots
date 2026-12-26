@@ -761,7 +761,7 @@ raw(d,-12+q,10+i*9+2*Math.sin(q/8),"#e8c07a"),raw(d,-11+q,10+i*9+2*Math.sin(q/8)
 -5],[3,-1]],[[3,-1],[-1,4]],[[-1,4],[2,9]],[[3,-1],[8,1]]],CARPET=(d,k,horn)=>{if(k<=.01)return;let x0=66,x1=Math.round(66-78*k),r=6-3*k;part(d,l=>rect(l,x1,54,x0-x1,3),REDS,{tidy:!1});
 for(let x=x1+1;x<x0;x++)(x&3)<2&&rect(d,x,54,1,1,GOLD[1]);part(d,l=>ell(l,x1,56.4-r,r,r),REDS,{tidy:!1}),ell(d,x1,56.4-r,r*.45,r*.45,GOLD[1]),horn&&x1<46&&part(d,l=>{rect(l,x1+4,51,
 11,2),poly(l,[[x1+4,52],[x1,48],[x1,55]])},GOLD,{tidy:!1})};add("fanfare",EGG,"His Majesty is not impressed",{len:184,once:1,keep:1,pose:f=>{let k=go(f,38,54)*(1-go(f,134,150)),play=f>
-62&&f<120,b=(f-62)%28,i=b<10?0:b<16?1:2,h=play?arc(clamp((b-[0,10,16][i])/[10,6,12][i])):0,y=bump(f,96,106,116,126);return{...breathe(f),...away(f,k,9,48-1.5*h,{fly:k>.02&&k<.98?1:
+62&&f<120,b=(f-62)%28,i=b<10?0:b<16?1:2,h=play?arc(clamp((b-[0,10,16][i])/[10,6,12][i])):0,y=bump(f,96,106,116,126);return{...breathe(f),...away(f,k,8,52-1.5*h,{fly:k>.02&&k<.98?1:
 0,bf:1,bo:0,beye:play?"happy":"open"}),flap:k>.02&&k<.98?beat(f):0,pipe:f>57&&f<128?h>.4?2:1:0,ba:-9*h,open:y,ha:8*y,eye:y>.3?"shut":f>20&&f<60?"open":f<62?"calm":f<128?"half":"cal\
 m",lx:f>16&&f<62?-1:0,ly:f>30&&f<60?1:0,ear:f>62&&f<66||f>90&&f<94?1:0}},bg:(d,f)=>CARPET(d,go(f,6,36)*(1-go(f,148,178)),!(f>57&&f<128)),fx:(d,f)=>{f>64&&f<122&&notes(d,f-64,0,34,3)}}),
 add("steal-wire",EGG,"It was the bird",{len:92,once:1,keep:1,pose:f=>{let k=bump(f,4,12,78,88),n=[24,40,56].map(t=>bump(f,t-5,t,t+2,t+6)).reduce((a,b)=>Math.max(a,b)),w=[24,40,56].
