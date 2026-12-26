@@ -723,6 +723,8 @@ const EXTRA = { pup, frog, birdie };
 
 // together with the others
 const FLATOUT = { by: 5, sq: 1, hy: 11, hx: -5, f1x: -9, f3x: -10, f2x: 7, f4x: 8, ear: 1 };
+add('homage', 'With the others', 'Nods, like a king does', { len: 60, once: 1, keep: 1, pose: f => { const k = bump(f, 8, 18, 28, 40); return { ...breathe(f), ha: 12 * k, hy: 4 * k, eye: k > .3 ? 'shut' : 'calm', ba: 16 * bump(f, 14, 22, 32, 44), beye: f > 16 && f < 40 ? 'shut' : 'open' }; } });
+add('dine', 'With the others', 'Eats at a table', { len: 46, once: 1, keep: 1, pose: f => { const k = bump(f, 0, 7, 11, 18), ch = f > 16 && f < 40 ? 1 : 0, c = ch * (f % 6 < 3 ? 1 : 0); return { ha: -9 * k, hy: 7 * k, hx: -2 * k, open: .7 * bump(f, 3, 6, 9, 12), chew: ch ? f / 6 % 1 : 0, eye: f > 14 && f < 42 ? 'happy' : 'calm' }; } });
 add('sing', 'With the others', 'Sings along, and the bird does the high notes', { pose: f => { const k = .5 + .5 * wave(f, 4, -.2); return { open: .25 + .4 * k, ha: 6 + 4 * k, hy: -1, eye: 'happy', bo: f % 12 < 7 ? 1 : 0, ba: f % 12 < 7 ? 12 : 0, beye: 'happy', ear: f % 24 < 3 ? 1 : 0 }; } });
 const sweat = (d, f, x, y, s = 1) => { for (let i = 0; i < 3; i++) { const k = (f + i * 5) % 15; if (k < 10) drop(d, x + s * ([5, 0, 9][i] + k * [.7, 0, 1][i]), y - [2, 4, 0][i] - 5 * arc(k / 14)); } };
 add('scared', 'With the others', 'Sees what is coming', { pose: f => { const t = f % 4 < 2 ? 1 : 0; return { dx: t, hx: 3, hy: 2, ha: -4, lean: -3, by: 1, f1x: 2, f3x: 1, ear: 1 + t, eye: 'wide', lx: -1, open: .25, up: 5 + 2 * wave(f, 6), flap: beat(f), beye: 'wide', bo: f % 16 < 8 ? 1 : 0 }; }, fx: (d, f, P) => { const [x, y] = spot(P, 6, 24); sweat(d, f, x, y, -1); } });

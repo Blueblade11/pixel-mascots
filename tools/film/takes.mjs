@@ -22,6 +22,14 @@ export const TAKES = {
     seconds: 13,
     start: `film.world.together.play('photo', film.pet('brick'), true)`,
   },
+  /* everybody in the costume that says thank you for a tip. Bruno is the king, so he has the longest way to go */
+  court: {
+    cast: ['bruno', 'brick', 'nook', 'moby', 'cobble', 'nimbo', 'rollo', 'gus'],
+    wear: 'court',
+    before: 1,
+    seconds: 58,
+    start: together('court'),
+  },
   band: { cast: LINE, seconds: 34, start: together('band') },
   /* only this one was made for the film. It has nothing behind it, to be laid over the others */
   title: { page: 'title.html', clear: true, cast: [], before: 0.1, seconds: 1.2, start: `document.body.className = 'go'` },

@@ -40,7 +40,7 @@
 <script type="module">
   import { createMascots, css, packs } from '../../dist/pixel-mascots.mjs';
   const $ = id => document.getElementById(id),
-    { cast, at = {} } = window.TAKE;
+    { cast, at = {}, wear } = window.TAKE;
   document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
   const mascots = createMascots({
     packs,
@@ -69,6 +69,10 @@
   });
   for (const id of cast)
     Object.assign(mascots.save.pets[id], { at: at[id] ?? (cast.indexOf(id) + 0.5) / cast.length, place: 'ground' });
+  if (wear) {
+    mascots.award('tip');
+    for (const id of cast) mascots.wear(id, wear);
+  }
   mascots.mount($('layer'));
   mascots.world.sounds.touch();
   window.film = { mascots, world: mascots.world, pet: id => mascots.pet(id) };
