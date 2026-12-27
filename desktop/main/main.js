@@ -45,14 +45,19 @@ const icon = f => path.join(here, '../icons', f),
   linux = process.platform === 'linux',
   win = await import(linux ? './linux.js' : './win.js');
 
-/* An AppImage is a disk that is put in each time it starts, so it is the file itself that has to be started again. And from
-   here: Electron's own way goes through a helper that may ask for no rights, and without them only root can put in a disk */
+/* On Linux it starts itself again, because Electron's own way goes wrong there twice. An AppImage is a disk that is put in each
+   time it starts, so that file has to be started, and Electron's helper may ask for no rights, without which only root can put
+   in a disk. And the helper only comes when everything ended well, which it doesn't always that early. A shell waits until we
+   are gone, five seconds at most, when we have been running for a while */
+const WAIT = 'i=0; while kill -0 "$0" 2>/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done; exec "$@"';
 const again = more => {
-  const args = [...process.argv.slice(1), ...more],
-    file = process.env.APPIMAGE;
-  if (!file) return app.relaunch({ args });
+  const args = [...process.argv.slice(1), ...more];
+  if (!linux) return app.relaunch({ args });
+  const file = process.env.APPIMAGE || process.execPath,
+    how = { detached: true, stdio: 'inherit' };
+  if (!app.isReady()) return spawn(file, args, how).unref();
   app.releaseSingleInstanceLock();
-  spawn(file, args, { detached: true, stdio: 'inherit' }).unref();
+  spawn('/bin/sh', ['-c', WAIT, String(process.pid), file, ...args], how).unref();
 };
 /* Under Wayland no program may say where its window goes. On the X server that comes with it ours can, but that is only
    heard at the very start */
