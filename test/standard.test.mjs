@@ -14,7 +14,7 @@ const at = f => new URL(`../${f}`, import.meta.url),
 
 /* what the first ones do without, and why. Don't add to it: a new mascot has everything */
 const WITHOUT = {
-  cobble: ['copies', 'secrets for the winter'],
+  cobble: ['secrets for the winter'],
   rollo: ['secrets on the wall', 'secrets in space', 'cuts', 'state bedtime'], // it is his wire that gets cut
   gus: ['cuts'], // he gets the blame for it
   bruno: ['shake'], // anything can fall out of him

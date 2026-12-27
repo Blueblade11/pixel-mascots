@@ -29,6 +29,11 @@
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
 - Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
 - More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
+- Salty moves like a rock with a big hat. He plants his staff and tips from one foot to the other when he walks, holds on to his hat when he runs, and waving, saying hello, stretching and thanking the pebbles are new too. The hat is always a moment late.
+- Salty's costumes come out of his hat. It turns over in the air and is another one, or he pulls it down over himself and comes out as a boxer or a statue. When he has to be bareheaded, the hat hangs on his staff.
+- Salty has his own version of four easter eggs of the others, after he has watched them: Rollo's tower, Gus's golden egg, Moby's jump and Bruno's wave.
+- Salty's pebbles roll in when he calls them, and roll home.
+- Salty's face shows what he feels: worried, sly, tired, scared, gritted teeth, starry eyes, a wink, and tears of lava. When nothing is going on he has a calm face instead of a smile.
 
 ## 1.3.0 — 2026-12-25
 
