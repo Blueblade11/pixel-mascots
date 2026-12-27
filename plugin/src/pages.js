@@ -183,7 +183,7 @@ export function createPages(kit) {
         'button',
         { key: x.id || name, type: 'button', disabled: !ok, onClick: () => (fn(), kit.acted?.(pack.id)), ...more },
         name,
-        h(From, { x }),
+        h(From, { x, small: true }),
       );
     return h(
       React.Fragment,
