@@ -145,14 +145,15 @@ try {
     }, 5000)),
     await pets(),
   );
-  await wait(4000);
-  await asClaude('Stop', { last_assistant_message: 'secret' });
+  /* long enough to be worth telling (WORTH in main/tools.js), however quick this computer is */
+  await wait(9000);
+  await asClaude('Stop', { last_assistant_message: 'plum jam' });
   /* somebody who works at this computer: it waits for that otherwise */
   const done = await until(async () => {
     await page.run(() => (pixelMascots.store.world.touched = performance.now()));
     const x = (await pets()).brick;
     return x.words.includes('Claude is done') && x;
-  }, 9000);
+  }, 25000); // today's coin may have the word first
   check('and Brick tells you that it is done', !!done, done || (await pets()));
   await wait(600);
   await shot('3-done');
@@ -160,7 +161,7 @@ try {
     'nothing of what was said is kept',
     !fs
       .readdirSync(path.join(data, 'mascots'))
-      .some(f => /secret|Grüße|tax-tool/.test(fs.readFileSync(path.join(data, 'mascots', f), 'latin1'))),
+      .some(f => /plum jam|Grüße|tax-tool/.test(fs.readFileSync(path.join(data, 'mascots', f), 'utf8'))),
   );
 
   /* after a restart it still listens where the lines lead */
