@@ -113,8 +113,7 @@ try {
   fs.renameSync(path.join(into, saved('.mascots')[0]), path.join(into, 'back.mascots'));
   await page.run(id => desktop.say('book', 'remove', id), kept.id);
   check('taken out', !!(await until(async () => list().length === 0)), list());
-  /* it starts again, so the page may be gone before it can answer */
-  await page.run(() => void desktop.restore()).catch(() => {});
+  await page.run(() => void desktop.restore()).catch(() => {}); // it may close before it answers
   check('it closes to start again', !!(await until(gone, 15000)));
   page.close();
   check('the moment is back', list()[0]?.id === kept.id && fs.existsSync(path.join(data, `mascots/moments/${kept.id}.json`)));
