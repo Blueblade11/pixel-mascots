@@ -90,7 +90,7 @@ export function createSettings(kit) {
           last = on.length === 1 && on[0] === id;
         return h(Switch, {
           key: id,
-          label: h(React.Fragment, null, name, h(From, { x: { from } })),
+          label: h(React.Fragment, null, name, h(From, { x: { from }, small: true })),
           name,
           help: last && t('lastPlace'),
           off: off || last,
@@ -107,12 +107,13 @@ export function createSettings(kit) {
       h(
         'div',
         { className: 'pxm-addons' },
-        s.addons.map(({ id, name, counts }) => {
+        s.addons.map(({ id, name, from, counts }) => {
           const list = Object.keys(counts).map(k => t(`brings_${k}`)),
             { without } = s.settings;
           return h(Switch, {
             key: id,
-            label: name,
+            label: h(From, { x: { from }, small: true }),
+            name,
             help: list.length ? t('ownExtras', { list: list.join(', ') }) : t('addonTells'),
             off,
             on: !without.includes(id),
