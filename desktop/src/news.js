@@ -80,15 +80,8 @@ export function createNews({ store, list, by, focus, say, desktop }) {
     });
     if (failed || w.still) return;
     for (const q of w.pets)
-      if (
-        q !== p &&
-        w.free(q) &&
-        !q.busy &&
-        q.key === p.key &&
-        Math.abs(q.x - p.x) < p.half * 2 * NEAR &&
-        'happy' in q.pack.states
-      )
-        q.go(() => q.act('happy'));
+      if (q !== p && w.free(q) && !q.busy && q.key === p.key && Math.abs(q.x - p.x) < p.half * 2 * NEAR && q.pack.states.party)
+        q.go(() => q.act('party'));
   }
 
   function look() {

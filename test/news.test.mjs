@@ -34,7 +34,7 @@ function stage(t, ids = ['brick', 'nimbo', 'rollo']) {
       silent: false,
       said: [],
       did: [],
-      pack: { states: { happy: [] } },
+      pack: { states: { party: [] } },
       react: s => (p.status = s),
       say(text, answers, ms, about) {
         p.said.push(text);
@@ -135,7 +135,7 @@ test('what is done is told once, when somebody is there to hear it', async t => 
   await s.on();
   await s.on();
   assert.deepEqual([p.said, p.did, s.told], [['Codex is done'], ['done'], [['tools', 'codex 1', 5]]]);
-  assert.deepEqual(s.pet('brick').did, ['happy']);
+  assert.deepEqual(s.pet('brick').did, ['party']);
   s.list = [chat('codex', 'failed', { at: 8 })];
   await s.on();
   assert.deepEqual([p.said[1], p.did[1], s.pet('brick').did.length], ['Codex stopped with an error', 'failed', 1]);
