@@ -333,7 +333,8 @@ export function createUi(React, store, marks, start, more) {
       off = !s.settings.on,
       View = off
         ? Settings
-        : { care: Care, finds: Finds, looks: Looks, settings: Settings, about: About, [kit.page?.id]: kit.page?.View }[tab] || Care;
+        : { care: Care, finds: Finds, looks: Looks, settings: Settings, about: About, [kit.page?.id]: kit.page?.View }[tab] ||
+          Care;
     return h(
       'div',
       { ref, className: 'pxm-inside', onKeyDown: keys },
