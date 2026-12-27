@@ -339,6 +339,38 @@ test('OpenCode gets a file of its own', async t => {
       { kind: 'done', session_id: 'a', cwd: '/x/site', agent_id: 'a' },
     ],
   );
+  /* OpenCode 1 takes the same file, and calls another part of it */
+  got.length = 0;
+  const { event } = await plugin.server({
+    directory: '/x',
+    client: {
+      session: { get: async ({ path: { id } }) => ({ data: { directory: '/x/site', ...(id === 'b' && { parentID: 'a' }) } }) },
+    },
+  });
+  const says = async (type, sessionID, more) => {
+      const n = got.length;
+      await event({ event: { type, properties: { sessionID, ...more } } });
+      for (let i = 0; i < 8 && got.length === n; i++) await new Promise(ok => setTimeout(ok, 10));
+      return got.slice(n).map(([, x]) => `${x.kind} ${x.session_id}${x.agent_id ? ' helper' : ''}`)[0];
+    },
+    status = (id, type) => says('session.status', id, { status: { type } });
+  assert.equal(await status('a', 'busy'), 'work a');
+  assert.equal(await status('a', 'busy'), undefined, 'once');
+  assert.equal(await status('b', 'busy'), 'work a helper');
+  assert.equal(await says('permission.asked', 'b', { metadata: { command: 'secret' } }), 'asks a helper');
+  assert.equal(await says('permission.replied', 'b'), 'tool a helper');
+  assert.equal(await status('b', 'idle'), 'done a helper');
+  assert.equal(await status('a', 'idle'), 'done a');
+  assert.equal(await status('a', 'idle'), undefined, 'and only once');
+  for (const [name, end] of [
+    ['APIError', 'failed a'],
+    ['MessageAbortedError', 'stopped a'],
+  ]) {
+    await status('a', 'busy');
+    assert.equal(await says('session.error', 'a', { error: { name } }), undefined);
+    assert.equal(await status('a', 'idle'), end);
+  }
+  assert.ok(got.every(([, x]) => !JSON.stringify(x).includes('secret') && x.cwd === '/x/site'));
   h.remove('opencode');
   assert.equal(fs.existsSync(h.file.opencode), false);
 });

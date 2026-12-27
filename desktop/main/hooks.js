@@ -43,6 +43,15 @@ const KINDS = {
   'session.execution.interrupted': 'stopped',
   'session.deleted': 'gone',
 };
+/* the same in OpenCode 1, where a chat is busy or idle */
+const FIRST = {
+  'permission.asked': 'asks',
+  'question.asked': 'asks',
+  'permission.replied': 'tool',
+  'question.replied': 'tool',
+  'question.rejected': 'tool',
+  'session.deleted': 'gone',
+};
 const tell = body => {
   const q = http.request({
     host: '127.0.0.1',
@@ -76,6 +85,32 @@ export default {
         tell({ kind, session_id: s?.parentID || id, cwd: s?.location?.directory, agent_id: s?.parentID });
       }
     })().catch(() => {});
+  },
+  async server({ client, directory }) {
+    const known = new Map(),
+      ends = new Map(); // chats at work: how they would end now
+    const about = async id => {
+      if (!known.has(id)) known.set(id, await client.session.get({ path: { id } }).then(r => r.data, () => null));
+      return known.get(id);
+    };
+    const what = (type, id, x) => {
+      if (type === 'session.error' && ends.has(id)) ends.set(id, x.error?.name === 'MessageAbortedError' ? 'stopped' : 'failed');
+      if (type !== 'session.status') return FIRST[type];
+      const end = ends.get(id);
+      if (x.status?.type === 'idle') return (ends.delete(id), end);
+      ends.set(id, end || 'done');
+      return end ? '' : 'work';
+    };
+    return {
+      event: async ({ event: e }) => {
+        const x = e.properties || {},
+          id = x.sessionID,
+          kind = id && what(e.type, id, x);
+        if (!kind) return;
+        const s = await about(id);
+        tell({ kind, session_id: s?.parentID || id, cwd: s?.directory || directory, agent_id: s?.parentID });
+      },
+    };
   },
 };
 `;

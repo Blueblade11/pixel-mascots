@@ -39,7 +39,7 @@ export function begin({ exe, port, own, more = [], env = {} }) {
       dir,
       ...more,
     ],
-    { stdio: 'inherit', windowsHide: true },
+    { stdio: 'inherit', windowsHide: closed.length > 0 },
   );
   const tell = async line => {
     fs.writeFileSync(path.join(dir, 'do.tmp'), line);

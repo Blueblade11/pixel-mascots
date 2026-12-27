@@ -524,7 +524,7 @@ function start() {
       panel = !!on;
       if (panel) sleep(false);
       typing(panel);
-      if (!panel) overlay.blur();
+      if (!panel && !process.env.PIXEL_MASCOTS_NO_KEYS) overlay.blur();
     }),
   );
   ipcMain.on(
