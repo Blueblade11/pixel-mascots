@@ -1,9 +1,13 @@
 /* The dragon who thinks he is a dog. He belongs to nobody and only comes by for a scene, see court-dragon.js.
    He looks to the left, y counts down, and his feet are on FLOOR. draw(P) gives a picture of him:
      sit      1 sits, 0 stands on all four, in between he is on the way
-     run      how far through a leap he is, 0 to 1; leave it out and he stands still
-     bow      0 to 1: chest on the ground and tail in the air, he wants to play
-     fly      legs up, belly free
+     gait     'walk', 'trot' or 'gallop', with step (how far through one round of it he is, 0 to 1) and amp (0 to 1, how
+              big his steps are); leave it out and he stands still
+     bow      0 to 1: elbows on the ground and tail in the air, he wants to play
+     low      0 to 1: he ducks on bent legs, before a jump and after it
+     brake    0 to 1: sits back on his hind legs with the front ones out, and slides
+     fly      legs off the ground
+     turn     1 seen from the side, less and he is on his way round; look is the same for his head
      wag      -1 to 1, where the tail is
      wing     0 folded, 1 up; below 0 on the way down
      hx, hy   where the head has gone, nod how far the snout points up, in radians
@@ -176,9 +180,13 @@ class Sheet {
   join(x, y, r) {
     this.swap(this.oval(x, y, r), [INK], SKIN[1]);
   }
-  foot(x, y, w, h) {
-    this.part(this.blob([[x - w, y], [x - w + 0.5, y - h * 0.7], [x - w * 0.2, y - h], [x + w * 0.7, y - h * 0.8], [x + w, y]]), SKIN); // prettier-ignore
-    for (let i = 0; i < 3; i++) this.box(x - w + 1 + i * Math.round(w * 0.62), y - 2, 1, 2, WHITE);
+  /* heel: how far it is up while the toes still point down, in radians, turning round the ankle */
+  foot(x, y, w, h, heel = 0) {
+    const c = Math.cos(heel),
+      z = Math.sin(heel),
+      at = ([a, b]) => [x + 2 + (a - x - 2) * c - (b - y + 3) * -z, y - 3 - (a - x - 2) * z + (b - y + 3) * c];
+    this.part(this.blob([[x - w, y], [x - w + 0.5, y - h * 0.7], [x - w * 0.2, y - h], [x + w * 0.7, y - h * 0.8], [x + w, y]].map(at)), SKIN); // prettier-ignore
+    for (let i = 0; i < 3; i++) this.box(...at([x - w + 1 + i * Math.round(w * 0.62), y - 2]), 1, 2, WHITE);
   }
   spike(x, y, a, w, h) {
     const c = Math.cos(a),
@@ -223,6 +231,8 @@ export const lanceOn = (s, x, y, a = 0) => {
 const BARK = ['#5a3a22', '#8a5a34', '#b98350'],
   LEAF = ['#2f7a3c', '#55b04a', '#a6e07a'];
 export const LOG = 104;
+/* where its grip is, by his head: he has it by the point, the way he took it from the knight, so it lies right for him */
+export const HELD = [10, 38];
 const logOn = (s, x, y) => {
   const h = LOG / 2 - 3;
   s.part(s.tube([[x + 18, y - 3, 2.6], [x + 22, y - 11, 2], [x + 28, y - 15, 1.4]]), BARK); // prettier-ignore
@@ -255,18 +265,62 @@ export const lance = a => {
   return lances.get(k);
 };
 
+/* ---- how a dog goes. In a round every foot is once on the ground, where it moves back as fast as he moves on, and once in
+   the air on its way forward. first: when it comes down, on: how long it stays there. A walk has four beats, hind leg then
+   front leg on one side and then on the other; a trot has two, always two legs that are across; and a gallop pushes off with
+   the hind legs, flies stretched out, lands on the front ones and flies once more with all four under him ---- */
+export const GAITS = {
+  walk: { on: 0.64, reach: 12, high: 5, first: { hind: [0, 0.5], front: [0.25, 0.75] } },
+  trot: { on: 0.46, reach: 12, high: 7, first: { hind: [0, 0.5], front: [0.5, 0] } },
+  gallop: { on: 0.29, reach: 13, high: 9, first: { hind: [0, 0.1], front: [0.44, 0.56] } },
+};
+/* how far one round takes him, in drawn pixels: as far as a foot on the ground moves back, and the rest in the air */
+export const roundOf = gait => (2 * GAITS[gait].reach) / GAITS[gait].on;
+const part = x => clamp(x, 0, 1);
+const frac = x => x - Math.floor(x);
+const wave = (x, at) => Math.cos((x - at) * 2 * Math.PI);
+/* where a foot is, from where it stands: [on, up, how far its heel is up] */
+export const footOf = ({ gait, step = 0, amp = 1 }, front, far) => {
+  if (!gait) return [0, 0, 0];
+  const { on, reach, high, first } = GAITS[gait],
+    p = frac(step - first[front ? 'front' : 'hind'][far ? 1 : 0]),
+    mid = gait === 'gallop' ? (front ? -4 : -3) : 0;
+  if (p < on) return [amp * (mid - reach + (2 * reach * p) / on), 0, p > on * 0.8 ? 0.35 * amp : 0];
+  const q = (p - on) / (1 - on);
+  return [
+    /* it trails behind for a moment, and is there a little early */
+    amp * (mid + reach - 2 * reach * ease(q) + (gait === 'gallop' ? 7 * hill(part(q * 2)) : 2 * hill(part(q * 2)))),
+    amp * high * hill(q ** 0.8),
+    amp * (q < 0.7 ? 0.9 * hill(part(q / 0.7)) + 0.35 * (1 - q) : -0.25 * hill((q - 0.7) / 0.3)),
+  ];
+};
+/* what his body does with it: how far chest and hip go up, how long he gets, how round his back is, and his head */
+const bodyOf = ({ gait, step = 0, amp = 1 }) => {
+  if (gait === 'gallop') return { chest: amp * (1.5 + 4.5 * wave(step, 0.34)), hip: amp * (1.5 + 4.5 * wave(step, 0.86)), long: amp * 5 * wave(step, 0.4), arch: amp * 3.5 * Math.max(0, wave(step, 0.93)), head: amp * 2.4 * wave(step, 0.4) }; // prettier-ignore
+  if (gait === 'trot') return { chest: amp * (1 + 1.4 * wave(step * 2, 0.96)), hip: amp * (1 + 1.4 * wave(step * 2, 0.96)), long: 0, arch: 0, head: amp * (1 + wave(step * 2, 0.9)) }; // prettier-ignore
+  if (gait) return { chest: 0.8 * amp * wave(step * 2, 0.1), hip: 0.8 * amp * wave(step * 2, 0.6), long: 0, arch: 0, head: 1.2 * amp * wave(step * 2, 0.25) }; // prettier-ignore
+  return { chest: 0, hip: 0, long: 0, arch: 0, head: 0 };
+};
 /* the middle of his head, the point it turns round */
-const neckOf = ({ sit = 1, bow = 0, hx = 0, hy = 0, lift = 0 }) => {
-  const t = 1 - sit;
-  return [62 - 14 * t - 4 * bow + hx, 36 - 2 * t + 20 * bow + hy - lift];
+const neckOf = P => {
+  const { sit = 1, bow = 0, low = 0, brake = 0, hx = 0, hy = 0, lift = 0 } = P,
+    t = 1 - sit,
+    go = bodyOf(P);
+  return [
+    62 - 14 * t - 4 * bow + 5 * brake + hx - go.long * 0.5,
+    36 - 2 * t + 20 * bow + 5 * low + 2 * brake + hy - lift - go.head,
+  ];
 };
 
 export function draw(P) {
   const {
       sit = 1,
-      run,
       bow = 0,
+      low = 0,
+      brake = 0,
       fly = 0,
+      turn: side = 1,
+      look = side,
       wag = 0,
       wing: up = 0,
       nod = 0,
@@ -275,18 +329,21 @@ export function draw(P) {
       lx = 0,
       ly = 0,
       hold,
+      gait,
       lift = 0,
     } = P,
     s = new Sheet(W, H),
     t = 1 - sit,
-    base = ([x, y]) => [x + LEFT, y + TOP],
+    go = bodyOf(P),
+    /* seen from further round he is shorter: everything comes nearer to where he stands */
+    base = ([x, y]) => [MIDDLE + (x + LEFT - MIDDLE) * side, y + TOP],
     high = p => [p[0], p[1] - lift, ...p.slice(2)],
     [nx, ny] = neckOf(P);
   s.to = base;
   const lerp = (a, b) => a + (b - a) * t,
     /* the two ends of his body: chest and hip */
-    chest = [lerp(74, 69) - 2 * bow, lerp(63, 57) + 13 * bow - lift],
-    hip = [lerp(87, 100), lerp(71, 57) - 3 * bow - lift];
+    chest = [lerp(74, 69) - 2 * bow + 3 * brake - go.long * 0.6, lerp(63, 57) + 13 * bow + 5 * low + brake - lift - go.chest],
+    hip = [lerp(87, 100) - 3 * brake + go.long * 0.6, lerp(71, 57) - 4 * bow + 5 * low + 8 * brake - lift - go.hip];
 
   /* ---- behind him: the far wing, the tail ---- */
   const at = [chest[0] - 74, chest[1] - 63],
@@ -322,25 +379,27 @@ export function draw(P) {
   s.part(s.poly([[-2, 3], [-6, 1], [-4, -5], [0, -12], [5, -5], [6, 1], [2, 3]].map(([u, v]) => [ex + u * c - v * z, ey - 1 + u * z + v * c])), FIN); // prettier-ignore
   s.part(s.tube(tail), SKIN, { deep: 2 });
 
-  /* ---- legs. Where a foot is: on the ground, or on its way in a leap ---- */
-  const leap = (front, late) => {
-    if (fly) return [front ? 5 : 9, 14 + late * 20];
-    if (run === undefined) return [0, 0];
-    const a = (run + (front ? 0 : 0.42) + late) * 2 * Math.PI;
-    return [-13 * Math.cos(a), Math.max(0, Math.sin(a)) * 9];
-  };
+  /* ---- legs. Two bones each that don't get longer: the front ones bend forward, the hind ones back ---- */
   const leg = (front, far) => {
-    const [dx, dy] = leap(front, far ? 0.1 : 0),
+    const [dx, dy, heel] = fly ? [front ? -3 * fly : 6 * fly, (front ? 7 : 5) * fly + (far ? 2 : 0), 0.7 * fly] : footOf(P, front, far),
+      /* sitting down he puts his hind feet further forward, one after the other */
+      steps = front || gait ? 0 : 5 * hill(part(far ? t * 1.6 : t * 1.6 - 0.6)),
       [bx, by] = front ? [chest[0] - (far ? 1 : 6), chest[1] + 1] : hip,
-      fx = (front ? lerp(far ? 71 : 61, far ? 72 : 62) - 9 * bow : lerp(far ? 90 : 83, far ? 104 : 96)) + dx,
-      fy = 79 - dy - (fly ? lift : 0),
-      kx = (bx + fx) / 2 + (front ? -1.5 - 2 * bow : lerp(5, 5)),
-      ky = (by + fy) / 2 + (front ? 0 : -1),
+      fx = (front ? lerp(far ? 71 : 61, far ? 72 : 62) - 17 * bow - 9 * brake : lerp(far ? 90 : 83, far ? 104 : 96) - 9 * brake) + dx,
+      fy = 79 - dy - steps - (fly ? lift : 0),
+      bone = front ? lerp(8.5, 10.8) : 12.6,
+      d = Math.hypot(fx - bx, fy - by) || 1,
+      out = Math.sqrt(Math.max(front ? 2 : 9, bone * bone - (d * d) / 4)) * (front ? 1 : 0.9),
+      /* lying on his elbows they are on the ground, behind the paws */
+      elbow = front ? part(bow * 1.6 - 0.4) : 0,
+      kx = (bx + fx) / 2 + ((front ? -1 : 1) * (fy - by) * out) / d,
+      ky = (by + fy) / 2 + ((front ? 1 : -1) * (fx - bx) * out) / d,
+      knee = [kx + (bx - 1 - kx) * elbow, ky + (78 - ky) * elbow],
       thick = far ? [5, 4.4, 3.9] : front ? [6, 4.8, 4.1] : [7, 5, 4.2],
-      m = s.tube([[bx, by + (far ? 2 : 0), thick[0]], [kx, ky, thick[1]], [fx, fy, thick[2]]]); // prettier-ignore
+      m = s.tube([[bx, by + (far ? 2 : 0), thick[0]], [...knee, thick[1]], [fx, fy, thick[2]]]); // prettier-ignore
     s.part(m, SKIN, { deep: far ? 2 : 1 });
     if (far) s.swap(m, [SKIN[1], SKIN[2]], SKIN[0]);
-    s.foot(fx - 2, fy + 3, far ? 6.4 : 7, 5.2);
+    s.foot(fx - 2, fy + 3, far ? 6.4 : 7, 5.2, heel);
     if (!far) s.join(fx, fy - 2, 2.2);
     return [bx, by];
   };
@@ -349,7 +408,7 @@ export function draw(P) {
     [nx + 9, ny + 2, -0.35],
     [(nx + chest[0]) / 2 + 9, (ny + chest[1]) / 2 - 2, -0.5],
     [chest[0] + 6, chest[1] - lerp(11, 11), lerp(-0.8, -1.3)],
-    [(chest[0] + hip[0]) / 2 + 6, (chest[1] + hip[1]) / 2 - lerp(8, 10), lerp(-0.6, -1.5)],
+    [(chest[0] + hip[0]) / 2 + 6, (chest[1] + hip[1]) / 2 - lerp(8, 10) - go.arch, lerp(-0.6, -1.5)],
   ])
     s.spike(x, y, a, 7, 8);
   leg(true, true);
@@ -363,7 +422,7 @@ export function draw(P) {
     [nx, ny - 6, 9],
   ]);
   if (sit > 0.6) s.blob([[61, 60], [74, 51], [88, 59], [96, 75], [91, 82], [66, 82], [59, 72]].map(high), trunk); // prettier-ignore
-  else s.tube([[...chest, 12.4], [(chest[0] + hip[0]) / 2, (chest[1] + hip[1]) / 2 + 1, 11], [...hip, 10.5]], trunk); // prettier-ignore
+  else s.tube([[...chest, 12.4], [(chest[0] + hip[0]) / 2, (chest[1] + hip[1]) / 2 + 1 - go.arch, 11], [...hip, 10.5]], trunk); // prettier-ignore
   s.part(trunk, SKIN, { deep: 2 });
   /* the soft side of it */
   const soft = s.shape(),
@@ -405,7 +464,8 @@ export function draw(P) {
   s.to = ([x, y]) => {
     const u = x - 62,
       v = y - 36;
-    return base([nx + u * cn - v * sn, ny + u * sn + v * cn]);
+    const [x0, y0] = base([nx, ny]);
+    return [x0 + (u * cn - v * sn) * look, y0 + u * sn + v * cn];
   };
   s.part(s.tube([[56, 12, 3], [57, 4, 2.4], [63, -2, 1.8], [69, -3, 1]]), HORN); // prettier-ignore
   s.part(s.tube([[66, 14, 3.4], [71, 6, 2.8], [79, 1, 2], [86, 2, 1.1]]), HORN); // prettier-ignore
@@ -431,7 +491,7 @@ export function draw(P) {
   const teeth = (l, y) => l.forEach(([x, n]) => s.part(s.poly([[x, y], [x + 3, y], [x + 1.5, y + n]]), TOOTH, { flat: true })); // prettier-ignore
   if (hold) {
     if (hold === 'log') logOn(s, 34, 40);
-    else lanceOn(s, 29, 38, 0.02);
+    else lanceOn(s, HELD[0], HELD[1], Math.PI);
     teeth([[25, 3.4], [31, 3.4]], 34.6); // prettier-ignore
   } else teeth([[25, 3.4], [30, 4.4], [44, 4.4], [50, 3.4]], 34.6); // prettier-ignore
   s.box(56, 30, 5, 2, '#ff9dbb');
@@ -459,8 +519,7 @@ export function draw(P) {
 }
 
 /* ---- on the stage of a scene ---- */
-const LEAP = 74, // how far one leap takes him, in drawn pixels
-  round = (v, n) => Math.round(v * n) / n;
+const round = (v, n) => Math.round(v * n) / n;
 
 /* Something that flies, falls and lies about: the lance, turning round its grip. a is how far its tip points up */
 export class Lance {
@@ -499,8 +558,11 @@ export class Dragon {
   eye = null; // what he looks at: { x, y }. Nothing, and each eye goes its own way
   hold = '';
   tongue = '';
+  going = null; // how he moves his legs: { gait, step, amp }, see `footOf`
+  side = 1; // how much of his side there is to see, and of his head's
+  gaze = 1;
   constructor(s, x, dir, of) {
-    const first = draw((this.P = { sit: 0, bow: 0, hx: 0, hy: 0, nod: 0, wing: 0, ear: 0, lift: 0 }));
+    const first = draw((this.P = { sit: 0, bow: 0, low: 0, brake: 0, fly: 0, hx: 0, hy: 0, nod: 0, wing: 0, ear: 0 }));
     Object.assign(this, {
       s,
       x,
@@ -513,11 +575,22 @@ export class Dragon {
     this.show();
     s.tick(() => !this.gone && (this.show(), true));
   }
-  /* a point of his head as it is when he sits, on the page */
-  head(x, y) {
+  /* where a point of his head is, from the middle of his feet, when he has this pose and looks to the left */
+  from(P, x, y) {
+    const [nx, ny] = neckOf(P),
+      [c, z] = [Math.cos(P.nod || 0), Math.sin(P.nod || 0)],
+      [u, v] = [x - 62, y - 36];
+    return [LEFT + nx + u * c - v * z - MIDDLE, TOP + ny + u * z + v * c - FLOOR];
+  }
+  /* a point of his head as it is drawn, on the page */
+  head(x, y, P = { ...this.P, ...this.going }) {
     const { u } = this.s,
-      [nx, ny] = neckOf(this.P);
-    return [this.x - this.dir * (LEFT + nx + x - 62 - MIDDLE) * u, this.y + (TOP + ny + y - 36 - FLOOR) * u];
+      [a, b] = this.from(P, x, y);
+    return [this.x - this.dir * a * u, this.y + b * u];
+  }
+  /* where he has to stand so that, in this pose, that point of his head is right there */
+  stand(P, x, y, at, dir) {
+    return at + dir * this.from({ ...this.P, ...P }, x, y)[0] * this.s.u;
   }
   get mouth() {
     return this.head(29, 38);
@@ -544,6 +617,11 @@ export class Dragon {
         nod: round(P.nod, 20),
         wing: round(P.wing + (this.flaps ? this.flaps * Math.sin(t * 15) : 0), 6),
         ear: round(P.ear, 4),
+        low: round(P.low, 4),
+        brake: round(P.brake, 4),
+        fly: round(P.fly, 3),
+        turn: round(this.side, 8),
+        look: round(this.gaze, 8),
         hx: Math.round(P.hx),
         hy: Math.round(P.hy + (this.pants ? Math.sin(t * 16) > 0 : Math.sin(t * 2.2) > 0.3)),
         wag: round(this.joy * Math.sin(t * (9 + 6 * this.joy)), 4),
@@ -552,11 +630,13 @@ export class Dragon {
         hold: this.hold,
         tongue: this.hold ? '' : this.tongue || (this.pants ? 'out' : ''),
       };
-    if (this.stride !== undefined) {
-      q.run = round(this.stride % 1, 10) % 1;
-      q.lift = Math.round(5 * Math.max(0, Math.sin((q.run + 0.62) * 2 * Math.PI)));
-      q.ear = 0.75;
-      if (!this.hold) q.tongue = 'side';
+    if (this.going) {
+      const { gait, step, amp } = this.going;
+      Object.assign(q, { gait, step: round(frac(step), gait === 'gallop' ? 14 : 16) % 1, amp: round(amp, 4) });
+      if (gait === 'gallop') {
+        q.ear = round(Math.max(q.ear, 0.4 + 0.5 * hill(frac(step))), 4);
+        if (!this.hold && amp > 0.5) q.tongue = 'side';
+      }
     }
     if (q.tongue) q.flap = q.tongue === 'lick' ? round(this.lap ?? 0, 6) : round(Math.sin(t * (q.tongue === 'side' ? 17 : 8)), 2);
     if (this.eye) {
@@ -587,36 +667,106 @@ export class Dragon {
       for (const k in o) this.P[k] = lerp(from[k], o[k], ease(t));
     });
   }
-  /* he runs there in leaps, and slides the last bit when he was fast */
-  async run(x, { speed = 190, slide = 0, heavy = false } = {}) {
+  /* He goes there on his own four feet: every step takes him as far as the foot on the ground moves back under him. His first
+     step and his last one are small. rounds: how many of all four feet in a second. He goes backwards when it is behind him and
+     `back` says so, or he turns round first */
+  async go(
+    x,
+    { gait = 'walk', rounds = { walk: 1.5, trot: 2.1, gallop: 2.7 }[gait], back = false, heavy = false, stop = true } = {},
+  ) {
     const { s } = this,
-      { u } = s;
-    if (this.P.sit || this.P.bow || this.P.hy) await this.to({ sit: 0, bow: 0, hx: 0, hy: 0, nod: 0, wing: 0 }, 160);
-    this.dir = x < this.x ? -1 : 1;
-    this.eye = null;
-    const x0 = this.x,
-      end = x - this.dir * slide * u,
-      far = Math.abs(end - x0) / u;
-    let leap = 0;
-    await s.carry((far / speed) * 1000, t => {
-      this.x = lerp(x0, end, t);
-      this.stride = (t * far) / LEAP;
-      if (this.stride + 0.4 > leap + 1) {
-        leap++;
+      { u } = s,
+      x0 = this.x,
+      dir = x < x0 ? -1 : 1,
+      far = Math.abs(x - x0) / u / roundOf(gait);
+    if (far < 0.02) return;
+    if (!back && dir !== this.dir) await this.turn(dir);
+    const on = dir === this.dir ? 1 : -1,
+      grow = 0.5, // of a round, until his steps are as big as they get
+      ends = stop ? 2 : 1,
+      big = Math.min(1, far / ((grow * ends) / 2)),
+      all = far / big + (grow * ends) / 2,
+      /* how big his steps are, and how far he has come */
+      amp = r => big * Math.min(1, r / grow, stop ? (all - r) / grow : 1),
+      come = r =>
+        big * (r < grow ? (r * r) / 2 / grow : !stop || r < all - grow ? r - grow / 2 : all - grow - (all - r) ** 2 / 2 / grow),
+      /* a gallop that ends in a slide ends on the front feet */
+      first = gait === 'gallop' ? 0.52 - all : 0.1;
+    let beat = Math.floor(first + 0.5);
+    await s.carry((all / rounds) * 1000, t => {
+      const r = t * all;
+      this.x = x0 + dir * come(r) * roundOf(gait) * u;
+      this.going = { gait, step: first + on * r, amp: Math.max(0, amp(r)) };
+      if (gait === 'gallop' && Math.floor(first + r + 0.5) > beat) {
+        beat++;
         s.sound('gallop', { loud: heavy ? 0.7 : 0.45, x: this.x });
         this.dust(2);
       }
     });
-    this.stride = undefined;
+    this.x = x;
+    if (stop) this.going = null;
+  }
+  /* round to the other side, his head first and the rest of him after it, on small steps */
+  async turn(dir = -this.dir, ms = 340) {
+    if (dir === this.dir) return;
+    const was = this.dir,
+      /* a head and a body have a front too, they don't get as thin as paper */
+      least = (v, n) => (Math.abs(v) < n ? (v < 0 ? -n : n) : v);
+    await this.s.carry(ms, t => {
+      const body = lerp(was, dir, ease(part(t * 1.3 - 0.3))),
+        head = lerp(was, dir, ease(part(t * 1.5)));
+      this.dir = body * dir > 0 ? dir : was;
+      this.side = Math.max(0.45, Math.abs(body));
+      this.gaze = least(head, 0.5) * this.dir;
+      this.going = { gait: 'walk', step: t * 0.75, amp: 0.4 * hill(t) };
+    });
+    Object.assign(this, { dir, side: 1, gaze: 1, going: null });
+  }
+  /* up on all fours, with nothing left of what he was doing */
+  async up(ms = 240) {
+    const { P } = this;
+    if (P.sit || P.bow || P.hx || P.hy || P.nod || P.wing || P.low || P.brake)
+      await this.to({ sit: 0, bow: 0, low: 0, brake: 0, hx: 0, hy: 0, nod: 0, wing: 0 }, P.sit ? ms * 1.3 : ms);
+  }
+  /* he gallops there, and when he was fast he leans back and slides the last bit */
+  async run(x, { rounds = 2.7, slide = 0, heavy = false, eye = null } = {}) {
+    const { s } = this,
+      { u } = s,
+      dir = x < this.x ? -1 : 1;
+    await this.up(180);
+    this.eye = eye;
+    await this.go(x - dir * slide * u, { gait: 'gallop', rounds, heavy, stop: !slide });
     if (!slide) return;
     s.sound('scrape', { loud: 0.5, x });
-    this.P.bow = 0.4;
+    const from = this.x,
+      last = this.going;
     let n = 0;
-    await s.carry(420, t => {
-      this.x = lerp(end, x, 1 - (1 - t) ** 2);
-      this.P.bow = 0.4 * (1 - t);
+    await s.carry(slide * 13, t => {
+      this.x = lerp(from, x, 1 - (1 - t) ** 2);
+      this.P.brake = part(t * 5);
+      this.going = t < 0.2 ? { ...last, amp: 1 - t * 5 } : null;
       if (t > n / 5) (n++, this.dust(2));
     });
+    this.going = null;
+    await this.to({ brake: 0 }, 200);
+  }
+  /* off the ground with all four: he ducks, he is up, and he comes down on bent legs */
+  async jump(high = 12, ms = 340) {
+    const { s, P } = this,
+      y = this.y;
+    await this.to({ low: 1 }, 110);
+    s.sound('hop', { x: this.x });
+    await s.carry(ms, t => {
+      this.y = y - high * s.u * hill(t);
+      P.fly = part(Math.min(t, 1 - t) * 6);
+      P.low = 1 - P.fly;
+    });
+    this.y = y;
+    P.fly = 0;
+    s.sound('thump', { x: this.x, loud: 0.5 });
+    this.dust(2);
+    P.low = 1;
+    await this.to({ low: 0 }, 130);
   }
   dust(n) {
     const { s } = this,
@@ -627,8 +777,8 @@ export class Dragon {
         s.bit(x, this.y - 2 * u, { color: ['#b8b0c4', '#8f8a9a'][i % 2], size: (3 - (i % 2)) * u, ms: 460, to: [[-this.dir * (6 + 4 * i) * u, -(4 + 3 * i) * u, 0.7], [-this.dir * (11 + 5 * i) * u, -(5 + 3 * i) * u, 0]] }); // prettier-ignore
     }
   }
-  sit(ms = 260) {
-    return this.to({ sit: 1, bow: 0 }, ms);
+  sit(ms = 420) {
+    return this.to({ sit: 1, bow: 0, hx: 0, hy: 0, nod: 0 }, ms);
   }
   leave() {
     this.gone = true;
