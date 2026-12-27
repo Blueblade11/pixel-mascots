@@ -543,6 +543,7 @@ export class Together {
       lead.cast = lead;
       const s = (lead.scene = new Scene(lead));
       s.asked = asked;
+      s.name = id;
       const l = WHOLE.includes(id) ? await this.everybody(s) : s.invite(asked);
       if (!l.length) return;
       await s.gather(l);
@@ -575,6 +576,7 @@ export class Together {
   async act(id, s, asked) {
     const make = this.scene(id);
     s.asked = asked;
+    s.name = id;
     if (make.whole) {
       asked = true;
       await this.land(s);
