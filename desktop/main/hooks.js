@@ -100,7 +100,7 @@ export function createHooks({ home = os.homedir(), env = process.env, windows = 
   ];
   const hook = (tool, event, ear) => {
     const waits = WAITS[tool].includes(event),
-      more = { ...(waits ? {} : { async: true }), timeout: event === 'Interrupt' ? 3 : 5 };
+      more = { ...(waits ? {} : { async: true }), timeout: ['Interrupt', 'SessionEnd'].includes(event) ? 3 : 5 };
     if (tool === 'claude') return { type: 'command', command: curl, args: words(tool, ear), ...more };
     /* Codex hands a line to a shell. Nobody listening is no failure, or it would say so. This one reads the same in all of them */
     const line = [curl, ...words(tool, ear)].join(' ');
