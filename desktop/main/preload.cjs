@@ -16,8 +16,9 @@ const HEARD = [
     'time',
     'news',
     'snap',
+    'tools',
   ],
-  SAID = ['ready', 'keep', 'solid', 'riding', 'panel', 'type', 'own', 'carry', 'drop', 'shake', 'rest', 'time', 'book'];
+  SAID = ['ready', 'keep', 'solid', 'riding', 'panel', 'type', 'own', 'carry', 'drop', 'shake', 'rest', 'time', 'book', 'tools'];
 contextBridge.exposeInMainWorld('desktop', {
   begin: () => ipcRenderer.invoke('begin'),
   programs: () => ipcRenderer.invoke('programs'),
@@ -30,6 +31,8 @@ contextBridge.exposeInMainWorld('desktop', {
   copy: bytes => ipcRenderer.invoke('copy', bytes),
   backup: () => ipcRenderer.invoke('backup'),
   restore: () => ipcRenderer.invoke('restore'),
+  links: () => ipcRenderer.invoke('links'),
+  link: (tool, on) => ipcRenderer.invoke('link', tool, on),
   say: (what, ...more) => SAID.includes(what) && ipcRenderer.send(what, ...more),
   on: (what, fn) => HEARD.includes(what) && ipcRenderer.on(what, (_, value) => fn(value)),
 });

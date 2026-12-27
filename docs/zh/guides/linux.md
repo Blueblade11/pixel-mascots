@@ -34,6 +34,7 @@
 - **Settings › Places** 里有它们可以使用的屏幕；能站在窗口上的桌面还可以逐个程序选择。**Settings › App** 里可以设置是否在登录时启动。
 - 当游戏或电影等占满屏幕时，它们会离开，之后再回来。在 Wayland 下的 GNOME 上，它们只能察觉一部分程序；遇到其他程序时，请在这段时间关掉 **Settings › Mascots › Show mascots**。
 - 面板里的 **Time** 有带休息的专注计时器和提醒。
+- 你在用 Claude Code、Codex 或 OpenCode 吗？**Settings › Behaviour › News from coding tools** 会给它们各配一只吉祥物。工具工作时它也工作，工具向你提问时它来叫你，做完了它会告诉你。每个工具默认都是关闭的，打开之前你会先看到要写进它设置里的内容。在 Codex 里，之后请输入 `/hooks` 并允许这些行。一切都留在你的电脑上。
 
 ## 更新和移除
 

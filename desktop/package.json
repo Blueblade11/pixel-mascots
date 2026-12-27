@@ -82,6 +82,7 @@
       "artifactName": "Pixel-Mascots-Setup-${version}.${ext}",
       "oneClick": true,
       "perMachine": false,
+      "include": "installer.nsh",
       "deleteAppDataOnUninstall": false
     },
     "toolsets": { "appimage": "1.0.3" },
