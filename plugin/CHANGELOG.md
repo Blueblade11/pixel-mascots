@@ -29,6 +29,10 @@
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
 - Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
 - More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
+- Rollo uses his tail and his colours more. He thumps the ground so hard that it lifts him, jumps with one arm out and his tail in the air, and lands flat, in the colour of the floor, with the tail coming down last.
+- Shake Rollo and his colours get mixed up. They take a moment to sort themselves out.
+- After a meal Rollo turns into what he ate: red after an apple, brown with chocolate chips after a cookie, pink with seeds after a strawberry.
+- When Rollo sneaks he fades, and thinks you can only see his eyes. When he yawns, his tongue rolls out all the way.
 
 ## 1.3.0 — 2026-12-25
 
