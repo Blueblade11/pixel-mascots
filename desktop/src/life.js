@@ -488,8 +488,8 @@ export function createLife({ front = () => null, store, desk, own, say, desktop,
         if (store.settings.snacks) w.news(p, w.snack(p));
       }
       w.touched = Math.max(w.touched, t - s * 1000);
-      /* keys were pressed: the pointer stood still, and yet you did something. Nobody can tell where the pointer isn't known */
-      if (s < 1 && !own().can?.blind && t - (w.moved || 0) > 1200) {
+      /* keys were pressed: the pointer stood still, and yet you did something. On some Linux desktops nobody can tell */
+      if (s < 1 && own().can?.types && t - (w.moved || 0) > 1200) {
         const at = front();
         if (at === undefined) w.typed = t;
         else w.types(at);

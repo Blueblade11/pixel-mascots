@@ -5,6 +5,7 @@ import { app, nativeImage, screen } from 'electron';
 import { idler, join, locks, players } from './bus.js';
 import * as desktops from './apps.js';
 import * as kwin from './kwin.js';
+import * as quiet from './wayland.js';
 import { connect } from './x11.js';
 
 const wayland = !!process.env.WAYLAND_DISPLAY || process.env.XDG_SESSION_TYPE === 'wayland';
@@ -12,7 +13,8 @@ let x = null,
   line = null,
   kde = null,
   away = null;
-/* windows: whether we know where they are. pointer: whether Gus can take it, shake: whether we can move a window */
+/* windows: whether we know where they are. pointer: whether Gus can take it, shake: whether we can move a window,
+   types: whether we can tell that you are typing, from the pointer and from when you last did something */
 export const can = {
   windows: !wayland,
   pointer: !wayland,
@@ -20,6 +22,7 @@ export const can = {
   private: false,
   keys: !wayland, // no program may hear of keys there while another one is in front
   linux: true,
+  types: !wayland,
   boxes: wayland,
   blind: false,
 };
@@ -33,7 +36,10 @@ export async function begin() {
   if (wayland && line && (await line.here('org.kde.KWin'))) kde = await kwin.begin(line, x).catch(() => null);
   can.windows = !wayland || !!kde;
   can.blind = blind = wayland && !kde;
-  if (wayland && line) away = await idler(line);
+  if (!wayland) return;
+  const told = kde && (await quiet.idler());
+  can.types = !!told;
+  away = told || (line && (await idler(line)));
 }
 export const end = () => Promise.race([kde?.end(), new Promise(ok => setTimeout(ok, 500))]);
 
