@@ -17,6 +17,7 @@ import {
   systemPreferences,
   utilityProcess,
 } from 'electron';
+import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,9 +36,15 @@ const icon = f => path.join(here, '../icons', f),
   linux = process.platform === 'linux',
   win = await import(linux ? './linux.js' : './win.js');
 
-/* An AppImage unpacks itself somewhere new each time it starts, so it is the file itself that has to be started again */
-const again = more =>
-  app.relaunch({ ...(process.env.APPIMAGE && { execPath: process.env.APPIMAGE }), args: [...process.argv.slice(1), ...more] });
+/* An AppImage is a disk that is put in each time it starts, so it is the file itself that has to be started again. And from
+   here: Electron's own way goes through a helper that may ask for no rights, and without them only root can put in a disk */
+const again = more => {
+  const args = [...process.argv.slice(1), ...more],
+    file = process.env.APPIMAGE;
+  if (!file) return app.relaunch({ args });
+  app.releaseSingleInstanceLock();
+  spawn(file, args, { detached: true, stdio: 'inherit' }).unref();
+};
 /* Under Wayland no program may say where its window goes. On the X server that comes with it ours can, but that is only
    heard at the very start */
 const X11 = '--ozone-platform=x11',

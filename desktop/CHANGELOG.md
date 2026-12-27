@@ -1,7 +1,8 @@
-# What's new in the app for Windows
+# What's new in the app for Windows and Linux
 
 ## Unreleased
 
+- **They live on Linux too**, as a `.deb` and an AppImage. On any desktop under X11 they do everything they do on Windows. On KDE Plasma 6 under Wayland only Gus with the pointer and shaking windows are missing. On GNOME under Wayland they live along the bottom and the top of the screen, because no program is told there where windows are.
 - **A focus timer.** Under **Time** in the panel, or in the menu of the icon by the clock: 15 to 90 minutes, up to four times, with breaks in between. One of them brings an hourglass and works beside you, the others sleep, and in the break everybody gets up and has something.
 - **Reminders.** Somebody brings you a letter at the time you set, once, every day or Monday to Friday. It lies there until you press **Done** or **In 10 minutes**. When nobody can be seen, Windows shows it.
 - Gus leaves your pointer alone while you play. Before, he only stayed away from the screen the game was on, and with a second screen he sat there and took the pointer out of the game.
