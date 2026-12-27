@@ -15,6 +15,7 @@ import { createDiary } from './diary.js';
 import { createFocus } from './focus.js';
 import { createLife } from './life.js';
 import { Moments } from './moments.js';
+import { createNews } from './news.js';
 import { frame as framed, pick } from './pick.js';
 import * as pictures from './pictures/index.js';
 import { print, sheet } from './print.js';
@@ -49,6 +50,7 @@ async function begin() {
   let own = kept.own,
     life = null,
     time = null, // the focus timer and the reminders, see main/timer.js
+    tools = [], // what the coding tools are at, see main/tools.js
     locked = false;
   const style = document.createElement('style');
   style.textContent = `@font-face{font-family:'Pixel Mascots';src:url(${font}) format('woff2')}@font-face{font-family:'Pixel Mascots Small';font-weight:700;src:url(${small}) format('woff2')}${css}${look}`;
@@ -356,6 +358,8 @@ async function begin() {
     store.tell();
   });
   const focus = createFocus({ store, time: () => time, say, desktop });
+  desktop.on('tools', l => (tools = l));
+  const news = createNews({ store, list: () => tools, by: x => own.tools[x], focus, say, desktop });
   desktop.on('panel', show);
   desktop.on('home', () => store.goHome());
   desktop.on('out', on => store.set({ on }));
@@ -373,6 +377,7 @@ async function begin() {
     moments: Object.assign(moments, { framed, pick, pictures, print, sheet }),
     desk,
     focus,
+    news,
     album,
     diary,
     get life() {

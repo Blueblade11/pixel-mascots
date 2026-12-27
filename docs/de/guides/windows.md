@@ -25,6 +25,7 @@ Um sie ohne Installation auszuprobieren, nimm stattdessen die Zip-Datei, entpack
 - **Care** im Panel hat **Keep this moment**: eine Postkarte, ein Sofortbild oder eine Sammelkarte von dem, was sie gerade getan haben, als Bild oder bewegt. Was du behältst, kommt in ein Buch mit einer Seite für jeden Tag und Fächern für die Karten.
 - **Settings › App** hat ein Tastenkürzel, das alle wegschickt oder zurückholt, eins, das einen Moment behält, und eine Sicherung von allem in einer Datei.
 - **Time** im Panel hat einen Fokus-Timer mit Pausen: Eins der Maskottchen arbeitet mit einer Sanduhr neben dir, die anderen schlafen. Dort sind auch die Erinnerungen. Zur eingestellten Zeit bringt jemand einen Brief, und er bleibt liegen, bis du antwortest.
+- Arbeitest du mit Claude Code, Codex oder OpenCode? **Settings › Behaviour › News from coding tools** gibt jedem davon ein Maskottchen. Es arbeitet, solange das Programm arbeitet, ruft dich, wenn es dich etwas fragt, und sagt Bescheid, wenn es fertig ist. Alles ist aus, bis du es einschaltest, und vorher siehst du, was in die Einstellungen des Programms geschrieben wird. In Codex gibst du danach `/hooks` ein und erlaubst die Zeilen. Alles bleibt auf deinem PC.
 - Lieber gar niemand? Schalte **Settings › Mascots › Show mascots** aus, dann gehen alle weg, bis du es wieder einschaltest. Level und Kleidung bleiben.
 
 <img src="../../guides/images/windows.png" width="320" alt="Das Panel der App: Salty als Plumpudding, und Hüte zum Anprobieren">

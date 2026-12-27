@@ -24,6 +24,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as backups from './backup.js';
 import { choose, cleanOwn, files, staysOff } from './files.js';
+import { cleanEar, createEar } from './ear.js';
+import { createHooks } from './hooks.js';
 import { journal } from './journal.js';
 import { newest } from './newest.js';
 import { fileName, kindOf } from './pictures.js';
@@ -31,6 +33,7 @@ import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
 import { thief } from './thief.js';
 import * as clocks from './timer.js';
+import { TOOLS, createTools } from './tools.js';
 import * as win from './win.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url)),
@@ -46,7 +49,19 @@ const data = path.join(app.getPath('userData'), 'mascots'),
   store = files(data);
 /* With animations turned off in Windows they hold still. Whoever wants them to move all the same says so in the settings */
 if (cleanOwn(store.read('app')).move) app.commandLine.appendSwitch('force-prefers-no-reduced-motion');
-if (!app.requestSingleInstanceLock()) app.quit();
+/* PIXEL_MASCOTS_HOME: for tests, a folder in which the settings of the coding tools are looked for instead of your own */
+const home = process.env.PIXEL_MASCOTS_HOME,
+  hooks = createHooks(home ? { home, env: { SystemRoot: process.env.SystemRoot } } : {});
+if (process.argv.includes('--forget-tools')) {
+  /* the app is being removed, see installer.nsh */
+  for (const x of TOOLS)
+    try {
+      hooks.remove(x);
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+    }
+  app.exit();
+} else if (!app.requestSingleInstanceLock()) app.quit();
 else app.whenReady().then(start);
 
 function start() {
@@ -355,6 +370,66 @@ function start() {
     }
     tell();
   }, 1000);
+  /* ---- news from coding tools ---- */
+  /* The lines in their own settings say which ones are switched on, so that is where it is looked up */
+  const tools = createTools(),
+    heard = new Map(), // tool: when it last left word
+    ear = createEar(x => {
+      heard.set(x.tool, Date.now());
+      tools.hear(x, Date.now());
+      spread();
+    });
+  let at = cleanEar(store.read('ear')),
+    spoken = '[]';
+  const linked = x => hooks.on(x, at);
+  function spread(again) {
+    const l = tools.look(Date.now()),
+      s = JSON.stringify(l);
+    if (s === spoken && !again) return;
+    spoken = s;
+    send('tools', l);
+  }
+  const reopen = () => at && !ear.on && TOOLS.some(linked) && ear.open(at);
+  reopen();
+  setInterval(() => spread(), 1000);
+  setInterval(reopen, 30000); // another program had the port
+  /* true when it is as you want it now, false when it couldn't be done and nothing has changed */
+  async function link(x, on) {
+    if (!TOOLS.includes(x)) return false;
+    try {
+      if (!on) {
+        hooks.remove(x);
+        tools.forget(x);
+        heard.delete(x);
+        spread();
+        if (!TOOLS.some(linked)) ear.close();
+        return true;
+      }
+      if (!ear.on && !(at && (await ear.open(at)))) {
+        const others = TOOLS.filter(linked),
+          next = await ear.settle();
+        if (!next) return false;
+        at = next;
+        store.write('ear', at);
+        for (const y of others) hooks.add(y, at);
+      }
+      hooks.add(x, at);
+      return true;
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+  }
+  const links = () =>
+    TOOLS.map(id => ({
+      id,
+      here: hooks.here(id),
+      on: linked(id),
+      heard: heard.has(id),
+      file: hooks.file[id],
+      lines: hooks.lines(id, at || undefined),
+    }));
+
   const asked = (what, value) => {
     /* they are out, but nobody can see them: in full screen or in quiet hours */
     if (what === 'note') {
@@ -389,6 +464,7 @@ function start() {
       said = '';
       send('music', music);
       send('time', time);
+      spread(true);
       look(true); // where everything is comes first
       for (const [kind, value] of waiting) send(kind, value);
       waiting.clear();
@@ -480,6 +556,15 @@ function start() {
     'time',
     mine((what, value) => asked(what, value)),
   );
+  ipcMain.on(
+    'tools',
+    mine((key, when) => {
+      tools.seen(key, when);
+      spread();
+    }),
+  );
+  ipcMain.handle('links', e => (e.sender === overlay?.webContents ? links() : []));
+  ipcMain.handle('link', (e, x, on) => e.sender === overlay?.webContents && link(x, !!on));
   /* asked once a day by the page, unless you don't want to know */
   ipcMain.handle('newest', e =>
     e.sender === overlay?.webContents
