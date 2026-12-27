@@ -325,7 +325,7 @@ function figure(d, P, o = {}) {
     const under = suit?.sheet || on.includes('bat') ? null : d.slice();
     if (on.includes('bat')) cape(d, P, low, true); if (on.includes('vampire')) { if (Math.abs(P.wing) < .12) body(() => mantle(d, { ...P, by: 0 }, hem)); collar(d, P, true); } if (on.includes('post') || on.includes('postie')) post(d, P, low, on.includes('postie')); if (on.includes('winter')) scarf(d, P); if (on.includes('flatcap') && on.length < 2) scarf(d, P, CHECK); if (on.includes('tie')) tie(d, P, low); if (on.includes('bell')) bell(d, P); if (on.includes('bow')) { const p = neck(P), [x, y] = along(p, .4), s = -clamp(P.face, -1, 1); for (const k of [-1, 1]) part(d, l => blob(l, [[x + s * 3, y], [x + s * 3 + k * 5.5, y - 3.4], [x + s * 3 + k * 6.4, y], [x + s * 3 + k * 5.5, y + 3.4]]), REDS); part(d, l => ell(l, x + s * 3, y, 1.8, 1.9), REDS, { tidy: false }); }
     o.wear?.(d);
-    for (const k of on) if (LENT[k]) { const [x, y] = along(neck(P), .4); hung(d, x - 3 * clamp(P.face, -1, 1), y, LENT[k], P.face < 0); }
+    for (const k of on) if (LENT[k]?.cord) slung(d, P, low, LENT[k]); else if (LENT[k]) { const [x, y] = along(neck(P), .4); hung(d, x - 3 * clamp(P.face, -1, 1), y, LENT[k], P.face < 0); }
     if (under && P.hy > 4) { const h = headOn(P), was = d.slice(); for (let i = W; i < d.length; i++) if (shape[i]) { if (h[i] > 1) d[i] = under[i]; else if (was[i] !== under[i] && (h[i - 1] > 1 || h[i + 1] > 1 || h[i - W] > 1 || h[i + W] > 1)) d[i] = INK; } }     // bent down, his head lies over what he wears round his neck
     if (!(P.tuck > .6) || suit?.sheet || on.includes('vampire')) head(d, P, o, ORANGE);
   }));
@@ -350,6 +350,10 @@ const post = (d, P, low, star) => { const p = neck(P), [ax, ay] = along(p, .42),
   if (star) return satchel(d, x, y - 1, 12, 8);
   part(d, l => poly(l, [[x - 3.4, y - 4], [x + 3.6, y - 4], [x + 3.6, y + 2], [x - 3.4, y + 2]]), ['#cfd6ea', WHITE, WHITE], { tidy: false }); rect(d, x - 1, y - 3, 1, 1, REDS[1]); rect(d, x + 1, y - 3, 1, 1, REDS[1]); rect(d, x - 1, y - 2, 3, 1, REDS[1]);
   part(d, l => poly(l, [[x - 6, y - 1], [x + 6, y - 1], [x + 6, y + 7], [x - 6, y + 7]]), ['#7a4a2e', '#b0713f', '#dca36a'], { tidy: false }); line(d, x - 5, y + 3, x + 5, y + 3, '#7a4a2e'); heart(d, x - 1, y + 1, REDS[1]); };
+/* what came from outside and hangs on a cord, where his post bag does */
+const slung = (d, P, low, q) => { const p = neck(P), [ax, ay] = along(p, .42), [hx, hy] = hips(P, 30.6, 44), x = hx - P.vx * .5 - 6 * clamp(P.hy / 9) * clamp(-P.face), y = Math.min(hy, low(99) - q.h), [l, r] = q.cord.at;
+  for (const [k, e, c] of [[-4.6, l, 0], [4.6, r, 1]]) line(d, ax + k * .9, ay - (k > 0 ? 0 : -1), x + e, y, q.cord.colours[c], 1.6);
+  hung(d, x, y, q, P.face < 0); };
 /* the vampire's collar stands up round his neck: the back of it first, the front over his neck */
 const collar = (d, P, front) => { const p = neck(P), [x, y] = along(p, .34), [u, v] = along(p, .8), s = -clamp(P.face, -1, 1), k = s < 0 ? -1 : 1, X = i => x + i * k, Y = Math.min(v + 2, y - 5), c = (u - x) * .8;
   if (!front) { part(d, l => poly(l, [[X(7), y + 3], [X(12) + c, Y - 1], [X(4) + c, y - 5], [X(-4) + c, y - 5], [X(-10) + c, Y + 1], [X(-7), y + 3]]), VAMP); poly(d, [[X(6), y + 2], [X(10) + c, Y + 2], [X(4) + c, y - 3], [X(-4) + c, y - 3], [X(-8) + c, Y + 4], [X(-6), y + 2]], REDS[1]); return; }
