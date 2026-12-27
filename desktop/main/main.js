@@ -512,6 +512,7 @@ function start() {
   /* The panel has a name to type in, so it takes the keyboard when it opens and when you click into it, and leaves it again
      as soon as you go on in another window */
   const typing = on => {
+    if (process.env.PIXEL_MASCOTS_NO_KEYS) return; // for trying it out beside somebody who is typing or playing
     overlay.setFocusable(on);
     overlay.setSkipTaskbar(true);
     if (on) overlay.focus();
