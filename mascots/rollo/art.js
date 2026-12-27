@@ -521,7 +521,7 @@ const NECKS = {
 const lentOn = (a, x, y, p) => { const l = layer(); p.rows.forEach((r, j) => [...r].forEach((k, i) => { if (p.pal[k]) put(l, Math.round(x) + i - p.x, Math.round(y) + j - p.y, p.pal[k]); })); stamp(a, l, { shade: false }); };
 const tailor = {
   bite: ['eat', 'apple'], // what he plays with a snack from outside, and what is drawn in it that it stands in for
-  head: (id, p) => { if (p) HATS[id] = { s: (a, x, y) => lentOn(a, x + 3, y - 6, p), f: (a, x, y) => lentOn(a, x, y - 7, p), sink: 3 }; else delete HATS[id]; },
+  head: (id, p) => { if (p) HATS[id] = { s: (a, x, y) => lentOn(a, x + 3, y - 6, p), f: (a, x, y) => lentOn(a, x, y - 7, p.front || p), sink: 3 }; else delete HATS[id]; },
   neck: (id, p) => { if (p) NECKS[id] = { s: (a, x, y) => lentOn(a, x + 3, Math.min(y + 9, FLOOR - 6), p), f: (a, x, y) => lentOn(a, x, Math.min(y + 9, FLOOR - 6), p) }; else delete NECKS[id]; },
 };
 function neckOn(a, draw, x, y, P, f) { const l = layer(); draw(l, Math.round(x), Math.round(y), f, P.hang2 || P.hang); l.forEach((c, i) => { if (c && i < FLOOR * W) a[i] = c; }); }

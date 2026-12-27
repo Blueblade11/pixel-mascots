@@ -346,7 +346,7 @@ const scarf = (d, P, q) => { const c = ['#2f7f8c', '#4fb3bf', '#a4e4e6'], low = 
 /* What comes from outside (player/addons.js), worn like his own: { rows, pal, w, h, x, y }, x and y are the spot of it that sits on him. Without a picture it goes again */
 const LENT = {}, tailor = {
   bite: ['eat', 'melon'], // what he plays with a snack from outside, and what is drawn in it that it stands in for
-  head: (id, p) => { if (p) HAT[id] = (d, X) => { const flip = X(1) > X(2); if (M[0] < .85) inked(d, X(26) - (flip ? p.w - 1 - p.x : p.x), 20 - p.y, p.rows, p.pal, flip); else hung(d, X(26), 20, p, flip); }; else delete HAT[id]; },
+  head: (id, q) => { if (q) HAT[id] = (d, X, front) => { const flip = X(1) > X(2), p = (front && q.front) || q; if (M[0] < .85) inked(d, X(26) - (flip ? p.w - 1 - p.x : p.x), 20 - p.y, p.rows, p.pal, flip); else hung(d, X(26), 20, p, flip); }; else delete HAT[id]; },
   neck: (id, p) => { if (p) LENT[id] = p; else delete LENT[id]; },
   colour: (id, c) => { if (c) COLOURS[id] = [c, [mix(c[0], INK, .2), mix(c[1], c[0], .55)], [mix(c[0], INK, .45), mix(c[0], INK, .25), c[0]], COLOURS.brown[3]]; else delete COLOURS[id]; },
 };

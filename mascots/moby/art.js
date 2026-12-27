@@ -178,6 +178,12 @@ const LENT = {}, tailor = {
   neck: (id, p) => { if (p) LENT[id] = p; else delete LENT[id]; },
   colour: (id, c, eye) => { if (c) COLOURS[id] = [c, [mix(c[2], WHITE, .55), '#ffffff'], [mix(c[0], INK, .15), mix(c[1], c[0], .5)], c[2], eye]; else delete COLOURS[id]; },
 };
+/* what came from outside and sits on his back: on a strap round him, or clipped to it */
+const carried = (d, P, p) => {
+  const { x, y, strap } = p.back;
+  if (strap) { const l = layer(), q = [[x - 1, 24], [x + 1, y], [x - 1, 54]].map(([a, b]) => B(P, a, b)); [[4.8, INK], [3.2, strap]].forEach(([w, c]) => q.slice(1).forEach((b, i) => line(l, ...q[i], ...b, c, w))); l.forEach((c, i) => { if (c && d[i]) d[i] = c; }); }
+  hung(d, ...B(P, x, y), p, false);
+};
 const hung = (d, x, y, p, flip) => { const [u, v] = at(x, y); still(() => inked(d, Math.round(u) - (flip ? p.w - 1 - p.x : p.x), Math.round(v) - p.y, p.rows, p.pal, flip)); };
 /* skin, belly (shade, base), far fin, freckles, and the eye when ink would not show */
 const COLOURS = {
@@ -466,7 +472,7 @@ function figure(d, P, o = {}) {
       still(() => { for (const k of [-1, 1]) { part(d, l => poly(l, [[u, v + 1], [u + k * 3, v + 2], [u + k * 5, v + 7], [u + k * 2, v + 6]]), [REDS[0], REDS[0], REDS[1]], { tidy: false }); part(d, l => blob(l, [[u, v], [u + k * 3, v - 3.2], [u + k * 6.4, v - 3], [u + k * 6, v + 2], [u + k * 3, v + 2]]), REDS, { tidy: false }); } part(d, l => ell(l, u, v, 1.6, 1.8), REDS, { tidy: false }); });
     }
     if (on.includes('bow')) { const a = rest(swing(P, 63, 42.6), 10, 6); inFrame(a[0], a[1], P.tail * DEG, 0, 0, () => { for (const k of [-1, 1]) part(d, l => blob(l, [[k, .6], [k * 5, 4], [k * 7.6, 8], [k * 3, 7.4], [k * .4, 3]]), [REDS[0], REDS[0], REDS[1]], { tidy: false }); for (const k of [-1, 1]) { part(d, l => blob(l, [[0, 0], [k * 5, -5.6], [k * 9.6, -6], [k * 10.6, -.4], [k * 9.4, 4.4], [k * 5, 4]]), REDS, { tidy: false }); for (const [x, y] of [[5, -2.4], [8, 1], [8, -4]]) rect(d, k * x - .5, y, 1, 1, WHITE); } part(d, l => ell(l, 0, -.4, 2.6, 2.8), REDS, { tidy: false }); }); }
-    for (const k of on) if (LENT[k]) { const p = LENT[k]; hung(d, ...rest(swing(P, 63, 42.6), p.w / 2, p.h - p.y), p); }
+    for (const k of on) if (LENT[k]?.back) carried(d, P, LENT[k]); else if (LENT[k]) { const p = LENT[k]; hung(d, ...rest(swing(P, 63, 42.6), p.w / 2, p.h - p.y), p); }
     if (down) under.forEach((c, i) => { d[(FLOOR + OY + 1) * W + i] = c; });   // nothing on his tail goes through the floor
     o.onHim?.(d, P);
     { const q = 9 * (1 - clamp(P.face)); fin(d, P, 43 + 4 * (1 - clamp(P.face / .42)), 48.6, 52.4 + 3 * (1 - clamp(P.face / .42)) + P.n1x, 54.4 + P.n1y, SKIN, 7); if (on.includes('bones')) paw(d, P); if (on.includes('ginger')) { const k = 1 - clamp(P.face / .42), [a, b] = B(P, 43 + 4 * k, 48.6), x = 52.4 - 43 + 3 * k - 4 * k + P.n1x, y = 5.8 + P.n1y, e = onFloor(P) ? Math.min(b + y, 54) : b + y; for (const q of [.5, .72]) { const u = lerp(a, a + x, q), v = lerp(b, e, q), n = Math.hypot(x, e - b) || 1, p = -(e - b) / n * 2, w = x / n * 2; line(d, u - p, v - w, u + p, v + w, WHITE, 1); } } };

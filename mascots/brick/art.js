@@ -259,8 +259,12 @@ const TWO = ['#2c7a72', '#43a89c', '#e6fff8'], SCARF = ['#2f6f9e', '#4a9bd0', '#
 /* What comes from outside (player/addons.js), worn like his own: { rows, pal, w, h, x, y }, x and y are the spot of it that sits on him. Without a picture it goes again */
 const tailor = {
   bite: ['eat-waffle', 'waffle'], // what he plays with a snack from outside, and what is drawn in it that it stands in for
-  head: (id, p) => { if (p) HATS[id] = () => [p.rows, p.pal, p.x, p.h - p.y]; else delete HATS[id]; },
-  neck: (id, p) => { if (p) WORN[id] = { front: ({ d, on, low }) => { const [u, v] = at(...on(CX, 44.6 + low)); still(() => inked(d, Math.round(u) - p.x, Math.round(v) - p.y, p.rows, p.pal)); } }; else delete WORN[id]; },
+  head: (id, p) => { if (p) HATS[id] = () => [p.rows, p.pal, p.x, p.h - p.y, 0, 1]; else delete HATS[id]; },
+  neck: (id, p) => { if (p) WORN[id] = { front: ({ d, on, only, low }) => {
+    /* on a ribbon over his upper edge like his medal, or clipped to that edge */
+    if (p.cord) [1, -1].forEach((m, i) => { const [t, e] = p.cord.at, q = l => l.map(([x, y]) => on(CX + x * m, y)), y = 47 - p.h + low; only(l => poly(l, q([[t + 2.6, 19], [t - 2.6, 19], [e - 2.2, y + 3], [e + 2.2, y + 3]]), INK)); only(l => poly(l, q([[t + 1.6, 19], [t - 1.6, 19], [e - 1.2, y + 3], [e + 1.2, y + 3]]), p.cord.colours[i])); });
+    if (p.cord || p.clamp) { const [x, y] = on(CX, p.clamp ? 19 : 47 - p.h + low); return whole(x, y, () => inked(d, Math.round(x) - p.x, Math.round(y) - p.y, p.rows, p.pal)); }
+    const [u, v] = at(...on(CX, 44.6 + low)); still(() => inked(d, Math.round(u) - p.x, Math.round(v) - p.y, p.rows, p.pal)); } }; else delete WORN[id]; },
   colour: (id, c, eye) => { if (c) COLOURS[id] = { skin: c, top: [mix(c[1], c[2], .5), mix(c[2], WHITE, .35)], eye }; else delete COLOURS[id]; },
 };
 const SLOTS = { head: ['hardhat', 'cone', 'tophat', 'party', 'duck', 'chef', 'tungsten', 'crown', 'beanie', 'santa', 'rocket', 'hearts', 'nest', 'chocbunny', 'dropped', 'squirrel', 'candle'], neck: ['bowtie', 'scarf', 'shades', 'moustache', 'medal', 'lights'], full: ['hero', 'robot', 'blazer', 'toast', 'clock', 'letter', 'flowerbox', 'eggs', 'castle', 'crate', 'telly', 'chimney', 'postie'] };

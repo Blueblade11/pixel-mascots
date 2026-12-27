@@ -258,7 +258,7 @@ const TWO = ['#a8442e', '#e0694a', '#ffe9c9'], SCARF = ['#a8442e', '#e0694a', '#
 /* What comes from outside (player/addons.js), worn like his own: { rows, pal, w, h, x, y }, x and y are the spot of it that sits on him. Without a picture it goes again */
 const tailor = {
   bite: ['eat-donut', 'donut'], // what he plays with a snack from outside, and what is drawn in it that it stands in for
-  head: (id, p) => { if (p) HATS[id] = () => [p.rows, p.pal, p.x, p.h - p.y]; else delete HATS[id]; },
+  head: (id, p) => { if (p) HATS[id] = () => [p.rows, p.pal, p.x, p.h - p.y, 0, 1]; else delete HATS[id]; },
   neck: (id, p) => { if (p) WORN[id] = { over: ({ d, on }) => { const [u, v] = at(...on(CX, CLAY ? 44.6 : 46)); still(() => inked(d, Math.round(u) - p.x, Math.round(v) - p.y, p.rows, p.pal)); } }; else delete WORN[id]; },
   colour: (id, c, eye) => { if (c) COLOURS[id] = { skin: c, scr: [mix(c[0], INK, .4), '#141830', '#20274c'], glow: Object.values(COLOURS)[0].glow }; else delete COLOURS[id]; },
 };
