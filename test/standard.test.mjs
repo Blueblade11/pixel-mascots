@@ -89,7 +89,8 @@ test('every mascot is in every place', () => {
    fit better the wrong way round. Every way of getting about on feet counts, on the ground and under a roof, and to both sides */
 const NO_FEET = /^(roll|boulder|fly|glide|skate|slide|sled|float|broom)$/,
   /* Moby lies on his belly and rows with his fins: they can be counted in `walk`; here a wave, a gift or his own belly hides them */
-  HIDDEN = { moby: ['run', 'carry', 'sneak'] };
+  /* Nimbo pulls his feet in and drifts */
+  HIDDEN = { moby: ['run', 'carry', 'sneak'], nimbo: ['walk', 'run', 'carry', 'sneak'] };
 const SPAN = 48;
 for (const p of packs)
   test(`${p.id} never walks backwards`, () => {

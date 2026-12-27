@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Gus flies into the side of the window like a concertina now: everything he is arrives where his beak is, he stays squashed for a moment, slowly unrolls along the glass and squeaks all the way down it. At the bottom he tips over on his back, sees stars, hops up and complains. The slide used to be over before you saw it.
+- Nimbo moves like a cloud. He pulls his feet in and drifts, bits of him stay behind and melt away, and in a hurry he gets longer and longer. When he sneaks he is a little fog on the ground. He sways like a balloon, grows tall to see what you are doing, and lies flat while he sleeps.
+- You can see how Nimbo is by his body: thin when he is hungry, pink when he likes you, thick when he is full. While a model loads it runs into him from below up to the top, and when he buffers, bits of him go round him.
+- You can see what Nimbo had: a cookie leaves chocolate chips all over him until he shakes them off, a doughnut pink icing with sprinkles, ice cream makes him white and he snows, a battery makes him shine, and after a drop of water he has to rain.
 - When Nook looks out through the roof in quiet hours, what is on the roof stays with the house. His hand pushes the hat, the chimney or the sleeping cat off the hatch, he looks out beside it, and pulls it back when he goes in. The hats used to sit on his head like a lid. The house itself stays where it is, only the roof opens, and the love lock swings its bow aside first.
 - Fixed: snacks and other things on the ground vanished when somebody got to them, and were taken out of a pocket the next moment. Now they are picked up from exactly where they lie.
 - Give somebody three snacks quickly and all three stay on the ground. They walk over, eat one after the other, and get the experience for each. Before, they ate only the last one, and the others were gone. A snack nobody gets to goes back to your snacks.
