@@ -29,7 +29,6 @@
 - Fixed: mascots in the Windows app fell over the taskbar and out of the screen. They walked off its end when a second screen was there, fell through when you let go of them on it, and dropped in front of it when a program needed the screen. Now they land on it, or go down behind it.
 - Fixed: what falls stays on what it falls on. With two screens of different heights, a feather or a yuzu could fall past the taskbar, and so could the crumbs somebody loses when you shake them.
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
-- They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew. They look and move as before.
 - They follow your pointer with their head or their eyes only. When it was behind them, the whole mascot used to swap to the other side a moment later; now it stays the way it stands.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew, and while nobody moves they rest between two pictures. They look and move as before.
 - Gus's book, laptop, scroll, tome and horn are always whole. Now and then he carried a thin slice of one, or one lay on the floor.
