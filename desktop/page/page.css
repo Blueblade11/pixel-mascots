@@ -376,3 +376,58 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
 .pxm-keys button:first-child {
   min-width: 132px;
 }
+/* ---- news from coding tools ---- */
+.pxm-tool + .pxm-tool {
+  border-top: 1px solid color-mix(in srgb, var(--pxm-line) 60%, transparent);
+}
+.pxm-plan {
+  scroll-margin: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pxm-plan p {
+  margin: 0;
+}
+.pxm-plan :is(code, pre) {
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--pxm-over);
+  font:
+    12px/1.45 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.pxm-plan pre {
+  max-height: 180px;
+  margin: 8px 0 0;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.pxm-plan summary {
+  cursor: pointer;
+}
+.pxm-who {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.pxm-ui .pxm-who button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  min-width: 0;
+  padding: 0;
+}
+/* where it is that somebody needs you, under what it is about */
+.pxm-say .pxm-where {
+  display: block;
+  opacity: 0.75;
+}
+.pxm-ui .pxm-who button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--pxm-accent) 16%, transparent);
+  box-shadow: inset 0 -3px var(--pxm-accent);
+}

@@ -34,6 +34,7 @@ Sous Linux, chaque bureau laisse une app en savoir plus ou moins. Les réglages 
 - **Settings › Places** contient les écrans qu’elles peuvent utiliser et, là où elles peuvent se tenir sur les fenêtres, un choix par programme. **Settings › App** dit si elles démarrent à l’ouverture de session.
 - Quand quelque chose remplit l’écran, un jeu ou un film, elles le quittent et reviennent après. Sous GNOME avec Wayland, elles ne le remarquent qu’avec certains programmes : pour les autres, désactive-les pendant ce temps avec **Settings › Mascots › Show mascots**.
 - **Time**, dans le panneau, contient un minuteur de concentration avec des pauses, et des rappels.
+- Tu travailles avec Claude Code, Codex ou OpenCode ? **Settings › Behaviour › News from coding tools** donne une mascotte à chacun. Elle travaille tant que l'outil travaille, t'appelle quand il te demande quelque chose et te prévient quand il a fini. Tout est désactivé tant que tu ne l'actives pas, et tu vois d'abord ce qui est écrit dans les réglages de l'outil. Dans Codex, tape ensuite `/hooks` et autorise les lignes. Tout reste sur ton PC.
 
 ## Mettre à jour et supprimer
 

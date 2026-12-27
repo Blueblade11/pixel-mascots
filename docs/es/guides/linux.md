@@ -34,6 +34,7 @@ En Linux, cada escritorio deja que una app sepa más o menos cosas. Los ajustes 
 - **Settings › Places** tiene las pantallas que pueden usar y, donde pueden subirse a las ventanas, una opción para cada programa. **Settings › App** dice si arrancan al iniciar sesión.
 - Cuando algo llena la pantalla, un juego o una película, se van y vuelven después. En GNOME con Wayland solo lo notan con algunos programas: con los demás, desactívalas mientras tanto con **Settings › Mascots › Show mascots**.
 - **Time** en el panel tiene un temporizador de concentración con pausas, y recordatorios.
+- ¿Trabajas con Claude Code, Codex u OpenCode? **Settings › Behaviour › News from coding tools** le da una mascota a cada uno. Trabaja mientras trabaja el programa, te llama cuando te pregunta algo y te avisa cuando termina. Todo está apagado hasta que lo enciendas, y antes ves qué se escribe en los ajustes del programa. En Codex, escribe después `/hooks` y permite las líneas. Todo se queda en tu PC.
 
 ## Actualizar y quitar
 

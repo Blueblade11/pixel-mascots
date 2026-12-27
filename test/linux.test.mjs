@@ -1,9 +1,14 @@
 /* The desktop app on Linux: panels, what KDE says, the menu's files, and what can be clicked. Without a desktop. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
 import { nameOf, read } from '../desktop/main/apps.js';
 import { translate } from '../desktop/main/kwin.js';
 import { pick } from '../desktop/main/newest.js';
+import { idler, pack, unpack } from '../desktop/main/wayland.js';
 import { workOf } from '../desktop/main/work.js';
 import { boxesOf } from '../desktop/src/reach.js';
 
@@ -79,4 +84,49 @@ test('what can be clicked, with a little room, inside the page and each only onc
   assert.deepEqual(boxesOf([r(10.4, 20, 60, 70), r(10.4, 20, 60, 70)], page), [[7, 17, 56, 56]]);
   assert.deepEqual(boxesOf([r(-50, 560, 30, 640)], page), [[0, 557, 33, 43]]);
   assert.deepEqual(boxesOf([r(900, 10, 950, 60), r(5, 5, 5, 5)], page), []);
+});
+
+test("KDE says when you last did something, and only from a version that films don't hold up", async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mascots-way-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const desktop = (name, version) => {
+    const at = path.join(dir, name),
+      heard = [];
+    let line = null;
+    const server = net.createServer(s => {
+      line = s;
+      let rest = Buffer.alloc(0);
+      s.on('data', b => {
+        const [l, left] = unpack(Buffer.concat([rest, b]));
+        rest = left;
+        for (const m of l) {
+          heard.push([m.id, m.word]);
+          if (m.id !== 1) continue;
+          const all = Buffer.concat([
+            pack(2, 0, 4, 'wl_compositor', 6),
+            pack(2, 0, 7, 'wl_seat', 9),
+            pack(2, 0, 9, 'ext_idle_notifier_v1', version),
+          ]);
+          s.write(all.subarray(0, 30)); // in pieces, as it can come
+          setTimeout(() => s.write(all.subarray(30)), 20);
+        }
+      });
+    });
+    t.after(() => (line?.destroy(), server.close()));
+    return new Promise(ok => server.listen(at, () => ok({ at, heard, say: b => line.write(b) })));
+  };
+  const soon = ms => new Promise(ok => setTimeout(ok, ms));
+  const d = await desktop('two', 2),
+    idle = await idler(d.at);
+  assert.equal(idle(), 0);
+  await soon(50);
+  assert.deepEqual(d.heard, [[1, 1], [2, 0], [2, 0], [4, 2]]); // prettier-ignore
+  d.say(pack(5, 0));
+  await soon(50);
+  assert.ok(idle() >= 1 && idle() < 2, `${idle()}`);
+  d.say(pack(5, 1));
+  await soon(50);
+  assert.equal(idle(), 0);
+  assert.equal(await idler((await desktop('one', 1)).at), null);
+  assert.equal(await idler(path.join(dir, 'nobody')), null);
 });
