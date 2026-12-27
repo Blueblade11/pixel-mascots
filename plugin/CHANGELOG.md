@@ -28,6 +28,9 @@
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew. They look and move as before.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
+- Achievements are medals now, and every one of them is drawn anew. Round ones are the same for everybody, six-sided ones only this mascot has.
+- Most achievements go on after the first time: bronze, silver, gold. Give 10 snacks, then 50, then 250. What you had earned stays yours, you may even open the page and find a few in gold already. The page says how far you are, and on which day you got a medal.
+- Seven new ones for games they have always played: winning a race, saving a shot at the goal, the band, the tower, heroes, stories and the campfire. New medals and further steps are for the shelf, they give no experience.
 - Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
 - More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
 

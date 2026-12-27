@@ -82,7 +82,7 @@ const MAKE = {
   /* one moment out of an animation */
   play: (pack, id, wear) =>
     shapes(cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), pack.dress(wear, pack.colours[0]?.id)), 14)),
-  badge: (pack, id, got) => shapes(pack.badge(id, got === 'got')),
+  badge: (pack, id, got) => shapes(pack.badge(id, got !== 'none' && got)),
 };
 /* name: 'wear gus tophat+bow white'. Something that can't be drawn is an empty picture, so nobody asks for it again and again */
 export function picture(packs, name) {

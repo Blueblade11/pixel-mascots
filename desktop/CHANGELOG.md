@@ -15,6 +15,7 @@
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled. Whoever runs, flies or falls now also gets every picture your screen can show.
 - Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
 - More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
+- Achievements are medals now, all drawn anew. Most go on from bronze to silver and gold, the page says how far you are and when you got one, and what you had earned stays yours. There are seven new ones for games they have always played.
 
 ## 0.1.0
 

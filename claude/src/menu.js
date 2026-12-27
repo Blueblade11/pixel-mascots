@@ -1,5 +1,5 @@
 /* What the panel shows, as plain data. The hooks draw it, because buttons only work there; the mascots live in here. */
-import { achievementsOf, secretsOf } from '../../player/book.js';
+import { achievementsOf, medalDay, secretsOf } from '../../player/book.js';
 import {
   CHOICES,
   MAX_HELPERS,
@@ -205,7 +205,8 @@ export function menuOf(s, pet) {
           how: a.how,
           n: a.n,
           of: a.of,
-          ...(a.got ? { got: true } : {}),
+          ...(a.got ? { got: true, metal: a.metal } : {}),
+          ...(a.done ? { done: medalDay(a.at) || 'Reached' } : {}),
         })),
       };
     }),
