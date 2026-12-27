@@ -381,6 +381,7 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
   border-top: 1px solid color-mix(in srgb, var(--pxm-line) 60%, transparent);
 }
 .pxm-plan {
+  scroll-margin: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;

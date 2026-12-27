@@ -189,6 +189,7 @@ export const extra =
       const s = useStore(),
         [asks, set] = React.useState(false),
         [failed, fail] = React.useState(false),
+        plan = React.useRef(null),
         { name, by } = TOOLS[x.id],
         who = own().tools[x.id] || by;
       const link = on => {
@@ -198,12 +199,16 @@ export const extra =
           done();
         });
       };
+      /* it opens below the switch, which may be the last you see of the page */
+      React.useEffect(() => {
+        if (asks) plan.current?.scrollIntoView({ block: 'nearest' });
+      }, [asks]);
       return h(
         'div',
         { className: 'pxm-tool' },
         h(Switch, {
           label: name,
-          help: t(failed ? 'toolNot' : x.on ? (x.heard ? 'toolOn' : `toolWait_${x.id}`) : 'toolOff'),
+          help: t(asks ? 'toolLook' : failed ? 'toolNot' : x.on ? (x.heard ? 'toolOn' : `toolWait_${x.id}`) : 'toolOff'),
           off,
           on: x.on || asks,
           set: on => (on ? (fail(false), set(true)) : asks ? set(false) : link(false)),
@@ -211,7 +216,7 @@ export const extra =
         asks &&
           h(
             'div',
-            { className: 'pxm-plan' },
+            { className: 'pxm-plan', ref: plan },
             h('p', null, t(x.id === 'opencode' ? 'toolPlanFile' : 'toolPlan', { name })),
             h('code', null, x.file),
             h('details', null, h('summary', null, t('toolLines')), h('pre', { tabIndex: 0 }, x.lines)),

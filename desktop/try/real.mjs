@@ -162,7 +162,8 @@ const port = 41999,
     return s ? JSON.parse(s) : null;
   };
 try {
-  check('OpenCode starts', !!(await until(() => ask('/session'), 60000)));
+  /* the first start with a file in its plugins takes long: it fetches a package of its own before */
+  check('OpenCode starts', !!(await until(() => ask('/session'), 240000)));
   const { id } = await ask('/session', {});
   await ask(`/session/${id}/prompt_async`, { parts: [{ type: 'text', text: 'make a file' }] });
   const asks = await until(async () => (await ask('/permission'))[0], 40000);

@@ -102,10 +102,11 @@ export const WORDS = {
     'One of them works while the tool works, calls you when it asks you something and tells you when it’s done. Everything stays on this PC.',
   toolsNone: 'Neither Claude Code, Codex nor OpenCode was found on this PC.',
   toolOff: 'Off',
+  toolLook: 'Not on yet. Have a look first',
   toolOn: 'On, and they hear of it',
   toolWait_claude: 'On. They hear of it from your next message on',
   toolWait_codex: 'On. Now open Codex, type /hooks and allow the lines of Pixel Mascots. Until then Codex passes over them',
-  toolWait_opencode: 'On. Close OpenCode and open it again, version 2.6 or newer',
+  toolWait_opencode: 'On. Close OpenCode and open it again. That first start can take a few minutes',
   toolPlan:
     'This writes a few lines into the settings of {name}, after a copy of the file. Switch it off and they are gone again.',
   toolPlanFile: 'This puts one small file into the plugins of {name}. Switch it off and it is gone again.',
