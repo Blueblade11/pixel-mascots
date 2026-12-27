@@ -51,6 +51,7 @@ export function createStage({ packs, key, kept = {}, letters, density = 2, place
       snail: { runsOn: 120 }, // only typing is heard here
       places,
       quakes: () => null,
+      naps: () => false, // whoever asks for a beat rests by itself, see desktop.js
       glides: false, // that is where they glide, see glide.js
       ...more,
     }));

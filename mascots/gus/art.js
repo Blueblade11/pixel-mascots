@@ -992,6 +992,7 @@ const upright = P => { const u = ease(ramp(Math.abs(P.face), .3, .96)); if (u >=
 /* Down behind the edge he stands on: all of him that much lower, what is under the edge out of sight, and his grip on it in front */
 const peeping = (d, P, grip) => { const l = layer(), k = Math.round(P.sunk) * W, end = (56 + OY) * W; for (let i = 0; i + k < end; i++) if (d[i]) l[i + k] = d[i]; if (grip) still(() => grip(l)); return l; };
 function render(P, o = {}) {
+  [TURN, GROWN, AWAY] = [1, 1, 0]; // nothing is left over from the picture before, or a book on the floor is a slice too
   LOOK = o; upright(P);
   const d = layer(), { g, phase, it, f } = P._, a = A[P._.id], q = P._.part, now = phase === 'loop', size = sizeOf(a, P, o), props = fn => { if (size >= 1) return fn(d); const t = layer(); fn(t); pieces(d, t, size); }; M = [1, 0, 0, 1, 0, 0];
   if (now && q.bg) props(l => q.bg(l, g, P, o)); const thing = l => still(() => { if (it && it.size !== 0) ITEMS[phase === 'out' && a.back || a.item](l, it.x, it.y); });
