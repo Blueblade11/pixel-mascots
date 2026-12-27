@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
-import { BAR, listen, nod, places, reach } from '../player/beat.js';
+import { BAR, listen, nod, places } from '../player/beat.js';
+import { reach } from '../player/reach.js';
 
 const stand = (pack, x, dir = 1) => ({
   pack,

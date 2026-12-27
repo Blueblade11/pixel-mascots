@@ -2,6 +2,7 @@
    starts to nod nods in time with all the others, wherever they stand and whenever they began.
    `nod` is listening with nothing in its hands, `listen` with what it plays its music on. */
 import { BEAT } from './band.js';
+import { reach } from './reach.js';
 import { clamp } from './rules.js';
 import { now } from './util.js';
 
@@ -62,26 +63,6 @@ export async function hears(p, ms, { gear = false, on = () => true } = {}) {
   while (on() && now() - t0 < ms) await p.wait(200);
 }
 
-/* How far it goes to each side of its feet with this animation, in drawn pixels: [left, right], the way it is drawn. Taken
-   from the moment a new round begins, when no note is in the air */
-const seen = new WeakMap();
-export function reach(p, state) {
-  const P = p.pack,
-    id = p.pick(state),
-    { dress } = p.player,
-    was = seen.get(dress)?.[id];
-  if (was) return was;
-  const px = P.draw(id, P.total(id, 2) - P.outro(id), { ...dress, cycles: 3 });
-  let [a, b] = [P.W, 0];
-  for (let i = 0; i < px.length; i++)
-    if (px[i]) {
-      a = Math.min(a, i % P.W);
-      b = Math.max(b, (i % P.W) + 1);
-    }
-  const r = a < b ? [P.feet.x - a, b - P.feet.x] : [P.body.w / 2, P.body.w / 2];
-  seen.set(dress, { ...seen.get(dress), [id]: r });
-  return r;
-}
 /* whoever stands on the same edge and doesn't take part */
 export const others = (w, all, key) => w.pets.filter(q => !all.includes(q) && !q.gone && !q.air && q.key === key);
 /* Where everybody stands: in the order they are in, turned to the middle, and with as much room as each needs, so that
