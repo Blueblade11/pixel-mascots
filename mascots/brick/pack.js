@@ -23,7 +23,7 @@ const hats = LOOKS.head.filter(c => !['rocket', 'hearts', 'nest', 'chocbunny', '
 Object.assign(own, {
   about: 'Our take on Claude: a small block of clay, solid in every sense', basedOn: { what: 'Claude, and on Clawd, the mascot of Claude Code', owner: 'Anthropic' }, feet: { x: 36 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 7, back: 23, w: 34, h: 28, over: 8, reach: 24 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => (SOLO[id] ? SOLO[id](f) : kit.frame(id, f, o)), intro: kit.introOf, outro: kit.outroOf, hold: id => ANIM[id]?.up, undo: true, stands: id => ANIM[id]?.at && (36 - ANIM[id].at[0]) * kit.SIZE, fps: id => ANIM[id]?.fps || RATE,
-  gaze: { speed: 5, patience: 14, turns: false }, // how it looks at the pointer, see player/gaze.js
+  gaze: { speed: 5, patience: 14 }, // how it looks at the pointer, see player/gaze.js
   peeks: 0, // how far its feet stay behind the edge of the page when it looks round the corner, in body widths
   states: {
     idle: ['idle', 'idle', 'sway', 'roof', 'stare'], quiet: ['quiet', 'roof'], bedtime: ['off'], peek: ['peek'], over: ['over'], moment: ['jump', 'click', 'bits', 'dent', 'tall', 'measure', 'groove', 'pebble', 'yawn', 'sneeze', 'ball', 'yoyo'],
@@ -55,6 +55,7 @@ Object.assign(own, {
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -1], hook: [0, 2], up: true, whole: kit.whole, cell: kit.cell }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [5, 11], swim: { id: 'walk', sinks: true, after: 'melt', say: 'I do not float.' },
   watches: { notice: ['tall', '!'], warn: ['wave', '$!'], ouch: ['dent'], blame: ['click', 'Again?'], gotcha: ['stomp', 'Aha!'], laugh: ['ruffle'] }, // what it does while others are on stage
+  onlooker: { wakes: 0.9, nosy: 0.3, shy: 0.1, own: ['measure', 'bits', 'pebble', 'click'] }, // while others are on stage: he has work to do
   crowd: { claw: 'scared', anvil: 'scared', jenga: 'laugh', shuffle: 'dance', rave: 'dance', golem: 'scared', rubik: 'laugh', dominos: 'laugh', right: 'laugh', tungsten: 'scared', bridge: 'laugh' }, // how the others take his easter eggs
   shake: { bits: o => kit.clayOf(o), after: 'stare' },
   slots: LOOKS, slotNames: { neck: 'Face and front' },

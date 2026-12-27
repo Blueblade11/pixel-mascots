@@ -136,6 +136,12 @@ export class Animator {
     this.pic = this.from = null;
     this.mix = 1;
   }
+  /* goes on at another speed from where it is, without a jump */
+  pace(rate, now = performance.now()) {
+    if (rate === this.rate || !this.id) return;
+    this.t0 = now - ((now - this.t0) * this.rate) / rate;
+    this.rate = rate;
+  }
   settle(ok) {
     const d = this.done;
     this.done = null;

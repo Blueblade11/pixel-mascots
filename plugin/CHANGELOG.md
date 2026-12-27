@@ -32,6 +32,7 @@
 - Gus keeps his nest. He sits in it for a good while, and only takes it apart when he has something else to do, from inside or standing next to it. Pick him up and the nest stays where it is: he climbs back in later, or somebody else does.
 - New scene: somebody sits in Gus's nest. He gets nervous, asks nicely, and then fetches what is needed: a broom, a megaphone, or the knife everybody has heard about. Bruno and Brick are too heavy for all that, so he has to think of something else. It is under **Everybody** too, as **Take over a nest**.
 - Fixed: building the nest looked like a film running back and forth. He lays it twig by twig now, and sweeps up when he packs it away.
+- They follow your pointer with their head or their eyes only. When it was behind them, the whole mascot used to swap to the other side a moment later; now it stays the way it stands.
 - They take less of your processor, above all while they stand about: a picture that was drawn once is shown again instead of drawn anew, and while nobody moves they rest between two pictures. They look and move as before.
 - Gus's book, laptop, scroll, tome and horn are always whole. Now and then he carried a thin slice of one, or one lay on the floor.
 - Accessories and costumes that looked flat or unfinished are drawn anew. The first are Nook's love lock, firework stand, horseshoe and swallows, Brick's medal and blazer, the scarves of Brick, Nimbo and Rollo, Nimbo's candy floss and propeller hat, Moby's swimming ring and balloons, Gus's cap and bell, Bruno's cow bell and cape of leaves, and Salty's bow.
@@ -43,6 +44,9 @@
 - Salty holds the blade of the hooded knight by its handle, and the carrot of his snowman points where he looks. The overgrown stone, the disco ball, the strawberry goose and the bee are tidier.
 - Five new things for Salty's neck: a neckerchief, a jester collar, a golden bell, a flower garland and a potion on a cord.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
+- When something happens, they no longer all run out of the way at once and stare. Everybody notices in their own time and looks first. Only who is in the way makes room. Gus comes as close as he can, Nook does the housework in between, Bruno has a scratch, Rollo's eyes are there at once and the rest of him isn't so sure. Some exchange a look, some have seen enough and go on with their day.
+- Softer moves: they get going and slow down when they walk, with their legs in time, and turning round takes a moment.
+- Nobody steps aside for somebody who only comes past, only to step back again a moment later. And when Gus has put down a shoe, a book or a bucket, he stays down with it instead of coming up first.
 - Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
 - More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
 

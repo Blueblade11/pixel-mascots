@@ -79,9 +79,9 @@ PIXEL_MASCOTS.pip = {
 
 ### Looking at the pointer
 
-While it has nothing to do, a mascot looks at the pointer when that comes near. `player/gaze.js` works out where to and how much; the drawing gets `gaze: { k, x, y, qk, qx, qy }`: `k` from 0 to 1 is how much of it is looking, `x` and `y` from -1 to 1 are where to, and the ones with a `q` are the same but quicker, for a part that sees everything first (Bruno's bird). Move whatever shows it best: the eyes when they are large, else the neck, the head or the whole body. Do it in the pose, so that hats and costumes move along.
+While it has nothing to do, a mascot looks at the pointer when that comes near. `player/gaze.js` works out where to and how much; the drawing gets `gaze: { k, x, y, qk, qx, qy }`: `k` from 0 to 1 is how much of it is looking, `x` and `y` from -1 to 1 are where to, and the ones with a `q` are the same but quicker, for a part that sees everything first (Bruno's bird). Move whatever shows it best: the eyes when they are large, else the neck, the head or the whole body. Do it in the pose, so that hats and costumes move along. The body keeps the direction it has, so `x` of 1 means looking right back over its shoulder, for as long as the pointer stays there: look at that one with every hat and costume.
 
-`gaze` in the pack is its temper: `speed` (5), `patience` (seconds until it has seen enough, 14), `turns` (whether it turns round to what is behind it, true). `eyes: true` is for eyes that follow all the time, like Rollo's, and `gaze: false` is for one that doesn't care.
+`gaze` in the pack is its temper: `speed` (5) and `patience` (seconds until it has seen enough, 14). `eyes: true` is for eyes that follow all the time, like Rollo's, and `gaze: false` is for one that doesn't care.
 
 ### `states`
 
@@ -140,6 +140,7 @@ A mascot that can hang from the top has `hang: { feet, up, walk, states }` as we
 - `swim` (optional): for when the page is under water. `{ id, deep }` is the animation it swims in and how many drawn pixels of it stay under the surface; `{ sinks: true, after }` stays at the bottom and does `after` when it is dry. `say` is what it says. Without it, it swims in its walk
 - `crowd` (optional): how the others take its secrets when they stand near, `{ flood: 'scared', cub: 'laugh' }`, or `'dance'`. Without it they just watch
 - `watches` (optional): what it does by itself while others are on stage, `{ notice, warn, ouch, blame, gotcha, laugh }`, each `[animation, words]`. The words may be left out, and a `$` in them becomes the name of whoever it is about. A scene asks for them with `s.react('ouch')`; what a pack leaves out is a plain look for everybody
+- `onlooker` (optional): what it is like while a scene goes on that it has no part in, `{ wakes, nosy, shy, own }`. `wakes` is about how many seconds it takes to notice (0.7), `nosy` from 0 to 1 how much it wants to see (0.55): a nosy one comes closer and stays, one that isn't looks up now and then. `shy` is how easily it is frightened and backs off (0.4). `own` lists small animations it goes on with meanwhile, without their sound. See `player/crowd.js`
 - `rider` (optional): `{ id, without }`, somebody small who lives on it and can fly off: its item, and the option of the drawing that leaves it out
 - `spell` (optional): `{ play, f, at, side }`, how it does magic on somebody's snack in the scene `spell`: the animation, the frame in which the magic leaves, the art pixel it leaves from, and the side it can only turn to
 - `brings` (optional): `{ hat: hand }`, what it holds with a hat when nothing else is picked for the hand. It keeps that when somebody takes the hat
