@@ -54,6 +54,8 @@ PIXEL_MASCOTS.pip = {
   fps: id => number,
   // intro and outro: getting a prop out and putting it away again
   // undo (optional): true when the intro looks right backwards. Whoever is interrupted while still getting it out puts it back that way
+  // hold (optional): id => [from, to, thrown] or nothing: from which to which frame of the part that repeats the thing is in his hand.
+  //   Until `from` he is still taking it out, from `to` on he puts it away. After `thrown` it is in the air and has to land first
 
   states,
   moves,
@@ -71,7 +73,7 @@ PIXEL_MASCOTS.pip = {
 };
 ```
 
-`draw` gets `cycles`, `dir`, `lx` and `ly` (where to look, -1 to 1, only for a pack with `gaze: { eyes: true }`), `gaze` (looking at the pointer, see below), `item` (what it holds), `from` and `mix` (the last drawing and how far to have moved on from it, for smooth changes), `flip` (true while the player shows the drawing mirrored, so mirror letters and they can be read), and whatever `dress` returned.
+`draw` gets `cycles`, `dir`, `lx` and `ly` (where to look, -1 to 1, only for a pack with `gaze: { eyes: true }`), `gaze` (looking at the pointer, see below), `item` (what it holds), `lying` (that thing is on the ground in front of him: the first frame after the `intro` shows it there, and he picks it up), `from` and `mix` (the last drawing and how far to have moved on from it, for smooth changes), `flip` (true while the player shows the drawing mirrored, so mirror letters and they can be read), and whatever `dress` returned.
 
 ### Looking at the pointer
 
@@ -124,7 +126,7 @@ A mascot that can hang from the top has `hang: { feet, up, walk, states }` as we
 - `pranks` (optional): what it starts with the others by itself and how much it likes to, such as `{ chase: 4, wake: 3 }`. The scenes are in `player/pranks.js`: `chase`, `wake` (somebody who sleeps), `fish` (takes somebody's catch), `lullaby`, `tower`, `campfire`, and in `player/plays.js`: `fountain`, `bath`, `ride`, `hat`, `tongue`, `story`. Hide and seek, football, the photo and other scenes in there need nothing: everybody can start them. The pesky ones are in `player/pesky.js`: `block` (needs a state `block`), `unplug` (needs a state `snip`, on somebody with `charges`), `soak` (needs a state `pour`), `shock`; `behind` and `shove` are for everybody. The ones that are meant well are in `player/mischief.js`: `peck` and `nest` (need `rider`), `spell` (needs `spell`), `setfree` (likes the food `fish`), `morning`, `hatjet`
 - `fishes` (optional): `{ first: [animations], item, at }` for one that goes fishing and can lose its catch: what plays until it has it, what it is, and how far in front of it that hangs. Needs the states `catch` and `robbed`
 - `recalls` (optional, needs `moves.fly`): `{ odds, lines }`. When you throw it, it sometimes remembers in mid-air that it can fly: how often, 0 to 1, and what it says then
-- `pane` (optional, needs `moves.fly`): `{ odds, hit, slide, after, lines }`. Now and then it flies into the side of the window: how often instead of a walk, 0 to 1, the drawing that hits the glass (its foremost pixel is kept on the glass), the frame from which it slides down, what it plays on the ground afterwards, and what it says with the last of those
+- `pane` (optional, needs `moves.fly`): `{ odds, hit, slide, round, off, hop, after, lines }`. Now and then it flies into the side of the window: how often instead of a walk, 0 to 1, the drawing that hits the glass (its foremost pixel is kept on the glass), the frame from which it slides down, the frame from which that goes round until it is at the bottom, how it gets off the wall there, `[from, to]` for the frames of that in which it hops clear of the wall, what it plays afterwards, and what it says with the last of those
 - `cheats: true` (optional): it is tempted to cheat in races and football three times as often as the others, see `player/referee.js`
 - `plugs` (optional): an animation in which the ball gets stuck when it keeps goal: `{ id, x, y, hits, out }`, where the ball sits (in drawn pixels in front of its feet and above them) and the frames in which it goes in and comes out
 - `glide` (optional, needs the state `slip`): `[from, to]`, the frames of `slip` in which it lies there. When you throw it onto ice at an angle it slides along like that, and then gets up
@@ -168,6 +170,7 @@ PIXEL_MASCOTS.gus.sounds = {
 ```
 
 - `cues`: frames count from where the animation itself begins, without taking a prop out, so they are the ones in `art.js`. One that goes round and round is only heard the first time
+- `bag`: `{ first: { 5: 'rustle' }, last: { 8: 'rustle' } }`, what taking a thing out and putting it away sounds like, for every animation with an `intro` or `outro` of 12 frames or more. `first` counts from the start, `last` back from the end. `ends: { read: { first: { 40: 'page' } } }` is for one that differs, and `first: {}` there is silence
 - `make`: `k.chip(start, seconds, pitch, { w, duty, arp, vib, env, g })` is one voice. `w` is `'pulse'`, `'noise'`, `'metal'`, `k.TRI`, or a wave of your own from `k.table(fn)` or `k.throat(pitch, form)`. A pitch or `env` can be a line, `[[0, 300], [1, 500]]`. `k.tune(start, [[note, frames], ...])` plays a melody, and `k.mix(parts, { loud, echo })` puts it all together, as loud as everybody else
 - About 60 sounds are there for everybody, from `coin` and `thump` to `camera` and `thunder` (`SHARED` in `player/sound.js`)
 - Tunes for easter eggs are in `player/tunes.js`, all of them our own: no known melodies, not even a few notes. A tune stops when its animation ends
