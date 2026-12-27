@@ -14,6 +14,7 @@ const asleep = p =>
   !p.shake &&
   !p.side &&
   !p.leaving &&
+  !p.turning &&
   !(p.heed && !p.heed.steady) &&
   !(p.part && p.part.open) &&
   p.busy !== 'group' &&

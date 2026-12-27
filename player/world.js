@@ -248,7 +248,7 @@ export class World {
   /* How fast the fastest of them is on the screen, in pixels a second. A stroll doesn't count, however quick somebody's is */
   get pace() {
     const l = [...this.pets, ...this.parting].filter(p => p.air || p.player.id !== p.pack.moves.walk.id);
-    return Math.max(0, ...l.map(p => p.pace || 0)) * density();
+    return Math.max(0, ...l.map(p => p.going || 0)) * density();
   }
   /* asked every time, so a switch on the page works right away */
   get still() {
