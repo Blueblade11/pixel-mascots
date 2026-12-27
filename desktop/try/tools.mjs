@@ -160,8 +160,8 @@ try {
   check(
     'nothing of what was said is kept',
     !fs
-      .readdirSync(path.join(data, 'mascots'))
-      .some(f => /plum jam|Grüße|tax-tool/.test(fs.readFileSync(path.join(data, 'mascots', f), 'utf8'))),
+      .readdirSync(path.join(data, 'mascots'), { recursive: true, withFileTypes: true })
+      .some(f => f.isFile() && /plum jam|Grüße|tax-tool/.test(fs.readFileSync(path.join(f.parentPath, f.name), 'utf8'))),
   );
 
   /* after a restart it still listens where the lines lead */
