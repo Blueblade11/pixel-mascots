@@ -339,6 +339,7 @@
     "snailLeft": "Le prochain baluchon est à {n} minutes actives d’ici.",
     "snailReady": "Un baluchon attend d’être ouvert.",
     "snailDone": "C’est tout pour aujourd’hui. L’escargot repart demain.",
+    "snailNext": "Le baluchon {next} contient quelque chose qui ne s’achète pas. Tu en as eu {had} jusqu’ici.",
     "snailOdds": "Toujours de {a} à {b} friandises. En plus : pièces {coins} %, commun {common} %, peu commun {uncommon} %, rare {rare} %, épique {epic} %, légendaire {legendary} %. Rien n’arrive en double, et au moins un baluchon sur {sure} contient quelque chose à garder.",
     "hunger": "Avoir un petit creux de temps en temps",
     "earn": "Gagner des friandises",
@@ -1596,6 +1597,13 @@
     "A parcel for you. Very good corners.": "Un colis pour toi. De très beaux coins.",
     "Air mail for you.": "Du courrier par avion pour toi.",
     "It did not fit through my door. So it must be yours.": "Il ne passait pas par ma porte. Il est donc à toi.",
-    "A parcel for you!": "Un colis pour toi !"
+    "A parcel for you!": "Un colis pour toi !",
+    "Fortune cookie": "Biscuit chinois",
+    "Paper hat": "Chapeau en papier",
+    "Palette cookie": "Biscuit palette",
+    "Paper clip": "Trombone",
+    "Beret": "Béret",
+    "Memory stick": "Barrette de RAM",
+    "Little fan": "Petit ventilateur"
   }
 }
