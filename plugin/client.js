@@ -2369,68 +2369,68 @@ t=1-sit,go=bodyOf(P);return[62-14*t-4*bow+5*brake+hx-go.long*.5,36-2*t+20*bow+5*
 look:look2=side,wag=0,wing:up=0,nod=0,tongue="",eyes="look",lx:lx2=0,ly=0,hold:hold2,gait,lift=0}=P,s=new Sheet(W2,H3),t=1-sit,go=bodyOf(P),base=([x,y])=>[MIDDLE+(x+LEFT-MIDDLE)*side,
 y+TOP2],high=p=>[p[0],p[1]-lift,...p.slice(2)],[nx,ny]=neckOf(P);s.to=base;let lerp2=(a2,b)=>a2+(b-a2)*t,chest=[lerp2(74,69)-2*bow+3*brake-go.long*.6,lerp2(63,57)+13*bow+5*low+brake-
 lift-go.chest],hip=[lerp2(87,100)-3*brake+go.long*.6,lerp2(71,57)-4*bow+5*low+8*brake-lift-go.hip],at3=[chest[0]-74,chest[1]-63],spread=(up>=0?mix3(FOLDED,RAISED,up):mix3(FOLDED,LOWERED,
--up)).map(([x,y])=>[x+at3[0]+7*t,y+at3[1]-1*t]);wing(s,spread.map(([x,y],i)=>[x+(i?6:3),y-(i?6:3)]),FAR);let sway=9*wag,root=[hip[0]+3,hip[1]+lerp2(5,0)],tail=[[...root,6.4],[root[0]+
-lerp2(14,13),root[1]+lerp2(1,-3)-5*bow,5],[root[0]+lerp2(26,25)+sway*.3,root[1]+lerp2(-3,-8)-9*bow-Math.abs(sway)*.1,3.9],[root[0]+lerp2(30,34)+sway,root[1]+lerp2(-13,-15)-12*bow+Math.
-abs(sway)*.35,2.9]],along3=smooth(tail,!1,10);for(let k of[8,14,20,26]){let q=along3[k],n=along3[k+1],a2=Math.atan2(n[1]-q[1],n[0]-q[0])-Math.PI/2;s.spike(q[0]+Math.cos(a2)*q[2],q[1]+
-Math.sin(a2)*q[2],a2,5,6)}let[ex,ey]=tail[3],[px,py]=tail[2],turn2=Math.atan2(ey-py,ex-px)+Math.PI/2-.25,c=1.15*Math.cos(turn2),z=1.15*Math.sin(turn2);s.part(s.poly([[-2,3],[-6,1],
-[-4,-5],[0,-12],[5,-5],[6,1],[2,3]].map(([u,v])=>[ex+u*c-v*z,ey-1+u*z+v*c])),FIN),s.part(s.tube(tail),SKIN,{deep:2});let leg=(front2,far)=>{let[dx,dy,heel]=fly2?[front2?-3*fly2:6*fly2,
-(front2?7:5)*fly2+(far?2:0),.7*fly2]:footOf(P,front2,far),steps3=front2||gait?0:5*hill(part(far?t*1.6:t*1.6-.6)),[bx,by]=front2?[chest[0]-(far?1:6),chest[1]+1]:hip,fx2=(front2?lerp2(
-far?71:61,far?72:62)-17*bow-9*brake:lerp2(far?90:83,far?104:96)-9*brake)+dx,fy=79-dy-steps3-(fly2?lift:0),bone=front2?lerp2(8.5,10.8):12.6,d=Math.hypot(fx2-bx,fy-by)||1,out=Math.sqrt(
-Math.max(front2?2:9,bone*bone-d*d/4))*(front2?1:.9),elbow=front2?part(bow*1.6-.4):0,kx=(bx+fx2)/2+(front2?-1:1)*(fy-by)*out/d,ky=(by+fy)/2+(front2?1:-1)*(fx2-bx)*out/d,knee=[kx+(bx-
-1-kx)*elbow,ky+(78-ky)*elbow],thick=far?[5,4.4,3.9]:front2?[6,4.8,4.1]:[7,5,4.2],m=s.tube([[bx,by+(far?2:0),thick[0]],[...knee,thick[1]],[fx2,fy,thick[2]]]);return s.part(m,SKIN,{deep:far?
-2:1}),far&&s.swap(m,[SKIN[1],SKIN[2]],SKIN[0]),s.foot(fx2-2,fy+3,far?6.4:7,5.2,heel),far||s.join(fx2,fy-2,2.2),[bx,by]};for(let[x,y,a2]of[[nx+9,ny+2,-.35],[(nx+chest[0])/2+9,(ny+chest[1])/
-2-2,-.5],[chest[0]+6,chest[1]-lerp2(11,11),lerp2(-.8,-1.3)],[(chest[0]+hip[0])/2+6,(chest[1]+hip[1])/2-lerp2(8,10)-go.arch,lerp2(-.6,-1.5)]])s.spike(x,y,a2,7,8);leg(!0,!0),sit<.6&&
-leg(!1,!0);let trunk=s.tube([[chest[0]+1,chest[1]+1,lerp2(12.5,12)],[chest[0]*.55+nx*.45,chest[1]*.6+ny*.4,10],[nx,ny+6,8.4],[nx,ny-6,9]]);sit>.6?s.blob([[61,60],[74,51],[88,59],[96,
-75],[91,82],[66,82],[59,72]].map(high),trunk):s.tube([[...chest,12.4],[(chest[0]+hip[0])/2,(chest[1]+hip[1])/2+1-go.arch,11],[...hip,10.5]],trunk),s.part(trunk,SKIN,{deep:2});let soft2=s.
-shape(),front=sit>.6?[[nx-10,ny],[nx-4,ny+4],[(nx+chest[0])/2-6,(ny+chest[1])/2+1],...[[66,61],[67,72],[64,82],[54,80],[49,62]].map(high)]:[[nx-10,ny],[nx-3,ny+5],[chest[0]-4,chest[1]-
-2],[chest[0]+8,chest[1]+7],[hip[0]-2,hip[1]+6],[hip[0]-4,hip[1]+14],[chest[0],chest[1]+16],[chest[0]-16,chest[1]+4]];s.blob(front,soft2);for(let y=soft2.y0;y<=soft2.y1;y++)for(let x=soft2.
-x0;x<=soft2.x1;x++){let i=y*W2+x;!soft2.on[i]||!trunk.on[i]||(s.px[i]=y%5===3?BELLY[0]:trunk.on[i-1]?BELLY[1]:BELLY[2])}if(s.swap(s.oval(nx-2,ny+6,12,4.6),[SKIN[1],SKIN[2]],SKIN[0]),
-s.swap(s.oval(nx-2,ny+6,12,4.6),[BELLY[1],BELLY[2]],BELLY[0]),sit>.6)s.part(s.oval(87,72-lift,9.6,9.8,.2),SKIN,{deep:2}),s.join(85,63-lift,2.6),s.join(91,64-lift,2.4),s.foot(81,82,
-8.8,6),s.join(86,78,2.6);else{let[bx,by]=leg(!1,!1);s.join(bx,by,7)}{let[bx,by]=leg(!0,!1);s.join(bx+2,by-4,5),s.join(bx+3,by,3.6)}for(let[x,y]of[[4,-5],[10,5],[5,1]])for(let[i,j]of[
-[0,0],[1,1],[2,0]])s.box(chest[0]+x+i,chest[1]+y+j,1,1,SKIN[0]);wing(s,spread,FIN,SKIN),s.join(spread[0][0]-1,spread[0][1]+2,3.4);let cn=Math.cos(nod),sn=Math.sin(nod);s.to=([x,y])=>{
-let u=x-62,v=y-36,[x0,y0]=base([nx,ny]);return[x0+(u*cn-v*sn)*look2,y0+u*sn+v*cn]},s.part(s.tube([[56,12,3],[57,4,2.4],[63,-2,1.8],[69,-3,1]]),HORN),s.part(s.tube([[66,14,3.4],[71,
-6,2.8],[79,1,2],[86,2,1.1]]),HORN);for(let p of[[[68,8],[73,11]],[[74,3],[77,7]]])s.line(p,HORN[0],HORN);s.part(s.blob([[66,31],[46,32],[29,33],[24,37],[28,42],[42,44],[58,43],[69,
-36]]),BELLY),s.part(s.poly([[28,31],[60,31],[58,37],[45,40],[31,39]]),MOUTH,{flat:!0});let licks={out:[[38,37,3.4],[35,44,3.8],[35+3*(P.flap||0),53,4.2],[36+5*(P.flap||0),59,4.2]],
-side:[[38,37,3.4],[46,43,3.8],[55,46+3*(P.flap||0),4.1],[64,47+7*(P.flap||0),4]],lick:[[38,37,3.4],[26,41,4],[13,40-8*(P.flap||0),4.4],[4,36-22*(P.flap||0),4.6]]}[tongue];licks&&(s.
-part(s.tube(licks),TONGUE),s.curve([[licks[0][0]-1,licks[0][1]+2],...licks.slice(1).map(q=>q.slice(0,2))],TONGUE[0],TONGUE));let skull=s.blob([[70,19],[72,30],[64,37],[48,35],[32,36],
-[18,34],[14,28],[20,23],[33,23],[42,17],[53,12],[64,13]]);s.part(s.oval(62,28,9.6,8.6,0,skull),SKIN,{deep:2}),s.curve([[33,24],[25,24],[21,25]],SKIN[2],SKIN),s.curve([[52,35],[58,34],
-[62,31]],INK8),s.part(s.blob([[13,27],[15,21],[21,19],[27,22],[27,27],[20,30]]),NOSE),s.box(18,22,3,1,"#efe6ff"),s.box(17,26,2,1,"#15102a");let teeth=(l,y)=>l.forEach(([x,n])=>s.part(
-s.poly([[x,y],[x+3,y],[x+1.5,y+n]]),TOOTH,{flat:!0}));hold2?(hold2==="log"?logOn(s,34,40):lanceOn(s,HELD[0],HELD[1],Math.PI),teeth([[25,3.4],[31,3.4]],34.6)):teeth([[25,3.4],[30,4.4],
-[44,4.4],[50,3.4]],34.6),s.box(56,30,5,2,"#ff9dbb");let e2=P.ear||0;s.part(s.blob([[67,16],[76,14-e2],[86,18-4*e2],[82,24-2*e2],[87,31-5*e2],[80,33-3*e2],[80+2*e2,41-6*e2],[72,35],
-[66,25]]),FIN);for(let p of[[[70,21],[83,19-4*e2]],[[71,24],[84,30-5*e2]],[[71,27],[78+2*e2,38-6*e2]]])s.line(p,FIN[0],FIN);let pair3=[[43,15.5,6.4],[55,13.5,7]];if(eyes==="happy"||
-eyes==="shut"){for(let[x,y,r2]of pair3)s.part(s.oval(x,y+1.5,r2,r2*.95),SKIN);s.swap(s.poly([[34,18],[66,16],[66,25],[34,25]]),[INK8],SKIN[1]);let k=eyes==="happy"?1:-.6;for(let[x,
-y]of[[43,16],[55.5,14.5]])for(let o of[0,1])s.curve([[x-4,y+2*k+o],[x-1.6,y-2*k+o],[x+1.6,y-2*k+o],[x+4,y+2*k+o]],INK8)}else pair3.forEach(([x,y,r2],i)=>{s.part(s.oval(x,y,r2,r2*1.05),
-EYE2);let n=eyes==="wide"?2:3,[a2,b]=P.lx===void 0?[[-2.4,-1.4],[2.2,2.2]][i]:[lx2*(r2-3),ly*(r2-3)],[u,v]=s.to([x,y]);for(let j=0;j<n;j++)for(let q=0;q<n;q++)s.dot(Math.round(u+a2-
-n/2)+q,Math.round(v+b-n/2)+j,INK8);n>2&&s.dot(u+a2-n/2,v+b-n/2,WHITE)});return{w:W2,h:H3,px:s.px}}var round2=(v,n)=>Math.round(v*n)/n,Lance=class{constructor(s,of){Object.assign(this,
-{s,x:0,y:0,a:0,dir:1,prop:s.prop(lance(0),0,0,"",{of})}),this.hide()}hide(){this.prop.el.style.visibility="hidden"}show(x=this.x,y=this.y,a2=this.a){Object.assign(this,{x,y,a:a2});
-let e2=this.prop.el,{u,ground}=this.s,p=lance(a2),half=p.w*u/2,m=x+this.dir*Math.cos(a2)*9*u,[l,r2]=[Math.max(0,ground.x0-m+half),Math.max(0,m+half-ground.x1)];paint(e2,p.w,p.h,p.px),
-e2.style.visibility="",e2.style.transformOrigin="50% 50%",e2.style.transform=`translate(${crisp(m-half)}px,${crisp(y-Math.sin(a2)*9*u-half)}px) scaleX(${-this.dir})`,e2.style.clipPath=
-`inset(0 ${this.dir<0?r2:l}px 0 ${this.dir<0?l:r2}px)`}fly(x,y,ms,{high=30,a:a2=this.a}={}){let[x0,y0,a0]=[this.x,this.y,this.a];return this.s.carry(ms,t=>this.show(lerp(x0,x,t),lerp(
-y0,y,t)-high*this.s.u*hill(t),lerp(a0,a2,t)))}},Dragon=class{joy=0;pants=!1;eyes="look";eye=null;hold="";tongue="";going=null;side=1;gaze=1;constructor(s,x,dir,of){let first=draw2(
-this.P={sit:0,bow:0,low:0,brake:0,fly:0,hx:0,hy:0,nod:0,wing:0,ear:0});Object.assign(this,{s,x,dir,y:s.ground.y,prop:s.prop(first,x,s.ground.y,"",{of}),kept:new Map,mind:Math.random()*
-9}),this.show(),s.tick(()=>!this.gone&&(this.show(),!0))}from(P,x,y){let[nx,ny]=neckOf(P),[c,z]=[Math.cos(P.nod||0),Math.sin(P.nod||0)],[u,v]=[x-62,y-36];return[LEFT+nx+u*c-v*z-MIDDLE,
-TOP2+ny+u*z+v*c-FLOOR]}head(x,y,P={...this.P,...this.going}){let{u}=this.s,[a2,b]=this.from(P,x,y);return[this.x-this.dir*a2*u,this.y+b*u]}stand(P,x,y,at3,dir){return at3+dir*this.
-from({...this.P,...P},x,y)[0]*this.s.u}get mouth(){return this.head(29,38)}get top(){let it=this;return{get x(){return it.head(46,0)[0]},get y(){return it.head(46,2)[1]}}}show(){let t=now()/
-1e3+this.mind,{P,s}=this,{u,ground}=s,q={sit:round2(P.sit,5),bow:round2(P.bow,5),nod:round2(P.nod,20),wing:round2(P.wing+(this.flaps?this.flaps*Math.sin(t*15):0),6),ear:round2(P.ear,
-4),low:round2(P.low,4),brake:round2(P.brake,4),fly:round2(P.fly,3),turn:round2(this.side,8),look:round2(this.gaze,8),hx:Math.round(P.hx),hy:Math.round(P.hy+(this.pants?Math.sin(t*16)>
-0:Math.sin(t*2.2)>.3)),wag:round2(this.joy*Math.sin(t*(9+6*this.joy)),4),lift:0,eyes:this.eyes==="look"&&t%3.7<.13?"shut":this.eyes,hold:this.hold,tongue:this.hold?"":this.tongue||
-(this.pants?"out":"")};if(this.going){let{gait,step:step3,amp}=this.going;Object.assign(q,{gait,step:round2(frac(step3),gait==="gallop"?14:16)%1,amp:round2(amp,4)}),gait==="gallop"&&
-(q.ear=round2(Math.max(q.ear,.4+.5*hill(frac(step3))),4),!this.hold&&amp>.5&&(q.tongue="side"))}if(q.tongue&&(q.flap=q.tongue==="lick"?round2(this.lap??0,6):round2(Math.sin(t*(q.tongue===
-"side"?17:8)),2)),this.eye){let[hx,hy]=this.head(49,15),a3=Math.atan2(this.eye.y-hy,(this.eye.x-hx)*-this.dir);q.lx=round2(Math.cos(a3),3),q.ly=round2(Math.sin(a3),3)}let key=JSON.
-stringify(q),e2=this.prop.el;if(key!==this.last){let p=this.kept.get(this.last=key);p||this.kept.set(key,p=draw2(q)),paint(e2,W2,H3,p.px)}let a2=this.x-this.dir*(this.dir>0?W2-MIDDLE:
-MIDDLE)*u*this.dir,l=Math.max(0,ground.x0-a2),r2=Math.max(0,a2+W2*u-ground.x1);e2.style.transformOrigin="50% 50%",e2.style.transform=`translate(${crisp(a2)}px,${crisp(this.y-FLOOR*
-u)}px) scaleX(${-this.dir})`,e2.style.clipPath=`inset(0 ${this.dir<0?r2:l}px 0 ${this.dir<0?l:r2}px)`}to(o,ms=260){let from={...this.P};return this.s.carry(ms,t=>{for(let k in o)this.
-P[k]=lerp(from[k],o[k],ease(t))})}async go(x,{gait="walk",rounds={walk:1.5,trot:2.1,gallop:2.7}[gait],back:back2=!1,heavy:heavy3=!1,stop=!0}={}){let{s}=this,{u}=s,x0=this.x,dir=x<x0?
--1:1,far=Math.abs(x-x0)/u/roundOf(gait);if(far<.02)return;!back2&&dir!==this.dir&&await this.turn(dir);let on2=dir===this.dir?1:-1,grow=.5,ends=stop?2:1,big=Math.min(1,far/(grow*ends/
-2)),all2=far/big+grow*ends/2,amp=r2=>big*Math.min(1,r2/grow,stop?(all2-r2)/grow:1),come2=r2=>big*(r2<grow?r2*r2/2/grow:!stop||r2<all2-grow?r2-grow/2:all2-grow-(all2-r2)**2/2/grow),
-first=gait==="gallop"?.52-all2:.1,beat=Math.floor(first+.5);await s.carry(all2/rounds*1e3,t=>{let r2=t*all2;this.x=x0+dir*come2(r2)*roundOf(gait)*u,this.going={gait,step:first+on2*
-r2,amp:Math.max(0,amp(r2))},gait==="gallop"&&Math.floor(first+r2+.5)>beat&&(beat++,s.sound("gallop",{loud:heavy3?.7:.45,x:this.x}),this.dust(2))}),this.x=x,stop&&(this.going=null)}async turn(dir=-this.
-dir,ms=340){if(dir===this.dir)return;let was=this.dir,least=(v,n)=>Math.abs(v)<n?v<0?-n:n:v;await this.s.carry(ms,t=>{let body=lerp(was,dir,ease(part(t*1.3-.3))),head=lerp(was,dir,
-ease(part(t*1.5)));this.dir=body*dir>0?dir:was,this.side=Math.max(.45,Math.abs(body)),this.gaze=least(head,.5)*this.dir,this.going={gait:"walk",step:t*.75,amp:.4*hill(t)}}),Object.
-assign(this,{dir,side:1,gaze:1,going:null})}async up(ms=240){let{P}=this;(P.sit||P.bow||P.hx||P.hy||P.nod||P.wing||P.low||P.brake)&&await this.to({sit:0,bow:0,low:0,brake:0,hx:0,hy:0,
-nod:0,wing:0},P.sit?ms*1.3:ms)}async run(x,{rounds=2.7,slide=0,heavy:heavy3=!1,eye=null}={}){let{s}=this,{u}=s,dir=x<this.x?-1:1;if(await this.up(180),this.eye=eye,await this.go(x-
-dir*slide*u,{gait:"gallop",rounds,heavy:heavy3,stop:!slide}),!slide)return;s.sound("scrape",{loud:.5,x});let from=this.x,last=this.going,n=0;await s.carry(slide*13,t=>{this.x=lerp(
-from,x,1-(1-t)**2),this.P.brake=part(t*5),this.going=t<.2?{...last,amp:1-t*5}:null,t>n/5&&(n++,this.dust(2))}),this.going=null,await this.to({brake:0},200)}async jump(high=12,ms=340){
+-up)).map(([x,y])=>[x+at3[0]+7*t,y+at3[1]-1*t]);wing(s,spread.map(([x,y],i)=>[x+(i?6:3),y-(i?6:3)]),FAR,[SKIN[0],SKIN[0],SKIN[1]]);let sway=9*wag,root=[hip[0]+3,hip[1]+lerp2(5,0)],
+tail=[[...root,6.4],[root[0]+lerp2(14,13),root[1]+lerp2(1,-3)-5*bow,5],[root[0]+lerp2(26,25)+sway*.3,root[1]+lerp2(-3,-8)-9*bow-Math.abs(sway)*.1,3.9],[root[0]+lerp2(30,34)+sway,root[1]+
+lerp2(-13,-15)-12*bow+Math.abs(sway)*.35,2.9]],along3=smooth(tail,!1,10);for(let k of[8,14,20,26]){let q=along3[k],n=along3[k+1],a2=Math.atan2(n[1]-q[1],n[0]-q[0])-Math.PI/2;s.spike(
+q[0]+Math.cos(a2)*q[2],q[1]+Math.sin(a2)*q[2],a2,5,6)}let[ex,ey]=tail[3],[px,py]=tail[2],turn2=Math.atan2(ey-py,ex-px)+Math.PI/2-.25,c=1.15*Math.cos(turn2),z=1.15*Math.sin(turn2);s.
+part(s.poly([[-2,3],[-6,1],[-4,-5],[0,-12],[5,-5],[6,1],[2,3]].map(([u,v])=>[ex+u*c-v*z,ey-1+u*z+v*c])),FIN),s.part(s.tube(tail),SKIN,{deep:2});let leg=(front2,far)=>{let[dx,dy,heel]=fly2?
+[front2?-3*fly2:6*fly2,(front2?7:5)*fly2+(far?2:0),.7*fly2]:footOf(P,front2,far),steps3=front2||gait?0:5*hill(part(far?t*1.6:t*1.6-.6)),[bx,by]=front2?[chest[0]-(far?1:6),chest[1]+
+1]:hip,fx2=(front2?lerp2(far?71:61,far?72:62)-17*bow-9*brake:lerp2(far?90:83,far?104:96)-9*brake)+dx,fy=79-dy-steps3-(fly2?lift:0),bone=front2?lerp2(8.5,10.8):12.6,d=Math.hypot(fx2-
+bx,fy-by)||1,out=Math.sqrt(Math.max(front2?2:9,bone*bone-d*d/4))*(front2?1:.9),elbow=front2?part(bow*1.6-.4):0,kx=(bx+fx2)/2+(front2?-1:1)*(fy-by)*out/d,ky=(by+fy)/2+(front2?1:-1)*
+(fx2-bx)*out/d,knee=[kx+(bx-1-kx)*elbow,ky+(78-ky)*elbow],thick=far?[5,4.4,3.9]:front2?[6,4.8,4.1]:[7,5,4.2],m=s.tube([[bx,by+(far?2:0),thick[0]],[...knee,thick[1]],[fx2,fy,thick[2]]]);
+return s.part(m,SKIN,{deep:far?2:1}),far&&s.swap(m,[SKIN[1],SKIN[2]],SKIN[0]),s.foot(fx2-2,fy+3,far?6.4:7,5.2,heel),far||s.join(fx2,fy-2,2.2),[bx,by]};for(let[x,y,a2]of[[nx+9,ny+2,
+-.35],[(nx+chest[0])/2+9,(ny+chest[1])/2-2,-.5],[chest[0]+6,chest[1]-lerp2(11,11),lerp2(-.8,-1.3)],[(chest[0]+hip[0])/2+6,(chest[1]+hip[1])/2-lerp2(8,10)-go.arch,lerp2(-.6,-1.5)]])
+s.spike(x,y,a2,7,8);leg(!0,!0),sit<.6&&leg(!1,!0);let trunk=s.tube([[chest[0]+1,chest[1]+1,lerp2(12.5,12)],[chest[0]*.55+nx*.45,chest[1]*.6+ny*.4,10],[nx,ny+6,8.4],[nx,ny-6,9]]);sit>
+.6?s.blob([[61,60],[74,51],[88,59],[96,75],[91,82],[66,82],[59,72]].map(high),trunk):s.tube([[...chest,12.4],[(chest[0]+hip[0])/2,(chest[1]+hip[1])/2+1-go.arch,11],[...hip,10.5]],trunk),
+s.part(trunk,SKIN,{deep:2});let soft2=s.shape(),front=sit>.6?[[nx-10,ny],[nx-4,ny+4],[(nx+chest[0])/2-6,(ny+chest[1])/2+1],...[[66,61],[67,72],[64,82],[54,80],[49,62]].map(high)]:[
+[nx-10,ny],[nx-3,ny+5],[chest[0]-4,chest[1]-2],[chest[0]+8,chest[1]+7],[hip[0]-2,hip[1]+6],[hip[0]-4,hip[1]+14],[chest[0],chest[1]+16],[chest[0]-16,chest[1]+4]];s.blob(front,soft2);
+for(let y=soft2.y0;y<=soft2.y1;y++)for(let x=soft2.x0;x<=soft2.x1;x++){let i=y*W2+x;!soft2.on[i]||!trunk.on[i]||(s.px[i]=y%5===3?BELLY[0]:trunk.on[i-1]?BELLY[1]:BELLY[2])}if(s.swap(
+s.oval(nx-2,ny+6,12,4.6),[SKIN[1],SKIN[2]],SKIN[0]),s.swap(s.oval(nx-2,ny+6,12,4.6),[BELLY[1],BELLY[2]],BELLY[0]),sit>.6)s.part(s.oval(87,72-lift,9.6,9.8,.2),SKIN,{deep:2}),s.join(
+85,63-lift,2.6),s.join(91,64-lift,2.4),s.foot(81,82,8.8,6),s.join(86,78,2.6);else{let[bx,by]=leg(!1,!1);s.join(bx,by,7)}{let[bx,by]=leg(!0,!1);s.join(bx+2,by-4,5),s.join(bx+3,by,3.6)}
+for(let[x,y]of[[4,-5],[10,5],[5,1]])for(let[i,j]of[[0,0],[1,1],[2,0]])s.box(chest[0]+x+i,chest[1]+y+j,1,1,SKIN[0]);wing(s,spread,FIN,SKIN),s.join(spread[0][0]-1,spread[0][1]+2,3.4);
+let cn=Math.cos(nod),sn=Math.sin(nod);s.to=([x,y])=>{let u=x-62,v=y-36,[x0,y0]=base([nx,ny]);return[x0+(u*cn-v*sn)*look2,y0+u*sn+v*cn]},s.part(s.tube([[56,12,3],[57,4,2.4],[63,-2,1.8],
+[69,-3,1]]),HORN),s.part(s.tube([[66,14,3.4],[71,6,2.8],[79,1,2],[86,2,1.1]]),HORN);for(let p of[[[68,8],[73,11]],[[74,3],[77,7]]])s.line(p,HORN[0],HORN);s.part(s.blob([[66,31],[46,
+32],[29,33],[24,37],[28,42],[42,44],[58,43],[69,36]]),BELLY),s.part(s.poly([[28,31],[60,31],[58,37],[45,40],[31,39]]),MOUTH,{flat:!0});let licks={out:[[38,37,3.4],[35,44,3.8],[35+3*
+(P.flap||0),53,4.2],[36+5*(P.flap||0),59,4.2]],side:[[38,37,3.4],[46,43,3.8],[55,46+3*(P.flap||0),4.1],[64,47+7*(P.flap||0),4]],lick:[[38,37,3.4],[26,41,4],[13,40-8*(P.flap||0),4.4],
+[4,36-22*(P.flap||0),4.6]]}[tongue];licks&&(s.part(s.tube(licks),TONGUE),s.curve([[licks[0][0]-1,licks[0][1]+2],...licks.slice(1).map(q=>q.slice(0,2))],TONGUE[0],TONGUE));let skull=s.
+blob([[70,19],[72,30],[64,37],[48,35],[32,36],[18,34],[14,28],[20,23],[33,23],[42,17],[53,12],[64,13]]);s.part(s.oval(62,28,9.6,8.6,0,skull),SKIN,{deep:2}),s.curve([[33,24],[25,24],
+[21,25]],SKIN[2],SKIN),s.curve([[52,35],[58,34],[62,31]],INK8),s.part(s.blob([[13,27],[15,21],[21,19],[27,22],[27,27],[20,30]]),NOSE),s.box(18,22,3,1,"#efe6ff"),s.box(17,26,2,1,"#1\
+5102a");let teeth=(l,y)=>l.forEach(([x,n])=>s.part(s.poly([[x,y],[x+3,y],[x+1.5,y+n]]),TOOTH,{flat:!0}));hold2?(hold2==="log"?logOn(s,34,40):lanceOn(s,HELD[0],HELD[1],Math.PI),teeth(
+[[25,3.4],[31,3.4]],34.6)):teeth([[25,3.4],[30,4.4],[44,4.4],[50,3.4]],34.6),s.box(56,30,5,2,"#ff9dbb");let e2=P.ear||0;s.part(s.blob([[67,16],[76,14-e2],[86,18-4*e2],[82,24-2*e2],
+[87,31-5*e2],[80,33-3*e2],[80+2*e2,41-6*e2],[72,35],[66,25]]),FIN);for(let p of[[[70,21],[83,19-4*e2]],[[71,24],[84,30-5*e2]],[[71,27],[78+2*e2,38-6*e2]]])s.line(p,FIN[0],FIN);let pair3=[
+[43,15.5,6.4],[55,13.5,7]];if(eyes==="happy"||eyes==="shut"){for(let[x,y,r2]of pair3)s.part(s.oval(x,y+1.5,r2,r2*.95),SKIN);s.swap(s.poly([[34,18],[66,16],[66,25],[34,25]]),[INK8],
+SKIN[1]);let k=eyes==="happy"?1:-.6;for(let[x,y]of[[43,16],[55.5,14.5]])for(let o of[0,1])s.curve([[x-4,y+2*k+o],[x-1.6,y-2*k+o],[x+1.6,y-2*k+o],[x+4,y+2*k+o]],INK8)}else pair3.forEach(
+([x,y,r2],i)=>{s.part(s.oval(x,y,r2,r2*1.05),EYE2);let n=eyes==="wide"?2:3,[a2,b]=P.lx===void 0?[[-2.4,-1.4],[2.2,2.2]][i]:[lx2*(r2-3),ly*(r2-3)],[u,v]=s.to([x,y]);for(let j=0;j<n;j++)
+for(let q=0;q<n;q++)s.dot(Math.round(u+a2-n/2)+q,Math.round(v+b-n/2)+j,INK8);n>2&&s.dot(u+a2-n/2,v+b-n/2,WHITE)});return{w:W2,h:H3,px:s.px}}var round2=(v,n)=>Math.round(v*n)/n,Lance=class{constructor(s,of){
+Object.assign(this,{s,x:0,y:0,a:0,dir:1,prop:s.prop(lance(0),0,0,"",{of})}),this.hide()}hide(){this.prop.el.style.visibility="hidden"}show(x=this.x,y=this.y,a2=this.a){Object.assign(
+this,{x,y,a:a2});let e2=this.prop.el,{u,ground}=this.s,p=lance(a2),half=p.w*u/2,m=x+this.dir*Math.cos(a2)*9*u,[l,r2]=[Math.max(0,ground.x0-m+half),Math.max(0,m+half-ground.x1)];paint(
+e2,p.w,p.h,p.px),e2.style.visibility="",e2.style.transformOrigin="50% 50%",e2.style.transform=`translate(${crisp(m-half)}px,${crisp(y-Math.sin(a2)*9*u-half)}px) scaleX(${-this.dir}\
+)`,e2.style.clipPath=`inset(0 ${this.dir<0?r2:l}px 0 ${this.dir<0?l:r2}px)`}fly(x,y,ms,{high=30,a:a2=this.a}={}){let[x0,y0,a0]=[this.x,this.y,this.a];return this.s.carry(ms,t=>this.
+show(lerp(x0,x,t),lerp(y0,y,t)-high*this.s.u*hill(t),lerp(a0,a2,t)))}},Dragon=class{joy=0;pants=!1;eyes="look";eye=null;hold="";tongue="";going=null;side=1;gaze=1;constructor(s,x,dir,of){
+let first=draw2(this.P={sit:0,bow:0,low:0,brake:0,fly:0,hx:0,hy:0,nod:0,wing:0,ear:0});Object.assign(this,{s,x,dir,y:s.ground.y,prop:s.prop(first,x,s.ground.y,"",{of}),kept:new Map,
+mind:Math.random()*9}),this.show(),s.tick(()=>!this.gone&&(this.show(),!0))}from(P,x,y){let[nx,ny]=neckOf(P),[c,z]=[Math.cos(P.nod||0),Math.sin(P.nod||0)],[u,v]=[x-62,y-36];return[
+LEFT+nx+u*c-v*z-MIDDLE,TOP2+ny+u*z+v*c-FLOOR]}head(x,y,P={...this.P,...this.going}){let{u}=this.s,[a2,b]=this.from(P,x,y);return[this.x-this.dir*a2*u,this.y+b*u]}stand(P,x,y,at3,dir){
+return at3+dir*this.from({...this.P,...P},x,y)[0]*this.s.u}get mouth(){return this.head(29,38)}get top(){let it=this;return{get x(){return it.head(46,0)[0]},get y(){return it.head(
+46,2)[1]}}}show(){let t=now()/1e3+this.mind,{P,s}=this,{u,ground}=s,q={sit:round2(P.sit,5),bow:round2(P.bow,5),nod:round2(P.nod,20),wing:round2(P.wing+(this.flaps?this.flaps*Math.sin(
+t*15):0),6),ear:round2(P.ear,4),low:round2(P.low,4),brake:round2(P.brake,4),fly:round2(P.fly,3),turn:round2(this.side,8),look:round2(this.gaze,8),hx:Math.round(P.hx),hy:Math.round(
+P.hy+(this.pants?Math.sin(t*16)>0:Math.sin(t*2.2)>.3)),wag:round2(this.joy*Math.sin(t*(9+6*this.joy)),4),lift:0,eyes:this.eyes==="look"&&t%3.7<.13?"shut":this.eyes,hold:this.hold,tongue:this.
+hold?"":this.tongue||(this.pants?"out":"")};if(this.going){let{gait,step:step3,amp}=this.going;Object.assign(q,{gait,step:round2(frac(step3),gait==="gallop"?14:16)%1,amp:round2(amp,
+4)}),gait==="gallop"&&(q.ear=round2(Math.max(q.ear,.4+.5*hill(frac(step3))),4),!this.hold&&amp>.5&&(q.tongue="side"))}if(q.tongue&&(q.flap=q.tongue==="lick"?round2(this.lap??0,6):round2(
+Math.sin(t*(q.tongue==="side"?17:8)),2)),this.eye){let[hx,hy]=this.head(49,15),a3=Math.atan2(this.eye.y-hy,(this.eye.x-hx)*-this.dir);q.lx=round2(Math.cos(a3),3),q.ly=round2(Math.sin(
+a3),3)}let key=JSON.stringify(q),e2=this.prop.el;if(key!==this.last){let p=this.kept.get(this.last=key);p||this.kept.set(key,p=draw2(q)),paint(e2,W2,H3,p.px)}let a2=this.x-this.dir*
+(this.dir>0?W2-MIDDLE:MIDDLE)*u*this.dir,l=Math.max(0,ground.x0-a2),r2=Math.max(0,a2+W2*u-ground.x1);e2.style.transformOrigin="50% 50%",e2.style.transform=`translate(${crisp(a2)}px\
+,${crisp(this.y-FLOOR*u)}px) scaleX(${-this.dir})`,e2.style.clipPath=`inset(0 ${this.dir<0?r2:l}px 0 ${this.dir<0?l:r2}px)`}to(o,ms=260){let from={...this.P};return this.s.carry(ms,
+t=>{for(let k in o)this.P[k]=lerp(from[k],o[k],ease(t))})}async go(x,{gait="walk",rounds={walk:1.5,trot:2.1,gallop:2.7}[gait],back:back2=!1,heavy:heavy3=!1,stop=!0}={}){let{s}=this,
+{u}=s,x0=this.x,dir=x<x0?-1:1,far=Math.abs(x-x0)/u/roundOf(gait);if(far<.02)return;!back2&&dir!==this.dir&&await this.turn(dir);let on2=dir===this.dir?1:-1,grow=.5,ends=stop?2:1,big=Math.
+min(1,far/(grow*ends/2)),all2=far/big+grow*ends/2,amp=r2=>big*Math.min(1,r2/grow,stop?(all2-r2)/grow:1),come2=r2=>big*(r2<grow?r2*r2/2/grow:!stop||r2<all2-grow?r2-grow/2:all2-grow-
+(all2-r2)**2/2/grow),first=gait==="gallop"?.52-all2:.1,beat=Math.floor(first+.5);await s.carry(all2/rounds*1e3,t=>{let r2=t*all2;this.x=x0+dir*come2(r2)*roundOf(gait)*u,this.going=
+{gait,step:first+on2*r2,amp:Math.max(0,amp(r2))},gait==="gallop"&&Math.floor(first+r2+.5)>beat&&(beat++,s.sound("gallop",{loud:heavy3?.7:.45,x:this.x}),this.dust(2))}),this.x=x,stop&&
+(this.going=null)}async turn(dir=-this.dir,ms=340){if(dir===this.dir)return;let was=this.dir,least=(v,n)=>Math.abs(v)<n?v<0?-n:n:v;await this.s.carry(ms,t=>{let body=lerp(was,dir,ease(
+part(t*1.3-.3))),head=lerp(was,dir,ease(part(t*1.5)));this.dir=body*dir>0?dir:was,this.side=Math.max(.45,Math.abs(body)),this.gaze=least(head,.5)*this.dir,this.going={gait:"walk",step:t*
+.75,amp:.4*hill(t)}}),Object.assign(this,{dir,side:1,gaze:1,going:null})}async up(ms=240){let{P}=this;(P.sit||P.bow||P.hx||P.hy||P.nod||P.wing||P.low||P.brake)&&await this.to({sit:0,
+bow:0,low:0,brake:0,hx:0,hy:0,nod:0,wing:0},P.sit?ms*1.3:ms)}async run(x,{rounds=2.7,slide=0,heavy:heavy3=!1,eye=null}={}){let{s}=this,{u}=s,dir=x<this.x?-1:1;if(await this.up(180),
+this.eye=eye,await this.go(x-dir*slide*u,{gait:"gallop",rounds,heavy:heavy3,stop:!slide}),!slide)return;s.sound("scrape",{loud:.5,x});let from=this.x,last=this.going,n=0;await s.carry(
+slide*13,t=>{this.x=lerp(from,x,1-(1-t)**2),this.P.brake=part(t*5),this.going=t<.2?{...last,amp:1-t*5}:null,t>n/5&&(n++,this.dust(2))}),this.going=null,await this.to({brake:0},200)}async jump(high=12,ms=340){
 let{s,P}=this,y=this.y;await this.to({low:1},110),s.sound("hop",{x:this.x}),await s.carry(ms,t=>{this.y=y-high*s.u*hill(t),P.fly=part(Math.min(t,1-t)*6),P.low=1-P.fly}),this.y=y,P.
 fly=0,s.sound("thump",{x:this.x,loud:.5}),this.dust(2),P.low=1,await this.to({low:0},130)}dust(n){let{s}=this,{u}=s;for(let i=0;i<n;i++){let x=this.x+this.dir*(i*26-20)*u;x>s.ground.
 x0&&x<s.ground.x1&&s.bit(x,this.y-2*u,{color:["#b8b0c4","#8f8a9a"][i%2],size:(3-i%2)*u,ms:460,to:[[-this.dir*(6+4*i)*u,-(4+3*i)*u,.7],[-this.dir*(11+5*i)*u,-(5+3*i)*u,0]]})}}sit(ms=420){

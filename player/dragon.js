@@ -355,6 +355,7 @@ export function draw(P) {
     s,
     spread.map(([x, y], i) => [x + (i ? 6 : 3), y - (i ? 6 : 3)]),
     FAR,
+    [SKIN[0], SKIN[0], SKIN[1]],
   );
   const sway = 9 * wag,
     root = [hip[0] + 3, hip[1] + lerp(5, 0)],
