@@ -7,6 +7,9 @@ import {
   Menu,
   Notification,
   Tray,
+  clipboard,
+  dialog,
+  globalShortcut,
   ipcMain,
   nativeImage,
   net,
@@ -16,11 +19,14 @@ import {
   systemPreferences,
   utilityProcess,
 } from 'electron';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as backups from './backup.js';
 import { choose, cleanOwn, files, staysOff } from './files.js';
+import { journal } from './journal.js';
 import { newest } from './newest.js';
+import { fileName, kindOf } from './pictures.js';
 import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
 import { thief } from './thief.js';
@@ -36,7 +42,8 @@ const icon = f => path.join(here, '../icons', f);
 app.setAppUserModelId('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (process.env.PIXEL_MASCOTS_DATA) app.setPath('userData', process.env.PIXEL_MASCOTS_DATA); // for tests
-const store = files(path.join(app.getPath('userData'), 'mascots'));
+const data = path.join(app.getPath('userData'), 'mascots'),
+  store = files(data);
 /* With animations turned off in Windows they hold still. Whoever wants them to move all the same says so in the settings */
 if (cleanOwn(store.read('app')).move) app.commandLine.appendSwitch('force-prefers-no-reduced-motion');
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -67,7 +74,9 @@ function start() {
     music = false,
     listener = null,
     time = clocks.clean(store.read('time'), Date.now()), // the focus timer and the reminders
-    tray = null;
+    tray = null,
+    done = false; // everything was just replaced by a backup: nothing old is written over it
+  const book = journal(data);
   /* what the page is told while it is still being read waits for it: that you opened the panel, or want them back */
   const waiting = new Map();
   const send = (kind, value) => {
@@ -323,7 +332,7 @@ function start() {
     if (tip !== now) tray.setToolTip((tip = now));
   };
   const timed = next => {
-    if (next === time) return;
+    if (next === time || done) return;
     time = next;
     store.write('time', time);
     send('time', time);
@@ -367,6 +376,7 @@ function start() {
     startup: app.isPackaged ? app.getLoginItemSettings().openAtLogin : null,
     still: systemPreferences.getAnimationSettings().prefersReducedMotion,
     version: app.getVersion(),
+    taken, // shortcuts another program has already
     monitors: monitors.map((m, i) => ({ id: m.id, n: i + 1, main: m.main, w: m.x1 - m.x0, h: m.y1 - m.y0 })),
   });
   ipcMain.handle('begin', e =>
@@ -387,7 +397,7 @@ function start() {
   ipcMain.on(
     'keep',
     mine((kind, value) => {
-      if (!['settings', 'save'].includes(kind) || !value || typeof value !== 'object') return;
+      if (done || !['settings', 'save'].includes(kind) || !value || typeof value !== 'object') return;
       store.write(kind, value);
       if (kind !== 'settings' || out === (value.on !== false)) return;
       out = !out;
@@ -455,6 +465,7 @@ function start() {
     }
     overlay.setContentProtection(own.private);
     listen();
+    shortcuts();
     said = '';
     send('own', about());
   };
@@ -504,6 +515,118 @@ function start() {
     ].sort((a, b) => a.name.localeCompare(b.name));
   });
 
+  /* ---- the book, and what leaves it ---- */
+  const answer = (what, fn, no = null) =>
+    ipcMain.handle(what, (e, ...a) => (e.sender === overlay?.webContents && !done ? fn(...a) : no));
+  answer('book', () => book.all());
+  answer('film', id => book.film(id));
+  answer('store', m => book.add(m), false);
+  ipcMain.on(
+    'book',
+    mine((what, id, value) => {
+      if (what === 'change') book.change(id, value || {});
+      else if (what === 'remove') book.remove(id);
+      else if (what === 'day') book.day(id, value || {});
+    }),
+  );
+  const dated = () => new Date().toLocaleDateString('en-GB').replaceAll('/', '-');
+  /* the name of the file it was saved in, null when you changed your mind, false when it didn't work */
+  const INTO = process.env.PIXEL_MASCOTS_INTO; // for tests: the folder everything is saved in, and nobody is asked anything
+  const saveAs = async (bytes, name, kind, folder) => {
+    const { filePath } = INTO
+      ? { filePath: path.join(INTO, `${name}.${kind.id}`) }
+      : await dialog.showSaveDialog(overlay, {
+          defaultPath: path.join(app.getPath(folder), `${name}.${kind.id}`),
+          filters: [{ name: kind.name, extensions: [kind.id] }],
+        });
+    if (!filePath) return null;
+    try {
+      writeFileSync(filePath, bytes);
+      return path.basename(filePath);
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+  };
+  answer('save', (bytes, name) => {
+    const id = kindOf(bytes);
+    return id ? saveAs(bytes, fileName(name), { id, name: id === 'gif' ? 'GIF' : 'PNG' }, 'pictures') : false;
+  });
+  answer('copy', bytes => {
+    const picture = kindOf(bytes) === 'png' && nativeImage.createFromBuffer(Buffer.from(bytes));
+    if (!picture || picture.isEmpty()) return false;
+    clipboard.writeImage(picture);
+    return true;
+  });
+  const BACKUP = { id: 'mascots', name: 'Pixel Mascots backup' };
+  answer('backup', () =>
+    saveAs(backups.packed(store, book, app.getVersion(), Date.now()), `Pixel Mascots ${dated()}`, BACKUP, 'documents'),
+  );
+  answer('restore', async () => {
+    const { filePaths } = INTO
+      ? { filePaths: [path.join(INTO, 'back.mascots')] }
+      : await dialog.showOpenDialog(overlay, {
+          defaultPath: app.getPath('documents'),
+          filters: [{ name: BACKUP.name, extensions: [BACKUP.id] }],
+          properties: ['openFile'],
+        });
+    if (!filePaths[0]) return null;
+    let x = null;
+    try {
+      x = backups.unpacked(readFileSync(filePaths[0]));
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+    }
+    if (!x) return false;
+    const { response } = INTO
+      ? { response: 0 }
+      : await dialog.showMessageBox(overlay, {
+          type: 'question',
+          title: 'Pixel Mascots',
+          message: `Go back to the backup of ${new Date(x.at).toLocaleDateString('en-GB')}?`,
+          detail:
+            'It takes the place of the settings, the progress, the reminders and the book you have now. What you have now is kept as “before the backup.mascots” in the folder of the app.',
+          buttons: ['Go back to it', 'Cancel'],
+          defaultId: 1,
+          cancelId: 1,
+        });
+    if (response) return null;
+    try {
+      writeFileSync(path.join(data, 'before the backup.mascots'), backups.packed(store, book, app.getVersion(), Date.now()));
+      done = true;
+      backups.restore(x, store, book, Date.now());
+    } catch (e) {
+      done = false;
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+    if (!INTO) app.relaunch();
+    app.quit();
+    return true;
+  });
+
+  /* ---- shortcuts ---- */
+  /* Windows calls when one is pressed. The keyboard itself is never listened to */
+  let taken = [];
+  const DOES = {
+    away: () => show(!out),
+    keep: () => shown && send('snap'),
+  };
+  function shortcuts() {
+    globalShortcut.unregisterAll();
+    taken = [];
+    for (const k of Object.keys(DOES)) {
+      if (!own.keys[k]) continue;
+      let ok = false;
+      try {
+        ok = globalShortcut.register(own.keys[k], DOES[k]);
+      } catch {
+        /* no such key here */
+      }
+      if (!ok) taken.push(k);
+    }
+  }
+
   /* ---- the tray ---- */
   const show = on => {
     sleep(false);
@@ -518,6 +641,8 @@ function start() {
     tray.setContextMenu(
       Menu.buildFromTemplate([
         { label: 'Open the panel', click: () => settings() },
+        { label: 'Keep this moment', enabled: out, click: () => shown && send('snap') },
+        { label: 'The book of moments', click: () => settings('book') },
         { label: 'Settings', click: () => settings('settings') },
         { type: 'separator' },
         { label: out ? 'Send them away' : 'Bring them back', click: () => show(!out) },
@@ -538,9 +663,11 @@ function start() {
   app.on('second-instance', () => settings());
   app.on('before-quit', () => {
     app.quitting = true;
+    globalShortcut.unregisterAll();
     shakes.stop();
   });
   app.on('window-all-closed', () => rest || app.quit());
+  shortcuts();
   open();
   listen();
   turn();
