@@ -19,12 +19,15 @@ export const check = (what, ok, more = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${more === '' ? '' : `  ${JSON.stringify(more)}`}`);
   if (!ok) failed.push(what);
 };
-/* own: what the app is to know when it starts */
+/* own: what the app is to know when it starts. MASCOTS_CLOSED="0,0,1920x1080": screens it stays away from, for a computer
+   where somebody has something else on them (more than one: separated by a space). It never takes the keyboard then either */
 export function begin({ exe, port, own, more = [], env = {} }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mascots-')),
     data = path.join(dir, 'data');
   fs.mkdirSync(path.join(data, 'mascots'), { recursive: true });
-  fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify(own));
+  const closed = process.env.MASCOTS_CLOSED?.split(' ') || [];
+  if (closed.length) env = { ...env, PIXEL_MASCOTS_NO_KEYS: '1' };
+  fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify({ closed, ...own }));
   const ps = linux
     ? spawn('node', [fileURLToPath(new URL('windows.mjs', import.meta.url)), dir], { stdio: 'inherit' })
     : spawn(
@@ -39,7 +42,7 @@ export function begin({ exe, port, own, more = [], env = {} }) {
           dir,
           ...more,
         ],
-        { stdio: 'inherit' },
+        { stdio: 'inherit', windowsHide: closed.length > 0 },
       );
   const tell = async line => {
     fs.writeFileSync(path.join(dir, 'do.tmp'), line);

@@ -1,4 +1,6 @@
 /* The app's own part of the settings: programs, screens and what they notice */
+import { TOOLS } from './news.js';
+
 /* what was pressed, as main/files.js wants it, or '' while it isn't one yet: Ctrl or Alt, and a letter, a number or F1 to F12 */
 export function shortcutOf(e) {
   const key = /^Key([A-Z])$/.exec(e.code)?.[1] || /^Digit(\d)$/.exec(e.code)?.[1] || /^F([1-9]|1[0-2])$/.exec(e.code)?.[0];
@@ -8,7 +10,7 @@ export function shortcutOf(e) {
 export const extra =
   ({ own, life, desktop, acted, page, openBook, snap }) =>
   kit => {
-    const { React, h, t, Field, Switch } = kit;
+    const { React, h, t, useStore, Field, Switch, Portrait } = kit;
     function Programs({ off }) {
       const [l, set] = React.useState([]),
         asked = React.useRef(0);
@@ -186,6 +188,92 @@ export const extra =
       );
     }
     const Where = p => h(React.Fragment, null, h(Screens, p), own().can.windows && h(Programs, p));
+    /* The coding tools on this computer. Before a line is written you see which, and where */
+    function Tool({ x, off, done }) {
+      const s = useStore(),
+        [asks, set] = React.useState(false),
+        [failed, fail] = React.useState(false),
+        plan = React.useRef(null),
+        { name, by } = TOOLS[x.id],
+        who = own().tools[x.id] || by;
+      const link = on => {
+        set(false);
+        desktop.link(x.id, on).then(ok => {
+          fail(!ok);
+          done();
+        });
+      };
+      /* it opens below the switch, which may be the last you see of the page */
+      React.useEffect(() => {
+        if (asks) plan.current?.scrollIntoView({ block: 'nearest' });
+      }, [asks]);
+      return h(
+        'div',
+        { className: 'pxm-tool' },
+        h(Switch, {
+          label: name,
+          help: t(asks ? 'toolLook' : failed ? 'toolNot' : x.on ? (x.heard ? 'toolOn' : `toolWait_${x.id}`) : 'toolOff'),
+          off,
+          on: x.on || asks,
+          set: on => (on ? (fail(false), set(true)) : asks ? set(false) : link(false)),
+        }),
+        asks &&
+          h(
+            'div',
+            { className: 'pxm-plan', ref: plan },
+            h('p', null, t(x.id === 'opencode' ? 'toolPlanFile' : 'toolPlan', { name })),
+            h('code', null, x.file),
+            h('details', null, h('summary', null, t('toolLines')), h('pre', { tabIndex: 0 }, x.lines)),
+            h(
+              'span',
+              { className: 'pxm-keys' },
+              h('button', { type: 'button', className: 'pxm-go', onClick: () => link(true) }, t('toolYes')),
+              h('button', { type: 'button', onClick: () => set(false) }, t('toolNo')),
+            ),
+          ),
+        x.on &&
+          h(
+            'div',
+            { className: 'pxm-who', role: 'group', 'aria-label': t('toolWho', { name }) },
+            s.packs
+              .filter(p => s.met.includes(p.id) || p.id === who)
+              .map(p =>
+                h(
+                  'button',
+                  {
+                    key: p.id,
+                    type: 'button',
+                    disabled: off,
+                    title: s.save.pets[p.id]?.name || p.name,
+                    'aria-label': s.save.pets[p.id]?.name || p.name,
+                    'aria-pressed': who === p.id,
+                    onClick: () => desktop.say('own', { tools: { ...own().tools, [x.id]: p.id } }),
+                  },
+                  h(Portrait, { pack: p, colour: s.save.pets[p.id]?.colour, size: 38, pad: 4, k: 0.75 }),
+                ),
+              ),
+          ),
+      );
+    }
+    function Tools({ off }) {
+      const [l, set] = React.useState(null),
+        ask = () => desktop.links().then(set);
+      React.useEffect(() => {
+        const again = setInterval(ask, 2000);
+        ask();
+        return () => clearInterval(again);
+      }, []);
+      const here = l?.filter(x => x.here || x.on);
+      return h(
+        Field,
+        { label: t('tools'), help: t(here && !here.length ? 'toolsNone' : 'toolsHelp'), tall: true },
+        h(
+          'div',
+          { className: 'pxm-tools' },
+          here?.map(x => h(Tool, { key: x.id, x, off, done: ask })),
+        ),
+      );
+    }
     /* what they do by themselves */
     const Does = ({ off }) =>
       h(
@@ -196,6 +284,7 @@ export const extra =
         life()?.goose && own().can.pointer && tick(off, 'pointer', 'pointerHelp'),
         tick(off, 'night'),
         life()?.battery && tick(off, 'power'),
+        h(Tools, { off }),
       );
     /* what is about the app and not about them */
     const Desk = ({ off }) =>

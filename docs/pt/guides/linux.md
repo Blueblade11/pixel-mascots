@@ -34,6 +34,7 @@ No Linux, cada área de trabalho deixa um app saber mais ou menos coisas. As con
 - **Settings › Places** tem as telas que eles podem usar e, onde podem ficar em cima das janelas, uma opção para cada programa. **Settings › App** diz se começam quando você entra na sessão.
 - Quando algo ocupa a tela toda, um jogo ou um filme, eles saem e voltam depois. No GNOME com Wayland eles só percebem isso com alguns programas: com os outros, desligue-os enquanto isso em **Settings › Mascots › Show mascots**.
 - **Time**, no painel, tem um temporizador de foco com pausas, e lembretes.
+- Você trabalha com Claude Code, Codex ou OpenCode? **Settings › Behaviour › News from coding tools** dá um mascote a cada um. Ele trabalha enquanto a ferramenta trabalha, chama você quando ela pergunta algo e avisa quando termina. Tudo fica desligado até você ligar, e antes você vê o que é escrito nas configurações da ferramenta. No Codex, digite depois `/hooks` e permita as linhas. Tudo fica no seu PC.
 
 ## Atualizar e remover
 
