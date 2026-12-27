@@ -4,6 +4,7 @@ const HEARD = [
     'desk',
     'pointer',
     'idle',
+    'front',
     'locked',
     'music',
     'own',
