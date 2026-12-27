@@ -54,6 +54,7 @@ test('nobody naps while anything moves', () => {
     { scene: {} },
     { shake: {} },
     { leaving: true },
+    { turning: { to: true } },
     { busy: 'group' },
     { gaze: { k: 0.3, qk: 0, mid: { k: 0 }, back: 0 } },
   ])
