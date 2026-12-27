@@ -103,7 +103,16 @@ const orders = {
     press(test.ButtonPress, b);
     press(test.ButtonRelease, b);
   },
-  keys: s => void execFileSync('xdotool', ['type', '--delay', '30', s], there),
+  /* letters, or a key with Ctrl and Alt the way Windows' helper wants it: ^%{F12} */
+  keys(s) {
+    const key = s.match(/^\^%\{(\w+)\}$/)?.[1];
+    execFileSync(
+      'xdotool',
+      key ? ['key', `ctrl+alt+${key.length > 1 ? key : key.toLowerCase()}`] : ['type', '--delay', '30', s],
+      there,
+    );
+  },
+  idle: () => '0',
   shot: f => void execFileSync('import', ['-window', 'root', f], there),
   /* would a list of windows show the app? A panel is left out, everything else is offered */
   async picked() {

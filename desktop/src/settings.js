@@ -1,6 +1,12 @@
 /* The app's own part of the settings: programs, screens and what they notice */
+/* what was pressed, as main/files.js wants it, or '' while it isn't one yet: Ctrl or Alt, and a letter, a number or F1 to F12 */
+export function shortcutOf(e) {
+  const key = /^Key([A-Z])$/.exec(e.code)?.[1] || /^Digit(\d)$/.exec(e.code)?.[1] || /^F([1-9]|1[0-2])$/.exec(e.code)?.[0];
+  if (!key || !(e.ctrlKey || e.altKey) || e.metaKey) return '';
+  return [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', key].filter(Boolean).join('+');
+}
 export const extra =
-  ({ own, life, desktop, acted, page }) =>
+  ({ own, life, desktop, acted, page, openBook, snap }) =>
   kit => {
     const { React, h, t, Field, Switch } = kit;
     function Programs({ off }) {
@@ -84,6 +90,73 @@ export const extra =
         h('p', null, no ? t('cannot') : own().can.windows && t('showMeHelp')),
       );
     }
+    /* the pictures you keep of them */
+    function Kept({ off }) {
+      const [no, set] = React.useState(false);
+      return h(
+        'section',
+        null,
+        h('h3', null, t('book')),
+        h(
+          'div',
+          { className: 'pxm-row' },
+          h('button', { type: 'button', disabled: off, onClick: () => set(!snap()) }, t('keepNow')),
+          h('button', { type: 'button', onClick: () => openBook() }, t('book_open')),
+        ),
+        h('p', null, t(no ? 'keepNobody' : 'keepNowHelp')),
+      );
+    }
+    /* A shortcut is taken down while the button waits for it, and only then does the page look at what you press */
+    function Shortcut({ which }) {
+      const [asks, set] = React.useState(false),
+        now = own().keys[which],
+        put = x => desktop.say('own', { keys: { ...own().keys, [which]: x } }),
+        press = e => {
+          if (!asks) return;
+          if (e.key === 'Tab') return set(false);
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.key === 'Escape') return set(false);
+          const x = shortcutOf(e);
+          if (!x) return;
+          put(x);
+          set(false);
+        };
+      return h(
+        Field,
+        {
+          label: t(`keys_${which}`),
+          help: t(asks ? 'keysAsk' : own().taken?.includes(which) ? 'keysTaken' : `keys_${which}Help`),
+        },
+        h(
+          'span',
+          { className: 'pxm-keys' },
+          h(
+            'button',
+            { type: 'button', 'aria-pressed': asks, onClick: () => set(!asks), onKeyDown: press, onBlur: () => set(false) },
+            asks ? t('keysPress') : now ? now.replaceAll('+', ' + ') : t('keysNone'),
+          ),
+          now && h('button', { type: 'button', onClick: () => put('') }, t('keysOff')),
+        ),
+      );
+    }
+    function Backup() {
+      const [word, set] = React.useState(''),
+        ask = what => async () => {
+          const x = await desktop[what]();
+          set(x === false ? t(`${what}Not`) : typeof x === 'string' ? t('savedAs', { file: x }) : '');
+        };
+      return h(
+        Field,
+        { label: t('backup'), help: word || t('backupHelp'), tall: true },
+        h(
+          'span',
+          { className: 'pxm-keys' },
+          h('button', { type: 'button', onClick: ask('backup') }, t('backupDo')),
+          h('button', { type: 'button', onClick: ask('restore') }, t('restoreDo')),
+        ),
+      );
+    }
     const tick = (off, k, help) =>
       h(Switch, { key: k, label: t(k), help: help && t(help), off, on: own()[k], set: x => desktop.say('own', { [k]: x }) });
     function Screens({ off }) {
@@ -132,9 +205,12 @@ export const extra =
         own().startup !== null && tick(off, 'startup'),
         (own().still || own().move) && tick(off, 'move', 'moveHelp'),
         own().can.private && tick(off, 'private', 'privateHelp'),
+        own().can.keys && h(Shortcut, { which: 'away' }),
+        own().can.keys && h(Shortcut, { which: 'keep' }),
+        h(Backup),
       );
     return {
-      extra: { care: ShowMe, where: Where, does: Does, app: Desk },
+      extra: { care: p => h(React.Fragment, null, h(Kept, p), h(ShowMe, p)), where: Where, does: Does, app: Desk },
       acted,
       page: { id: 'time', View: page(kit) },
       alone: true,

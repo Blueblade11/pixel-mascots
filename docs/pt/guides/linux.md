@@ -24,7 +24,7 @@ No Linux, cada área de trabalho deixa um app saber mais ou menos coisas. As con
 | Sua área de trabalho                                | O que eles fazem                                                                                                                           |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Qualquer uma com X11: Xfce, Cinnamon, MATE e outras | Tudo                                                                                                                                       |
-| KDE Plasma 6 com Wayland                            | Tudo, só que o Gus não pode pegar o ponteiro e ninguém pode sacudir uma janela                                                             |
+| KDE Plasma 6 com Wayland                            | Tudo, só que o Gus não pode pegar o ponteiro, ninguém pode sacudir uma janela e os atalhos de teclado não funcionam                        |
 | GNOME e outras com Wayland                          | Eles vivem na parte de baixo e na de cima da tela. Nenhum app fica sabendo onde estão as janelas, então eles não podem ficar em cima delas |
 
 ## Primeiros passos

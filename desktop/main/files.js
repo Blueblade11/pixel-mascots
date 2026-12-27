@@ -26,6 +26,9 @@ export function files(dir) {
 }
 const list = (l, ok, most) => (Array.isArray(l) ? [...new Set(l.filter(ok))].slice(0, most) : []);
 const text = x => typeof x === 'string' && x.length > 0 && x.length < 200;
+/* A shortcut has Ctrl or Alt in it, so it never takes a letter away from what you type */
+const KEYS = /^(?=.*(?:Ctrl|Alt)\+)(?:Ctrl\+)?(?:Alt\+)?(?:Shift\+)?(?:[A-Z0-9]|F(?:[1-9]|1[0-2]))$/;
+const key = x => (typeof x === 'string' && KEYS.test(x) ? x : '');
 /* the app's own settings. off: programs they stay away from; closed: screens they stay away from; seen: names of programs */
 export const cleanOwn = raw => {
   const s = raw && typeof raw === 'object' ? raw : {},
@@ -42,6 +45,7 @@ export const cleanOwn = raw => {
     move: yes('move', false), // even when Windows has its animations turned off
     asked: yes('asked', false), // whether they may
     pointer: yes('pointer', false), // Gus may fly off with it
+    keys: { away: key(s.keys?.away), keep: key(s.keys?.keep) }, // shortcuts, none from the start
   };
 };
 /* Some programs are better left alone from the start. DeepSeek Harness has mascots of its own */

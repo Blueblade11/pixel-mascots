@@ -17,7 +17,8 @@ export DISPLAY=$TRY_HOST
   [ "$which" = xfce ] || echo 'export XDG_SESSION_TYPE=wayland'
   # KDE only makes room for panels that are Wayland's own
   [ "$which" = kde ] && echo "export TRY_BAR=own; waybar -c '$XDG_RUNTIME_DIR/bar.json' > /dev/null 2>&1 & sleep 2"
-  echo "node '$here/try.mjs' '$app' '$out'; echo \$? > '$XDG_RUNTIME_DIR/code'"
+  echo "code=0; for t in ${TRY:-try moments parcel}; do node '$here/'\$t.mjs '$app' '$out' --keys || code=1; done"
+  echo "echo \$code > '$XDG_RUNTIME_DIR/code'"
 } > "$XDG_RUNTIME_DIR/in.sh"
 chmod +x "$XDG_RUNTIME_DIR/in.sh"
 echo '{"layer":"top","position":"bottom","height":40,"modules-left":["clock"]}' > "$XDG_RUNTIME_DIR/bar.json"

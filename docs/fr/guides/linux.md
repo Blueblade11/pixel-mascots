@@ -21,11 +21,11 @@ Pour compiler l’app toi-même, vois [son README](../../../desktop/README.md#wo
 
 Sous Linux, chaque bureau laisse une app en savoir plus ou moins. Les réglages ne proposent que ce qui marche sur le tien :
 
-| Ton bureau                                              | Ce qu’elles font                                                                                                        |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Tout bureau sous X11 : Xfce, Cinnamon, MATE et d’autres | Tout                                                                                                                    |
-| KDE Plasma 6 sous Wayland                               | Tout, sauf que Gus ne peut pas prendre le pointeur et que personne ne peut secouer une fenêtre                          |
-| GNOME et d’autres sous Wayland                          | Elles vivent en bas et en haut de l’écran. Aucune app ne sait où sont les fenêtres, donc elles ne peuvent pas s’y tenir |
+| Ton bureau                                              | Ce qu’elles font                                                                                                                           |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tout bureau sous X11 : Xfce, Cinnamon, MATE et d’autres | Tout                                                                                                                                       |
+| KDE Plasma 6 sous Wayland                               | Tout, sauf que Gus ne peut pas prendre le pointeur, que personne ne peut secouer une fenêtre et que les raccourcis clavier ne marchent pas |
+| GNOME et d’autres sous Wayland                          | Elles vivent en bas et en haut de l’écran. Aucune app ne sait où sont les fenêtres, donc elles ne peuvent pas s’y tenir                    |
 
 ## Premiers pas
 

@@ -18,6 +18,7 @@ export const can = {
   pointer: !wayland,
   shake: !wayland,
   private: false,
+  keys: !wayland, // no program may hear of keys there while another one is in front
   linux: true,
   boxes: wayland,
   blind: false,

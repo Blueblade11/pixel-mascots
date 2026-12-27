@@ -24,7 +24,7 @@ Linux desktops differ in how much an app may know, and the settings only offer w
 | Your desktop                                           | What they do                                                                                                            |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | Any desktop under X11: Xfce, Cinnamon, MATE and others | Everything                                                                                                              |
-| KDE Plasma 6 under Wayland                             | Everything, except that Gus can’t take the pointer and nobody can shake a window                                        |
+| KDE Plasma 6 under Wayland                             | Everything, except that Gus can’t take the pointer, nobody can shake a window and shortcuts don’t work                  |
 | GNOME and others under Wayland                         | They live along the bottom and the top of the screen. No app is told where the windows are, so they can’t stand on them |
 
 ## First steps

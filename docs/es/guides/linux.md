@@ -24,7 +24,7 @@ En Linux, cada escritorio deja que una app sepa más o menos cosas. Los ajustes 
 | Tu escritorio                                              | Qué hacen                                                                                                                              |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Cualquier escritorio con X11: Xfce, Cinnamon, MATE y otros | Todo                                                                                                                                   |
-| KDE Plasma 6 con Wayland                                   | Todo, salvo que Gus no puede quitarte el puntero y nadie puede sacudir una ventana                                                     |
+| KDE Plasma 6 con Wayland                                   | Todo, salvo que Gus no puede quitarte el puntero, nadie puede sacudir una ventana y los atajos de teclado no funcionan                 |
 | GNOME y otros con Wayland                                  | Viven en la parte de abajo y la de arriba de la pantalla. Ninguna app sabe dónde están las ventanas, así que no pueden subirse a ellas |
 
 ## Primeros pasos
