@@ -73,8 +73,8 @@
           [0, 1, 2, 3, 4].map(i => eep(k, i * 0.09, 0.06, 1047 - i * 60, 1480 - i * 70)),
           { loud: 0.75 },
         ),
-      coo: k => k.mix([eep(k, 0, 0.3, 523, 659, 587, { duty: 0.5, vib: [14, 0.7], g: 0.8 })], { loud: 0.6 }),
-      eek: k => k.mix(eep(k, 0, 0.22, 880, 2093, 1568, { duty: 0.125, arp: [1, 1.06] }), { loud: 0.85 }),
+      coo: k => k.mix([eep(k, 0, 0.3, 523, 659, 587, { duty: 0.5, vib: [7, 0.4], g: 0.8 })], { loud: 0.6 }),
+      eek: k => k.mix(eep(k, 0, 0.22, 880, 2093, 1568, { duty: 0.5, vib: [11, 0.5] }), { loud: 0.85 }),
       yawn: k => k.mix(eep(k, 0, 0.7, 440, 830, 330, { duty: 0.5, env: k.SWELL }), { loud: 0.6 }),
       sneeze: k =>
         k.mix([
@@ -157,7 +157,7 @@
               [0.9, 466],
               [1, 370],
             ],
-            { duty: 0.125, arp: [1, 0.97] },
+            { duty: 0.5, vib: [8, 0.4] },
           ),
           { loud: 0.75 },
         ),
@@ -167,17 +167,28 @@
           { loud: 0.55 },
         ),
     },
+    bag: { first: { 7: 'rustle' }, last: { 7: 'rustle' } }, // from behind him, with a foot or his tail
+    ends: {
+      hide: { first: {}, last: {} },
+      snowman: { last: { 1: 'snow' } },
+      'work-laptop': { first: { 7: 'rustle', 17: 'creak', 27: 'tick' }, last: { 9: 'tick', 20: 'rustle' } },
+      'work-pencil': { first: { 6: 'rustle', 21: 'rustle' }, last: { 14: 'rustle', 34: 'rustle' } },
+      'search-book': { first: { 6: 'rustle', 21: 'rustle', 34: 'page' }, last: { 8: 'page', 18: 'rustle', 36: 'rustle' } },
+      'hang-read': { first: { 6: 'rustle', 21: 'rustle', 34: 'page' }, last: { 8: 'page', 18: 'rustle', 36: 'rustle' } },
+      'build-hammer': { first: { 6: 'rustle', 21: 'rustle', 34: 'clink' }, last: { 5: 'clink', 18: 'rustle', 36: 'rustle' } },
+    },
     cues: {
       bow: { 6: 'whoosh', 38: 'glad' },
       dine: { 6: 'tongue', 14: 'munch', 22: 'munch', 30: 'munch' },
       'egg-juggle': { 8: 'pop', 20: 'pop', 34: 'boing', 52: 'boing', 70: 'boing', 93: 'gulp', 99: 'gulp', 105: 'gulp', 111: 'gulp', 117: 'gulp' },
+      well: { 5: 'coo' },
       'team-call': { 6: 'coo', 28: 'coo', 56: 'glad' },
       'team-watch': { 68: 'eek' },
       'team-teach': { 14: 'colours', 34: 'colours', 47: 'coo', 66: 'colours' },
       'team-thanks': { 12: 'coo', 36: 'giggle', 60: 'glad' },
       'hungry-shows': { 10: 'tummy', 42: 'tummy', 74: 'tummy', 86: 'eek' },
       'hungry-bowl': { 14: 'clink', 23: 'clink', 59: 'munch', 80: 'sad' },
-      'hungry-lolly': { 38: 'slurp', 46: 'slurp', 58: 'eek' },
+      'hungry-lolly': { 38: 'slurp', 46: 'slurp', 58: 'eek', 74: 'sad' },
       marimba: { 0: 'part' },
       'tap-blep': { 0: 'tongue', 20: 'giggle' },
       'tap-hearts': { 1: 'coo', 16: 'coo', 30: 'coo' },
@@ -309,6 +320,7 @@
     },
     /* what he does all day: softer, unless you asked to see it */
     soft: {
+      types: { 1: 'tongue', 9: 'tongue', 17: 'tongue', 25: 'tongue', 33: 'tongue', 41: 'tongue' },
       'idle-calm': { 13: 'coo' },
       'idle-sway': { 13: 'coo' },
       'idle-front': { 13: 'hello' },

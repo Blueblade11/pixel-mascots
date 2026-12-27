@@ -1,5 +1,5 @@
 /* The mascots inside a mod's drawing. The host calls this function to draw; everything else happens on its clock.
-   props   { surface, cell, state, moments: [[n, kind]], asks: [[n, what, ...]], wants: [picture], focus: who the panel shows, kept: { save, settings } }
+   props   { surface, cell, state, moments: [[n, kind]], asks: [[n, what, ...]], typed: when you last wrote something, wants: [picture], focus: who the panel shows, kept: { save, settings } }
            { sheet } for the drawings over the first one, { ruler } for the one that finds out how large a cell is,
            { actor } for the mascot in the panel (actor.js)
    posts   { kept: { save?, settings? }, panel: [id, tab], menu, pictures: { name: [w, h, svg] }, facts }, at most one a frame
@@ -13,7 +13,7 @@ import { cupboard, emit, layer, letters, point, run, setDensity, under } from '.
 import { createMascots, speak } from './player.js';
 import { menuOf } from './menu.js';
 import { actor } from './actor.js';
-import { picture } from './pictures.js';
+import { picture, scenery } from './pictures.js';
 import { packs } from 'mascots';
 import { Animator } from '../../player/animator.js';
 import { Pet } from '../../player/pet.js';
@@ -198,6 +198,7 @@ function start(surface) {
   for (const [n] of props.moments || []) seen.moment = Math.max(seen.moment, n);
   for (const [n] of props.asks || []) seen.ask = Math.max(seen.ask, n);
   seen.news = props.news?.[0] || 0;
+  seen.typed = props.typed || 0;
   stop = store.mount(layer);
   /* A web page may only make a noise after a click on it. The app has no such rule, and a click elsewhere in it never gets here,
      so nobody waits for one. Should a page like this be kept silent after all, the sounds are dropped and nothing comes late */
@@ -265,6 +266,8 @@ function hear() {
     seen.state = s;
     store.world.onState(state);
   }
+  if (props.typed > seen.typed) store.world.types('box');
+  seen.typed = props.typed || 0;
   const fresh = props.newer?.version || '';
   if (fresh !== offered) {
     offered = fresh;
@@ -285,6 +288,7 @@ function hear() {
 
 /* pictures for the panel, a few at a time. The hooks go on asking until they have them, so one that gets lost comes again */
 const sent = new Map();
+let drawing = false; // what is behind them
 function draws(t) {
   const list = (props.wants || []).filter(w => !(t - sent.get(w) < 1000));
   if (!list.length || box) return;
@@ -292,13 +296,24 @@ function draws(t) {
     t0 = performance.now();
   let size = 0;
   for (const name of list) {
+    if (name.startsWith('land ')) {
+      /* one at a time, for a post may only be so long */
+      if (drawing || size) continue;
+      drawing = true;
+      sent.set(name, t);
+      scenery(name)
+        .then(p => tell({ pictures: { ...box?.pictures, [name]: p } }))
+        .catch(() => {}) // then it stays away, and they stand on a plain wall
+        .finally(() => (drawing = false));
+      continue;
+    }
     const p = picture(packs, name);
     size += p[2].length;
     pictures[name] = p;
     sent.set(name, t);
     if (size > 40000 || performance.now() - t0 > 12) break;
   }
-  tell({ pictures });
+  if (size) tell({ pictures });
 }
 
 /* Turns can follow each other without a pause here, so somebody new may be asked for a step before its first animation */
@@ -462,7 +477,16 @@ function beat(surface) {
           sheets: sheets.map(l => l.length),
           columns,
           rows,
-          who: (store.world?.pets || []).map(p => [p.pack.id, Math.round(p.x), Math.round(p.y), p.on, p.status]),
+          who: (store.world?.pets || []).map(p => [
+            p.pack.id,
+            Math.round(p.x),
+            Math.round(p.y),
+            p.on,
+            p.status,
+            p.busy,
+            p.player.id,
+          ]),
+          typed: Math.round(t0 - store.world?.company.last),
           lately,
         },
       });

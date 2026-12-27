@@ -16,6 +16,7 @@ import { Tag } from './tag.js';
 import { Together } from './together.js';
 import { Manners } from './manners.js';
 import { Sounds } from './sound.js';
+import { Company } from './company.js';
 import { Odds } from './odds.js';
 import { order } from './order.js';
 import { Post } from './post.js';
@@ -32,6 +33,9 @@ const shifted = (was, is) =>
   });
 
 /* what a mascot must never stand in front of for long */
+/* where you write */
+const TEXT =
+  'textarea, [contenteditable]:not([contenteditable=false]), input:not([type=range], [type=checkbox], [type=radio], [type=color], [type=file])';
 const CONTROLS =
   'button, input, select, textarea, [role=button], [role=radio], [role=checkbox], [role=option], [role=menuitem], [role=tab], [contenteditable=true]';
 export class World {
@@ -121,6 +125,7 @@ export class World {
     this.together = new Together(this);
     this.manners = new Manners(this);
     this.sounds = new Sounds(this);
+    this.company = new Company(this);
     this.offs = [];
     const on = (name, fn, o) => {
         addEventListener(name, fn, o);
@@ -189,9 +194,15 @@ export class World {
     for (const e of ['pointerup', 'click', 'keydown']) on(e, q => this.sounds.touch(q), { passive: true, capture: true });
     on(
       'input',
-      () => {
+      e => {
         touch();
         this.typed = now();
+        /* a slider is no text */
+        const x = e.target?.closest?.(TEXT);
+        if (!x || this.layer.contains(x)) return;
+        const r = x.getBoundingClientRect(),
+          b = layer.getBoundingClientRect();
+        this.company.note({ x0: r.left - b.left, x1: r.right - b.left, y0: r.top - b.top, y1: r.bottom - b.top });
       },
       true,
     );
@@ -254,9 +265,7 @@ export class World {
         this.parting.add(p);
         p.leave();
         this.pets.splice(this.pets.indexOf(p), 1);
-        this.things.set.forEach(t => {
-          if (t.pet === p) this.things.lift(t, true);
-        });
+        for (const t of [...this.things.set, ...this.things.meals]) if (t.pet === p) this.things.lift(t, true);
       }
     for (const pack of this.packs)
       if (pets.includes(pack.id) && !this.pets.some(p => p.id === pack.id)) {
@@ -291,6 +300,15 @@ export class World {
   }
   mode() {
     return quietMode(this.settings);
+  }
+  /* for a host that hears of your typing in another way. place: see Company.note(), or the name of the place you write in */
+  types(place) {
+    if (typeof place === 'string') {
+      const s = this.surfaces().find(s => s.place === place);
+      place = s && { x0: s.x0, x1: s.x1, y0: s.y, y1: s.y + 40 };
+    }
+    this.touched = this.typed = now();
+    this.company.note(place);
   }
   /* asked: you clicked something, so you are done typing */
   calm(asked) {
@@ -420,10 +438,15 @@ export class World {
     const off = q => (x === undefined ? 0 : Math.max(q.x0 - x, x - q.x1, 0));
     return l.filter(q => q.place === 'floor').reduce((a, q) => (!a || off(q) < off(a) ? q : a), undefined);
   }
-  /* how far down somebody can fall there: to the bottom of the lowest screen */
+  /* how far down somebody can fall there: to the bottom of the lowest screen, or to its taskbar */
   bottom(x) {
     const l = (this.screens?.() || []).filter(s => x >= s.x0 && x <= s.x1);
-    return l.length ? Math.max(...l.map(s => s.y1)) : this.layer.clientHeight;
+    return l.length ? Math.max(...l.map(s => s.work?.y1 ?? s.y1)) : this.layer.clientHeight;
+  }
+  /* How much of something at x whose feet are at y is behind the taskbar: whoever jumps down there, or comes up from there, is
+     never in front of it. A page has nothing like that, there the window itself is the end */
+  behind(x, y) {
+    return this.screens?.()?.length ? Math.max(0, y - this.bottom(x)) : 0;
   }
   /* The part of the layer you can see around this point: all of it, or the screen it is on with the ones that go on to its
      left and right at this height. `y0` and `y1` are those of the screen itself. Past every screen it is the nearest one */
@@ -448,10 +471,12 @@ export class World {
     if (all?.length) return all.some(q => x + side * 14 > q.x0 && x + side * 14 < q.x1 && s.y - 20 > q.y0 && s.y - 20 < q.y1);
     return s.place !== 'floor' && (side > 0 ? x < this.layer.clientWidth - 12 : x > 12);
   }
-  /* by which end somebody at x leaves, or comes back: the nearer one, unless something is in the way there */
+  /* By which end somebody at x leaves, or comes back: the nearer one, unless something is in the way there. From the taskbar they
+     walk out where the screens end and don't jump off it onto the next one, as long as there is such an end */
   nearer(s, x) {
     const side = x - s.x0 < s.x1 - x ? -1 : 1,
       [l, r] = s.shut || [];
+    if (s.place === 'floor' && !this.exits(s, side) && this.exits(s, -side)) return -side;
     return (side < 0 ? l && !r : r && !l) ? -side : side;
   }
   /* is that end the way out: neither an edge to jump off, nor is something in the way? */
@@ -595,7 +620,8 @@ export class World {
       { waiting: w, here, name } = this.state;
     if (w !== this.answered) this.answered = null;
     const due = !!w && !this.answered;
-    for (const q of this.pets) if (q.asking && (q !== p || !due || q.asking !== w)) q.hush();
+    /* but what has answers of its own is no chat's question */
+    for (const q of this.pets) if (q.asking && !q.bubble?.own && (q !== p || !due || q.asking !== w)) q.hush();
     if (due && p && !p.asking && !p.silent && !p.air && !p.scene)
       p.say(name && !here ? this.t('needsYouIn', { name }) : this.t('needsYou'), () => this.answer(), here ? 5000 : 0, w);
   }
@@ -865,6 +891,7 @@ export class World {
     this.yield(); // it may have walked there while the pointer stood still
     for (const p of this.pets) this.safely(() => p.think(t), p);
     this.safely(() => this.manners.step());
+    this.safely(() => this.company.step(t));
     this.ask();
     this.safely(() => this.post.step(t));
     if (this.settings.tidy) this.things.old(this.settings.tidy * 60000);
@@ -877,6 +904,7 @@ export class World {
   dispose() {
     this.water?.end();
     this.sounds.close();
+    for (const t of [...this.things.meals]) this.things.lift(t);
     this.gone = true;
     clearTimeout(this.dozes);
     cancelAnimationFrame(this.raf);

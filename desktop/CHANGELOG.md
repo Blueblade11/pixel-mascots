@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-- The app tells you about new versions: a mascot brings a parcel, and the panel has a line with **Download** and **What is new**. For that it asks GitHub once a day and sends nothing about you. **Settings › App › Tell me about new versions** turns it off, and **About** says which version is running.
+- They stand somewhere now. Behind each mascot at the top of the panel is a place of its own, drawn pixel by pixel like the mascots, and things move in it: a lava cave for Salty, the rainforest for Rollo, a hot spring for Bruno, the village pond for Gus, the harbour for Moby, a building site for Brick, the sky above the clouds for Nimbo and an evening street for Nook. Under **Outfits › Backgrounds** you can give each of them their room, the meadow with its seasons, or a trip: the beach, a city roof, the desert, a magic forest, the northern lights, the sea floor or the moon. Places and rooms are free. A trip costs coins once, and then all of them can go.
+- **Company while you type.** They settle down and look to the window in front, one of them types along now and then, and after a long stretch you get a small nod. The app asks Windows how long ago you last did something, and whether the pointer moved: it never hears a key, so scrolling with a still mouse can look like typing to them. While you write on another screen they leave you alone. **Settings › Behaviour › Keep me company while I type** turns it off.
+- **A focus timer.** Under **Time** in the panel, or in the menu of the icon by the clock: 15 to 90 minutes, up to four times, with breaks in between. One of them brings an hourglass and works beside you, the others sleep, and in the break everybody gets up and has something.
+- **Reminders.** Somebody brings you a letter at the time you set, once, every day or Monday to Friday. It lies there until you press **Done** or **In 10 minutes**. When nobody can be seen, Windows shows it.
+- Gus leaves your pointer alone while you play. Before, he only stayed away from the screen the game was on, and with a second screen he sat there and took the pointer out of the game.
+- The app tells you about new versions: a mascot brings a parcel, and the panel has a line with **Download** and **What is new**. For that it asks GitHub once a day and sends nothing about you. **Settings › App › Tell me about new versions** turns it off, and says which version is running.
 - A new page, **About**: a letter from all of them, with the ways to leave a tip, whose mascots they are based on, and where to report a problem. The app is free and stays free.
 - A thank-you for a tip: press **I left a tip** under the letter, nobody checks it, and all eight put on a royal costume. Each has a trick of its own in it. Together they spend a day at court, bow to the king, and get a visit from a dragon who thinks he is a dog.
 - They sound the same in both ears from now on. If you want to hear them from the side they are on, choose **Stereo** under Settings, Sound. Stereo was how it started before, so if you want to keep it, choose it once more.
@@ -11,6 +16,8 @@
 - Switched off, they take about a quarter less memory than before. The panel takes a moment longer to open then.
 - They stop dancing about a second after the music stops, where they used to go on for several, and they hear music that was already playing when the app started.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled. Whoever runs, flies or falls now also gets every picture your screen can show.
+- Salty has a rounder, smoother voice, and the thing behind him in his scary story no longer buzzes: it howls softly, and there is a thump when it opens its mouth. We went through all eight for buzzing and smoothed creaking doors, engines, snoring, Bruno's purr, Gus's yawn and a few more.
+- More of what you see is heard. Taking something out and putting it away has a sound, for everybody in their own way. Nook's record plays for as long as it turns, where it used to stop after a second, and Salty's guitar, Brick's drill and dance, Moby's shower and a dozen others no longer go silent halfway.
 
 ## 0.1.0
 

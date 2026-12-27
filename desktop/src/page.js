@@ -9,8 +9,10 @@ import { createUi } from '../../plugin/src/ui.js';
 import { WORDS, say } from '../../plugin/src/words.js';
 import { createAsk } from './ask.js';
 import { createDesk } from './desk.js';
+import { createFocus } from './focus.js';
 import { createLife } from './life.js';
 import { extra } from './settings.js';
+import { timePage } from './time.js';
 import { WORDS as MINE } from './words.js';
 
 const { desktop } = window,
@@ -38,6 +40,7 @@ async function begin() {
     desk = createDesk({ layer, marks: $('desk') });
   let own = kept.own,
     life = null,
+    time = null, // the focus timer and the reminders, see main/timer.js
     locked = false;
   const style = document.createElement('style');
   style.textContent = `@font-face{font-family:'Pixel Mascots';src:url(${font}) format('woff2')}${css}${look}`;
@@ -90,7 +93,13 @@ async function begin() {
     store,
     { box: new Set(), sidebar: new Set() },
     () => {},
-    extra({ own: () => own, life: () => life, desktop, acted }),
+    extra({
+      own: () => own,
+      life: () => life,
+      desktop,
+      acted,
+      page: timePage({ time: () => time, say: (...x) => desktop.say('time', ...x) }),
+    }),
   );
   createRoot($('panel')).render(React.createElement(ui.Panel));
   let open = false,
@@ -253,12 +262,13 @@ async function begin() {
   setInterval(() => ask(open), 500);
   desktop.on('freed', () => life?.freed());
   desktop.on('tug', p => life?.tugged(p));
+  let front = null; // where the window in front is
   let playing = false; // it may have started before anybody was here
   const start = () => {
     store.mount(layer);
     world = store.world;
     shelf.start();
-    life = createLife({ store, desk, own: () => own, say, desktop });
+    life = createLife({ front: () => front, store, desk, own: () => own, say, desktop, hush: () => focus.on });
     life.music(playing);
     store.known = true;
     store.tell();
@@ -285,6 +295,7 @@ async function begin() {
     store.world?.wake();
     if (open) frame();
   });
+  desktop.on('front', r => (front = r ?? undefined));
   desktop.on('idle', s => life?.idle(s));
   desktop.on('music', on => {
     playing = on;
@@ -295,12 +306,19 @@ async function begin() {
     own = o;
     store.tell();
   });
+  desktop.on('time', x => {
+    time = x;
+    store.tell();
+  });
+  const focus = createFocus({ store, time: () => time, say, desktop });
+  desktop.on('news', focus.news);
   desktop.on('panel', show);
   desktop.on('home', () => store.goHome());
   desktop.on('out', on => store.set({ on }));
   window.pixelMascots = {
     store,
     desk,
+    focus,
     get life() {
       return life;
     },

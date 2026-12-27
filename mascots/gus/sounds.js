@@ -7,7 +7,7 @@
     [2025, 380, 0.775],
     [3150, 650, 0.4],
   ];
-  const say = (k, at, d, lo, hi, { rasp = 0.94 } = {}) => {
+  const say = (k, at, d, lo, hi, { rasp = 0.94, held } = {}) => {
     const from = (lo + hi * 0.75) / 2,
       up = [
         [0, from],
@@ -28,15 +28,18 @@
         [1, 3600],
       ];
     return [
-      k.chip(at, d, up, { w: k.throat(hi, BEAK, 0.175), arp: [1, 1, rasp - 0.01], env, g: 1.25 }),
-      k.chip(at, d, up, { duty: 0.125, arp: [1, 0.96], env, g: 0.3 }),
+      k.chip(at, d, up, { w: k.throat(hi, BEAK, 0.175), arp: held ? [1] : [1, 1, rasp - 0.01], env, g: 1.25 }),
+      k.chip(at, d, up, { duty: 0.125, arp: held ? [1] : [1, 0.96], env, g: 0.3 }),
       k.chip(at, 0.03, 2400, { w: 'noise', g: 0.24, env: k.DOWN }),
       k.chip(at, d, air, { w: 'noise', g: 0.14, env }),
     ];
   };
   const again = (l, what) => Object.fromEntries(l.map(f => [f, what]));
+  /* taking a thing out, whatever it is */
+  const takes = { 9: 'rustle' };
   PIXEL_MASCOTS.gus.sounds = {
     hello: 'honk',
+    calls: ['honk', 'yelp'], // his beak opens for these, so whenever you see that you hear it
     little: 'gosling',
     tone: 66,
     sing: (k, n, d) =>
@@ -70,30 +73,47 @@
                 [0, 1480],
                 [1, 1440],
               ],
-              { duty: 0.125, vib: [28, 0.5], g: 0.45, env: k.FADE },
+              { duty: 0.125, vib: [9, 0.4], g: 0.45, env: k.FADE },
             ),
             k.chip(0.01, 0.3, 2210, { w: 'metal', g: 0.35, env: k.FADE }),
           ],
           { loud: 0.85, echo: [0.06, 0.25] },
         ),
-      skid: k =>
+      /* he comes unstuck from himself, slowly: a rubbery creak that goes up as he gets longer */
+      peel: k =>
         k.mix(
           [
-            [0, 0.42, 1500],
-            [0.5, 0.5, 1380],
-            [1.12, 0.75, 1240],
+            [0, 0.42, 300],
+            [0.5, 0.5, 350],
+            [1.08, 0.66, 420],
           ].map(([t, d, f]) =>
             k.chip(
               t,
               d,
               [
                 [0, f],
-                [0.25, f * 1.22],
-                [1, f * 0.72],
+                [1, f * 1.3],
               ],
-              { duty: 0.25, vib: [24, 0.7], env: k.SWELL },
+              { duty: 0.25, vib: [6, 0.4], env: k.SWELL },
             ),
           ),
+          { loud: 0.3 },
+        ),
+      /* one squeak down the glass */
+      skid: k =>
+        k.mix(
+          [
+            k.chip(
+              0,
+              0.62,
+              [
+                [0, 1500],
+                [0.25, 1780],
+                [1, 1060],
+              ],
+              { duty: 0.25, vib: [8, 0.5], env: k.SWELL },
+            ),
+          ],
           { loud: 0.4 },
         ),
       breath: k =>
@@ -190,7 +210,7 @@
         ),
       yelp: k => k.mix(say(k, 0, 0.17, 440, 784), { loud: 0.9 }),
       mutter: k => k.mix([say(k, 0, 0.08, 220, 277), say(k, 0.13, 0.08, 208, 262), say(k, 0.3, 0.11, 220, 294)], { loud: 0.55 }),
-      yawn: k => k.mix(say(k, 0, 0.85, 330, 415, { rasp: 0.97 }), { loud: 0.7 }),
+      yawn: k => k.mix(say(k, 0, 0.85, 330, 415, { held: true }), { loud: 0.7 }),
       snap: k =>
         k.mix(
           [
@@ -326,14 +346,15 @@
       dubs: { 17: 'clink', 39: 'clink' },
       licked: { 1: 'slurp', 26: 'flap' },
       sheathes: { 12: 'rustle' },
+      well: { 9: 'mutter' },
       mend: { 18: 'creak', 32: 'creak', 46: 'creak', 57: 'mutter', 67: 'pop', 97: 'thump', 100: 'mutter' },
       mic: { 10: 'clink', 14: 'feedback' },
       early: { 0: 'honk', 8: 'honk', 16: 'honk', 57: 'sorry' },
       croon: { 0: 'part' },
       micdrop: { 10: 'clink', 32: 'micdrop' },
-      run: { 1: 'honk', 25: 'honk', 31: 'hiss' },
+      run: { 1: 'honk', 25: 'honk' },
       load: { 0: 'flap', 12: 'flap', 24: 'flap', 36: 'flap' },
-      fly: { 1: 'flap', 13: 'honk', 25: 'flap' },
+      fly: { 1: 'flap', 13: 'honk', 25: 'flap', 49: 'flap', 73: 'flap' },
       flee: { 4: 'yelp', 16: 'step', 28: 'yelp', 40: 'step' },
       honk: again([8, 26], 'honk'),
       party: { 2: 'pop', 6: 'glad', 24: 'honk', 37: 'mutter' },
@@ -374,7 +395,8 @@
       ko: { 3: 'yelp', 21: 'thump', 31: 'rustle', 46: 'cross' },
       faint: { 12: 'yelp', 16: 'thump', 40: 'mutter' },
       slip: { 1: 'yelp', 14: 'flap', 38: 'thump', 60: 'mutter', 84: 'mutter' },
-      splat: { 1: 'pane', 4: 'yelp', 14: 'skid' },
+      splat: { 1: 'pane', 3: 'yelp', 16: 'peel', 56: 'skid', 68: 'skid', 83: 'skid' },
+      topple: { 1: 'rustle', 21: 'yelp', 29: 'thump', 38: 'cross', 66: 'flap', 79: 'thump' },
       takeoff: { 2: 'flap', 16: 'honk' },
       touchdown: { 1: 'flap', 16: 'thump' },
       jump: { 6: 'hop', 12: 'flap', 22: 'thump' },
@@ -399,7 +421,7 @@
       full: { 14: 'mutter', 45: 'mutter', 70: 'tummy', 79: 'honk' },
       crew: { 1: 'gosling', 8: 'honk', 20: 'gosling' },
       teach: { 4: 'honk', 20: 'gosling', 30: 'gosling', 40: 'gosling' },
-      window: { 4: 'scrape', 34: 'creak', 63: 'thump', 89: 'glad' },
+      window: { 4: 'scrape', 34: 'creak', 63: 'thump', 84: 'glad' },
       boots: { 8: 'hiss', 15: 'snap', 41: 'thump', 57: 'glad' },
       golden: { 8: 'mutter', 25: 'pop', 30: 'choir', 32: 'twinkle', 42: 'fanfare' },
       crate: { 7: 'rustle', 17: 'thump', 20: 'tiptoe', 76: 'pop', 97: 'honk' },
@@ -470,19 +492,21 @@
       plume: { 14: 'whoosh', 30: 'whoosh', 44: 'whoosh', 58: 'whoosh', 74: 'whoosh', 88: 'mutter' },
       story: { 30: 'page', 50: 'page', 70: 'mutter' },
     },
-    /* what he does all day: softer, unless you asked to see it */
     /* while a thing is taken out, and put away again */
+    bag: { first: takes, last: { 13: 'rustle' } }, // from under his wing, and back
     ends: {
-      work: { first: { 45: 'tick' }, last: { 19: 'knock' } },
-      rush: { first: { 45: 'tick' }, last: { 19: 'knock' } },
-      scribe: { first: { 38: 'rustle', 58: 'yelp' }, last: { 24: 'rustle' } },
-      read: { first: { 40: 'page' } },
+      nest: { first: { 9: 'rustle', 26: 'rustle', 42: 'rustle' }, last: { 9: 'rustle', 26: 'rustle', 46: 'rustle' } },
+      work: { first: { ...takes, 45: 'tick' }, last: { 19: 'knock' } },
+      rush: { first: { ...takes, 45: 'tick' }, last: { 19: 'knock' } },
+      scribe: { first: { ...takes, 38: 'rustle', 58: 'yelp' }, last: { 24: 'rustle' } },
+      read: { first: { ...takes, 40: 'page' } },
       dig: { first: { 8: 'rustle', 16: 'rustle' }, last: { 5: 'rustle', 12: 'rustle' } },
-      mend: { first: { 39: 'pop' } },
+      mend: { first: { ...takes, 39: 'pop' } },
       proud: { first: { 9: 'rustle', 33: 'fanfare' }, last: { 24: 'rustle' } },
-      ponder: { first: { 8: 'rustle', 25: 'rustle', 42: 'rustle' } },
+      ponder: { first: { 8: 'rustle', 25: 'rustle', 42: 'rustle' }, last: { 7: 'rustle', 24: 'rustle', 41: 'rustle' } },
     },
     soft: {
+      types: { 6: 'key', 16: 'key', 26: 'key', 44: 'key', 54: 'key', 72: 'mutter' }, // prettier-ignore
       idle: { 13: 'mutter' },
       sway: { 10: 'rustle', 34: 'rustle', 50: 'rustle', 62: 'rustle' },
       stare: { 26: 'mutter', 50: 'mutter', 72: 'mutter' },
