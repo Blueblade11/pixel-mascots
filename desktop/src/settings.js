@@ -139,5 +139,6 @@ export const extra =
       page: { id: 'time', View: page(kit) },
       alone: true,
       shakes: own().can.shake,
+      types: !own().can.blind,
     };
   };

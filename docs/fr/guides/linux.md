@@ -32,7 +32,7 @@ Sous Linux, chaque bureau laisse une app en savoir plus ou moins. Les réglages 
 - Clique sur une mascotte pour la chatouiller, fais-la glisser où tu veux, fais un clic droit pour son panneau.
 - Si ton bureau affiche des icônes près de l’horloge, l’une d’elles ouvre aussi le panneau, et son menu les fait toutes partir. S’il n’y en a pas, lance **Pixel Mascots** encore une fois pour ouvrir le panneau.
 - **Settings › Places** contient les écrans qu’elles peuvent utiliser et, là où elles peuvent se tenir sur les fenêtres, un choix par programme. **Settings › App** dit si elles démarrent à l’ouverture de session.
-- Quand quelque chose remplit l’écran, un jeu ou un film, elles le quittent et reviennent après. Sous GNOME avec Wayland, elles ne peuvent pas le remarquer : désactive-les pendant ce temps avec **Settings › Mascots › Show mascots**.
+- Quand quelque chose remplit l’écran, un jeu ou un film, elles le quittent et reviennent après. Sous GNOME avec Wayland, elles ne le remarquent qu’avec certains programmes : pour les autres, désactive-les pendant ce temps avec **Settings › Mascots › Show mascots**.
 - **Time**, dans le panneau, contient un minuteur de concentration avec des pauses, et des rappels.
 
 ## Mettre à jour et supprimer

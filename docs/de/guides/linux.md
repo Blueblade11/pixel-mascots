@@ -32,7 +32,7 @@ Unter Linux darf eine App je nach Desktop unterschiedlich viel wissen. Die Einst
 - Klicke auf ein Maskottchen, um es zu kitzeln, zieh es irgendwohin, Rechtsklick öffnet sein Panel.
 - Zeigt dein Desktop Symbole neben der Uhr, öffnet eins davon auch das Panel, und sein Menü schickt alle weg. Gibt es dort keins, starte **Pixel Mascots** noch einmal, dann öffnet sich das Panel.
 - **Settings › Places** hat die Bildschirme, die sie benutzen dürfen, und, wo sie auf Fenstern stehen können, eine Wahl für jedes Programm. **Settings › App** hat, ob sie beim Anmelden starten.
-- Wenn etwas den Bildschirm füllt, ein Spiel oder ein Film, gehen sie weg und kommen danach zurück. Unter GNOME mit Wayland merken sie das nicht: Schalte sie so lange mit **Settings › Mascots › Show mascots** aus.
+- Wenn etwas den Bildschirm füllt, ein Spiel oder ein Film, gehen sie weg und kommen danach zurück. Unter GNOME mit Wayland merken sie das nur bei manchen Programmen: Schalte sie bei den anderen so lange mit **Settings › Mascots › Show mascots** aus.
 - **Time** im Panel hat einen Fokus-Timer mit Pausen und Erinnerungen.
 
 ## Aktualisieren und entfernen

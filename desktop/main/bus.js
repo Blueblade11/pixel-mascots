@@ -11,7 +11,8 @@ export async function join() {
   const bus = dbus.sessionBus(),
     quiet = p => p.catch(() => null);
   bus.connection.on('error', () => {});
-  if (!(await quiet(bus.listNames()))) return null;
+  const late = new Promise(ok => setTimeout(ok, 3000)); // one that lets nobody in may not even say so
+  if (!(await Promise.race([quiet(bus.listNames()), late]))) return null;
   const call = (destination, path, face, member, signature, body) =>
       bus.invoke({ destination, path, interface: face, member, ...(signature && { signature, body }) }, { timeout: 3000 }),
     ask = (...a) => quiet(call(...a)),

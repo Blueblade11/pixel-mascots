@@ -8,6 +8,7 @@ import {
   Menu,
   Notification,
   Tray,
+  dialog,
   ipcMain,
   nativeImage,
   net,
@@ -63,7 +64,12 @@ if (moves) {
 else app.whenReady().then(start);
 
 async function start() {
-  await win.begin();
+  try {
+    await win.begin();
+  } catch (e) {
+    dialog.showErrorBox('Pixel Mascots can’t start', `Your desktop doesn’t let them in: ${e.message}`);
+    return app.exit(1); // better than running where nobody sees it
+  }
   let own = cleanOwn(store.read('app')),
     overlay = null,
     hwnd = 0,
@@ -297,7 +303,25 @@ async function start() {
   ipcMain.on('drop', e => e.sender === overlay?.webContents && beak.drop());
 
   /* ---- what else is going on ---- */
-  setInterval(async () => shown && send('idle', (await win.idle?.()) ?? powerMonitor.getSystemIdleTime()), 1000);
+  /* Where the window in front is, and on which screen: that is where you type, when you do. Only its edges, nothing of what
+     is in it. null is our own */
+  function inFront() {
+    const id = win.front(),
+      r = id && id !== hwnd && win.rectOf(id);
+    if (!r) return null;
+    const s = scale(),
+      o = all(),
+      flat = q => ({ x0: (q.x0 - o.x0) / s, y0: (q.y0 - o.y0) / s, x1: (q.x1 - o.x0) / s, y1: (q.y1 - o.y0) / s }),
+      [x, y] = [(r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2],
+      on = monitors.find(m => x >= m.x0 && x < m.x1 && y >= m.y0 && y < m.y1);
+    return { ...flat(r), screen: on && flat(on) };
+  }
+  setInterval(async () => {
+    if (!shown) return;
+    const s = (await win.idle?.()) ?? powerMonitor.getSystemIdleTime();
+    if (s < 1) send('front', inFront());
+    send('idle', s);
+  }, 1000);
   const lock = on => () => {
     locked = on;
     send('locked', on);
