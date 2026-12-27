@@ -1010,7 +1010,7 @@ layer(),u=PIC_W/2-LEFT,v=PIC_H/2-TOP,h=f%6<3?1:0,fur=["#a4552a","#d9803f","#f4a9
 l,q=>{kit.ell(q,u+1,v,7,5),kit.ell(q,u-5,v-2,4.6,4.4),kit.rect(q,u-5,v-8,3,3)},fur,{tidy:!1}),kit.ell(l,u-6,v+1,2.4,1.8,"#fff0dc"),kit.rect(l,u-7,v-3,2,2,kit.INK),kit.rect(l,u-10,v-
 1,1,1,"#ff9dbd"),kit.rect(l,u+9,v-1,1,2,"#ff9dbd")}),l};const hats=LOOKS.head.filter(c=>!["luckypig","arrow","frog","chicks","flamingo","owl","ghost","antlers"].includes(c));Object.
 assign(own,{about:"Our take on ChatGPT: a small cloud with a screen for a face",basedOn:{what:"ChatGPT, and on the companion in the Codex app",owner:"OpenAI"},feet:{x:37+LEFT,y:GROUND+
-1+TOP},body:{w:40,h:38,over:8,reach:24},turn:"flip",faces:-1,anims:kit.infoOf(),draw:(id,f,o)=>SOLO[id]?SOLO[id](f):kit.frame(id,f,o),intro:kit.introOf,outro:kit.outroOf,hold:id=>ANIM[id]?.
+1+TOP},body:{seat:6,w:40,h:38,over:8,reach:24},turn:"flip",faces:-1,anims:kit.infoOf(),draw:(id,f,o)=>SOLO[id]?SOLO[id](f):kit.frame(id,f,o),intro:kit.introOf,outro:kit.outroOf,hold:id=>ANIM[id]?.
 up,undo:!0,stands:id=>ANIM[id]?.at&&(37-ANIM[id].at[0])*kit.SIZE,fps:id=>ANIM[id]?.fps||RATE,gaze:{speed:7,patience:16},peeks:.03,states:{idle:["idle","idle","sway","roof","stare",
 "hover"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["jump","drink","drizzle","spark","emoji","signal","lowbatt","fluff","bow","yawn","sneeze","ball"],
 thinking:["think","ponder","storm","pace"],writing:["work","rush","scribe"],tool:["search","cables","read"],subagents:["cables","signal","work"],calling:["thunder"],thanks:["bow"],
