@@ -514,7 +514,7 @@ const NECKS = {
   /* the star postie's bag hangs at his side, so it only follows his head a little */
   satchel: { s: (a, x, y) => { strap(a, x, y, '#dc4654', 2); satchel(a, 46 + (x - 28) * .3, 36 + (y - 31) * .4); }, f: (a, x, y) => { const l = layer(); line(l, x - 6, y + 6, x + 8, y + 11, '#dc4654', 2); stamp(a, l, { thin: l }); satchel(a, x + 9, y + 9); } },
   bandana: { s: (a, x, y) => kerchief(a, [[x + 11, y + 1], [x + 9, y + 6], [x + 4, y + 13], [x - 2, y + 7]], x, y), f: (a, x, y) => kerchief(a, [[x - 8, y + 6], [x + 9, y + 6], [x + .5, y + 15]], x, y) },
-  lei: { s: (a, x, y) => garland(a, [[x + 11, y + 2], [x + 8, y + 7], [x + 3, y + 10], [x - 2, y + 10]]), f: (a, x, y) => garland(a, [[x - 8, y + 7], [x - 4, y + 11], [x + 1, y + 12], [x + 6, y + 10], [x + 9, y + 6]]) },
+  lei: { s: (a, x, y) => lei(a, [[x + 12, y - 1], [x + 10, y + 4], [x + 6, y + 8], [x + 1, y + 11], [x - 4, y + 10]]), f: (a, x, y) => lei(a, [[x - 9, y + 5], [x - 6, y + 9], [x - 1, y + 12], [x + 4, y + 11], [x + 8, y + 7]]) },
   medal: { s: (a, x, y, f, up) => { strap(a, x, y, '#4f8df5', 3); sash(a, x + 1, y + 7, x + 4, y + 10); coin(a, x + 3, Math.min(y + (up ? 10 : 13), FLOOR - 5), f); }, f: (a, x, y, f, up) => { sash(a, x - 6, y + 6, x - 1, y + 10); sash(a, x + 6, y + 6, x + 1, y + 10); coin(a, x, Math.min(y + (up ? 10 : 13), FLOOR - 5), f); } },
 };
 /* What comes from outside (player/addons.js), worn like his own: { rows, pal, w, h, x, y }, x and y are the spot of it that sits on him. Without a picture it goes again */
@@ -588,6 +588,10 @@ function wreath(a, b) {
   garland(a, [.02, .34, .66, .98].map((k, n) => { const [x, y] = at(k); return [x, y - (n % 3 ? 3 : 1)]; }), 1);
 }
 /* big flowers in a row, five petals each */
+/* flowers on a string of leaves, which look out between them */
+function lei(a, at) {
+  const l = layer(); for (let i = 1; i < at.length; i++) line(l, ...at[i - 1], ...at[i], '#3f9c4f', 3); for (const [i, [x, y]] of at.entries()) if (i) { const u = (x + at[i - 1][0]) / 2, v = (y + at[i - 1][1]) / 2; rect(l, Math.round(u) - 1, Math.round(v) - 2, 3, 5, '#6cc463'); } stamp(a, l, { shade: false }); garland(a, at);
+}
 function garland(a, at, from = 0) {
   at.forEach(([x, y], n) => { x = Math.round(x); y = Math.min(Math.round(y), FLOOR - 4); const l = layer(), c = PETALS[(n + from) % 5], m = mix(c, '#7a4a8c', .28); for (const [i, j] of [[0, -2], [-2, 0], [2, 0], [0, 2]]) { put(l, x + i, y + j, c); put(l, x + i / 2, y + j / 2, c); } for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) put(l, x + i, y + j, j > 0 ? m : c); for (const [i, j] of [[-1, -2], [2, -1], [1, 2], [-2, 1]]) put(l, x + i, y + j, m); rect(l, x, y, 1, 1, c === '#ffd84d' ? '#c9722a' : '#ffc94d'); stamp(a, l, { shade: false }); });
 }
@@ -653,7 +657,7 @@ const SUITS = {
     face: (a, h, x, y, w) => { const l = layer(); if (w > 10) poly(l, [[x - 3, y + 2], [x + 3, y + 2], [x + 2, y + 4], [x, y + 5], [x - 2, y + 4]], '#ff9a3c'); else poly(l, [[x - 7, y - 1], [x - 7, y + 3], [x - 12, y + 2]], '#ff9a3c'); stamp(a, l, { shade: false }); },
     back: (a, x, y, f, front) => { const u = wave(f, 2) > .2 ? 1 : 0; for (const s of front ? [-1, 1] : [1]) { const l = layer(), m = x + (front ? s * 9 : 0); poly(l, [[0, 2], [0, -4], [5, -8 - u], [9, -7 - u], [8, -4 - u], [10, -3], [7, 0], [8, 2], [4, 4]].map(([i, j]) => [m + s * i, y + j]), '#ffc233'); stamp(a, l); } } },
   // he hides in a heap of leaves, or he is one
-  autumn: { smooth: true, bare: false, hat: 'acorn', fill: (x, y, q = {}) => { const v = y - (q.y || 0), cx = Math.floor(x / 5), cy = Math.floor(v / 5); let b = 99, b2 = 99, c = 0; for (let j = cy - 1; j <= cy + 1; j++) for (let i = cx - 1; i <= cx + 1; i++) { const h = ((i * 73 + j * 151 + 9999) * 37) % 97, d = Math.hypot(x - (i + .2 + h % 7 / 10) * 5, v - (j + .2 + h % 5 / 7) * 5); if (d < b) { b2 = b; b = d; c = h % 4; } else if (d < b2) b2 = d; } const leaf = ['#e8622e', '#f2a63b', '#c93f35', '#ffcf4a'][c]; return b2 - b < .7 ? mix(leaf, '#6b2f1c', .4) : leaf; } },
+  autumn: { smooth: true, bare: false, hat: 'acorn', fill: (x, y, q = {}) => { const v = y - (q.y || 0), j = Math.floor(v / 7), w = x + (j & 1) * 5, i = Math.floor(w / 10), a = w - i * 10 - 4.5, b = v - j * 7 - 3, h = (((i + j * 2) % 3) + 3) % 3; if (Math.abs(a) / 4.6 + Math.abs(b) / 3.4 < 1) { const [c, s] = [['#ffd257', '#d9962c'], ['#d23f34', '#8f2620'], ['#ffb03f', '#c9702a']][h]; return Math.abs(a - b * (h ? 1 : -1)) < .8 ? s : c; } return '#ea7430'; } },
   reindeer: { smooth: true, bare: false, hat: 'antlers', fill: (x, y, q = {}) => (q.k === 'leg' || q.k === 'sleeve' || q.k === 'arm') && y > 44 ? '#5c3a2a' : q.k === 'belly' ? '#f0d9b5' : q.k === 'body' && near(x, y - (q.y || 0), [[37, 32], [42, 30], [41, 35], [46, 33]], .8) ? '#f0d9b5' : '#b5753f',
     face: (a, h, x, y, w, f) => { const l = layer(), [i, j] = w > 10 ? [x, y + 1] : [x - 8, y - 1]; circ(l, i, j, 2.4, '#ff3b4e'); stamp(a, l); put(a, i - 1, j - 1, '#ffd0d4'); } },
   // bones on a dark suit, and a skull with his own eyes in it
