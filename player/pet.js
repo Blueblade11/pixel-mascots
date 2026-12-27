@@ -20,6 +20,8 @@ const SOON = 1.7, // seconds: as long as the others wait for somebody without ge
   FAR = 12; // drawn pixels: more than that in one go is no stride, and it is simply there
 
 const BRIEF = ['done', 'tap', 'tickle', 'failed', 'thanks', 'thinking', 'full', 'meet'];
+/* how far apart two stand who rest beside each other, in the room their bodies need: a bill or a tail sticks out a little */
+const BESIDE = 1.1;
 /* how far in front of it the coin comes to rest in its `coin` animation, in drawn pixels */
 const COIN_AT = 34.5;
 export class Pet {
@@ -204,10 +206,10 @@ export class Pet {
   room(x = this.x) {
     const [a, b] = this.range(),
       l = this.world.pets.filter(q => q !== this && !q.gone && (q.heading || q.on) === this.key),
-      gap = at => l.reduce((n, q) => Math.min(n, Math.abs(q.bound - at) / (q.half + this.half)), 0.95);
+      gap = at => l.reduce((n, q) => Math.min(n, Math.abs(q.bound - at) / (q.half + this.half)), BESIDE);
     let best = clamp(x, a, b),
       most = gap(best);
-    for (let d = 8; most < 0.95 && d < b - a; d += 8)
+    for (let d = 8; most < BESIDE && d < b - a; d += 8)
       for (const at of [x - d, x + d])
         if (at >= a && at <= b && gap(at) > most + 0.02) {
           best = at;
