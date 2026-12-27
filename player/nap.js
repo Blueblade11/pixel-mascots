@@ -24,6 +24,7 @@ export function calm(w, t) {
     !w.parting.size &&
     !w.littles.size &&
     !w.toy &&
+    !w.snailpost?.moving &&
     !w.water &&
     !w.tag.on &&
     !w.together.dangers.size &&

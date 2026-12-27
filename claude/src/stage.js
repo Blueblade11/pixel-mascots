@@ -173,6 +173,7 @@ function start(surface) {
     key: KEY,
     t: speak,
     starter: !props.all,
+    snail: { runsOn: 120 }, // only typing is heard here
     still: () => surface.isMotionReduced,
     onOpen: () => {},
     onPanel: (id, tab) => {
