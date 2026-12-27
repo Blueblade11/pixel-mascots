@@ -84,6 +84,7 @@ They stay out of the way: a mascot in front of a button walks aside, and turns s
 | `pesky.js`              | What they do to annoy each other                                |
 | `pranks.js`             | What they do to each other because of what they are like        |
 | `visitor.js`            | Another mascot who comes by for a scene                         |
+| `nap.js`                | No step between two pictures while nobody moves                 |
 | `tag.js`                | The name of a thing on the ground, when the pointer rests on it |
 | `parcels.js`            | The snail post in numbers: how often, and what is in it         |
 | `post.js`               | A new version: when to ask for it, and the parcel               |

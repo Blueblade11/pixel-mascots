@@ -19,6 +19,14 @@ const { data, ps, tell, launch, connect } = begin({
 });
 let app = null,
   page = null;
+/* Linux switches its consoles with Ctrl, Alt and an F key */
+const [AWAY, KEEP] = process.platform === 'linux' ? ['J', 'K'] : ['F11', 'F12'];
+/* asked at its door: under Wayland the one that runs isn't the one that was started */
+const gone = () =>
+  fetch('http://127.0.0.1:9336/json').then(
+    () => false,
+    () => true,
+  );
 const start = async () => {
     app = launch();
     page = await connect();
@@ -106,7 +114,7 @@ try {
   await page.run(id => desktop.say('book', 'remove', id), kept.id);
   check('taken out', !!(await until(async () => list().length === 0)), list());
   await page.run(() => void desktop.restore());
-  check('it closes to start again', !!(await until(async () => app.exitCode !== null, 15000)));
+  check('it closes to start again', !!(await until(gone, 15000)));
   page.close();
   check('the moment is back', list()[0]?.id === kept.id && fs.existsSync(path.join(data, `mascots/moments/${kept.id}.json`)));
   check('and what was there before is kept', fs.existsSync(path.join(data, 'mascots/before the backup.mascots')));
@@ -114,26 +122,28 @@ try {
   await start();
   check('they are still the same four', (await page.run(() => pixelMascots.store.world.pets.length)) === 4);
 
-  /* the shortcuts */
-  await page.run(() => desktop.say('own', { keys: { away: 'Ctrl+Alt+F11', keep: 'Ctrl+Alt+F12' } }));
-  await wait(600);
-  check(
-    'Windows took both shortcuts',
-    JSON.parse(fs.readFileSync(path.join(data, 'mascots/app.json'), 'utf8')).keys.keep === 'Ctrl+Alt+F12' &&
-      (await page.run(async () => (await desktop.begin()).own.taken.length)) === 0,
-  );
-  if (process.argv.includes('--keys')) {
-    await wait(6000);
-    await tell('keys ^%{F12}');
-    check('one opens the window', !!(await until(() => has('Keep in the book'), 10000)));
-    await page.run(() => pixelMascots.album.close());
-    await wait(500);
-    const on = () => JSON.parse(fs.readFileSync(path.join(data, 'mascots/settings.json'), 'utf8')).on !== false;
-    await tell('keys ^%{F11}');
-    check('one sends them away', !!(await until(async () => !on(), 10000)));
-    await wait(1500);
-    await tell('keys ^%{F11}');
-    check('and brings them back', !!(await until(async () => on(), 10000)));
+  /* the shortcuts, where the desktop lets a program have some */
+  if (await page.run(async () => (await desktop.begin()).own.can.keys)) {
+    await page.run((away, keep) => desktop.say('own', { keys: { away, keep } }), `Ctrl+Alt+${AWAY}`, `Ctrl+Alt+${KEEP}`);
+    await wait(600);
+    check(
+      'the system took both shortcuts',
+      JSON.parse(fs.readFileSync(path.join(data, 'mascots/app.json'), 'utf8')).keys.keep === `Ctrl+Alt+${KEEP}` &&
+        (await page.run(async () => (await desktop.begin()).own.taken.length)) === 0,
+    );
+    if (process.argv.includes('--keys')) {
+      await wait(6000);
+      await tell(`keys ^%{${KEEP}}`);
+      check('one opens the window', !!(await until(() => has('Keep in the book'), 10000)));
+      await page.run(() => pixelMascots.album.close());
+      await wait(500);
+      const on = () => JSON.parse(fs.readFileSync(path.join(data, 'mascots/settings.json'), 'utf8')).on !== false;
+      await tell(`keys ^%{${AWAY}}`);
+      check('one sends them away', !!(await until(async () => !on(), 10000)));
+      await wait(1500);
+      await tell(`keys ^%{${AWAY}}`);
+      check('and brings them back', !!(await until(async () => on(), 10000)));
+    }
   }
 } catch (e) {
   console.error(e);

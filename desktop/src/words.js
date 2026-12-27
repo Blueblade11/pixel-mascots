@@ -244,3 +244,18 @@ export const WORDS = {
   backupNot: 'That didn’t work. Try another folder.',
   restoreNot: 'That file is no backup of Pixel Mascots, or it is broken.',
 };
+/* what has another name on Linux, where no two desktops are alike */
+export const LINUX = {
+  away: 'Nobody is out, and nothing runs. Start Pixel Mascots again to get back here.',
+  place_floor: 'Along the bottom of the screen',
+  map_floor: 'Bottom of the screen',
+  throughHelp: 'Clicks go to the window behind them. Start Pixel Mascots again to get back here',
+  startup: 'Start when you log in',
+  moveHelp: 'Animations are turned off in your system’s settings, so they hold still. Starts the app again',
+  asksWhy:
+    'Animations are turned off in your system’s settings, so your mascots don’t move. Should they move all the same? It changes nothing else on your computer.',
+};
+/* and where no program may know where the others have their windows */
+export const NO_WINDOWS = {
+  placesHelp: 'Click where they may go. This desktop tells no program where your windows are, so they can’t stand on them.',
+};

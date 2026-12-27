@@ -28,7 +28,7 @@ const WAITS = { claude: ['SessionEnd'], codex: ['Stop', 'Interrupt', 'SessionEnd
 const plugin = ({
   port,
   secret,
-}) => `/* Written by the Pixel Mascots app for Windows, which takes it away again when you switch OpenCode off there.
+}) => `/* Written by the Pixel Mascots app, which takes it away again when you switch OpenCode off there.
    It tells the app on this computer when a chat is at work, asks you something or is done, and in which folder. Nothing else. */
 import http from 'node:http';
 const KINDS = {
