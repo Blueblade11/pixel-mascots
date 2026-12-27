@@ -75,7 +75,7 @@ export async function begin(line, x) {
     GIVE = `${SCRIPT}-raise`;
   async function raise(id) {
     const [uuid] = [...ids].find(([, n]) => n === id) || [];
-    if (!uuid) return;
+    if (!uuid || !fs.existsSync(dir)) return; // the app is closing
     fs.writeFileSync(
       giver,
       `const w = workspace.windowList().find(w => String(w.internalId) === ${JSON.stringify(uuid)});\nif (w && !w.minimized) workspace.activeWindow = w;\n`,
