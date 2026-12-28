@@ -23,11 +23,13 @@ Wenn du nur die Desktop-App hast, trag es von Hand ein. Öffne die Einstellungsd
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+Mit `autoUpdate` holt Claude Code neue Versionen von selbst.
 
 Starte dann eine neue Sitzung im Code-Tab. Eine schon offene Sitzung bekommt sie nicht. Hast du sie von Hand eingetragen, braucht es zwei neue Sitzungen: Die erste holt sie nur.
 
@@ -36,11 +38,14 @@ Starte dann eine neue Sitzung im Code-Tab. Eine schon offene Sitzung bekommt sie
 - `/mascots` öffnet ihr Panel: Pflege, Outfits, Funde und Einstellungen.
 - Nimm eines mit der Maus hoch und lass es los, oder wirf es.
 - Der Ton ist aus, bis du ihn unter **Settings › Sound** einschaltest.
+- Während du arbeitest, bringt eine Postschnecke ein Bündel, höchstens zweimal am Tag: Snacks, manchmal Münzen und ab und zu etwas zum Anziehen. Klick es an, und eins von ihnen macht es auf. **Settings › Progress** sagt, wie weit das nächste noch weg ist und was drin sein kann. In manchen Bündeln steckt etwas, das man nicht kaufen kann, zum Beispiel eine Baskenmütze oder eine Propellermütze, für jedes von ihnen in der passenden Größe.
 - Lieber gar niemand? Schalte **Settings › Mascots › Show mascots** aus, dann gehen alle weg, bis du es wieder einschaltest. Level und Kleidung bleiben.
 
 ## Aktualisieren und entfernen
 
-Zum Aktualisieren:
+Gibt es eine neue Version, bringt dir eins von ihnen ein Päckchen, und im Panel steht eine Zeile dazu. Den Schalter dafür hat **Settings › App**.
+
+Mit `"autoUpdate": true` in der Einstellungsdatei, wie oben, aktualisiert Claude Code sie selbst. Sonst:
 
 ```bash
 claude plugin marketplace update dumiflex

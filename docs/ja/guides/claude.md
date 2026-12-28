@@ -23,11 +23,13 @@ claude plugin install pixel-mascots --marketplace DumiFlex/claude-plugins
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+`autoUpdate` があると、Claude Code が新しいバージョンを自分で取得します。
 
 そのあと Code タブで新しいセッションを始めます。すでに開いているセッションには現れません。手で追加した場合は、新しいセッションが2回必要です。1回目はダウンロードするだけです。
 
@@ -36,11 +38,14 @@ claude plugin install pixel-mascots --marketplace DumiFlex/claude-plugins
 - `/mascots` でパネルが開きます。お世話、服、見つけたもの、設定があります。
 - マウスで持ち上げて放したり、投げたりできます。
 - 音は、**Settings › Sound** でオンにするまで出ません。
+- 作業しているあいだに、郵便かたつむりが包みを届けます。1日に2回までで、中身はおやつ、ときどきコイン、たまに身につけるものです。クリックすると誰かが開けてくれます。次の包みまでの時間と中身の確率は **Settings › Progress** で見られます。ときどき、ベレー帽やプロペラ帽のように買えないものが入っています。大きさはそれぞれに合わせてあります。
 - 誰もいないほうがいいですか？**Settings › Mascots › Show mascots** をオフにすると、またオンにするまで全員いなくなります。レベルと服は残ります。
 
 ## 更新と削除
 
-更新するには:
+新しいバージョンが出ると、だれかが小包を持ってきて、パネルにも1行表示されます。切り替えは **Settings › App** にあります。
+
+上のように設定ファイルに `"autoUpdate": true` があれば、Claude Code が自分で更新します。ない場合は:
 
 ```bash
 claude plugin marketplace update dumiflex

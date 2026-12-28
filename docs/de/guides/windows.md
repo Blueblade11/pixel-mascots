@@ -22,13 +22,21 @@ Um sie ohne Installation auszuprobieren, nimm stattdessen die Zip-Datei, entpack
 - **Settings › Places** sagt für jedes Programm unter **Programs**, ob sie auf seinen Fenstern stehen dürfen. DeepSeek Harness ist von Anfang an ausgenommen, weil es eigene Maskottchen haben kann.
 - Dort stehen auch die Bildschirme, die sie benutzen dürfen. **Settings › App** hat, ob sie mit Windows starten.
 - Wenn etwas den Bildschirm füllt, ein Spiel oder ein Film, gehen sie weg und kommen danach zurück.
+- **Care** im Panel hat **Keep this moment**: eine Postkarte, ein Sofortbild oder eine Sammelkarte von dem, was sie gerade getan haben, als Bild oder bewegt. Dahinter ist jeder Hintergrund, den du hast. Was du behältst, kommt in ein Buch mit einer Seite für jeden Tag und Fächern für die Karten.
+- Ab und zu macht jemand von ihnen ein Foto von etwas Besonderem und fragt, ob du es willst. Mit **Share …** wählst du Bild, Hintergrund und Form, und ohne Antwort wartet es eine Woche im Buch. Das Buch schaut hinter dem Panel hervor. Unter **Settings › Behaviour** schaltest du nur die Frage oder auch die Fotos ab, und unter **Settings › App** gibt es einen Bilderrahmen für den Desktop.
+- **Settings › App** hat ein Tastenkürzel, das alle wegschickt oder zurückholt, eins, das einen Moment behält, und eine Sicherung von allem in einer Datei.
+- **Time** im Panel hat einen Fokus-Timer mit Pausen: Eins der Maskottchen arbeitet mit einer Sanduhr neben dir, die anderen schlafen. Dort sind auch die Erinnerungen. Zur eingestellten Zeit bringt jemand einen Brief, und er bleibt liegen, bis du antwortest.
+- Während du arbeitest, bringt eine Postschnecke ein Bündel, höchstens zweimal am Tag: Snacks, manchmal Münzen und ab und zu etwas zum Anziehen. Klick es an, und eins von ihnen macht es auf. **Settings › Progress** sagt, wie weit das nächste noch weg ist und was drin sein kann. In manchen Bündeln steckt etwas, das man nicht kaufen kann, zum Beispiel eine Baskenmütze oder eine Propellermütze, für jedes von ihnen in der passenden Größe.
+- Arbeitest du mit Claude Code, Codex oder OpenCode? **Settings › Behaviour › News from coding tools** gibt jedem davon ein Maskottchen. Es arbeitet, solange das Programm arbeitet, ruft dich, wenn es dich etwas fragt, und sagt Bescheid, wenn es fertig ist. Alles ist aus, bis du es einschaltest, und vorher siehst du, was in die Einstellungen des Programms geschrieben wird. In Codex gibst du danach `/hooks` ein und erlaubst die Zeilen. Alles bleibt auf deinem PC.
 - Lieber gar niemand? Schalte **Settings › Mascots › Show mascots** aus, dann gehen alle weg, bis du es wieder einschaltest. Level und Kleidung bleiben.
 
 <img src="../../guides/images/windows.png" width="320" alt="Das Panel der App: Salty als Plumpudding, und Hüte zum Anprobieren">
 
 ## Aktualisieren und entfernen
 
-Zum Aktualisieren lade die neue Version herunter und starte sie. Die App sucht nicht selbst nach Updates. Zum Entfernen deinstalliere **Pixel Mascots** in den Einstellungen von Windows. Level und Kleidung bleiben in `%APPDATA%\Pixel Mascots`; lösche den Ordner, wenn du sie nicht mehr willst.
+Gibt es eine neue Version, bringt dir eins von ihnen ein Päckchen, und im Panel steht eine Zeile dazu. Den Schalter dafür hat **Settings › App**.
+
+**Download** im Panel holt die neue Version. Starte sie, und sie ersetzt die alte. Dafür fragt die App einmal am Tag GitHub; über dich wird nichts gesendet. Zum Entfernen deinstalliere **Pixel Mascots** in den Einstellungen von Windows. Level und Kleidung bleiben in `%APPDATA%\Pixel Mascots`; lösche den Ordner, wenn du sie nicht mehr willst.
 
 ## Wenn etwas nicht stimmt
 

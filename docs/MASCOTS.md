@@ -47,11 +47,21 @@ Every mascot has **one place of his own** where his things come from and go back
 - It moves in whole pixels. Drawn between two, its outline is a pixel wider here and narrower there, and it wobbles all the way it is carried. The drawings have `planted` for that, and a test checks every item.
 - In a mouth, what is past the lips is in front of everything, and the rest is hidden in the cheek. If it is too tall for the mouth, the mouth opens wider or it comes out lying down.
 
-Go through every move with a thing in it picture by picture and check these nine.
+- His own things go from where he keeps them straight into his hand, and back from the hand. Only what lies on the ground already is picked up from there (`up` in `art.js`, and `lying`), and nobody puts away what lies there only to take it out again.
+- A hand gets everywhere on a path you can follow. It never leaps from one place to the next between two pictures.
+- What he holds is in front of what he wears: ties, medals, masks, moustaches and bags never cover it. What floats over him or sits on his head goes above his hat.
+- An arm grows out of its hand or shoulder and shrinks back into it. It is never there in one picture and gone in the next, and a hand that holds something is in front of it all the time.
+- Nobody goes anywhere for nothing. A hand, a head or a bird that is needed again right away stays where it is, and doesn't go home in between (`stays` in Nook's `art.js` and in Bruno's). Food nobody has to bite into goes straight from the mouth down.
+
+Go through every move with a thing in it picture by picture and check all of these.
 
 **Nobody and nothing comes through the side of the picture.** On a page there is nothing there: whoever walks in at the side appears in mid-air. Nothing is cut off there either, and nothing dissolves.
 
 - Small ones, visitors and things on the ground climb up from behind the edge everybody stands on, a few steps away from him, and walk from there. They leave by going down behind it again.
+- Clothes end like clothes do: with a hem, a fringe or a torn edge that follows the body, never in a straight cut across it.
+- What a mascot has on stays with it. Nook's hats belong to the house: when he looks out of the roof, a hand pushes the hat off the hatch and pulls it back later. It never turns up on somebody else's head. The house goes down once and stays at that height: what opens is the roof, the hatch, or the bow of the love lock and then its hatch.
+- What stands on the ground, such as a bush, a tub or a camera (`stand(…, STANDS)` in `player/plays.js`), is behind everybody who is not behind it or in it. They get there with `vault`: over it, and the sides change up in the air. Whoever is found or climbs out is in front of it again.
+- Carrying nothing means empty hands. A drawing never shows a present because nobody said what it holds.
 - What belongs in the sky, such as a moon, rises from behind him.
 - A tool doesn't float: somebody holds it.
 
@@ -70,7 +80,12 @@ In `art.js`, `item` is for things people give him. Everything else that goes on 
 - Hands really hold what they hold, and every thing can be recognised.
 - Letters are never mirrored, whichever way he faces.
 - What is hard stays hard: a house, a brick or a rock doesn't stretch when it jumps. The legs bend, and what is loose on it swings.
+- A face keeps its pixels. When the body turns, eyes and mouth go where the turn takes them, upright or turned by a quarter, and are never drawn at an angle (`level` in most `art.js`, `place` in Nook's). `test/faces.test.mjs` counts their shapes.
+- A mouth is open only while something comes out of it or goes in: open it on the frames that have a sound.
+- What comes off him (feathers, crumbs) has the colour you see on him in that costume, lands on the floor and fades there.
 - Nothing is cut off at the edge of the picture, and one pose flows into the next.
+
+**Rounds.** The player keeps the pictures of an animation that goes round and shows them again, so from the second round on every round has to be like the one before: `f` in it goes round as well (`sin(f * TAU / 24)`, not `sin(f / 4)`). When something really has to go at a pace of its own, its name goes into `DRIFTS` (an animation) or `LIVELY` (an outfit) in `player/kept.js`, and it is drawn every time. The tests say which.
 
 **Walking.** The foot in the air goes forward, the foot on the ground stays where it is while the body moves on. In the picture that means: on the ground a foot goes _against_ the way he walks. This went wrong more than once, and it looks like walking backwards. It holds for everything that walks, in secrets and small moments too: visitors, small ones, chicken legs. Whoever comes in from the left faces right, and turns round before leaving. Nobody goes somewhere and slides back. The tests count every way of walking a mascot has, and you look at it as well: walk him past something that stands still.
 
@@ -85,9 +100,9 @@ In `art.js`, `item` is for things people give him. Everything else that goes on 
 | Colours                 | 4 or more                                                                                                                                                                                                                             |
 | Hero costume            | `costume`, with a hero pose in golden rays                                                                                                                                                                                            |
 | Food, things            | 4 dishes, 8 things. Each does something, and he eats what he was given                                                                                                                                                                |
-| Achievements            | 8 of his own, each with a drawn picture of 24 by 24 (`tools/badges.mjs`)                                                                                                                                                              |
+| Achievements            | 8 of his own, each with a drawn medal (`tools/badges.mjs`)                                                                                                                                                                            |
 | Special moves           | 4 or more in `acts.js`                                                                                                                                                                                                                |
-| His temper              | `gaze` (how he looks at the pointer), `shake` with `shaken` and `woozy`, `swim`, `slip`, `watches`, `pranks`, `crowd`                                                                                                                 |
+| His temper              | `gaze` (how he looks at the pointer), `shake` with `shaken` and `woozy`, `swim`, `slip`, `watches`, `onlooker`, `pranks`, `crowd`                                                                                                     |
 | His little ones         | They help as subagents and come along in scenes                                                                                                                                                                                       |
 | Emojis                  | 22, in `tools/emojis/<id>.js`                                                                                                                                                                                                         |
 
@@ -104,17 +119,21 @@ Give rarities by what the others have: the same thing is equally rare for all of
 
 ## With the others
 
+- Music: `tunes`, what only he listens to music with, and `nod`, listening with empty hands (states `listen` and `nod`). A beat is half a second and a round is eight of them, and he sways as the others do (`Math.sin` over four beats, to the right first), so that everybody moves together. Notes come out from behind something and are gone when the round is over. Nothing he puts down may be needed by a neighbour: `player/beat.js` measures how far his picture goes to each side and gives him that much room.
+- While you type: `mind`, sitting with you and looking down at the text, in rounds and without a sound. When the text is somewhere else the drawing gets `gaze` (or `lx` and `ly`), and then nothing may stay behind that only makes sense for a text below. `types`, typing along in his own way, and `well`, a small nod of about a second once you are done (states of the same names). None of them ever looks as if he had read what you wrote.
 - The band: an instrument nobody else has (`player/band.js`, its picture in `player/pictures.js`) that he plays while the others play theirs, and a turn to begin the carol (`player/carol.js`).
 - Whom he gets on with from the start (`BORN` in `player/rules.js`), and his lines in `site/together.js`.
 - His own things others can take (`props`), and how he holds theirs (`hands`).
 - At least one scene only he can start, and one of his secrets that others join (`player/together.js`, `player/twists.js`; Nook's are in `player/neighbours.js`).
 - Who comes by in a scene is the real mascot, and walks in from the side.
-- Those who watch react the way they are: `crowd`, `watches`, `insulated`, `heavy`, `unmoved`.
+- Those who watch react the way they are: `crowd`, `watches`, `onlooker`, `insulated`, `heavy`, `unmoved`. Nobody has to stand there and stare: everybody notices in their own time and looks first, and only whoever is in the way moves. In a scene use `s.aside(a, b)` for that, and `s.each(guests, …)` when several of them do the same, so they don't do it at the very same instant.
 - Not everything is Gus's fault. A joke that blames him needs an ending for when he isn't there.
 
 ## How he sounds
 
-- Every animation has a sound, and every beat you see is heard. What is silent on purpose is named in `QUIET` in `test/sound.test.mjs`. The `intro` and `outro` have theirs too (`ends`).
+- Every animation has a sound, and every beat you see is heard. What is silent on purpose is named in `QUIET` in `test/sound.test.mjs`. The `intro` and `outro` have theirs too: `bag` is what taking out and putting away sounds like for this mascot, `ends` is for the ones that differ.
+- A sound lasts as long as what you see: music as long as the record turns, a drill as long as it drills.
+- Nothing buzzes: no held note under 100 Hz, none that flips between two pitches or shakes more than about ten times a second (`test/sound.test.mjs`).
 - **No footsteps.** Walking, running, carrying and pacing make no step, patter, thump or knock. Running may have a voice, on an early frame: it is heard once, when he sets off. Feet are only heard in a story: `sneak`, `flee`, or a gag of his own.
 - **Music lasts as long as its scene**, on any screen. When something crosses the stage, the scene is as long as the stage is wide: give the tune to an animation that goes round, or use `s.music(name, { loop: true })`. In a scene of a fixed length a tune is heard once per cue, so it gets a second one when it would leave a long silence that is not part of the joke.
 - He has a voice for the carol (`sing`), the height he talks at (`tone`), and a tune to come in with (`enter-<id>` in `player/tunes.js`).
@@ -131,21 +150,23 @@ Give rarities by what the others have: the same thing is equally rare for all of
 
 `npm run build` puts him into the player, the plugin, OpenCode and Claude Code. These need a hand:
 
-| Where                                                                                                              | What                                                                            |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `tailor` in `mascots/<id>/art.js`                                                                                  | Where a hat, a scarf, a colour and a snack from another plugin go on him        |
-| `site/pages/<id>.html`                                                                                             | His page, and his face in the menu of all the other pages                       |
-| `site/friends.js`, `friend.css`, `surprise.js`                                                                     | The scene behind him, his colours, what the surprise button does                |
-| `site/together.js`, `site/pages/together.html`                                                                     | Who he is, whom he likes, a button for his scene                                |
-| `site/card-<id>.png`                                                                                               | The picture for shared links, 1200 by 630                                       |
-| `site/pet.mjs`, `site/emojis.js`, `site/sound-lab.js`                                                              | The pet for ChatGPT, his emojis, the page for trying out sounds                 |
-| `mascots/<id>/gifs/`, `mascots/<id>/emojis/`                                                                       | `python tools/gifs.py <id>` and `node tools/emojis.js <id>`                     |
-| `opencode/src/desktop.js`, `panel.js`, `terminal-panel.js`                                                         | The lists of names                                                              |
-| `README.md`, `plugin/README.md`, `plugin/docs/DETAIL.md`, `opencode/README.md`, `claude/README.md`, `docs/guides/` | A section with GIFs, and wherever all of them are named                         |
-| `plugin/src/lang/*.json`                                                                                           | Everything he says and all his titles, in every language                        |
-| `docs/<language>/`, `plugin/docs/<language>/`                                                                      | The same section, table row and note in every language ([how](CONTRIBUTING.md)) |
-| `CREDITS.md`, `NOTICE.md`, `plugin/NOTICE.md`, `opencode/NOTICE.md`, `claude/NOTICE.md`                            | See above                                                                       |
-| `plugin/CHANGELOG.md`                                                                                              | One line under Unreleased                                                       |
+| Where                                                                                                              | What                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tailor` in `mascots/<id>/art.js`                                                                                  | Where a hat, a scarf, a colour and a snack from another plugin go on him                                                                                                                                                                                                                                               |
+| `player/backgrounds/`                                                                                              | His place in `places.js` or a file of its own like `cave.js`, his room in `rooms.js`, what the room has to the sides and high up in `bays.js`, what moves in both in `live.js`, and `OWN` in `list.js`. Mountains, grass, sand and house walls come from `nature.js`, so all backgrounds have the same level of detail |
+| `site/pages/<id>.html`                                                                                             | His page, and his face in the row of faces on the others                                                                                                                                                                                                                                                               |
+| `site/rooms.js`, `site/home.js`, `site/pages/index.html`                                                           | His room in the house on the front page, and what he does when you arrive                                                                                                                                                                                                                                              |
+| `site/friends.js`, `friend.css`, `surprise.js`                                                                     | The scene behind him, his colours, what the surprise button does                                                                                                                                                                                                                                                       |
+| `site/together.js`, `site/pages/together.html`                                                                     | Who he is, whom he likes, a button for his scene                                                                                                                                                                                                                                                                       |
+| `site/card-<id>.png`                                                                                               | The picture for shared links, 1200 by 630                                                                                                                                                                                                                                                                              |
+| `site/pet.mjs`, `site/emojis.js`, `site/sound-lab.js`                                                              | The pet for ChatGPT, his emojis, the page for trying out sounds                                                                                                                                                                                                                                                        |
+| `mascots/<id>/gifs/`, `mascots/<id>/emojis/`                                                                       | `python tools/gifs.py <id>` and `node tools/emojis.js <id>`                                                                                                                                                                                                                                                            |
+| `opencode/src/desktop.js`, `panel.js`, `terminal-panel.js`                                                         | The lists of names                                                                                                                                                                                                                                                                                                     |
+| `README.md`, `plugin/README.md`, `plugin/docs/DETAIL.md`, `opencode/README.md`, `claude/README.md`, `docs/guides/` | A section with GIFs, and wherever all of them are named                                                                                                                                                                                                                                                                |
+| `plugin/src/lang/*.json`                                                                                           | Everything he says and all his titles, in every language                                                                                                                                                                                                                                                               |
+| `docs/<language>/`, `plugin/docs/<language>/`                                                                      | The same section, table row and note in every language ([how](CONTRIBUTING.md))                                                                                                                                                                                                                                        |
+| `CREDITS.md`, `NOTICE.md`, `plugin/NOTICE.md`, `opencode/NOTICE.md`, `claude/NOTICE.md`                            | See above                                                                                                                                                                                                                                                                                                              |
+| `plugin/CHANGELOG.md`                                                                                              | One line under Unreleased                                                                                                                                                                                                                                                                                              |
 
 If he stands for a place the mascots live in, the GIF in that place's guide shows him.
 

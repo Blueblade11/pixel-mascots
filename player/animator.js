@@ -1,4 +1,5 @@
 /* Plays the drawings of one pack on a canvas, and eases from each into the next. */
+import { Album, isKept } from './kept.js';
 import { density } from './util.js';
 const inks = new Map();
 const ink = c => {
@@ -10,8 +11,10 @@ const ink = c => {
   }
   return v;
 };
+export const album = new Album(ink);
 /* one frame onto a canvas that is exactly as large as the picture */
 const drawn = new WeakMap(); // what is on a canvas, and how many times as large it is painted there
+export const onCanvas = canvas => drawn.get(canvas); // { w, h, px }, for whoever wants to draw it somewhere else
 export function paint(canvas, w, h, px) {
   if (canvas.show) return canvas.show(w, h, px); // a canvas that isn't one of a browser takes the picture as it is
   const n = drawn.get(canvas)?.n || 1,
@@ -24,11 +27,14 @@ export function paint(canvas, w, h, px) {
   const x = canvas.getContext('2d'),
     img = x.createImageData(W, h * n),
     q = new Uint32Array(img.data.buffer);
-  if (n === 1) for (let i = 0; i < q.length; i++) q[i] = px[i] ? ink(px[i]) : 0;
-  else
+  /* a number for each pixel first, and then as large as it has to be */
+  const to = n === 1 ? q : new Uint32Array(w * h);
+  if (isKept(px)) px.fill(to);
+  else for (let i = 0; i < to.length; i++) to[i] = px[i] ? ink(px[i]) : 0;
+  if (n > 1)
     for (let b = 0, i = 0; b < h; b++) {
       const from = b * W * n;
-      for (let a = 0; a < w; a++, i++) if (px[i]) q.fill(ink(px[i]), from + a * n, from + a * n + n);
+      for (let a = 0; a < w; a++, i++) if (to[i]) q.fill(to[i], from + a * n, from + a * n + n);
       for (let k = 1; k < n; k++) q.copyWithin(from + k * W, from, from + W);
     }
   x.putImageData(img, 0, 0);
@@ -75,11 +81,24 @@ export class Animator {
       from: null,
       done: null,
     });
+    /* the browser had to start its drawing anew, and what was on the canvas is gone */
+    canvas.addEventListener?.('contextrestored', () => {
+      drawn.delete(canvas);
+      this.redraw = true;
+    });
   }
   get still() {
     return this.holds();
   }
-  /* cycles 0 goes on and on. skip: starts with the prop already in hand. on: ends with it still in hand, for what comes next.
+  /* the picture you see, a colour for each pixel. One that was kept is drawn again when somebody wants to know */
+  get pic() {
+    return (this.picture ||= this.shown && this.pack.draw(...this.shown));
+  }
+  set pic(px) {
+    this.picture = px;
+    this.shown = null;
+  }
+  /* cycles 0 goes on and on. skip: starts with the prop already there, picked up from where it lies. on: ends with it still in hand, for what comes next.
      at: the frame it starts with.
      stay [a, b]: once it is at frame b it goes round between the two, until go() lets it finish.
      The promise says whether it got to the end. */
@@ -88,6 +107,7 @@ export class Animator {
     if (!this.pack.anims[id]) id = this.pack.states.idle[0];
     this.from = this.pic;
     this.mix = this.pic && !this.still ? 0 : 1;
+    if (skip) opts.lying = true;
     Object.assign(this, {
       id,
       opts,
@@ -116,6 +136,12 @@ export class Animator {
     this.pic = this.from = null;
     this.mix = 1;
   }
+  /* goes on at another speed from where it is, without a jump */
+  pace(rate, now = performance.now()) {
+    if (rate === this.rate || !this.id) return;
+    this.t0 = now - ((now - this.t0) * this.rate) / rate;
+    this.rate = rate;
+  }
   settle(ok) {
     const d = this.done;
     this.done = null;
@@ -126,14 +152,17 @@ export class Animator {
   }
   /* Puts the prop away from wherever it is now, so nothing vanishes. False when there is nothing to put away. */
   finish(rate = 2, now = performance.now()) {
-    if (!this.id) return false; // nothing has been drawn yet, so there is nothing to put away
+    if (!this.id || this.opts.laid) return false; // nothing has been drawn yet, or what he has with him lies on the page (nest.js)
     const p = this.pack,
-      out = this.on ? 0 : p.outro(this.id),
+      [into, last, thrown = Infinity] = p.hold?.(this.id) || [0, Infinity], // from where to where in the loop it has the thing in its hand, and when it lets go of it
+      round = p.total(this.id) - p.intro(this.id) - p.outro(this.id),
+      gets = p.intro(this.id) + (this.opts.lying ? 0 : into),
+      out = this.on ? 0 : p.outro(this.id) + Math.max(0, round - last),
       f = Math.max(0, this.f),
       end = this.length - out;
     if (this.still || f >= end || this.opts.undo || (!out && !p.undo)) return false;
     /* still getting it out: he does that backwards, however he would clear up at the end */
-    if (p.undo && f < p.intro(this.id)) {
+    if (p.undo && f < gets) {
       this.opts = { ...this.opts, undo: true };
       this.cycles = 1;
       this.on = false;
@@ -144,10 +173,16 @@ export class Animator {
       return true;
     }
     if (!out) return false;
-    const into = p.intro(this.id) || out,
-      k = Math.min(1, f / into),
-      loop = p.total(this.id) - p.intro(this.id) - out;
-    if (f >= into && loop > 0) this.opts = { ...this.opts, cut: (f - p.intro(this.id)) % loop }; // a drawing may use this to put the prop away the way it is right now
+    /* it has thrown it: that has to land first, so only faster */
+    if (f - p.intro(this.id) >= thrown) {
+      this.stay = null;
+      this.cycles = Math.min(this.cycles, Math.floor((f - p.intro(this.id)) / round) + 1);
+      this.rate = Math.max(this.rate, rate);
+      this.t0 = now - ((f + 1) / p.fps(this.id) / this.rate) * 1000;
+      return true;
+    }
+    const k = Math.min(1, f / (gets || out));
+    if (f >= (gets || out) && round > 0) this.opts = { ...this.opts, cut: (f - p.intro(this.id)) % round }; // a drawing may use this to put the prop away the way it is right now
     this.cycles = 1;
     this.stay = null;
     this.f = this.length - Math.max(1, Math.round(out * k)) - 1;
@@ -166,11 +201,16 @@ export class Animator {
       this.f -= back;
       f -= back;
     }
+    /* its mouth goes with what you hear, not with the pictures of the animation */
+    const open = this.says?.(now) || 0;
+    if (open !== this.open) this.redraw = true;
+    this.open = open;
     if (f <= this.f && !this.redraw) return 0;
     this.redraw = false;
     const n = this.f < 0 ? 1 : Math.max(0, f - this.f),
       len = this.length;
     if (f > this.f) this.heard?.(this.f + 1, Math.min(f, len - 1));
+    this.open = this.says?.(now) || 0;
     this.f = f;
     if (f >= len) {
       const id = this.id;
@@ -197,12 +237,20 @@ export class Animator {
   }
   draw(f, look) {
     const o = { ...this.dress, ...this.opts, ...look, cycles: this.cycles };
+    if (this.open) o.talk = this.open;
     if (this.mix < 1) {
       this.mix = Math.min(1, this.mix + 1 / STEPS);
       o.from = this.from;
       o.mix = this.mix;
     }
-    this.pic = this.pack.draw(this.id, f, o);
-    paint(this.canvas, this.pack.W, this.pack.H, this.pic);
+    const { W, H } = this.pack;
+    if (this.canvas.show) {
+      this.pic = this.pack.draw(this.id, f, o);
+      return paint(this.canvas, W, H, this.pic);
+    }
+    const { drawn: px, kept } = album.get(this.pack, this.id, f, o);
+    this.pic = px;
+    this.shown = [this.id, f, o];
+    if (!kept || drawn.get(this.canvas)?.px !== kept) paint(this.canvas, W, H, kept || px);
   }
 }

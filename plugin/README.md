@@ -21,7 +21,7 @@ dsh plugin --profile web add dsh-pixel-mascots      # in the browser
 dsh plugin --profile desktop add dsh-pixel-mascots  # in the desktop app
 ```
 
-You need DSH 0.2.2 or newer. Updates show up on the **Plugins** page. Stuck? The [guide](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/guides/deepseek-harness.md) has every step.
+You need DSH 0.2.2 or newer. When there is a new version, a mascot brings a parcel and the panel leads you to the **Plugins** page. Stuck? The [guide](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/guides/deepseek-harness.md) has every step.
 
 <img src="https://dumiflex.github.io/pixel-mascots/docs/guides/images/deepseek-harness.gif" width="800" alt="Moby on the message box of DeepSeek Harness: he drops onto it when a question is sent, blows a fountain while the answer is written and sings when it is done">
 
@@ -29,7 +29,7 @@ You need DSH 0.2.2 or newer. Updates show up on the **Plugins** page. Stuck? The
 
 |                                                                                        |                                                                  |                                                                         |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/)           | a small boulder with a big hat                                          |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | a small boulder with a big hat                                          |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | a chameleon who also hangs from the title bar                           |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | a capybara, and the bird that does all the work                         |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | a goose who takes things that are not his                               |
@@ -45,7 +45,7 @@ You choose the first one. The others follow as it gains levels, or all at once w
 - **You see what your chats do.** They think, write and use tools along with the answer. When a chat needs you, a mascot says so, and a click on it opens that chat.
 - **They are fun to have around.** Feed them, throw them, dress them up, and see what they do to each other.
 - **There is a lot to find.** Every mascot has its own secrets and achievements.
-- **They keep out of your way.** They hold still while you type, step aside from buttons, and have a quiet mode. Sounds are one click to turn off.
+- **They keep out of your way.** They sit down with you while you type, step aside from buttons, and have a quiet mode. Sounds are one click to turn off.
 - **You can add your own.** [Make one](https://dumiflex.github.io/pixel-mascots/make.html) from a few pictures, no programming needed.
 
 ## Use it
@@ -66,13 +66,15 @@ It works on its own and next to the Claude Code Style plugin.
 - **Together.** They throw parties, race, have snowball fights, dress up as heroes, run from Salty's boulder and Rollo's yarn, and use, kick or steal each other's things. They also play hide and seek and football, take baths and group photos, swap hats, watch each other's secrets and steal the show, and end up friends or rivals. In races and football Bruno's bird is the referee, with yellow and red cards. The band has an instrument for each of them and Gus at the microphone. And when the spy hangs on his wire, somebody cuts it.
 - **Characters.** Gus chases the others, honks sleepers awake and steals fish (Salty catches lava fish). Bruno doesn't care, Rollo makes himself invisible, Salty hits back. Moby sings everybody to sleep, Bruno is good to stand on, and whoever slides over the ice leaves some behind for the others to slip on.
 - **Pace.** Easter eggs, games and other big scenes wait their turn, and rare gags stay rare.
-- **Coins.** Every new level brings a coin, so does every day you see each other, and very rarely a mascot finds one. Outfits, colours and new kinds of snacks cost 1 to 5.
+- **Coins.** Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer an outfit, a colour or a snack is, the more it costs: 1, 2, 3, 6 or 10.
+- **Snail post.** While you work, a snail in uniform brings a bundle: the first after 15 active minutes, a second one after 90 more. There are snacks in it, sometimes coins, and now and then an outfit, a colour or a new snack, the rarer the bigger the show. Nothing comes twice, and after 14 bundles with nothing to keep the next one has something. It only counts how long you are active, never what you do. The settings show the odds and have a switch. Every so often a bundle has something you can't buy, such as a beret or a propeller cap, in the right size for each of them.
+- **Backgrounds.** On its stage every mascot has a place of its own behind it: Salty a lava cave, Moby the harbour. Under **Outfits › Backgrounds** you pick another for each: its room, the meadow, or one of seven trips, from the beach to the moon. A trip is paid for once, and then all of them can go.
 - **Seasons.** New Year, Valentine's, spring, Easter, summer, autumn, Halloween, Christmas and winter each bring everybody something to wear. It is free once the season is here and stays theirs, or you buy it earlier. In festive times they put on something small by themselves, another thing every day, and the whole costume on the day itself.
 - **Moving in.** You choose your first mascot. The others follow as those you have gain levels, or sooner for 5 coins. A setting opens everything right away.
 - **Finds.** Every mascot has its own secrets and achievements. One you have found can be switched off, so that it only plays when you click it.
 - **Your own.** Under Settings, _Add a mascot_ takes a mascot file, a Codex pet, or a sheet from Aseprite. You see it move before it moves in, and read what is wrong when something is. Two animations are enough to begin with, and a list of steps gives it easter eggs, special moves and scenes with the others. It looks at your pointer too, and it can have one of ten ready-made voices, sounds on its pictures and an instrument for the band. [Make one](https://dumiflex.github.io/pixel-mascots/make.html): no programming needed.
 - **From other plugins.** Hardware Monitor, Comfy Chat and Clean Paste bring hats, snacks, tricks and places to stand on, and the mascots react to them: they sweat when your graphics card gets hot. A badge says where a thing is from, and each plugin has a switch. [For your own plugin](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/other-plugins.md).
-- **Sound.** On from the start, at half volume: Gus honks, Moby sings and Bruno's bird tweets, like on an old handheld. Pick a mascot and it says hello. The loudspeaker at the top of the panel turns it off, and the slider under it sets the volume. You hear them from the side they are on, or the same in both ears: that is in the settings. Every animation has its sounds, easter eggs have tunes of their own, and together they sing a carol, each with a voice and a part of their own. There is nothing to hear while you type, in quiet mode or when the page is hidden.
+- **Sound.** On from the start, at half volume: Gus honks, Moby sings and Bruno's bird tweets, like on an old handheld. Pick a mascot and it says hello. The loudspeaker at the top of the panel turns it off, and the slider under it sets the volume. They sound the same in both ears. If you want to hear them from the side they are on, choose stereo in the settings. Every animation has its sounds, easter eggs have tunes of their own, and together they sing a carol, each with a voice and a part of their own. There is nothing to hear while you type, in quiet mode or when the page is hidden.
 - **Quiet.** Let them sit still, only peek over the edge, or hide, always or between two hours. By default they hold still while you type.
 
 Gus, Moby, Brick and Nimbo fly up to your messages and to the cards in the sidebar, Rollo hangs under the title bar, everybody climbs onto what is shown beside the chat, and you can put anybody anywhere. When a page goes away under their feet they fall, and climb back.
@@ -85,7 +87,7 @@ In a chat the panel opens as a tab of the right sidebar (DSH's own or the one fr
 
 ## What it reads and keeps
 
-It reads the state of your chats in this window (running, waiting, done), not what is written in them. It sends nothing anywhere. Settings and progress are kept in your DSH profile and in this browser.
+It reads the state of your chats in this window (running, waiting, done), not what is written in them. Once a day it has DSH ask npm for the newest version, which **Settings › App** can turn off. Apart from that it sends nothing anywhere. Settings and progress are kept in your DSH profile and in this browser.
 
 Mascots you add yourself are files in `pixel-mascots` in your DSH home (`~/.dsh`), so every browser has them, and only you can reach them while signed in. Where DSH has no web server, this browser keeps them. A mascot file holds pictures and a list of steps, and nothing in it is ever run as a program.
 

@@ -362,6 +362,11 @@ test('they go beside the message box, and wake up when somebody is back', async 
   await beats(1, { awake: true });
   await beats(110);
   assert.ok(!world.pets.some(p => p.busy === 'sleep'));
+  /* something in the message box changed: they look at the box */
+  await beats(1, { typed: true });
+  const { company } = world;
+  assert.ok(performance.now() - company.last < 500);
+  assert.deepEqual([company.place.x0, company.place.x1, company.place.y0], [at.box[0].x0, at.box[0].x1, 500]);
   assert.ok(sent.length > 20);
   assert.equal(new Set(sent).size, sent.length, 'each picture goes over once');
   play.stop();
@@ -633,6 +638,17 @@ test('with sounds off, at no volume or in quiet mode the app gets no sound, also
   play.stop();
 });
 
+test('a mascot that opens the panel between two beats is heard with the next one', () => {
+  const { createPlay } = createRequire(import.meta.url)('../opencode/packs/stage.cjs'),
+    play = createPlay({ kept: { save: { met: ['rollo'] }, settings: { pets: ['rollo'] } } }),
+    beat = () => play.beat({ w: 1000, h: 600, dpr: 2, focused: true, state: { state: 'idle', helpers: [], waiting: null } });
+  beat();
+  play.stage.store.world.onPanel('rollo', 'care');
+  assert.deepEqual(beat().open, ['rollo', 'care']);
+  assert.equal(beat().open, undefined);
+  play.stop();
+});
+
 test('they come and go at the edge of the window, never at the one of the message box', async () => {
   const { createPlay } = createRequire(import.meta.url)('../opencode/packs/stage.cjs'),
     ids = ['rollo', 'gus'], // one that walks and one that flies
@@ -651,12 +667,20 @@ test('they come and go at the edge of the window, never at the one of the messag
     'a large window': { box: [200, 800, 600], beside: sides(200, 800) },
     'a narrow page and the side panel': { box: [12, 588, 600], gaps: [[0, 12, 700]], beside: [[588, 1000, 700]] },
   };
+  /* they share one clock: a beat of one land moves all of them on, so all of them are looked at after each */
+  const looks = new Set();
+  let lag = 0,
+    before = performance.now();
   await Promise.all(
     Object.entries(lands).map(async ([name, land]) => {
       const play = createPlay({ kept: { save: { met: ids }, settings } });
       const beats = async (done, most = 700) => {
         for (let i = 0; i < most; i++) {
+          const t = performance.now();
+          lag = Math.min(50, t - before); // no step is longer than that
+          before = t;
           play.beat({ w: 1000, h: 700, dpr: 2, land, state: { state: 'idle', helpers: [], waiting: null } });
+          for (const look of looks) look();
           if (done()) return;
           await new Promise(r => setTimeout(r, 15));
         }
@@ -670,8 +694,11 @@ test('they come and go at the edge of the window, never at the one of the messag
       /* nothing else comes in between */
       const go = world.pets.map(p => p.go.bind(p));
       for (const p of world.pets) p.go = async () => {};
-      /* less than a step of it is still to be seen */
-      const seen = q => q.x + q.half > 14 && q.x - q.half < 986 && q.y - q.high < 686;
+      /* less than a step of it is still to be seen; on a busy machine the steps are longer */
+      const seen = q => {
+        const step = 14 * Math.max(1, lag / 12);
+        return q.x + q.half > step && q.x - q.half < 1000 - step && q.y - q.high < 700 - step;
+      };
       for (const place of land.beside ? ['box', 'beside'] : ['box']) {
         const at = world.pets.map(() => []),
           last = [];
@@ -689,12 +716,13 @@ test('they come and go at the edge of the window, never at the one of the messag
             at[i].push(seen(p) && `back at ${p.x}, ${p.y}`);
           }, 'test'),
         );
-        await beats(() => {
+        const look = () =>
           world.pets.forEach((p, i) => {
             if (!p.gone) last[i] = { x: p.x, y: p.y, half: p.half, high: p.high };
           });
-          return at.every(l => l.length > 1);
-        });
+        looks.add(look);
+        await beats(() => at.every(l => l.length > 1));
+        looks.delete(look);
         assert.deepEqual(at.flat(), [false, false, false, false], `${name}: ${place}`);
       }
       play.stop();
@@ -791,6 +819,45 @@ test('in a small window the sidebar is known from the first look', () => {
     }
 });
 
+test('a side panel that gave way to the chat still tells whether there is a sidebar', () => {
+  const at = (look, window, side, more) => look({ window, side, drawn: true, like: 'a', ...more });
+  let look = createSidebar();
+  assert.equal(at(look, 1280, 656), 0, 'shut');
+  assert.equal(at(look, 1280, 480), 240, 'it opens, and the panel gives way by less than that');
+  assert.equal(at(look, 1280, 656), 0, 'and shuts');
+  assert.equal(at(createSidebar(), 1100, 480), 0, 'shut from the start');
+  look = createSidebar();
+  assert.equal(at(look, 1500, 576), 300, 'a wider one');
+  assert.equal(at(look, 1280, 480), 300, 'in a smaller window');
+});
+
+test('beside a chat dragged as wide as it goes the sidebar is a guess, until the pointer tells', () => {
+  /* as measured in the app: the side panel stays at 320, whether the sidebar is open or shut */
+  const look = createSidebar(),
+    at = (window, side, bar) => look({ window, side, drawn: true, like: 'a', bar });
+  assert.equal(at(1280, 320), 240, 'not 486');
+  assert.equal(look.sure(), false);
+  assert.equal(at(1280, 320, 0), 0, 'the message box is too wide for one');
+  assert.equal(at(1280, 320), 0);
+  assert.equal(look.sure(), false, 'it can open and nobody hears of it');
+  assert.equal(at(1280, 320, 240), 240);
+  assert.equal(at(1280, 320), 240);
+  assert.equal(at(1500, 636), 240);
+  assert.equal(look.sure(), true);
+});
+
+test('the pointer tells how wide the sidebar is, whatever was guessed', () => {
+  /* somebody dragged the chat to 536 */
+  const look = createSidebar(),
+    at = (side, bar) => look({ window: 1280, side, drawn: true, like: 'a', bar });
+  at(720);
+  assert.equal(at(720, 0), 0, 'there is none');
+  assert.equal(at(720), 0, 'and it stays that way');
+  assert.equal(at(480), 240, 'it opens');
+  assert.equal(at(420, 300), 300, 'one that is wider');
+  assert.equal(at(420), 300);
+});
+
 test('a drawing is used again wherever they stand, unless it asks how much room there is', () => {
   let drawn = 0;
   const pack = reuse({
@@ -802,8 +869,8 @@ test('a drawing is used again wherever they stand, unless it asks how much room 
       total: (id, n = 1) => 12 * n,
       draw: (id, f, { room }) => [++drawn, id, f, id === 'speak' ? room[0] : 0],
     }),
-    at = (id, f, left) => pack.draw(id, f, { cycles: 1e6, room: [left, 100, 50] });
-  thrift.turn(1);
+    /* a turn for each, or on a busy computer the time for new pictures is over and the last one stays */
+    at = (id, f, left) => (thrift.turn(1), pack.draw(id, f, { cycles: 1e6, room: [left, 100, 50] }));
   const first = at('walk', 3, 10);
   assert.equal(at('walk', 3, 11), first, 'a step further');
   assert.equal(at('walk', 15, 12), first, 'the next round of a walk');

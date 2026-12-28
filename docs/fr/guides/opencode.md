@@ -19,14 +19,16 @@ Il te faut OpenCode 2.6 ou plus récent.
 Dans un terminal :
 
 ```bash
-opencode plugin add opencode-pixel-mascots
+opencode plugin add opencode-pixel-mascots@latest
 ```
+
+Avec `@latest` à la fin, OpenCode cherche une nouvelle version une fois par jour et l'installe tout seul.
 
 Si tu n'as que l'app de bureau, ajoute-le à la main. Ouvre le fichier de réglages d'OpenCode, ou crée-le s'il n'existe pas : `~/.config/opencode/opencode.json`. Sous Windows, `~` est ton dossier utilisateur, `C:\Users\toi`. Si le fichier contient d'autres réglages, garde-les et ajoute seulement cette ligne :
 
 ```json
 {
-  "plugins": ["opencode-pixel-mascots"]
+  "plugins": ["opencode-pixel-mascots@latest"]
 }
 ```
 
@@ -38,11 +40,14 @@ Ferme OpenCode et relance-le. L'app de bureau demande une fois s'il faut activer
 - Dans l'app de bureau, la patte dans la barre de titre permet de nourrir, de faire rapporter et de demander des tours.
 - Dans le terminal, ce sont de vraies images là où il sait les afficher (Kitty, Ghostty, WezTerm, foot, Windows Terminal 1.22 ou plus récent), et des caractères pleins partout ailleurs.
 - Elles gênent ? **Settings › Sound** dans le panneau a un mode calme.
+- Pendant que tu travailles, un escargot facteur apporte un baluchon, deux fois par jour au plus : des friandises, parfois des pièces et de temps en temps de quoi s'habiller. Clique dessus et l'une d'elles l'ouvre. **Settings › Progress** dit quand arrive le prochain et ce qu'il peut contenir. Certains baluchons contiennent quelque chose qui ne s'achète pas, comme un béret ou une casquette à hélice, à la taille de chacune.
 - Tu préfères ne voir personne ? Désactive **Settings › Mascots › Show mascots** et elles partent toutes jusqu'à ce que tu le réactives. Les niveaux et les tenues restent.
 
 ## Mettre à jour et supprimer
 
-Pour mettre à jour :
+Quand il y a une nouvelle version, l'une d'elles t'apporte un colis, et le panneau l'indique sur une ligne. L'interrupteur est sous **Settings › App**.
+
+Avec `@latest`, comme ci-dessus, cela se fait tout seul. Pour mettre à jour tout de suite, choisis **Update** dans le panneau du terminal, ou lance :
 
 ```bash
 opencode plugin update opencode-pixel-mascots
@@ -53,8 +58,10 @@ Relance ensuite OpenCode. L'app de bureau demande encore une fois s'il faut acti
 Pour le supprimer, enlève-le de `plugins` dans le fichier de réglages, ou lance ceci, puis relance OpenCode :
 
 ```bash
-opencode plugin remove opencode-pixel-mascots
+opencode plugin remove opencode-pixel-mascots@latest
 ```
+
+Pas de `@latest` dans ton fichier de réglages ? Alors enlève-le ici aussi.
 
 ## Si quelque chose cloche
 

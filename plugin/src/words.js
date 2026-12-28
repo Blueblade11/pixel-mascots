@@ -1,4 +1,6 @@
 /* Every word the plugin shows. Names of snacks, things and surprises come from the packs. */
+import { NAMES } from '../../player/backgrounds/list.js';
+
 export const WORDS = {
   found: 'You found a secret: {name}',
   badge: 'Achievement: {name}',
@@ -9,14 +11,19 @@ export const WORDS = {
   coinTip: 'Click to pick it up',
   coinToday: 'Your coin for today',
   coinFound: 'Look what I found!',
+  snailParcel: 'A bundle from the snail post: open it',
+  snailHere: 'The snail post!',
+  snailBrought: 'From the snail post: {what}',
+  snailKept: 'New among the outfits: {what}. Click here to put it on.',
   seasonNew: 'New for the season: {what}',
   rewardNew: 'A present for you: {what}',
   coins: 'Coins: {n}',
   coinsHelp:
-    'Every new level brings a coin, and so does every day you see them. Now and then one of them finds one. The rarer something is, the more it costs. Season clothes are free once their season is here.',
+    'Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer something is, the more it costs. Season clothes are free once their season is here.',
   buyFor: 'Buy {name} for {n}',
   buy: 'Buy',
   short: '{n} coins short',
+  shortOne: '1 coin short',
   free_newyear: 'Free at New Year',
   free_valentine: "Free on Valentine's",
   free_spring: 'Free in spring',
@@ -34,10 +41,23 @@ export const WORDS = {
   ball: 'Ball',
   ballTip: 'Drag it to throw it',
   thingTip: 'Brought by {name}\nClick to use, right-click to remove',
+  version: 'Version {v}',
+  parcelNew: 'A new version',
+  parcelTip: 'Click to unpack, right-click to remove',
+  newer: 'Version {v} is here',
+  newerNew: 'A new version is here',
+  whatsNew: 'What is new',
+  update: 'Update',
+  download: 'Download',
+  dismiss: 'Hide this until the next version',
+  newest: 'This is the newest one.',
+  updates: 'Tell me about new versions',
+  updatesHelp: 'Once a day {who} is asked for the newest version. Nothing about you is sent.',
   care: 'Care',
   finds: 'Finds',
   looks: 'Outfits',
   settings: 'Settings',
+  about: 'About',
   close: 'Close',
   name: 'Name',
   rename: 'Click to give it another name',
@@ -103,6 +123,7 @@ export const WORDS = {
   all_revenge: 'Get even',
   all_peck: 'Set the bird on somebody',
   all_nest: 'Move into a hat',
+  all_squatter: 'Take over a nest',
   all_spell: 'Enchant a snack',
   all_setfree: 'Let the fish go',
   all_morning: 'Say good morning',
@@ -111,6 +132,7 @@ export const WORDS = {
   all_goal: 'Play football',
   all_copy: 'Copycat',
   all_band: 'Start a band',
+  all_listen: 'Listen to music',
   all_carol: 'Sing a carol',
   all_story: 'Tell a scary story',
   all_photo: 'Take a group photo',
@@ -125,6 +147,8 @@ export const WORDS = {
   all_behind: 'Tap and hide',
   all_shove: 'Shove somebody along',
   all_steal: 'Steal the show',
+  all_court: 'Spend a day at court',
+  all_dragon: 'Meet the dragon',
   friendsWith: 'Friends with {names}.',
   rivalsWith: 'Not on speaking terms with {names}.',
   noTies: 'Nobody is a friend or a rival yet. That comes with what they do together.',
@@ -143,12 +167,19 @@ export const WORDS = {
   byItselfOf: '{name} plays by itself',
   replay: 'Show {name} again',
   achievements: 'Achievements',
-  achievementsHelp: 'Each one gives a little experience.',
+  achievementsHelp: 'Every one is a medal. Most start in bronze and go on to silver and gold.',
+  medal_none: 'Not earned yet',
+  medal_bronze: 'Bronze',
+  medal_silver: 'Silver',
+  medal_gold: 'Gold',
   reached: 'Reached',
   progressOf: '{n} of {all}',
   wardrobe: 'Outfits',
   tryOn: 'Try on {name}',
   tryStop: 'Take off',
+  sealed: 'A thank-you for a tip',
+  sealedTip: 'Tip',
+  sealedGo: 'Read their letter',
   wearsNow: 'Wears: {what}',
   tryHelp: 'Click something to try it on. You pay only to keep it.',
   pickHelp: 'A hat, a scarf and more can go together.',
@@ -162,6 +193,30 @@ export const WORDS = {
   wear_hand: 'Hand',
   wear_full: 'Costumes',
   colours: 'Colours',
+  backs: 'Backgrounds',
+  backLook: 'Look at {name}',
+  backNow: 'Background: {what}',
+  backHelp: 'It is behind them here. Each mascot has its own.',
+  backTrip: 'A trip is paid for once, and then all of them can go.',
+  backStop: 'Go back',
+  back_cave: NAMES.cave,
+  back_rainforest: NAMES.rainforest,
+  back_spring: NAMES.spring,
+  back_pond: NAMES.pond,
+  back_harbour: NAMES.harbour,
+  back_site: NAMES.site,
+  back_clouds: NAMES.clouds,
+  back_street: NAMES.street,
+  back_room: NAMES.room,
+  back_meadow: NAMES.meadow,
+  back_beach: NAMES.beach,
+  back_city: NAMES.city,
+  back_desert: NAMES.desert,
+  back_woods: NAMES.woods,
+  back_cabin: NAMES.cabin,
+  back_seafloor: NAMES.seafloor,
+  back_moon: NAMES.moon,
+  back_throne: NAMES.throne,
   hiddenNow: 'Quiet mode is hiding them right now.',
   /* the groups of the settings, the same in every version */
   group_who: 'Mascots',
@@ -172,6 +227,17 @@ export const WORDS = {
   group_app: 'App',
   sWho: 'Who is here',
   sCredits: 'Credits',
+  sTips: 'Leave a tip',
+  letterTo: 'Dear you,',
+  letter:
+    'we live here for free, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.',
+  letterFrom: 'From all of us',
+  tipAsk: 'Did you leave one? Then we dress up for you.',
+  tipped: 'I left a tip',
+  tipThanks: 'Thank you! We put on our finest: a royal costume for each of us, under Outfits.',
+  website: 'Website',
+  problem: 'Report a problem',
+  impressum: 'Impressum',
   sOwn: 'Your own mascots',
   ownHelp:
     'Add one that somebody made, or make one yourself: a picture with a few animations and a list of what it can do. No programming.',
@@ -293,11 +359,21 @@ export const WORDS = {
   to: 'To',
   bubbles: 'Speech bubbles',
   eyes: 'Look at the pointer',
+  company: 'Keep me company while I type',
   through: 'Clicks go through them',
   throughHelp: 'You can still open this from Plugins.',
   season: 'Dress for the season',
   unlocked: 'Open everything now',
   unlockedHelp: 'Every mascot, outfit, colour and snack',
+  snail: 'Snail post',
+  snailHelp:
+    'While you work, a snail brings a bundle, at most twice a day. The first one of a day has your coin of the day in it.',
+  snailLeft: 'The next bundle is {n} active minutes away.',
+  snailReady: 'A bundle is waiting to be opened.',
+  snailDone: 'That was all for today. The snail sets out again tomorrow.',
+  snailNext: 'Bundle {next} has something in it that can’t be bought. You have had {had}.',
+  snailOdds:
+    'Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing comes twice, and at least one bundle in {sure} has something to keep.',
   hunger: 'Get peckish now and then',
   earn: 'Earn snacks',
   sleep: 'Fall asleep after',
@@ -331,8 +407,26 @@ export const WORDS = {
   forgetDo: 'Send',
 };
 /* another language, see lang.js. What it doesn't have stays English */
-let other = {};
-export const speak = words => {
+let other = {},
+  tongue = 'en';
+export const speak = (words, id = 'en') => {
   other = words || {};
+  tongue = id;
 };
+/* which one that is, for days and numbers */
+export const language = () => tongue;
 export const say = (k, v = {}) => (other[k] ?? WORDS[k] ?? k).replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
+
+/* what the settings say about the snail post: how far it is, and what may be in a bundle */
+export function snailLine(way, { odds, snacks: [a, b], sure }) {
+  const minutes = way && Math.max(1, Math.ceil(way.left / 60)),
+    now = way && (way.ready ? say('snailReady') : way.done ? say('snailDone') : say('snailLeft', { n: minutes }));
+  return [
+    say('snailHelp'),
+    now,
+    way?.next && say('snailNext', way),
+    say('snailOdds', { a, b, sure, ...odds, coins: odds.coin + odds.coins }),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}

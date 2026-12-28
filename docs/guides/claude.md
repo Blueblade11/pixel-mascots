@@ -23,11 +23,13 @@ If you only have the desktop app, add it by hand. Open Claude Code's settings fi
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+`autoUpdate` lets Claude Code fetch new versions by itself.
 
 Then start a new session in the Code tab. A session that is already open doesn't get them. If you added them by hand, it takes two new sessions: the first only fetches them.
 
@@ -36,11 +38,14 @@ Then start a new session in the Code tab. A session that is already open doesn't
 - `/mascots` opens their panel: care, outfits, finds and settings.
 - Pick one up with the mouse and let go, or throw him.
 - Sound is off until you turn it on under **Settings › Sound**.
+- While you work, a post snail brings a bundle, at most twice a day: snacks, sometimes coins, and now and then something to wear. Click it, and one of them opens it. **Settings › Progress** says how far away the next one is and what can be in it. Every so often a bundle has something you can't buy, such as a beret or a propeller cap, in the right size for each of them.
 - Rather nobody at all? Turn off **Settings › Mascots › Show mascots**, and they all leave until you switch it on again. Levels and clothes stay.
 
 ## Update and remove
 
-To update:
+When there is a new version, one of them brings you a parcel, and the panel has a line about it. **Settings › App** has the switch for that.
+
+With `"autoUpdate": true` in the settings file, as above, Claude Code updates them by itself. Otherwise:
 
 ```bash
 claude plugin marketplace update dumiflex

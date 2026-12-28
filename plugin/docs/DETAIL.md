@@ -19,10 +19,10 @@ Start with one, end up with all of them at once.
 - **Care.** Finished answers earn snacks. Feeding and playing gives experience. Nobody starves and nothing is ever lost.
 - **Play.** Throw them, tickle them, pass the ball. What they bring you does something when you click it.
 - **Together.** They throw parties, race, dress up as heroes, run from Salty's boulder, steal each other's show and sometimes a fish.
-- **Coins and seasons.** Levels and days together bring coins for outfits, colours and snacks. Every season has clothes of its own, free once it is here.
-- **Finds.** Every mascot has its own secrets and achievements.
+- **Coins and seasons.** Levels bring coins for outfits, colours and snacks, and so does the snail post, which comes by up to twice a day while you work. Every season has clothes of its own, free once it is here.
+- **Finds.** Every mascot has its own secrets and achievements. Achievements are medals: most start in bronze and go on to silver and gold.
 - **Your own.** Under Settings you can add a mascot from a file, a Codex pet or an Aseprite sheet, or [make one](https://dumiflex.github.io/pixel-mascots/make.html) without programming.
-- **Sound.** On from the start, at half volume: Gus honks, Moby sings and Bruno's bird tweets, like on an old handheld. Pick a mascot and it says hello. The loudspeaker at the top of the panel turns it off, and the slider under it sets the volume. You hear them from the side they are on, or the same in both ears: that is in the settings. Every animation has its sounds, easter eggs have tunes of their own, and together they sing a carol, each with a voice and a part of their own. There is nothing to hear while you type, in quiet mode or when the page is hidden.
+- **Sound.** On from the start, at half volume: Gus honks, Moby sings and Bruno's bird tweets, like on an old handheld. Pick a mascot and it says hello. The loudspeaker at the top of the panel turns it off, and the slider under it sets the volume. They sound the same in both ears. If you want to hear them from the side they are on, choose stereo in the settings. Every animation has its sounds, easter eggs have tunes of their own, and together they sing a carol, each with a voice and a part of their own. There is nothing to hear while you type, in quiet mode or when the page is hidden.
 - **Quiet.** Let them sit still, only peek over the edge, or hide, always or between two hours. By default they hold still while you type.
 
 Gus, Moby, Brick and Nimbo fly up to your messages and to the cards in the sidebar, Rollo hangs under the title bar, and you can put anybody anywhere. When a page goes away under their feet they fall, and climb back.
@@ -37,7 +37,7 @@ It works on its own and next to the Claude Code Style plugin.
 
 ## What it reads and keeps
 
-It reads the state of your chats in this window (running, waiting, done), not what is written in them. Settings and progress are kept in your DSH profile and in this browser. It sends nothing anywhere. Mascots you add are kept in `pixel-mascots` in your DSH home, or in this browser.
+It reads the state of your chats in this window (running, waiting, done), not what is written in them. Settings and progress are kept in your DSH profile and in this browser. Once a day it has DSH ask npm for the newest version, which **Settings › App** can turn off. Apart from that it sends nothing anywhere. Mascots you add are kept in `pixel-mascots` in your DSH home, or in this browser.
 
 Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project.
 

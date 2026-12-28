@@ -21,7 +21,7 @@ dsh plugin --profile web add dsh-pixel-mascots      # 浏览器版
 dsh plugin --profile desktop add dsh-pixel-mascots  # 桌面应用版
 ```
 
-需要 DSH 0.2.2 或更高版本。更新会显示在 **插件** 页面上。遇到困难？[指南](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/zh/guides/deepseek-harness.md) 里有每一步。
+需要 DSH 0.2.2 或更高版本。有新版本时，一只吉祥物会送来一个包裹，面板会带你去 **插件** 页面。遇到困难？[指南](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/zh/guides/deepseek-harness.md) 里有每一步。
 
 <img src="https://dumiflex.github.io/pixel-mascots/docs/guides/images/deepseek-harness.gif" width="800" alt="DeepSeek Harness 消息框上的 Moby：发送问题时它扑通落下来，写回答时喷水，写完就唱歌">
 
@@ -29,7 +29,7 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # 桌面应用版
 
 |                                                                                        |                                                                  |                                                           |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/)           | 一块戴着大帽子的小石头                                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | 一块戴着大帽子的小石头                                    |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | 一只还会挂在标题栏上的变色龙                              |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | 一只水豚，和包揽所有活儿的小鸟                            |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | 一只爱拿别人东西的鹅                                      |
@@ -66,13 +66,15 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # 桌面应用版
 - **在一起。** 它们开派对、赛跑、打雪仗、扮成英雄，躲开 Salty 的大石头和 Rollo 的毛线球，还会用、踢或偷彼此的东西。它们也玩捉迷藏和足球，泡澡、拍合影、交换帽子，围观彼此的秘密并抢走风头，最后成为朋友或对手。赛跑和足球由 Bruno 的小鸟当裁判，有黄牌也有红牌。乐队里每只都有一件乐器，Gus 负责话筒。当间谍吊在钢丝上时，总会有谁把它剪断。
 - **性格。** Gus 追着别人跑，嘎嘎地叫醒睡着的伙伴，还偷鱼（Salty 钓的是岩浆鱼）。Bruno 毫不在意，Rollo 会隐身，Salty 会还手。Moby 唱歌哄大家睡觉，站在 Bruno 身上很舒服，谁从冰上滑过，就会留下一些冰让别人滑倒。
 - **节奏。** 彩蛋、游戏和其他大场面要排队，稀有的笑料始终稀有。
-- **金币。** 每升一级得一枚金币，你们见面的每一天也有一枚，极少数时候吉祥物会自己找到一枚。服装、颜色和新种类的零食要 1 到 5 枚。
+- **金币。** 每升一级得一枚金币，每天第一个蜗牛邮递的包袱里也有一枚。服装、颜色和零食越稀有越贵：1、2、3、6 或 10 枚。
+- **蜗牛邮递。** 你工作时，一只穿制服的蜗牛会送来包袱：第一个在活跃 15 分钟后，第二个再过 90 分钟。里面有零食，有时有金币，偶尔有服装、颜色或新的零食，越稀有，打开时越热闹。同样的东西不会来第二次；连续 14 个包袱都没有能留下的东西时，下一个一定有。它只计算你活跃了多久，从不看你在做什么。设置里能看到概率，也有开关。有些包袱里有买不到的东西，比如贝雷帽或螺旋桨帽，每一只都有合身的尺寸。
+- **背景。** 每只吉祥物的舞台都有自己的地方：Salty 在熔岩洞，Moby 在港口。在 **服装 › 背景** 里可以给每只换一个：它的房间、草地，或者从海滩到月球的七个旅行地。旅行只需付一次，之后大家都能去。
 - **季节。** 新年、情人节、春天、复活节、夏天、秋天、万圣节、圣诞节和冬天，都会给每只带来能穿的东西。到了季节就免费，而且永久归它们，也可以提前买。节日期间它们会自己戴上小东西，每天不同，到了当天就穿上整套。
 - **搬进来。** 第一只吉祥物由你来选。其他的会随着已有吉祥物升级而来，也可以花 5 枚金币提前请来。有一个设置能立刻全部开放。
 - **发现。** 每只吉祥物都有自己的秘密和成就。已经找到的秘密可以关掉，这样只有你点它时才会播放。
 - **你自己的。** 在设置里，_添加宠物_ 可以接收吉祥物文件、Codex 宠物或 Aseprite 的图表。搬进来之前你就能看到它怎么动，出了问题也会告诉你是哪里不对。开始只要两个动画，再用一份步骤列表就能给它彩蛋、特殊动作以及和别人的场景。它也会看你的指针，还可以有十种现成声音中的一种、配合画面的音效和一件乐队乐器。[做一只](https://dumiflex.github.io/pixel-mascots/make.html)：不用编程。
 - **来自其他插件。** Hardware Monitor、Comfy Chat 和 Clean Paste 会带来帽子、零食、把戏和可以站的地方，吉祥物也会对它们作出反应：显卡发烫时它们会流汗。标签会说明东西来自哪里，每个插件都有一个开关。[用在你自己的插件里](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/other-plugins.md)。
-- **声音。** 一开始就开着，音量一半：Gus 嘎嘎叫，Moby 唱歌，Bruno 的小鸟啾啾叫，就像老式掌机一样。选一只吉祥物，它会打招呼。面板顶部的喇叭可以关掉声音，下面的滑块调节音量。声音可以从它们所在的一侧传来，也可以两耳相同：在设置里选。每个动画都有音效，彩蛋有自己的曲子，它们在一起时还会唱圣诞颂歌，每只都有自己的嗓音和声部。你打字时、安静模式下或页面隐藏时，不会有声音。
+- **声音。** 一开始就开着，音量一半：Gus 嘎嘎叫，Moby 唱歌，Bruno 的小鸟啾啾叫，就像老式掌机一样。选一只吉祥物，它会打招呼。面板顶部的喇叭可以关掉声音，下面的滑块调节音量。声音两耳相同。想让声音从它们所在的一侧传来，就在设置里选立体声。每个动画都有音效，彩蛋有自己的曲子，它们在一起时还会唱圣诞颂歌，每只都有自己的嗓音和声部。你打字时、安静模式下或页面隐藏时，不会有声音。
 - **安静。** 让它们坐着不动、只从边缘探头，或者藏起来，可以一直如此，也可以只在两个时间点之间。默认情况下，你打字时它们不动。
 
 Gus、Moby、Brick 和 Nimbo 会飞到你的消息和侧边栏的卡片上，Rollo 挂在标题栏下面，大家还会爬上对话旁边显示的内容，你可以把任何一只放在任何地方。脚下的页面消失时，它们会掉下来，再爬回去。
@@ -85,7 +87,7 @@ Gus、Moby、Brick 和 Nimbo 会飞到你的消息和侧边栏的卡片上，Rol
 
 ## 它读取和保存什么
 
-它读取这个窗口中对话的状态（运行中、等待中、已完成），不读取里面写了什么。它不向任何地方发送任何内容。设置和进度保存在你的 DSH 配置和这个浏览器中。
+它读取这个窗口中对话的状态（运行中、等待中、已完成），不读取里面写了什么。它每天通过 DSH 向 npm 查询一次最新版本，可以在 **设置 › 应用** 里关掉。除此之外，它不发送任何内容。设置和进度保存在你的 DSH 配置和这个浏览器中。
 
 你自己添加的吉祥物是 DSH 主目录（`~/.dsh`）里 `pixel-mascots` 中的文件，所以每个浏览器都有，而且只有登录后的你能访问。如果 DSH 没有网页服务器，就由这个浏览器保存。吉祥物文件里只有图片和一份步骤列表，其中任何内容都不会作为程序运行。
 

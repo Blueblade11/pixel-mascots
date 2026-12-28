@@ -57,7 +57,9 @@ export const PESKY = {
         start = x0 - d * room,
         gap = q.half + 30 * u; // as far as its arms reach
       aside(s, Math.min(start - d * q.half, x0 + d * room), Math.max(start - d * q.half, x0 + d * room));
-      const ready = g.do(x => come(x, s, start));
+      /* he comes from where he is, as long as that isn't too close or too far off */
+      const near = x0 - d * (gap + 44 * u),
+        ready = g.do(x => come(x, s, clamp(x.x, Math.min(start, near), Math.max(start, near))));
       await s.walk(x0, 'run');
       p.dir = -d;
       p.loop(p.pick('quiet'));
@@ -245,7 +247,7 @@ export const PESKY = {
       );
       s.say('It was blinking.', 1700);
       await s.wait(1400);
-      const end = [q.x + d * q.reach, s.ground.y];
+      const end = [q.x + d * q.apart(C.item), s.ground.y];
       s.play(snip, { rate: 1.6 });
       await s.wait((14 / p.pack.fps(snip) / 1.6) * 1000);
       by = null;

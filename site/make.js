@@ -1,11 +1,11 @@
 /* The page for making a mascot of your own: it opens a file the way the plugin does, says what is wrong, and lets you try it. */
-import { tabs } from './tabs.js?v=131';
-import { sameLevel, sounds } from './sounds.js?v=131';
+import { tabs } from './tabs.js?v=132';
+import { sameLevel, sounds } from './sounds.js?v=132';
 import { STATES, createMascots, css, edit, open, packs, tables, written } from '../dist/pixel-mascots.mjs';
-import { soundLab } from './sound-lab.js?v=131';
-import { lookLab } from './look-lab.js?v=131';
-import { portrait } from './wardrobe.js?v=131';
-import { TOGETHER } from './friends.js?v=131';
+import { soundLab } from './sound-lab.js?v=132';
+import { lookLab } from './look-lab.js?v=132';
+import { portrait } from './wardrobe.js?v=132';
+import { TOGETHER } from './friends.js?v=132';
 
 const $ = id => document.getElementById(id),
   stage = $('stage'),
@@ -56,7 +56,13 @@ const mascots = createMascots({
   places: [{ id: 'box', elements: () => [$('box')] }],
   quakes: () => stage,
   t: (key, v = {}) =>
-    ({ found: `Easter egg: ${v.name}`, badge: `Achievement: ${v.name}`, ball: 'A ball. Throw it', thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`, open: v.name })[key] || '',
+    ({
+      found: `Easter egg: ${v.name}`,
+      badge: `Achievement: ${v.name}`,
+      ball: 'A ball. Throw it',
+      thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`,
+      open: v.name,
+    })[key] || '',
 });
 mascots.mount($('layer'));
 sounds($('stage'), mascots);
@@ -218,29 +224,31 @@ function buttons() {
       ...group(
         'Secrets',
         'Easter eggs happen by themselves now and then. In the plugin people have to find them.',
-        pack.secrets.map(x => ({
-          label: x.name,
-          go: () => {
-            if (x.wear && !mascots.isOn(pack.id, x.wear[0])) mascots.putOn(pack.id, x.wear[0]);
-            own()?.secret(x.id);
-          },
-          how: how(
-            'secrets',
-            x.id,
-            {
-              wall: 'Happens when you throw it against the side of the window.',
-              space: 'Happens when you throw it out at the top.',
-            }[x.on] ||
-              (from('secrets', x.id)?.stolen &&
-                'A list of steps, and in `stolen` another ending for when somebody steals the show.') ||
-              (x.wear
-                ? 'Only happens while it wears the right thing: `wear`.'
-                : x.level
-                  ? 'Only from a certain level on: `level`. It also asks something with `if`.'
-                  : 'A list of steps. `hint` is all people read before they find it.'),
-            'A mascot without easter eggs gets three simple ones.',
-          ),
-        })),
+        pack.secrets
+          .filter(x => !x.reward)
+          .map(x => ({
+            label: x.name,
+            go: () => {
+              if (x.wear && !mascots.isOn(pack.id, x.wear[0])) mascots.putOn(pack.id, x.wear[0]);
+              own()?.secret(x.id);
+            },
+            how: how(
+              'secrets',
+              x.id,
+              {
+                wall: 'Happens when you throw it against the side of the window.',
+                space: 'Happens when you throw it out at the top.',
+              }[x.on] ||
+                (from('secrets', x.id)?.stolen &&
+                  'A list of steps, and in `stolen` another ending for when somebody steals the show.') ||
+                (x.wear
+                  ? 'Only happens while it wears the right thing: `wear`.'
+                  : x.level
+                    ? 'Only from a certain level on: `level`. It also asks something with `if`.'
+                    : 'A list of steps. `hint` is all people read before they find it.'),
+              'A mascot without easter eggs gets three simple ones.',
+            ),
+          })),
       ),
       ...group(
         'Together',

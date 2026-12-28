@@ -19,10 +19,10 @@ Commence avec une, tu finiras avec toutes à la fois.
 - **Soins.** Les réponses terminées rapportent des friandises. Nourrir et jouer donne de l'expérience. Personne ne meurt de faim et rien n'est jamais perdu.
 - **Jeu.** Lance-les, chatouille-les, passe-leur le ballon. Ce qu'elles t'apportent fait quelque chose quand tu cliques dessus.
 - **Ensemble.** Elles font la fête, la course, se déguisent en héros, fuient le rocher de Salty, se volent la vedette et parfois un poisson.
-- **Pièces et saisons.** Les niveaux et les jours passés ensemble rapportent des pièces pour des tenues, des couleurs et des friandises. Chaque saison a ses vêtements, gratuits dès qu'elle est là.
-- **Trouvailles.** Chaque mascotte a ses propres secrets et succès.
+- **Pièces et saisons.** Les niveaux rapportent des pièces pour des tenues, des couleurs et des friandises, la poste escargot aussi, qui passe jusqu'à deux fois par jour pendant que tu travailles. Chaque saison a ses vêtements, gratuits dès qu'elle est là.
+- **Trouvailles.** Chaque mascotte a ses propres secrets et succès. Les succès sont des médailles : la plupart commencent en bronze, puis passent à l’argent et à l’or.
 - **Les tiennes.** Dans les réglages, tu peux ajouter une mascotte depuis un fichier, un pet Codex ou une planche Aseprite, ou [en créer une](https://dumiflex.github.io/pixel-mascots/make.html) sans programmer.
-- **Son.** Activé dès le début, à mi-volume : Gus cacarde, Moby chante et l'oiseau de Bruno gazouille, comme sur une vieille console portable. Choisis une mascotte et elle dit bonjour. Le haut-parleur en haut du panneau le coupe, et le curseur en dessous règle le volume. Tu les entends du côté où elles sont, ou pareil dans les deux oreilles : c'est dans les réglages. Chaque animation a ses sons, les easter eggs ont leurs propres airs, et ensemble elles chantent un chant de Noël, chacune avec sa voix et sa partie. On n'entend rien pendant que tu écris, en mode calme ou quand la page est cachée.
+- **Son.** Activé dès le début, à mi-volume : Gus cacarde, Moby chante et l'oiseau de Bruno gazouille, comme sur une vieille console portable. Choisis une mascotte et elle dit bonjour. Le haut-parleur en haut du panneau le coupe, et le curseur en dessous règle le volume. Le son est le même dans les deux oreilles. Pour les entendre du côté où elles sont, choisis stéréo dans les réglages. Chaque animation a ses sons, les easter eggs ont leurs propres airs, et ensemble elles chantent un chant de Noël, chacune avec sa voix et sa partie. On n'entend rien pendant que tu écris, en mode calme ou quand la page est cachée.
 - **Calme.** Laisse-les assises, juste à regarder par-dessus le bord, ou cachées, toujours ou entre deux heures. Par défaut, elles se tiennent tranquilles pendant que tu écris.
 
 Gus, Moby, Brick et Nimbo volent jusqu'à tes messages et aux cartes de la barre latérale, Rollo se pend sous la barre de titre, et tu peux mettre n'importe qui n'importe où. Quand une page disparaît sous leurs pieds, elles tombent, puis remontent.
@@ -37,7 +37,7 @@ Il marche tout seul et à côté du plugin Claude Code Style.
 
 ## Ce que le plugin lit et garde
 
-Il lit l'état de tes chats dans cette fenêtre (en cours, en attente, fini), pas ce qui y est écrit. Les réglages et les progrès restent dans ton profil DSH et dans ce navigateur. Il n'envoie rien nulle part. Les mascottes que tu ajoutes sont gardées dans `pixel-mascots`, dans ton dossier DSH, ou dans ce navigateur.
+Il lit l'état de tes chats dans cette fenêtre (en cours, en attente, fini), pas ce qui y est écrit. Les réglages et les progrès restent dans ton profil DSH et dans ce navigateur. Une fois par jour, il fait demander à npm par DSH quelle est la version la plus récente ; **Réglages › App** permet de le désactiver. À part cela, il n'envoie rien. Les mascottes que tu ajoutes sont gardées dans `pixel-mascots`, dans ton dossier DSH, ou dans ce navigateur.
 
 Salty est une mascotte de fan d'après la mascotte de [Basalt](https://github.com/jesdga95/basalt). Sans lien avec le projet Basalt. Moby est une mascotte de fan d'après la baleine de DeepSeek. Sans lien avec DeepSeek. Brick est une mascotte de fan d'après Claude, et d'après Clawd, la mascotte de Claude Code. Sans lien avec Anthropic. Nimbo est une mascotte de fan d'après ChatGPT, et d'après le compagnon de l'app Codex. Sans lien avec OpenAI. Nook est une mascotte de fan d'après le logo d'OpenCode. Sans lien avec le projet OpenCode.
 

@@ -78,6 +78,7 @@ export class Little {
   over(ms, fn) {
     return new Promise(ok => {
       this.moves.push({ t0: now(), ms: this.world.still ? 1 : ms, fn, ok });
+      this.world.wake?.();
     });
   }
   /* by the side, and by the ground only when that doesn't work */
@@ -98,7 +99,7 @@ export class Little {
       ms = (Math.abs(x - a) / (this.pack.speed * this.cell)) * 1000;
     this.dir = x > a ? 1 : -1;
     this.pace = clamp(ms / 1500, 1, 4);
-    this.set('walking');
+    this.set(this.pack.rolls ? 'rolling' : 'walking'); // pebbles roll in, and roll home
     this.canvas.classList.add('pxm-back'); // behind the mascot, not across its face
     this.way = [a, x];
     await this.over(Math.min(1500, ms), t => {
@@ -117,7 +118,7 @@ export class Little {
       p = this.pack,
       a = side > 0 ? s.x1 - 6 : s.x0 + 6,
       b = a + side * 46 * this.world.unit,
-      deep = this.world.layer.clientHeight - s.y + p.h * this.cell,
+      deep = this.world.bottom(b) - s.y + p.h * this.cell,
       ms = clamp(260 + Math.sqrt(deep) * 26, 420, 1000);
     this.dir = out ? side : -side;
     this.set('jumping');
@@ -240,7 +241,7 @@ export class Little {
     }
     if (!this.alive) return;
     const p = this.pack,
-      f = this.world.still ? 20 : Math.floor(((t - this.start) / 1000) * p.fps * this.pace),
+      f = this.world.still ? 20 : Math.max(0, Math.floor(((t - this.start) / 1000) * p.fps * this.pace)),
       k = this.cell * this.size,
       s = this.ground,
       c = this.canvas.style;
@@ -266,7 +267,8 @@ export class Little {
       c.visibility = 'hidden';
       return;
     }
-    const low = ease(this.sink) * p.feet.y * k;
+    const low = ease(this.sink) * p.feet.y * k,
+      deep = this.lift < 0 ? this.world.behind(this.x, s.y - this.lift) : 0; // it jumped down behind the taskbar
     c.visibility = this.sink >= 1 ? 'hidden' : '';
     c.transform = `translate(${crisp(this.x - p.feet.x * k)}px,${crisp(s.y - p.feet.y * k - this.lift - this.back + low)}px)${this.flip ? ` translateX(${2 * p.feet.x * k}px) scaleX(-1)` : ''}`;
     c.clipPath = cutAt({
@@ -275,7 +277,7 @@ export class Little {
       side: this.side,
       edge: this.side > 0 ? s.x1 : s.x0,
       flip: this.flip,
-      low: low && Math.max(0, (p.h - p.feet.y) * k + low),
+      low: low + deep && Math.max(0, (p.h - p.feet.y) * k + low + deep),
     });
   }
 }

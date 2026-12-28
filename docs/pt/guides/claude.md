@@ -23,11 +23,13 @@ Se você só tem o app para computador, adicione à mão. Abra o arquivo de conf
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+Com `autoUpdate`, o Claude Code busca as versões novas sozinho.
 
 Depois comece uma sessão nova na aba Code. Uma sessão que já está aberta não os recebe. Se você os adicionou à mão, são necessárias duas sessões novas: a primeira só os baixa.
 
@@ -36,11 +38,14 @@ Depois comece uma sessão nova na aba Code. Uma sessão que já está aberta nã
 - `/mascots` abre o painel deles: cuidados, roupas, achados e configurações.
 - Pegue um com o mouse e solte, ou jogue-o.
 - O som fica desligado até você ligar em **Settings › Sound**.
+- Enquanto você trabalha, um caracol carteiro traz uma trouxinha, no máximo duas vezes por dia: petiscos, às vezes moedas e de vez em quando algo para vestir. Clique nela e um deles abre. **Settings › Progress** diz quanto falta para a próxima e o que pode vir nela. Algumas trouxinhas trazem algo que não se compra, como uma boina ou um boné de hélice, no tamanho certo para cada um.
 - Prefere não ver ninguém? Desligue **Settings › Mascots › Show mascots** e todos vão embora até você ligar de novo. Os níveis e as roupas ficam.
 
 ## Atualizar e remover
 
-Para atualizar:
+Quando há uma versão nova, um deles traz um pacote para você, e o painel mostra uma linha sobre ela. O botão para ligar e desligar isso fica em **Settings › App**.
+
+Com `"autoUpdate": true` no arquivo de configurações, como acima, o Claude Code os atualiza sozinho. Senão:
 
 ```bash
 claude plugin marketplace update dumiflex

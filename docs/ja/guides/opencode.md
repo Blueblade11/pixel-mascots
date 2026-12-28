@@ -19,14 +19,16 @@ OpenCode 2.6 以降が必要です。
 ターミナルで:
 
 ```bash
-opencode plugin add opencode-pixel-mascots
+opencode plugin add opencode-pixel-mascots@latest
 ```
+
+最後に `@latest` を付けると、OpenCode が1日に1回新しいバージョンを探し、自分でインストールします。
 
 デスクトップアプリだけを使っている場合は、手で追加します。OpenCode の設定ファイル `~/.config/opencode/opencode.json` を開きます。なければ作ってください。Windows では `~` はユーザーフォルダー `C:\Users\you` です。ほかの設定があればそのまま残し、この行だけを足します:
 
 ```json
 {
-  "plugins": ["opencode-pixel-mascots"]
+  "plugins": ["opencode-pixel-mascots@latest"]
 }
 ```
 
@@ -38,11 +40,14 @@ OpenCode を閉じて、もう一度起動します。デスクトップアプ�
 - デスクトップアプリでは、タイトルバーの肉球から、ごはん、取ってこい、芸ができます。
 - ターミナルでは、表示できるところ（Kitty、Ghostty、WezTerm、foot、Windows Terminal 1.22 以降）では本物の画像、それ以外ではブロック文字になります。
 - じゃまですか？パネルの **Settings › Sound** に静かモードがあります。
+- 作業しているあいだに、郵便かたつむりが包みを届けます。1日に2回までで、中身はおやつ、ときどきコイン、たまに身につけるものです。クリックすると誰かが開けてくれます。次の包みまでの時間と中身の確率は **Settings › Progress** で見られます。ときどき、ベレー帽やプロペラ帽のように買えないものが入っています。大きさはそれぞれに合わせてあります。
 - 誰もいないほうがいいですか？**Settings › Mascots › Show mascots** をオフにすると、またオンにするまで全員いなくなります。レベルと服は残ります。
 
 ## 更新と削除
 
-更新するには:
+新しいバージョンが出ると、だれかが小包を持ってきて、パネルにも1行表示されます。切り替えは **Settings › App** にあります。
+
+上のように `@latest` を付けていれば、自動で更新されます。すぐに更新するには、ターミナルのパネルで **Update** を押すか、次を実行します:
 
 ```bash
 opencode plugin update opencode-pixel-mascots
@@ -53,8 +58,10 @@ opencode plugin update opencode-pixel-mascots
 削除するには、設定ファイルの `plugins` から消すか、次を実行して、OpenCode を起動し直します:
 
 ```bash
-opencode plugin remove opencode-pixel-mascots
+opencode plugin remove opencode-pixel-mascots@latest
 ```
+
+設定ファイルに `@latest` がない場合は、ここでも外してください。
 
 ## うまくいかないとき
 

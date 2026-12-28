@@ -23,11 +23,13 @@ claude plugin install pixel-mascots --marketplace DumiFlex/claude-plugins
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+有了 `autoUpdate`，Claude Code 会自动获取新版本。
 
 然后在 Code 标签页里开始一个新会话。已经打开的会话里不会出现它们。如果是手动添加的，需要开两次新会话：第一次只是下载它们。
 
@@ -36,11 +38,14 @@ claude plugin install pixel-mascots --marketplace DumiFlex/claude-plugins
 - `/mascots` 打开它们的面板：照顾、服装、发现和设置。
 - 用鼠标拎起一只再放开，或者把它扔出去。
 - 声音默认关闭，可以在 **Settings › Sound** 里打开。
+- 你工作时，一只邮差蜗牛会送来包袱，每天最多两次：里面有零食，有时有金币，偶尔还有穿戴的东西。点一下，就会有一只吉祥物把它打开。**Settings › Progress** 里能看到下一个还有多久，以及里面可能有什么。有些包袱里有买不到的东西，比如贝雷帽或螺旋桨帽，每一只都有合身的尺寸。
 - 想一个都不要？关掉 **Settings › Mascots › Show mascots**，它们就全部离开，直到你重新打开。等级和衣服会保留。
 
 ## 更新和移除
 
-要更新：
+有新版本时，它们中的一只会给你送来一个包裹，面板里也会有一行提示。开关在 **Settings › App** 里。
+
+像上面那样在设置文件里加了 `"autoUpdate": true`，Claude Code 会自动更新它们。否则：
 
 ```bash
 claude plugin marketplace update dumiflex

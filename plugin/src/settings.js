@@ -1,9 +1,10 @@
 /* The settings, in six small tabs. */
 import { CHOICES, MAX_HELPERS, MAX_THINGS } from '../../player/rules.js';
+import { PARCELS } from '../../player/parcels.js';
 import { unitOf } from '../../player/util.js';
+import { snailLine } from './words.js';
 import { createOwn } from './own.js';
 
-const CREDITS = 'https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md';
 /* as they are on this screen beside each other, only smaller */
 const sizeIn = x => (unitOf(x) / unitOf('huge')) * 1.5;
 export function createSettings(kit) {
@@ -69,7 +70,7 @@ export function createSettings(kit) {
           last = on.length === 1 && on[0] === id;
         return h(Switch, {
           key: id,
-          label: h(React.Fragment, null, name, h(From, { x: { from } })),
+          label: h(React.Fragment, null, name, h(From, { x: { from }, small: true })),
           name,
           help: last && t('lastPlace'),
           off: off || last,
@@ -86,12 +87,13 @@ export function createSettings(kit) {
       h(
         'div',
         { className: 'pxm-addons' },
-        s.addons.map(({ id, name, counts }) => {
+        s.addons.map(({ id, name, from, counts }) => {
           const list = Object.keys(counts).map(k => t(`brings_${k}`)),
             { without } = s.settings;
           return h(Switch, {
             key: id,
-            label: name,
+            label: h(From, { x: { from }, small: true }),
+            name,
             help: list.length ? t('ownExtras', { list: list.join(', ') }) : t('addonTells'),
             off,
             on: !without.includes(id),
@@ -206,21 +208,6 @@ export function createSettings(kit) {
           ),
         ),
       );
-    const based = () =>
-      s.packs
-        .filter(p => p.basedOn || p.inspiredBy)
-        .map(p =>
-          h(
-            'p',
-            { key: p.id },
-            [
-              p.basedOn && t('basedOn', { name: p.name, ...p.basedOn }),
-              p.inspiredBy && t('inspiredBy', { name: p.name, what: p.inspiredBy }),
-            ]
-              .filter(Boolean)
-              .join(' '),
-          ),
-        );
     /* The same groups in the same order in every version, and what only one of them has comes last in its group, so nothing
        else moves (docs/panel.md) */
     const GROUPS = {
@@ -251,7 +238,8 @@ export function createSettings(kit) {
         tick('hunger', t('hunger')),
         tick('bubbles', t('bubbles')),
         tick('eyes', t('eyes')),
-        tick('shake', t('shake'), t('shakeHelp')),
+        kit.types !== false && tick('company', t('company')),
+        kit.shakes !== false && tick('shake', t('shake'), t('shakeHelp')),
         !kit.alone && slide('helpers', t('helpers'), MAX_HELPERS),
         s.rival?.here && h(Switch, { label: t('rival'), help: t('rivalHelp'), off, on: s.rival.on, set: x => s.rival.turn(x) }),
       ],
@@ -262,7 +250,11 @@ export function createSettings(kit) {
         hours(),
         !kit.alone && tick('quietTyping', t('quietTyping')),
       ],
-      progress: () => [tick('unlocked', t('unlocked'), t('unlockedHelp')), tick('snacks', t('earn'))],
+      progress: () => [
+        tick('snail', t('snail'), snailLine(s.snail, PARCELS)),
+        tick('unlocked', t('unlocked'), t('unlockedHelp')),
+        tick('snacks', t('earn')),
+      ],
       app: () => [!kit.alone && pick('panel', t('panel'), undefined, t('panelHelp'))],
     };
     const now = picked.settings,
@@ -297,21 +289,11 @@ export function createSettings(kit) {
           h(
             React.Fragment,
             null,
+            s.asks && tick('updates', t('updates'), t('updatesHelp', { who: s.asks })),
             h(
               Field,
               { label: t('reset'), help: t('resetHelp') },
               h('button', { type: 'button', disabled: off, onClick: () => s.reset() }, t('resetDo')),
-            ),
-            h(
-              Field,
-              { label: t('sCredits'), tall: true },
-              h(
-                'div',
-                { className: 'pxm-credits' },
-                based(),
-                h('p', null, t('credits'), ' ', h('a', { href: CREDITS, target: '_blank', rel: 'noreferrer' }, t('creditsAll'))),
-                kit.about && h('p', null, kit.about()),
-              ),
             ),
           ),
       ),

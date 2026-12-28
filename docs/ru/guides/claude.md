@@ -23,11 +23,13 @@ claude plugin install pixel-mascots --marketplace DumiFlex/claude-plugins
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+С `autoUpdate` Claude Code сам загружает новые версии.
 
 Затем начни новую сессию во вкладке Code. В уже открытой сессии они не появятся. Если они добавлены вручную, понадобятся две новые сессии: первая только скачивает их.
 
@@ -36,11 +38,14 @@ claude plugin install pixel-mascots --marketplace DumiFlex/claude-plugins
 - `/mascots` открывает их панель: уход, наряды, находки и настройки.
 - Подними кого-нибудь мышью и отпусти или брось.
 - Звук выключен, пока ты не включишь его в **Settings › Sound**.
+- Пока ты работаешь, улитка-почтальон приносит узелок, не больше двух раз в день: угощения, иногда монеты, а изредка что-нибудь из одежды. Щёлкни по нему, и кто-нибудь его откроет. **Settings › Progress** показывает, сколько осталось до следующего и что в нём может быть. В некоторых узелках лежит то, чего не купить, например берет или кепка с пропеллером, каждому по размеру.
 - Лучше совсем без них? Выключи **Settings › Mascots › Show mascots**, и все уйдут, пока ты не включишь его снова. Уровни и одежда останутся.
 
 ## Обновить и удалить
 
-Чтобы обновить:
+Когда выходит новая версия, кто-нибудь из них приносит посылку, а в панели появляется строка о ней. Переключатель для этого — в **Settings › App**.
+
+С `"autoUpdate": true` в файле настроек, как выше, Claude Code обновляет их сам. Иначе:
 
 ```bash
 claude plugin marketplace update dumiflex

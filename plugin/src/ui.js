@@ -1,22 +1,25 @@
 /* The panel and the settings card. Both read the same store, so they always agree.
      stage.js     the mascot at the top      pages.js     care, outfits and finds
      settings.js  the settings               own.js       mascots people add
+     about.js     who made them, and tips
      pieces.js    the small parts of all of them */
 import { speaker } from '../../player/speaker.js';
 import { MAX_LEVEL, MAX_VOLUME, coloured, levelOf, progress, putOn } from '../../player/rules.js';
+import { createAbout } from './about.js';
 import { createPages } from './pages.js';
-import { createPieces } from './pieces.js';
+import { CROSS, createPieces } from './pieces.js';
 import { createSettings } from './settings.js';
 import { createStage } from './stage.js';
 import { say } from './words.js';
 
-const TABS = ['care', 'looks', 'finds', 'settings'];
 const MOON = 'M4 0h4v1H7v1H6v2H5v3h1v2h1v1h2v1h2v-1h1v1h-1v1h-1v1H4v-1H2v-1H1V9H0V4h1V2h1V1h2z';
+const SUN =
+  'M6 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM5 3h3v1h-3zM4 4h5v1h-5zM3 5h7v1h-7zM0 6h2v1h-2zM3 6h7v1h-7zM11 6h2v1h-2zM3 7h7v1h-7zM4 8h5v1h-5zM5 9h3v1h-3zM2 10h1v1h-1zM10 10h1v1h-1zM1 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM6 12h1v1h-1z';
 /* a pointer with nothing in its way */
 const THROUGH = 'M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2h1v2H5v-2H4v-2H3v1H2v1H1v1H0z';
 /* more(kit): what another host adds to the settings, { extra }: a component for each group that gets one, by its name in
-   settings.js, and `about` for the line at the very end.
-   `alone` is for a host without a sidebar, chats or a text box: what is about those isn't there. acted(id) hears that you
+   settings.js.
+   `page` is a page of its own, { id, View }, with a tab after the first one. `alone` is for a host without a sidebar, chats or a text box: what is about those isn't there. acted(id) hears that you
    asked a mascot for something, or all of them: the host may want to get the panel out of the way */
 export function createUi(React, store, marks, start, more) {
   const h = React.createElement,
@@ -103,7 +106,8 @@ export function createUi(React, store, marks, start, more) {
   const kit = { React, h, t, useStore, cue, act, trying, picked, invite, Level };
   Object.assign(kit, createPieces(kit));
   Object.assign(kit, more?.(kit));
-  const { Portrait, Coins, Bar, From, Offer, Buy } = kit,
+  const TABS = ['care', ...(kit.page ? [kit.page.id] : []), 'looks', 'finds', 'settings', 'about'];
+  const { Portrait, Coins, Bar, From, Offer, Buy, News } = kit,
     Stage = createStage(kit);
 
   /* everybody there is: those who live here go in and out, and somebody new can move in */
@@ -182,7 +186,14 @@ export function createUi(React, store, marks, start, more) {
       { className: 'pxm-inside' },
       h(
         Stage,
-        { pack: p, wear: p.wear[0].id, colour: p.colours[0]?.id, name: p.name, onPoke: () => (act(p, 'tickle'), s.tell()) },
+        {
+          pack: p,
+          scene: s.backs(p.id)[0].scene,
+          wear: p.wear[0].id,
+          colour: p.colours[0]?.id,
+          name: p.name,
+          onPoke: () => (act(p, 'tickle'), s.tell()),
+        },
         h('div', { className: 'pxm-hud' }, h('div', { className: 'pxm-id' }, h('b', { className: 'pxm-name' }, p.name)), h(Loud)),
       ),
       h(
@@ -201,7 +212,8 @@ export function createUi(React, store, marks, start, more) {
   }
 
   const { Care, Finds, Looks, Till } = createPages(kit),
-    Settings = createSettings(kit);
+    Settings = createSettings(kit),
+    About = createAbout(kit);
 
   /* what lies over the stage: who this is, and the switches you want at hand on every page */
   function Hud({ pack, close }) {
@@ -259,8 +271,14 @@ export function createUi(React, store, marks, start, more) {
         },
         h(
           'svg',
-          { viewBox: '0 0 12 13', width: 15, height: 16.25, shapeRendering: 'crispEdges', 'aria-hidden': true },
-          h('path', { fill: 'currentColor', d: MOON }),
+          {
+            viewBox: quiet === 'off' ? '0 0 13 13' : '0 0 12 13',
+            width: quiet === 'off' ? 16.25 : 15,
+            height: 16.25,
+            shapeRendering: 'crispEdges',
+            'aria-hidden': true,
+          },
+          h('path', { fill: 'currentColor', d: quiet === 'off' ? SUN : MOON }),
         ),
       ),
       h(
@@ -290,7 +308,7 @@ export function createUi(React, store, marks, start, more) {
             { viewBox: '0 0 7 7', width: 14, height: 14, shapeRendering: 'crispEdges', 'aria-hidden': true },
             h('path', {
               fill: 'currentColor',
-              d: 'M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z',
+              d: CROSS,
             }),
           ),
         ),
@@ -308,7 +326,8 @@ export function createUi(React, store, marks, start, more) {
       if (!e.target.dataset.tab || !/^(Arrow(Left|Right)|Home|End)$/.test(e.key)) return;
       e.preventDefault();
       const i = TABS.indexOf(tab),
-        next = { ArrowRight: TABS[(i + 1) % 4], ArrowLeft: TABS[(i + 3) % 4], Home: TABS[0], End: TABS[3] }[e.key];
+        at = n => TABS[(n + TABS.length) % TABS.length],
+        next = { ArrowRight: at(i + 1), ArrowLeft: at(i - 1), Home: at(0), End: at(-1) }[e.key];
       turn(next);
       ref.current.querySelector(`[data-tab=${next}]`).focus();
     };
@@ -318,16 +337,21 @@ export function createUi(React, store, marks, start, more) {
       now = trying.now?.pet === id && tab === 'looks' ? trying.now : null,
       wear = now?.type === 'wear' ? putOn(pack, s.wears(pack), now.x.id) : s.wears(pack),
       colour = now?.type === 'colours' ? now.x.id : coloured(pack, own, s.settings),
+      scene = now?.type === 'backs' ? now.x.scene : s.scene(id).scene,
       off = !s.settings.on,
-      View = off ? Settings : { care: Care, finds: Finds, looks: Looks, settings: Settings }[tab] || Care;
+      View = off
+        ? Settings
+        : { care: Care, finds: Finds, looks: Looks, settings: Settings, about: About, [kit.page?.id]: kit.page?.View }[tab] ||
+          Care;
     return h(
       'div',
       { ref, className: 'pxm-inside', onKeyDown: keys },
       h(
         Stage,
-        { pack, wear, colour, name: s.nameOf(id), onPoke: () => (act(pack, 'tickle'), s.tell()) },
+        { pack, scene, wear, colour, name: s.nameOf(id), onPoke: () => (act(pack, 'tickle'), s.tell()) },
         h(Hud, { pack, close }),
       ),
+      h(News),
       h(
         'div',
         { className: 'pxm-crew', role: 'group', 'aria-label': t('sWho') },
@@ -357,6 +381,7 @@ export function createUi(React, store, marks, start, more) {
               colour: coloured(p, s.save.pets[x], s.settings),
               pad: 6,
               k: Math.min(1, Math.floor((40 / Math.max(p.body.w, p.body.h)) * 4) / 4) || 0.25,
+              tall: 48,
             }),
           );
         }),
@@ -397,7 +422,12 @@ export function createUi(React, store, marks, start, more) {
       /* another page begins at its top */
       h(
         'div',
-        { key: tab + (tab === 'settings' ? '' : id), className: 'pxm-body', role: 'tabpanel', 'aria-label': t(tab) },
+        {
+          key: tab + (['settings', 'about', kit.page?.id].includes(tab) ? '' : id),
+          className: 'pxm-body',
+          role: 'tabpanel',
+          'aria-label': t(tab),
+        },
         h(View, { pack }),
       ),
       !off && tab === 'looks' && h(Till, { pack }),

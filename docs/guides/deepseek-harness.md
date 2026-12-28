@@ -31,15 +31,20 @@ Start DSH anew afterwards.
 - Right-click it, or press the three dots beside it, for its panel: snacks, outfits, what you have found, and the settings.
 - When a chat needs you, a mascot says so. Click it to open that chat.
 - The others move in as yours gain levels. **Settings** in the panel can open everything right away.
+- While you work, a post snail brings a bundle, at most twice a day: snacks, sometimes coins, and now and then something to wear. Click it, and one of them opens it. **Settings › Progress** says how far away the next one is and what can be in it. Every so often a bundle has something you can't buy, such as a beret or a propeller cap, in the right size for each of them.
 
 Too much going on? The moon at the top of the panel makes them quiet, the loudspeaker turns the sounds off. Rather nobody at all? Turn off **Settings › Mascots › Show mascots**, and they all leave until you switch it on again. Levels and clothes stay.
 
 ## Update and remove
 
-New versions show up on the **Plugins** page. There, open **Pixel mascots**: the switch turns the plugin off, **Uninstall** removes it. In a terminal:
+When there is a new version, one of them brings you a parcel, and the panel has a line about it. **Settings › App** has the switch for that.
+
+The **Update** button in the panel leads to the **Plugins** page, where you install the new version. Open **Pixel mascots** there: the switch turns the plugin off, **Uninstall** removes it.
+
+In a terminal, add it again with the number of the version you want:
 
 ```bash
-dsh plugin --profile web update dsh-pixel-mascots
+dsh plugin --profile web add dsh-pixel-mascots@1.3.0
 dsh plugin --profile web remove dsh-pixel-mascots
 ```
 

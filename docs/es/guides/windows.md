@@ -22,13 +22,21 @@ Para probarlas sin instalar, elige el archivo zip, descomprímelo y abre **Pixel
 - **Settings › Places** dice de cada programa, en **Programs**, si pueden estar sobre sus ventanas. DeepSeek Harness queda fuera desde el principio, porque puede tener sus propias mascotas.
 - Allí están también las pantallas que pueden usar. **Settings › App** dice si arrancan con Windows.
 - Cuando algo llena la pantalla, un juego o una película, se van y vuelven después.
+- **Care** en el panel tiene **Keep this moment**: una postal, una foto instantánea o un cromo de lo que acaban de hacer, fijo o en movimiento. Detrás puedes poner cualquier fondo que tengas. Lo que guardas va a un libro con una página para cada día y bolsillos para los cromos.
+- De vez en cuando uno de ellos hace una foto de algo especial y pregunta si la quieres. Con **Share …** eliges la imagen, el fondo y el formato, y si no respondes espera una semana en el libro. El libro asoma por detrás del panel. En **Settings › Behaviour** se desactiva solo la pregunta o también las fotos, y en **Settings › App** hay un marco de fotos para el escritorio.
+- **Settings › App** tiene un atajo de teclado para mandarlas fuera o traerlas de vuelta, otro para guardar un momento y una copia de seguridad de todo en un solo archivo.
+- **Time** en el panel tiene un temporizador de concentración con pausas: una mascota trabaja a tu lado con un reloj de arena mientras las demás duermen. Ahí están también los recordatorios. A la hora que pongas, alguien trae una carta, y se queda ahí hasta que respondas.
+- Mientras trabajas, un caracol cartero trae un hatillo, como mucho dos veces al día: bocaditos, a veces monedas y de vez en cuando algo que ponerse. Haz clic en él y una de ellas lo abre. **Settings › Progress** dice cuánto falta para el siguiente y qué puede llevar. Algunos hatillos traen algo que no se puede comprar, como una boina o una gorra con hélice, a la medida de cada una.
+- ¿Trabajas con Claude Code, Codex u OpenCode? **Settings › Behaviour › News from coding tools** le da una mascota a cada uno. Trabaja mientras trabaja el programa, te llama cuando te pregunta algo y te avisa cuando termina. Todo está apagado hasta que lo enciendas, y antes ves qué se escribe en los ajustes del programa. En Codex, escribe después `/hooks` y permite las líneas. Todo se queda en tu PC.
 - ¿Mejor que no haya nadie? Desactiva **Settings › Mascots › Show mascots** y se irán todas hasta que lo vuelvas a activar. Los niveles y la ropa se quedan.
 
 <img src="../../guides/images/windows.png" width="320" alt="El panel de la app: Salty de pudin de Navidad, y sombreros para probar">
 
 ## Actualizar y quitar
 
-Para actualizar, descarga la versión nueva y ejecútala. La app no busca actualizaciones por su cuenta. Para quitarla, desinstala **Pixel Mascots** en la configuración de Windows. Los niveles y la ropa se quedan en `%APPDATA%\Pixel Mascots`; borra esa carpeta si ya no los quieres.
+Cuando hay una versión nueva, una de ellas te trae un paquete y el panel lo dice en una línea. El interruptor está en **Settings › App**.
+
+**Download**, en el panel, descarga la versión nueva. Ejecútala y sustituirá a la anterior. Para eso la app pregunta a GitHub una vez al día; no se envía nada sobre ti. Para quitarla, desinstala **Pixel Mascots** en la configuración de Windows. Los niveles y la ropa se quedan en `%APPDATA%\Pixel Mascots`; borra esa carpeta si ya no los quieres.
 
 ## Si algo va mal
 

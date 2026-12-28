@@ -19,14 +19,16 @@
 在终端里：
 
 ```bash
-opencode plugin add opencode-pixel-mascots
+opencode plugin add opencode-pixel-mascots@latest
 ```
+
+末尾加上 `@latest`，OpenCode 就会每天查找一次新版本并自动安装。
 
 如果你只有桌面应用，就手动添加。打开 OpenCode 的设置文件，没有就新建一个：`~/.config/opencode/opencode.json`。在 Windows 上，`~` 是你的用户文件夹 `C:\Users\you`。如果文件里有别的设置，请保留，只加这一行：
 
 ```json
 {
-  "plugins": ["opencode-pixel-mascots"]
+  "plugins": ["opencode-pixel-mascots@latest"]
 }
 ```
 
@@ -38,11 +40,14 @@ opencode plugin add opencode-pixel-mascots
 - 在桌面应用中，标题栏的爪印可以喂食、让它们取东西和表演把戏。
 - 在终端里，能显示图片的地方（Kitty、Ghostty、WezTerm、foot、Windows Terminal 1.22 或更高版本）是真正的图片，其他地方用方块字符。
 - 碍事了？面板的 **Settings › Sound** 里有安静模式。
+- 你工作时，一只邮差蜗牛会送来包袱，每天最多两次：里面有零食，有时有金币，偶尔还有穿戴的东西。点一下，就会有一只吉祥物把它打开。**Settings › Progress** 里能看到下一个还有多久，以及里面可能有什么。有些包袱里有买不到的东西，比如贝雷帽或螺旋桨帽，每一只都有合身的尺寸。
 - 想一个都不要？关掉 **Settings › Mascots › Show mascots**，它们就全部离开，直到你重新打开。等级和衣服会保留。
 
 ## 更新和移除
 
-要更新：
+有新版本时，它们中的一只会给你送来一个包裹，面板里也会有一行提示。开关在 **Settings › App** 里。
+
+像上面那样加了 `@latest`，就会自动更新。想马上更新，在终端的面板里点 **Update**，或者运行：
 
 ```bash
 opencode plugin update opencode-pixel-mascots
@@ -53,8 +58,10 @@ opencode plugin update opencode-pixel-mascots
 要移除，从设置文件的 `plugins` 里删掉它，或者运行下面的命令，再重新启动 OpenCode：
 
 ```bash
-opencode plugin remove opencode-pixel-mascots
+opencode plugin remove opencode-pixel-mascots@latest
 ```
+
+设置文件里没有 `@latest`？那这里也去掉。
 
 ## 如果有问题
 

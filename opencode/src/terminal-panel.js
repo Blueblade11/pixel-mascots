@@ -1,12 +1,14 @@
 /* The panel in the terminal: a window of OpenCode's own with the mascot on its stage, and care, outfits, finds and settings.
    With real pictures (pixels.js) it looks like the one of the app: a wide stage, portraits, headings in pixel letters, and
-   cards that show what is on them. In blocks, or in a small window, the stage stands beside words. For the mouse as well as for the keys: arrows or Tab, Enter, and 1 to 4 for the pages. */
+   cards that show what is on them. In blocks, or in a small window, the stage stands beside words. For the mouse as well as for the keys: arrows or Tab, Enter, and 1 to 5 for the pages. */
 import { BoxRenderable, ScrollBoxRenderable, TextRenderable } from '@opentui/core';
 import { createSheet } from './blocks.js';
 import { stamp } from './cut.js';
 import { painter } from './paint.js';
 import { createButtons } from './terminal-button.js';
+import { LINKS, TIPS } from '../../plugin/src/tips.js';
 import { say as t } from '../../plugin/src/words.js';
+const LOOKS = 'OpenCode looks once a day by itself. This is only about whether they tell you.';
 const AWAY = 'Nobody is out, and nothing runs. /mascots brings you back here.';
 
 const PAGES = [
@@ -14,8 +16,9 @@ const PAGES = [
     ['looks', 'Outfits'],
     ['finds', 'Finds'],
     ['settings', 'Settings'],
+    ['about', t('about')],
   ],
-  RACKS = ['head', 'neck', 'hand', 'full', 'colours'],
+  RACKS = ['head', 'neck', 'hand', 'full', 'colours', 'backs'],
   KINDS = [
     ['games', 'Games'],
     ['cosy', 'Cosy'],
@@ -36,13 +39,16 @@ const PAGES = [
     ['plain', 'Plain blocks'],
   ],
   WHAT = { pictures: 'real pictures', fine: 'fine blocks', plain: 'plain blocks' },
+  CREW = 9, // how wide each of them is under the letter
   STAGE = 40, // how wide the stage is beside words
-  LOW = 9, // how high its ground is, as in land.js
+  LOW = 7, // so far from the bottom they stand, in drawn pixels
   WHITE = 0xffffffff,
   INK = 0xff2b1317,
   GOLD = 0xff4dc0ff;
 
-export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, setOwn }) {
+const PUTS = { wear: 'put', colours: 'colour', backs: 'back' }; // what is asked for once it is theirs
+const STOPS = { foods: 'Not now', backs: t('backStop') };
+export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, setOwn, update, notes, open: visit }) {
   const { renderer } = ctx,
     sheet = createSheet(player),
     actor = player.createActor(player.packs.map(player.reuse)),
@@ -165,15 +171,27 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     const room = Math.min(88, renderer.width - 2) - 4 - (beside() ? left() + 2 : 0);
     return Math.floor(room / Math.max(1, Math.floor(room / (least + 1)))) - 1;
   };
+  /* a background as large as its place on a card, eight cells wide and four high */
+  const viewOf = scene => {
+    const [w, h] = pixels.cell(),
+      k = half(unit());
+    return `land ${scene} ${Math.floor((8 * w) / k)} ${Math.floor((4 * h) / k)} light`;
+  };
   /* a card: a picture, and beside it what it is */
-  const card = (key, name, run, { image, w = across(19), h = 4, wide = 9, feet, note, ...more }) =>
+  const card = (key, name, run, { image, w = across(19), h = 4, wide = 9, gap = 0, feet, note, ...more }) =>
     press(key, name, run, {
       ...more,
       w,
       h,
       children: word => [
         pic(image, wide, h, feet),
-        col([word, note && say(note, { dim: true })], { flexGrow: 1, flexShrink: 1, flexBasis: 0, justifyContent: 'center' }),
+        col([word, note && say(note, { dim: true })], {
+          flexGrow: 1,
+          flexShrink: 1,
+          flexBasis: 0,
+          justifyContent: 'center',
+          paddingLeft: gap,
+        }),
       ],
     });
   const press = (key, label, run, more) => {
@@ -220,7 +238,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
 
   /* ---- the pages ---- */
   const trying = () =>
-      p?.foods && see.trying?.pet === p.id ? p[see.trying.type].find(x => x.id === see.trying.id && x.price) : null,
+      p?.foods && see.trying?.pet === p.id ? p[see.trying.type].find(x => x.id === see.trying.id && (x.price || x.sealed)) : null,
     tryOn = (type, x) => look({ trying: see.trying?.id === x.id ? null : { pet: p.id, type, id: x.id } });
   /* lines beside a picture, if there are pictures */
   const withPic = (image, ...lines) =>
@@ -285,15 +303,15 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       ];
     },
     looks() {
-      const racks = RACKS.filter(k => (k === 'colours' ? p.colours.length : p.wear.some(x => x.rack === k))),
+      const racks = RACKS.filter(k => p[k]?.length || p.wear.some(x => x.rack === k)),
         rack = racks.includes(see.rack) ? see.rack : racks[0],
-        type = rack === 'colours' ? 'colours' : 'wear',
-        list = type === 'colours' ? p.colours : p.wear.filter(x => x.rack === rack);
+        type = p[rack] ? rack : 'wear',
+        list = p[rack] || p.wear.filter(x => x.rack === rack);
       return [
         section(
           kinds(
             'rack',
-            racks.map(k => [k, k === 'colours' ? 'Colours' : p.racks[k]]),
+            racks.map(k => [k, p.racks[k] || t(k)]),
             rack,
             k => look({ rack: k, trying: null }),
           ),
@@ -302,23 +320,44 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           row(
             list.map(x => {
               const run = () => {
-                  if (x.price) return tryOn(type, x);
-                  ask(type === 'wear' ? 'put' : 'colour', p.id, x.id);
+                  if (x.price || x.sealed) return tryOn(type, x);
+                  ask(PUTS[type], p.id, x.id);
                   look({ trying: null });
                 },
-                more = { dim: x.price, on: see.trying ? see.trying.id === x.id : x.on };
+                more = { dim: x.price || x.sealed, on: see.trying ? see.trying.id === x.id : x.on };
               return rich
                 ? card(`${type}-${x.id}`, x.name, run, {
                     ...more,
-                    image: type === 'wear' ? `wear ${p.id} ${x.alone} ${p.looks[1]}` : `wear ${p.id} ${p.plain} ${x.id}`,
+                    image:
+                      type === 'backs'
+                        ? viewOf(x.scene)
+                        : type === 'wear'
+                          ? `wear ${p.id} ${x.alone} ${p.looks[1]}`
+                          : `wear ${p.id} ${p.plain} ${x.id}`,
+                    ...(type === 'backs' && { wide: 8, gap: 1 }),
                     w: across(22), // so a name fits on one line
-                    note: x.price ? coins(x.price) : x.on ? 'Wears it' : 'Yours',
+                    note: x.sealed
+                      ? t('sealedTip')
+                      : x.price
+                        ? coins(x.price)
+                        : x.on
+                          ? type === 'backs'
+                            ? 'Here'
+                            : 'Wears it'
+                          : type === 'backs'
+                            ? ''
+                            : 'Yours',
                   })
-                : press(`${type}-${x.id}`, x.price ? `${x.name}, ${coins(x.price)}` : x.name, run, more);
+                : press(
+                    `${type}-${x.id}`,
+                    x.price || x.sealed ? `${x.name}, ${x.sealed ? t('sealed') : coins(x.price)}` : x.name,
+                    run,
+                    more,
+                  );
             }),
           ),
         ),
-        say('Pick something to try it on. You pay only to keep it.', { dim: true }),
+        say(rack === 'backs' ? t('backHelp') : 'Pick something to try it on. You pay only to keep it.', { dim: true }),
       ];
     },
     finds() {
@@ -364,10 +403,10 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           : [...p.badges]
               .sort((a, b) => !!b.got - !!a.got || b.n / b.of - a.n / a.of)
               .map(a => {
-                const far = a.got || a.of < 2 ? '' : ` (${a.n} of ${a.of})`;
+                const far = a.done || a.of < 2 ? '' : ` (${a.n} of ${a.of})`;
                 return rich
                   ? withPic(
-                      `badge ${p.id} ${a.id} ${a.got ? 'got' : 'not'}`,
+                      `badge ${p.id} ${a.id} ${a.metal || 'none'}`,
                       say(a.name, { bold: a.got }),
                       say(a.how + far, { dim: true }),
                     )
@@ -473,11 +512,18 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           many('things', t('things'), t('thingsHelp')),
           pick('tidy', t('tidy'), minutes),
           pick('sleep', t('sleep'), minutes),
-          section(tick('hunger', t('hunger')), tick('bubbles', t('bubbles')), tick('eyes', t('eyes'))),
+          section(
+            tick('hunger', t('hunger')),
+            tick('bubbles', t('bubbles')),
+            tick('eyes', t('eyes')),
+            tick('company', t('company')),
+          ),
           many('helpers', t('helpers')),
         ],
         sound: () => [pick('quiet', t('quiet')), say('There is no sound in the terminal.', { dim: true })],
         progress: () => [
+          tick('snail', t('snail')),
+          say(menu.snail, { dim: true }),
           section(tick('unlocked', t('unlocked')), tick('snacks', t('earn'))),
           line(
             t('sAgain'),
@@ -504,6 +550,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           ),
         ],
         app: () => [
+          menu.looks && section(tick('updates', t('updates')), say(LOOKS, { dim: true })),
           line(
             'Drawn as',
             answers('blocks', BLOCKS, own().blocks, k => setOwn({ blocks: k })),
@@ -518,16 +565,46 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           ),
           section(box('quick', own().quick, 'Snacks in the sidebar', () => setOwn({ quick: !own().quick }), first)),
           line(t('reset'), row([press('reset', t('resetDo'), () => ask('reset'))]), say(t('resetHelp'), { dim: true })),
-          line(
-            t('sCredits'),
-            say(
-              'Salty is a fan-made mascot based on Basalt, Brick on Claude, Nimbo on ChatGPT and Nook on the OpenCode logo. Not affiliated with any of them.',
-              { dim: true },
-            ),
-          ),
         ],
       };
       return groups[see.group]();
+    },
+    /* a letter from everybody with the ways to leave a tip, which version runs, whose they are, and where to read more */
+    about() {
+      return [
+        section(
+          head(t('letterTo')),
+          say(t('letter'), { marginTop: rich ? 0 : 1 }),
+          rich
+            ? row(
+                menu.crew.map(x => col([pic(looksOf(x), CREW, 3), say(x.name)], { width: CREW, alignItems: 'center' })),
+                { marginTop: 1, columnGap: 1 },
+              )
+            : say(menu.crew.map(x => x.name).join(', '), { bold: true, marginTop: 1 }),
+          row(
+            TIPS.map(x => press(`tip-${x.id}`, x.name, () => visit(x.url), { main: true })),
+            { marginTop: 1 },
+          ),
+          say(t(menu.tipped ? 'tipThanks' : 'tipAsk'), { marginTop: 1 }),
+          !menu.tipped && press('left-a-tip', t('tipped'), () => show('thank')),
+        ),
+        menu.version &&
+          line(
+            t('version', { v: menu.version }),
+            menu.newer
+              ? row([say(t('newerNew')), again('app-update')])
+              : !panel.told && say('There is no newer one that OpenCode knows of.', { dim: true }),
+            panel.told && say(panel.told, { dim: true }),
+          ),
+        line(
+          t('sCredits'),
+          say(
+            'Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT and Nook on the OpenCode logo. Not affiliated with any of them.',
+            { dim: true },
+          ),
+        ),
+        row(LINKS.map(([k, url]) => press(`link-${k}`, t(k), () => visit(url)))),
+      ];
     },
   };
   const first = () => [
@@ -555,21 +632,28 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     row(
       [
         say(`${x.name}. ${x.about}`, { bold: true, flexShrink: 1 }),
-        press('not-now', see.trying.type === 'foods' ? 'Not now' : 'Take off', () => look({ trying: null })),
-        x.price > menu.coins
-          ? say(`${coins(x.price - menu.coins)} short`, { dim: true })
-          : press(
-              'buy',
-              `Buy for ${coins(x.price)}`,
-              () => {
-                const { type } = see.trying;
-                ask('buy', p.id, type, x.id);
-                if (type !== 'foods') ask(type === 'wear' ? 'put' : 'colour', p.id, x.id);
-                look({ trying: null });
-                if (type !== 'foods') act('party');
-              },
-              { main: true },
-            ),
+        row(
+          [
+            press('not-now', STOPS[see.trying.type] || 'Take off', () => look({ trying: null })),
+            x.sealed
+              ? press('letter', t('sealedGo'), () => look({ tab: 'about', trying: null, sure: '' }), { main: true })
+              : x.price > menu.coins
+                ? say(`${coins(x.price - menu.coins)} short`, { dim: true })
+                : press(
+                    'buy',
+                    `Buy for ${coins(x.price)}`,
+                    () => {
+                      const { type } = see.trying;
+                      ask('buy', p.id, type, x.id);
+                      if (type !== 'foods') ask(PUTS[type], p.id, x.id);
+                      look({ trying: null });
+                      if (type !== 'foods') act('party');
+                    },
+                    { main: true },
+                  ),
+          ],
+          { flexShrink: 0 },
+        ),
       ],
       { marginTop: 1 },
     );
@@ -661,12 +745,27 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     for (const c of !menu ? [say('One moment')] : !p ? first() : p.foods ? pages[menu.settings.on ? see.tab : 'settings']() : [])
       if (c) body.add(c);
     for (const c of [
+      p && menu.newer && !menu.newer.hid && fresh(),
+      p && panel.told && see.tab !== 'about' && say(panel.told, { marginBottom: 1 }),
       !canvas && p && say(`${p.name}, level ${p.level || 1}, ${coins(menu.coins)}`, { bold: true }),
       ...(pagesBar || []),
     ])
       if (c) top.add(c);
     if (x) foot.add(offer(x));
   };
+  const again = key =>
+    press(key, panel.updating ? 'One moment' : t('update'), () => update(), { main: !panel.updating, dim: panel.updating });
+  /* there is a newer version. On every page until you close it, and then still under About */
+  const fresh = () =>
+    row(
+      [
+        say(t('newerNew'), { bold: true }),
+        again('update'),
+        press('notes', t('whatsNew'), notes),
+        press('hide', '×', () => ask('dismiss')),
+      ],
+      { marginBottom: 1, marginTop: rich && !crowd ? 1 : 0 },
+    );
   const setUp = () => {
     const by = beside();
     canvas =
@@ -701,9 +800,10 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           }),
     );
   };
+  const sceneNow = () => trying()?.scene || p?.scene || 'meadow';
   const landOf = (w, h) => {
-    const way = `${w} ${h} ${dark()} ${new Date().getMonth()}`;
-    if (land?.way !== way) land = { way, pic: player.landscape(w, h, dark(), new Date()) };
+    const way = `${sceneNow()} ${w} ${h} ${dark()} ${new Date().getMonth()}`;
+    if (land?.way !== way) land = { way, pic: player.landscape(sceneNow(), w, h, dark(), new Date()) };
     return land.pic;
   };
   /* the stage beside words, in blocks */
@@ -714,7 +814,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     sheet.stamp(landOf(w * 2, h * 4), 0, 0);
     if (shown) {
       const { pack, px } = shown;
-      sheet.stamp({ w: pack.W, px }, w - pack.feet.x, h * 4 - LOW + 5 - pack.feet.y);
+      sheet.stamp({ w: pack.W, px }, w - pack.feet.x, h * 4 - LOW - pack.feet.y);
     }
     const [cell, text] = painter(buf, canvas.x, canvas.y);
     sheet.show(cell, text, INK, drawnAs() === 'fine');
@@ -730,8 +830,8 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
   const paintWide = buf => {
     const [w, h] = [canvas.width, canvas.height],
       u = unit(),
-      k = Math.max(1, Math.min(Math.round(3.4 * u), Math.floor((h * pixels.cell()[1]) / 52))), // a tall hat has to fit
-      key = `${w} ${h} ${pixels.cell()} ${dark()} ${p && [p.name, p.level, p.part, menu.coins]}`;
+      k = Math.max(1, Math.min(Math.round(3.4 * u), Math.floor((h * pixels.cell()[1]) / 55))), // a tall hat has to fit
+      key = `${sceneNow()} ${w} ${h} ${pixels.cell()} ${dark()} ${p && [p.name, p.level, p.part, menu.coins]}`;
     if (scenery?.key !== key) {
       const on = sheetOf(w, h, INK),
         [a, b] = [Math.ceil(on.w / k), Math.ceil(on.h / k)],
@@ -747,11 +847,20 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
         words(p.name, '#ffffff', 12 * u, 4 * u, half(2.5 * u));
         fill(on, INK, 12 * u, 48 * u, wide, 8 * u);
         fill(on, GOLD, 12 * u, 48 * u, wide * Math.min(1, p.part || 0), 6 * u);
-        words(`Level ${p.level || 1}`, '#ffffff', 12 * u, 58 * u, half(1.5 * u));
-        const n = words(String(menu.coins), '#ffd34d', -12 * u, 8 * u, half(2 * u));
-        const c = player.picture(player.packs, 'coin'),
-          s = half(2 * u);
-        stamp(on, c, on.w - 18 * u - n - c.w * s, 12 * u, s, player.ink);
+        /* on a dark plate, for a background can be busy right here */
+        const level = `Level ${p.level || 1}`,
+          q = player.picture(player.packs, `text #ffffff #14122b ${level}`),
+          size = half(1.5 * u);
+        fill(on, INK, 12 * u, 60 * u, q.w * size + 8 * u, q.h * size + 4 * u);
+        words(level, '#ffffff', 16 * u, 62 * u, size);
+        const s = half(2 * u),
+          c = player.picture(player.packs, 'coin'),
+          m = player.picture(player.packs, `text #ffd34d #14122b ${menu.coins}`),
+          [mw, mh] = [m.w * s, Math.max(m.h, c.h) * s],
+          left = on.w - 18 * u - mw - c.w * s;
+        fill(on, INK, left - 4 * u, 7 * u, on.w - 4 * u - left, mh + 6 * u);
+        words(String(menu.coins), '#ffd34d', -12 * u, 8 * u, s);
+        stamp(on, c, left, 12 * u, s, player.ink);
       } else words('Who moves in first?', '#ffffff', 12 * u, 4 * u, half(2.5 * u));
       scenery = { key, on };
     }
@@ -759,7 +868,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       now = { ...on, px: on.px.slice() };
     if (shown) {
       const { pack, px } = shown;
-      stamp(now, { w: pack.W, h: pack.H, px }, on.w / 2 - pack.feet.x * k, on.h - (LOW - 5 + pack.feet.y) * k, k, player.ink);
+      stamp(now, { w: pack.W, h: pack.H, px }, on.w / 2 - pack.feet.x * k, on.h - (LOW + pack.feet.y) * k, k, player.ink);
     }
     /* parts would leave a thin line between them where a cell is not whole pixels wide */
     const part = Number.isInteger(pixels.cell()[0]) ? 12 : w;
@@ -788,7 +897,12 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     return false;
   };
 
-  return {
+  const panel = {
+    get open() {
+      return open;
+    },
+    updating: false, // while OpenCode installs a newer version
+    told: '', // how that went: a message of OpenCode lies behind the panel
     show(tab, pet) {
       if (tab) look({ tab: PAGES.some(([id]) => id === tab) ? tab : 'care' });
       if (pet) look({ pet });
@@ -829,7 +943,17 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
         if (p) see.pet = p.id;
       }
       const { cue, page, ...rest } = see,
-        looks = JSON.stringify([menu, own(), drawnAs(), rest, renderer.width, renderer.height, ctx.themeMode]);
+        looks = JSON.stringify([
+          menu,
+          own(),
+          drawnAs(),
+          rest,
+          panel.updating,
+          panel.told,
+          renderer.width,
+          renderer.height,
+          ctx.themeMode,
+        ]);
       /* not between pressing and letting go, or the click would go to a button that is no more */
       if (looks !== drawn && t - buttons.down > 600) {
         rich = drawnAs() === 'pictures' && renderer.width >= 60 && renderer.height >= (renderer.width < 76 ? 26 : 20);
@@ -854,4 +978,5 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       return true;
     },
   };
+  return panel;
 }

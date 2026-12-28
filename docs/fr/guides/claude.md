@@ -23,11 +23,13 @@ Si tu n'as que l'app de bureau, ajoute-le à la main. Ouvre le fichier de régla
 ```json
 {
   "extraKnownMarketplaces": {
-    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" } }
+    "dumiflex": { "source": { "source": "github", "repo": "DumiFlex/claude-plugins" }, "autoUpdate": true }
   },
   "enabledPlugins": { "pixel-mascots@dumiflex": true }
 }
 ```
+
+Avec `autoUpdate`, Claude Code récupère les nouvelles versions tout seul.
 
 Commence ensuite une nouvelle session dans l'onglet Code. Une session déjà ouverte ne les reçoit pas. Si tu les as ajoutées à la main, il faut deux nouvelles sessions : la première ne fait que les télécharger.
 
@@ -36,11 +38,14 @@ Commence ensuite une nouvelle session dans l'onglet Code. Une session déjà ouv
 - `/mascots` ouvre leur panneau : soins, tenues, trouvailles et réglages.
 - Attrape-en une avec la souris et lâche-la, ou lance-la.
 - Le son est coupé jusqu'à ce que tu l'actives sous **Settings › Sound**.
+- Pendant que tu travailles, un escargot facteur apporte un baluchon, deux fois par jour au plus : des friandises, parfois des pièces et de temps en temps de quoi s'habiller. Clique dessus et l'une d'elles l'ouvre. **Settings › Progress** dit quand arrive le prochain et ce qu'il peut contenir. Certains baluchons contiennent quelque chose qui ne s'achète pas, comme un béret ou une casquette à hélice, à la taille de chacune.
 - Tu préfères ne voir personne ? Désactive **Settings › Mascots › Show mascots** et elles partent toutes jusqu'à ce que tu le réactives. Les niveaux et les tenues restent.
 
 ## Mettre à jour et supprimer
 
-Pour mettre à jour :
+Quand il y a une nouvelle version, l'une d'elles t'apporte un colis, et le panneau l'indique sur une ligne. L'interrupteur est sous **Settings › App**.
+
+Avec `"autoUpdate": true` dans le fichier de réglages, comme ci-dessus, Claude Code les met à jour tout seul. Sinon :
 
 ```bash
 claude plugin marketplace update dumiflex

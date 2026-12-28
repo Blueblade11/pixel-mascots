@@ -31,15 +31,20 @@ Después reinicia DSH.
 - Haz clic derecho en ella, o pulsa los tres puntos de al lado, para su panel: bocaditos, atuendos, lo que has encontrado y los ajustes.
 - Cuando un chat te necesita, una mascota lo dice. Haz clic en ella para abrir ese chat.
 - Las demás se mudan cuando las tuyas suben de nivel. Los **Ajustes** del panel pueden abrirlo todo enseguida.
+- Mientras trabajas, un caracol cartero trae un hatillo, como mucho dos veces al día: bocaditos, a veces monedas y de vez en cuando algo que ponerse. Haz clic en él y una de ellas lo abre. **Ajustes › Progreso** dice cuánto falta para el siguiente y qué puede llevar. Algunos hatillos traen algo que no se puede comprar, como una boina o una gorra con hélice, a la medida de cada una.
 
 ¿Demasiado jaleo? La luna de la parte superior del panel las calma, y el altavoz apaga los sonidos. ¿Mejor que no haya nadie? Desactiva **Ajustes › Mascotas › Mostrar mascotas** y se irán todas hasta que lo vuelvas a activar. Los niveles y la ropa se quedan.
 
 ## Actualizar y quitar
 
-Las versiones nuevas aparecen en la página **Complementos**. Allí, abre **Mascotas de píxeles**: el interruptor apaga el complemento, **Desinstalar** lo quita. En un terminal:
+Cuando hay una versión nueva, una de ellas te trae un paquete y el panel lo dice en una línea. El interruptor está en **Ajustes › App**.
+
+El botón **Actualizar** del panel lleva a la página **Complementos**, donde instalas la versión nueva. Allí, en **Mascotas de píxeles**: el interruptor apaga el complemento, **Desinstalar** lo quita.
+
+En un terminal, vuelve a añadirlo con el número de la versión que quieras:
 
 ```bash
-dsh plugin --profile web update dsh-pixel-mascots
+dsh plugin --profile web add dsh-pixel-mascots@1.3.0
 dsh plugin --profile web remove dsh-pixel-mascots
 ```
 

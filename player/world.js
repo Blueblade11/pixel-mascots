@@ -1,6 +1,8 @@
 /* Everything on one transparent layer over a page: the mascots, their helpers, the things they bring and the ball.
    It knows nothing about the page it is on, and nothing about any one mascot. */
 import { sharpen } from './animator.js';
+import { listen, nap } from './nap.js';
+import { NEAR } from './gaze.js';
 import { density, el, now, unitOf } from './util.js';
 import { LUCKY, MAX_SNACKS, TOOLS, XP, bought, carriedAlong, levelCoins, levelOf, one, quietMode } from './rules.js';
 import { coinIcon } from './coin.js';
@@ -9,12 +11,17 @@ import { icon } from './icons.js';
 import { Pet } from './pet.js';
 import { Scene } from './scene.js';
 import { Crew } from './little.js';
+import { SnailPost } from './snailpost.js';
 import { Ball, Things } from './things.js';
 import { Tag } from './tag.js';
 import { Together } from './together.js';
+import { Manners } from './manners.js';
 import { Sounds } from './sound.js';
+import { Company } from './company.js';
 import { Odds } from './odds.js';
 import { order } from './order.js';
+import { Nest } from './nest.js';
+import { Post } from './post.js';
 
 const STEP = 28, // px between two cards they just step over
   LIFT = 6; // px a card may rise or grow under the pointer
@@ -28,6 +35,9 @@ const shifted = (was, is) =>
   });
 
 /* what a mascot must never stand in front of for long */
+/* where you write */
+const TEXT =
+  'textarea, [contenteditable]:not([contenteditable=false]), input:not([type=range], [type=checkbox], [type=radio], [type=color], [type=file])';
 const CONTROLS =
   'button, input, select, textarea, [role=button], [role=radio], [role=checkbox], [role=option], [role=menuitem], [role=tab], [contenteditable=true]';
 export class World {
@@ -61,6 +71,10 @@ export class World {
     screens,
     heard,
     avoid = () => [],
+    mail = null,
+    parcels = null,
+    naps = null,
+    glides = true,
   }) {
     Object.assign(this, {
       layer,
@@ -80,6 +94,9 @@ export class World {
       screens,
       heard,
       avoid,
+      naps, // for a host that calls wake() itself for whatever moves: () => how many ms before a frame it has to be asked for one, or false for no naps
+      glides, // false: the host lets them glide from one place to the next by itself
+      stirred: now(),
       pets: [],
       parting: new Set(), // switched off, and on their way out
       littles: new Set(),
@@ -106,9 +123,14 @@ export class World {
     this.odds = new Odds(this);
     this.things = new Things(this);
     this.tag = new Tag(this);
+    this.nest = new Nest(this);
+    this.post = new Post(this, mail);
+    this.snailpost = new SnailPost(this, parcels);
     this.crew = new Crew(this);
     this.together = new Together(this);
+    this.manners = new Manners(this);
     this.sounds = new Sounds(this);
+    this.company = new Company(this);
     this.offs = [];
     const on = (name, fn, o) => {
         addEventListener(name, fn, o);
@@ -127,6 +149,9 @@ export class World {
         this.pointer = { x: e.clientX, y: e.clientY, down: e.buttons > 0, touch: e.pointerType === 'touch' };
         this.yield();
         this.tag.point(e.target);
+        const { x, y } = this.look;
+        if (this.tag.on || this.pets.some(p => Math.hypot(p.x - x, p.y - y) < NEAR * Math.max(1, this.unit) + p.high))
+          this.wake();
       },
       { passive: true },
     );
@@ -174,18 +199,42 @@ export class World {
     for (const e of ['pointerup', 'click', 'keydown']) on(e, q => this.sounds.touch(q), { passive: true, capture: true });
     on(
       'input',
-      () => {
+      e => {
         touch();
         this.typed = now();
+        /* a slider is no text */
+        const x = e.target?.closest?.(TEXT);
+        if (!x || this.layer.contains(x)) return;
+        const r = x.getBoundingClientRect(),
+          b = layer.getBoundingClientRect();
+        this.company.note({ x0: r.left - b.left, x1: r.right - b.left, y0: r.top - b.top, y1: r.bottom - b.top });
       },
       true,
     );
+    const ears = naps ? null : listen(this);
+    if (ears) this.offs.push(ears.stop);
     const tick = t2 => {
       this.raf = requestAnimationFrame(tick);
-      this.step(t2);
-      if (this.empty && !this.parting.size) this.rest();
+      /* the first frame after a nap may say it began before the picture was due, and then nobody would change it */
+      this.step(this.dozed ? Math.max(t2, now()) : t2);
+      this.dozed = false;
+      if (this.empty && !this.parting.size) return this.rest();
+      const early = this.naps ? this.naps() : ears ? 0 : false,
+        ms = early === false ? 0 : nap(this, this.last);
+      if (!ms) return;
+      ears?.see([layer, ...this.surfaces().flatMap(s => s.el || [])]);
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+      this.dozed = true;
+      /* a browser is only exact about short waits, so the last bit is one of its own */
+      const due = this.last + ms - early;
+      this.dozes = setTimeout(() => (this.dozes = setTimeout(this.wake, due - now())), due - now() - 25);
     };
-    this.wake = () => (this.raf ||= requestAnimationFrame(tick));
+    /* something moves, or is about to */
+    this.wake = () => {
+      clearTimeout(this.dozes);
+      if (!this.gone) this.raf ||= requestAnimationFrame(tick);
+    };
     this.apply(settings);
     this.wake();
   }
@@ -194,10 +243,16 @@ export class World {
     return this.settings.on === false;
   }
   rest() {
+    clearTimeout(this.dozes);
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.sounds.close();
     this.layer.classList.add('pxm-hidden');
+  }
+  /* How fast the fastest of them is on the screen, in pixels a second. A stroll doesn't count, however quick somebody's is */
+  get pace() {
+    const l = [...this.pets, ...this.parting].filter(p => p.air || p.player.id !== p.pack.moves.walk.id);
+    return Math.max(0, ...l.map(p => p.going || 0)) * density();
   }
   /* asked every time, so a switch on the page works right away */
   get still() {
@@ -214,13 +269,11 @@ export class World {
     this.measured = 0;
     for (const p of [...this.pets])
       if (!pets.includes(p.id)) {
-        this.things.set.forEach(t => t.by === p && this.together.put(t));
+        for (const t of this.things.all) if (t.by === p) this.together.put(t);
         this.parting.add(p);
         p.leave();
         this.pets.splice(this.pets.indexOf(p), 1);
-        this.things.set.forEach(t => {
-          if (t.pet === p) this.things.lift(t, true);
-        });
+        for (const t of [...this.things.set, ...this.things.meals]) if (t.pet === p) this.things.lift(t, true);
       }
     for (const pack of this.packs)
       if (pets.includes(pack.id) && !this.pets.some(p => p.id === pack.id)) {
@@ -255,6 +308,15 @@ export class World {
   }
   mode() {
     return quietMode(this.settings);
+  }
+  /* for a host that hears of your typing in another way. place: see Company.note(), or the name of the place you write in */
+  types(place) {
+    if (typeof place === 'string') {
+      const s = this.surfaces().find(s => s.place === place);
+      place = s && { x0: s.x0, x1: s.x1, y0: s.y, y1: s.y + 40 };
+    }
+    this.touched = this.typed = now();
+    this.company.note(place);
   }
   /* asked: you clicked something, so you are done typing */
   calm(asked) {
@@ -340,13 +402,15 @@ export class World {
       if (!was || !shifted(was, s)) continue;
       const to = (x, half) => carriedAlong(x, was, s, half);
       for (const p of this.pets) p.slide(s.key, to);
+      this.nest.slide(s.key, to);
+      this.snailpost.slide(s.key, to);
       for (const l of this.littles)
         if (l.surface === s.key) {
           l.x = to(l.x, 0);
           if (l.way) l.way = l.way.map(x => to(x, 0));
         }
-      for (const q of this.things.meal ? [...this.things.set, this.things.meal] : this.things.set)
-        if (q.surface === s.key && !q.by) q.x = to(q.x, (q.w * this.unit) / 2);
+      for (const q of this.things.all)
+        if (!this.things.coins.has(q) && q.surface === s.key && !q.by) q.x = to(q.x, (q.w * this.unit) / 2);
       if (this.toy && this.toy.surface === s.key && !this.toy.held) this.toy.x = to(this.toy.x, 0);
     }
   }
@@ -384,10 +448,15 @@ export class World {
     const off = q => (x === undefined ? 0 : Math.max(q.x0 - x, x - q.x1, 0));
     return l.filter(q => q.place === 'floor').reduce((a, q) => (!a || off(q) < off(a) ? q : a), undefined);
   }
-  /* how far down somebody can fall there: to the bottom of the lowest screen */
+  /* how far down somebody can fall there: to the bottom of the lowest screen, or to its taskbar */
   bottom(x) {
     const l = (this.screens?.() || []).filter(s => x >= s.x0 && x <= s.x1);
-    return l.length ? Math.max(...l.map(s => s.y1)) : this.layer.clientHeight;
+    return l.length ? Math.max(...l.map(s => s.work?.y1 ?? s.y1)) : this.layer.clientHeight;
+  }
+  /* How much of something at x whose feet are at y is behind the taskbar: whoever jumps down there, or comes up from there, is
+     never in front of it. A page has nothing like that, there the window itself is the end */
+  behind(x, y) {
+    return this.screens?.()?.length ? Math.max(0, y - this.bottom(x)) : 0;
   }
   /* The part of the layer you can see around this point: all of it, or the screen it is on with the ones that go on to its
      left and right at this height. `y0` and `y1` are those of the screen itself. Past every screen it is the nearest one */
@@ -412,10 +481,12 @@ export class World {
     if (all?.length) return all.some(q => x + side * 14 > q.x0 && x + side * 14 < q.x1 && s.y - 20 > q.y0 && s.y - 20 < q.y1);
     return s.place !== 'floor' && (side > 0 ? x < this.layer.clientWidth - 12 : x > 12);
   }
-  /* by which end somebody at x leaves, or comes back: the nearer one, unless something is in the way there */
+  /* By which end somebody at x leaves, or comes back: the nearer one, unless something is in the way there. From the taskbar they
+     walk out where the screens end and don't jump off it onto the next one, as long as there is such an end */
   nearer(s, x) {
     const side = x - s.x0 < s.x1 - x ? -1 : 1,
       [l, r] = s.shut || [];
+    if (s.place === 'floor' && !this.exits(s, side) && this.exits(s, -side)) return -side;
     return (side < 0 ? l && !r : r && !l) ? -side : side;
   }
   /* is that end the way out: neither an edge to jump off, nor is something in the way? */
@@ -435,7 +506,8 @@ export class World {
   /* is there room for one more? */
   roomy(pet, s) {
     const l = this.pets.filter(p => p !== pet && !p.gone && (p.heading || p.on) === s.key);
-    return l.reduce((sum, p) => sum + p.half * 1.7, pet.half * 1.7) <= s.x1 - s.x0;
+    const taken = this.nest.on && this.nest.key === s.key && !this.nest.sitter ? this.nest.half * 1.7 : 0;
+    return l.reduce((sum, p) => sum + p.half * 1.7, pet.half * 1.7 + taken) <= s.x1 - s.x0;
   }
   standing(pet) {
     const l = this.surfaces().filter(s => this.settings.places.includes(s.place) && (!s.hang || pet.pack.hang));
@@ -468,6 +540,7 @@ export class World {
       x = at && at.x - b.left,
       y = at && at.y - b.top,
       t = now();
+    this.nest.yield(at, x, y);
     for (const p of this.pets) {
       const up = at && (p.roof ? y - p.y : p.y - y), // how far from its feet, towards its head
         far = at && x - p.x,
@@ -503,6 +576,7 @@ export class World {
     return free(true) ?? free(false);
   }
   crowded(p, x, s) {
+    if (this.nest.crowds(p, x, s)) return true;
     return this.pets.some(
       q =>
         q !== p &&
@@ -559,7 +633,8 @@ export class World {
       { waiting: w, here, name } = this.state;
     if (w !== this.answered) this.answered = null;
     const due = !!w && !this.answered;
-    for (const q of this.pets) if (q.asking && (q !== p || !due || q.asking !== w)) q.hush();
+    /* but what has answers of its own is no chat's question */
+    for (const q of this.pets) if (q.asking && !q.bubble?.own && (q !== p || !due || q.asking !== w)) q.hush();
     if (due && p && !p.asking && !p.silent && !p.air && !p.scene)
       p.say(name && !here ? this.t('needsYouIn', { name }) : this.t('needsYou'), () => this.answer(), here ? 5000 : 0, w);
   }
@@ -602,7 +677,7 @@ export class World {
   /* very rarely it is a coin that turns up, and never more than so many a day */
   lucky(odds = 1 / 15) {
     const { purse } = this.save;
-    if (this.settings.unlocked || purse.lucky >= LUCKY || Math.random() > odds) return false;
+    if (this.snailpost.on || this.settings.unlocked || purse.lucky >= LUCKY || Math.random() > odds) return false;
     purse.lucky++;
     return true;
   }
@@ -652,8 +727,8 @@ export class World {
   check(p) {
     const l = collect(p.pack, p.own);
     for (const a of l) {
-      this.earn(p, 'badge');
-      this.news(p, this.t('badge', { name: p.called(a.name) }), 'finds', icon(p.id, a.id));
+      if (a.earns) this.earn(p, 'badge');
+      this.news(p, this.t('badge', { name: p.called(a.name) }), 'finds', icon(p.id, a.id, a.metal));
     }
     this.store();
   }
@@ -812,9 +887,11 @@ export class World {
     this.safely(() => this.slide());
     for (const p of [...this.pets, ...this.parting]) this.safely(() => p.step(t, dt, look), p);
     this.safely(() => order(this.pets));
+    this.safely(() => this.nest.step(dt));
     this.safely(() => this.crew.step(t));
     this.safely(() => this.together.step(t));
     for (const l of [...this.littles]) this.safely(() => l.step(t));
+    this.safely(() => this.snailpost.step(t));
     this.safely(() => this.toy?.step(dt, t));
     this.safely(() => this.things.step(dt));
     this.safely(() => this.tag.step(t));
@@ -828,7 +905,11 @@ export class World {
     this.thought = t;
     this.yield(); // it may have walked there while the pointer stood still
     for (const p of this.pets) this.safely(() => p.think(t), p);
+    this.safely(() => this.manners.step());
+    this.safely(() => this.company.step(t));
     this.ask();
+    this.safely(() => this.post.step(t));
+    this.safely(() => this.snailpost.think(t));
     if (this.settings.tidy) this.things.old(this.settings.tidy * 60000);
     const hidden = this.mode() === 'hidden';
     if (hidden !== this.layer.classList.contains('pxm-hidden')) {
@@ -839,7 +920,10 @@ export class World {
   dispose() {
     this.water?.end();
     this.sounds.close();
+    this.snailpost.clear();
+    for (const t of [...this.things.meals]) this.things.lift(t);
     this.gone = true;
+    clearTimeout(this.dozes);
     cancelAnimationFrame(this.raf);
     for (const f of this.offs) f();
     for (const p of [...this.pets, ...this.parting]) p.remove();

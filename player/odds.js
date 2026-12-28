@@ -35,12 +35,41 @@ export const WAKE = { minutes: 15, chance: 0.6 };
 /* one mascot is hungry in front of you no more often than this */
 export const HUNGER = 12;
 
+/* While you type, in seconds: after `least` it counts as typing. Until they settle down beside you, how long you have to be at it before one of them types along
+   for the first time and until the next one does, and how long that lasts. It stops when you have stopped for `stops`, and
+   you are done after `pause`. A stretch of `long` gets a nod, one in `nods` at most */
+export const TYPING = {
+  least: 1.5,
+  settle: [2.5, 7],
+  first: [45, 90],
+  again: [150, 300],
+  along: [12, 22],
+  stops: 5,
+  pause: 10,
+  long: 45,
+  nods: 180,
+};
+
 /* Gags that are only funny when they are rare. The first time comes with this chance, after that they need so many hours
    on screen in between. Someone who asks for the scene gets them by chance */
 export const RARE = {
   early: { chance: 0.25, hours: 20 }, // starts singing before the band does
   cheat: { chance: 0.35, hours: 6 }, // in a race or in front of the goal
   plug: { chance: 0.3, hours: 20 }, // a megaphone in goal
+};
+
+/* The nest somebody has built (nest.js). How long he sits in it, how long he is away from it, how long it is empty before somebody
+   else sits down in it, and how long that one stays, in minutes */
+export const NEST = {
+  sits: [2, 5],
+  away: [1, 3],
+  empty: [1.5, 5],
+  visits: [1, 3],
+  notice: [6, 14], // seconds until he sees that somebody sits in his nest
+  old: 20, // minutes, and then he takes it apart the next time he has nothing better to do
+  packs: 0.2, // how often he does that when he gets up
+  undoes: 0.15, // and how often instead of sitting down in it again
+  spite: 0.15, // and how often rather than leaving it to somebody else
 };
 
 /* the last ones are not picked again: easter eggs of one mascot, things they do together */

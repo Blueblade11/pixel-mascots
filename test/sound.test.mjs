@@ -8,10 +8,13 @@ import { castCarol, carolFor, hum } from '../player/carol.js';
 import { tunesOf } from '../player/tunes.js';
 import { VOICES, WORDS } from '../player/voices.js';
 import { KIT, SHARED, Sounds, cuesIn, gainOf, lean, recipe } from '../player/sound.js';
+import { mouthOf } from '../player/util.js';
 
 /* silent on purpose: standing still for quiet mode, hiding, frozen stiff, and singing, which has its own music */
 const QUIET = [
+  'guard', // holds the lance and waits
   'quiet',
+  'mind', // you want to write in peace
   'stare',
   'egg-freeze',
   'sing',
@@ -21,7 +24,7 @@ const QUIET = [
 ];
 
 const tunes = tunesOf(KIT);
-const gus = packs.find(p => p.id === 'gus');
+const [gus, nook] = ['gus', 'nook'].map(id => packs.find(p => p.id === id));
 const sane = (name, x) => {
   const most = name === 'dancepop' || tunes[name] ? 9 : 3; // seconds
   const top = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
@@ -142,7 +145,7 @@ test('a cue is heard when its frame goes by, and what goes round for long is hea
   const n = gus.total('work') - gus.intro('work') - gus.outro('work'),
     round = i => cuesIn(gus, 'work', gus.intro('work') + i * n, gus.intro('work') + i * n + n - 1).length;
   assert.ok(round(0) > 3 && round(3) === round(0) && !round(5) && round(8));
-  assert.deepEqual(cuesIn(gus, 'eat', 0, gus.intro('eat') + 8), ['munch'], 'taking it out first counts for nothing');
+  assert.deepEqual(cuesIn(gus, 'eat', 0, gus.intro('eat') + 8), ['rustle', 'munch'], 'out from under his wing');
   assert.deepEqual(cuesIn({ ...gus, sounds: undefined }, 'honk', 0, 60), []);
 });
 
@@ -377,7 +380,7 @@ test('a run has a voice once, and wings are heard at the start and fade out', ()
   s.touch();
   for (const { id, moves, sounds } of packs) {
     const run = moves.run?.id;
-    if (!sounds.cues[run]) continue;
+    if (!sounds.cues[run] || sounds.calls) continue; // a beak that opens is heard every time: gus.test.mjs
     world.pets = [1];
     const p = pet(id),
       l = go(p, 480, run).filter(v => v > 0);
@@ -672,6 +675,7 @@ test('a mascot from a file, which has no sounds of its own, jumps without an err
       quiet: () => false,
       side: () => 0,
       play: (pack, name) => played.push(name),
+      speaks: Sounds.prototype.speaks,
     };
   const pack = { states: { idle: ['idle'] } };
   Sounds.prototype.cue.call(s, { pack, player: { id: 'leap' }, answers: false }, 'hop');
@@ -718,8 +722,17 @@ test('stereo or the same in both ears, also for what is playing already', () => 
   s.ears();
   assert.equal(into.channelCount, 1);
   assert.equal(into.channelCountMode, 'explicit');
-  assert.equal(cleanSettings({ ears: 'left' }, { ids: ['gus'], places: ['floor'] }).ears, 'stereo');
   end();
+});
+test('both ears hear the same, unless somebody chose stereo', () => {
+  const rules = { ids: ['gus'], places: ['floor'] },
+    ears = (raw, o) => cleanSettings(raw, { ...rules, ...o }).ears;
+  assert.equal(ears(null), 'single');
+  assert.equal(ears({ ears: 'left' }), 'single');
+  assert.equal(ears({ ears: 'stereo', volume: 3 }), 'single', 'saved while everybody had it');
+  assert.equal(ears({ ears: 'stereo', ownEars: true }), 'stereo');
+  assert.equal(ears({}, { defaults: { ears: 'stereo' } }), 'stereo', 'a host may start with it');
+  assert.equal(cleanSettings({ ears: 'single', ownEars: true }, rules).ownEars, undefined);
 });
 test('switched off, at no volume or in quiet mode nobody makes a sound, whatever they do', () => {
   for (const [what, settings, quiet] of [
@@ -774,4 +787,69 @@ test('what is sounding stops when you switch it off, make them quiet or go to an
     assert.equal(s.tune, null);
     end();
   }
+});
+
+/* A buzz is a held note that flips between two pitches, or shakes, faster than you could sing it. Short ones are part of how
+   Gus honks and of the runs of notes such a machine plays, so only what is held counts */
+test('no voice and no noise buzzes', () => {
+  const HONKS = ['honk', 'glad', 'cross', 'sorry', 'protest', 'yelp', 'mutter', 'sneeze', 'blare', 'dancepop'].map(
+      n => `gus ${n}`,
+    ), // his rattle
+    MEANT = [...HONKS, 'nimbo zap', 'nimbo modem', 'bruno song', 'moby horn']; // lightning, a modem, the bird's trill and a ship's horn
+  const bad = [];
+  let now;
+  const kit = {
+    ...KIT,
+    chip: (at, d, f, o = {}) => {
+      const { arp = [1], vib = [0, 0], w } = o,
+        l = [f].flat().map(v => (Array.isArray(v) ? v[1] : v)),
+        noise = w === 'noise' || w === 'metal';
+      if (!noise && d > 0.12 && (new Set(arp).size > 1 || (vib[0] > 12 && vib[1] > 0.4))) bad.push(`${now} flips`);
+      if (!noise && d > 0.12 && w !== KIT.TRI && Math.max(...l) < 100) bad.push(`${now} is too low to be a note`);
+      return KIT.chip(at, d, f, o);
+    },
+  };
+  for (const p of packs)
+    for (const [name, make] of Object.entries(p.sounds.make)) {
+      now = `${p.id} ${name}`;
+      if (!MEANT.includes(now)) make(kit);
+    }
+  assert.deepEqual([...new Set(bad)], []);
+});
+test('taking a thing out and putting it away is heard, whoever does it', () => {
+  for (const p of packs) {
+    const { first, last } = p.sounds.bag,
+      ids = Object.keys(p.anims).filter(id => p.sounds.cues[id] || p.sounds.soft[id]);
+    for (const name of [...Object.values(first), ...Object.values(last)]) assert.ok(recipe(p, name), `${p.id}: ${name}`);
+    for (const id of ids) {
+      const { first: a, last: z } = p.sounds.ends?.[id] || {},
+        n = p.total(id);
+      if (p.intro(id) >= 12 && !a) assert.ok(cuesIn(p, id, 0, p.intro(id) - 1, n).length, `${p.id} ${id} comes out in silence`);
+      if (p.outro(id) >= 12 && !z)
+        assert.ok(cuesIn(p, id, n - p.outro(id), n - 1, n).length, `${p.id} ${id} is put away in silence`);
+    }
+  }
+});
+test("Nook's record plays for as long as it turns", () => {
+  const { gramophone } = nook.sounds.cues,
+    at = +Object.keys(gramophone).find(f => gramophone[f] === 'record'),
+    off = +Object.keys(gramophone).find(f => gramophone[f] === 'scratch'),
+    end = at + (recipe(nook, 'record')(KIT).length / 44100) * nook.fps('gramophone');
+  assert.ok(end > off - 10 && end <= off, `it stops at ${end}, and he takes it off at ${off}`);
+});
+
+test('a mouth is open for as long as you hear something out of it', () => {
+  for (const pack of packs)
+    for (const [name, beats] of Object.entries(pack.sounds?.mouth ?? {})) {
+      const x = recipe(pack, name)(KIT);
+      const heard = x.length / 44100;
+      const end = Math.max(...beats.map(([from, long]) => from + long));
+      assert.ok(beats[0][0] === 0 && end <= heard + 0.02, `${pack.id} ${name}: ${end} s open, ${heard} s heard`);
+    }
+});
+
+test('mouthOf: open during a beat, closed between two and afterwards', () => {
+  const voice = { at: 1000, beats: [[0, 0.1, 0.4], [0.2, 0.1, 0.9]] }; // prettier-ignore
+  assert.deepEqual([999, 1050, 1150, 1250, 1350].map(t => mouthOf(voice, t)), [0, 0.4, 0, 0.9, 0]); // prettier-ignore
+  assert.equal(mouthOf(null, 0), 0);
 });

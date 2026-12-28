@@ -1,8 +1,9 @@
 /* Who is drawn in front of whom. Whoever plays in a scene is in front of whoever doesn't, and whoever steals the show is in
-   front of the one it steals it from; so is the star of a scene. The rest of the time they stand in the order they came in. */
+   front of the one it steals it from; so is the star of a scene, and a king among his court (`first`, see manners.js). The rest of the time they stand in the order they came in. */
 const BEHIND = 1,
   AMONG = 2,
   TOP = 3;
+export { AMONG };
 
 /* the scene for others to look at that it plays in, as its lead or as somebody who takes part */
 export const showOf = p => {
@@ -16,7 +17,8 @@ export const wanted = pets => {
   const on = pets.some(showOf);
   return pets.map(p => {
     const s = showOf(p);
-    return p.held || (s && (s.thief === p || s.star === p)) ? TOP : s || !on ? AMONG : BEHIND;
+    if (s && p.under && !p.held) return BEHIND; // it is behind what stands there (stand() in plays.js)
+    return p.held || (s ? s.thief === p || s.star === p : p.first && !on) ? TOP : s || !on ? AMONG : BEHIND;
   });
 };
 /* What somebody carries is as far to the front as he is, on top of him: whoever passes in front of him passes in front of it too */
@@ -54,9 +56,11 @@ export function order(pets) {
 }
 /* how far somebody who plays gets out to either side, a snout or a tail included */
 export const wide = p => Math.max(p.half, (p.pack.body.reach || 0) * p.cell);
-/* from where to where a scene is played. Whoever is on the way out, or only has a word in it from further off (`apart`), doesn't count */
+/* from where to where a scene is played. Whoever is on the way out, or only has a word in it from further off (`apart`), doesn't
+   count, and neither does whoever is up in the air over everybody's heads */
+const aloft = p => p.world?.surface(p.key)?.y - p.y > p.high;
 export const middle = (s, pets) => {
-  const l = pets.filter(p => showOf(p) === s && !p.gone && !p.side && p !== s.apart && p.key === s.pet.key),
+  const l = pets.filter(p => showOf(p) === s && !p.gone && !p.side && p !== s.apart && p.key === s.pet.key && !aloft(p)),
     u = s.world.unit;
   let a = Infinity,
     b = -Infinity;

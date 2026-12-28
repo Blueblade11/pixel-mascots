@@ -31,15 +31,20 @@ Depois, reinicie o DSH.
 - Clique com o botão direito nele, ou nos três pontos ao lado, para abrir o painel: petiscos, roupas, o que você encontrou e as configurações.
 - Quando um chat precisa de você, um mascote avisa. Clique nele para abrir esse chat.
 - Os outros se mudam conforme os seus sobem de nível. Os **Ajustes** do painel podem liberar tudo na hora.
+- Enquanto você trabalha, um caracol carteiro traz uma trouxinha, no máximo duas vezes por dia: petiscos, às vezes moedas e de vez em quando algo para vestir. Clique nela e um deles abre. **Ajustes › Progresso** diz quanto falta para a próxima e o que pode vir nela. Algumas trouxinhas trazem algo que não se compra, como uma boina ou um boné de hélice, no tamanho certo para cada um.
 
 Agitação demais? A lua no topo do painel os acalma, o alto-falante desliga os sons. Prefere não ver ninguém? Desligue **Ajustes › Mascotes › Mostrar mascotes** e todos vão embora até você ligar de novo. Os níveis e as roupas ficam.
 
 ## Atualizar e remover
 
-As versões novas aparecem na página **Plug-ins**. Lá, abra **Mascotes de pixel**: o botão liga e desliga o plug-in, **Desinstalar** o remove. Em um terminal:
+Quando há uma versão nova, um deles traz um pacote para você, e o painel mostra uma linha sobre ela. O botão para ligar e desligar isso fica em **Ajustes › App**.
+
+O botão **Atualizar** do painel leva à página **Plug-ins**, onde você instala a versão nova. Lá, em **Mascotes de pixel**: o botão liga e desliga o plug-in, **Desinstalar** o remove.
+
+Em um terminal, adicione de novo com o número da versão que você quer:
 
 ```bash
-dsh plugin --profile web update dsh-pixel-mascots
+dsh plugin --profile web add dsh-pixel-mascots@1.3.0
 dsh plugin --profile web remove dsh-pixel-mascots
 ```
 

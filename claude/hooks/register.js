@@ -3,6 +3,9 @@
 import { TABS, panel } from './panel.js';
 
 const PANE = 'pixel-mascots',
+  VERSION = '1.1.0', // the build puts the one of claude/package.json here
+  NEWEST = 'https://raw.githubusercontent.com/DumiFlex/pixel-mascots/main/claude/package.json',
+  DAY = 86400000,
   /* how large a cell is, until the ruler has said it */
   CELL = { w: 7.15, h: 16 },
   /* the panel is in the app's own letters, which are larger */
@@ -12,6 +15,7 @@ const PANE = 'pixel-mascots',
   AGAIN = 2,
   KEPT = ['save', 'settings'];
 const SHEETS = [0, 1, 2, 3, 4];
+let looking = false; // whether there is a newer version
 let kept = null, // what they had when this session began; the stage has the newest itself
   menu = null,
   facts = null,
@@ -32,6 +36,8 @@ let kept = null, // what they had when this session began; the stage has the new
   page = null, // the same for the panel
   rulers = 2, // how many of them are still counting
   edge = true, // whether it can be asked where the message box ends
+  newer = null, // { version } of a newer one than this
+  typed = 0, // when something in the message box changed
   news = null, // [n, { save?, settings? }]: what another session changed, for the stage
   asks = [],
   moments = [],
@@ -104,6 +110,33 @@ async function keep($, k, value) {
 const pictures = new Map();
 let wants = [];
 
+/* ---- a newer version ---- */
+const later = (a, b) => {
+  const [x, y] = [a, b].map(v => /^(\d+)\.(\d+)\.(\d+)$/.exec(v || ''));
+  if (!x || !y) return false;
+  const i = [1, 2, 3].find(k => +x[k] !== +y[k]);
+  return !!i && +x[i] > +y[i];
+};
+/* Once a day for all sessions together, and not at all when you don't want to know. It is a file that everybody can read, and
+   nothing is sent along */
+async function lookForNewer($) {
+  if (kept?.settings?.updates === false) return;
+  const now = await $.clock.now();
+  let last = (await $.store.get('newest')) ?? {};
+  if (!(now - last.at >= 0 && now - last.at < (last.failed ? DAY / 24 : DAY))) {
+    try {
+      const a = await $.http.fetch(NEWEST);
+      if (!a.ok) throw new Error(a.status);
+      last = { at: now, version: JSON.parse(a.text).version };
+    } catch {
+      last = { ...last, at: now, failed: true }; // no connection: what was known before still is
+    }
+    await $.store.set('newest', last);
+  }
+  newer = later(last.version, VERSION) ? { version: last.version } : null;
+  stageAgain($);
+}
+
 /* ---- what Claude is doing ---- */
 const doing = { turn: false, phase: 'thinking', tools: 0, helpers: new Map(), packing: false, waiting: false };
 let said = '';
@@ -141,6 +174,7 @@ function moment($, kind) {
 /* what they do where they live. A panel that covers that place gets out of the way, or nobody would see it */
 const SHOWS = ['feed', 'ball', 'fetch', 'trick', 'act', 'scene', 'secret'];
 function ask($, ...what) {
+  if (what[0] === 'set' && what[1]?.updates) $.clock.after(1000, () => lookForNewer($).catch(() => {}));
   if (SHOWS.includes(what[0]) && pane && ['full', 'inline'].includes(pane.placement)) $.ui.close({ id: PANE });
   asks = [...asks, [++n, ...what.filter(x => x !== undefined)]].slice(-20);
   stageAgain($);
@@ -200,12 +234,18 @@ export function register(on, options = {}) {
     spots = { ...(await $.store.get('spots')), ...spots };
     page ||= (await $.store.get('page')) ?? null;
     redraw($);
+    if (!looking) {
+      looking = true;
+      const look = () => lookForNewer($).catch(() => {});
+      $.clock.after(15000, look);
+      $.clock.every(DAY / 24, look);
+    }
     return next(e);
   });
   on('command.run', { command: 'mascots' }, async ($, e) => {
     const word = (e.args || '').trim();
     if (word === 'facts')
-      return { text: JSON.stringify({ given, shift, facts, cell, page, pane, faults, round, state: stateOf(doing) }) };
+      return { text: JSON.stringify({ given, shift, typed, facts, cell, page, pane, faults, round, state: stateOf(doing) }) };
     if (TABS.some(([id]) => id === word)) see.tab = word;
     await open($, { focus: true });
     return {};
@@ -216,6 +256,16 @@ export function register(on, options = {}) {
     if (e.agentId) doing.helpers.set(e.agentId, 1);
     else Object.assign(doing, { turn: true, phase: 'thinking', tools: 0 });
     changed($);
+    return next(e);
+  });
+  /* Something in the message box changed. What is in there isn't looked at, and nobody waits for this. Once a second is enough */
+  on('prompt.edit', ($, e, next) => {
+    (async () => {
+      const t = await $.clock.now();
+      if (t - typed < 1000) return;
+      typed = t;
+      await stageAgain($);
+    })().catch(() => {});
     return next(e);
   });
   on('turn.step', async function* ($, e, next) {
@@ -322,7 +372,10 @@ export function register(on, options = {}) {
                       state: stateOf(doing),
                       moments,
                       asks,
+                      typed,
                       news,
+                      version: VERSION,
+                      newer,
                       wants,
                       focus: see.pet,
                       kept,

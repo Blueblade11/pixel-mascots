@@ -19,14 +19,16 @@ Você precisa do OpenCode 2.6 ou mais recente.
 Em um terminal:
 
 ```bash
-opencode plugin add opencode-pixel-mascots
+opencode plugin add opencode-pixel-mascots@latest
 ```
+
+Com `@latest` no fim, o OpenCode procura uma versão nova uma vez por dia e a instala sozinho.
 
 Se você só tem o app para computador, adicione à mão. Abra o arquivo de configurações do OpenCode, ou crie-o se não existir: `~/.config/opencode/opencode.json`. No Windows, `~` é a sua pasta de usuário, `C:\Users\voce`. Se o arquivo tiver outras configurações, mantenha-as e adicione só esta linha:
 
 ```json
 {
-  "plugins": ["opencode-pixel-mascots"]
+  "plugins": ["opencode-pixel-mascots@latest"]
 }
 ```
 
@@ -38,11 +40,14 @@ Feche o OpenCode e abra de novo. O app para computador pergunta uma vez se deve 
 - No app para computador, a patinha na barra de título tem comida, buscar coisas e truques.
 - No terminal são imagens de verdade onde ele consegue mostrá-las (Kitty, Ghostty, WezTerm, foot, Windows Terminal 1.22 ou mais recente), e caracteres de bloco nos outros.
 - Atrapalhando? **Settings › Sound**, no painel, tem um modo silencioso.
+- Enquanto você trabalha, um caracol carteiro traz uma trouxinha, no máximo duas vezes por dia: petiscos, às vezes moedas e de vez em quando algo para vestir. Clique nela e um deles abre. **Settings › Progress** diz quanto falta para a próxima e o que pode vir nela. Algumas trouxinhas trazem algo que não se compra, como uma boina ou um boné de hélice, no tamanho certo para cada um.
 - Prefere não ver ninguém? Desligue **Settings › Mascots › Show mascots** e todos vão embora até você ligar de novo. Os níveis e as roupas ficam.
 
 ## Atualizar e remover
 
-Para atualizar:
+Quando há uma versão nova, um deles traz um pacote para você, e o painel mostra uma linha sobre ela. O botão para ligar e desligar isso fica em **Settings › App**.
+
+Com `@latest`, como acima, isso acontece sozinho. Para atualizar na hora, clique em **Update** no painel do terminal, ou execute:
 
 ```bash
 opencode plugin update opencode-pixel-mascots
@@ -53,8 +58,10 @@ Depois abra o OpenCode de novo. O app para computador pergunta mais uma vez se d
 Para remover, tire-o de `plugins` no arquivo de configurações, ou execute isto, e abra o OpenCode de novo:
 
 ```bash
-opencode plugin remove opencode-pixel-mascots
+opencode plugin remove opencode-pixel-mascots@latest
 ```
+
+Não há `@latest` no seu arquivo de configurações? Então tire-o daqui também.
 
 ## Se algo não estiver certo
 

@@ -1,47 +1,117 @@
 /* The desktop app. One see-through window lies over all screens and lets every click pass, except on a mascot. This file
    keeps it in place and tells its page (../page) where the windows and the screens are, what the pointer does, and what
-   else is going on. Places are worked out in places.js, Windows is asked in win.js. */
+   else is going on. Places are worked out in places.js, the system is asked in win.js on Windows and
+   in linux.js on Linux. */
 import {
   app,
   BrowserWindow,
   Menu,
+  Notification,
   Tray,
+  clipboard,
+  ClipboardItem,
+  dialog,
+  globalShortcut,
   ipcMain,
   nativeImage,
+  net,
   powerMonitor,
   screen,
   shell,
   systemPreferences,
   utilityProcess,
 } from 'electron';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import * as backups from './backup.js';
 import { choose, cleanOwn, files, staysOff } from './files.js';
+import { cleanEar, createEar } from './ear.js';
+import { createHooks } from './hooks.js';
+import { journal } from './journal.js';
+import { newest } from './newest.js';
+import { fileName, kindOf } from './pictures.js';
 import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
 import { thief } from './thief.js';
-import * as win from './win.js';
+import * as clocks from './timer.js';
+import { TOOLS, createTools } from './tools.js';
 
+/* where the links on the page About go that are not on GitHub (plugin/src/tips.js) */
+const TIP = /^https:\/\/(ko-fi\.com\/dumiflex|paypal\.me\/DumiFlex|wp\.dumiflex\.dev\/impressum)$/;
 const here = path.dirname(fileURLToPath(import.meta.url)),
   FAST = 16, // ms between two looks while a window moves
   SLOW = 60, // and while nothing does
   ALL = 250; // ms between two looks at everything
-const icon = f => path.join(here, '../icons', f);
+const icon = f => path.join(here, '../icons', f),
+  linux = process.platform === 'linux',
+  win = await import(linux ? './linux.js' : './win.js');
 
+/* On Linux it starts itself again, because Electron's own way goes wrong there twice. An AppImage is a disk that is put in each
+   time it starts, so that file has to be started, and Electron's helper may ask for no rights, without which only root can put
+   in a disk. And the helper only comes when everything ended well, which it doesn't always that early. A shell waits until we
+   are gone, five seconds at most, when we have been running for a while */
+const WAIT = 'i=0; while kill -0 "$0" 2>/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done; exec "$@"';
+const again = more => {
+  const args = [...process.argv.slice(1), ...more];
+  if (!linux) return app.relaunch({ args });
+  const file = process.env.APPIMAGE || process.execPath,
+    how = { detached: true, stdio: 'inherit' };
+  if (!app.isReady()) return spawn(file, args, how).unref();
+  app.releaseSingleInstanceLock();
+  spawn('/bin/sh', ['-c', WAIT, String(process.pid), file, ...args], how).unref();
+};
+/* Under Wayland no program may say where its window goes. On the X server that comes with it ours can, but that is only
+   heard at the very start */
+const X11 = '--ozone-platform=x11',
+  moves = linux && process.env.WAYLAND_DISPLAY && !process.argv.includes(X11);
+
+app.setAppUserModelId?.('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 if (process.env.PIXEL_MASCOTS_DATA) app.setPath('userData', process.env.PIXEL_MASCOTS_DATA); // for tests
-const store = files(path.join(app.getPath('userData'), 'mascots'));
+const data = path.join(app.getPath('userData'), 'mascots'),
+  store = files(data);
 /* With animations turned off in Windows they hold still. Whoever wants them to move all the same says so in the settings */
 if (cleanOwn(store.read('app')).move) app.commandLine.appendSwitch('force-prefers-no-reduced-motion');
-if (!app.requestSingleInstanceLock()) app.quit();
+/* PIXEL_MASCOTS_HOME: for tests, a folder in which the settings of the coding tools are looked for instead of your own */
+const home = process.env.PIXEL_MASCOTS_HOME,
+  hooks = createHooks(home ? { home, env: { SystemRoot: process.env.SystemRoot } } : {});
+if (process.argv.includes('--forget-tools')) {
+  /* the app is being removed, see installer.nsh */
+  for (const x of TOOLS)
+    try {
+      hooks.remove(x);
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+    }
+  app.exit();
+} else if (moves) {
+  again([X11]);
+  app.exit();
+} else if (!app.requestSingleInstanceLock()) app.quit();
 else app.whenReady().then(start);
 
-function start() {
+/* A try-out can't press OK in Electron's box about a mistake, and would wait for ever */
+if (process.env.PIXEL_MASCOTS_LOG)
+  process.on('uncaughtException', e => {
+    console.error(e);
+    app.exit(1);
+  });
+
+async function start() {
+  try {
+    await win.begin();
+  } catch (e) {
+    dialog.showErrorBox('Pixel Mascots can’t start', `Your desktop doesn’t let them in: ${e.message}`);
+    return app.exit(1); // better than running where nobody sees it
+  }
   let own = cleanOwn(store.read('app')),
     overlay = null,
     hwnd = 0,
     ready = false,
     panel = false,
+    solid = false, // the pointer is on something of ours
     out = store.read('settings')?.on !== false, // the first switch in the settings, and the one in the tray
     rest = false, // they were switched off and the last one has left: nothing runs until you open the panel
     timer = 0,
@@ -54,16 +124,27 @@ function start() {
     ceilings = [],
     count = 0,
     said = '',
+    playing = false, // a game is in front
+    game = false, // that, or something has a screen to itself
     shown = null,
     music = false,
     listener = null,
-    tray = null;
-  const send = (kind, value) => ready && !overlay.isDestroyed() && overlay.webContents.send(kind, value);
+    time = clocks.clean(store.read('time'), Date.now()), // the focus timer and the reminders
+    tray = null,
+    done = false; // everything was just replaced by a backup: nothing old is written over it
+  const book = journal(data);
+  /* what the page is told while it is still being read waits for it: that you opened the panel, or want them back */
+  const waiting = new Map();
+  const send = (kind, value) => {
+    if (ready && overlay && !overlay.isDestroyed()) overlay.webContents.send(kind, value);
+    else if (['panel', 'out'].includes(kind)) waiting.set(kind, value);
+  };
 
   /* ---- the window ---- */
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
   const scale = () => screen.getPrimaryDisplay().scaleFactor,
     all = () => around(monitors);
+  const touchable = on => (win.solid ? win.solid(hwnd, on) : overlay.setIgnoreMouseEvents(!on));
   function open() {
     overlay = new BrowserWindow({
       show: false,
@@ -73,31 +154,32 @@ function start() {
       height: 300,
       frame: false,
       transparent: true,
-      resizable: false,
+      resizable: !!win.managed, // or the desktop would hold it to this size
       thickFrame: false,
       hasShadow: false,
       roundedCorners: false,
       skipTaskbar: true,
-      focusable: false,
+      focusable: !!win.managed, // on an X server that also means: no desktop puts it anywhere or lists it
+      ...(linux && { type: 'dock' }), // a panel: on every desktop, never in a list of windows
       title: 'Pixel Mascots',
-      icon: icon('app.ico'),
+      icon: icon(linux ? 'app.png' : 'app.ico'),
       webPreferences: { preload: path.join(here, 'preload.cjs'), sandbox: true, contextIsolation: true, spellcheck: false },
     });
     hwnd = win.handleOf(overlay);
     win.modest(hwnd);
     overlay.setAlwaysOnTop(true, 'screen-saver');
-    overlay.setIgnoreMouseEvents(true);
+    touchable(false);
     overlay.setContentProtection(own.private);
     const { webContents: page } = overlay;
     page.setWindowOpenHandler(({ url }) => {
-      if (/^https:\/\/(dumiflex\.github\.io|github\.com)\//.test(url)) shell.openExternal(url);
+      if (/^https:\/\/(dumiflex\.github\.io|github\.com)\//.test(url) || TIP.test(url)) shell.openExternal(url);
       return { action: 'deny' };
     });
     page.on('will-navigate', e => e.preventDefault());
     page.session.setPermissionRequestHandler((_, what, ok) => ok(false));
     page.on('render-process-gone', () => {
       ready = false;
-      setTimeout(() => app.quitting || page.reload(), 1000);
+      setTimeout(() => app.quitting || page.isDestroyed() || page.reload(), 1000);
     });
     if (process.env.PIXEL_MASCOTS_LOG) page.on('console-message', e => console.log('page:', e.message));
     overlay.on('close', e => {
@@ -107,12 +189,25 @@ function start() {
     overlay.on('blur', () => panel && !app.quitting && typing(false));
     overlay.loadFile(path.join(here, '../page/index.html'));
   }
+  /* Nobody is out: the page goes too, and gives back what it took. It is read again when you open the panel or call them */
+  function shut() {
+    ready = solid = false;
+    panel = false;
+    shown = null;
+    sized = '';
+    riding = [];
+    overlay?.destroy();
+    overlay = null;
+    hwnd = 0;
+  }
   /* Over the screens they can be on, or away when there is none. While the panel is open it stays the way it is, whatever
      fills a screen meanwhile (a program for screenshots does, for as long as you choose): the panel would jump with it */
-  let sized = '';
+  let sized = '',
+    asks = false; // a window of the system's own is open, see question()
   function place(free) {
+    if (!overlay) return;
     const now = JSON.stringify(all()),
-      rect = rest || locked ? null : panel && shown && sized === now ? shown : around(free);
+      rect = rest || locked || asks ? null : panel && shown && sized === now ? shown : around(free);
     sized = now;
     if (!rect) {
       if (overlay.isVisible()) overlay.hide();
@@ -144,8 +239,11 @@ function start() {
   /* ---- what the page has to know ---- */
   function look(fresh) {
     if (!ready) return false;
-    if (fresh) cached = win.windows([hwnd]).map(shakes.still);
-    else {
+    if (fresh) {
+      cached = win.windows([hwnd]).map(shakes.still);
+      playing = win.playing();
+      if (shown) win.above(hwnd);
+    } else {
       /* only the ones that matter right now: what they stand on, and what you may be dragging */
       const front = win.front();
       cached = cached.map(w => (riding.includes(w.id) || w.id === front ? shakes.still({ ...w, ...win.rectOf(w.id) }) : w));
@@ -153,6 +251,7 @@ function start() {
     const s = scale(),
       o = all(),
       map = survey({ windows: cached, screens: monitors, stayOff: x => staysOff(own, x), closed: own.closed, scale: s });
+    game = map.full || playing;
     edges = name(map.edges, edges, () => `w${++count}`);
     /* a floor belongs to its screen and keeps its name while other screens come and go, so nobody is moved along with it */
     const named = (l, was) =>
@@ -174,6 +273,7 @@ function start() {
       h: (o.y1 - o.y0) / s,
       at: shown ? [x(shown.x0), y(shown.y0)] : null,
       full: map.full,
+      game,
       screens: map.free.map(m => ({ id: m.id, ...rect(m), work: rect(m.work) })),
       floors: floors.map(line),
       ceilings: ceilings.map(line),
@@ -190,7 +290,7 @@ function start() {
     lastScreens = 0;
   function turn() {
     clearTimeout(timer);
-    if (rest) return;
+    if (rest || overlay.isDestroyed()) return; // gone: the app is about to quit
     const t = Date.now();
     try {
       if (t - lastScreens > 2000) {
@@ -206,8 +306,7 @@ function start() {
     timer = setTimeout(turn, t - lastMove < 1500 ? FAST : locked ? ALL : SLOW);
   }
   /* The pointer, while clicks pass through and the page hears nothing of it */
-  let point = '',
-    solid = false;
+  let point = '';
   setInterval(() => {
     if (!shown || solid) return;
     const p = win.cursor(),
@@ -218,7 +317,7 @@ function start() {
   }, 33);
 
   const pointerBusy = () => {
-    const why = win.pointerBusy();
+    const why = game ? 'in a game' : win.pointerBusy();
     if (why && process.env.PIXEL_MASCOTS_LOG) console.log('pointer in use:', why);
     return why;
   };
@@ -229,8 +328,12 @@ function start() {
     freed: () => send('freed'),
     tug: (x, y) => send('tug', { x: x / scale(), y: y / scale() }),
   });
-  ipcMain.handle('take', e => e.sender === overlay?.webContents && !!shown && !locked && beak.take());
-  ipcMain.on('carry', (e, x, y) => {
+  ipcMain.handle('take', async e => {
+    if (e.sender !== overlay?.webContents || !shown || locked || !win.can.pointer) return false;
+    return !(await win.taken?.()) && beak.take();
+  });
+  ipcMain.on('carry', async (e, x, y) => {
+    await win.fresh?.(); // where you have pulled it since
     if (e.sender === overlay?.webContents && shown) beak.carry(shown.x0 + x * scale(), shown.y0 + y * scale());
   });
   ipcMain.on('shake', (e, id, force) => {
@@ -239,16 +342,45 @@ function start() {
   ipcMain.on('drop', e => e.sender === overlay?.webContents && beak.drop());
 
   /* ---- what else is going on ---- */
-  setInterval(() => shown && send('idle', powerMonitor.getSystemIdleTime()), 1000);
+  /* Where the window in front is, and on which screen: that is where you type, when you do. Only its edges, nothing of what
+     is in it. null is our own */
+  function inFront() {
+    const id = win.front(),
+      r = id && id !== hwnd && win.rectOf(id);
+    if (!r) return null;
+    const s = scale(),
+      o = all(),
+      flat = q => ({ x0: (q.x0 - o.x0) / s, y0: (q.y0 - o.y0) / s, x1: (q.x1 - o.x0) / s, y1: (q.y1 - o.y0) / s }),
+      [x, y] = [(r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2],
+      on = monitors.find(m => x >= m.x0 && x < m.x1 && y >= m.y0 && y < m.y1);
+    return { ...flat(r), screen: on && flat(on) };
+  }
+  setInterval(async () => {
+    if (!shown) return;
+    const s = (await win.idle?.()) ?? powerMonitor.getSystemIdleTime();
+    if (s < 1) send('front', inFront());
+    send('idle', s);
+  }, 1000);
   const lock = on => () => {
     locked = on;
     send('locked', on);
   };
+  win.watch?.(on => lock(on)());
   powerMonitor.on('lock-screen', lock(true));
   powerMonitor.on('unlock-screen', lock(false));
   powerMonitor.on('suspend', lock(true));
   powerMonitor.on('resume', lock(false));
+  let plays = false;
+  win.music?.(on => {
+    plays = on;
+    listen();
+  });
   function listen() {
+    if (linux) {
+      const on = own.music && !rest && plays;
+      if (on !== music) send('music', (music = on));
+      return;
+    }
     if (own.music && !rest && !listener) {
       const p = (listener = utilityProcess.fork(path.join(here, 'media.js'), [], { serviceName: 'Pixel Mascots music' }));
       p.on('message', on => send('music', (music = on)));
@@ -263,6 +395,111 @@ function start() {
     }
   }
 
+  /* ---- the focus timer and the reminders ---- */
+  const minutes = () => Math.ceil(clocks.leftOf(time.run, Date.now()) / 60000);
+  let tip = '';
+  const tell = () => {
+    const { run } = time,
+      now = !run
+        ? 'Pixel Mascots'
+        : `Pixel Mascots: ${run.part === 'rest' ? 'break' : 'focus'}, ${minutes()} min left${run.left ? ', paused' : ''}`;
+    if (tip !== now) tray.setToolTip((tip = now));
+  };
+  const timed = next => {
+    if (next === time || done) return;
+    time = next;
+    store.write('time', time);
+    send('time', time);
+    menu();
+  };
+  /* Nobody is out to bring it, so Windows says it. A mascot has it too as soon as they are back, until you answer */
+  let note = null;
+  const announce = ({ text, clock }) => {
+    const n = new Notification({ title: text, body: clock, icon: icon(linux ? 'app.png' : 'app.ico') });
+    n.on('click', () => settings());
+    note = n; // or it is tidied away before you click it
+    n.show();
+  };
+  setInterval(() => {
+    const [next, news] = clocks.step(time, Date.now());
+    timed(next);
+    for (const x of news) {
+      if (x.kind === 'due' && !out) announce(next.reminders.find(q => q.id === x.id));
+      send('news', x.kind);
+    }
+    tell();
+  }, 1000);
+  /* ---- news from coding tools ---- */
+  /* The lines in their own settings say which ones are switched on, so that is where it is looked up */
+  const tools = createTools(),
+    heard = new Map(), // tool: when it last left word
+    ear = createEar(x => {
+      heard.set(x.tool, Date.now());
+      tools.hear(x, Date.now());
+      spread();
+    });
+  let at = cleanEar(store.read('ear')),
+    spoken = '[]';
+  const linked = x => hooks.on(x, at);
+  function spread(again) {
+    const l = tools.look(Date.now()),
+      s = JSON.stringify(l);
+    if (s === spoken && !again) return;
+    spoken = s;
+    send('tools', l);
+  }
+  const reopen = () => at && !ear.on && TOOLS.some(linked) && ear.open(at);
+  reopen();
+  setInterval(() => spread(), 1000);
+  setInterval(reopen, 30000); // another program had the port
+  /* true when it is as you want it now, false when it couldn't be done and nothing has changed */
+  async function link(x, on) {
+    if (!TOOLS.includes(x)) return false;
+    try {
+      if (!on) {
+        hooks.remove(x);
+        tools.forget(x);
+        heard.delete(x);
+        spread();
+        if (!TOOLS.some(linked)) ear.close();
+        return true;
+      }
+      if (!ear.on && !(at && (await ear.open(at)))) {
+        const others = TOOLS.filter(linked),
+          next = await ear.settle();
+        if (!next) return false;
+        at = next;
+        store.write('ear', at);
+        for (const y of others) hooks.add(y, at);
+      }
+      hooks.add(x, at);
+      return true;
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+  }
+  const links = () =>
+    TOOLS.map(id => ({
+      id,
+      here: hooks.here(id),
+      on: linked(id),
+      heard: heard.has(id),
+      file: hooks.file[id],
+      lines: hooks.lines(id, at || undefined),
+    }));
+
+  const asked = (what, value) => {
+    /* they are out, but nobody can see them: in full screen or in quiet hours */
+    if (what === 'note') {
+      const r = time.reminders.find(x => x.id === value && x.due);
+      if (r && out) announce(r);
+      return;
+    }
+    timed(clocks.ask(time, what, value, Date.now()));
+    tell();
+  };
+
   /* ---- what the page asks for ---- */
   const mine =
     fn =>
@@ -270,9 +507,11 @@ function start() {
       e.sender === overlay?.webContents && fn(...a);
   const about = () => ({
     ...own,
-    startup: app.isPackaged ? app.getLoginItemSettings().openAtLogin : null,
+    can: win.can,
+    startup: !app.isPackaged ? null : win.startup ? win.startup.get() : app.getLoginItemSettings().openAtLogin,
     still: systemPreferences.getAnimationSettings().prefersReducedMotion,
     version: app.getVersion(),
+    taken, // shortcuts another program has already
     monitors: monitors.map((m, i) => ({ id: m.id, n: i + 1, main: m.main, w: m.x1 - m.x0, h: m.y1 - m.y0 })),
   });
   ipcMain.handle('begin', e =>
@@ -284,12 +523,17 @@ function start() {
       ready = true;
       said = '';
       send('music', music);
+      send('time', time);
+      spread(true);
+      look(true); // where everything is comes first
+      for (const [kind, value] of waiting) send(kind, value);
+      waiting.clear();
     }),
   );
   ipcMain.on(
     'keep',
     mine((kind, value) => {
-      if (!['settings', 'save'].includes(kind) || !value || typeof value !== 'object') return;
+      if (done || !['settings', 'save'].includes(kind) || !value || typeof value !== 'object') return;
       store.write(kind, value);
       if (kind !== 'settings' || out === (value.on !== false)) return;
       out = !out;
@@ -297,14 +541,15 @@ function start() {
       menu();
     }),
   );
-  /* The page says when nobody is out anymore. The window goes, and with it every look at windows, pointer and music */
+  /* The page says when nobody is out anymore. The window goes with its page, and with it every look at windows, pointer and music */
   const sleep = on => {
     if (rest === on) return;
     rest = on;
     said = '';
     listen();
-    if (rest) return place([]);
+    if (rest) return shut();
     lastAll = lastScreens = 0;
+    open();
     turn();
   };
   ipcMain.on(
@@ -314,8 +559,13 @@ function start() {
   ipcMain.on(
     'solid',
     mine(on => {
-      solid = !!on;
-      overlay.setIgnoreMouseEvents(!solid);
+      solid = on === true;
+      const s = scale();
+      touchable(
+        Array.isArray(on)
+          ? on.filter(b => b.length === 4 && b.every(Number.isFinite)).map(b => b.map(v => Math.round(v * s)))
+          : solid,
+      );
     }),
   );
   ipcMain.on(
@@ -327,9 +577,11 @@ function start() {
   /* The panel has a name to type in, so it takes the keyboard when it opens and when you click into it, and leaves it again
      as soon as you go on in another window */
   const typing = on => {
+    if (process.env.PIXEL_MASCOTS_NO_KEYS) return; // for trying it out beside somebody who is typing or playing
     overlay.setFocusable(on);
     overlay.setSkipTaskbar(true);
     if (on) overlay.focus();
+    if (on) win.focus?.(hwnd);
   };
   ipcMain.on(
     'panel',
@@ -338,7 +590,13 @@ function start() {
       panel = !!on;
       if (panel) sleep(false);
       typing(panel);
-      if (!panel) overlay.blur();
+      if (panel || process.env.PIXEL_MASCOTS_NO_KEYS) return;
+      if (!win.back) overlay.blur();
+      else if (!win.back(hwnd) && shown) {
+        overlay.hide();
+        overlay.showInactive();
+        win.put(hwnd, shown);
+      }
     }),
   );
   ipcMain.on(
@@ -350,21 +608,53 @@ function start() {
     own = cleanOwn({ ...own, ...change });
     store.write('app', own);
     if (own.move !== move) {
-      app.relaunch(); // only known when it starts
+      again([]); // only known when it starts
       app.quit();
       return;
     }
     overlay.setContentProtection(own.private);
     listen();
+    shortcuts();
     said = '';
     send('own', about());
   };
   ipcMain.on(
     'own',
     mine(({ startup, app: program, off, ...change }) => {
-      if (typeof startup === 'boolean') app.setLoginItemSettings({ openAtLogin: startup });
+      if (typeof startup === 'boolean') {
+        if (win.startup) win.startup.set(startup);
+        else app.setLoginItemSettings({ openAtLogin: startup });
+      }
       set(typeof program === 'string' ? choose(own, program, !!off) : change);
     }),
+  );
+  ipcMain.on(
+    'time',
+    mine((what, value) => asked(what, value)),
+  );
+  ipcMain.on(
+    'tools',
+    mine((key, when) => {
+      tools.seen(key, when);
+      spread();
+    }),
+  );
+  ipcMain.handle('links', e => (e.sender === overlay?.webContents ? links() : []));
+  ipcMain.handle('link', (e, x, on) => e.sender === overlay?.webContents && link(x, !!on));
+  /* asked once a day by the page, unless you don't want to know */
+  ipcMain.handle('newest', e =>
+    e.sender === overlay?.webContents
+      ? newest(
+          (...a) => net.fetch(...a),
+          linux
+            ? process.env.APPIMAGE
+              ? 'appimage'
+              : 'deb'
+            : existsSync(path.join(path.dirname(process.execPath), 'Uninstall Pixel Mascots.exe'))
+              ? 'setup'
+              : 'folder',
+        )
+      : null,
   );
   /* the programs that are open, and the ones you have chosen something for */
   const icons = new Map();
@@ -376,8 +666,7 @@ function start() {
       if (!icons.has(file))
         icons.set(
           file,
-          await app.getFileIcon(file, { size: 'normal' }).then(
-            i => i.toDataURL(),
+          await (win.iconOf ? win.iconOf(file) : app.getFileIcon(file, { size: 'normal' }).then(i => i.toDataURL())).catch(
             () => '',
           ),
         );
@@ -395,6 +684,146 @@ function start() {
     ].sort((a, b) => a.name.localeCompare(b.name));
   });
 
+  /* ---- the book, and what leaves it ---- */
+  const answer = (what, fn, no = null) =>
+    ipcMain.handle(what, (e, ...a) => (e.sender === overlay?.webContents && !done ? fn(...a) : no));
+  answer('book', () => book.all());
+  answer('film', id => book.film(id));
+  answer('store', m => book.add(m), false);
+  ipcMain.on(
+    'book',
+    mine((what, id, value) => {
+      if (what === 'change') book.change(id, value || {});
+      else if (what === 'remove') book.remove(id);
+      else if (what === 'day') book.day(id, value || {});
+    }),
+  );
+  /* A window of the system's own with a question. On Linux it would come up behind ours, which lies over every other, so ours
+     goes away for as long as it is there */
+  const question = async (open, o) => {
+    if (!linux) return open(overlay, o);
+    asks = true;
+    place([]);
+    try {
+      return await open(o);
+    } finally {
+      asks = false; // the next look brings it back
+    }
+  };
+  const dated = () => new Date().toLocaleDateString('en-GB').replaceAll('/', '-');
+  /* the name of the file it was saved in, null when you changed your mind, false when it didn't work */
+  const INTO = process.env.PIXEL_MASCOTS_INTO; // for tests: the folder everything is saved in, and nobody is asked anything
+  const saveAs = async (bytes, name, kind, folder) => {
+    const { filePath } = INTO
+      ? { filePath: path.join(INTO, `${name}.${kind.id}`) }
+      : await question(dialog.showSaveDialog, {
+          defaultPath: path.join(app.getPath(folder), `${name}.${kind.id}`),
+          filters: [{ name: kind.name, extensions: [kind.id] }],
+        });
+    if (!filePath) return null;
+    try {
+      writeFileSync(filePath, bytes);
+      return path.basename(filePath);
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+  };
+  answer('save', (bytes, name) => {
+    const id = kindOf(bytes);
+    return id ? saveAs(bytes, fileName(name), { id, name: id === 'gif' ? 'GIF' : 'PNG' }, 'pictures') : false;
+  });
+  /* A still picture is copied as a picture. A moving one would stand still like that, so it is copied as a file, the way a
+     file manager does it. That file stays until the next one is copied, because it is only read when it is pasted */
+  const COPIED = path.join(data, 'copied');
+  answer('copy', async (bytes, name) => {
+    const id = kindOf(bytes);
+    if (!id) return false;
+    try {
+      let what = { 'image/png': new Blob([bytes], { type: 'image/png' }) };
+      if (id === 'gif') {
+        const file = path.join(COPIED, `${fileName(name)}.gif`);
+        rmSync(COPIED, { recursive: true, force: true });
+        mkdirSync(COPIED, { recursive: true });
+        writeFileSync(file, bytes);
+        what = { 'text/uri-list': pathToFileURL(file).href };
+      }
+      await clipboard.write([new ClipboardItem(what)]);
+      return await clipboard.has(Object.keys(what)[0]);
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+  });
+  const BACKUP = { id: 'mascots', name: 'Pixel Mascots backup' };
+  answer('backup', () =>
+    saveAs(backups.packed(store, book, app.getVersion(), Date.now()), `Pixel Mascots ${dated()}`, BACKUP, 'documents'),
+  );
+  answer('restore', async () => {
+    const { filePaths } = INTO
+      ? { filePaths: [path.join(INTO, 'back.mascots')] }
+      : await question(dialog.showOpenDialog, {
+          defaultPath: app.getPath('documents'),
+          filters: [{ name: BACKUP.name, extensions: [BACKUP.id] }],
+          properties: ['openFile'],
+        });
+    if (!filePaths[0]) return null;
+    let x = null;
+    try {
+      x = backups.unpacked(readFileSync(filePaths[0]));
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+    }
+    if (!x) return false;
+    const { response } = INTO
+      ? { response: 0 }
+      : await question(dialog.showMessageBox, {
+          type: 'question',
+          title: 'Pixel Mascots',
+          message: `Go back to the backup of ${new Date(x.at).toLocaleDateString('en-GB')}?`,
+          detail:
+            'It takes the place of the settings, the progress, the reminders and the book you have now. What you have now is kept as “before the backup.mascots” in the folder of the app.',
+          buttons: ['Go back to it', 'Cancel'],
+          defaultId: 1,
+          cancelId: 1,
+        });
+    if (response) return null;
+    try {
+      writeFileSync(path.join(data, 'before the backup.mascots'), backups.packed(store, book, app.getVersion(), Date.now()));
+      done = true;
+      backups.restore(x, store, book, Date.now());
+    } catch (e) {
+      done = false;
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+    if (!INTO) again([]);
+    app.quit();
+    return true;
+  });
+
+  /* ---- shortcuts ---- */
+  /* Windows calls when one is pressed. The keyboard itself is never listened to */
+  let taken = [];
+  const DOES = {
+    away: () => show(!out),
+    keep: () => shown && send('snap'),
+  };
+  function shortcuts() {
+    globalShortcut.unregisterAll();
+    taken = [];
+    for (const k of Object.keys(DOES)) {
+      if (!own.keys[k] || !win.can.keys) continue;
+      let ok = false;
+      try {
+        ok = globalShortcut.register(own.keys[k], DOES[k]);
+      } catch {
+        /* no such key here */
+      }
+      if (!ok) taken.push(k);
+    }
+  }
+
   /* ---- the tray ---- */
   const show = on => {
     sleep(false);
@@ -402,31 +831,41 @@ function start() {
   };
   const settings = tab => {
     sleep(false);
+    if (!ready) return send('panel', tab || true);
     setTimeout(() => send('panel', tab || true), 120);
   };
   function menu() {
     tray.setContextMenu(
       Menu.buildFromTemplate([
         { label: 'Open the panel', click: () => settings() },
+        { label: 'Keep this moment', enabled: out, click: () => shown && send('snap') },
+        { label: 'The book of moments', click: () => settings('book') },
         { label: 'Settings', click: () => settings('settings') },
         { type: 'separator' },
         { label: out ? 'Send them away' : 'Bring them back', click: () => show(!out) },
         { label: 'Everybody back home', enabled: out, click: () => send('home') },
         { type: 'separator' },
+        time.run
+          ? { label: time.run.part === 'rest' ? 'Stop the break' : 'Stop focusing', click: () => asked('stop') }
+          : { label: `Focus for ${time.focus.minutes} minutes`, enabled: out, click: () => asked('start') },
+        { type: 'separator' },
         { label: 'Quit', click: () => app.quit() },
       ]),
     );
   }
-  tray = new Tray(nativeImage.createFromPath(icon('tray.ico')));
+  tray = new Tray(nativeImage.createFromPath(icon(linux ? 'tray.png' : 'tray.ico')));
   tray.setToolTip('Pixel Mascots');
   tray.on('click', () => settings());
   menu();
   app.on('second-instance', () => settings());
   app.on('before-quit', () => {
     app.quitting = true;
+    globalShortcut.unregisterAll();
     shakes.stop();
+    win.end?.();
   });
-  app.on('window-all-closed', () => app.quit());
+  app.on('window-all-closed', () => rest || app.quit());
+  shortcuts();
   open();
   listen();
   turn();

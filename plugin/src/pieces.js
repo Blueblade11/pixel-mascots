@@ -1,8 +1,14 @@
 /* The small parts every page of the panel is made of. */
 import { paint, sharp } from '../../player/animator.js';
+import { cut as cutout } from '../../player/backgrounds/index.js';
 import { coinIcon } from '../../player/coin.js';
-import { rarityOf } from '../../player/rules.js';
+import { tidy } from '../../player/tidy.js';
+import { rarityOf, seasonOf } from '../../player/rules.js';
+import { markOf, shortened } from './badges.js';
+import { partsOf, sizeOf } from './tips.js';
 
+export const CROSS =
+  'M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z';
 export function createPieces({ React, h, t, useStore }) {
   /* k: how large a drawn pixel is; without it, as large as fits into max */
   function Pic({ data, max, k }) {
@@ -24,6 +30,7 @@ export function createPieces({ React, h, t, useStore }) {
     const out = [];
     /* a tail or a tall hat that sticks out: the picture grows with it */
     if (whole) {
+      px = tidy(pack, px);
       let [x1, y1] = [x0 + w, y0 + hi];
       px.forEach((on, i) => {
         if (!on) return;
@@ -36,14 +43,15 @@ export function createPieces({ React, h, t, useStore }) {
     for (let y = 0; y < hi; y++) for (let x = 0; x < w; x++) out.push(px[(y + y0) * pack.W + x + x0]);
     return { w, h: hi, px: out };
   };
-  /* a still of a mascot. pad: how much room there is round its body for hats and wings */
-  function Portrait({ pack, anim, wear, colour, size = 64, pad = 22, k, hangs }) {
+  /* a still of a mascot. pad: how much room there is round its body for hats and wings. tall: how high it may be at size k, or it
+     is drawn smaller */
+  function Portrait({ pack, anim, wear, colour, size = 64, pad = 22, k, tall, hangs }) {
     const data = React.useMemo(() => {
       const id = anim || (hangs ? pack.hang.states.idle[0] : pack.states.idle[0]),
         f = anim ? Math.floor(pack.total(id) * 0.55) : 0;
       return cut(pack, pack.draw(id, f, pack.dress(wear, colour)), pack.body.w + pad, pack.body.h + pad, hangs, !anim);
     }, [pack, anim, wear, colour, pad, hangs]);
-    return h(Pic, { data, max: size, k });
+    return h(Pic, { data, max: size, k: tall && k * data.h > tall ? Math.floor((tall / data.h) * 4) / 4 || 0.25 : k });
   }
   /* moving, so you see who they are before you choose */
   function Alive({ pack, anim, size }) {
@@ -66,12 +74,53 @@ export function createPieces({ React, h, t, useStore }) {
     return h(Pic, { data, max });
   }
 
+  /* A background, small. They are drawn one after the other, so a page of them is there at once */
+  const views = new Map(),
+    queue = [];
+  let busy = 0;
+  const next = () => {
+    queue.shift()?.();
+    busy = queue.length ? setTimeout(next, 8) : 0;
+  };
+  function View({ scene }) {
+    const ref = React.useRef(null);
+    React.useEffect(() => {
+      const draw = () => {
+        const key = `${scene} ${seasonOf(new Date())}`;
+        if (!views.has(key)) views.set(key, cutout(scene, 300, 76, { season: seasonOf(new Date()) }));
+        if (ref.current) views.get(key).onto(ref.current);
+      };
+      queue.push(draw);
+      busy ||= setTimeout(next, 8);
+      return () => queue.includes(draw) && queue.splice(queue.indexOf(draw), 1);
+    }, [scene]);
+    return h('canvas', { ref, className: 'pxm-view', width: 300, height: 76, 'aria-hidden': true });
+  }
+
   const Coins = ({ n }) => h('span', { className: 'pxm-price' }, h('img', { src: coinIcon, alt: '', width: 16, height: 16 }), n);
+  /* one of the small pictures in tips.js */
+  const Stamp = ({ id, k }) => {
+    const [w, high] = sizeOf(id);
+    return h(
+      'svg',
+      { viewBox: `0 0 ${w} ${high}`, width: w * k, height: high * k, shapeRendering: 'crispEdges', 'aria-hidden': true },
+      partsOf(id).map(([x, y, n, fill]) => h('path', { key: `${x} ${y}`, fill, d: `M${x} ${y}h${n}v1h-${n}z` })),
+    );
+  };
   const Bar = ({ part }) => h('div', { className: 'pxm-bar' }, h('i', { style: { width: `${part * 100}%` } }));
   const rarity = thing => t(`rarity_${rarityOf(thing)}`);
 
-  /* the badge on what another plugin brought */
-  const From = ({ x }) => x.from && h('small', { className: 'pxm-from', title: t('fromPlugin', x.from) }, x.from.name);
+  /* the ribbon on what another plugin brought: across the top of a card, or a short one in a line of text */
+  const From = ({ x: { from }, small }) => {
+    if (!from) return null;
+    const { icon, colour } = markOf(from);
+    return h(
+      'small',
+      { className: `pxm-from${small ? ' pxm-small' : ''}`, style: { '--ribbon': colour }, title: t('fromPlugin', from) },
+      h(Pic, { data: icon, k: 1 }),
+      h('span', null, small ? from.name : shortened(from.name)),
+    );
+  };
 
   /* what you picked, and what you can do with it: at the bottom of the page, or right under where you picked it */
   const Offer = ({ title, sub, foot, children }) =>
@@ -94,7 +143,11 @@ export function createPieces({ React, h, t, useStore }) {
         'aria-label': n ? t('buyFor', { name, n }) : undefined,
         onClick: onBuy,
       },
-      n ? (poor ? t('short', { n: n - s.coins }) : h(React.Fragment, null, word || t('buy'), h(Coins, { n }))) : word,
+      n
+        ? poor
+          ? t(n - s.coins === 1 ? 'shortOne' : 'short', { n: n - s.coins })
+          : h(React.Fragment, null, word || t('buy'), h(Coins, { n }))
+        : word,
     );
   }
 
@@ -181,5 +234,54 @@ export function createPieces({ React, h, t, useStore }) {
       }),
       h('output', null, now),
     );
-  return { Pic, Portrait, Alive, Thing, Coins, Bar, rarity, From, Offer, Buy, Kinds, Field, Switch, OneOf, Slide };
+  /* what a newer version is called, and the buttons that go with it (store.offer) */
+  const newer = x => (x.version ? t('newer', { v: x.version }) : t('newerNew'));
+  const Notes = ({ x }) =>
+    x.notes && h('a', { className: 'pxm-notes', href: x.notes, target: '_blank', rel: 'noreferrer' }, t('whatsNew'));
+  const Update = ({ x }) =>
+    x.update && h('button', { type: 'button', className: 'pxm-go', onClick: () => x.update() }, t(x.word || 'update'));
+  /* the line under the stage, on every page of the panel until you close it */
+  function News() {
+    const s = useStore(),
+      x = s.newer;
+    if (!x || x.hid) return null;
+    return h(
+      'div',
+      { className: 'pxm-news', role: 'status' },
+      h('span', null, h('b', null, newer(x)), ' ', h(Notes, { x })),
+      h(Update, { x }),
+      h(
+        'button',
+        { type: 'button', className: 'pxm-x', 'aria-label': t('dismiss'), title: t('dismiss'), onClick: () => s.dismiss() },
+        h(
+          'svg',
+          { viewBox: '0 0 7 7', width: 10.5, height: 10.5, shapeRendering: 'crispEdges', 'aria-hidden': true },
+          h('path', { fill: 'currentColor', d: CROSS }),
+        ),
+      ),
+    );
+  }
+  return {
+    newer,
+    Notes,
+    Update,
+    News,
+    Pic,
+    Portrait,
+    Alive,
+    Thing,
+    View,
+    Coins,
+    Stamp,
+    Bar,
+    rarity,
+    From,
+    Offer,
+    Buy,
+    Kinds,
+    Field,
+    Switch,
+    OneOf,
+    Slide,
+  };
 }
