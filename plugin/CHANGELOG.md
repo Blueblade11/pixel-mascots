@@ -84,6 +84,7 @@
 - Every meal of Moby's is a little show: he juggles the shrimp on his fountain, sucks the krill in and lets the water out at the top, slurps long seaweed until it slaps his nose, finds out about wasabi, and gets a cold head from ice cream.
 - Making one of your own is much easier: [the page for it](https://dumiflex.github.io/pixel-mascots/make.html) is a workshop now. Put it together from parts or turn a drawing into one, draw in the browser, drag hats to where they belong, and pick tricks, secrets and clothes instead of writing them. Then add it under Settings as before.
 - Nook fits into the row at the top of the panel, with all of the hut in the picture. The smoke above the chimney no longer takes the room.
+- On DeepSeek Harness 0.2.2, mascots you made yourself can now be read and changed only from a browser that is signed in to it. Newer versions already made sure of that.
 
 ## 1.3.0 — 2026-12-25
 
