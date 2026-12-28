@@ -51,6 +51,7 @@
 - Hats of Moby, Bruno, Brick and Nimbo drawn again, from the side and from the front. Moby has a new woolly hat, Santa hat, pirate hat and Viking helmet, and Bruno a proper king's crown. Gus's caps have a front of their own, every hat sits in the middle of his head when he looks at you, and his eyes stay free.
 - Salty holds the blade of the hooded knight by its handle, and the carrot of his snowman points where he looks. The overgrown stone, the disco ball, the strawberry goose and the bee are tidier.
 - Five new things for Salty's neck: a neckerchief, a jester collar, a golden bell, a flower garland and a potion on a cord.
+- The rest of the weak ones drawn anew too: Nook's scarf, bow tie, house number, ivy, washing line and fridge, Brick's string of lights, box of eggs and robot, Nimbo's light bulb, sticky notes and brain, Gus's fox ears, Bruno's scarf and hedgehog, and Rollo's flower necklace and autumn leaves.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled.
 - Achievements are medals now, and every one of them is drawn anew. Round ones are the same for everybody, six-sided ones only this mascot has.
 - Most achievements go on after the first time: bronze, silver, gold. Give 10 snacks, then 50, then 250. What you had earned stays yours, you may even open the page and find a few in gold already. The page says how far you are, and on which day you got a medal.

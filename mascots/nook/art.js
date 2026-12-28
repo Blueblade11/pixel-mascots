@@ -245,7 +245,14 @@ Object.assign(HATS, {
   /* somebody sits on it, so there is no picture */
   aerial: f => { const s = f % 72 < 8 ? 1 : 0; return [stack(25, 20, [[0, 8, ['k.k.k.k.k.k.k.k.k.k.k.k.k', 'kkkkkkkkkkkkkkkkkkkkkkkkk', 'k.k.k.k.k.k.k.k.k.k.k.k.k']], [12, 11, Array(9).fill('k')], [10, 18, ['kkkkk', 'kkkkk']], [13, 0 + s, ['...bbb....', '..obwbb...', '...bbbb...', '...vgvbbb.', '...bbbbbbb', '...bbbbdd.', '....bbbd..', '.....o.o..'].slice(0, 8 - s)]]), { k: '#8a8c9c', b: '#8fa0c4', v: '#8b62c9', g: '#4fb08a', d: '#5b6b94', w: '#ffb347', o: '#ff8b5a' }, 12, 1]; },
   /* the post in front stands further down the picture than the one behind, for the roof goes back there */
-  washing: f => { const u = f % 24 < 12, q = u ? 1 : 0; return [stack(27, 22, [[0, 0, Array(22).fill('w')], [26, 0, Array(18).fill('w')], [1, 1, ['kk' + '.'.repeat(21) + 'kk', '..' + 'k'.repeat(21) + '..']], [2, 3, ['rrrrrrr', 'rrrrrrr', '.rrrrr.', '.rrrrr.', '.rrrrr.', '.rrrrr.'].map((r, j) => (j > 3 && q ? '.' + r.slice(0, 6) : r))], [11, 3, ['bb', 'bb', 'bb', 'bb', 'bbb', 'bbb'].map((r, j) => (j > 3 && q ? '.' + r : r))], [17, 3, ['ppppppp', 'pwppppp', 'ppppwpp', '.pp.pp.', '.pp.pp.'].map((r, j) => (j > 3 && q ? '.' + r.slice(0, 6) : r))]]), { w: '#9a6e40', k: '#dcd8f0', r: '#e8505e', b: '#5bb8ff', p: '#ffd84d' }, 14, 5]; },
+  washing: f => {
+    const u = f % 24 < 12, sway = l => l.map((r, j) => (j > 5 && u ? '.' + r.slice(0, -1) : r));
+    return [stack(29, 25, [[0, 0, Array(25).fill('n')], [28, 0, Array(21).fill('n')], [1, 1, ['ll.......................ll', '..lllllllllllllllllllllll..']],
+      [2, 3, sway(['.rrw.wrrs.', 'hrrrrrrrrs', 'hrrrwrrrrs', 'hrrwwwrrrs', '..rrwrrs..', '..rrrrrs..', '..rrrrrs..', '..rrrrrs..', '..rrrrrs..'])],
+      [13, 3, sway(['wwww.', 'bbbc.', 'wwwv.', 'bbbc.', 'wwwv.', 'bbbc.', 'bbbbww', '.bbbww'])],
+      [20, 3, sway(['wwwwwww.', 'yyyyyyo.', 'ypyyypo.', 'yyyyyyo.', 'yyypyyo.', 'yyy.yyo.', 'yyy.yyo.'])]]),
+    { n: '#9a6e40', l: '#dcd8f0', r: '#e8505e', h: '#ff8d93', s: '#b2303f', w: '#ffffff', v: '#c9d4ee', b: '#5bb8ff', c: '#3b86cc', y: '#ffd84d', o: '#e0a02c', p: '#e8505e' }, 15, 5];
+  },
   /* he took the wrong chimney. Or the right one, but head first */
   stuck: f => { const a = f % 16 < 8; return [stack(19, 21, [[0, 11, ['wwwwwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwwwwwv', '.wvcccwwvccccwvccd.', '.ccccccccdccccccdd.', '.dccccdccccccdccdd.', '.cccccccccccccccdd.', '.cccdcccccdcccccdd.', '.cccccccccccccccdd.', '.ccdccccdccccccddd.', '.ccccccccccccccddd.']], [a ? 3 : 4, a ? 0 : 1, ['kkkk.', 'kkkk.', '.kkk.', '.www.', '.rrr.', '.rrr.', '.rrr.', '.rrrr', '..rrr', '..rrr', '..rrr'].slice(0, a ? 11 : 10)], [a ? 11 : 10, a ? 1 : 0, ['.kkkk', '.kkkk', '.kkk.', '.www.', '.rrr.', '.rrr.', '.rrr.', 'rrrr.', 'rrr..', 'rrr..', 'rrr..'].slice(0, a ? 10 : 11)]]), { w: '#ffffff', v: '#c9cbe6', c: CHIM[1], d: CHIM[0], k: '#2b2938', r: '#d62f3f' }, 9, 1]; },
   /* with its ends up, or the luck runs out. A groove goes round it, with the holes for the nails */
@@ -270,15 +277,31 @@ Object.assign(HATS, {
   witch: f => { const u = f % 12 < 6 ? 0 : 1; return [stack(27, 24, [[5, 14, ['CCCCCCCCCCCCCC', 'ccccdccccccccd', 'cccccccdccccdd', 'cdcccccccccccd', 'ccccdcccccdcdd', 'cccccccccccccd', 'ccdccccccccccd', 'cccccccdccccdd', 'ccccccccccccdd', 'ccccccccccccdd']], [7, 1 + u, ['kkkkk', '.kkkk', '..kkk', '..ogo', '..gog', '..ogo', '..gog', '..ogog', '...gogp', '..ppppp', '.pppppp', 'ppppppp', 'ppppppp'].slice(0, 13 - u)], [14, 2 - u, ['.kkkkk', '.kkkk.', '.kkk..', '.ogo..', '.gog..', '.ogo..', 'ogog..', 'gog...', 'ppp...', 'pppp..', 'ppppp.', 'ppppp.', 'ppppp.'].slice(0, 13)], [0, 9, ['yy.........................', 'yyyy.......................', '.yyyywww...................', '...yyyy.www.............www', '....yy.....wwwwwwwwwwwwww..'].map(r => r.slice(0, 27))]]), { k: '#2b2740', o: '#ff8b3d', g: '#5a3f8a', p: '#4a2f78', y: '#ffc94d', w: '#9a6e40', c: '#6b6478', C: '#9a93ac', d: '#48425a' }, 12, 1]; },
 });
 Object.assign(WORN, {
-  bowtie: { last: ({ d }) => { const y = 49; part(d, l => { poly(l, [[36, y], [29.4, y - 3.4], [29.4, y + 3.4]]); poly(l, [[36, y], [42.6, y - 3.4], [42.6, y + 3.4]]); }, REDS, { tidy: false }); part(d, l => rect(l, 35, y - 1, 3, 3), REDS, { tidy: false }); } },
+  bowtie: { last: ({ d }) => inked(d, 28, 46, ['.hr.........rr.', 'hrrrr.....rrrrs', 'hrrrrrkrkrrrrrs', 'rrrssrkhkrssrrs', 'rrrrrrkrkrrrrrs', 'rrrrs.....rrrss', '.rs.........ss.'], { r: REDS[1], h: REDS[2], s: REDS[0], k: INK }) },
   /* round the house, over the threshold */
-  scarf: { paint: X => X.repaint((x, y, n) => (y > 24 && y < 29 ? (Math.floor((x + (y & 1)) / 3) % 4 === 3 ? '#ffe9c9' : [TWO[0], TWO[1], '#ff9d7a'][n]) : 0)), over: ({ d, P }) => { const v = Math.round(clamp(P.vx || 0, -2, 2)); part(d, l => poly(l, [[42, 47], [47, 47], [48 - v, 53], [43 - v, 53]]), [TWO[0], TWO[1], '#ff9d7a'], { tidy: false }); rect(d, 43 - v, 52, 5, 1, '#ffe9c9'); for (const i of [0, 2, 4]) rect(d, 43 - v + i, 54, 1, 1, '#ffe9c9'); } },
+  scarf: { last: ({ d, P }) => {
+    const v = Math.round(clamp(P.vx || 0, -2, 2)), L = [mix(TWO[2], TWO[0], .3), TWO[2], WHITE], knit = (s, dark) => only(d, s, l => { for (let y = 42; y < 60; y++) for (let x = 20; x < 60; x++) if ((x + (y & 1) * 2 + 60) % 4 === 0) rect(l, x, y, 1, 1, dark); });
+    const side = part(d, l => poly(l, [[48, 46.4], [54.6, 43], [54.6, 48], [48, 52]]), [TWO[0], mix(TWO[0], TWO[1], .4), TWO[1]], { tidy: false }); only(d, side, l => poly(l, [[50.4, 44], [52.6, 43], [52.6, 50], [50.4, 51]], L[0]));
+    const s = part(d, l => { rect(l, 21, 47, 28, 5); rect(l, 22, 46, 26, 7); }, [TWO[0], TWO[1], '#ff9d7a'], { tidy: false }); knit(s, mix(TWO[1], TWO[0], .5)); for (const x of [25, 33]) only(d, s, l => rect(l, x, 46, 3, 7, L[1]));
+    const e = part(d, l => poly(l, [[40, 50], [46, 50], [47 - v, 58], [40 - v, 58]]), [TWO[0], TWO[1], '#ff9d7a'], { tidy: false }); only(d, e, l => { rect(l, 38 - v, 55, 11, 1, L[1]); }); for (const i of [0, 2, 4, 6]) { rect(d, 40 - v + i, 59, 1, 2, INK); rect(d, 40 - v + i, 58, 1, 2, L[1]); }
+    part(d, l => { rect(l, 39, 46, 8, 7); rect(l, 40, 45, 6, 9); }, [TWO[0], TWO[1], '#ff9d7a'], { tidy: false }); rect(d, 41, 50, 4, 1, TWO[0]);
+  } },
   /* big ones, on the house itself */
   shades: { over: ({ d, P }) => { const y = 31 - Math.round(12 * P.clear), G = ['#15151f', '#2b2e44', '#7f96c8']; rect(d, HX - 1, y, HW + 2, 2, INK); for (const x of [27, 37]) { part(d, l => { rect(l, x, y - 1, 8, 7); rect(l, x + 1, y + 6, 6, 1); }, G, { tidy: false }); for (let i = 0; i < 3; i++) rect(d, x + 1 + i, y + 3 - i, 2, 1, '#9fb4e8'); } } },
-  number: { over: ({ d }) => { part(d, l => rect(l, 24, 24, 5, 0), GOLD); part(d, l => { ell(l, 27, 26, 3, 3); }, BLUE, { tidy: false }); rect(d, 27, 25, 1, 3, WHITE); put(d, 26, 25, WHITE); part(d, l => rect(l, 44, 34, 2, 3), GOLD, { tidy: false }); } },
+  /* an enamel plate under the eaves, a lantern beside the door and a brass knob */
+  number: { over: ({ d }) => {
+    inked(d, 29, 20, ['.wwwwwwwwwwwww.', 'wbbbbbbbbbbbbbw', 'wbbwbwbbwwwbbdw', 'wbbwbwbbbbwbbdw', 'wbbwwwbbwwwbbdw', 'wbbbbwbbwbbbbdw', 'wbbbbwbbwwwbbdw', 'wdddddddddddddw', '.wwwwwwwwwwwww.'], { w: WHITE, b: '#2f6bc4', d: '#23508f' });
+    inked(d, 24, 30, ['.kk..', 'k..k.', '.kkk.', 'kkkkk', 'hyyyd', 'hyyod', 'hyyyd', 'kkkkk', '.kkk.'], { k: '#4b4c5a', y: '#ffe168', h: '#fff8d0', o: '#ffb545', d: '#e09a2c' });
+    part(d, l => rect(l, 44, 36, 3, 4), GOLD, { tidy: false });
+  } },
   open: { over: ({ d, P }) => { const u = Math.round(clamp(P.vx || 0, -1, 1)); line(d, 30, 47, 28 + u, 49, '#5a5b67'); line(d, 41, 47, 44 + u, 49, '#5a5b67'); part(d, l => rect(l, 26 + u, 48, 20, 7), ['#1f7a4a', '#2fae68', '#7fe0a4'], { tidy: false }); word(d, 29 + u, 49, 'OPEN', WHITE); } },
   curtains: { over: ({ d, P }) => { const k = Math.round(clamp(P.vx || 0, -1, 1)); part(d, l => rect(l, 27, 25, 18, 2), GOLD, { tidy: false }); for (const [x, m] of [[28, 1], [43, -1]]) { part(d, l => poly(l, [[x - 1, 27], [x + 1 + m, 27], [x + 3.4 * m, 30], [x + m + k * .5, 38], [x + 2 * m + k, 45], [x - 1.6 * m, 45], [x - 1.6 * m, 27]].map(([a, b]) => [a, b])), ['#a02a4a', '#dc4a6c', '#ff93a8'], { tidy: false }); rect(d, x - 1, 38, 3, 1, GOLD[1]); } part(d, l => { for (let i = 0; i < 4; i++) ell(l, 30.6 + i * 3.7, 27.4, 1.9, 1.9); }, ['#a02a4a', '#dc4a6c', '#ff93a8'], { tidy: false }); } },
-  ivy: { over: ({ d }) => { const L = [[24, 51], [25, 47], [23, 43], [25, 39], [23, 35], [25, 31], [24, 27], [27, 24], [31, 23], [35, 24], [39, 22], [44, 47], [46, 51], [47, 43]]; line(d, 24, 52, 24, 26, GREEN[0]); L.forEach(([x, y], i) => { part(d, l => art(l, x - 1, y - 1, i % 2 ? ['##.', '###', '.#.'] : ['.##', '###', '.#.'], { '#': 1 }), GREEN, { tidy: false }); }); for (const [x, y] of [[26, 36], [30, 25], [46, 46]]) rect(d, x, y, 2, 2, '#ff9dbd'); } },
+  /* it has grown up one side, over the edge of the roof and down again */
+  ivy: { last: ({ d }) => {
+    const G = ['#1f5f3a', '#37945a', '#7fd48c'], mass = part(d, l => { for (const [x, y, r] of [[24, 51, 3.4], [23, 46, 3], [24.4, 41, 3], [23, 36, 3.2], [24, 31, 3], [23.6, 26, 3.6], [27, 22, 3.8], [32, 20.4, 3.2], [37, 20, 3.4], [42, 20.6, 2.8], [46, 21, 3.2], [47.6, 25.4, 2.6], [47, 29.4, 2]]) ell(l, x, y, r, r); }, [G[0], G[0], G[0]], { tidy: false });
+    const LEAF = ['.##.', '####', '.###', '..#.']; for (const [i, [x, y]] of [[24, 51], [22, 47], [25, 44], [22, 41], [25, 38], [22, 35], [24, 32], [22, 28], [25, 25], [23, 22], [28, 23], [28, 19], [32, 21], [35, 18], [38, 21], [42, 19], [45, 22], [47, 19], [47, 26], [46, 30]].entries()) { const flip = i % 2 > 0; for (let v = 0; v < 4; v++) for (let u = 0; u < 4; u++) if (LEAF[v][flip ? 3 - u : u] === '#') rect(d, x - 2 + u, y - 2 + v, 1, 1, v === 0 || (v === 1 && u < 2) ? G[2] : v > 2 ? G[0] : G[1]); }
+    for (const [x, y, c] of [[23, 44, '#ff8fb4'], [26, 29, '#fff3f8'], [31, 19, '#ff8fb4'], [41, 21, '#fff3f8'], [47, 23, '#ff8fb4'], [25, 49, '#fff3f8']]) { rect(d, x - 1, y, 3, 1, c); rect(d, x, y - 1, 1, 3, c); rect(d, x, y, 1, 1, '#ffd34d'); }
+  } },
   wreath: { over: ({ d, f }) => { for (let i = 0; i < 12; i++) { const a = i * TAU / 12; part(d, l => ell(l, 36 + 6.5 * Math.cos(a) - .5, 25 + 2.6 * Math.sin(a) + 1, 2, 2), GREEN, { ink: null, tidy: false }); } const s = layer(); for (let i = 0; i < 30; i++) { const a = i * TAU / 30; ell(s, 35.5 + 6.8 * Math.cos(a), 25.6 + 2.8 * Math.sin(a), 2, 1.8); } for (let i = W; i < d.length - W; i++) if (!s[i] && (s[i - 1] || s[i + 1] || s[i - W] || s[i + W])) d[i] = INK; for (const [x, y, k] of [[30, 25, 0], [34, 23, 1], [40, 24, 2], [42, 26, 0], [33, 28, 2]]) rect(d, x, y, 2, 2, (f / 12 + k | 0) % 3 ? '#e0303e' : '#ffd84d'); part(d, l => { rect(l, 32, 28, 3, 3); rect(l, 37, 28, 3, 3); rect(l, 35, 28, 2, 2); }, REDS, { tidy: false }); } },
 });
 const roofed = (l, pts, c, o) => part(l, m => poly(m, pts), c, { tidy: false, ...o });
@@ -298,7 +321,14 @@ Object.assign(SUITS, {
   },
   fridge: {
     f: ['#7fb8ae', '#c4ebe2', '#f0fffb'], s: ['#4a7f78', '#74a9a0', '#93c4bb'], g: ['#c2752a', '#f0a94b', '#ffd793'], dark: '#dfeefa', wall: '#b4cfe4', white: '#ffffff',
-    over: ({ d, f }) => { rect(d, 24, 25, 24, 1, '#4a7f78'); part(d, l => rect(l, 44, 29, 2, 9), GREY, { tidy: false }); part(d, l => rect(l, 44, 20, 2, 4), GREY, { tidy: false }); for (const [x, y, c] of [[26, 30, '#ff5d73'], [27, 35, '#ffd84d'], [26, 41, '#5bb8ff']]) rect(d, x, y, 2, 2, c); part(d, l => rect(l, 31, 13, 12, 6), ['#a86c30', '#e6b06a', '#f8d9a2'], { tidy: false }); word(d, 33, 14, 'EGG', '#7a4a2a'); if (f % 48 < 30) for (let i = 0; i < 3; i++) raw(d, 28 - ((f + i * 8) % 24) / 3, 47 + i + ((f + i * 8) % 24) / 6, '#dff3ff'); },
+    over: ({ d, f }) => {
+      rect(d, 24, 25, 24, 1, '#4a7f78'); part(d, l => rect(l, 44, 29, 2, 10), GREY, { tidy: false }); rect(d, 44, 30, 1, 7, WHITE); part(d, l => rect(l, 44, 19, 2, 4), GREY, { tidy: false }); rect(d, 44, 19, 1, 3, WHITE);
+      /* a heart, a banana and a star hold on by themselves */
+      inked(d, 24, 28, ['r.r', 'hrr', '.r.'], { r: '#e8505e', h: '#ffb0b6' }); inked(d, 24, 34, ['..k', '..y', 'hyy', '.y.'], { y: '#ffc62e', h: '#fff0a0', k: '#7a4a2a' }); inked(d, 24, 41, ['.b.', 'hbb', 'b.b'], { b: '#4a9ce8', h: '#c4e2ff' });
+      /* half a dozen in a box on top */
+      for (const [x, c] of [[29, ['#d9b48c', '#f6dcbc', '#fff4e4']], [34, ['#c9cbe6', '#ffffff', '#ffffff']], [39, ['#b98154', '#dba878', '#f4d0a8']]]) part(d, l => { rect(l, x, 11, 4, 5); rect(l, x + 1, 10, 2, 1); }, c, { tidy: false }); part(d, l => { rect(l, 27, 14, 18, 4); }, ['#8a8c9c', '#b4b6c6', '#dcdeea'], { tidy: false }); for (const x of [32, 38]) rect(d, x, 15, 1, 3, '#8a8c9c');
+      if (f % 48 < 30) for (let i = 0; i < 3; i++) raw(d, 28 - ((f + i * 8) % 24) / 3, 47 + i + ((f + i * 8) % 24) / 6, '#dff3ff');
+    },
     walls: (l, c) => { walls(l, c); part(l, m => { rect(m, 26, 17, 24, 6); rect(m, 27, 16, 22, 1); }, c.f, { n: 2 }); }, paint: X => X.repaint((x, y, n, s) => 0),
   },
   /* everything must go up */
