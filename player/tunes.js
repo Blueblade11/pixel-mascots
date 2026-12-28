@@ -40,6 +40,7 @@ export const tunesOf = ({ chip, mix, note, TRI, DOWN, FADE, SWELL }) => {
     'enter-brick': () => song(0.11, 'C4 C4 - F4 - C4 - G4 F4 - F4:5', 'F2:3 C2:3 F2:4 F2:5', { duty: 0.5, drums: 'kk.s.k.kk.s', loud: 0.65 }), // prettier-ignore
     'enter-nimbo': () => song(0.08, 'C5 E5 G5 B5 E6 B5 G5 B5 D6 F#6 A6:2 G6:6', 'C3:5 D3:5 G3:7', { duty: 0.125, loud: 0.55, echo: [0.12, 0.35] }), // prettier-ignore
     'enter-nook': () => song(0.1, 'E5 C5 - E5 C5 - G4 C5 E5 G5:2 F5 E5:4', 'C3:3 C3:3 E3:2 G2:4 C3:3', { duty: 0.25, drums: 'k.kk.k.s.s.h', loud: 0.6 }), // prettier-ignore
+    'enter-dunk': () => song(0.13, 'G4 C5:2 E5 D5 E5 F5 E5:2 D5 G5:2 - C6:5', 'C3:3 G3:3 F3:3 G2:3 C3:5', { duty: 0.25, vib: [5.5, 0.3], short: 0.9, loud: 0.6, echo: [0.13, 0.3] }), // prettier-ignore
     /* the piano of a spy who is not very good at it */
     spy: () => song(0.13, 'E4 G4 -:2 Bb4 A4 -:2 E4 G4 -:2 C5:2 B4:2 Bb4 -:3 E5 -:3 E4:4', 'E2:2 E3:2 F2:2 F3:2 F#2:2 F#3:2 F2:2 F3:2 E2:2 E3:2 F2:2 F3:2 E2:4', { duty: 0.125, drums: 'h.hhh.hhh.hhh.hhh.hhh.hh' }), // prettier-ignore
     /* somebody in black walks in */
@@ -61,6 +62,10 @@ export const tunesOf = ({ chip, mix, note, TRI, DOWN, FADE, SWELL }) => {
     lofi: () => song(0.19, 'E5:3 D5 B4:2 G4:2 A4:3 B4 G4:4 E5:3 D5 B4:2 D5:2 A4:6', 'C3:4 B2:4 A2:4 E2:4 C3:4 G2:4 D3:6', { w: TRI, drums: 'k..hs..hk.khs..hk..hs..hk.khs', loud: 0.5, echo: [0.19, 0.25] }), // prettier-ignore
     /* arms out, wind in the feathers */
     romance: () => song(0.24, 'E5:3 F5 G5:2 C5:2 A5:3 G5 E5:4 D5:3 E5 F5:2 B4:2 C5:5', 'C3:4 E3:4 F3:4 C3:4 G2:4 G2:4 C3:5', { w: TRI, vib: [5, 0.35], loud: 0.6, echo: [0.24, 0.3], low: { duty: 0.5, w: 'pulse', g: 0.35 } }), // prettier-ignore
+    /* the band plays on, whatever the ship does */
+    evensong: () => song(0.26, 'G4:3 C5 D5:2 E5:4 D5 C5 A4:2 G4:5 A4:2 C5:2 B4 C5 D5:6', 'C3:4 E3:4 F3:4 C3:4 F3:4 G2:2 G2:6', { duty: 0.25, vib: [5, 0.35], lead2: 'E4:4 G4:4 F4:4 E4:4 F4:4 D4:2 G4:6', loud: 0.55, echo: [0.26, 0.35] }), // prettier-ignore
+    /* bow, turn, and don't step on anybody */
+    minuet: () => song(0.17, 'G5:2 F5 E5:2 D5 C5 D5 E5 G4:3 A5:2 G5 F5:2 E5 D5 E5 F5 D5:3 G5:2 F5 E5:2 G5 C6:2 B5 A5:3 F5 E5 D5 E5 D5 B4 C5:5', 'C3:2 E3 C3:2 E3 F3:2 E3 C3:3 F3:2 A3 D3:2 F3 G3:2 F3 G2:3 C3:2 E3 A3:2 G3 F3:2 G3 F3:3 D3:3 G2:3 C3:5', { duty: 0.25, vib: [5.5, 0.25], short: 0.85, loud: 0.55, echo: [0.17, 0.3], low: { duty: 0.5, w: 'pulse', g: 0.45, env: FADE } }), // prettier-ignore
     /* the sun comes up over the plain */
     savanna: () => song(0.17, 'G4:4 A4:2 C5:6 D5:2 C5:2 A4:4 G4:4 A4:2 C5:2 E5:4 D5:2 C5:6', 'C3:2 G3:2 C3:2 G3:2 F3:2 C4:2 F3:2 C4:2 F3:2 C4:2 C3:2 G3:2 F3:2 C4:2 G3:2 D4:2 C3:8', { duty: 0.5, drums: 'k..k.hk..k.hk..k.hk..k.hk..k.hk..k.h', loud: 0.6, echo: [0.17, 0.2] }), // prettier-ignore
     /* getting stronger, one more time */

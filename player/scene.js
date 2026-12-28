@@ -445,7 +445,7 @@ export class Scene {
     });
   }
   /* A drawing of the pack's own that follows a path: path(t) gives { x, y, turn, flip, size, fade, o, cut: [left, right] }, x and y its middle. */
-  actor(id, ms, path, { onclick, ...o } = {}, scale = 1) {
+  actor(id, ms, path, { onclick, behind, ...o } = {}, scale = 1) {
     if (this.still) return this.wait(200);
     const pack = this.pet.pack,
       c = el('canvas', 'pxm-extra', this.world.layer),
@@ -458,6 +458,7 @@ export class Scene {
     this.parts.add(c);
     let hit = false,
       at = null;
+    if (behind) c.classList.add('pxm-back'); // it passes behind everybody
     if (onclick) {
       c.classList.add('pxm-press');
       c.onclick = () => {

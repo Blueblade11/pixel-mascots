@@ -50,6 +50,16 @@ const guitar = (k, at, d, n) => [
   /* two reeds that don't quite agree, and air for as long as the bellows last */
   accordion = (k, at, d, n) =>
     [0.994, 1.006].map(x => k.chip(at, d, k.note(n) * x, { duty: 0.5, env: HOLD, vib: d > 0.3 ? [7, 0.2] : [0, 0], g: 0.55 })),
+  /* a bow on a string: it takes a moment to speak, swells, and trembles as soon as there is time for it */
+  violin = (k, at, d, n) => {
+    const env = [[0, 0.25], [Math.min(0.35, 0.05 / d), 0.8], [0.6, 1], [0.9, 0.8], [1, 0]], // prettier-ignore
+      vib = d > 0.22 ? [5.6, 0.32] : [0, 0];
+    return [
+      k.chip(at, d, k.note(n), { w: k.throat(k.note(n), [[540, 260, 1], [1500, 500, 0.6], [2900, 700, 0.35]], 0.35), env, vib, g: 1 }), // prettier-ignore
+      k.chip(at, d, k.note(n) * 1.003, { w: k.table(t => 1 - 2 * t), env, vib, g: 0.22 }),
+      k.chip(at, 0.03, 5200, { w: 'noise', env: DOWN, g: 0.12 }),
+    ];
+  },
   tuba = (k, at, d, n) => [
     k.chip(at, d, k.note(n), { w: k.TRI, env: HOLD, g: 1.5 }),
     k.chip(at, d, k.note(n), { w: k.throat(k.note(n), [[260, 160, 1], [620, 260, 0.5]], 0.5), env: HOLD, g: 0.8 }), // prettier-ignore
@@ -91,6 +101,7 @@ const WITH = {
   marimba: { play: marimba, own: every([[0, 1, 0], [2, 1, 1], [3, 1, 2], [5, 1, 1], [6, 1, 0], [8, 1, 2], [10, 1, 1], [11, 1, 0], [13, 1, 1], [14, 1, 2]].map(([i, d, n]) => [i, d, n, 12])), up: 12, loud: 0.62 }, // prettier-ignore
   tuba: { play: tuba, own: every([[0, 3, -1], [3, 2, -1], [6, 2, -1, 12], [8, 3, -1, 7], [11, 2, -1], [14, 2, -1, 12]]), up: -24, loud: 0.75 }, // prettier-ignore
   accordion: { play: accordion, own: strum([0, 8], 4), up: 0, loud: 0.5 },
+  violin: { play: violin, own: every([[0, 7, 2, 12], [8, 3, 1, 12], [12, 4, 2, 12]]), up: 0, loud: 0.5 }, // prettier-ignore
   drums: { loud: 1 },
   microphone: { loud: 1.3 },
 };
@@ -104,6 +115,7 @@ export const PLAYS = {
   brick: 'drums',
   gus: 'microphone',
   nook: 'accordion',
+  dunk: 'violin',
 };
 export const INSTRUMENTS = Object.keys(WITH);
 /* `who` is everywhere one of our mascots, or an instrument */
@@ -116,7 +128,7 @@ const guest = sing => ({
   up: 0,
   loud: 0.6,
 });
-const LEADS = ['trumpet', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba'];
+const LEADS = ['trumpet', 'violin', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba'];
 
 /* who of these has the tune */
 export const leadOf = l => LEADS.map(i => l.find(who => played(who) === i)).find(Boolean) ?? l[0];
