@@ -1052,15 +1052,15 @@ ease(k));A[last.id].curl&&!A[id].curl&&k<.8&&curl(P,.8-k)}const d=render(P,opts)
 c.has(d[i])&&(d[i]=c.get(d[i]));return d.P=P,d.o=opts,d},THINGS=[{id:"mug",name:"Mug of lava",use:"drink"},{id:"scroll",name:"Scroll",use:"scribe",says:!0},{id:"marsh",name:"Marshm\
 allow",use:"marshmallow"},{id:"star",name:"Star",use:"toss"},{id:"gift",name:"Present",use:SCENES.gift,gives:"snack"},{id:"book",name:"Book",use:"read"},{id:"shroom",name:"Strange \
 mushroom",use:SCENES.shroom},{id:"pebble",name:"Sleeping pebble",gives:"friend"}],JOBS=["hammer","read","think"];PIXEL_MASCOTS.cobble={id:"cobble",name:"Salty",about:"A small bould\
-er with a big hat",basedOn:{what:"the mascot of Basalt",owner:"the Basalt project"},W:100,H:80,feet:{x:51,y:78},body:{w:34,h:44,over:10,lays:25},turn:"dir",heavy:1,quakes:{slam:23},
+er with a big hat",basedOn:{what:"the mascot of Basalt",owner:"the Basalt project"},W:100,H:80,feet:{x:51,y:78},body:{seat:5,w:34,h:44,over:10,lays:25},turn:"dir",heavy:1,quakes:{slam:23},
 anims:{...Object.fromEntries([...ANIMS,...Object.keys(SOLO)].map(k=>[k,{name:A[k].name,group:A[k].group,once:!!A[k].once}]))},draw:frame,total:(id,cycles=1)=>id==="star-alone"?48:total(
-id,cycles),intro:id=>A[id]?.item?14:0,outro:id=>A[id]?.item?14:0,fps:id=>A[id]?fpsOf(id):16,gaze:{speed:4.5,patience:16,turns:!1},peeks:0,states:{idle:["idle","idle","sway","stars"],
-quiet:["idle"],bedtime:["stone"],peek:["peek"],over:["over"],snowy:["snowman","lights","carols"],moment:["hatslip","relight","chip","yawn","firefly","twirl","sneeze","glow","cairn",
-"pushups","solo","slam","fishing","marshmallow","bubble"],thinking:["think","ponder","deep","guess"],writing:["work","scribe","turbo","juggle","gauge"],tool:["read","search","cast"],
-subagents:["conduct"],calling:["tapcall"],thanks:["cheer"],compacting:["quantize","charge","load"],waiting:["wave","ask","knock","tap-foot"],done:["fireworks","hattoss","dance"],failed:[
-"cold","dizzy","grumpy","overload"],asleep:["sleep","campfire"],tale:["tale"],waking:["wake","stretch"],tap:["hearts","bow"],tickle:["giggle","pop"],hungry:["rumble","crave","lowfi\
-re","plate","tempted"],full:["stuffed","hearts","crystals"],kick:["giggle"],growing:["charge","glow"],hello:["hello"],coin:["coin"],meet:["bow","hearts","wave","dance"],give:["give"],
-take:["take"],woozy:["dizzy"],drag:["drag"],shaken:["shaken"],air:["fall"],land:["land"],music:["guitar"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:[
+id,cycles),intro:id=>A[id]?.item?14:0,outro:id=>A[id]?.item?14:0,fps:id=>A[id]?fpsOf(id):16,gaze:{speed:4.5,patience:16},peeks:0,states:{idle:["idle","idle","sway","stars"],quiet:[
+"idle"],bedtime:["stone"],peek:["peek"],over:["over"],snowy:["snowman","lights","carols"],moment:["hatslip","relight","chip","yawn","firefly","twirl","sneeze","glow","cairn","pushu\
+ps","solo","slam","fishing","marshmallow","bubble"],thinking:["think","ponder","deep","guess"],writing:["work","scribe","turbo","juggle","gauge"],tool:["read","search","cast"],subagents:[
+"conduct"],calling:["tapcall"],thanks:["cheer"],compacting:["quantize","charge","load"],waiting:["wave","ask","knock","tap-foot"],done:["fireworks","hattoss","dance"],failed:["cold",
+"dizzy","grumpy","overload"],asleep:["sleep","campfire"],tale:["tale"],waking:["wake","stretch"],tap:["hearts","bow"],tickle:["giggle","pop"],hungry:["rumble","crave","lowfire","pl\
+ate","tempted"],full:["stuffed","hearts","crystals"],kick:["giggle"],growing:["charge","glow"],hello:["hello"],coin:["coin"],meet:["bow","hearts","wave","dance"],give:["give"],take:[
+"take"],woozy:["dizzy"],drag:["drag"],shaken:["shaken"],air:["fall"],land:["land"],music:["guitar"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:[
 "guitar-wait"],scared:["scared"],sing:["sing"],faint:["ko"],revive:["getup"],leap:["leap"],party:["cheer-all"],hero:["hero"],slip:["slip"],catch:["fish-show"],robbed:["fish-robbed"],
 stomp:["slam"]},glide:[32,50],moves:{walk:{id:"walk",speed:1.5},run:{id:"run",speed:3},carry:{id:"carry",speed:3},roll:{id:"roll",speed:A.roll.speed,level:2},broom:{id:"fly",speed:3,
 level:2},slide:{id:"slide",speed:A.slide.speed||3.5,wear:["santa","frost","woolly"],ice:!0},boulder:{id:"boulder",speed:4.4,hidden:!0},flee:{id:"flee",speed:3,hidden:!0}},copies:{"\

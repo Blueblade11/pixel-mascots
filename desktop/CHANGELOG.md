@@ -22,6 +22,7 @@
 - After a click on the taskbar it no longer lies over their feet.
 - Switched off, they take about a quarter less memory than before. The panel takes a moment longer to open then.
 - They stop dancing about a second after the music stops, where they used to go on for several, and they hear music that was already playing when the app started.
+- They follow your pointer with their head or their eyes only. When it was behind them, the whole mascot used to swap to the other side a moment later; now it stays the way it stands.
 - Walking and running they glide along. Before, they moved on with every new drawing only, a dozen or so times a second, and on a fast screen their edges looked blurred or doubled. Whoever runs, flies or falls now also gets every picture your screen can show.
 - When something happens, they no longer all run out of the way at once and stare. Everybody notices in their own time and looks first. Only who is in the way makes room. Gus comes as close as he can, Nook does the housework in between, Bruno has a scratch, Rollo's eyes are there at once and the rest of him isn't so sure. Some exchange a look, some have seen enough and go on with their day.
 - Softer moves: they get going and slow down when they walk, with their legs in time, and turning round takes a moment.

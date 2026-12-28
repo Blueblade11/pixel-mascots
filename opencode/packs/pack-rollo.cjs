@@ -946,34 +946,34 @@ min(b-1,f-end)},frame=(id,f,o={})=>{let from=o.from;return tinted(COLOURS[o.colo
 party","santa","straw","prop","top","crown","bunny","toadstool","wreath","witch"],neck:["bow","scarf","bandana","medal","lei"],hand:["stars","hearts"],full:["bee","ninja","spider",
 "cupid","ladybird","summer","bones","fireworks","hatched","autumn","reindeer","postie"]},TINT_OF=R.little.tints,STATES={resting:"idle-calm",walking:"walk",jumping:"jump",done:"hold",
 happy:"done-cheer",working:["work-laptop","search-glass","work-pencil","think-slots","search-book"]},stateOf=(i,state)=>{let s=STATES[state]||state;return Array.isArray(s)?s[i%s.length]:
-s};Object.assign(R,{about:"The Wildcard Pipeline chameleon",body:{w:40,h:32,over:6,lays:23},turn:"flip",faces:-1,draw:frame,total:(id,n=1)=>OWN.intro(id)+OWN.outro(id)+OWN.loop(id)*
-n,gaze:{eyes:!0},peeks:.08,states:{idle:["idle-calm","idle-sway","idle-front"],quiet:["quiet"],peek:["look"],over:["peek"],goodbye:["off-hide"],snowy:["hat-on"],moment:["long-coffe\
-e","play-ball","look","snack","yawn","sneeze","tailchase","gum","dice","art","long-music"],thinking:["think-slots","think-colours","think-eyes"],writing:["work-pencil","work-laptop",
-"work-catch"],tool:["build-hammer","build-blocks","search-glass","search-book"],subagents:["long-music","search-book"],calling:["wait-wave"],thanks:["done-cheer"],compacting:["tidy\
--sweep","tidy-eat"],waiting:["wait-sign","wait-hop","wait-wave"],done:["done-party","done-flip","done-cheer","done-card"],failed:["stuck-dizzy","stuck-dizzy","stuck-faint","stuck-f\
-aint","egg-worry","egg-worry","stuck-shrug"],asleep:["sleep-cap","sleep-flat"],waking:["wake-stretch","wake-jump"],tap:["tap-hearts","tap-nuzzle","tap-blep"],tickle:["tickle-giggle",
-"tickle-roll"],hungry:["hungry","hungry-shows","hungry-bowl","hungry-lolly"],full:["full"],kick:["wake-jump"],growing:["grow"],hello:["hello"],meet:["wait-wave","tap-hearts","done-\
-cheer"],coin:["coin"],give:["give"],take:["take"],shaken:["shaken"],woozy:["woozy"],drag:["drag-paddle"],air:["jump"],land:["landing"],music:["marimba"],listen:["tunes"],nod:["nod"],
-mind:["mind"],types:["types"],well:["well"],ready:["marimba-wait"],scared:["egg-worry"],sing:["sing"],faint:["faint"],revive:["revive"],flat:["flattened"],party:["party"],edge:["ed\
-ge"],leap:["leap"],hero:["hero"],slip:["slip"],hide:["hide"],catch:["fish-show"],robbed:["fish-robbed"]},hang:{feet:{x:34,y:6},up:"ball",walk:{id:"hang-walk",speed:1.75,rate:2},states:{
-idle:["hang","hang-front","hang-dangle"],quiet:["hang"],moment:["hang-read","hang-music","hang-gum","hang-snack","hang-yawn","hang-sneeze","hang-wave"],tap:["hang-tap"],tickle:["ha\
-ng-tap"],waking:["hang-tap"],asleep:["hang-sleep"],thinking:["hang-dangle"],tool:["hang-read"],waiting:["hang-wave"]}},fishes:{first:["fishing","fish-catch"],item:"fish",at:28},wakes:{
-"sleep-cap":"cap-off"},chains:{"sleep-cap":["cap-off"],fishing:["fish-catch","fish-boot","fish-huff"],"fish-catch":["fish-show"],"fish-show":["fish-robbed"]},glide:[23,29],moves:{walk:{
-id:"walk",speed:1.75,rate:2},carry:{id:"carry",speed:1.75,rate:2},sneak:{id:"sneak",speed:.875},leave:{id:"off-bindle",speed:1.75,rate:2,hidden:!0},flee:{id:"egg-run",speed:1.75,rate:2.7,
-hidden:!0},slide:{id:"slide",speed:3,wear:["beanie","santa","scarf"],ice:!0}},foods:[{id:"apple",name:"Apple",eat:"eat"},{id:"cookie",name:"Cookie",eat:"eat-cookie"},{id:"berry",name:"\
-Strawberry",eat:"eat-berry"},{id:"chilli",name:"Chilli",eat:"eat",after:"chilli",rarity:"common"}],things:[{id:"mug",name:"Mug of coffee",use:"sip"},{id:"paint",name:"Pot of paint",
-use:SCENES.paint,quick:!0},{id:"radio",name:"Radio",use:SCENES.radio,quick:!0},{id:"dice",name:"Dice",use:SCENES.dice},{id:"card",name:"Wildcard",use:SCENES.card},{id:"gift",name:"\
-Present",use:"done-party",gives:"snack"},{id:"globe",name:"Snow globe",use:SCENES.globe},{id:"star",name:"Star",use:SCENES.star},{id:"balloon",name:"Balloon",use:SCENES.balloon},{id:"\
-shroom",name:"Mushroom",use:SCENES.shroom},{id:"leaf",name:"Leaf",use:SCENES.leaf}],coinAt:30,thing:id=>R.item(id,0),costume:"spider",wear:[{id:"plain",name:"Just scales"},{id:"bea\
-nie",name:"Woolly hat",rarity:"common",season:"winter",auto:!1},{id:"bow",name:"Bow tie",rarity:"common"},{id:"party",name:"Party hat",rarity:"common"},{id:"santa",name:"Santa hat",
-rarity:"uncommon",season:"christmas"},{id:"scarf",name:"Striped scarf",rarity:"common",season:"winter"},{id:"bandana",name:"Bandana",rarity:"uncommon"},{id:"straw",name:"Straw hat",
-rarity:"uncommon"},{id:"bee",name:"Bumblebee",rarity:"epic",level:4},{id:"prop",name:"Propeller cap",rarity:"rare"},{id:"medal",name:"Gold medal",rarity:"rare"},{id:"top",name:"Top\
- hat",rarity:"common"},{id:"ninja",name:"Ninja",rarity:"epic",level:6},{id:"crown",name:"Crown",rarity:"rare"},{id:"spider",name:"Spider suit",rarity:"legendary"},{id:"stars",name:"\
-Star glasses",rarity:"uncommon",season:"newyear"},{id:"cupid",name:"Cupid",rarity:"epic",season:"valentine"},{id:"ladybird",name:"Ladybird",rarity:"epic",season:"spring"},{id:"bunn\
-y",name:"Bunny ears",rarity:"uncommon",season:"easter"},{id:"summer",name:"On holiday",rarity:"epic",season:"summer"},{id:"toadstool",name:"Toadstool",rarity:"rare",season:"autumn"},
-{id:"bones",name:"Bare bones",rarity:"legendary",season:"halloween"},{id:"fireworks",name:"Fireworks",rarity:"epic",season:"newyear"},{id:"hearts",name:"Heart glasses",rarity:"unco\
-mmon",season:"valentine"},{id:"wreath",name:"Flower wreath",rarity:"uncommon",season:"spring"},{id:"hatched",name:"Freshly hatched",rarity:"epic",season:"easter"},{id:"lei",name:"F\
-lower necklace",rarity:"common",season:"summer"},{id:"autumn",name:"Autumn leaves",rarity:"epic",season:"autumn"},{id:"witch",name:"Witch hat",rarity:"rare",season:"halloween"},{id:"\
+s};Object.assign(R,{about:"The Wildcard Pipeline chameleon",body:{seat:9,w:40,h:32,over:6,lays:23},turn:"flip",faces:-1,draw:frame,total:(id,n=1)=>OWN.intro(id)+OWN.outro(id)+OWN.loop(
+id)*n,gaze:{eyes:!0},peeks:.08,states:{idle:["idle-calm","idle-sway","idle-front"],quiet:["quiet"],peek:["look"],over:["peek"],goodbye:["off-hide"],snowy:["hat-on"],moment:["long-c\
+offee","play-ball","look","snack","yawn","sneeze","tailchase","gum","dice","art","long-music"],thinking:["think-slots","think-colours","think-eyes"],writing:["work-pencil","work-la\
+ptop","work-catch"],tool:["build-hammer","build-blocks","search-glass","search-book"],subagents:["long-music","search-book"],calling:["wait-wave"],thanks:["done-cheer"],compacting:[
+"tidy-sweep","tidy-eat"],waiting:["wait-sign","wait-hop","wait-wave"],done:["done-party","done-flip","done-cheer","done-card"],failed:["stuck-dizzy","stuck-dizzy","stuck-faint","st\
+uck-faint","egg-worry","egg-worry","stuck-shrug"],asleep:["sleep-cap","sleep-flat"],waking:["wake-stretch","wake-jump"],tap:["tap-hearts","tap-nuzzle","tap-blep"],tickle:["tickle-g\
+iggle","tickle-roll"],hungry:["hungry","hungry-shows","hungry-bowl","hungry-lolly"],full:["full"],kick:["wake-jump"],growing:["grow"],hello:["hello"],meet:["wait-wave","tap-hearts",
+"done-cheer"],coin:["coin"],give:["give"],take:["take"],shaken:["shaken"],woozy:["woozy"],drag:["drag-paddle"],air:["jump"],land:["landing"],music:["marimba"],listen:["tunes"],nod:[
+"nod"],mind:["mind"],types:["types"],well:["well"],ready:["marimba-wait"],scared:["egg-worry"],sing:["sing"],faint:["faint"],revive:["revive"],flat:["flattened"],party:["party"],edge:[
+"edge"],leap:["leap"],hero:["hero"],slip:["slip"],hide:["hide"],catch:["fish-show"],robbed:["fish-robbed"]},hang:{feet:{x:34,y:6},up:"ball",walk:{id:"hang-walk",speed:1.75,rate:2},
+states:{idle:["hang","hang-front","hang-dangle"],quiet:["hang"],moment:["hang-read","hang-music","hang-gum","hang-snack","hang-yawn","hang-sneeze","hang-wave"],tap:["hang-tap"],tickle:[
+"hang-tap"],waking:["hang-tap"],asleep:["hang-sleep"],thinking:["hang-dangle"],tool:["hang-read"],waiting:["hang-wave"]}},fishes:{first:["fishing","fish-catch"],item:"fish",at:28},
+wakes:{"sleep-cap":"cap-off"},chains:{"sleep-cap":["cap-off"],fishing:["fish-catch","fish-boot","fish-huff"],"fish-catch":["fish-show"],"fish-show":["fish-robbed"]},glide:[23,29],moves:{
+walk:{id:"walk",speed:1.75,rate:2},carry:{id:"carry",speed:1.75,rate:2},sneak:{id:"sneak",speed:.875},leave:{id:"off-bindle",speed:1.75,rate:2,hidden:!0},flee:{id:"egg-run",speed:1.75,
+rate:2.7,hidden:!0},slide:{id:"slide",speed:3,wear:["beanie","santa","scarf"],ice:!0}},foods:[{id:"apple",name:"Apple",eat:"eat"},{id:"cookie",name:"Cookie",eat:"eat-cookie"},{id:"\
+berry",name:"Strawberry",eat:"eat-berry"},{id:"chilli",name:"Chilli",eat:"eat",after:"chilli",rarity:"common"}],things:[{id:"mug",name:"Mug of coffee",use:"sip"},{id:"paint",name:"\
+Pot of paint",use:SCENES.paint,quick:!0},{id:"radio",name:"Radio",use:SCENES.radio,quick:!0},{id:"dice",name:"Dice",use:SCENES.dice},{id:"card",name:"Wildcard",use:SCENES.card},{id:"\
+gift",name:"Present",use:"done-party",gives:"snack"},{id:"globe",name:"Snow globe",use:SCENES.globe},{id:"star",name:"Star",use:SCENES.star},{id:"balloon",name:"Balloon",use:SCENES.
+balloon},{id:"shroom",name:"Mushroom",use:SCENES.shroom},{id:"leaf",name:"Leaf",use:SCENES.leaf}],coinAt:30,thing:id=>R.item(id,0),costume:"spider",wear:[{id:"plain",name:"Just sca\
+les"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter",auto:!1},{id:"bow",name:"Bow tie",rarity:"common"},{id:"party",name:"Party hat",rarity:"common"},{id:"santa",name:"\
+Santa hat",rarity:"uncommon",season:"christmas"},{id:"scarf",name:"Striped scarf",rarity:"common",season:"winter"},{id:"bandana",name:"Bandana",rarity:"uncommon"},{id:"straw",name:"\
+Straw hat",rarity:"uncommon"},{id:"bee",name:"Bumblebee",rarity:"epic",level:4},{id:"prop",name:"Propeller cap",rarity:"rare"},{id:"medal",name:"Gold medal",rarity:"rare"},{id:"top",
+name:"Top hat",rarity:"common"},{id:"ninja",name:"Ninja",rarity:"epic",level:6},{id:"crown",name:"Crown",rarity:"rare"},{id:"spider",name:"Spider suit",rarity:"legendary"},{id:"sta\
+rs",name:"Star glasses",rarity:"uncommon",season:"newyear"},{id:"cupid",name:"Cupid",rarity:"epic",season:"valentine"},{id:"ladybird",name:"Ladybird",rarity:"epic",season:"spring"},
+{id:"bunny",name:"Bunny ears",rarity:"uncommon",season:"easter"},{id:"summer",name:"On holiday",rarity:"epic",season:"summer"},{id:"toadstool",name:"Toadstool",rarity:"rare",season:"\
+autumn"},{id:"bones",name:"Bare bones",rarity:"legendary",season:"halloween"},{id:"fireworks",name:"Fireworks",rarity:"epic",season:"newyear"},{id:"hearts",name:"Heart glasses",rarity:"\
+uncommon",season:"valentine"},{id:"wreath",name:"Flower wreath",rarity:"uncommon",season:"spring"},{id:"hatched",name:"Freshly hatched",rarity:"epic",season:"easter"},{id:"lei",name:"\
+Flower necklace",rarity:"common",season:"summer"},{id:"autumn",name:"Autumn leaves",rarity:"epic",season:"autumn"},{id:"witch",name:"Witch hat",rarity:"rare",season:"halloween"},{id:"\
 reindeer",name:"Reindeer",rarity:"legendary",season:"christmas"},{id:"postie",name:"Star postie",rarity:"legendary",reward:"shared"}],hands:{items:R.ITEMS,rect:R.rect,at:[0,0],hook:[
 8,-1]},gloved:[16.5,13.5],mouth:[15,12],tongue:{open:"egg-lick",at:[15,12],colour:"#ff6f91"},pranks:{tongue:3},swim:{id:"drag-paddle",deep:7},watches:{notice:["look","!"],warn:["wa\
 it-hop"],ouch:["hide"],blame:["stuck-shrug","Again?"],gotcha:["wait-sign"],laugh:["tickle-giggle"]},onlooker:{wakes:.4,nosy:.6,shy:.7,own:["long-coffee","dice","snack"]},crowd:{ghost:"\
