@@ -29,7 +29,7 @@ It needs OpenCode 2.6 or newer. The [guide](https://github.com/DumiFlex/pixel-ma
 - Behind each of them in the panel is a place of its own. **Outfits › Backgrounds** has their rooms, a meadow and trips too; a trip costs coins once, and then all of them can go.
 - What you want to watch, like feeding or a trick, closes the panel when it lies over them. Trying on clothes and settings leave it open.
 - Click them, stroke them, pick them up and put them down somewhere else.
-- In the terminal's panel, the arrows or Tab go from button to button, Enter presses, and 1 to 5 change the page.
+- In the terminal's panel, the arrows or Tab go from button to button, Enter presses, and 1 to 6 change the page.
 - In the app they can make sounds. Settings › Sound has the volume; all the way down is off.
 - Are they in the way? Settings › Sound has a quiet mode: sit still, only peek or hide.
 
@@ -38,6 +38,7 @@ It needs OpenCode 2.6 or newer. The [guide](https://github.com/DumiFlex/pixel-ma
 - In a session they walk on the message box and beside it, and Rollo hangs under the title. Settings › Places turns places off. On other pages they have the message box or the bottom of the window. OpenCode doesn't tell a plugin where messages or the sidebar are, so they can't stand on those.
 - Drop Rollo on or just below the title, and he hangs there. The others walk about on their own; Settings › Places says how much.
 - With the side panel open they walk on into it, up to the right edge of the window.
+- They keep a book of moments: the button with the open book, over the picture in the panel, or "Book of moments" in the command palette. Now and then one of them takes a picture of something special, and a red number says how many are new. **Save** puts one into your `Downloads` folder, and **Keep this moment** under **Care** takes one of the last ten seconds. The terminal has an album of its own, a page in the panel with one picture after the other.
 - They come and go at the edge of the page: off the message box they jump, or fly. While the window is put away they hardly use the processor.
 - They stay awake while you write, send or change pages, and for 20 minutes while the app is in front. After that they fall asleep, and wake up when you are back.
 

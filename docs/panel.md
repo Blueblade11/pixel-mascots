@@ -14,7 +14,7 @@ A switch is for on and off, a slider for how much. A button that changes its wor
 
 ## The pages
 
-**Care** (snacks, with this one, the small games, all together: _Games_, _Cosy_, _Pranks_; the book of moments: _Open the book_, _Keep this moment_; _Windows: Show me_), _Windows: **Time**_ (the focus timer and the reminders; the other places are only open while you use them), **Outfits** (_Head_, _Neck_, _Hand_, _Costumes_, _Colours_, _Backgrounds_), **Finds** (_Secrets_, _Achievements_), **Settings** (the six below), **About** (last). What is in brackets and slanted is a small tab.
+**Care** (snacks, with this one, the small games, all together: _Games_, _Cosy_, _Pranks_; the book of moments: _Open the book_, _Keep this moment_; in a terminal it is a page of its own, **Album**, after Finds, with one picture after the other; _Windows: Show me_), _Windows: **Time**_ (the focus timer and the reminders; the other places are only open while you use them), **Outfits** (_Head_, _Neck_, _Hand_, _Costumes_, _Colours_, _Backgrounds_), **Finds** (_Secrets_, _Achievements_), **Settings** (the six below), **About** (last). What is in brackets and slanted is a small tab.
 
 ## About
 
@@ -24,7 +24,7 @@ A letter from all of them, on paper that is as light in the dark as in the light
 
 Whoever is shown stands in front of their background ([player/backgrounds](../player/backgrounds/index.js)), one drawn pixel of it as large as one of the mascot, never stretched: where there is less room, less of it is seen. It moves in DeepSeek Harness, in ComfyUI and on Windows; OpenCode, Pi and Claude show it still. A trip that isn't paid for is tried on like an outfit.
 
-At the top right, from left to right: the coins, _Open the book_ (only where the panel is a page in a sidebar, in DeepSeek Harness, ComfyUI and Claude, because there it has no upper edge for the book to look out from; the red number is on it), _quiet for now_ (a sun while they are up, a moon while it is quiet), _clicks go through them_ (the pointer), the sound, close. These are the switches you want at hand on every page, so _clicks go through them_ is only here and not in the settings.
+At the top right, from left to right: the coins, _Open the book_ (only where the panel has no upper edge for the book to look out from, in DeepSeek Harness, ComfyUI, Claude and OpenCode's app; the red number is on it), _quiet for now_ (a sun while they are up, a moon while it is quiet), _clicks go through them_ (the pointer), the sound, close. These are the switches you want at hand on every page, so _clicks go through them_ is only here and not in the settings.
 
 ## A new version
 

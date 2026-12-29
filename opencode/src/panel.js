@@ -1,13 +1,14 @@
 /* The panel in the desktop app: a card at the right of the window, with a stage and the mascot on it, and under it care,
    outfits, finds and settings. It is the "Stage" look of the DSH plugin (plugin/src), out of what OpenCode draws.
 
-   createPanel({ ui, shelf, ask, onChange, quick, menu, update, notes, open })
-     open, toggle(tab, pet), render({ dark, window })
+   createPanel({ ui, shelf, ask, onChange, quick, menu, update, notes, open, fields, soon })
+     open, toggle(tab, pet), book(), render({ dark, window })
      quick({ dark })                  a few buttons, for the menu in the title bar
      button({ dark })                 what opens that menu
      actor(), wants(), hear(answer)   what goes over to the server with a beat, and what came back (wire.js) */
 import { LINKS, TIPS, partsOf, sizeOf } from '../../plugin/src/tips.js';
 import { say as t } from '../../plugin/src/words.js';
+import { createAlbum } from './album.js';
 import { AT_ONCE, nameOf } from './shelf.js';
 
 const AWAY = 'Nobody is out, and nothing runs. /mascots brings you back here.';
@@ -46,9 +47,10 @@ const PLACES = [
   ['beside', 'Beside the message box'],
   ['ceiling', 'Under the title'],
 ];
-export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, update, notes, open: visit }) {
+export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, update, notes, open: visit, fields, soon }) {
   let pulled = null; // a slider that is held, and until its answer is back
   let across = 440; // how wide it is, in px
+  let high = 600; // and how high
   let open = false,
     sliding = null, // the volume, from when it is being dragged until it has come back from the server
     dragged = false,
@@ -59,6 +61,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
     none = new Set(), // pictures there are none of
     sizes = new Map(), // and how large the others are
     broad = 1200; // and the window
+  const album = createAlbum({ shelf, ask, onChange, fields, soon }); // the book of moments, instead of all the rest while it is open
   const missing = new Set(); // pictures that were wanted and aren't here yet
   /* what is open and picked */
   const see = {
@@ -77,13 +80,19 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
     Object.assign(see, change);
     onChange();
   };
+  const shut = () => {
+    open = false;
+    album.leave();
+    onChange();
+  };
+  const toBook = what => album.show(what, across - 2 * PAD, high - 2 * PAD);
   const act = (what, opts) => look({ cue: [(see.cue?.[0] || 0) + 1, what, opts || {}] });
 
   /* Something they act out. Where the panel lies over most of them it goes away, so there is something to see; else the one on
      its stage does it too */
   const show = (play, ...a) => {
     ask(...a);
-    if (broad - across < ROOM) open = false;
+    if (broad - across < ROOM) shut();
     else if (play) return act(...play);
     onChange();
   };
@@ -342,6 +351,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
     sound: ['...#...', '..##..#', '####.#.', '####.#.', '####.#.', '..##..#', '...#...'],
     mute: ['...#....', '..##....', '####.#.#', '####..#.', '####.#.#', '..##....', '...#....'], // crossed out
     sun: ['...#...', '.#...#.', '..###..', '#.###.#', '..###..', '.#...#.', '...#...'],
+    book: ['.##.##.', '#..#..#', '#..#..#', '#..#..#', '#..#..#', '###.###', '...#...'],
     moon: ['..###..', '.##....', '##.....', '##.....', '##....#', '.#####.', '..###..'],
   };
   const dots = (lines, fill, at = 0) =>
@@ -367,6 +377,23 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
         onPress: run,
       },
       dots(ICON[name], lit ? INK : '#ffffff', 9),
+    );
+
+  /* so many new ones */
+  const count = n =>
+    ui.box(
+      {
+        key: 'count',
+        pin: { right: -4, top: -4 },
+        minW: 16,
+        h: 16,
+        px: 4,
+        radius: 8,
+        fill: '#d9333f',
+        align: 'center',
+        justify: 'center',
+      },
+      [ui.text(n > 9 ? '9+' : String(n), { size: 11, lineHeight: 16, color: '#ffffff', weight: 'semibold', noWrap: true })],
     );
 
   /* ---- the stage ---- */
@@ -437,6 +464,17 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
               coin(),
               pixels(menu.coins, 1.5, '#ffffff'),
             ]),
+          menu?.book &&
+            p &&
+            ui.box({ key: 'book', w: 32, h: 32 }, [
+              icon(
+                'open',
+                'book',
+                menu.book.news ? `${t('book_open')}, ${menu.book.news} ${t('book_new')}` : t('book_open'),
+                () => toBook('open'),
+              ),
+              ...(menu.book.news ? [count(menu.book.news)] : []),
+            ]),
           menu &&
             p &&
             icon(
@@ -454,7 +492,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
               menu.settings.sound ? 'Turn sounds off' : 'Turn sounds on',
               () => ask('set', { sound: !menu.settings.sound }),
             ),
-          icon('close', 'close', 'Close', () => ((open = false), look({}))),
+          icon('close', 'close', 'Close', shut),
         ].filter(Boolean),
       ),
     );
@@ -499,7 +537,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
         : []),
     ]);
   /* there is a newer version. On every page until you close it, and then still under About */
-  const toUpdate = () => ((open = false), look({}), update()),
+  const toUpdate = () => (shut(), update()),
     link = (key, text, run) =>
       ui.box({ key, role: 'link', label: text, cursor: 'pointer', shrink: false, onPress: run }, [
         say(text, { color: 'accent', noWrap: true }),
@@ -647,6 +685,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
             press('fetch', 'Bring me something', () => show(null, 'fetch', p.id)),
             press('trick', 'Show a trick', () => show(['moment'], 'trick', p.id)),
             ...p.acts.map(([id, name, play]) => press(`act-${id}`, name, () => show([play], 'act', p.id, id))),
+            menu.book && press('keep', t('keepNow'), () => toBook('keep')),
             /* last, so nothing moves when it says something else */
             press('ball', t(menu.ball ? 'ballAway' : 'playBall'), () => show(menu.ball ? null : ['kick'], 'ball', p.id)),
           ],
@@ -1057,6 +1096,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
         tick('bubbles', t('bubbles')),
         tick('eyes', t('eyes')),
         tick('company', t('company')),
+        menu.book && tick('photos', t('photos'), t('photosHelp')),
         slide('helpers', t('helpers')),
       ],
       sound: () => [loudness(), choice('quiet', t('quiet'))],
@@ -1239,10 +1279,17 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
     },
     toggle(tab, pet) {
       open = tab ? true : !open;
+      album.leave();
       if (open) tray.close();
       see.trying = null;
       if (tab) Object.assign(see, { tab: TABS.includes(tab) ? tab : 'care', pet: pet || see.pet, page: 0 });
       onChange();
+    },
+    /* straight to the book of moments, where there is one */
+    book() {
+      if (album.open) return;
+      this.toggle('care');
+      if (menu?.book) toBook('open');
     },
     /* the one on the stage */
     actor() {
@@ -1253,6 +1300,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
         trying && see.trying.type === 'wear' ? trying.worn : x.looks[0],
         trying && see.trying.type === 'colours' ? trying.id : x.looks[1],
       ];
+      if (album.open) return { pet: x.id, quick: true }; // nobody sees the stage
       return { pet: x.id, wear: wear[0], colour: wear[1], ...(see.cue ? { cue: see.cue } : {}) };
     },
     wants() {
@@ -1260,7 +1308,11 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
       return [...missing].slice(0, 40);
     },
     hear(x) {
-      if (x.fresh) none.clear();
+      if (x.fresh) {
+        none.clear();
+        album.lost();
+      }
+      if ('page' in x) album.hear(x.page);
       if (x.menu) menu = x.menu;
       if (x.about) runs = x.about;
       if (x.menu && !dragged) sliding = null;
@@ -1330,7 +1382,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
       dark = at.dark;
       ready();
       /* A paw that is always the same: with the tabs in the sidebar the app draws its title bar once and then keeps it */
-      return press('mascot-button', 'Look after the mascots', () => (open && ((open = false), onChange()), tray.toggle()), {
+      return press('mascot-button', 'Look after the mascots', () => (open && shut(), tray.toggle()), {
         w: 32,
         h: 28,
         px: 0,
@@ -1343,6 +1395,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
       dark = at.dark;
       broad = at.window.w;
       across = Math.max(340, Math.min(440, Math.round(at.window.w * 0.017) * 20)); // about a third of the window, in steps of 20
+      high = Math.min(album.open ? 860 : 760, at.window.h - 64); // a picture of the book gets half as large again there
       p = menu ? menu.pets.find(x => x.id === see.pet) || menu.pets[0] || null : null;
       ready();
       const off = menu && !menu.settings.on,
@@ -1356,10 +1409,11 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
               : [];
       const card = ui.col(
         {
+          key: album.open ? 'moments' : 'card',
           role: 'dialog',
-          label: 'Pixel mascots',
+          label: album.open ? t('book') : 'Pixel mascots',
           w: across,
-          h: Math.min(760, at.window.h - 64),
+          h: high,
           fill: 'bg-base',
           border: 'border-base',
           radius: 6,
@@ -1368,38 +1422,45 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
           onPress: () => {},
           cursor: 'default',
         },
-        [
-          stage(),
-          ...(p && menu.newer && !menu.newer.hid ? [fresh()] : []),
-          ...(p ? [who()] : []),
-          ...(p && !off ? [tabs()] : []),
-          ...(p?.foods && !off && see.tab === 'settings' ? [group()] : []),
-          ui.col(
-            {
-              key: `body ${see.tab} ${see.tab === 'settings' && see.group} ${see.pet}`,
-              grow: 1,
-              minH: 0,
-              w: 'full',
-              scrollY: true,
-            },
-            [
+        album.open
+          ? [album.render({ ui, press, dim, w: across - 2 * PAD, h: high - 2 * PAD })]
+          : [
+              stage(),
+              ...(p && menu.newer && !menu.newer.hid ? [fresh()] : []),
+              ...(p ? [who()] : []),
+              ...(p && !off ? [tabs()] : []),
+              ...(p?.foods && !off && see.tab === 'settings' ? [group()] : []),
               ui.col(
                 {
-                  pad: PAD,
-                  gap: see.tab === 'settings' ? 14 : 20,
-                  ...(see.tab === 'care' || !p ? {} : { pt: see.tab === 'settings' ? 12 : 6 }),
+                  key: `body ${see.tab} ${see.tab === 'settings' && see.group} ${see.pet}`,
+                  grow: 1,
+                  minH: 0,
                   w: 'full',
-                  shrink: false,
+                  scrollY: true,
                 },
-                body.filter(Boolean),
+                [
+                  ui.col(
+                    {
+                      pad: PAD,
+                      gap: see.tab === 'settings' ? 14 : 20,
+                      ...(see.tab === 'care' || !p ? {} : { pt: see.tab === 'settings' ? 12 : 6 }),
+                      w: 'full',
+                      shrink: false,
+                    },
+                    body.filter(Boolean),
+                  ),
+                ],
               ),
+              ...(trying ? [offer(trying)] : []),
             ],
-          ),
-          ...(trying ? [offer(trying)] : []),
-        ],
       );
       return ui.frame(
-        { key: 'mascot panel', pin: { right: 12, top: 52 }, keys: ['Escape'], onKey: () => ((open = false), look({})) },
+        {
+          key: 'mascot panel',
+          pin: { right: 12, top: 52 },
+          keys: ['Escape'],
+          onKey: () => (album.open ? album.leave() : shut()),
+        },
         [card],
       );
     },

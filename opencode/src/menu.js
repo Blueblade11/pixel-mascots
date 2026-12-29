@@ -152,6 +152,7 @@ export function menuOf(s, pet) {
         'helpers',
         'places',
         'updates',
+        'photos',
       ].map(k => [k, settings[k]]),
     ),
     choices: CHOICES,

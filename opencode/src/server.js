@@ -1,6 +1,7 @@
 /* The server's part of the plugin. The mascots of the desktop app live here (wire.js says why); each of its windows has its
    own. The terminal has them in its own process and needs none of this. */
 import { readFileSync, statSync } from 'node:fs';
+import { folder } from './folder.js';
 import { player } from './load.js';
 
 const LEFT = 60000; // a window that said nothing for this long is gone
@@ -25,7 +26,9 @@ const here = f => new URL(f, import.meta.url),
       ? ''
       : `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}, ${two(d.getHours())}:${two(d.getMinutes())}`;
   };
-let version = '';
+let version = '',
+  book = null; // where the book of moments is kept. Only once this runs in OpenCode
+
 try {
   ({ version } = JSON.parse(readFileSync(here('./package.json'), 'utf8')));
 } catch {
@@ -43,7 +46,7 @@ export function beat({ window, kept, ...x }) {
   if (!p) {
     /* the app has to say first what it kept: the server may have been started anew */
     if (!kept) return { lost: true };
-    plays.set(window, (p = { play: player().createPlay({ kept }) }));
+    plays.set(window, (p = { play: player().createPlay({ kept, book }) }));
   }
   p.at = t;
   const out = p.play.beat(x);
@@ -57,6 +60,7 @@ const any = { type: 'object' };
 export default {
   id: 'pixel-mascots',
   async setup(ctx) {
+    book = { dir: folder() };
     await ctx.rpc?.register(
       { id: 'pixel-mascots', methods: { beat: { input: any, output: any }, leave: { input: any, output: any } }, events: {} },
       {
