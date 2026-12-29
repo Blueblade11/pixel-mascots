@@ -523,9 +523,10 @@ export function createMascots({
       remote = r;
     },
     get addons() {
-      return addons.list;
+      return addons.list.filter(x => !x.d.made);
     },
     extend: d => addons.extend(d),
+    dress: c => addons.dress(c),
     /* another plugin came or went */
     retune() {
       wish = cleanSettings(wish, rules);

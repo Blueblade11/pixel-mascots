@@ -1,13 +1,19 @@
-/* Where the mascots people add are kept, and how they get back into the store.
+/* Where the mascots and clothes people add are kept, and how they get back into the store.
 
    createShelf({ store, name, url, taken })
      name   of the database in this browser
      url    where the host keeps files (see plugin/files.js); left out, or not there: this browser keeps them
-   gives { start, stop, look, keep, remove, save, list }. `store.shelf` is that object, so the panel finds it. */
+   gives { start, look, keep, remove, drop, clothes, ... }. `store.shelf` is that object, so the panel finds it.
+
+   Clothes are kept as `clothes_<id>.mascot`: no mascot can have that name. In here they go by `clothes:<id>`. */
 import { open } from './open.js';
 
 const HEAD = { 'x-pixel-mascots': '1' },
-  fileOf = id => `${/^(con|prn|aux|nul|com\d|lpt\d)$/.test(id) ? '_' : ''}${id}.mascot`,
+  fileOf = id =>
+    id.startsWith('clothes:')
+      ? `${id.replace(':', '_')}.mascot`
+      : `${/^(con|prn|aux|nul|com\d|lpt\d)$/.test(id) ? '_' : ''}${id}.mascot`,
+  keyOf = r => (r.pack ? r.pack.id : `clothes:${r.clothes.id}`),
   same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /* the browser's own drawer */
@@ -62,7 +68,20 @@ export function createShelf({ store, name, url }) {
     host = url && folder(url),
     built = store.packs.filter(p => !p.custom).map(p => p.id),
     /* id: { file, bytes, where } */
-    here = new Map();
+    here = new Map(),
+    /* the clothes that hang in the wardrobe: `clothes:id` → { clothes, remove } */
+    worn = new Map();
+  /* the same ones again take the place of what was there, and stay on whoever wears them */
+  const hang = (key, clothes) => {
+    worn.get(key)?.remove();
+    worn.set(key, { clothes, remove: store.dress(clothes).remove });
+  };
+  const off = key => {
+    if (!key.startsWith('clothes:')) return store.remove(key);
+    worn.get(key)?.remove();
+    worn.delete(key);
+    return store.tell();
+  };
   let place = own,
     talk = null,
     over = false,
@@ -77,7 +96,11 @@ export function createShelf({ store, name, url }) {
       return place === host;
     },
     bytes: id => here.get(id)?.bytes,
-    /* only looks at what was dropped: { pack, file, problems, from, old } */
+    /* the clothes people made that are here: [{ key, clothes }] */
+    get clothes() {
+      return [...worn].map(([key, { clothes }]) => ({ key, clothes }));
+    },
+    /* only looks at what was dropped: { pack or clothes, file, problems, from, old } */
     async look(files) {
       const l = await Promise.all(
         [...files].slice(0, 60).map(async f => ({
@@ -86,17 +109,18 @@ export function createShelf({ store, name, url }) {
         })),
       );
       const r = await open(l, { taken: built, known: known() });
-      return { ...r, old: r.pack ? store.pack(r.pack.id) || null : null };
+      return { ...r, old: r.pack ? store.pack(r.pack.id) || null : (r.clothes && worn.get(keyOf(r))?.clothes) || null };
     },
     /* what look() gave moves in, and stays. Throws when it can't be kept */
     keep: r =>
       turn(async () => {
-        const id = r.pack.id,
+        const id = keyOf(r),
           before = here.get(id),
           file = before?.file || fileOf(id);
         await place.put(file, r.file);
         here.set(id, { file, bytes: r.file });
-        store.add(r.pack, true);
+        if (r.pack) store.add(r.pack, true);
+        else hang(id, r.clothes);
         talk?.postMessage(id);
       }),
     remove: id =>
@@ -104,7 +128,7 @@ export function createShelf({ store, name, url }) {
         const x = here.get(id);
         if (x) await place.del(x.file);
         here.delete(id);
-        store.remove(id);
+        off(id);
         talk?.postMessage(id);
       }),
     drop: file =>
@@ -177,24 +201,26 @@ export function createShelf({ store, name, url }) {
             continue;
           }
           r = await open([{ name: file, bytes }], { taken: built, known: known() });
-          if (r.pack && seen.has(r.pack.id))
-            r = { problems: [{ at: 'id', text: `"${r.pack.id}" is there twice`, level: 'error' }] };
-          else if (r.pack) {
-            here.set(r.pack.id, { file, bytes });
-            seen.add(r.pack.id);
-            store.add(r.pack);
+          const id = (r.pack || r.clothes) && keyOf(r);
+          if (id && seen.has(id))
+            r = { problems: [{ at: 'id', text: `"${(r.pack || r.clothes).id}" is there twice`, level: 'error' }] };
+          else if (id) {
+            here.set(id, { file, bytes });
+            seen.add(id);
+            if (r.pack) store.add(r.pack);
+            else hang(id, r.clothes);
           }
         } catch {
           /* it is there and can't be read right now: the one on the page stays */
           if (was) seen.add(was[0]);
           continue;
         }
-        if (!r.pack) broken.push({ file, problems: r.problems.filter(p => p.level === 'error') });
+        if (!r.pack && !r.clothes) broken.push({ file, problems: r.problems.filter(p => p.level === 'error') });
       }
       for (const id of [...here.keys()])
         if (!seen.has(id)) {
           here.delete(id);
-          store.remove(id);
+          off(id);
         }
       s.broken = broken;
     }

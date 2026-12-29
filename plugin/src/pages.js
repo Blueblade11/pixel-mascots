@@ -39,6 +39,7 @@ export function createPages(kit) {
     Bar,
     rarity,
     From,
+    source,
     Offer,
     Buy,
     Kinds,
@@ -48,8 +49,7 @@ export function createPages(kit) {
     picked,
   } = kit;
   const free = (s, pack) => !!s.pet(pack.id) && s.world.mode() !== 'hidden';
-  const source = x => x.from && t('fromPlugin', x.from);
-  const about = x => [source(x), rarity(x), x.season && t(`free_${x.season}`)].filter(Boolean).join('. ');
+  const about = x => [x.from && source(x.from), rarity(x), x.season && t(`free_${x.season}`)].filter(Boolean).join('. ');
 
   /* somebody can move in, or everybody is hiding: said once, on top */
   function Notes() {
@@ -99,7 +99,7 @@ export function createPages(kit) {
               type: 'button',
               className: `pxm-item${open ? '' : ' pxm-shop'}`,
               style: { '--rare': RARITY[rarityOf(f)].colour },
-              title: [f.name, rarity(f), source(f)].filter(Boolean).join(', '),
+              title: [f.name, rarity(f), f.from && source(f.from)].filter(Boolean).join(', '),
               'aria-label': open ? `${f.name}, ${t('left', { n })}` : t('buyFor', { name: f.name, n: s.priceOf(f) }),
               'aria-pressed': open ? undefined : want === f,
               disabled: open && (!n || !free(s, pack)),
@@ -433,7 +433,7 @@ export function createPages(kit) {
                 type: 'button',
                 className: `pxm-item${open ? '' : ' pxm-shop'}`,
                 style: { '--rare': RARITY[rarityOf(x)].colour },
-                title: [x.name, rarity(x), source(x)].filter(Boolean).join(', '),
+                title: [x.name, rarity(x), x.from && source(x.from)].filter(Boolean).join(', '),
                 'aria-label': open ? x.name : `${t('tryOn', { name: x.name })}, ${costs(s, x)}`,
                 'aria-pressed': tried || (open && on && !trying.now),
                 disabled: open && !s.writable,

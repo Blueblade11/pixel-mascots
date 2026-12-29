@@ -1,0 +1,18 @@
+/* What dress.html has on top of the workshop */
+.shop:has(.gaits.all) .side { grid-row: 1; }
+.shop:has(.gaits.all) .work { grid-row: 1; }
+#bench > div + .ways { margin-top: 18px; }
+.gaits.all { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+.gaits.all .gait > canvas { height: 104px !important; }
+.gaits.all .left > canvas { opacity: 0.35; }
+.gaits.all small { min-height: 1.25em; }
+#ideas .gaits { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); padding-bottom: 10px; }
+#ideas .gait > canvas { height: 60px !important; }
+.table .trouble { margin-top: 12px; }
+.trouble .plain { margin-left: 8px; }
+.home ol { display: grid; gap: 6px; padding-left: 22px; }
+.home { margin-top: 30px; }
+@media (max-width: 860px) {
+  .shop:has(.gaits.all) :is(.side, .work) { grid-row: auto; }
+  .gaits.all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

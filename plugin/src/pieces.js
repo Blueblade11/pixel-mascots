@@ -111,14 +111,18 @@ export function createPieces({ React, h, t, useStore }) {
   const rarity = thing => t(`rarity_${rarityOf(thing)}`);
 
   /* the ribbon on what another plugin brought: across the top of a card, or a short one in a line of text */
+  /* another plugin, or somebody who made it */
+  const source = from =>
+    from.made ? (from.made.by ? t('madeBy', { name: from.made.by }) : t('handmade')) : t('fromPlugin', from);
   const From = ({ x: { from }, small }) => {
     if (!from) return null;
-    const { icon, colour } = markOf(from);
+    const { icon, colour } = markOf(from),
+      name = from.made ? from.made.by || t('handmade') : from.name;
     return h(
       'small',
-      { className: `pxm-from${small ? ' pxm-small' : ''}`, style: { '--ribbon': colour }, title: t('fromPlugin', from) },
+      { className: `pxm-from${small ? ' pxm-small' : ''}`, style: { '--ribbon': colour }, title: source(from) },
       h(Pic, { data: icon, k: 1 }),
-      h('span', null, small ? from.name : shortened(from.name)),
+      h('span', null, small ? name : shortened(name)),
     );
   };
 
@@ -267,6 +271,7 @@ export function createPieces({ React, h, t, useStore }) {
     Update,
     News,
     Pic,
+    cut,
     Portrait,
     Alive,
     Thing,
@@ -276,6 +281,7 @@ export function createPieces({ React, h, t, useStore }) {
     Bar,
     rarity,
     From,
+    source,
     Offer,
     Buy,
     Kinds,

@@ -66,7 +66,7 @@ export function pad({ make, change, picked = () => {}, high = 520 }) {
         g.fillStyle = (x + y) % 2 ? '#efe3cb' : '#f8efdc';
         g.fillRect(x * k, y * k, k, k);
       }
-    if (ghost) onto(ghost, 0, 0, 0.28);
+    if (ghost) onto(ghost, 0, 0, ghost.alpha || 0.28);
     onto(pen?.now || pic, 0, 0);
     if (sel?.lifted) onto(sel.lifted, sel.x, sel.y);
     if (k >= 6 * (devicePixelRatio || 1)) {
