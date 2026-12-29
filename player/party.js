@@ -482,8 +482,12 @@ export class Party {
       () => singing && note(s, one(guests.length ? guests.filter(q => !stars.includes(q) || stars.length > 1) : [me])),
     );
     let singing = true;
-    const word = w.line(names ? 'Happy birthday, $!' : 'Happy birthday!').replace('$', names);
-    s.says(guests.length ? by || guests[0] : { x: crew[0]?.x ?? T, y: base() - 22 * u }, word, 3600, { loud: 0.4 });
+    s.says(
+      guests.length ? by || guests[0] : { x: crew[0]?.x ?? T, y: base() - 22 * u },
+      w.line(names ? 'Happy birthday, $!' : 'Happy birthday!').replace('$', names),
+      3600,
+      { loud: 0.4 },
+    );
     await s.wait(guests.length ? 7600 : 5200);
     singing = false;
     s.each(l, async p => {

@@ -4066,28 +4066,28 @@ gllmg.glmmg","gl..mgm..mg","gmmmmlmmddg",".ggggmgggg.","....gmg...."],{g:R.gold[
 w,h,px:px.map((_,i)=>px[i-2*(i%w)+w-1])}),Party=class{constructor(world,box){Object.assign(this,{world,box,next:0,tried:""})}due(){return this.world.pets.map(p=>({p,...this.box.due(
 p.id)})).filter(x=>x.step)}think(t){let w=this.world;if(!this.box||w.empty||t-w.born<FIRST5||t<this.next||(this.next=t+2e3,t-w.touched>THERE2||w.calm()||this.box.hush()||w.state.waiting)||
 w.pets.some(p=>p.scene||p.held||p.air))return;let l=this.due().filter(x=>w.free(x.p)&&x.p.pack.moves.walk);if(!l.length)return;this.next=t+AGAIN5;let cakes=l.filter(x=>x.years);cakes.
-length?this.hold(cakes.length<ALL?cakes.slice(0,1):cakes):this.small(l[0])}held(x){x.hat=this.box.held(x.p.id,x.step)}quietly(x){let w=this.world;this.held(x),x.hat&&this.box.wear(
-x.p.id,x.hat),this.tell(x)}tell({p,years}){let w=this.world;w.news(p,years?w.t(years>1?"birthdayYears":"birthdayYear",{n:years}):w.t("birthdayMonth"),"looks")}run(p,play,name2){p.go(
-async()=>{await p.down(),p.cast=p;let s=p.scene=new Scene(p);s.name=name2,await s._(Promise.race([play(s),s.wait(LONGEST3)])),s.close(),p.scene===s&&(p.scene=null),await p.settle()},
-"group")}burn(s,pic2){let lit2=!0;return s.every(170,()=>lit2&&pic2(Math.random()<.5?1:2)),()=>{lit2=!1,pic2(0)}}async blow(s,p,at4,tell){let{u}=s,from=p.x,[x]=at4()[0],d=Math.sign(
-x-p.x)||1;await tell(p,async q=>{q.dir=d,q.loop(q.pick("quiet")),await q.over(520,k=>{q.x=from-d*4*u*ease(k),q.size=1+.06*ease(k)}),await q.wait(160),q.loop(q.pick("sing")),s.sound(
-"whoosh",{by:q,x:q.x,loud:.8,pitch:1.3});for(let i=0;i<16;i++){let[a,b]=mouth(q),[x1,y1]=one(at4());s.bit(a,b,{color:one(["#ffffff","#e8f4ff","#cfe6f7"]),size:one([1,2,2,3])*u,delay:i*
-26,ms:rnd10(260,380),to:[[(x1-a)*.6,(y1-b)*.6+rnd10(-4,4)*u,.9],[x1-a+d*rnd10(2,16)*u,y1-b+rnd10(-5,5)*u,0]]})}await q.over(420,k=>{q.x=from+d*(9*ease(Math.min(1,k*1.6))-4)*u,q.size=
-1.06-.06*k}),q.size=1})}smoke(s,at4){let{u}=s;for(let[x,y]of at4())for(let i=0;i<7;i++)s.bit(x,y,{color:one(SMOKE),size:one([2,2,3])*u,delay:i*90,ms:rnd10(900,1300),to:[[rnd10(-3,3)*
-u,-10*u,.9],[rnd10(-7,7)*u,-24*u,.5],[rnd10(-10,10)*u,-34*u,0]]})}small(x){if(this.world.still)return this.quietly(x);this.run(x.p,s=>this.cupcake(s,x),"cupcake")}async cupcake(s,x){
-let{p}=x,{u}=s,w=this.world,pics=[0,1,2].map(k=>cake("cup",k)),thing={id:CUP,pic:pics[1],name:"",keeper:{open(){},toss(){}}},able=p.pack.hands&&p.pack.moves.carry,step3=1,flick=setInterval(
-()=>able&&lend2(p.pack,CUP,pics[step3=3-step3]),170),off2=()=>{clearInterval(flick);for(let t of[...w.things.kept])t.thing===thing&&w.things.lift(t)};s.risks.push(off2),able&&lend2(
-p.pack,CUP,pics[1]),await s._(p.bring(thing,able?CUP:""));let lies2=[...w.things.kept].find(t=>t.thing===thing);if(!lies2)return;let at4=lies2.x,base=s.ground.y+u;off2();let c=s.prop(
-pics[1],at4,base+3*u,"",{of:p,behind:!0}),lights=()=>pics[1].lights.map(([a2,b2])=>[at4+(a2-38)*u,base-(80-b2)*u]),out=this.burn(s,k=>c.show(pics[k].px));p.dir=Math.sign(at4-p.x)||
-p.dir,s.set(p.pick("quiet")),await s.wait(900),s.says(p,one(["One month already!","Make a wish …"]),1700),await s.play(p.pick("nod")),await this.blow(s,p,lights,teller(s,[])),out(),
-this.held(x),this.smoke(s,lights),await s.wait(300),await s.play(p.pick("happy")||p.pick("party"),{cycles:1}),p.dir=Math.sign(at4-p.x)||p.dir,s.set(p.pick("quiet")),c.show(cake("cu\
-p",-1).px);let stick=s.prop(wick(),...lights()[0]);s.sound("pop",{x:at4,loud:.4});let[a,b]=lights()[0];await s.carry(620,k=>{let e=ease(k);stick.at(lerp(a,p.x,e),lerp(b+9*u,p.y-p.pack.
-body.h*p.cell*.3,e)-22*u*hill(k)),k>.6&&stick.el.classList.add("pxm-back")}),stick.away(0),c.away(0),await this.eats(s,p,at4),this.tell(x)}async eats(s,p,at4){let w=this.world,food={
-id:"birthday-cupcake",name:"",price:0},gone=serve(p.pack,food,trimmed(cake("cup",-1)));s.risks.push(gone);let meal=w.things.drop(p,food,{x:at4,meal:!0,flip:!1});await s._(p.eat(meal)),
-delete p.own.n["feed:"+food.id],p.has("full")&&await s.play(p.pick("full"))}hold(kids){if(this.world.still)return kids.forEach(x=>this.quietly(x));this.run(kids[0].p,s=>this.feast(
-s,kids),"birthday")}async feast(s,kids){let w=this.world,me=s.pet,{u}=s;await w.together.land(s);let l=s.invite(!0),tell=teller(s,l),guests=l.map(g2=>g2.pet),treats=kids.filter(x=>x.
-p===me||guests.includes(x.p)),stars2=treats.map(x=>x.p),can2=guests.filter(q=>q.pack.hands&&q.pack.moves.carry).sort((a,b)=>stars2.includes(a)-stars2.includes(b)),fits2=(q,d)=>q.pack.
-turn!=="dir"||d>0,cast2=way2=>{let by2=can2.find(q=>fits2(q,way2)),box2=can2.find(q=>q!==by2&&fits2(q,-way2));return{way:way2,by:by2,box:box2,good:!!by2*2+!!box2+w.exits(me.ground,
+length?this.hold(cakes.length<ALL?cakes.slice(0,1):cakes):this.small(l[0])}held(x){x.hat=this.box.held(x.p.id,x.step),x.done=!0}quietly(x){let w=this.world;this.held(x),x.hat&&this.
+box.wear(x.p.id,x.hat),this.tell(x)}tell({p,years}){let w=this.world;w.news(p,years?w.t(years>1?"birthdayYears":"birthdayYear",{n:years}):w.t("birthdayMonth"),"looks")}run(p,play,name2,kids){
+p.go(async()=>{await p.down(),p.cast=p;let s=p.scene=new Scene(p);s.name=name2,s.risks.push(()=>kids.filter(x=>x.done).forEach(x=>this.tell(x))),await s._(Promise.race([play(s),s.wait(
+LONGEST3)])),s.close(),p.scene===s&&(p.scene=null),await p.settle()},"group")}burn(s,pic2){let lit2=!0;return s.every(170,()=>lit2&&pic2(Math.random()<.5?1:2)),()=>{lit2=!1,pic2(0)}}async blow(s,p,at4,tell){
+let{u}=s,from=p.x,[x]=at4()[0],d=Math.sign(x-p.x)||1;await tell(p,async q=>{q.dir=d,q.loop(q.pick("quiet")),await q.over(520,k=>{q.x=from-d*4*u*ease(k),q.size=1+.06*ease(k)}),await q.
+wait(160),q.loop(q.pick("sing")),s.sound("whoosh",{by:q,x:q.x,loud:.8,pitch:1.3});for(let i=0;i<16;i++){let[a,b]=mouth(q),[x1,y1]=one(at4());s.bit(a,b,{color:one(["#ffffff","#e8f4f\
+f","#cfe6f7"]),size:one([1,2,2,3])*u,delay:i*26,ms:rnd10(260,380),to:[[(x1-a)*.6,(y1-b)*.6+rnd10(-4,4)*u,.9],[x1-a+d*rnd10(2,16)*u,y1-b+rnd10(-5,5)*u,0]]})}await q.over(420,k=>{q.x=
+from+d*(9*ease(Math.min(1,k*1.6))-4)*u,q.size=1.06-.06*k}),q.size=1})}smoke(s,at4){let{u}=s;for(let[x,y]of at4())for(let i=0;i<7;i++)s.bit(x,y,{color:one(SMOKE),size:one([2,2,3])*u,
+delay:i*90,ms:rnd10(900,1300),to:[[rnd10(-3,3)*u,-10*u,.9],[rnd10(-7,7)*u,-24*u,.5],[rnd10(-10,10)*u,-34*u,0]]})}small(x){if(this.world.still)return this.quietly(x);this.run(x.p,s=>this.
+cupcake(s,x),"cupcake",[x])}async cupcake(s,x){let{p}=x,{u}=s,w=this.world,pics=[0,1,2].map(k=>cake("cup",k)),thing={id:CUP,pic:pics[1],name:"",keeper:{open(){},toss(){}}},able=p.pack.
+hands&&p.pack.moves.carry,step3=1,flick=setInterval(()=>able&&lend2(p.pack,CUP,pics[step3=3-step3]),170),off2=()=>{clearInterval(flick);for(let t of[...w.things.kept])t.thing===thing&&
+w.things.lift(t)};s.risks.push(off2),able&&lend2(p.pack,CUP,pics[1]),await s._(p.bring(thing,able?CUP:""));let lies2=[...w.things.kept].find(t=>t.thing===thing);if(!lies2)return;let at4=lies2.
+x,base=s.ground.y+u;off2();let c=s.prop(pics[1],at4,base+3*u,"",{of:p,behind:!0}),lights=()=>pics[1].lights.map(([a2,b2])=>[at4+(a2-38)*u,base-(80-b2)*u]),out=this.burn(s,k=>c.show(
+pics[k].px));p.dir=Math.sign(at4-p.x)||p.dir,s.set(p.pick("quiet")),await s.wait(900),s.says(p,one(["One month already!","Make a wish …"]),1700),await s.play(p.pick("nod")),await this.
+blow(s,p,lights,teller(s,[])),out(),this.held(x),this.smoke(s,lights),await s.wait(300),await s.play(p.pick("happy")||p.pick("party"),{cycles:1}),p.dir=Math.sign(at4-p.x)||p.dir,s.
+set(p.pick("quiet")),c.show(cake("cup",-1).px);let stick=s.prop(wick(),...lights()[0]);s.sound("pop",{x:at4,loud:.4});let[a,b]=lights()[0];await s.carry(620,k=>{let e=ease(k);stick.
+at(lerp(a,p.x,e),lerp(b+9*u,p.y-p.pack.body.h*p.cell*.3,e)-22*u*hill(k)),k>.6&&stick.el.classList.add("pxm-back")}),stick.away(0),c.away(0),await this.eats(s,p,at4)}async eats(s,p,at4){
+let w=this.world,food={id:"birthday-cupcake",name:"",price:0},gone=serve(p.pack,food,trimmed(cake("cup",-1)));s.risks.push(gone);let meal=w.things.drop(p,food,{x:at4,meal:!0,flip:!1});
+await s._(p.eat(meal)),delete p.own.n["feed:"+food.id],p.has("full")&&await s.play(p.pick("full"))}hold(kids){if(this.world.still)return kids.forEach(x=>this.quietly(x));this.run(kids[0].
+p,s=>this.feast(s,kids),"birthday",kids)}async feast(s,kids){let w=this.world,me=s.pet,{u}=s;await w.together.land(s);let l=s.invite(!0),tell=teller(s,l),guests=l.map(g2=>g2.pet),treats=kids.
+filter(x=>x.p===me||guests.includes(x.p)),stars2=treats.map(x=>x.p),can2=guests.filter(q=>q.pack.hands&&q.pack.moves.carry).sort((a,b)=>stars2.includes(a)-stars2.includes(b)),fits2=(q,d)=>q.
+pack.turn!=="dir"||d>0,cast2=way2=>{let by2=can2.find(q=>fits2(q,way2)),box2=can2.find(q=>q!==by2&&fits2(q,-way2));return{way:way2,by:by2,box:box2,good:!!by2*2+!!box2+w.exits(me.ground,
 -way2)*1.5}},near3=me.x-me.ground.x0<me.ground.x1-me.x?1:-1,{way,by,box}=[cast2(near3),cast2(-near3)].reduce((a,b)=>b.good>a.good?b:a),wide3=q=>q.half*1.15,reach3=by&&this.gripOf(by,
 way),off2=by?Math.max(Math.abs(reach3(0)[0])+37,by.half/u+37)*u:44*u,cart2=-(me.half+41*u),gap=me.half+21*u,laid=box&&this.laid(box,-way),spots2=new Map([[me,0]]);by&&spots2.set(by,
 cart2-off2),box&&spots2.set(box,gap+laid);let back3=cart2-(by?off2+wide3(by):58*u),front=box?gap+laid+wide3(box):gap+16*u;for(let q of guests.filter(q2=>!spots2.has(q2)).sort((a,b)=>stars2.
@@ -4118,31 +4118,31 @@ mid+way*gap,way,x=>gave=x);if(await s.all([rolls,brings]),gave||await this.lugs(
 k.set("walking");let from2=T2;await s.carry(clamp(Math.abs(stop-from2)/(60*u)*1e3,400,6e3),k=>T2=lerp(from2,stop,k));for(let k of crew)k.set("happy")}there=!0;for(let q of[me,...guests])
 tell(q,async p=>void faces(p));await s.wait(500),s.shot?.(me,car,top);let names=stars2.length>2?"":stars2.map(q=>q.name).join(" & "),tune2=s.music("birthday",{loud:.6});s.each(l,p=>p.
 loop(p.pick(stars2.includes(p)?"happy":"sing"))),tell(me,async p=>p.loop(p.pick("quiet")));for(let k of crew)k.set("happy");s.every(420,()=>singing&&note2(s,one(guests.length?guests.
-filter(q=>!stars2.includes(q)||stars2.length>1):[me])));let singing=!0,word3=w.line(names?"Happy birthday, $!":"Happy birthday!").replace("$",names);s.says(guests.length?by||guests[0]:
-{x:crew[0]?.x??T2,y:base()-22*u},word3,3600,{loud:.4}),await s.wait(guests.length?7600:5200),singing=!1,s.each(l,async p=>{p.loop(p.pick("quiet")),faces(p)}),await s.wait(500),await s.
-all(stars2.map(p=>this.blow(s,p,lights,tell))),out(),tune2.stop();for(let x of treats)this.held(x);this.smoke(s,lights),s.sound("tada",{x:me.x,loud:.7}),s.each(l,p=>p.loop(p.pick("\
-party"))),s.set(me.pick("party")),s.burst(me.x,me.y-me.high-20*u,COLOURS3,26,90,2*u),await s.wait(1900),s.each(l,async p=>{p.loop(p.pick("quiet")),p.dir=Math.sign(gave.where()-p.x)||
-p.dir,p.looks=()=>s.open?{x:gave.where(),y:base()-14*u}:null}),await tell(me,async p=>{p.looks=null;let to=gave.where()-way*(p.half+13*u);Math.abs(to-p.x)>4&&await p.walk(to,"walk"),
+filter(q=>!stars2.includes(q)||stars2.length>1):[me])));let singing=!0;s.says(guests.length?by||guests[0]:{x:crew[0]?.x??T2,y:base()-22*u},w.line(names?"Happy birthday, $!":"Happy \
+birthday!").replace("$",names),3600,{loud:.4}),await s.wait(guests.length?7600:5200),singing=!1,s.each(l,async p=>{p.loop(p.pick("quiet")),faces(p)}),await s.wait(500),await s.all(
+stars2.map(p=>this.blow(s,p,lights,tell))),out(),tune2.stop();for(let x of treats)this.held(x);this.smoke(s,lights),s.sound("tada",{x:me.x,loud:.7}),s.each(l,p=>p.loop(p.pick("part\
+y"))),s.set(me.pick("party")),s.burst(me.x,me.y-me.high-20*u,COLOURS3,26,90,2*u),await s.wait(1900),s.each(l,async p=>{p.loop(p.pick("quiet")),p.dir=Math.sign(gave.where()-p.x)||p.
+dir,p.looks=()=>s.open?{x:gave.where(),y:base()-14*u}:null}),await tell(me,async p=>{p.looks=null;let to=gave.where()-way*(p.half+13*u);Math.abs(to-p.x)>4&&await p.walk(to,"walk"),
 p.dir=way});let t={thing:{pic:pack},x:gave.where(),flip:!1,live:!0,el:gave.el};await unpack(s,t,()=>{},async from2=>{s.sound("twinkle",{x:from2.x,loud:.6});for(let x of treats)x.hat&&
 await this.crowned(s,x,from2,tell)}),await this.dance(s,l,crew,tell);for(let q of[me,...guests])tell(q,async p=>void(p.looks=null));if(!crew.length)crew=pushers(way);else for(let[i,
 k]of crew.entries())k.behind=way*(40+i*13)*u;for(let k of crew)k.dir=-way,k.pushes=!0;let from=T2,exit=w.exits(g,-way)&&Math.abs((way>0?x0:x1)-T2)<FAR4*u,end=exit?(way>0?x0:x1)-way*
 110*u:T2-way*24*u;open2=exit,there=!1,by&&tell(by,p=>p.walk(clamp(mid+way*(cart2-off2),...p.range()),"walk"));for(let k of crew)k.set("walking");await s.carry(clamp(Math.abs(end-from)/
-(75*u)*1e3,1400,6e3),k=>{T2=lerp(from,end,k*(.4+.6*k)),exit||(low=90*u*ease(clamp(k*1.6-.6,0,1))),put3()}),car.away(0),top.away(0);for(let k of crew)k.remove();crew=[];for(let x of treats)
-this.tell(x)}gripOf(q,way){let{id:id3}=q.pack.moves.carry,name2=lend2(q.pack,KNOB,GRIP2,!0),last=[20,14];return f=>last=wayOf(q.pack,id3,f,name2,way)||last}laid(q,dir){let id3=q.pack.
-states.give?.[0],at4=id3&&wayOf(q.pack,id3,q.pack.total(id3)-1,lend2(q.pack,BOX2,gift()),dir);return at4?Math.abs(at4[0])*q.cell:q.lays}async lugs(s,pack,to,way,gives){let{u}=s,k=s.
-little({x:to}),box=s.prop(pack,-999,-999),high2=()=>headOf2(k)*k.cell,on2=!0;s.tick(()=>{if(!on2)return!1;let low=k.sink*k.pack.h*k.cell;return box.at(k.x,s.ground.y-high2()+low-k.
-lift),box.el.style.visibility=k.sink===1?"hidden":"",!0}),await s._(k.rise(way)),await s.wait(200),on2=!1,k.set("happy");let y=s.ground.y-high2();await s.carry(360,t=>box.at(k.x,lerp(
-y,s.ground.y+u,t*t)-6*u*hill(t))),s.sound("thump",{x:k.x,loud:.4}),gives(box),k.leave()}async crowned(s,x,from,tell){let{p,hat:id3}=x,{u}=s,on2=putOn(p.pack,p.wears,id3),at4=hatPic(
-p,on2,without(p,on2)),pic2=at4&&outlined(hat(p.pack,HATS.indexOf(id3)+1));if(!pic2){s.burst(p.x,p.y-p.high,COLOURS3,14,40,2*u),this.box.wear(p.id,id3);return}let h=s.prop(pic2,from.
-x,from.y,"",{cell:p.cell}),spot3=()=>[p.x+facing(p)*at4.dx*p.cell,p.y-at4.dy*p.cell];tell(p,async q=>q.loop(q.pick("quiet"))),s.sound("hop",{x:from.x,loud:.5}),await s.carry(900,k=>{
-let[a2,b2]=spot3(),e=ease(k);h.at(lerp(from.x,a2,e),lerp(from.y,b2,k*k*k)-58*u*hill(Math.min(1,k*1.05))*(1-k*.15))}),h.away(0),this.box.wear(p.id,id3),s.sound("dressed",{x:p.x,loud:.6});
-let[a,b]=spot3();s.burst(a,b-6*u,["#ffffff","#ffd45e","#ffabc0"],14,34,2*u),await s.wait(500)}async dance(s,l,crew,tell){let all2=[s.pet,...l.map(g=>g.pet)],{u}=s,on2=!0;s.every(430,
-()=>{if(!on2)return;let p=one(all2);s.burst(p.x+rnd10(-60,60),p.y-p.high-rnd10(10,90),COLOURS3,14,60,u*2)}),s.sound("fanfare",{x:s.pet.x,loud:.6});for(let k of crew)k.set("happy");
-s.each(l,p=>p.loop(p.pick("party"))),await tell(s.pet,async p=>p.loop(p.pick("party"))),await s.wait(7e3),on2=!1;for(let p of all2)s.world.count(p,"party");s.each(l,p=>p.loop(p.idle())),
-s.set(s.pet.idle())}};function headOf2(k){let{w,h,px}=k.pack.draw(k.look,"resting",0,{dir:k.dir,like:k.pet.player.dress}),top=px.findIndex(Boolean);return h-Math.floor(top/w)-1}function outlined({
-w,h,px}){let d={w:w+2,h:h+2,px:Array((w+2)*(h+2)).fill(null)};return px.forEach((c,i)=>d.px[(Math.floor(i/w)+1)*d.w+i%w+1]=c||null),ink2(d),d}function trimmed({w,h,px}){let xs=[],ys=[];
-px.forEach((c,i)=>c&&(xs.push(i%w),ys.push(Math.floor(i/w))));let[x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],n=x1-x0+1;return{w:n,h:y1-y0+1,px:Array.
-from({length:n*(y1-y0+1)},(_,i)=>px[(y0+Math.floor(i/n))*w+x0+i%n])}}var STEP5=28,LIFT=6,shifted2=(was,is2)=>was.parts.length!==is2.parts.length||is2.parts.some((p,i)=>{let q=was.parts[i];return p.key!==q.key||Math.abs(p.x0-q.x0)>=.1||Math.abs(p.x1-
+(75*u)*1e3,1400,6e3),k=>{T2=lerp(from,end,k*(.4+.6*k)),exit||(low=90*u*ease(clamp(k*1.6-.6,0,1))),put3()}),car.away(0),top.away(0);for(let k of crew)k.remove();crew=[]}gripOf(q,way){
+let{id:id3}=q.pack.moves.carry,name2=lend2(q.pack,KNOB,GRIP2,!0),last=[20,14];return f=>last=wayOf(q.pack,id3,f,name2,way)||last}laid(q,dir){let id3=q.pack.states.give?.[0],at4=id3&&
+wayOf(q.pack,id3,q.pack.total(id3)-1,lend2(q.pack,BOX2,gift()),dir);return at4?Math.abs(at4[0])*q.cell:q.lays}async lugs(s,pack,to,way,gives){let{u}=s,k=s.little({x:to}),box=s.prop(
+pack,-999,-999),high2=()=>headOf2(k)*k.cell,on2=!0;s.tick(()=>{if(!on2)return!1;let low=k.sink*k.pack.h*k.cell;return box.at(k.x,s.ground.y-high2()+low-k.lift),box.el.style.visibility=
+k.sink===1?"hidden":"",!0}),await s._(k.rise(way)),await s.wait(200),on2=!1,k.set("happy");let y=s.ground.y-high2();await s.carry(360,t=>box.at(k.x,lerp(y,s.ground.y+u,t*t)-6*u*hill(
+t))),s.sound("thump",{x:k.x,loud:.4}),gives(box),k.leave()}async crowned(s,x,from,tell){let{p,hat:id3}=x,{u}=s,on2=putOn(p.pack,p.wears,id3),at4=hatPic(p,on2,without(p,on2)),pic2=at4&&
+outlined(hat(p.pack,HATS.indexOf(id3)+1));if(!pic2){s.burst(p.x,p.y-p.high,COLOURS3,14,40,2*u),this.box.wear(p.id,id3);return}let h=s.prop(pic2,from.x,from.y,"",{cell:p.cell}),spot3=()=>[
+p.x+facing(p)*at4.dx*p.cell,p.y-at4.dy*p.cell];tell(p,async q=>q.loop(q.pick("quiet"))),s.sound("hop",{x:from.x,loud:.5}),await s.carry(900,k=>{let[a2,b2]=spot3(),e=ease(k);h.at(lerp(
+from.x,a2,e),lerp(from.y,b2,k*k*k)-58*u*hill(Math.min(1,k*1.05))*(1-k*.15))}),h.away(0),this.box.wear(p.id,id3),s.sound("dressed",{x:p.x,loud:.6});let[a,b]=spot3();s.burst(a,b-6*u,
+["#ffffff","#ffd45e","#ffabc0"],14,34,2*u),await s.wait(500)}async dance(s,l,crew,tell){let all2=[s.pet,...l.map(g=>g.pet)],{u}=s,on2=!0;s.every(430,()=>{if(!on2)return;let p=one(all2);
+s.burst(p.x+rnd10(-60,60),p.y-p.high-rnd10(10,90),COLOURS3,14,60,u*2)}),s.sound("fanfare",{x:s.pet.x,loud:.6});for(let k of crew)k.set("happy");s.each(l,p=>p.loop(p.pick("party"))),
+await tell(s.pet,async p=>p.loop(p.pick("party"))),await s.wait(7e3),on2=!1;for(let p of all2)s.world.count(p,"party");s.each(l,p=>p.loop(p.idle())),s.set(s.pet.idle())}};function headOf2(k){
+let{w,h,px}=k.pack.draw(k.look,"resting",0,{dir:k.dir,like:k.pet.player.dress}),top=px.findIndex(Boolean);return h-Math.floor(top/w)-1}function outlined({w,h,px}){let d={w:w+2,h:h+
+2,px:Array((w+2)*(h+2)).fill(null)};return px.forEach((c,i)=>d.px[(Math.floor(i/w)+1)*d.w+i%w+1]=c||null),ink2(d),d}function trimmed({w,h,px}){let xs=[],ys=[];px.forEach((c,i)=>c&&
+(xs.push(i%w),ys.push(Math.floor(i/w))));let[x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],n=x1-x0+1;return{w:n,h:y1-y0+1,px:Array.from({length:n*(y1-
+y0+1)},(_,i)=>px[(y0+Math.floor(i/n))*w+x0+i%n])}}var STEP5=28,LIFT=6,shifted2=(was,is2)=>was.parts.length!==is2.parts.length||is2.parts.some((p,i)=>{let q=was.parts[i];return p.key!==q.key||Math.abs(p.x0-q.x0)>=.1||Math.abs(p.x1-
 q.x1)>=.1}),TEXT="textarea, [contenteditable]:not([contenteditable=false]), input:not([type=range], [type=checkbox], [type=radio], [type=color], [type=file])",CONTROLS="button, inp\
 ut, select, textarea, [role=button], [role=radio], [role=checkbox], [role=option], [role=menuitem], [role=tab], [contenteditable=true]",World=class{constructor({layer:layer2,packs:packs3,
 cast:cast2=[],places:places2,settings,save,t,line:line3=text4=>text4,onSave=()=>{},onLevel=()=>{},onPanel=()=>{},onMenu=()=>!1,onOpen=()=>{},homeSide=()=>"right",still:still2,quakes=()=>layer2,
@@ -4328,12 +4328,13 @@ fit=()=>{addons.tune(wish.without)&&(wish=cleanSettings(wish,rules)),s.settings=
 id3=>s.met.includes(id3)),places:l.length?l:rules.places.slice(0,1)},s.world?.apply(s.settings)};fit();let other2=e=>{for(let k of["save","settings"])e.key===`${key}.${k}`&&e.newValue&&
 s.receive(k,read4(k))};return s}var WORDS3={found:"You found a secret: {name}",badge:"Achievement: {name}",snack:"I got a snack: {name}",level:"Level {n}!",levelCoins:"Level {n}! Coins for you: {coins}",coin:"A c\
 oin",coinTip:"Click to pick it up",coinToday:"Your coin for today",coinFound:"Look what I found!",snailParcel:"A bundle from the snail post: open it",snailHere:"The snail post!",snailBrought:"\
-From the snail post: {what}",snailKept:"New among the outfits: {what}. Click here to put it on.",seasonNew:"New for the season: {what}",rewardNew:"A present for you: {what}",coins:"\
-Coins: {n}",coinsHelp:"Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer something is, the more it costs. Season clothes are free on\
-ce their season is here.",buyFor:"Buy {name} for {n}",buy:"Buy",short:"{n} coins short",shortOne:"1 coin short",free_newyear:"Free at New Year",free_valentine:"Free on Valentine's",
-free_spring:"Free in spring",free_easter:"Free at Easter",free_summer:"Free in summer",free_autumn:"Free in autumn",free_halloween:"Free at Halloween",free_christmas:"Free at Chris\
-tmas",free_winter:"Free in winter",needsYou:"A chat needs you",needsYouIn:"“{name}” needs you",doneIn:"“{name}” is done",failedIn:"“{name}” ran into a problem",open:"Op\
-en {name}'s panel",ball:"Ball",ballTip:"Drag it to throw it",thingTip:`Brought by {name}
+From the snail post: {what}",snailKept:"New among the outfits: {what}. Click here to put it on.",seasonNew:"New for the season: {what}",rewardNew:"A present for you: {what}",birthdayMonth:"\
+One month with you! Such a birthday needs a cupcake.",birthdayYear:"A year with you! The cake is a hat now, among the outfits.",birthdayYears:"{n} years with you! The cake hat has \
+another candle.",coins:"Coins: {n}",coinsHelp:"Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer something is, the more it costs. Se\
+ason clothes are free once their season is here.",buyFor:"Buy {name} for {n}",buy:"Buy",short:"{n} coins short",shortOne:"1 coin short",free_newyear:"Free at New Year",free_valentine:"\
+Free on Valentine's",free_spring:"Free in spring",free_easter:"Free at Easter",free_summer:"Free in summer",free_autumn:"Free in autumn",free_halloween:"Free at Halloween",free_christmas:"\
+Free at Christmas",free_winter:"Free in winter",needsYou:"A chat needs you",needsYouIn:"“{name}” needs you",doneIn:"“{name}” is done",failedIn:"“{name}” ran into a problem",
+open:"Open {name}'s panel",ball:"Ball",ballTip:"Drag it to throw it",thingTip:`Brought by {name}
 Click to use, right-click to remove`,nestIn:"Click: {name} gets in",nestOut:"Click: {name} gets out",nestBack:"Click: {name} takes it back",nestPack:"Right-click: {name} packs it a\
 way",nestDrag:"Drag: put it somewhere else",version:"Version {v}",parcelNew:"A new version",parcelTip:"Click to unpack, right-click to remove",newer:"Version {v} is here",newerNew:"\
 A new version is here",whatsNew:"What is new",update:"Update",download:"Download",dismiss:"Hide this until the next version",newest:"This is the newest one.",updates:"Tell me about\
@@ -4355,55 +4356,55 @@ Start a band",all_listen:"Listen to music",all_housecall:"Visit the small house"
 ss on a yawn",all_share:"Share something",all_sit:"Sit together",all_huff:"Have a sulk",all_block:"Stand in the way",all_unplug:"Pull the plug",all_soak:"Rain on somebody",all_shock:"\
 Give a small shock",all_behind:"Tap and hide",all_shove:"Shove somebody along",all_steal:"Steal the show",all_court:"Spend a day at court",all_dragon:"Meet the dragon",friendsWith:"\
 Friends with {names}.",rivalsWith:"Not on speaking terms with {names}.",noTies:"Nobody is a friend or a rival yet. That comes with what they do together.",hush:"Quiet for now, they\
- only peek over the edge",unhush:"End quiet",stats:"Fed {fed} times, played {played} times, days in a row: {days}.",peckish:"Could eat something.",content:"Well fed.",secrets:"Secr\
-ets",secretsHelp:"They happen by themselves, or when you do something clever. The switch says whether one may play by itself.",secretsNone:"They happen by themselves, or when you d\
-o something clever. Here is a hint for each.",toGo:"{n} to go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"Show {name} again",
-achievements:"Achievements",achievementsHelp:"Every one is a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"Bronze",medal_silver:"\
-Silver",medal_gold:"Gold",reached:"Reached",progressOf:"{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a tip",sealedTip:"Tip",sealedGo:"\
-Read their letter",wearsNow:"Wears: {what}",tryHelp:"Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go together.",rarity_common:"Comm\
-on",rarity_uncommon:"Uncommon",rarity_rare:"Rare",rarity_epic:"Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"Costumes",colours:"C\
-olours",backs:"Backgrounds",backLook:"Look at {name}",backNow:"Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip is paid for once, an\
-d then all of them can go.",backStop:"Go back",back_cave:NAMES.cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.harbour,back_site:NAMES.
-site,back_clouds:NAMES.clouds,back_street:NAMES.street,back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_desert:NAMES.desert,back_woods:NAMES.
-woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"\
-Places",group_does:"Behaviour",group_sound:"Sound",group_progress:"Progress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"\
-we live here for free, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.",letterFrom:"F\
-rom all of us",tipAsk:"Did you leave one? Then we dress up for you.",tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each of us, under Outfits\
-.",website:"Website",problem:"Report a problem",impressum:"Impressum",sOwn:"Your own mascots",ownHelp:"Add one that somebody made, or make one yourself: a picture with a few animat\
-ions and a list of what it can do. No programming.",ownAdd:"Add a mascot",ownDrop:"or drop its file here: a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"\
-How to make one",ownLooking:"Looking at it...",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations. The rest is played\
- with those.",ownHasOne:"Drawn: 1 animation. The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secr\
-ets",ownN_scenes:"scenes with the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"Needs y\
-ou",ownShow_done:"Finished",ownShow_failed:"Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{na\
-me} is here already. The new one keeps its level, snacks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here aga\
-in:",ownTips:"It works. Something could be better:",ownMore:"And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use it s\
-omewhere else.",ownSave:"Save as file",ownSaveOf:"Save {name} as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case it \
-comes back, the file is not.",ownYes:"Yes, remove",ownKeep:"Keep it",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound of\
-f",sound:"Volume",soundHelp:"How loud all of them are. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo co\
-mes from the side they are on. Single sounds the same in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",size_medium:"\
-Medium",size_large:"Large",size_huge:"Huge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Your messages \
-in the chat",place_cards:"Cards on the start page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the chat (only tho\
-se who can hang)",placesHelp:"Click where they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least one place",map_box:"\
-Message box",map_floor:"Bottom of the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title bar",wander:"How much \
-they wander",wander_none:"Stay put",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",side_middle:"Middle",
-side_right:"Right",sideHelp:"Drag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window too when something heav\
-y lands",shakeHelp:"The mascots are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"Without an open chat\
- there is no sidebar, so it opens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers for subagents",min:"{n\
-} min",never:"Never",surprisesOften:"Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"Quiet mode",quiet_off:"\
-Off",quiet_calm:"Sit still",quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They peek over the edge betwee\
-n these times.",from:"From",to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through them",throughHelp:"You can\
- still open this from Plugins.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Snail post",snailHelp:"Whi\
-le you work, a snail brings a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active minutes away.",snailReady:"\
-A bundle is waiting to be opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it that can’t be bought. You hav\
-e had {had}.",snailOdds:"Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing\
- comes twice, and at least one bundle in {sure} has something to keep.",hunger:"Get peckish now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"Reset settings",resetHelp:"\
-Back to how they came. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements. Names and settings stay. S\
-tarting over with all of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}? This cannot be undone.",againSureAll:"\
-Start over with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made mascot based on {what}. Not affiliated with\
- {owner}.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are a nod to films, games and memes.",creditsAll:"\
-All credits",fromPlugin:"From the plugin {name}",addons:"From other plugins",addonsHelp:"Switch one off and nothing of it is here. What you bought is kept.",addonTells:"Tells them \
-what is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"colours",brings_snacks:"snacks",brings_tricks:"tricks",brings_mascots:"mascots",forget:"Everybody\
- back home",forgetHelp:"After you dragged them around",forgetDo:"Send"},other={};var say=(k,v={})=>(other[k]??WORDS3[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");function snailLine(way,{odds,snacks:[a,b],sure}){let minutes2=way&&Math.max(1,Math.ceil(way.left/60)),
+ only peek over the edge",unhush:"End quiet",stats:"Fed {fed} times, played {played} times, days in a row: {days}.",since:"Moved in on {day}.",peckish:"Could eat something.",content:"\
+Well fed.",secrets:"Secrets",secretsHelp:"They happen by themselves, or when you do something clever. The switch says whether one may play by itself.",secretsNone:"They happen by t\
+hemselves, or when you do something clever. Here is a hint for each.",toGo:"{n} to go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"\
+Show {name} again",achievements:"Achievements",achievementsHelp:"Every one is a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"\
+Bronze",medal_silver:"Silver",medal_gold:"Gold",reached:"Reached",progressOf:"{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a ti\
+p",sealedTip:"Tip",sealedGo:"Read their letter",wearsNow:"Wears: {what}",tryHelp:"Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go t\
+ogether.",rarity_common:"Common",rarity_uncommon:"Uncommon",rarity_rare:"Rare",rarity_epic:"Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"\
+Costumes",colours:"Colours",backs:"Backgrounds",backLook:"Look at {name}",backNow:"Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip \
+is paid for once, and then all of them can go.",backStop:"Go back",back_cave:NAMES.cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.
+harbour,back_site:NAMES.site,back_clouds:NAMES.clouds,back_street:NAMES.street,back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_desert:NAMES.
+desert,back_woods:NAMES.woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"\
+Mascots",group_where:"Places",group_does:"Behaviour",group_sound:"Sound",group_progress:"Progress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"\
+Dear you,",letter:"we live here for free, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very pr\
+oud.",letterFrom:"From all of us",tipAsk:"Did you leave one? Then we dress up for you.",tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each o\
+f us, under Outfits.",website:"Website",problem:"Report a problem",impressum:"Impressum",sOwn:"Your own mascots",ownHelp:"Add one that somebody made, or make one yourself: a pictur\
+e with a few animations and a list of what it can do. No programming.",ownAdd:"Add a mascot",ownDrop:"or drop its file here: a .mascot, a Codex pet, or a sheet from Aseprite with i\
+ts JSON",ownGuide:"How to make one",ownLooking:"Looking at it...",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations.\
+ The rest is played with those.",ownHasOne:"Drawn: 1 animation. The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",
+ownN_secrets:"secrets",ownN_scenes:"scenes with the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"\
+Needs you",ownShow_done:"Finished",ownShow_failed:"Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"\
+{name} is here already. The new one keeps its level, snacks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here \
+again:",ownTips:"It works. Something could be better:",ownMore:"And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use i\
+t somewhere else.",ownSave:"Save as file",ownSaveOf:"Save {name} as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case \
+it comes back, the file is not.",ownYes:"Yes, remove",ownKeep:"Keep it",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound\
+ off",sound:"Volume",soundHelp:"How loud all of them are. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo\
+ comes from the side they are on. Single sounds the same in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",
+size_medium:"Medium",size_large:"Large",size_huge:"Huge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Y\
+our messages in the chat",place_cards:"Cards on the start page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the c\
+hat (only those who can hang)",placesHelp:"Click where they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least\
+ one place",map_box:"Message box",map_floor:"Bottom of the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title b\
+ar",wander:"How much they wander",wander_none:"Stay put",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",
+side_middle:"Middle",side_right:"Right",sideHelp:"Drag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window to\
+o when something heavy lands",shakeHelp:"The mascots are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"\
+Without an open chat there is no sidebar, so it opens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers fo\
+r subagents",min:"{n} min",never:"Never",surprisesOften:"Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"\
+Quiet mode",quiet_off:"Off",quiet_calm:"Sit still",quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They pe\
+ek over the edge between these times.",from:"From",to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through the\
+m",throughHelp:"You can still open this from Plugins.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Sna\
+il post",snailHelp:"While you work, a snail brings a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active m\
+inutes away.",snailReady:"A bundle is waiting to be opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it tha\
+t can’t be bought. You have had {had}.",snailOdds:"Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, lege\
+ndary {legendary} %. Nothing comes twice, and at least one bundle in {sure} has something to keep.",hunger:"Get peckish now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"\
+Reset settings",resetHelp:"Back to how they came. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements.\
+ Names and settings stay. Starting over with all of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}?\
+ This cannot be undone.",againSureAll:"Start over with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made masc\
+ot based on {what}. Not affiliated with {owner}.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are \
+a nod to films, games and memes.",creditsAll:"All credits",fromPlugin:"From the plugin {name}",addons:"From other plugins",addonsHelp:"Switch one off and nothing of it is here. Wha\
+t you bought is kept.",addonTells:"Tells them what is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"colours",brings_snacks:"snacks",brings_tricks:"tric\
+ks",brings_mascots:"mascots",forget:"Everybody back home",forgetHelp:"After you dragged them around",forgetDo:"Send"},other={};var say=(k,v={})=>(other[k]??WORDS3[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");function snailLine(way,{odds,snacks:[a,b],sure}){let minutes2=way&&Math.max(1,Math.ceil(way.left/60)),
 now3=way&&(way.ready?say("snailReady"):way.done?say("snailDone"):say("snailLeft",{n:minutes2}));return[say("snailHelp"),now3,way?.next&&say("snailNext",way),say("snailOdds",{a,b,sure,
 ...odds,coins:odds.coin+odds.coins})].filter(Boolean).join(" ")}var plain2=(_,v)=>{if(typeof v=="function")throw new TypeError("no name");return v};var drawer=new Map,WANDERS={cobble:["marshmallow"],moby:["shower","ponder","rush","proud","sulk","shaken"]},late2=new Set,thrift={every:1,together:1,spent:0,walked:0,due:null,turn(together){
 Object.assign(thrift,{together:Math.max(1,together),spent:0,walked:0,due:null});for(let me of late2)if(late2.delete(me),performance.now()-me.asked<GONE)return void(thrift.due=me)}},
@@ -4475,14 +4476,14 @@ met:s.met.includes(p.id),looks:[p.wear[0].id,p.colours[0]?.id||""]})):[],scenes:
 k)||say(`all_${k}`),s.world.together.nameOf(k)?"yours":GAMES2.includes(k)?"games":COSY.includes(k)?"cosy":"pranks"]):[],pets:settings.pets.map(id3=>{let pack=s.pack(id3),own4=s.save.
 pets[id3],colour3=coloured(pack,own4,settings),rack2=rackOf(pack),scene2=s.scene(id3),card={id:id3,name:s.nameOf(id3),looks:[s.wears(pack),colour3||""],scene:scene2.scene};return id3!==
 (settings.pets.includes(pet)?pet:settings.pets[0])?card:{...card,plain:pack.wear[0].id,level:levelOf(own4.xp),part:Math.round(progress(own4.xp)*100)/100,mood:`${settings.hunger?`${say(
-hungry(own4,settings)?"peckish":"content")} `:""}${say("stats",{fed:own4.n.feed||0,played:own4.n.play||0,days:own4.days||1})}`,racks:Object.fromEntries(["head","neck","hand","full"].
-map(k=>[k,pack.slotNames?.[k]||say(`wear_${k}`)])),foods:goods3(s,pack,own4,"foods",f=>({left:own4.snacks[f.id]||0,play:[f.after||f.eat,{item:f.id,...f.skip?{skip:!0}:{}}]})),wear:goods3(
-s,pack,own4,"wear",x=>({rack:rack2(x),alone:putOn(pack,pack.wear[0].id,x.id),worn:putOn(pack,s.wears(pack),x.id),...s.isOn(id3,x.id)?{on:!0}:{}})),colours:goods3(s,pack,own4,"colou\
-rs",x=>({swatch:x.swatch,...x.id===colour3?{on:!0}:{}})),backs:s.backs(id3).map(x=>({id:x.id,name:nameOf2(x.scene),scene:x.scene,...x.rarity?{rare:RARITY[x.rarity].colour}:{},...x.
-open?{}:x.reward?{sealed:!0,about:say("sealed")}:{price:priceOf(x,!0),about:`${say(`rarity_${x.rarity}`)}. ${say("backTrip")}`},...x.id===scene2.id?{on:!0}:{}})),acts:(pack.acts||[]).
-map(a=>[a.id,a.name,typeof a.play=="string"?a.play:pack.anims[a.id]?a.id:"moment"]),secrets:secretsOf(pack,own4).map(x=>({id:x.id,hint:x.hint,...x.found?{found:!0,name:x.name,wear:x.
-wear?.[0]||pack.wear[0].id,drawn:!!pack.anims[x.id],off:settings.muted.includes(`${id3}:${x.id}`),always:!!x.on}:{level:x.locked?x.level:0}})),badges:achievementsOf(pack,own4).map(
-a=>({id:a.id,name:a.name,how:a.how,n:a.n,of:a.of,...a.got?{got:!0,metal:a.metal}:{},...a.done?{done:medalDay(a.at)||"Reached"}:{}}))}})}}function tidy(pack,px){let{W:W6}=pack,of=new Int32Array(px.length),pieces2=[];if(px.forEach((on2,i)=>{if(!on2||of[i])return;let p={l:[i],x0:W6,x1:0,y0:pack.H,y1:0};of[i]=pieces2.push(
+hungry(own4,settings)?"peckish":"content")} `:""}${say("stats",{fed:own4.n.feed||0,played:own4.n.play||0,days:own4.days||1})}${own4.since?` ${say("since",{day:medalDay(own4.since)})}`:
+""}`,racks:Object.fromEntries(["head","neck","hand","full"].map(k=>[k,pack.slotNames?.[k]||say(`wear_${k}`)])),foods:goods3(s,pack,own4,"foods",f=>({left:own4.snacks[f.id]||0,play:[
+f.after||f.eat,{item:f.id,...f.skip?{skip:!0}:{}}]})),wear:goods3(s,pack,own4,"wear",x=>({rack:rack2(x),alone:putOn(pack,pack.wear[0].id,x.id),worn:putOn(pack,s.wears(pack),x.id),...s.
+isOn(id3,x.id)?{on:!0}:{}})),colours:goods3(s,pack,own4,"colours",x=>({swatch:x.swatch,...x.id===colour3?{on:!0}:{}})),backs:s.backs(id3).map(x=>({id:x.id,name:nameOf2(x.scene),scene:x.
+scene,...x.rarity?{rare:RARITY[x.rarity].colour}:{},...x.open?{}:x.reward?{sealed:!0,about:say("sealed")}:{price:priceOf(x,!0),about:`${say(`rarity_${x.rarity}`)}. ${say("backTrip")}`},
+...x.id===scene2.id?{on:!0}:{}})),acts:(pack.acts||[]).map(a=>[a.id,a.name,typeof a.play=="string"?a.play:pack.anims[a.id]?a.id:"moment"]),secrets:secretsOf(pack,own4).map(x=>({id:x.
+id,hint:x.hint,...x.found?{found:!0,name:x.name,wear:x.wear?.[0]||pack.wear[0].id,drawn:!!pack.anims[x.id],off:settings.muted.includes(`${id3}:${x.id}`),always:!!x.on}:{level:x.locked?
+x.level:0}})),badges:achievementsOf(pack,own4).map(a=>({id:a.id,name:a.name,how:a.how,n:a.n,of:a.of,...a.got?{got:!0,metal:a.metal}:{},...a.done?{done:medalDay(a.at)||"Reached"}:{}}))}})}}function tidy(pack,px){let{W:W6}=pack,of=new Int32Array(px.length),pieces2=[];if(px.forEach((on2,i)=>{if(!on2||of[i])return;let p={l:[i],x0:W6,x1:0,y0:pack.H,y1:0};of[i]=pieces2.push(
 p);for(let q of p.l){let x=q%W6,y=(q-x)/W6;[p.x0,p.x1,p.y0,p.y1]=[Math.min(p.x0,x),Math.max(p.x1,x),Math.min(p.y0,y),Math.max(p.y1,y)];for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){let k=q+
 b*W6+a;x+a<0||x+a>=W6||!px[k]||of[k]||(of[k]=of[i],p.l.push(k))}}}),pieces2.length<2)return px;let body=pieces2.reduce((a,b)=>b.l.length>a.l.length?b:a),out=[...px];for(let p of pieces2)
 if(p.l.length<body.l.length*.05&&(p.y1<body.y0||p.x1<body.x0||p.x0>body.x1))for(let i of p.l)out[i]=null;return out}var L2=0,R4=194,T=0,B2=104,INK13="#17131c",rgb2=new Map,parse=c=>{let v=rgb2.get(c);return v||rgb2.set(c,v=[1,3,5,7].map(i=>i<c.length?parseInt(c.slice(i,i+2),16):255)),v};function sheet2(more=0,up=0,down2=0){L2=-more,R4=194+more,T=-up,B2=104+down2;let p=new Picture(194+more*2,B2-T);return p.ox=more,p.oy=up,p}var hash=n=>{let v=Math.sin(n*127.1+11.7)*
