@@ -15923,13 +15923,13 @@ find(Boolean);if(suit?.mouse?.(d,x,y,o,"back"),o.side){let flip2=o.side<0,X2=(i,
 o.tail||0)>0?1:0,leg=([a2,b],c,i)=>{a2=Math.round(a2),b=Math.round(b);let u=a2,v=b,h=Math.round(a2*.5),n=Math.max(1,v+1);px(INK13,[h-1,-1,4,n],[u-2,v,4,1]),px(c,[h,-1,2,1]),n>1&&px(
 c,[Math.round((h+u)/2),0,2,n-1]),v>-1?px(i,[u-1,v,3,1]):px(i,[u-1,v,2,1])};o.notail||(px(INK13,[6,-4,1,2],[7,-5-t,2,3]),px(PK,[6,-3],[7,-4],[8,-5-t])),leg(o.b||[3,0],dk,"#c97884"),
 leg(o.a||[-2,0],md,PK),art(d,flip2?x-5:x-7,y-9+(q?1:0),MOUSE,{K:INK13,L:hi,M:md,D:dk,P:PK},flip2);let e2=q?1:0;o.shut?px(INK13,[-5,-4+e2,2,1]):(px(INK13,[-4,-5+e2,1,2]),o.wide&&(px(
-INK13,[-5,-5+e2,1,2]),px(WHITE2,[-5,-5+e2]))),hat&&inked(d,X2(-5,hat[0][0].length),y-9-hat[0].length+1+e2,hat[0],hat[1],flip2)}else{let c=y-3,ry=3.1-q*.55,rx=3.8+q*.6,e2=Math.round(
-q*.7),lean3=Math.round(o.lean||0);if(o.arms)for(let m of[-1,1]){let[u,v]=o.arms==="up"?[m*5,-9]:o.arms==="out"?[m*7,-4]:[m*3,-3];if(o.arms!=="in"){let a2=x+m*3-(m<0?1:0),b=x+u-(m<0?
-1:0);part3(d,l=>{line3(l,a2,c+e2,b,y+v,1,2),o.arms==="out"&&line3(l,a2,c+e2+1,b,y+v+1,1,2)},[dk,md],{tidy:!1}),rect(d,b,y+v,2,o.arms==="out"?2:1,PK)}}part3(d,l=>{for(let m of[-1,1])
-ell(l,x+m*3+lean3,c-2.6+q*.5+e2,1.9,1.9)},R4,{n:1}),row3(d,x+lean3,c+e2,PK,[-3,-3+Math.round(q*.5),1,2],[3,-3+Math.round(q*.5),1,2]),part3(d,l=>{ell(l,x,c+e2,rx,ry),rect(l,x-2.6,c+
-e2+2-Math.round(q*.7),5,2)},R4,{n:2});let f=c+e2,gx=lean3+(o.gx||0);o.happy?row3(d,x+gx,f,INK13,[-3,0],[-2,-1],[-1,0],[1,0],[2,-1],[3,0]):o.shut?row3(d,x+gx,f,INK13,[-2,0,2],[1,0,2]):
-o.up?row3(d,x+gx,f,INK13,[-2,-2,1,2],[2,-2,1,2]):q>1?row3(d,x,f,INK13,[-3,0],[-2,-1],[2,-1],[3,0]):o.wide?(row3(d,x+gx,f,WHITE2,[-3,-2,2,3],[2,-2,2,3]),row3(d,x+gx,f,INK13,[-2,-1,1,
-2],[2,-1,1,2])):row3(d,x+gx,f,INK13,[-2,-1,1,2],[2,-1,1,2]),rect(d,x+gx,f+(q>1?0:1),1,1,PK),o.open&&rect(d,x+gx-1,f+2,3,1,MOUTH4[0]),o.arms==="in"&&row3(d,x,f,hi,[-2,2],[2,2]);for(let[
+INK13,[-5,-5+e2,1,2]),px(WHITE2,[-5,-5+e2]))),hat&&inked(d,X2(-6,hat[0][0].length),y-6-hat[0].length+e2,hat[0],hat[1],flip2)}else{let c=y-3,ry=3.1-q*.55,rx=3.8+q*.6,e2=Math.round(q*
+.7),lean3=Math.round(o.lean||0);if(o.arms)for(let m of[-1,1]){let[u,v]=o.arms==="up"?[m*5,-9]:o.arms==="out"?[m*7,-4]:[m*3,-3];if(o.arms!=="in"){let a2=x+m*3-(m<0?1:0),b=x+u-(m<0?1:
+0);part3(d,l=>{line3(l,a2,c+e2,b,y+v,1,2),o.arms==="out"&&line3(l,a2,c+e2+1,b,y+v+1,1,2)},[dk,md],{tidy:!1}),rect(d,b,y+v,2,o.arms==="out"?2:1,PK)}}part3(d,l=>{for(let m of[-1,1])ell(
+l,x+m*3+lean3,c-2.6+q*.5+e2,1.9,1.9)},R4,{n:1}),row3(d,x+lean3,c+e2,PK,[-3,-3+Math.round(q*.5),1,2],[3,-3+Math.round(q*.5),1,2]),part3(d,l=>{ell(l,x,c+e2,rx,ry),rect(l,x-2.6,c+e2+2-
+Math.round(q*.7),5,2)},R4,{n:2});let f=c+e2,gx=lean3+(o.gx||0);o.happy?row3(d,x+gx,f,INK13,[-3,0],[-2,-1],[-1,0],[1,0],[2,-1],[3,0]):o.shut?row3(d,x+gx,f,INK13,[-2,0,2],[1,0,2]):o.
+up?row3(d,x+gx,f,INK13,[-2,-2,1,2],[2,-2,1,2]):q>1?row3(d,x,f,INK13,[-3,0],[-2,-1],[2,-1],[3,0]):o.wide?(row3(d,x+gx,f,WHITE2,[-3,-2,2,3],[2,-2,2,3]),row3(d,x+gx,f,INK13,[-2,-1,1,2],
+[2,-1,1,2])):row3(d,x+gx,f,INK13,[-2,-1,1,2],[2,-1,1,2]),rect(d,x+gx,f+(q>1?0:1),1,1,PK),o.open&&rect(d,x+gx-1,f+2,3,1,MOUTH4[0]),o.arms==="in"&&row3(d,x,f,hi,[-2,2],[2,2]);for(let[
 k,u]of[[o.a,-2],[o.b,3]]){let[a2,b]=k||[0,0];rect(d,x+u-1+Math.round(a2),y+Math.round(b),2,1,PK)}if(hat){let[rows2,pal,up=0]=hat;inked(d,x+lean3-(rows2[0].length>>1),f-4-rows2.length+
 1+up,rows2,pal)}}if(suit?.mouse?.(d,x,y,o,"front"),o.sweat!==void 0&&o.sweat!==null){let k=o.sweat,h=Math.round(Math.sin(k/8*3.1)*2);row3(d,x+5+Math.round(k*.8),y-6-h,"#7cc7ff",[0,
 0,1,2])}}),cushion2=(d,dent,C2,hide)=>{part3(d,l=>poly(l,[[18,46],[23,47-1.7],[38,47-1.6+dent],[53,47-1.7],[58,46],[57.4,47+1.6],[53,47+2.8],[38,47+2.4+dent*.6],[23,47+2.8],[18.6,47+
@@ -16044,144 +16044,152 @@ b4ec90"],PINK=["#d2557f","#ff8fb0","#ffd0dc"],ORANGE=["#c9540f","#f58a24","#ffc0
 t,l=>blob(l,[[x-w,y-4],[x-w+.6,y-4-h*.55],[x-u,y-4-h],[x+u,y-4-h],[x+w-.6,y-4-h*.55],[x+w,y-4],[x,y-3.6]]),c,{n}),rim=(t,x,y,w,h,c)=>part3(t,l=>rect(l,x-w,y,w*2+1,h),c,{tidy:!1,n:1}),
 blossom=(t,x,y,c=PINK,m=GOLD4[1])=>{part3(t,l=>{for(let[i,j]of[[-2,0],[2,0],[0,-2],[0,2]])ell(l,x+i,y+j,1.6,1.6)},c,{tidy:!1}),rect(t,x,y,1,1,m)};Object.assign(HATS,{winter:(t,x,y)=>{
 dome(t,x,y-1,10,TEAL);for(let i=-8;i<9;i+=4)line3(t,x+i,y-8,x+i*.6,y-13,TEAL[0]);rim(t,x,y-8,11,4,CHINA);for(let i=-9;i<11;i+=3)rect(t,x+i,y-7,1,2,CHINA[0]);part3(t,l=>ell(l,x,y-17,
-3.4,3.2),CHINA,{n:1})},santa:(t,x,y)=>{part3(t,l=>blob(l,[[x-10,y-5],[x-8,y-12],[x-1,y-17],[x+8,y-16],[x+15,y-8],[x+12,y-6.4],[x+9,y-9],[x+10,y-5]]),REDS2,{n:2}),rim(t,x,y-8,11,4,FLUFF),
-part3(t,l=>ell(l,x+14,y-5.4,3,3),FLUFF,{n:1})},party:(t,x,y)=>{let s=part3(t,l=>poly(l,[[x-6.6,y-5],[x,y-21],[x+7,y-5]]),SKY,{n:2});inside3(t,s,l=>{for(let j=0;j<4;j++)poly(l,[[x-9,
-y-6-j*5],[x+9,y-10-j*5],[x+9,y-8-j*5],[x-9,y-4-j*5]])},GOLD4[1]),part3(t,l=>ell(l,x,y-21,2.6,2.6),REDS2,{tidy:!1})},tophat:(t,x,y)=>{{let s=part3(t,l=>{poly(l,[[x-9.4,y-5],[x-11,y-
-20],[x+11,y-20],[x+9.4,y-5]]),ell(l,x,y-20,11,1.6)},BLACK,{n:2});inside3(t,s,l=>rect(l,x-12,y-11,25,3),REDS2[1]),inside3(t,s,l=>rect(l,x+7,y-11,6,3),REDS2[0]),inside3(t,s,l=>rect(l,
-x-9,y-18,2,6),BLACK[2])}part3(t,l=>blob(l,[[x-15,y-7],[x,y-6],[x+15,y-7],[x+14,y-4.6],[x,y-4],[x-14,y-4.6]]),BLACK,{n:1})},crown:(t,x,y)=>{part3(t,l=>poly(l,[[x-9.6,y-5],[x-11,y-15],
-[x-6,y-10],[x,y-17],[x+6,y-10],[x+11,y-15],[x+9.6,y-5]]),GOLD4,{n:2});for(let[i,j,c]of[[-11,-16,REDS2[1]],[0,-18,SKY[1]],[11,-16,REDS2[1]]])part3(t,l=>rect(l,x+i-1,y+j-1,3,3),[c],{
-tidy:!1}),rect(t,x+i-1,y+j-1,1,1,WHITE2);for(let[i,c]of[[-6,SKY[1]],[0,REDS2[1]],[6,SKY[1]]])rect(t,x+i-1,y-8,2,2,c)},chef:(t,x,y)=>{part3(t,l=>{ell(l,x-7,y-15,5.6,5),ell(l,x+7,y-15,
-5.6,5),ell(l,x,y-17,6.6,5.6),rect(l,x-9,y-14,19,8)},FLUFF,{n:2});for(let i of[-5,0,5])rect(t,x+i,y-13,1,5,FLUFF[0]);rim(t,x,y-8,10,4,FLUFF)},straw:(t,x,y)=>{dome(t,x,y-1,10,STRAW,10,
-8),rect(t,x-9,y-9,20,3,REDS2[1]),rect(t,x+7,y-9,4,3,REDS2[0]),part3(t,l=>blob(l,[[x-19,y-5],[x-10,y-7],[x+10,y-7],[x+19,y-5],[x+10,y-3.4],[x-10,y-3.4]]),STRAW,{n:1});for(let i=-15;i<
-17;i+=4)rect(t,x+i,y-5,2,1,STRAW[0])},cowboy:(t,x,y)=>{part3(t,l=>blob(l,[[x-10,y-6],[x-9,y-16],[x-4,y-17],[x,y-14.6],[x+4,y-17],[x+9,y-16],[x+10,y-6]]),WOOD3,{n:2}),rect(t,x-9,y-9,
-20,2,INK13),rect(t,x-1,y-9,3,2,GOLD4[1]),part3(t,l=>blob(l,[[x-20,y-10],[x-14,y-7],[x,y-6.4],[x+14,y-7],[x+20,y-10],[x+16,y-4.6],[x,y-3.4],[x-16,y-4.6]]),WOOD3,{n:1})},cheesehat:(t,x,y)=>{
-let s=part3(t,l=>poly(l,[[x-13,y-4.1],[x-13,y-8],[x+12,y-16],[x+12,y-4.1]]),CHEESE,{n:1,tidy:!1});inside3(t,s,l=>{for(let i=-12;i<12;i++)rect(l,x+i,Math.round(y-8-(i+13)*.32)+1,1,2)},
-CHEESE[2]),inside3(t,s,l=>{for(let[i,j,w,h]of[[-7,-8,3,2],[0,-8,4,3],[7,-12,3,3],[8,-6,3,2],[-11,-6,2,1]])rect(l,x+i,y+j,w,h)},CHEESE[0])},flowers:(t,x,y)=>{part3(t,l=>curve(l,[[x-
-11.6,y-2],[x-8,y-6.6],[x+8,y-6.6],[x+11.6,y-2]],3.4,3.4),LEAF2,{tidy:!1});for(let[i,j,m]of[[-6,-9,-1],[6,-9,1],[0,-10,1],[12,-7,1],[-12,-7,-1]])part3(t,l=>poly(l,[[x+i-1.6,y+j+3],[
-x+i+m*2.4,y+j-2],[x+i+1.8,y+j+3]]),LEAF2,{tidy:!1});blossom(t,x-9,y-6),blossom(t,x-3,y-8,CHINA),blossom(t,x+3,y-8,["#c98a1b","#ffd34d","#fff0b0"],"#a8703c"),blossom(t,x+9,y-6,PLUMY)},
-bow:(t,x,y)=>{for(let m of[-1,1])part3(t,l=>poly(l,[[x+6,y-8],[x+6+m*3,y-3.4],[x+6+m*7,y-4],[x+6+m*3,y-9]]),PINK,{n:1}),part3(t,l=>blob(l,[[x+6,y-8],[x+6+m*5,y-14],[x+6+m*10,y-13],
-[x+6+m*10,y-6],[x+6+m*5,y-5]]),PINK,{n:2}),line3(t,x+6+m*4,y-8,x+6+m*7,y-9,PINK[0]);part3(t,l=>ell(l,x+6,y-9,2.6,2.8),PINK,{n:1})},nightcap:(t,x,y)=>{let s=part3(t,l=>blob(l,[[x-10,
-y-5],[x-8,y-13],[x,y-17],[x+10,y-14],[x+17,y-4],[x+15,y+2],[x+12,y-5],[x+9,y-8],[x+10,y-5]]),BLUE2,{n:2});inside3(t,s,l=>{for(let[i,j]of[[-5,-9],[1,-13],[4,-8],[9,-11],[13,-5]])rect(
-l,x+i,y+j,2,2)},"#fff3b8"),rim(t,x,y-7,11,3,FLUFF),part3(t,l=>ell(l,x+14,y+4,2.8,2.8),FLUFF,{n:1})},pirate:(t,x,y)=>{part3(t,l=>blob(l,[[x-17,y-7],[x-11,y-15],[x,y-18],[x+11,y-15],
-[x+17,y-7],[x+11,y-4.4],[x,y-6],[x-11,y-4.4]]),BLACK,{n:2}),curve(t,[[x-15,y-8],[x-9,y-14],[x+9,y-14],[x+15,y-8]],1,1,GOLD4[1]),art(t,x-3,y-13,[".wwwww.","wwwwwww","wkwwwkw",".wwww\
-w.",".w.w.w."],{w:WHITE2,k:INK13})},acorn:(t,x,y)=>{let s=dome(t,x,y-1,9,WOOD3,11.4,7);inside3(t,s,l=>{for(let j=0;j<5;j++)for(let i=-12+j%2*2;i<13;i+=4)rect(l,x+i,y-6-j*2,2,1)},WOOD3[0]),
-part3(t,l=>line3(l,x,y-15,x+2,y-19,1,2),WOOD3,{tidy:!1}),part3(t,l=>blob(l,[[x+3,y-17],[x+8,y-21],[x+12,y-19],[x+8,y-15.6]]),ORANGE,{n:1}),rect(t,x+5,y-18,5,1,ORANGE[0])},witch:(t,x,y)=>{
-part3(t,l=>blob(l,[[x-9,y-7],[x-5,y-15],[x+1,y-21],[x+9,y-23],[x+13,y-19],[x+7,y-18],[x+9,y-7]]),PLUMY,{n:2}),rect(t,x-8,y-10,18,3,ORANGE[1]),part3(t,l=>rect(l,x-1,y-11,4,4),GOLD4,
-{tidy:!1}),rect(t,x,y-10,2,2,ORANGE[0]),part3(t,l=>blob(l,[[x-18,y-6],[x,y-8],[x+18,y-6],[x+14,y-3.8],[x,y-3.4],[x-14,y-3.8]]),PLUMY,{n:1})},eggshell:(t,x,y)=>{part3(t,l=>poly(l,[[
-x-11,y-4],[x-10,y-12],[x-5,y-17],[x+5,y-17],[x+10,y-12],[x+11.4,y-3],[x+7.6,y-8.4],[x+4,y-3.4],[x,y-8.4],[x-4,y-3.4],[x-7.6,y-8.4],[x-11.4,y-3]]),CHINA,{n:2});for(let[i,j,c]of[[-6,
--11,PINK[1]],[1,-14,SKY[1]],[5,-10,GOLD4[1]],[-1,-9,LEAF2[1]]])ell(t,x+i,y+j,1.4,1.4,c)},sprout:(t,x,y)=>{part3(t,l=>curve(l,[[x,y-6],[x-1,y-9],[x+1,y-12],[x,y-14]],2,2),LEAF2,{tidy:!1}),
-part3(t,l=>blob(l,[[x,y-14],[x-5,y-20],[x-11,y-18],[x-7,y-13]]),LEAF2,{n:2}),part3(t,l=>blob(l,[[x,y-14],[x+5,y-21],[x+12,y-19],[x+7,y-13]]),LEAF2,{n:2}),line3(t,x-8,y-17,x-2,y-15,
-LEAF2[0]),line3(t,x+9,y-18,x+2,y-15,LEAF2[0])},shades:(t,x,y,S)=>{let k=Math.round(S.P.fx);for(let m of[-1,1])part3(t,l=>ell(l,x+k+m*5+(m>0,0),y-1,4.6,3.6),PINK,{n:1}),part3(t,l=>ell(
-l,x+k+m*5,y-1,3.4,2.7),[BLACK[1]],{ink:null}),line3(t,x+k+m*5-2,y-1,x+k+m*5,y-3,"#8f8bb8"),rect(t,x+k+m*5+1,y-1,1,1,"#5d6086");rect(t,x+k-1,y-2,3,1,PINK[0])},glitter:(t,x,y)=>{let s=dome(
-t,x,y-2,11,PLUMY,10,8);inside3(t,s,l=>{for(let j=0;j<6;j++)for(let i=-10+j*5%4;i<11;i+=4)rect(l,x+i,y-7-j*2,1,1)},"#ffe08a"),part3(t,l=>blob(l,[[x-14,y-7],[x,y-8],[x+14,y-7],[x+13,
-y-4.4],[x,y-3.8],[x-13,y-4.4]]),GOLD4,{n:1}),star(t,x+5,y-13,2,"#fff3b8")},hearts:(t,x,y)=>{part3(t,l=>curve(l,[[x-9,y-5],[x-5,y-8],[x+5,y-8],[x+9,y-5]],2,2),REDS2,{tidy:!1});for(let m of[
--1,1])line3(t,x+m*5,y-8,x+m*6,y-13,INK13),inked(t,x+m*7-3,y-19,[".##.##.","#######","#######",".#####.","..###..","...#..."],{"#":"#ff4d6d"}),rect(t,x+m*7-2,y-18,1,1,"#ffc0cc")}}),
-Object.assign(MINI,{winter:[["..w..",".ttt.","wwwww"],{t:TEAL[1],w:WHITE2}],santa:[["..rr.",".rrrw","wwww."],{r:REDS2[1],w:WHITE2}],party:[["..r..","..y..",".sss.",".yyy."],{r:REDS2[1],
-y:GOLD4[1],s:SKY[1]}],tophat:[[".kkk.",".kkk.",".rrr.","kkkkk"],{k:BLACK[1],r:REDS2[1]}],crown:[["y.y.y","yyyyy"],{y:GOLD4[1]}],chef:[[".www.","wwwww",".www."],{w:WHITE2}],straw:[[
-"..sss..","..rrr..","sssssss"],{s:STRAW[1],r:REDS2[1]}],cowboy:[["..www..","w.ddd.w",".wwwww."],{w:WOOD3[1],d:WOOD3[0]}],cheesehat:[["...yy",".yyyo","yoyyy"],{y:"#ffd34d",o:"#d99a1\
-e"}],flowers:[["p.w.y","gpgyg"],{p:PINK[1],w:WHITE2,y:GOLD4[1],g:LEAF2[1]}],bow:[["pp.pp","pdddp","pp.pp"],{p:PINK[1],d:PINK[0]}],nightcap:[["..bbb",".bbbw","wwww."],{b:BLUE2[1],w:WHITE2}],
-pirate:[["..kkk..",".kkwkk.","kkkkkkk"],{k:BLACK[1],w:WHITE2}],acorn:[["..d..",".www.","wdwdw"],{w:WOOD3[1],d:WOOD3[0]}],witch:[["...pp","..pp.",".ooo.","ppppp"],{p:PLUMY[1],o:ORANGE[1]}],
-eggshell:[[".www.","wpwsw","w.w.w"],{w:WHITE2,p:PINK[1],s:SKY[1]}],sprout:[["gg.gg",".ggg.","..g.."],{g:LEAF2[1]}],glitter:[[".pyp.",".ppp.","yyyyy"],{p:PLUMY[1],y:GOLD4[1]}],hearts:[
-["r...r",".k.k.",".rrr."],{r:"#ff4d6d",k:INK13}]});let nape=(S,a2,b,deep,r2=1.1)=>{let[x,y]=headAt2(S.P),e2=[],up=S.P.sit>.5;a2*=up?.72:.8,up&&(b=Math.min(b,-a2));for(let i=0;i<=16;i++){
-let t=lerp3(a2,b,i/16);e2.push([x+13*r2*Math.sin(t)+(up?0:.6),Math.min(y+3+9*r2*Math.cos(t),up?99:44)])}return[...e2,...e2.slice().reverse().map(([u,v])=>[u-(u-x)*deep*.075,v-(v-y-
-3)*deep*.11-(up?deep*.3:0)])]},band=(d,S,c,a2=-1.1,b=2.15,deep=3)=>part3(d,l=>poly(l,nape(S,a2,b,deep)),c,{n:1,tidy:!1}),chin=S=>{let[x,y]=headAt2(S.P);return[Math.round(x+S.lerp(12.4,
-13,0)),Math.round(y+S.lerp(9,4,12))]};Object.assign(NECKS2,{bell:{draw:(d,S)=>band(d,S,REDS2),over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>ell(l,x,y,2.8,2.8),GOLD4,{tidy:!1}),rect(d,x-
-2,y,5,1,GOLD4[0]),rect(d,x,y+1,1,1,INK13)}},scarf:{draw:(d,S)=>{let[x,y]=headAt2(S.P),up=S.P.sit>.5,end=(a2,b)=>{let t=part3(d,l=>{poly(l,[[a2-3,b],[a2+3.4,b-.6],[a2+4.4,b+10],[a2-
-2.6,b+10.6]]);for(let i of[-2,0,2,4])rect(l,a2+i,b+10,1,3)},LEAF2,{n:1,tidy:!1});inside3(d,t,l=>{rect(l,a2-4,b+3,10,2),rect(l,a2-4,b+7,10,2)},WHITE2)};if(up){end(x+8,y+10);let s2=part3(
-d,l=>poly(l,nape(S,-1.25,1.25,5,1.2)),LEAF2,{n:1});inside3(d,s2,l=>{for(let i of[-11,-4,3,10])rect(l,x+i,y+4,2,12)},WHITE2);return}let s=part3(d,l=>curve(l,[[x+7,y-7],[x+16,y-4],[x+
-18,y+4],[x+11,y+10]],5.6,7),LEAF2,{n:1});inside3(d,s,l=>{for(let k of[-1,3.6,8.2])poly(l,[[x+8,y+k-3],[x+24,y+k-5.4],[x+24,y+k-3.2],[x+8,y+k-.8]])},WHITE2),end(x+15,y+5)}},bowtie:{
-draw:(d,S)=>band(d,S,BLACK,-1,2.1,2),over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>{poly(l,[[x,y],[x-7,y-4],[x-7,y+4]]),poly(l,[[x,y],[x+7,y-4],[x+7,y+4]])},BLUE2,{n:1}),part3(d,l=>ell(
-l,x,y,1.8,2),BLUE2,{tidy:!1});for(let i of[-5,4])rect(d,x+i,y-1,1,1,WHITE2)}},bandana:{draw:(d,S)=>band(d,S,REDS2,-1.2,2.2,4),over:(d,S)=>{let[x,y]=chin(S),s=part3(d,l=>poly(l,[[x-
-9,y-2],[x+9,y-2],[x+1,y+6]]),REDS2,{n:1});inside3(d,s,l=>{for(let[i,j]of[[-5,-1],[0,-1],[5,-1],[-2,2],[2,2]])rect(l,x+i,y+j,1,1)},WHITE2)}},medal:{draw:(d,S)=>band(d,S,BLUE2,-1,2.1,
-2),over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>ell(l,x,y+1,4,4),GOLD4,{n:1}),art(d,x-1,y-1,[".#","##",".#",".#"],{"#":GOLD4[0]})}},goldchain:{draw:(d,S)=>{let e2=nape(S,-1.1,2.15,2).slice(
-0,17);for(let[x,y]of e2)part3(d,l=>ell(l,x,y-.5,1.7,1.7),GOLD4,{tidy:!1})},over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>poly(l,[[x-4,y-1],[x-2,y-3],[x+2,y-3],[x+4,y-1],[x,y+4]]),SKY,{n:1}),
-rect(d,x-1,y-2,1,2,WHITE2)}},lei:{draw:(d,S)=>{band(d,S,LEAF2,-1,2.2,2),nape(S,-.95,2.2,2,1.1).slice(0,17).forEach(([x,y],i)=>{i%2===0&&blossom(d,Math.round(x),Math.min(S.P.sit>.5?
-99:43,Math.round(y)),[PINK,CHINA,["#c98a1b","#ffd34d","#fff0b0"]][i/2%3],"#ff7a1f")})}},ruff:{draw:(d,S)=>{let[x,y]=headAt2(S.P),up=S.P.sit>.5,cy2=y+(up?6:2.6),rx=up?18:16.6,ry=up?
-9:12.6,low=up?99:45.6,n=22,t=layer(),s=part3(t,l=>{ell(l,x,cy2,rx-1.4,ry-1.4);for(let i=0;i<n;i++){let a2=(i+.5)*TAU4/n;ell(l,x+(rx-2)*Math.cos(a2),cy2+(ry-2)*Math.sin(a2),2.3,2.3)}
-let[,v]=at3(x,low);for(let k=Math.max(0,Math.round(v+34))*136;k<l.length;k++)l[k]=null},FLUFF,{n:1}),p=layer();for(let i=0;i<n;i++){let a2=i*TAU4/n;for(let j=.45;j<.93;j+=.03)put2(
-p,x+rx*j*Math.cos(a2),cy2+ry*j*Math.sin(a2),"#aab3d2")}p.forEach((c,k)=>{c&&s[k]&&t[k]!==INK13&&(t[k]=c)}),t.forEach((c,k)=>{c&&(d[k]=c)})}}});let S_YEL=["#d99a1e","#ffd84d","#fff3\
-a8"],facing2=(t,S,s,C2=SUITS_C(S),rx=9.6,ry=7.6)=>dyed(t,s,C2,l=>ell(l,S.x+S.P.fx,S.y+2.6+S.P.fy,rx,ry),(COLOURS4[S.o?.colour]||COLOURS4.cream)[0]),SUITS_C=S=>S.C[0],spine=(S,t)=>{
-let q=S.P.sq-S.P.puff;return[S.lerp(37+20*t,34+22*t,46+5*t),S.lerp(24.4+12*t*t,29+9*t*t,27+14*t)+q]},hoops=(l,S,n,w,x0=38,gap=7)=>{for(let i=0;i<n;i++){let x=S.lerp(x0+i*gap,x0-4+i*
-gap,0);if(S.P.sit>.5){let y=30+i*5;curve(l,[[22,y-2],[32,y+2],[44,y+2],[54,y-2]],w,w)}else curve(l,[[x,18],[x+4,26],[x+4,38],[x+1,48]],w,w)}},mini=(d,x,y,o,rows2,pal,up=0)=>{o.side?
-inked(d,o.side<0?x+6-rows2[0].length:x-5,y-8-rows2.length+up,rows2,pal,o.side<0):inked(d,x+Math.round(o.lean||0)-(rows2[0].length>>1),y-6-rows2.length+up+Math.round((o.sq||0)*.7),rows2,
-pal)},YELL=["#c98a14","#ffd23a","#fff0a0"],STEEL3=["#7d86a5","#c9d2ea","#ffffff"],COAL3=["#15131f","#2c2940","#565078"];function fin({x,y},m,k){return[[x+m*(4+k),y-5],[x+m*(7+k),y-
-9],[x+m*12.4,y-18+k*2.4],[x+m*(13-k),y-9],[x+m*(12-k),y]]}function pads(d,p,S){if(S.P.sit<=.5)return;let i=Math.abs(PAWS(S.P)[1].x-p.x)<.01?1:0,m=i?1:-1,[x,y]=armOf(p,i,S.P)[0],l=layer();
-part3(l,q=>poly(q,[[x-m*3,y-4],[x+m*2,y-4.6],[x+m*10.4,y-7],[x+m*8,y-1],[x+m*5,y+2.4],[x+m*1,y+1.4],[x-m*2.4,y-1]]),["#173a7a","#2f63c0","#7ea6ee"],{tidy:!1}),l.forEach((v,k)=>{v&&
-!S.head[k]&&(d[k]=v)})}function blades(d,p,S){let{P}=S;if(atFace(p)||S.o.held||P.nap>.5||P.sheath&&p.far>1)return;let i=Math.abs(PAWS(P)[1].x-p.x)<.01?1:0,A2=armOf(p,i,P),t=clamp2(
-(p.far-1)/5),out=t>.12||P.sit>.3,a2=out?Math.atan2(A2[3][1]-A2[2][1],A2[3][0]-A2[2][0]):Math.PI/2,inward=P.sit>.5&&Math.abs(Math.sin(a2))<=.6&&Math.cos(a2)>0!=i>0,down2=!out||inward||
-Math.abs(Math.sin(a2))>.6,r2=inward||(down2?Math.sin(a2):Math.cos(a2))>0?1:-1,x=Math.round(p.x),y=Math.round(p.y),long=Math.min(out?8:5,down2&&r2>0?55-y-3:9);if(long<3||!down2&&r2>
-0!=(P.sit>.5&&i>0))return;let at22=(j,k)=>down2?[x+j*3,y+r2*(2+k)]:[x+r2*(2+k),y+j*3];for(let ink2 of[1,0])for(let j of[-1,0,1]){let n=long+(j?0:1);for(let k=0;k<=n;k++){let[u,v]=at22(
-j,k);ink2?k===n?rect(d,u,v,1,1,INK13):k&&rect(d,down2?u-1:u,down2?v:v-1,down2?3:1,down2?1:3,INK13):k<n&&rect(d,u,v,1,1,k<1?STEEL3[0]:k<3?STEEL3[1]:WHITE2)}}}Object.assign(SUITS,{maneki:{
-c:[FLUFF,FLUFF],plain:1,m:["#b57614","#ffc93d","#fff3b0"],on:(d,S)=>{let s=S.body;inside3(d,s,l=>ell(l,S.lerp(47,45,46),S.lerp(27,31,30)+S.P.sq-S.P.puff,5,4),ORANGE[1]),inside3(d,s,
-l=>ell(l,S.lerp(56,55,29),S.lerp(37,39,36),4,4.4),BLACK[1]);let[x,y]=[S.lerp(51,49,38),S.lerp(38,41,40)];part3(d,l=>ell(l,x,y,4.6,3.4),GOLD4,{n:1}),rect(d,x-2,y-1,4,1,GOLD4[0]),rect(
-d,x-1,y+1,3,1,GOLD4[0])},face:(t,S,s)=>{inside3(t,s,l=>ell(l,S.x+8,S.y-5,4,3.4),ORANGE[1]),inside3(t,s,l=>ell(l,S.x-9,S.y-4,2.6,2.6),BLACK[1])},collar:(d,S)=>NECKS2.bell.draw(d,S),
-over:(d,S)=>NECKS2.bell.over(d,S)},cupcake:{own:1,c:[PINK,PINK],plain:1,on:(d,S)=>{let s=S.body;dyed(d,s,S.C[0],l=>{for(let i of[0,1])curve(l,S.P.sit>.5?[[24,31+i*7],[32,35+i*7],[44,
-34+i*7],[53,30+i*7]]:[[32,33+i*6],[42,36+i*6],[52,32+i*6],[59,34+i*6]],1,1)},[PINK[0],PINK[0],PINK[1]]),inside3(d,s,l=>{[[41,27],[46,31],[51,28],[55,36],[47,39],[52,41],[42,34],[38,
-30]].forEach(([x,y],i)=>rect(l,S.lerp(x,x-2,x-8),S.lerp(y,y+3,y),i%2?2:1,i%2?1:2,[WHITE2,"#7be0c4","#ffd166","#6cc4ec"][i%4]))},1)},face:(t,S,s)=>facing2(t,S,s),hat:(t,x,y)=>{part3(
-t,l=>{ell(l,x-4,y-7,6,3),ell(l,x+5,y-7.4,5,3),ell(l,x,y-10,5,3)},PINK,{n:1}),part3(t,l=>ell(l,x+1,y-14,3,3),REDS2,{tidy:!1}),line3(t,x+1,y-17,x+5,y-21,LEAF2[0])},cushion:d=>{part3(
-d,l=>poly(l,[[17,45],[59,45],[54,51],[22,51]]),["#c98ab8","#fff0f6",WHITE2],{n:1});for(let x=21;x<57;x+=4)line3(d,x,45,x+(38-x)*.12,50,"#e8a8c8")},mouse:(d,x,y,o,w)=>{w==="front"&&
-mini(d,x,y,o,["..g.",".rr.",".rr."],{r:REDS2[1],g:LEAF2[0]})}},chick:{own:1,c:[["#d99a1e","#ffd84d","#fff3a8"],["#d99a1e","#ffd84d","#fff3a8"]],plain:1,hood:1,paw:ORANGE,face:(t,S,s)=>facing2(
-t,S,s,S.C[0],9.6,6.6),hat:(t,x,y)=>{for(let c of[[[x-1,y-6],[x-1,y-11],[x-5,y-13],[x-8,y-10]],[[x+1,y-6],[x+2,y-14],[x+8,y-14],[x+8,y-10]]])part3(t,l=>curve(l,c,4,2.6),S_YEL,{n:1});
-part3(t,l=>poly(l,[[x-3,y-6],[x+4,y-6],[x,y-2.4]]),ORANGE,{n:1,tidy:!1})},on:(d,S)=>{let[x,y]=[S.lerp(42,40,44),S.lerp(32,36,32)+S.P.sq],u=S.P.lift>1.4?3:0;S.P.sit<.5&&part3(d,l=>blob(
-l,[[x,y],[x+9,y-3-u],[x+15,y+1-u*2],[x+11,y+4],[x+12,y+7],[x+7,y+7],[x+3,y+6]]),S.C[0],{n:2})},tail:(d,S,T2)=>part3(d,l=>{for(let[i,j]of[[0,-3],[2,0],[0,3]]){let x=T2[0][0]-8*S.P.sit,
-y=T2[0][1]+3*S.P.sit;line3(l,x,y+2,x+9+i,y+1+j-S.P.lift*2,1,3)}},S.C[0],{n:1}),cushion:d=>{part3(d,l=>blob(l,[[15,44],[38,46],[61,44],[58,50],[48,52],[28,52],[18,50]]),WOOD3,{n:2});
-for(let i=0;i<14;i++)line3(d,17+i*3,46+i%3,21+i*3,48+i*2%3,i%2?WOOD3[2]:WOOD3[0])},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,[".www.","wwwww","w.w.w"],{w:WHITE2})}},pumpkin:{own:1,
-c:[ORANGE,ORANGE,BLACK],plain:1,face:(t,S,s)=>facing2(t,S,s,S.C[0],12.6,8),on:(d,S)=>{dyed(d,S.body,S.C[0],l=>{if(S.P.sit>.5)for(let x of[28,38,48])curve(l,[[38+(x-38)*.3,22],[x,30],
-[x+(x-38)*.3,38],[x,46]],1.6,1.6);else for(let x of[37,44,51])curve(l,[[46,22+S.P.nap*5],[x+2,28],[x+5,36],[x+1,46]],1.8,1.8)},[mix6(ORANGE[0],INK13,.25),ORANGE[0],ORANGE[1]])},hat:(t,x,y)=>{
-let s=dome(t,x,y,8,ORANGE,11,7);dyed(t,s,ORANGE,l=>{for(let i of[-4,4])line3(l,x+i,y-4,x+i*.5,y-12,1,1)},[ORANGE[0],ORANGE[0],ORANGE[1]]),part3(t,l=>poly(l,[[x-2,y-11],[x-3,y-17],[
-x+1,y-17.4],[x+2,y-11]]),LEAF2,{n:1}),part3(t,l=>blob(l,[[x+1,y-13],[x+6,y-17],[x+12,y-14],[x+7,y-11]]),LEAF2,{n:1})},tail:(d,S,T2)=>part3(d,l=>curve(l,T2,3,2),LEAF2,{n:1}),mouse:(d,x,y,o,w)=>{
-if(w!=="front")return;let q=Math.round((o.sq||0)*.8),s=o.side||0,l=Math.round(o.lean||0);part3(d,t=>{ell(t,x+l,y-4+q,5.4,4.8-q*.6),rect(t,x-5+l,y-4+q,11,5-q)},FLUFF,{n:1});for(let i of[
--4,0,4])rect(d,x+l+i,y+1,1,1,null);let e2=s?-s*2:0;for(let i of[-2,2])rect(d,x+l+i+e2,y-5+q,o.shut?2:1,o.shut?1:2,INK13);(o.open||o.wide)&&rect(d,x+l+e2,y-2+q,1,2,INK13)}},sleigh:{
-own:1,c:[REDS2,REDS2],plain:1,tail:(d,S,T2)=>{let F=(COLOURS4[S.o.colour]||COLOURS4.cream)[0];part3(d,l=>curve(l,T2,4.2,3.4),F,{n:2})},paw:["#3f4168","#686b9c","#a3a6d2"],face:(t,S,s)=>facing2(
-t,S,s,S.C[0],14,14),on:(d,S)=>{part3(d,l=>curve(l,S.P.sit>.5?[[24,41],[32,45],[44,45],[52,41]]:[[S.lerp(56,54,0),S.lerp(29,33,0)+S.P.sq],[60,34+S.P.nap*3],[60,40],[58,44]],4,4),FLUFF,
-{n:1}),S.P.sit<.5?(part3(d,l=>curve(l,[[S.lerp(45,42,0),S.lerp(23.6,28,0)+S.P.sq-S.P.puff],[S.lerp(48,46,0),30],[S.lerp(48,46,0),38],[S.lerp(46,44,0),45]],3.4,3.4),BLACK,{tidy:!1}),
-part3(d,l=>rect(l,S.lerp(45,43,0),34,5,5),GOLD4,{tidy:!1}),rect(d,S.lerp(47,45,0),36,1,1,BLACK[1])):(rect(d,24,37,28,3,BLACK[1]),part3(d,l=>rect(l,36,36,5,5),GOLD4,{tidy:!1}))},hat:(t,x,y)=>HATS.
-santa(t,x,y),collar:(d,S)=>band(d,S,FLUFF,-1.3,2.1,4),cushion:d=>{part3(d,l=>blob(l,[[13,41],[16,45],[50,45],[58,43],[62,38],[64,40],[61,49],[54,51],[20,51],[13,47]]),LEAF2,{n:2}),
-part3(d,l=>curve(l,[[12,40],[15,46],[22,46],[58,46]],1.6,1.6),GOLD4,{tidy:!1})},mouse:(d,x,y,o,w)=>{w==="front"&&(mini(d,x,y,o,["b.b.b.b",".bb.bb.","..b.b.."],{b:WOOD3[1]},1),o.side?
-rect(d,x+(o.side<0?7:-7),y-4,1,1,"#ff2d2d"):rect(d,x+Math.round(o.lean||0)+(o.gx||0)-(o.sq>1?0:1)+1,y-2+Math.round((o.sq||0)*.7),1,1,"#ff2d2d"))}},bee:{own:1,c:[["#d99a1e","#ffd34d",
-"#fff0a8"],BLACK],plain:1,on:(d,S)=>{dyed(d,S.body,S.C[0],l=>hoops(l,S,3,4,41,7),BLACK);let k=S.P.lift>1.2||S.P.dy<-2?3:0;if(S.P.sit>.5){let t=layer();for(let m of[-1,1])for(let[a2,
-b,r2]of[[21,34,4.6],[22,23,5.6]])part3(t,l=>blob(l,[[38+m*8,31],[38+m*(a2-7),b-r2-k],[38+m*a2,b-r2+1-k],[38+m*(a2+2),b+1-k],[38+m*(a2-6),b+r2]]),["#8fbfe0","#d6efff",WHITE2],{n:1});
-t.forEach((c,i)=>{c&&!d[i]&&(d[i]=c)})}else for(let[i,j]of[[7,0],[0,1]]){let[x,y]=spine(S,.2+i*.03);part3(d,l=>blob(l,[[x+i,y+3],[x+i-3+1,y-8-k],[x+i+5,y-14-k],[x+i+11,y-9-k],[x+i+
-5,y+1]]),["#8fbfe0","#d6efff",WHITE2],{n:1})}},face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),hat:(t,x,y)=>{part3(t,l=>curve(l,[[x-9,y-4],[x-5,y-8],[x+5,y-8],[x+9,y-4]],2,2),BLACK,{tidy:!1});
-for(let m of[-1,1])line3(t,x+m*4,y-8,x+m*7,y-15,INK13),part3(t,l=>ell(l,x+m*7.4,y-16,1.8,1.8),GOLD4,{tidy:!1})},tail:(d,S,T2)=>part3(d,l=>poly(l,[[T2[0][0],T2[0][1]-3],[T2[0][0]+10,
-T2[0][1]+1-S.P.lift*2],[T2[0][0],T2[0][1]+4]]),BLACK,{n:1}),cushion:(d,dent)=>{part3(d,l=>blob(l,[[15,45],[22,43],[30,46],[38,44+dent],[46,46],[54,43],[61,45],[56,51],[38,52],[20,51]]),
-PINK,{n:2});for(let x of[24,38,52])rect(d,x-1,48,3,1,PINK[0])},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,["y...y",".k.k.",".kkk."],{y:GOLD4[1],k:INK13})}},flamingo:{cushion:d=>{
+3.4,3.2),CHINA,{n:1})},santa:(t,x,y)=>{part3(t,l=>blob(l,[[x-10,y-5],[x-9,y-11],[x-3,y-18],[x+6,y-20],[x+14,y-15],[x+19,y-5],[x+18.4,y],[x+14.6,y-.6],[x+13,y-6],[x+10,y-9.6],[x+10,
+y-5]]),REDS2,{n:3}),curve(t,[[x+3,y-15],[x+8,y-15],[x+11,y-12],[x+12,y-9]],1,1,REDS2[0]),rim(t,x,y-8,11,4,FLUFF);for(let i of[-8,-3,2,7])rect(t,x+i,y-6,2,1,FLUFF[0]);part3(t,l=>ell(
+l,x+16.6,y+2,3.4,3.4),FLUFF,{n:1})},party:(t,x,y)=>{let s=part3(t,l=>poly(l,[[x-6.6,y-5],[x,y-21],[x+7,y-5]]),SKY,{n:2});inside3(t,s,l=>{for(let j=0;j<4;j++)poly(l,[[x-9,y-6-j*5],[
+x+9,y-10-j*5],[x+9,y-8-j*5],[x-9,y-4-j*5]])},GOLD4[1]),part3(t,l=>ell(l,x,y-21,2.6,2.6),REDS2,{tidy:!1})},tophat:(t,x,y)=>{{let s=part3(t,l=>{poly(l,[[x-9.4,y-5],[x-11,y-20],[x+11,
+y-20],[x+9.4,y-5]]),ell(l,x,y-20,11,1.6)},BLACK,{n:2});inside3(t,s,l=>rect(l,x-12,y-11,25,3),REDS2[1]),inside3(t,s,l=>rect(l,x+7,y-11,6,3),REDS2[0]),inside3(t,s,l=>rect(l,x-9,y-18,
+2,6),BLACK[2])}part3(t,l=>blob(l,[[x-15,y-7],[x,y-6],[x+15,y-7],[x+14,y-4.6],[x,y-4],[x-14,y-4.6]]),BLACK,{n:1})},crown:(t,x,y)=>{part3(t,l=>poly(l,[[x-9.6,y-5],[x-11,y-15],[x-6,y-
+10],[x,y-17],[x+6,y-10],[x+11,y-15],[x+9.6,y-5]]),GOLD4,{n:2});for(let[i,j,c]of[[-11,-16,REDS2[1]],[0,-18,SKY[1]],[11,-16,REDS2[1]]])part3(t,l=>rect(l,x+i-1,y+j-1,3,3),[c],{tidy:!1}),
+rect(t,x+i-1,y+j-1,1,1,WHITE2);for(let[i,c]of[[-6,SKY[1]],[0,REDS2[1]],[6,SKY[1]]])rect(t,x+i-1,y-8,2,2,c)},chef:(t,x,y)=>{part3(t,l=>{ell(l,x-7,y-15,5.6,5),ell(l,x+7,y-15,5.6,5),ell(
+l,x,y-17,6.6,5.6),rect(l,x-9,y-14,19,8)},FLUFF,{n:2});for(let i of[-5,0,5])rect(t,x+i,y-13,1,5,FLUFF[0]);rim(t,x,y-8,10,4,FLUFF)},straw:(t,x,y)=>{dome(t,x,y-1,10,STRAW,10,8),rect(t,
+x-9,y-9,20,3,REDS2[1]),rect(t,x+7,y-9,4,3,REDS2[0]),part3(t,l=>blob(l,[[x-19,y-5],[x-10,y-7],[x+10,y-7],[x+19,y-5],[x+10,y-3.4],[x-10,y-3.4]]),STRAW,{n:1});for(let i=-15;i<17;i+=4)
+rect(t,x+i,y-5,2,1,STRAW[0])},cowboy:(t,x,y)=>{part3(t,l=>blob(l,[[x-10,y-6],[x-9,y-16],[x-4,y-17],[x,y-14.6],[x+4,y-17],[x+9,y-16],[x+10,y-6]]),WOOD3,{n:2}),rect(t,x-9,y-9,20,2,INK13),
+rect(t,x-1,y-9,3,2,GOLD4[1]),part3(t,l=>blob(l,[[x-20,y-10],[x-14,y-7],[x,y-6.4],[x+14,y-7],[x+20,y-10],[x+16,y-4.6],[x,y-3.4],[x-16,y-4.6]]),WOOD3,{n:1})},cheesehat:(t,x,y)=>{let s=part3(
+t,l=>poly(l,[[x-13,y-4.1],[x-13,y-8],[x+12,y-16],[x+12,y-4.1]]),CHEESE,{n:1,tidy:!1});inside3(t,s,l=>{for(let i=-12;i<12;i++)rect(l,x+i,Math.round(y-8-(i+13)*.32)+1,1,2)},CHEESE[2]),
+inside3(t,s,l=>{for(let[i,j,w,h]of[[-7,-8,3,2],[0,-8,4,3],[7,-12,3,3],[8,-6,3,2],[-11,-6,2,1]])rect(l,x+i,y+j,w,h)},CHEESE[0])},flowers:(t,x,y)=>{part3(t,l=>curve(l,[[x-11.6,y-2],[
+x-8,y-6.6],[x+8,y-6.6],[x+11.6,y-2]],3.4,3.4),LEAF2,{tidy:!1});for(let[i,j,m]of[[-6,-9,-1],[6,-9,1],[0,-10,1],[12,-7,1],[-12,-7,-1]])part3(t,l=>poly(l,[[x+i-1.6,y+j+3],[x+i+m*2.4,y+
+j-2],[x+i+1.8,y+j+3]]),LEAF2,{tidy:!1});blossom(t,x-9,y-6),blossom(t,x-3,y-8,CHINA),blossom(t,x+3,y-8,["#c98a1b","#ffd34d","#fff0b0"],"#a8703c"),blossom(t,x+9,y-6,PLUMY)},bow:(t,x,y)=>{
+for(let m of[-1,1])part3(t,l=>poly(l,[[x+6,y-8],[x+6+m*3,y-3.4],[x+6+m*7,y-4],[x+6+m*3,y-9]]),PINK,{n:1}),part3(t,l=>blob(l,[[x+6,y-8],[x+6+m*5,y-14],[x+6+m*10,y-13],[x+6+m*10,y-6],
+[x+6+m*5,y-5]]),PINK,{n:2}),line3(t,x+6+m*4,y-8,x+6+m*7,y-9,PINK[0]);part3(t,l=>ell(l,x+6,y-9,2.6,2.8),PINK,{n:1})},nightcap:(t,x,y)=>{let s=part3(t,l=>blob(l,[[x-10,y-5],[x-8,y-13],
+[x,y-17],[x+10,y-14],[x+17,y-4],[x+15,y+2],[x+12,y-5],[x+9,y-8],[x+10,y-5]]),BLUE2,{n:2});inside3(t,s,l=>{for(let[i,j]of[[-5,-9],[1,-13],[4,-8],[9,-11],[13,-5]])rect(l,x+i,y+j,2,2)},
+"#fff3b8"),rim(t,x,y-7,11,3,FLUFF),part3(t,l=>ell(l,x+14,y+4,2.8,2.8),FLUFF,{n:1})},pirate:(t,x,y)=>{part3(t,l=>blob(l,[[x-20,y-12],[x-13,y-14],[x-8,y-20],[x,y-22],[x+8,y-20],[x+13,
+y-14],[x+20,y-12],[x+17,y-6.6],[x+9,y-4.4],[x,y-4],[x-9,y-4.4],[x-17,y-6.6]]),BLACK,{n:2});for(let m of[-1,1])curve(t,[[x+m*18,y-11],[x+m*15,y-7],[x+m*9,y-6.6],[x,y-6.4]],1,1,GOLD4[1]);
+art(t,x-7,y-17,[".....wwwww.....","....wwwwwww....","....wkkwkkw....","....wkkwkkw....","w.w.wwwkwww.w.w",".ww..wwwww..ww.","w.ww.wkwkw.ww.w","....w.....w...."],{w:WHITE2,k:BLACK[0]})},
+acorn:(t,x,y)=>{let s=dome(t,x,y-1,9,WOOD3,11.4,7);inside3(t,s,l=>{for(let j=0;j<5;j++)for(let i=-12+j%2*2;i<13;i+=4)rect(l,x+i,y-6-j*2,2,1)},WOOD3[0]),part3(t,l=>line3(l,x,y-15,x+
+2,y-19,1,2),WOOD3,{tidy:!1}),part3(t,l=>blob(l,[[x+3,y-17],[x+8,y-21],[x+12,y-19],[x+8,y-15.6]]),ORANGE,{n:1}),rect(t,x+5,y-18,5,1,ORANGE[0])},witch:(t,x,y)=>{part3(t,l=>blob(l,[[x-
+9,y-7],[x-5,y-15],[x+1,y-21],[x+9,y-23],[x+13,y-19],[x+7,y-18],[x+9,y-7]]),PLUMY,{n:2}),rect(t,x-8,y-10,18,3,ORANGE[1]),part3(t,l=>rect(l,x-1,y-11,4,4),GOLD4,{tidy:!1}),rect(t,x,y-
+10,2,2,ORANGE[0]),part3(t,l=>blob(l,[[x-18,y-6],[x,y-8],[x+18,y-6],[x+14,y-3.8],[x,y-3.4],[x-14,y-3.8]]),PLUMY,{n:1})},eggshell:(t,x,y)=>{part3(t,l=>poly(l,[[x-11,y-4],[x-10,y-12],
+[x-5,y-17],[x+5,y-17],[x+10,y-12],[x+11.4,y-3],[x+7.6,y-8.4],[x+4,y-3.4],[x,y-8.4],[x-4,y-3.4],[x-7.6,y-8.4],[x-11.4,y-3]]),CHINA,{n:2});for(let[i,j,c]of[[-6,-11,PINK[1]],[1,-14,SKY[1]],
+[5,-10,GOLD4[1]],[-1,-9,LEAF2[1]]])ell(t,x+i,y+j,1.4,1.4,c)},sprout:(t,x,y)=>{part3(t,l=>curve(l,[[x,y-6],[x-1,y-9],[x+1,y-12],[x,y-14]],2,2),LEAF2,{tidy:!1}),part3(t,l=>blob(l,[[x,
+y-14],[x-5,y-20],[x-11,y-18],[x-7,y-13]]),LEAF2,{n:2}),part3(t,l=>blob(l,[[x,y-14],[x+5,y-21],[x+12,y-19],[x+7,y-13]]),LEAF2,{n:2}),line3(t,x-8,y-17,x-2,y-15,LEAF2[0]),line3(t,x+9,
+y-18,x+2,y-15,LEAF2[0])},shades:(t,x,y,S)=>{let k=Math.round(S.P.fx);for(let m of[-1,1])part3(t,l=>ell(l,x+k+m*5+(m>0,0),y-1,4.6,3.6),PINK,{n:1}),part3(t,l=>ell(l,x+k+m*5,y-1,3.4,2.7),
+[BLACK[1]],{ink:null}),line3(t,x+k+m*5-2,y-1,x+k+m*5,y-3,"#8f8bb8"),rect(t,x+k+m*5+1,y-1,1,1,"#5d6086");rect(t,x+k-1,y-2,3,1,PINK[0])},glitter:(t,x,y)=>{let s=dome(t,x,y-2,14,PLUMY,
+10,8.6);inside3(t,s,l=>rect(l,x-12,y-10,25,2),PLUMY[0]);for(let[i,j,n]of[[-7,-16,1],[7,-11,1],[7,-17,0],[-7,-11,0]]){for(let k=-n;k<=n;k++)rect(t,x+i+k,y+j,1,1,GOLD4[1]),rect(t,x+i,
+y+j+k,1,1,GOLD4[1]);rect(t,x+i,y+j,1,1,"#fff3b8")}part3(t,l=>ell(l,x,y-14,3.7,3.7),[CHINA[0],WHITE2],{n:1,tidy:!1}),rect(t,x,y-17,1,4,INK13),rect(t,x-1,y-16,1,1,INK13),part3(t,l=>blob(
+l,[[x-15,y-7],[x,y-7],[x+15,y-7],[x+14,y-4.4],[x,y-3.8],[x-14,y-4.4]]),GOLD4,{n:1})},hearts:(t,x,y)=>{part3(t,l=>curve(l,[[x-9,y-5],[x-5,y-8],[x+5,y-8],[x+9,y-5]],2,2),REDS2,{tidy:!1});
+for(let m of[-1,1])line3(t,x+m*5,y-8,x+m*6,y-13,INK13),inked(t,x+m*7-3,y-19,[".##.##.","#######","#######",".#####.","..###..","...#..."],{"#":"#ff4d6d"}),rect(t,x+m*7-2,y-18,1,1,"\
+#ffc0cc")}}),Object.assign(MINI,{winter:[["..w..",".ttt.","wwwww"],{t:TEAL[1],w:WHITE2}],santa:[["..rr.",".rrrw","wwww."],{r:REDS2[1],w:WHITE2}],party:[["..r..","..y..",".sss.",".y\
+yy."],{r:REDS2[1],y:GOLD4[1],s:SKY[1]}],tophat:[[".kkk.",".kkk.",".rrr.","kkkkk"],{k:BLACK[1],r:REDS2[1]}],crown:[["y.y.y","yyyyy"],{y:GOLD4[1]}],chef:[[".www.","wwwww",".www."],{w:WHITE2}],
+straw:[["..sss..","..rrr..","sssssss"],{s:STRAW[1],r:REDS2[1]}],cowboy:[["..www..","w.ddd.w",".wwwww."],{w:WOOD3[1],d:WOOD3[0]}],cheesehat:[["...yy",".yyyo","yoyyy"],{y:"#ffd34d",o:"\
+#d99a1e"}],flowers:[["p.w.y","gpgyg"],{p:PINK[1],w:WHITE2,y:GOLD4[1],g:LEAF2[1]}],bow:[["pp.pp","pdddp","pp.pp"],{p:PINK[1],d:PINK[0]}],nightcap:[["..bbb",".bbbw","wwww."],{b:BLUE2[1],
+w:WHITE2}],pirate:[["..kkk..",".kkwkk.","kkkkkkk"],{k:BLACK[1],w:WHITE2}],acorn:[["..d..",".www.","wdwdw"],{w:WOOD3[1],d:WOOD3[0]}],witch:[["...pp","..pp.",".ooo.","ppppp"],{p:PLUMY[1],
+o:ORANGE[1]}],eggshell:[[".www.","wpwsw","w.w.w"],{w:WHITE2,p:PINK[1],s:SKY[1]}],sprout:[["gg.gg",".ggg.","..g.."],{g:LEAF2[1]}],glitter:[[".ppp.",".pyp.","yyyyy"],{p:PLUMY[1],y:GOLD4[1]}],
+hearts:[["r...r",".k.k.",".rrr."],{r:"#ff4d6d",k:INK13}]});let nape=(S,a2,b,deep,r2=1.1)=>{let[x,y]=headAt2(S.P),e2=[],up=S.P.sit>.5;a2*=up?.72:.8,up&&(b=Math.min(b,-a2));for(let i=0;i<=
+16;i++){let t=lerp3(a2,b,i/16);e2.push([x+13*r2*Math.sin(t)+(up?0:.6),Math.min(y+3+9*r2*Math.cos(t),up?99:44)])}return[...e2,...e2.slice().reverse().map(([u,v])=>[u-(u-x)*deep*.075,
+v-(v-y-3)*deep*.11-(up?deep*.3:0)])]},wrap=(S,t,k=0)=>{let[x,y]=headAt2(S.P),up=S.P.sit>.5,a2=up?lerp3(.3,Math.PI-.3,t):lerp3(-1.1,1.9,t);return[x+(up?0:5)+((up?13.6:14.4)+k)*Math.
+cos(a2),Math.min(y+(up?5:3)+((up?8.4:10)+k)*Math.sin(a2),up?99:44.6+k*.3),a2]},ring=(d,S,w,c,o={})=>part3(d,l=>{for(let i=0;i<=40;i++){let[x,y]=wrap(S,i/40,-w/2);ell(l,x,y,w/2,w/2)}},
+c,{n:1,...o}),band=(d,S,c,a2=-1.1,b=2.15,deep=3)=>part3(d,l=>poly(l,nape(S,a2,b,deep)),c,{n:1,tidy:!1}),chin=S=>{let[x,y]=headAt2(S.P);return[Math.round(x+S.lerp(12.4,13,0)),Math.round(
+y+S.lerp(9,4,12))]},S_YEL=["#d99a1e","#ffd84d","#fff3a8"];Object.assign(NECKS2,{bell:{draw:(d,S)=>band(d,S,REDS2),over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>ell(l,x,y,2.8,2.8),GOLD4,
+{tidy:!1}),rect(d,x-2,y,5,1,GOLD4[0]),rect(d,x,y+1,1,1,INK13)}},scarf:{draw:(d,S)=>{let[x,y]=headAt2(S.P),up=S.P.sit>.5,s=ring(d,S,9,LEAF2,{n:2}),end=(a2,b)=>{let t=part3(d,l=>{poly(
+l,[[a2-3,b],[a2+3.4,b-.6],[a2+4.4,b+9],[a2-2.6,b+9.6]]);for(let i of[-2,0,2,4])rect(l,a2+i,b+9,1,3)},LEAF2,{n:1,tidy:!1});inside3(d,t,l=>{rect(l,a2-4,b+3,10,2),rect(l,a2-4,b+7,10,2)},
+WHITE2)};inside3(d,s,l=>{for(let t of up?[.12,.3,.5,.7,.88]:[.12,.27,.42,.74,.9]){let[u,v]=wrap(S,t,2),[p,q]=wrap(S,t,-9),[m,n]=wrap(S,t+.07,2),[e2,f]=wrap(S,t+.07,-9);poly(l,[[u,v],
+[m,n],[e2,f],[p,q]])}},WHITE2),up?end(x+9,y+10):end(x+16,y+6),part3(d,l=>ell(l,up?x+9:x+16,up?y+10:y+7,4,3),LEAF2,{n:1})}},bowtie:{draw:(d,S)=>band(d,S,BLUE2,-1,2.1,2),over:(d,S)=>{
+let[u,v]=chin(S),up=S.P.sit>.5,x=u+(up?0:3),y=v-(up?0:1);for(let m of[-1,1]){let s=part3(d,l=>blob(l,[[x,y-1],[x+m*3.6,y-3.4],[x+m*7.6,y-4.4],[x+m*8,y],[x+m*7.6,y+4.4],[x+m*3.6,y+3.4],
+[x,y+1]]),BLUE2,{n:2});inside3(d,s,l=>{for(let[i,j]of[[4,-1],[6,2]])rect(l,x+m*i,y+j,1,1)},WHITE2)}part3(d,l=>rect(l,x-1,y-2,3,5),BLUE2,{tidy:!1})}},bandana:{draw:(d,S)=>band(d,S,REDS2,
+-1.2,2.2,4),over:(d,S)=>{let[x,y]=chin(S),s=part3(d,l=>poly(l,[[x-9,y-2],[x+9,y-2],[x+1,y+6]]),REDS2,{n:1});inside3(d,s,l=>{for(let[i,j]of[[-5,-1],[0,-1],[5,-1],[-2,2],[2,2]])rect(
+l,x+i,y+j,1,1)},WHITE2)}},medal:{draw:(d,S)=>band(d,S,BLUE2,-1,2.1,2),over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>ell(l,x,y+1,4,4),GOLD4,{n:1}),art(d,x-1,y-1,[".#","##",".#",".#"],{"#":GOLD4[0]})}},
+goldchain:{draw:(d,S)=>{let e2=nape(S,-1.1,2.15,2).slice(0,17);for(let[x,y]of e2)part3(d,l=>ell(l,x,y-.5,1.7,1.7),GOLD4,{tidy:!1})},over:(d,S)=>{let[x,y]=chin(S);part3(d,l=>poly(l,
+[[x-4,y-1],[x-2,y-3],[x+2,y-3],[x+4,y-1],[x,y+4]]),SKY,{n:1}),rect(d,x-1,y-2,1,2,WHITE2)}},lei:{draw:(d,S)=>ring(d,S,5,LEAF2),over:(d,S)=>{let[x,y]=headAt2(S.P).map(Math.round),up=S.
+P.sit>.5,F=[PINK,CHINA,S_YEL,PINK,CHINA];(up?[[-12,8],[-7,13],[0,15],[7,13],[12,8]]:[[14,-5],[17,2.4],[13,9]]).forEach(([i,j],k)=>{let[u,v]=[x+i,Math.min(y+Math.round(j),up?99:43)];
+part3(d,l=>art(l,u-3,v-3,[".##.##.","#######","#######",".#####.","#######","#######",".##.##."],{"#":1}),F[k],{n:1,tidy:!1}),art(d,u-1,v-1,[".o.","ooo",".o."],{o:F[k]===S_YEL?"#a8\
+703c":"#ff9a1f"})})}},ruff:{draw:(d,S)=>{let[x,y]=headAt2(S.P),up=S.P.sit>.5,cy2=y+(up?6:2.6),rx=up?18:16.6,ry=up?9:12.6,low=up?99:45.6,n=22,t=layer(),s=part3(t,l=>{ell(l,x,cy2,rx-
+1.4,ry-1.4);for(let i=0;i<n;i++){let a2=(i+.5)*TAU4/n;ell(l,x+(rx-2)*Math.cos(a2),cy2+(ry-2)*Math.sin(a2),2.3,2.3)}let[,v]=at3(x,low);for(let k=Math.max(0,Math.round(v+34))*136;k<l.
+length;k++)l[k]=null},FLUFF,{n:1}),p=layer();for(let i=0;i<n;i++){let a2=i*TAU4/n;for(let j=.45;j<.93;j+=.03)put2(p,x+rx*j*Math.cos(a2),cy2+ry*j*Math.sin(a2),"#aab3d2")}p.forEach((c,k)=>{
+c&&s[k]&&t[k]!==INK13&&(t[k]=c)}),t.forEach((c,k)=>{c&&(d[k]=c)})}}});let facing2=(t,S,s,C2=SUITS_C(S),rx=9.6,ry=7.6)=>dyed(t,s,C2,l=>ell(l,S.x+S.P.fx,S.y+2.6+S.P.fy,rx,ry),(COLOURS4[S.
+o?.colour]||COLOURS4.cream)[0]),SUITS_C=S=>S.C[0],spine=(S,t)=>{let q=S.P.sq-S.P.puff;return[S.lerp(37+20*t,34+22*t,46+5*t),S.lerp(24.4+12*t*t,29+9*t*t,27+14*t)+q]},hoops=(l,S,n,w,x0=38,gap=7)=>{
+for(let i=0;i<n;i++){let x=S.lerp(x0+i*gap,x0-4+i*gap,0);if(S.P.sit>.5){let y=30+i*5;curve(l,[[22,y-2],[32,y+2],[44,y+2],[54,y-2]],w,w)}else curve(l,[[x,18],[x+4,26],[x+4,38],[x+1,
+48]],w,w)}},mini=(d,x,y,o,rows2,pal,up=0)=>{o.side?inked(d,o.side<0?x+7-rows2[0].length:x-6,y-6-rows2.length+up,rows2,pal,o.side<0):inked(d,x+Math.round(o.lean||0)-(rows2[0].length>>
+1),y-6-rows2.length+up+Math.round((o.sq||0)*.7),rows2,pal)},belt=(d,x,y,o,c,n)=>{let q=Math.round((o.sq||0)*.7);if(!o.side)return q>1?0:rect(d,x-3,y-1,7,1,c);for(let i=0;i<n;i++)for(let j=-7+
+q;j<-1;j++)for(let k=0;k<(n>1?2:3);k++){let X2=x+(o.side<0?0-i*4-k+1:i*4+k),v=cell2(d,X2,y+j);v&&v!==INK13&&v!==PK&&raw(d,X2,y+j,c)}},YELL=["#c98a14","#ffd23a","#fff0a0"],STEEL3=["\
+#7d86a5","#c9d2ea","#ffffff"],COAL3=["#15131f","#2c2940","#565078"];function fin({x,y},m,k){return[[x+m*(4+k),y-5],[x+m*(7+k),y-9],[x+m*12.4,y-18+k*2.4],[x+m*(13-k),y-9],[x+m*(12-k),
+y]]}function pads(d,p,S){if(S.P.sit<=.5)return;let i=Math.abs(PAWS(S.P)[1].x-p.x)<.01?1:0,m=i?1:-1,[x,y]=armOf(p,i,S.P)[0],l=layer();part3(l,q=>poly(q,[[x-m*3,y-4],[x+m*2,y-4.6],[x+
+m*10.4,y-7],[x+m*8,y-1],[x+m*5,y+2.4],[x+m*1,y+1.4],[x-m*2.4,y-1]]),["#173a7a","#2f63c0","#7ea6ee"],{tidy:!1}),l.forEach((v,k)=>{v&&!S.head[k]&&(d[k]=v)})}function blades(d,p,S){let{
+P}=S;if(atFace(p)||S.o.held||P.nap>.5||P.sheath&&p.far>1)return;let i=Math.abs(PAWS(P)[1].x-p.x)<.01?1:0,A2=armOf(p,i,P),t=clamp2((p.far-1)/5),out=t>.12||P.sit>.3,a2=out?Math.atan2(
+A2[3][1]-A2[2][1],A2[3][0]-A2[2][0]):Math.PI/2,inward=P.sit>.5&&Math.abs(Math.sin(a2))<=.6&&Math.cos(a2)>0!=i>0,down2=!out||inward||Math.abs(Math.sin(a2))>.6,r2=inward||(down2?Math.
+sin(a2):Math.cos(a2))>0?1:-1,x=Math.round(p.x),y=Math.round(p.y),long=Math.min(out?8:5,down2&&r2>0?55-y-3:9);if(long<3||!down2&&r2>0!=(P.sit>.5&&i>0))return;let at22=(j,k)=>down2?[
+x+j*3,y+r2*(2+k)]:[x+r2*(2+k),y+j*3];for(let ink2 of[1,0])for(let j of[-1,0,1]){let n=long+(j?0:1);for(let k=0;k<=n;k++){let[u,v]=at22(j,k);ink2?k===n?rect(d,u,v,1,1,INK13):k&&rect(
+d,down2?u-1:u,down2?v:v-1,down2?3:1,down2?1:3,INK13):k<n&&rect(d,u,v,1,1,k<1?STEEL3[0]:k<3?STEEL3[1]:WHITE2)}}}Object.assign(SUITS,{maneki:{c:[FLUFF,FLUFF],plain:1,m:["#b57614","#f\
+fc93d","#fff3b0"],on:(d,S)=>{let s=S.body;inside3(d,s,l=>ell(l,S.lerp(47,45,46),S.lerp(27,31,30)+S.P.sq-S.P.puff,5,4),ORANGE[1]),inside3(d,s,l=>ell(l,S.lerp(56,55,29),S.lerp(37,39,
+36),4,4.4),BLACK[1]);let[x,y]=[S.lerp(51,49,38),S.lerp(38,41,40)];part3(d,l=>ell(l,x,y,4.6,3.4),GOLD4,{n:1}),rect(d,x-2,y-1,4,1,GOLD4[0]),rect(d,x-1,y+1,3,1,GOLD4[0])},face:(t,S,s)=>{
+inside3(t,s,l=>ell(l,S.x+8,S.y-5,4,3.4),ORANGE[1]),inside3(t,s,l=>ell(l,S.x-9,S.y-4,2.6,2.6),BLACK[1])},collar:(d,S)=>NECKS2.bell.draw(d,S),over:(d,S)=>NECKS2.bell.over(d,S)},cupcake:{
+own:1,c:[PINK,PINK],plain:1,on:(d,S)=>{let s=S.body;dyed(d,s,S.C[0],l=>{for(let i of[0,1])curve(l,S.P.sit>.5?[[24,31+i*7],[32,35+i*7],[44,34+i*7],[53,30+i*7]]:[[32,33+i*6],[42,36+i*
+6],[52,32+i*6],[59,34+i*6]],1,1)},[PINK[0],PINK[0],PINK[1]]),inside3(d,s,l=>{[[41,27],[46,31],[51,28],[55,36],[47,39],[52,41],[42,34],[38,30]].forEach(([x,y],i)=>rect(l,S.lerp(x,x-
+2,x-8),S.lerp(y,y+3,y),i%2?2:1,i%2?1:2,[WHITE2,"#7be0c4","#ffd166","#6cc4ec"][i%4]))},1)},face:(t,S,s)=>facing2(t,S,s),hat:(t,x,y)=>{part3(t,l=>{ell(l,x-4,y-7,6,3),ell(l,x+5,y-7.4,
+5,3),ell(l,x,y-10,5,3)},PINK,{n:1}),part3(t,l=>ell(l,x+1,y-14,3,3),REDS2,{tidy:!1}),line3(t,x+1,y-17,x+5,y-21,LEAF2[0])},cushion:d=>{part3(d,l=>poly(l,[[17,45],[59,45],[54,51],[22,
+51]]),["#c98ab8","#fff0f6",WHITE2],{n:1});for(let x=21;x<57;x+=4)line3(d,x,45,x+(38-x)*.12,50,"#e8a8c8")},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,["..g.",".rr.",".rr."],{r:REDS2[1],
+g:LEAF2[0]})}},chick:{own:1,c:[["#d99a1e","#ffd84d","#fff3a8"],["#d99a1e","#ffd84d","#fff3a8"]],plain:1,hood:1,paw:ORANGE,face:(t,S,s)=>facing2(t,S,s,S.C[0],9.6,6.6),hat:(t,x,y)=>{
+for(let c of[[[x-1,y-6],[x-1,y-11],[x-5,y-13],[x-8,y-10]],[[x+1,y-6],[x+2,y-14],[x+8,y-14],[x+8,y-10]]])part3(t,l=>curve(l,c,4,2.6),S_YEL,{n:1});part3(t,l=>poly(l,[[x-3,y-6],[x+4,y-
+6],[x,y-2.4]]),ORANGE,{n:1,tidy:!1})},on:(d,S)=>{let[x,y]=[S.lerp(42,40,44),S.lerp(32,36,32)+S.P.sq],u=S.P.lift>1.4?3:0;S.P.sit<.5&&part3(d,l=>blob(l,[[x,y],[x+9,y-3-u],[x+15,y+1-u*
+2],[x+11,y+4],[x+12,y+7],[x+7,y+7],[x+3,y+6]]),S.C[0],{n:2})},tail:(d,S,T2)=>part3(d,l=>{for(let[i,j]of[[0,-3],[2,0],[0,3]]){let x=T2[0][0]-8*S.P.sit,y=T2[0][1]+3*S.P.sit;line3(l,x,
+y+2,x+9+i,y+1+j-S.P.lift*2,1,3)}},S.C[0],{n:1}),cushion:d=>{part3(d,l=>blob(l,[[15,44],[38,46],[61,44],[58,50],[48,52],[28,52],[18,50]]),WOOD3,{n:2});for(let i=0;i<14;i++)line3(d,17+
+i*3,46+i%3,21+i*3,48+i*2%3,i%2?WOOD3[2]:WOOD3[0])},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,[".www.","wwwww","w.w.w"],{w:WHITE2})}},pumpkin:{own:1,c:[ORANGE,ORANGE,BLACK],plain:1,
+face:(t,S,s)=>facing2(t,S,s,S.C[0],12.6,8),on:(d,S)=>{dyed(d,S.body,S.C[0],l=>{if(S.P.sit>.5)for(let x of[28,38,48])curve(l,[[38+(x-38)*.3,22],[x,30],[x+(x-38)*.3,38],[x,46]],1.6,1.6);else
+for(let x of[37,44,51])curve(l,[[46,22+S.P.nap*5],[x+2,28],[x+5,36],[x+1,46]],1.8,1.8)},[mix6(ORANGE[0],INK13,.25),ORANGE[0],ORANGE[1]])},hat:(t,x,y)=>{let s=dome(t,x,y,8,ORANGE,11,
+7);dyed(t,s,ORANGE,l=>{for(let i of[-4,4])line3(l,x+i,y-4,x+i*.5,y-12,1,1)},[ORANGE[0],ORANGE[0],ORANGE[1]]),part3(t,l=>poly(l,[[x-2,y-11],[x-3,y-17],[x+1,y-17.4],[x+2,y-11]]),LEAF2,
+{n:1}),part3(t,l=>blob(l,[[x+1,y-13],[x+6,y-17],[x+12,y-14],[x+7,y-11]]),LEAF2,{n:1})},tail:(d,S,T2)=>part3(d,l=>curve(l,T2,3,2),LEAF2,{n:1}),mouse:(d,x,y,o,w)=>{if(w!=="front")return;
+let q=Math.round((o.sq||0)*.8),s=o.side||0,l=Math.round(o.lean||0);part3(d,t=>{ell(t,x+l,y-4+q,5.4,4.8-q*.6),rect(t,x-5+l,y-4+q,11,5-q)},FLUFF,{n:1});for(let i of[-4,0,4])rect(d,x+
+l+i,y+1,1,1,null);let e2=s?-s*2:0;for(let i of[-2,2])rect(d,x+l+i+e2,y-5+q,o.shut?2:1,o.shut?1:2,INK13);(o.open||o.wide)&&rect(d,x+l+e2,y-2+q,1,2,INK13)}},sleigh:{own:1,c:[REDS2,REDS2],
+plain:1,tail:(d,S,T2)=>{let F=(COLOURS4[S.o.colour]||COLOURS4.cream)[0];part3(d,l=>curve(l,T2,4.2,3.4),F,{n:2})},paw:["#3f4168","#686b9c","#a3a6d2"],face:(t,S,s)=>facing2(t,S,s,S.C[0],
+14,14),on:(d,S)=>{part3(d,l=>curve(l,S.P.sit>.5?[[24,41],[32,45],[44,45],[52,41]]:[[S.lerp(56,54,0),S.lerp(29,33,0)+S.P.sq],[60,34+S.P.nap*3],[60,40],[58,44]],4,4),FLUFF,{n:1}),S.P.
+sit<.5?(part3(d,l=>curve(l,[[S.lerp(45,42,0),S.lerp(23.6,28,0)+S.P.sq-S.P.puff],[S.lerp(48,46,0),30],[S.lerp(48,46,0),38],[S.lerp(46,44,0),45]],3.4,3.4),BLACK,{tidy:!1}),part3(d,l=>rect(
+l,S.lerp(45,43,0),34,5,5),GOLD4,{tidy:!1}),rect(d,S.lerp(47,45,0),36,1,1,BLACK[1])):(rect(d,24,37,28,3,BLACK[1]),part3(d,l=>rect(l,36,36,5,5),GOLD4,{tidy:!1}))},hat:(t,x,y)=>HATS.santa(
+t,x,y),collar:(d,S)=>band(d,S,FLUFF,-1.3,2.1,4),cushion:d=>{part3(d,l=>blob(l,[[13,41],[16,45],[50,45],[58,43],[62,38],[64,40],[61,49],[54,51],[20,51],[13,47]]),LEAF2,{n:2}),part3(
+d,l=>curve(l,[[12,40],[15,46],[22,46],[58,46]],1.6,1.6),GOLD4,{tidy:!1})},mouse:(d,x,y,o,w)=>{w==="front"&&(mini(d,x,y,o,["b.b.b.b",".bb.bb.","..b.b.."],{b:WOOD3[1]},1),o.side?rect(
+d,x+(o.side<0?7:-7),y-4,1,1,"#ff2d2d"):rect(d,x+Math.round(o.lean||0)+(o.gx||0)-(o.sq>1?0:1)+1,y-2+Math.round((o.sq||0)*.7),1,1,"#ff2d2d"))}},bee:{own:1,m:["#d99a1e","#ffd34d","#ff\
+f0a8"],c:[["#d99a1e","#ffd34d","#fff0a8"],BLACK],plain:1,on:(d,S)=>{dyed(d,S.body,S.C[0],l=>hoops(l,S,3,4,41,7),BLACK);let k=S.P.lift>1.2||S.P.dy<-2?3:0;if(S.P.sit>.5){let t=layer();
+for(let m of[-1,1])for(let[a2,b,r2]of[[21,34,4.6],[22,23,5.6]])part3(t,l=>blob(l,[[38+m*8,31],[38+m*(a2-7),b-r2-k],[38+m*a2,b-r2+1-k],[38+m*(a2+2),b+1-k],[38+m*(a2-6),b+r2]]),["#8f\
+bfe0","#d6efff",WHITE2],{n:1});t.forEach((c,i)=>{c&&!d[i]&&(d[i]=c)})}else for(let[i,j]of[[7,0],[0,1]]){let[x,y]=spine(S,.2+i*.03);part3(d,l=>blob(l,[[x+i,y+3],[x+i-3+1,y-8-k],[x+i+
+5,y-14-k],[x+i+11,y-9-k],[x+i+5,y+1]]),["#8fbfe0","#d6efff",WHITE2],{n:1})}},face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),hat:(t,x,y)=>{part3(t,l=>curve(l,[[x-9,y-4],[x-5,y-8],[x+5,y-
+8],[x+9,y-4]],2,2),BLACK,{tidy:!1});for(let m of[-1,1])line3(t,x+m*4,y-8,x+m*7,y-15,INK13),part3(t,l=>ell(l,x+m*7.4,y-16,1.8,1.8),GOLD4,{tidy:!1})},tail:(d,S,T2)=>part3(d,l=>poly(l,
+[[T2[0][0],T2[0][1]-3],[T2[0][0]+10,T2[0][1]+1-S.P.lift*2],[T2[0][0],T2[0][1]+4]]),BLACK,{n:1}),cushion:(d,dent)=>{part3(d,l=>blob(l,[[15,45],[22,43],[30,46],[38,44+dent],[46,46],[
+54,43],[61,45],[56,51],[38,52],[20,51]]),PINK,{n:2});for(let x of[24,38,52])rect(d,x-1,48,3,1,PINK[0])},mouse:(d,x,y,o,w)=>{w==="front"&&belt(d,x,y,o,BLACK[0],2)}},flamingo:{cushion:d=>{
 part3(d,l=>ell(l,39,46,23,5.4),PINK,{n:2}),part3(d,l=>ell(l,58,41,5,3),PINK,{n:1})},hat:(t,x,y,S)=>HATS.shades(t,x,y,S),front:(d,S)=>inFrame(0,-S.P.by,0,0,0,()=>{part3(d,l=>curve(l,
 [[17,48],[26,52],[50,52],[61,47]],5,5),PINK,{n:2});for(let x of[28,44])rect(d,x,48,4,1,PINK[2]);part3(d,l=>curve(l,[[20,49],[4,50],[10,40],[4,33]],4.6,3.8),PINK,{n:2}),part3(d,l=>ell(
 l,3,32,3.6,3.2),PINK,{n:1}),part3(d,l=>poly(l,[[0,31],[-5,34],[-3,37],[1,34]]),BLACK,{tidy:!1}),rect(d,2,31,1,1,INK13)}),mouse:(d,x,y,o,w)=>{if(w!=="front")return;let e2=Math.round(
-(o.sq||0)*.7),l=Math.round(o.lean||0);o.side?rect(d,x+(o.side<0?3:-4),y-12,1,5,ORANGE[1]):(row3(d,x+l,y-4+e2,SKY[1],[-3,0,3,1],[1,0,3,1]),rect(d,x+l+4,y-9+e2,1,6,ORANGE[1]),rect(d,
-x+l+4,y-10+e2,1,1,REDS2[1]))}},mushroom:{own:1,c:[REDS2,REDS2],plain:1,on:(d,S)=>inside3(d,S.body,l=>{for(let[x,y,r2]of[[40,28,2.4],[48,26,2],[54,33,2.6],[46,36,2.4],[55,42,1.8]])ell(
-l,S.lerp(x,x-2,x-8),S.lerp(y,y+4,y)+S.P.sq-S.P.puff,r2,r2*.85)},"#fff6e6"),face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),hood:1,hat:(t,x,y0)=>{let y=y0-1,s=part3(t,l=>blob(l,[[x-16,y-4],
-[x-13,y-13],[x-4,y-19],[x+5,y-19],[x+14,y-13],[x+17,y-4],[x+9,y-3],[x-8,y-3]]),REDS2,{n:3});inside3(t,s,l=>{for(let[i,j,r2]of[[-9,-9,2.6],[0,-14,3],[9,-10,2.4],[2,-6,1.8],[-4,-17,1.4]])
-ell(l,x+i,y+j,r2,r2*.9)},"#fff6e6"),rect(t,x-11,y-4,23,1,"#e8d8c0")},cushion:d=>{part3(d,l=>blob(l,[[14,47],[38,45],[62,47],[58,51.6],[38,52],[18,51.6]]),LEAF2,{n:2});for(let i=0;i<
-9;i++)part3(d,l=>line3(l,17+i*5,47,16+i*5+i%2*2,43+i%3,1,1),[LEAF2[1]],{ink:null})},tail:(d,S,T2)=>part3(d,l=>curve(l,T2,3.4,2.4),["#c9b89a","#fff6e6",WHITE2],{n:1}),mouse:(d,x,y,o,w)=>{
-w==="front"&&mini(d,x,y,o,["..www..",".owowo.","ooooooo"].map(r2=>r2.replace(/o/g,"b")),{b:WOOD3[1],w:WOOD3[2]},1)}},sushi:{own:1,c:[SALMON,["#ffc3a0","#ffe3d2",WHITE2]],plain:1,face:(t,S,s)=>facing2(
-t,S,s,S.C[0],14,14),on:(d,S)=>{if(inside3(d,S.body,l=>{if(S.P.sit>.5)for(let y of[27,34,41])curve(l,[[24,y+1],[34,y-2],[42,y-2],[53,y+1]],1.4,1.4);else for(let i of[0,1,2])curve(l,
-[[42+i*6,22+S.P.nap*5],[46+i*6,28],[44+i*6,36],[40+i*6,44]],1.4,1.4)},"#ffd9c4"),S.P.sit<.5){let x=S.lerp(41,40,0),Y=S.P.nap*5,B3=o=>[[x+1+o,14+Y],[x+4+o,26+Y],[x+4+o,38],[x+1+o,50]];
-for(let[o,w,c]of[[0,5,INK22],[0,3.8,"#1f4635"],[2.4,1.1,"#12281f"],[-2.2,1,"#37705a"]])inside3(d,S.body,l=>curve(l,B3(o),w,w),c)}},cushion:(d,dent)=>{part3(d,l=>blob(l,[[15,45],[20,
-43],[38,43.6+dent],[56,43],[61,45],[61,50],[56,52],[20,52],[15,50]]),CHINA,{n:2});for(let i=0;i<18;i++)rect(d,17+i*7%43,45+i*5%6,2,1,i%2?CHINA[0]:WHITE2)},hat:(t,x,y)=>{part3(t,l=>curve(
-l,[[x-10,y-3],[x-6,y-7],[x+6,y-7],[x+10,y-3]],3.6,3.6),FLUFF,{n:1}),part3(t,l=>ell(l,x,y-6.4,2,2),[REDS2[1]],{ink:null}),part3(t,l=>{poly(l,[[x+9,y-5],[x+15,y-8],[x+14,y-4]]),poly(
-l,[[x+9,y-4],[x+14,y-2],[x+11,y]])},FLUFF,{tidy:!1})},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,["wwgww","kkkkk"],{w:WHITE2,g:LEAF2[1],k:"#1f4635"},0)}},bread:{own:1,c:[["#a867\
-2a","#d9984a","#f3c681"],["#a8672a","#d9984a","#f3c681"],WOOD3],plain:1,face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),on:(d,S)=>{inside3(d,S.body,l=>{if(S.P.sit>.5)for(let y of[29,36,42])
-curve(l,[[27,y+2],[34,y-2],[42,y-2],[50,y+2]],2,2);else for(let i of[0,1,2])curve(l,[[39+i*7,27+S.P.nap*4+i*1.4],[44+i*6,25+S.P.nap*4+i*2],[46+i*5,30+i*2],[47+i*5,35+i*2]],2.4,2)},
-"#ffe9bd")},tail:(d,S,T2)=>part3(d,l=>curve(l,T2,4.4,3.6),S.C[0],{n:2}),hat:(t,x,y)=>{let B3=["#d9a81e","#ffe36a","#fff8c4"];part3(t,l=>{ell(l,x,y-5.4,9.6,1.8),ell(l,x-7,y-3.6,1.5,
-2.4),ell(l,x+5,y-4,1.4,1.8)},B3,{n:1}),part3(t,l=>{rect(l,x-7,y-12,14,7)},B3,{n:1,tidy:!1}),rect(t,x-7,y-12,14,3,B3[2]),rect(t,x-6,y-9,13,1,B3[0]),rect(t,x-5,y-11,4,1,WHITE2)},cushion:d=>{
-part3(d,l=>rect(l,16,46,45,5),WOOD3,{n:1}),rect(d,19,48,26,1,WOOD3[0]),part3(d,l=>rect(l,61,47,5,3),WOOD3,{tidy:!1})},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,[".www.","wwwww",
-".www."],{w:WHITE2},0)}},pharaoh:{hood:1,ears:(t,S)=>{let{x,y}=S,s=part3(t,l=>blob(l,[[x-9,y-8],[x,y-11],[x+9,y-8],[x+15,y+4],[x+15,y+14],[x+9,y+14],[x-9,y+14],[x-15,y+14],[x-15,y+
-4]]),GOLD4,{n:2});inside3(t,s,l=>{for(let j=-8;j<14;j+=4)rect(l,x-16,y+j,33,2)},BLUE2[0])},hat:(t,x,y)=>{let s=dome(t,x,y,7,GOLD4,11.4,8);inside3(t,s,l=>{for(let i of[-8,-4,4,8])rect(
-l,x+i,y-11,2,7)},BLUE2[0]),rect(t,x-10,y-5,21,2,GOLD4[1]),part3(t,l=>curve(l,[[x,y-5],[x+2,y-8],[x-3,y-10],[x,y-14]],2,2.4),LEAF2,{tidy:!1})},collar:(d,S)=>{band(d,S,GOLD4,-1,1.2,4);
-let[x,y]=[headAt2(S.P)[0],headAt2(S.P)[1]+12];for(let i of[-6,-2,2,6])rect(d,x+i,y-1,2,2,i%4?BLUE2[1]:REDS2[1])},on:(d,S)=>{S.P.sit<.5&&part3(d,l=>curve(l,[[S.lerp(53,51,0),S.lerp(
-27,32,0)+S.P.sq-S.P.puff],[57,32+S.P.nap*3],[57,39],[55,45]],2.6,2.6),GOLD4,{tidy:!1})},cushion:(d,dent,C2,hide)=>{part3(d,l=>poly(l,[[14,45],[62,45],[60,51],[16,51]]),GOLD4,{n:1});
-for(let x=18;x<58;x+=6)part3(d,l=>rect(l,x,47,3,2),[x%4?BLUE2[1]:TEAL[1]],{ink:null})},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,[".yby.","bybyb","y...y"],{y:GOLD4[1],b:BLUE2[1]},
-2)}},hero:{c:[YELL,YELL,["#173a7a","#2f63c0","#7ea6ee"],YELL],plain:1,hood:1,paw:["#173a7a","#2f63c0","#7ea6ee"],ears:(t,S)=>{for(let m of[-1,1])part3(t,l=>poly(l,fin(S,m,0)),COAL3,
-{n:1})},face:(t,S,s)=>{let{x,y}=S,fx2=S.P.fx;for(let m of[-1,1]){inside3(t,s,l2=>poly(l2,[[x+m*1.6+fx2,y+1],[x+m*2.4+fx2,y-3],[x+m*6,y-6],[x+m*13.6,y-6],[x+m*12.6,y+2],[x+m*9+fx2,y+
-4],[x+m*4+fx2,y+3.4]]),COAL3[1]);let l=layer();poly(l,fin(S,m,1.1)),l.forEach((v,i)=>{v&&(t[i]=COAL3[1])}),line3(t,x+m*7.6,y-7,x+m*11,y-14,COAL3[2])}dyed(t,s,S.C[0],l=>ell(l,x+fx2,
-y+7+S.P.fy,8,4.4),(COLOURS4[S.o?.colour]||COLOURS4.cream)[0])},mask:(t,S)=>{for(let j=-6;j<4;j++)for(let i=-12;i<=12;i++){let k=(Math.round(S.y+j)+34)*136+Math.round(S.x+i)+30;Math.
-abs(i)>2&&t[k]===YELL[0]&&(t[k]=COAL3[2])}},on:(d,S)=>{let s=S.body;dyed(d,s,S.C[0],l=>{if(S.P.sit>.5){let top2=headAt2(S.P)[1]+14,gap=clamp2((37-top2)/3,3.4,8);for(let m of[-1,1])
-for(let i of[0,1,2]){let y=Math.round(top2+i*gap);poly(l,[[38+m*19,y-4],[38+m*8,y-1.4],[38+m*(1.8+i*.6),y+2],[38+m*7,y+1.8],[38+m*19,y]])}}else for(let[i,a2]of[[0,40],[1,47],[2,54]])
-poly(l,[[S.lerp(a2,a2-3,47),S.lerp(20,27,26+i*6)],[S.lerp(a2+4,a2+1,56),S.lerp(20,27,25+i*6)],[S.lerp(a2+3,a2,56),S.lerp(37,40,28+i*6)]])},COAL3),dyed(d,s,S.C[0],l=>rect(l,18,41,50,
-6),["#173a7a","#2f63c0","#7ea6ee"]),S.P.sit>.5&&(inside3(d,s,l=>rect(l,18,38,50,3),"#d62f3f"),inside3(d,s,l=>rect(l,18,40,50,1),"#7d1422"),art(d,34,35,["..kkkkk..",".kyyyyyk.","kyk\
-yyykyk","kyykykyyk","kyyykyyyk","kyykykyyk","kykyyykyk",".koooook.","..kkkkk.."],{k:INK13,y:"#ff6a5a",o:"#a32030"}))},cuff:(d,p,S)=>{pads(d,p,S),blades(d,p,S)},mouse:(d,x,y,o,w)=>{
+(o.sq||0)*.7),l=Math.round(o.lean||0);if(!o.side)row3(d,x+l,y-4+e2,SKY[1],[-3,0,3,1],[1,0,3,1]),rect(d,x+l+4,y-9+e2,1,6,ORANGE[1]),rect(d,x+l+4,y-10+e2,1,1,REDS2[1]);else{let m=-o.
+side;rect(d,m>0?x+2:x-5,y-6+e2,5,1,SKY[1]),rect(d,x+m+(m>0,0),y-8+e2,1,4,ORANGE[1])}}},mushroom:{own:1,c:[REDS2,REDS2],plain:1,on:(d,S)=>inside3(d,S.body,l=>{for(let[x,y,r2]of[[40,
+28,2.4],[48,26,2],[54,33,2.6],[46,36,2.4],[55,42,1.8]])ell(l,S.lerp(x,x-2,x-8),S.lerp(y,y+4,y)+S.P.sq-S.P.puff,r2,r2*.85)},"#fff6e6"),face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),hood:1,
+hat:(t,x,y0)=>{let y=y0-1,s=part3(t,l=>blob(l,[[x-16,y-4],[x-13,y-13],[x-4,y-19],[x+5,y-19],[x+14,y-13],[x+17,y-4],[x+9,y-3],[x-8,y-3]]),REDS2,{n:3});inside3(t,s,l=>{for(let[i,j,r2]of[
+[-9,-9,2.6],[0,-14,3],[9,-10,2.4],[2,-6,1.8],[-4,-17,1.4]])ell(l,x+i,y+j,r2,r2*.9)},"#fff6e6"),rect(t,x-11,y-4,23,1,"#e8d8c0")},cushion:d=>{part3(d,l=>blob(l,[[14,47],[38,45],[62,47],
+[58,51.6],[38,52],[18,51.6]]),LEAF2,{n:2});for(let i=0;i<9;i++)part3(d,l=>line3(l,17+i*5,47,16+i*5+i%2*2,43+i%3,1,1),[LEAF2[1]],{ink:null})},tail:(d,S,T2)=>part3(d,l=>curve(l,T2,3.4,
+2.4),["#c9b89a","#fff6e6",WHITE2],{n:1}),mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,["..www..",".owowo.","ooooooo"].map(r2=>r2.replace(/o/g,"b")),{b:WOOD3[1],w:WOOD3[2]},1)}},sushi:{
+own:1,c:[SALMON,["#ffc3a0","#ffe3d2",WHITE2]],plain:1,face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),on:(d,S)=>{if(inside3(d,S.body,l=>{if(S.P.sit>.5)for(let y of[27,34,41])curve(l,[[24,
+y+1],[34,y-2],[42,y-2],[53,y+1]],1.4,1.4);else for(let i of[0,1,2])curve(l,[[42+i*6,22+S.P.nap*5],[46+i*6,28],[44+i*6,36],[40+i*6,44]],1.4,1.4)},"#ffd9c4"),S.P.sit<.5){let x=S.lerp(
+41,40,0),Y=S.P.nap*5,B3=o=>[[x+1+o,14+Y],[x+4+o,26+Y],[x+4+o,38],[x+1+o,50]];for(let[o,w,c]of[[0,5,INK22],[0,3.8,"#1f4635"],[2.4,1.1,"#12281f"],[-2.2,1,"#37705a"]])inside3(d,S.body,
+l=>curve(l,B3(o),w,w),c)}},cushion:(d,dent)=>{part3(d,l=>blob(l,[[15,45],[20,43],[38,43.6+dent],[56,43],[61,45],[61,50],[56,52],[20,52],[15,50]]),CHINA,{n:2});for(let i=0;i<18;i++)
+rect(d,17+i*7%43,45+i*5%6,2,1,i%2?CHINA[0]:WHITE2)},hat:(t,x,y)=>{part3(t,l=>curve(l,[[x-10,y-3],[x-6,y-7],[x+6,y-7],[x+10,y-3]],3.6,3.6),FLUFF,{n:1}),part3(t,l=>ell(l,x,y-6.4,2,2),
+[REDS2[1]],{ink:null}),part3(t,l=>{poly(l,[[x+9,y-5],[x+15,y-8],[x+14,y-4]]),poly(l,[[x+9,y-4],[x+14,y-2],[x+11,y]])},FLUFF,{tidy:!1})},mouse:(d,x,y,o,w)=>{w==="front"&&belt(d,x,y,
+o,"#1f4635",1)}},bread:{own:1,c:[["#a8672a","#d9984a","#f3c681"],["#a8672a","#d9984a","#f3c681"],WOOD3],plain:1,face:(t,S,s)=>facing2(t,S,s,S.C[0],14,14),on:(d,S)=>{inside3(d,S.body,
+l=>{if(S.P.sit>.5)for(let y of[29,36,42])curve(l,[[27,y+2],[34,y-2],[42,y-2],[50,y+2]],2,2);else for(let i of[0,1,2])curve(l,[[39+i*7,27+S.P.nap*4+i*1.4],[44+i*6,25+S.P.nap*4+i*2],
+[46+i*5,30+i*2],[47+i*5,35+i*2]],2.4,2)},"#ffe9bd")},tail:(d,S,T2)=>part3(d,l=>curve(l,T2,4.4,3.6),S.C[0],{n:2}),hat:(t,x,y)=>{let B3=["#d9a81e","#ffe36a","#fff8c4"];part3(t,l=>{ell(
+l,x,y-5.4,9.6,1.8),ell(l,x-7,y-3.6,1.5,2.4),ell(l,x+5,y-4,1.4,1.8)},B3,{n:1}),part3(t,l=>{rect(l,x-7,y-12,14,7)},B3,{n:1,tidy:!1}),rect(t,x-7,y-12,14,3,B3[2]),rect(t,x-6,y-9,13,1,B3[0]),
+rect(t,x-5,y-11,4,1,WHITE2)},cushion:d=>{part3(d,l=>rect(l,16,46,45,5),WOOD3,{n:1}),rect(d,19,48,26,1,WOOD3[0]),part3(d,l=>rect(l,61,47,5,3),WOOD3,{tidy:!1})},mouse:(d,x,y,o,w)=>{w===
+"front"&&mini(d,x,y,o,[".www.","wwwww",".www."],{w:WHITE2},0)}},pharaoh:{hood:1,ears:(t,S)=>{let{x,y}=S,s=part3(t,l=>blob(l,[[x-9,y-8],[x,y-11],[x+9,y-8],[x+15,y+4],[x+15,y+14],[x+
+9,y+14],[x-9,y+14],[x-15,y+14],[x-15,y+4]]),GOLD4,{n:2});inside3(t,s,l=>{for(let j=-8;j<14;j+=4)rect(l,x-16,y+j,33,2)},BLUE2[0])},hat:(t,x,y)=>{let s=dome(t,x,y,7,GOLD4,11.4,8);inside3(
+t,s,l=>{for(let i of[-8,-4,4,8])rect(l,x+i,y-11,2,7)},BLUE2[0]),rect(t,x-10,y-5,21,2,GOLD4[1]),part3(t,l=>curve(l,[[x,y-5],[x+2,y-8],[x-3,y-10],[x,y-14]],2,2.4),LEAF2,{tidy:!1})},collar:(d,S)=>{
+band(d,S,GOLD4,-1,1.2,4);let[x,y]=[headAt2(S.P)[0],headAt2(S.P)[1]+12];for(let i of[-6,-2,2,6])rect(d,x+i,y-1,2,2,i%4?BLUE2[1]:REDS2[1])},on:(d,S)=>{S.P.sit<.5&&part3(d,l=>curve(l,
+[[S.lerp(53,51,0),S.lerp(27,32,0)+S.P.sq-S.P.puff],[57,32+S.P.nap*3],[57,39],[55,45]],2.6,2.6),GOLD4,{tidy:!1})},cushion:(d,dent,C2,hide)=>{part3(d,l=>poly(l,[[14,45],[62,45],[60,51],
+[16,51]]),GOLD4,{n:1});for(let x=18;x<58;x+=6)part3(d,l=>rect(l,x,47,3,2),[x%4?BLUE2[1]:TEAL[1]],{ink:null})},mouse:(d,x,y,o,w)=>{w==="front"&&mini(d,x,y,o,[".yby.","bybyb","y...y"],
+{y:GOLD4[1],b:BLUE2[1]},2)}},hero:{c:[YELL,YELL,["#173a7a","#2f63c0","#7ea6ee"],YELL],plain:1,hood:1,paw:["#173a7a","#2f63c0","#7ea6ee"],ears:(t,S)=>{for(let m of[-1,1])part3(t,l=>poly(
+l,fin(S,m,0)),COAL3,{n:1})},face:(t,S,s)=>{let{x,y}=S,fx2=S.P.fx;for(let m of[-1,1]){inside3(t,s,l2=>poly(l2,[[x+m*1.6+fx2,y+1],[x+m*2.4+fx2,y-3],[x+m*6,y-6],[x+m*13.6,y-6],[x+m*12.6,
+y+2],[x+m*9+fx2,y+4],[x+m*4+fx2,y+3.4]]),COAL3[1]);let l=layer();poly(l,fin(S,m,1.1)),l.forEach((v,i)=>{v&&(t[i]=COAL3[1])}),line3(t,x+m*7.6,y-7,x+m*11,y-14,COAL3[2])}dyed(t,s,S.C[0],
+l=>ell(l,x+fx2,y+7+S.P.fy,8,4.4),(COLOURS4[S.o?.colour]||COLOURS4.cream)[0])},mask:(t,S)=>{for(let j=-6;j<4;j++)for(let i=-12;i<=12;i++){let k=(Math.round(S.y+j)+34)*136+Math.round(
+S.x+i)+30;Math.abs(i)>2&&t[k]===YELL[0]&&(t[k]=COAL3[2])}},on:(d,S)=>{let s=S.body;dyed(d,s,S.C[0],l=>{if(S.P.sit>.5){let top2=headAt2(S.P)[1]+14,gap=clamp2((37-top2)/3,3.4,8);for(let m of[
+-1,1])for(let i of[0,1,2]){let y=Math.round(top2+i*gap);poly(l,[[38+m*19,y-4],[38+m*8,y-1.4],[38+m*(1.8+i*.6),y+2],[38+m*7,y+1.8],[38+m*19,y]])}}else for(let[i,a2]of[[0,40],[1,47],
+[2,54]])poly(l,[[S.lerp(a2,a2-3,47),S.lerp(20,27,26+i*6)],[S.lerp(a2+4,a2+1,56),S.lerp(20,27,25+i*6)],[S.lerp(a2+3,a2,56),S.lerp(37,40,28+i*6)]])},COAL3),dyed(d,s,S.C[0],l=>rect(l,
+18,41,50,6),["#173a7a","#2f63c0","#7ea6ee"]),S.P.sit>.5&&(inside3(d,s,l=>rect(l,18,38,50,3),"#d62f3f"),inside3(d,s,l=>rect(l,18,40,50,1),"#7d1422"),art(d,34,35,["..kkkkk..",".kyyyy\
+yk.","kykyyykyk","kyykykyyk","kyyykyyyk","kyykykyyk","kykyyykyk",".koooook.","..kkkkk.."],{k:INK13,y:"#ff6a5a",o:"#a32030"}))},cuff:(d,p,S)=>{pads(d,p,S),blades(d,p,S)},mouse:(d,x,y,o,w)=>{
 w==="front"&&mini(d,x,y,o,["k.....k","kk...kk",".kk.kk."],{k:COAL3[1]},1)}},postie:{hat:(t,x,y)=>{part3(t,l=>blob(l,[[x-11,y-6],[x-13,y-12],[x-4,y-16],[x+6,y-16],[x+13,y-12],[x+11,
 y-6]]),[POST.s,POST.b,POST.h],{n:2}),rim(t,x,y-8,11,3,[POST.q,POST.r,"#ff8a86"]),part3(t,l=>blob(l,[[x-13,y-5],[x,y-6],[x+10,y-5],[x+6,y-3.4],[x-11,y-3]]),[POST.k],{n:1}),badge2(t,
 x,y-11,1)},on:(d,S)=>{if(S.P.sit>.5){part3(d,l=>curve(l,[[28,26],[34,32],[42,36],[50,42]],2,2),[POST.q],{tidy:!1}),satchel(d,49,34,12,9);return}let q=S.P.sq-S.P.puff,n=S.P.nap;part3(
