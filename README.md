@@ -14,6 +14,7 @@ Small living mascots, drawn in code. No images, no libraries. They live in the t
 <a href="docs/guides/pi.md" title="Pi"><img src="docs/icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/comfyui.md" title="ComfyUI"><img src="docs/icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/windows.md" title="Windows"><img src="docs/icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="docs/guides/mac.md" title="Mac"><img src="docs/icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -30,6 +31,7 @@ See **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://masc
 | <a href="docs/guides/pi.md" title="Pi"><img src="docs/icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                     | **Pi**               | On the message box, in any terminal. They follow your chats                               | Ready, on npm                     | [Guide](docs/guides/pi.md)               |
 | <a href="docs/guides/comfyui.md" title="ComfyUI"><img src="docs/icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                                 | **ComfyUI**          | On your nodes and round the edges of the canvas. They go to the node that is at work      | Ready, in the Manager             | [Guide](docs/guides/comfyui.md)          |
 | <a href="docs/guides/windows.md" title="Windows"><img src="docs/icons/windows.svg" height="22" alt="Windows"></a>                                                                                                                 | **Windows**          | Along the taskbar and the edges of your windows, with any program                         | Test version, to download         | [Guide](docs/guides/windows.md)          |
+| <a href="docs/guides/mac.md" title="Mac"><img src="docs/icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                                 | **Mac**              | On the Dock and beside it, and along the edges of your windows                            | Test version, to download         | [Guide](docs/guides/mac.md)              |
 | <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                         | **Linux**            | Along the bottom of the screen and the edges of your windows, where the desktop allows it | Test version, to download         | [Guide](docs/guides/linux.md)            |
 
 <p><img src="docs/guides/images/deepseek-harness.gif" width="640" alt="Moby on the message box of DeepSeek Harness: he drops onto it when a question is sent, blows a fountain while the answer is written and sings when it is done"></p>
@@ -112,7 +114,7 @@ There are 164 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/no
 
 <p><img src="starter/trampoline.gif" width="420" alt="Gus bouncing on Morel, a mushroom from the starter file"></p>
 
-Put one together from parts, turn a drawing into one, or draw it yourself, then dress it and teach it tricks: **[make your own](https://mascots.dumiflex.dev/make.html)**. No programming. The starter is in [`starter/`](starter), with [every field](starter/FORMAT.md). Codex pets and sheets from Aseprite work too. Show it to everybody on **[the pinboard](https://mascots.dumiflex.dev/board.html)**, or take home one that somebody else made.
+Put one together from parts, turn a drawing into one, or draw it yourself, then dress it and teach it tricks: **[make your own](https://mascots.dumiflex.dev/make.html)**. No programming. The starter is in [`starter/`](starter), with [every field](starter/FORMAT.md). Codex pets and sheets from Aseprite work too. Show it to everybody on **[the pinboard](https://mascots.dumiflex.dev/board.html)**, or take home one that somebody else made. You can also [draw clothes](https://mascots.dumiflex.dev/dress.html) for the mascots that are here, a hat, something for the neck or new colours, and everybody gets it in the right size.
 
 ## Emojis
 
@@ -156,7 +158,7 @@ There are also stickers, 128 x 128 pixels, 22 for each mascot. The pages have th
 | [`opencode/`](opencode) | The OpenCode plugin, for the desktop app and the terminal                                                                                                  |
 | [`pi/`](pi)             | The extension for Pi, for the terminal                                                                                                                     |
 | [`comfyui/`](comfyui)   | The extension for ComfyUI, for the canvas and app mode                                                                                                     |
-| [`desktop/`](desktop)   | The app for the Windows and Linux desktop                                                                                                                  |
+| [`desktop/`](desktop)   | The app for the desktop of Windows, Mac and Linux                                                                                                          |
 | [`relay/`](relay)       | The small server through which friends’ mascots visit each other                                                                                           |
 | [`docs/`](docs)         | [Guides](docs/guides/README.md) for every place they live in, [the standard for our mascots](docs/MASCOTS.md), and how releases work                       |
 | [`starter/`](starter)   | A mascot made of pictures to start your own from, and every field of the format                                                                            |

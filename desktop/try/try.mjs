@@ -2,6 +2,8 @@
      node desktop/try/try.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
    On Linux the same under an X server with a desktop on it:
      node desktop/try/try.mjs desktop/dist/linux-unpacked/pixel-mascots desktop/dist/try
+   And on a Mac, which has to allow the terminal to use the pointer and to look at the screen:
+     node desktop/try/try.mjs "desktop/dist/mac-arm64/Pixel Mascots.app/Contents/MacOS/Pixel Mascots" desktop/dist/try
    Runs in GitHub Actions (desktop.yml). Don't use the mouse meanwhile. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,7 +66,14 @@ try {
     check('it found both windows', !!e1 && desk.edges.some(e => e.win === two.id));
     check('and their edges are where they are', !!e1 && Math.abs(e1.y - one.y) <= 2 && Math.abs(e1.x0 - one.x) <= 12, [e1, one]);
   }
-  check('the floor is above the taskbar', desk.floors.length === 1 && desk.floors[0].y < desk.h, desk.floors);
+  if (can.mac) {
+    const [a, b, c] = desk.floors;
+    check(
+      'there is a floor on the Dock and one on either side',
+      desk.floors.length === 3 && b.y < desk.h && a.y === desk.h && c.y === desk.h && a.x1 < b.x0 && b.x1 < c.x0,
+      desk.floors,
+    );
+  } else check('the floor is above the taskbar', desk.floors.length === 1 && desk.floors[0].y < desk.h, desk.floors);
   await shot('2-on-the-taskbar');
   /* before the pointer has been on any of them */
   {
@@ -126,12 +135,14 @@ try {
   await tell(`mouse ${Math.round(px.x * px.dpr)} ${Math.round(px.y * px.dpr)}`);
   await wait(500);
   const front = (await ask()).front;
+  if (can.mac) console.log('in front:', (await ask()).who);
   await tell('down');
   await tell('up');
   await wait(600);
   const now = await ask(),
     taps = await page.run(() => pixelMascots.store.pet('cobble').own.n.tap || 0);
   check('a click on him tickles him', taps === px.taps + 1, [px, taps]);
+  if (can.mac) console.log('and then:', now.who, now.key);
   check('and doesn’t take the keyboard away from your window', now.front === front && front !== 0, [front, now.front]);
   await tell(`mouse ${one.x + 120} ${one.y + 90 + 200}`);
   await wait(500);
@@ -202,12 +213,14 @@ try {
     /* but never while you play: a game that keeps the pointer in, one in a window, and one that fills another screen */
     const tries = () => page.run(() => pixelMascots.life.play('pointer')),
       inGame = () => page.run(() => pixelMascots.desk.now.game);
-    await tell('fence 100 100 400 300');
-    await tell('mouse 200 200');
-    await wait(400);
-    const penned = await page.run(() => window.desktop.take());
-    await tell('unfence');
-    check('Gus gets no pointer that a program keeps in', penned === false, penned);
+    if (!can.mac) {
+      await tell('fence 100 100 400 300');
+      await tell('mouse 200 200');
+      await wait(400);
+      const penned = await page.run(() => window.desktop.take());
+      await tell('unfence');
+      check('Gus gets no pointer that a program keeps in', penned === false, penned);
+    }
     await tell('front two');
     await wait(400);
     const plain = await inGame();
@@ -394,6 +407,7 @@ try {
   await shot('12b-outfits');
   await page.run(() => pixelMascots.store.show('cobble', 'care'));
   await wait(500);
+  const typed = (await ask()).typed;
   await page.run(() => (document.querySelector('.pxm-name').focus(), document.querySelector('.pxm-name').select()));
   await tell('keys Pebble');
   await wait(500);
@@ -449,7 +463,18 @@ try {
   await page.run(() => pixelMascots.store.show(null));
   await wait(900);
   const last = await ask();
+  if (can.mac) console.log('closed:', last.who, last.key);
   check('closed, the keyboard is yours again', last.front !== 0 && last.forms.some(f => f.id === last.front), last.front);
+  if (can.mac) {
+    await tell('keys ab');
+    await wait(400);
+    const then = (await ask()).typed;
+    check('what you type goes to your window, and nothing of the name did', last.typed === typed && then === typed + 2, [
+      typed,
+      last.typed,
+      then,
+    ]);
+  }
 
   check('and screenshot programs pass it over', (await tell('picked')) === 'no');
 

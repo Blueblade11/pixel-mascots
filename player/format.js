@@ -647,7 +647,7 @@ const WHEN = object({
 });
 
 /* for whoever checks something else of this kind, such as addons.js */
-export const types = { bad, text, number, whole, yes, colour, id, word, list, some, map, object, either, steps };
+export const types = { bad, tip, text, number, whole, yes, colour, id, word, list, some, map, object, either, steps };
 export const MASCOT = object(
   {
     format: [whole(1, 99), `The version of this format: ${FORMAT}`, true],

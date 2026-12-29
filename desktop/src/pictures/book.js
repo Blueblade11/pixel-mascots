@@ -6,10 +6,10 @@ import { month, weekday } from '../dates.js';
 import { show } from './show.js';
 import { DARK, Print, box, dice, dim, dots, grain, letter, line, make, measure, mix } from './grid.js';
 
+export const INK = '#4a3a30',
+  SOFT = '#94806a';
 const PAPER = '#fdf4df',
   SHADE = '#eddfc1',
-  INK = '#4a3a30',
-  SOFT = '#94806a',
   RULE = '#e3d3b2',
   LEATHER = ['#5b2c22', '#7d4030', '#96523d', '#b06b50'],
   GOLD = ['#8a5a1c', '#d59a34', '#f5cf6b', '#fff0b3'];
@@ -26,7 +26,7 @@ export const LEFT = PX + 18,
 
 /* a mascot in its own picture, and the box around it. wear: what it has on. Standing there it has no smoke, which would count as part
    of it: a stamp cut off at 48 pixels would show Nook's smoke and no face */
-function drawn(pack, id, f, wear = pack.wear[0].id, colour = pack.colours[0]?.id) {
+export function drawn(pack, id, f, wear = pack.wear[0].id, colour = pack.colours[0]?.id) {
   if (!pack.anims[id]) id = [pack.states.idle].flat(2).find(x => pack.anims[x]);
   const [c, g] = make(pack.W, pack.H),
     stands = [pack.states.idle].flat(2).includes(id);
@@ -119,7 +119,7 @@ const flat = (from, colour) => {
   return c;
 };
 /* a box without its four corners */
-const soft = (x, colour, a, b, w, h, k = 1) => {
+export const soft = (x, colour, a, b, w, h, k = 1) => {
   for (let i = 0; i < k; i++) {
     box(x, colour, a + k - i, b + i, w - 2 * (k - i), 1);
     box(x, colour, a + k - i, b + h - 1 - i, w - 2 * (k - i), 1);
@@ -127,7 +127,7 @@ const soft = (x, colour, a, b, w, h, k = 1) => {
   box(x, colour, a, b + k, w, h - 2 * k);
 };
 /* the shadow of something that lies on the paper */
-const under = (x, a, b, w, h, d = 3) => {
+export const under = (x, a, b, w, h, d = 3) => {
   for (let i = 1; i <= d; i++) box(x, `rgba(94,62,30,${0.2 - i * 0.045})`, a + i, b + i, w, h);
 };
 
@@ -195,13 +195,15 @@ function layers(p) {
    not beside what is drawn there. fold: the side the corner of a page is folded on */
 export const spot = (p, does, x, y, w, h, label, more) => p.spots.push({ does, x, y, w, h, label, ...more });
 
-/* what is on the tabs at its side */
-const TABS = {
-  days: ['.w...w.', 'wwwwwww', 'w.....w', 'w.w.w.w', 'w.....w', 'w.w.w.w', 'wwwwwww'],
-  cards: ['..wwwww', '..w...w', 'wwwww.w', 'w...w.w', 'w...w.w', 'w...www', 'wwwww..'],
-  thanks: ['.ww.ww.', 'wwwwwww', 'wwwwwww', 'wwwwwww', '.wwwww.', '..www..', '...w...'],
-};
 /* ---- the open book, with nothing on it yet ---- */
+/* the tabs at its side: the colour, the icon, and how far left that begins */
+export const GREEN = '#5c9a63';
+const TABS = {
+  days: ['#d9534a', ['.w...w.', 'wwwwwww', 'w.....w', 'w.w.w.w', 'w.....w', 'w.w.w.w', 'wwwwwww'], 0],
+  cards: ['#4f83cc', ['..wwwww', '..w...w', 'wwwww.w', 'w...w.w', 'w...w.w', 'w...www', 'wwwww..'], 0],
+  stories: [GREEN, ['.wwwwww..', 'w.w....w.', '.ww....w.', '..w.w..w.', '..w..w.ww', '..w.....w', '..wwwwww.'], 1],
+  thanks: ['#c98a2b', ['.ww.ww.', 'wwwwwww', 'wwwwwww', 'wwwwwww', '.wwwww.', '..www..', '...w...'], 0],
+};
 /* half: only one page is seen at a time, and each of them gets its own fold then (one.js) */
 /* A page takes a while where there is no browser. So these stop now and then, and whoever draws there gives the others a turn
    (album.js); `whole` goes on until it is done */
@@ -218,17 +220,17 @@ export function* open(tab, t, half, news) {
   p.news = news;
   /* its shadow on whatever is behind it */
   for (let i = 5; i > 0; i--) soft(x, 'rgba(24,16,40,.07)', BX - 2, BY + i + 3, BW + 4, BH + 1, 3);
-  (news?.tabs || Object.keys(TABS)).forEach((k, i) => {
+  (news?.tabs || ['days', 'cards']).forEach((k, i) => {
     const on = k === tab,
       y = BY + 26 + i * 50,
       w = on ? 34 : 27,
-      c = ['#d9534a', '#4f83cc', '#c98a2b'][i];
+      [c, icon, at] = TABS[k];
     soft(x, DARK, BX + BW - 6, y, w + 6, 40, 2);
     soft(x, c, BX + BW - 6, y + 1, w + 5, 38, 2);
     box(x, mix(c, '#ffffff', 0.4), BX + BW, y + 1, w - 3, 1);
     box(x, mix(c, '#000000', 0.25), BX + BW, y + 38, w - 3, 1);
     for (let q = 0; q < 5; q++) box(x, `rgba(20,10,20,${0.3 - q * 0.05})`, BX + BW + q, y + 1, 1, 38);
-    dots(x, TABS[k], { w: '#ffffff' }, BX + BW + (on ? 12 : 9), y + 8);
+    dots(x, icon, { w: '#ffffff' }, BX + BW + (on ? 12 : 9) - at, y + 8);
     spot(p, { tab: k }, BX + BW, y, w, 40, told(t, t(`book_${k}`), news?.[k]), { on, lit: [0, 1, 1, 1] });
     p.small(t(`book_${k}`), BX + BW + (on ? 16 : 13), y + 28, { colour: '#ffffff', align: 'center', size: 7.6 });
     mark(p, BX + BW + w - 7, y + 3, news?.[k]);
@@ -421,7 +423,7 @@ export function mark(p, a, b, n) {
   ];
 }
 /* a small red label over what is new */
-function label(p, text, a, b, w) {
+export function label(p, text, a, b, w) {
   soft(p.top, DARK, a, b, w, 13, 2);
   soft(p.top, '#e2574c', a + 1, b + 1, w - 2, 11, 2);
   p.high = [...(p.high || []), { text, x: a + w / 2, y: b + 9.2, colour: '#ffffff', align: 'center', size: 7.4, most: w - 6 }];

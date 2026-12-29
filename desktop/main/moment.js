@@ -59,6 +59,7 @@ export function cleanMoment(raw) {
     ...(raw.diary === true && { diary: true }), // nor has it on the page of its day
     ...(raw.first === true && { first: true }), // of an easter egg nobody had seen before: that one waits as long as it takes
     ...(raw.waits === true && { waits: true }), // one of them took it, and you haven't said whether you want it
+    ...(raw.story > 0 && { story: whole(raw.story, 1, 20) }), // a part of the story, see player/story.js
     ...(raw.taker && { taker: text(raw.taker, 60) }), // who that was
     ...(Object.keys(clothes).length && was && { clothes, was: { box: was, wears: text(raw.was.wears, 120) } }), // and how it was before
     ...(Number.isFinite(raw.pic) && { pic: whole(raw.pic, 0, FRAMES - 1) }), // the picture you chose instead of the usual one

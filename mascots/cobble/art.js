@@ -952,6 +952,35 @@ add('fishing', 'Little stories', 'Goes lava fishing', { len: 144, pose: f => {
   return { ...staff(0, f < 6 ? -3 * arc(f / 6) : 0, -10 * cast + 7 * t1 + 9 * t2), tx: -2 * cast, lx: -1.6 * cast, ly: cast > .5 && t2 < .3 ? .8 : -.4, heat: sad ? .4 : 0, glow: sad ? 1.8 : 1 + t2 * .7, eye: sad ? 'cross' : f > 26 && f < 46 && f % 20 > 8 ? 'half' : f > 104 && f < 134 ? 'happy' : f > 94 && f < 104 ? 'wide' : 'open', mouth: sad ? 'flat' : f > 102 && f < 134 ? 'grin' : f > 46 && f < 56 ? 'o' : 'flat', hy: sad && f % 4 < 2 ? -1 : 0, br: f % 24 < 12 ? 1 : 0, l2y: sad && f % 8 < 4 ? -2 : 0, ay: 39 - 10 * t2, ax: 43 + 2 * t2 };
 }, bg: (d, f) => { const k = ease(ramp(f, 4, 12)) * (1 - ease(ramp(f, 134, 143))); if (k > .1) { ell(d, -8, 47, 9 * k, 2.4 * k, INK); ell(d, -8, 47, 8 * k, 1.7 * k, L1); if (k > .8) { rect(d, -12 + (f >> 3) % 4, 47, 3, 1, L2); rect(d, -5 - (f >> 3) % 3, 46, 2, 1, L2); } } }, fx: (d, f, P) => { const [x, y] = gemAt(P); if (f > 11 && f < 130) { const t1 = bump(f, 48, 51, 56, 64), t2 = bump(f, 100, 103, 122, 126), out = ease(ramp(f, 11, 18)) * (1 - ease(ramp(f, 122, 130))), e = lerp(y + 5, 46 - 14 * t1 - 26 * t2, out) - 10 * arc(out), bob = f > 92 && f < 100 ? f % 2 * 2 : f % 12 < 6 ? 0 : 1, u = lerp(x, -8 + 2 * t2, out); line(d, [[x, y + 3], [u, e - 2 + bob]], '#8d8496'); if (f < 101) { rect(d, u - 1, e - 1 + bob, 2, 2, '#e8374a'); put(d, u - 1, e - 1 + bob, WHITE); } else grow(d, 1 - ease(ramp(f, 124, 130)) * .8, u, e, d => { const w = f % 4 < 2 ? 0 : 1; part(d, t => art(t, u - 3, e - 1, w ? ['..##...', '.#####.#', '########', '.#####.#', '..##....'] : ['..##....', '.#####.#', '#######.', '.#####.#', '..##....'], { '#': L2 })); put(d, u - 1, e, INK); }); embers(d, f, -8, 44, 5, 14, 7, 12, 100, 106); } if (f > 128 && f < 134) star(d, x, y, 134 - f > 3 ? 2 : 1, L2); smoke(d, f, 26, 0, 2, 59, 66); } });
 add('marshmallow', 'Little stories', 'Toasts a marshmallow', { item: 'marsh', back: 'stick', at: [46, 38], len: 96, pose: f => ({ sit: 1, by: 2, tx: 2, lx: 1.5, ly: .5, ax: 44, ay: 38 + wave(f, 2) * .7, mouth: f > 72 ? (f % 8 < 4 ? 'open' : 'dot') : 'smile', eye: f > 72 ? 'happy' : 'open', ...(f > 60 ? { ax: lerp(44, 36, ease(ramp(f, 60, 70)) * (1 - ramp(f, 88, 95))), ay: lerp(38, 42, ease(ramp(f, 60, 70))) } : {}), glow: 1.2 }), always: (d, g, P, k, o) => A.campfire.always(d, g, P, k, o), fx: (d, f, P) => { const b = ramp(f, 14, 56), x = P.ax, y = P.ay, up = ease(ramp(f, 60, 70)); if (f < 88) { part(d, t => line(t, [[x, y], [x + lerp(8, -1, up), y - lerp(5, 5, up)]], WOOD[2])); const u = x + lerp(8, -2, up), v = y - 8; if (f < 78) part(d, t => rect(t, u, v, f > 72 ? 2 : 4, 4, mix('#fff6ea', '#a8642c', b * .8))); } } });
+/* His camp comes out of his hat, one thing after the other, and he lights it with his staff. The things themselves are drawn by the page
+   (player/spots/camp.js), and the hat jumps when they leave it: these are its THROWS, in frames */
+const CAMPS = [[8, 1], [22.4, .4], [24.5, .4], [26.6, .4], [28.6, .4], [30.7, .4], [37.6, .7], [47.2, 1], [61.6, 1]], camped = f => {
+  let hy = 0, br = 0; for (const [t, k] of CAMPS) { hy += k * (1.6 * bump(f, t - 5, t - 1.5, t - 1.5, t) - 10 * bump(f, t - .5, t + 1.5, t + 3, t + (k > .5 ? 9 : 4))); br += k * 2 * bump(f, t - 5, t - 1.5, t, t + 3); }
+  const s = bump(f, 68, 73, 75, 77), z = bump(f, 75, 77, 82, 90), up = f > 6 && f < 68;
+  return { hy, br, tilt: f > 6 && f < 68 ? .8 * Math.sin(f * .9) * (hy < -2 ? 1 : 0) : 0, ...staff(0, -4 * s, -5 * s + 9 * z), tx: 2 * z, lx: f > 10 ? 1.5 : 0, ly: up && hy < -2 ? -1 : f > 12 && f < 68 ? .4 : 0, gem: 1 + 1.2 * s + .8 * z, eye: f > 88 ? 'happy' : up && hy < -4 ? 'wide' : 'open', mouth: f > 84 ? 'grin' : up && hy < -4 ? 'o' : 'smile' };
+};
+add('camp', 'part', 'Unpacks his camp', { once: 1, len: 99, pose: camped });
+add('uncamp', 'part', 'Packs up his camp', { once: 1, len: 83, pose: f => camped(98 - f * 98 / 82) });
+/* on his log: he takes a marshmallow on a stick out of his hat, toasts it, eats it, and the stick goes back */
+const TOAST = [10, 24, 104, 124, 158, 172];
+add('toast', 'part', 'Toasts one after the other', { len: 192, keep: 1, pose: f => {
+  const [a, b, c, e, g, h] = TOAST, hat = bump(f, 0, a, a + 2, b) + bump(f, g, h, h + 4, 191), fire = go(f, a + 2, b) * (1 - go(f, c, e)), eats = bump(f, c, e, g - 2, g), bite = f > e && f < g - 6 && (f - e) % 12 < 5;
+  return { sit: 1, by: 2, br: wave(f, 2) > .3 ? 1 : 0, hy: -6 * hat, ax: 43 - 7 * hat + 3 * fire - 6 * eats, ay: 39 - 23 * hat - 1 * fire + 2 * eats + (fire > .9 ? .7 * wave(f, 2) : 0), tx: 2 * fire, lx: fire > .4 ? 1.5 : eats > .5 ? .8 : 0, ly: hat > .5 ? -1 : .5, eye: eats > .5 || f > 84 && f < 92 ? 'happy' : 'open', mouth: eats > .5 ? (bite ? 'open' : 'dot') : f > 70 && f < c ? 'o' : 'smile', glow: 1.2 };
+}, fx: (d, f, P) => {
+  const [a, b, c, e, g, h] = TOAST; if (f < a - 1 || f > h + 1) return; const out = go(f, a - 1, a + 8) * (1 - go(f, h - 6, h + 1)), k = go(f, a + 2, b) * (1 - go(f, c, e)), x = P.ax + 1, y = P.ay, u = lerp(-1, 10, k), v = lerp(-9, 0, k), n = f < e + 6 ? 4 : f < e + 18 ? 3 : f < e + 28 ? 2 : 0, b2 = ramp(f, b + 6, c);
+  const w = layer(); part(w, t => line(t, [[x, y], [x + u, y + v]], WOOD[2])); if (n) part(w, t => { rect(t, x + u - 1, y + v - 2, n, 4, mix('#fff6ea', '#b8763a', b2 * .8)); rect(t, x + u - 1, y + v - 2, n, 1, mix('#ffffff', '#d69a5a', b2 * .8)); });
+  /* it comes out of the hat from one end to the other, and goes back in like that */
+  const top = (Math.round(y + v - 4 + (1 - out) * 14) + OY) * W; for (let i = 0; i < w.length; i++) if (w[i] && (out >= 1 || i > top)) d[i] = w[i];
+} });
+/* and one for somebody else: hat, fire, and off the stick with a flick (frame 78). What flies is drawn by the page (player/spot.js) */
+add('treat', 'part', 'Toasts one for a friend', { len: 112, keep: 1, once: 1, pose: f => {
+  const hat = bump(f, 0, 10, 12, 24) + bump(f, 88, 100, 103, 111), fire = go(f, 12, 24) * (1 - go(f, 62, 70)), back = bump(f, 66, 73, 74, 78), up = bump(f, 74, 78, 82, 89);
+  return { sit: 1, by: 2, br: wave(f, 2) > .3 ? 1 : 0, hy: -6 * hat, ax: 43 - 7 * hat + 3 * fire - 3 * back + 1 * up, ay: 39 - 23 * hat - 1 * fire + 3 * back - 8 * up + (fire > .9 ? .7 * wave(f, 2) : 0), tx: 2 * fire + 1.5 * up, tilt: -1 * back + 1.2 * up, lx: f > 14 && f < 96 ? 1.5 : 0, ly: hat > .5 || up > .3 ? -1 : .5, eye: f > 80 && f < 96 ? 'happy' : 'open', mouth: f > 76 && f < 98 ? 'grin' : f > 48 && f < 62 ? 'o' : 'smile', glow: 1.2 };
+}, fx: (d, f, P) => {
+  if (f < 9 || f > 104) return; const out = go(f, 9, 18) * (1 - go(f, 97, 104)), k = go(f, 12, 24) * (1 - go(f, 66, 73)) + bump(f, 74, 78, 82, 90) * .7, x = P.ax + 1, y = P.ay, u = lerp(-1, 10, k), v = lerp(-9, 0, k), b = ramp(f, 26, 64);
+  const w = layer(); part(w, t => line(t, [[x, y], [x + u, y + v]], WOOD[2])); if (f < 78) part(w, t => { rect(t, x + u - 1, y + v - 2, 4, 4, mix('#fff6ea', '#b8763a', b * .8)); rect(t, x + u - 1, y + v - 2, 4, 1, mix('#ffffff', '#d69a5a', b * .8)); });
+  const top = (Math.round(y + v - 4 + (1 - out) * 14) + OY) * W; for (let i = 0; i < w.length; i++) if (w[i] && (out >= 1 || i > top)) d[i] = w[i];
+} });
 /* sits at the fire and tells the one about the shadow: leans in, waves his free hand about, and stops now and then */
 add('tale', 'Little stories', 'Tells a ghost story', { len: 96, pose: (f, o = {}) => { if (o.hush) return { sit: 1, by: 2, tilt: .4 * wave(f), lx: 1.5, ly: .3, ax: 41, ay: 40, mouth: 'dot', eye: f > 44 && f < 48 ? 'shut' : 'open', glow: 1, gem: .7 }; const hush = !o.big && f >= 58 && f < 80, k = o.big ? 0 : ramp(f, 56, 62) * (1 - ramp(f, 78, 84)); return { sit: 1, by: 2, tilt: 1.2 * wave(f) + 1.5 * k, tx: 2 * k, lx: hush ? 1.5 : wave(f), ly: .3, ax: lerp(43 + 3 * wave(f, 2), 41, k), ay: lerp(31 - 3 * (o.big || 0) + 5 * wave(f, 2, .25), 35, k), mouth: hush ? 'dot' : f % 8 < 4 ? 'open' : 'smile', eye: 'open', glow: 1.2, gem: .7 }; }, always: (d, g, P, k, o) => A.campfire.always(d, g, P, k, o) });
 /* The mug in his fist, leaning over by a (radians, towards his mouth). He has it by the handle, so the elbow goes up as he drinks. */
@@ -1470,7 +1499,7 @@ function render(P, o = {}) {
   if (P.ball) rolledUp(P, o);
   if (!P.air && o.shadow !== false) { const w = 15 + P.dy * .5 + (P.ball ? (P.ball[1] - 12.5) * .4 : 0); for (let x = Math.round(26 - w); x <= 26 + w; x++) { put(d, x + P.dx, 48, '#0000004d'); if (Math.abs(x - 26) < w - 2) put(d, x + P.dx, 49, '#0000004d'); } }
   const size = a.item || o.steady || a.keep && !o.alone ? 1 : Math.min(1, (P._.left + 1) / 6, o.joined || a.held ? 1 : (P._.age + 1) / 6), props = fn => { if (size >= 1) return fn(d); const t = layer(); fn(t); pieces(d, t, size); };
-  if (phase === 'loop' && a.bg) props(l => a.bg(l, g, P, o)); a.always?.(d, f, P, a.item ? k : fire(id, f, o), o);
+  if (phase === 'loop' && a.bg) props(l => a.bg(l, g, P, o)); o.laid || a.always?.(d, f, P, a.item ? k : fire(id, f, o), o);
   const tuck = phase === 'loop' && a.held && !o.joined && o.outfit !== 'hood' && g < 5;     // still under his hat
   const thing = () => { if (tuck) return a.fx(d, g, P, o, f); ITEMS[phase === 'out' && a.back || a.item](d, it.x, it.y, f); };
   figure(d, P, { ...o, sit: P.sit, hold: P.hold, eye: P.eye, mouth: P.mouth, blush: P.blush, ball: P.ball, melt: P.melt, under: phase === 'loop' && a.under ? l => { const x = ox, y = oy; a.under(l, g, P); ox = x; oy = y; } : null, front: P.front, f, behindHat: tuck || it?.under && it.k > .28 ? () => { const x = ox, y = oy; ox = OX; oy = OY; thing(); ox = x; oy = y; } : null });
@@ -1480,7 +1509,7 @@ function render(P, o = {}) {
   const all = phase === 'loop' && a.post ? a.post(d, g, P) : d, e = P.sunk > .4 ? peeping(all, P) : all; return o.dark ? e.map(c => c && (c.length > 7 ? null : '#1b1420')) : e;
 }
 /* only what is around him, in two layers: behind and in front */
-const around = (P, o) => { const { id, g, f, phase, it, k } = P._, a = A[id], under = layer(), over = layer(); ox = OX; oy = OY; if (phase === 'loop') a.bg?.(under, g, P, o); a.always?.(under, f, P, a.item ? k : fire(id, f, o), o); if (it) ITEMS[phase === 'out' && a.back || a.item](over, it.x, it.y, f); if (phase === 'loop') a.fx?.(over, g, P, o, f); return [under, over]; };
+const around = (P, o) => { const { id, g, f, phase, it, k } = P._, a = A[id], under = layer(), over = layer(); ox = OX; oy = OY; if (phase === 'loop') a.bg?.(under, g, P, o); o.laid || a.always?.(under, f, P, a.item ? k : fire(id, f, o), o); if (it) ITEMS[phase === 'out' && a.back || a.item](over, it.x, it.y, f); if (phase === 'loop') a.fx?.(over, g, P, o, f); return [under, over]; };
 const draw = (id, f, o) => render(poseAt(id, f, o), o);
 const paint = (canvas, d) => {
   const x = canvas.getContext('2d'), img = x.createImageData(W, H);

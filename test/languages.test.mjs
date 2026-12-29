@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { build } from 'esbuild';
 import { packs } from '../dist/pixel-mascots.mjs';
-import { TREASURES } from '../player/treasures.js';
+import { GIFTS, TREASURES } from '../player/treasures.js';
 import { WORDS, say } from '../plugin/src/words.js';
 
 const root = new URL('../', import.meta.url),
@@ -49,7 +49,7 @@ function spoken(s) {
   }
   return out;
 }
-const texts = new Set(TREASURES.map(x => x.name)),
+const texts = new Set([...TREASURES, ...GIFTS].map(x => x.name)),
   names = read('desktop/src/pictures/facts.js'), // of the pictures in the book
   where = f => (existsSync(new URL(f, root)) ? [read(f)] : []);
 for (const p of packs) {
@@ -62,8 +62,8 @@ for (const s of [
     .map(f => read(`player/${f}`)),
   ...packs.flatMap(p => ['secrets', 'acts', 'pack'].flatMap(f => where(`mascots/${p.id}/${f}.js`))),
 ])
-  for (const x of [...spoken(s), ...literals(s.match(/\b(?:JOKES|WATCHES) = [[{]([^]*?)[\]}];/)?.[1] || '')])
-    if (/[A-Z]/.test(x)) texts.add(x);
+  for (const x of [...spoken(s), ...literals(s.match(/\b(?:JOKES|WATCHES|SAYS) = [[{]([^]*?)[\]}];/)?.[1] || '')])
+    if (/[A-Z]/.test(x) || /^[a-z ]+\.$/.test(x)) texts.add(x); // or the end of somebody else's sentence
 /* what they do in a picture, together or alone, and what stands beside it */
 for (const m of names.matchAll(/(?:^  \w+: |^  \[\/.*\/, |line\()('(?:[^']*)')/gm)) texts.add(m[1].slice(1, -1));
 for (const s of texts) if (!/\p{L}/u.test(s) || s in WORDS) texts.delete(s);

@@ -14,6 +14,7 @@
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -30,6 +31,7 @@
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | На поле сообщения, в любом терминале. Они следят за твоими чатами                                   | Готово, в npm                   | [Руководство](guides/pi.md)               |
 | <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | На твоих узлах и по краям холста. Идут к узлу, который сейчас работает                              | Готово, в Manager               | [Руководство](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Вдоль панели задач и краёв твоих окон, с любой программой                                           | Тестовая версия, можно скачать  | [Руководство](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | По Dock и рядом с ним и по краям твоих окон                                                         | Тестовая версия, можно скачать  | [Руководство](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | По нижнему краю экрана и, где рабочий стол позволяет, по краям твоих окон                           | Тестовая версия, можно скачать  | [Руководство](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby на поле сообщения в DeepSeek Harness: он плюхается на него, когда отправлен вопрос, пускает фонтан, пока пишется ответ, и поёт, когда ответ готов"></p>
@@ -112,7 +114,7 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus прыгает на Morel, грибе из файла-заготовки"></p>
 
-Нарисуй хотя бы две анимации, запиши, что он умеет, и он будет жить с остальными: **[сделай своего](https://mascots.dumiflex.dev/make.html)**. Без программирования. Заготовка лежит в [`starter/`](../../starter), там же [все поля](../../starter/FORMAT.md). Подойдут и питомцы Codex, и листы из Aseprite. Покажи его всем на **[доске](https://mascots.dumiflex.dev/board.html)** или забери себе того, кого сделал кто-то другой.
+Нарисуй хотя бы две анимации, запиши, что он умеет, и он будет жить с остальными: **[сделай своего](https://mascots.dumiflex.dev/make.html)**. Без программирования. Заготовка лежит в [`starter/`](../../starter), там же [все поля](../../starter/FORMAT.md). Подойдут и питомцы Codex, и листы из Aseprite. Покажи его всем на **[доске](https://mascots.dumiflex.dev/board.html)** или забери себе того, кого сделал кто-то другой. Ещё можно [нарисовать одежду](https://mascots.dumiflex.dev/dress.html) для маскотов, которые уже здесь: шляпу, что-нибудь на шею или новые цвета, и каждый получит её своего размера.
 
 ## Эмодзи
 

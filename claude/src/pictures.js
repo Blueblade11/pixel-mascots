@@ -1,5 +1,7 @@
 /* Small still pictures for the panel. The hooks ask for them by name, because the drawings are in here. */
+import { dotsOf as lettersOf } from '../../opencode/src/written.js';
 import { paint } from '../../player/animator.js';
+import { drawNamed } from '../../player/board.js';
 import { cut as cutout } from '../../player/backgrounds/index.js';
 import { seasonOf } from '../../player/rules.js';
 import { still } from '../../player/tidy.js';
@@ -94,7 +96,11 @@ const MAKE = {
 /* what is behind them, the meadow by day or by night, as it is outside: a mod isn't told whether Claude is light or dark.
    name: 'land beach 210 90', with ' seal' after it while it waits for a tip: nothing can lie on a picture in the panel, so the
    seal is in it. This one takes a moment */
-export async function scenery(name) {
+export async function scenery(name, packs) {
+  if (name.startsWith('board ')) {
+    const q = trim(dotsOf(drawNamed(packs, name.slice(6), lettersOf)));
+    return [q.w, q.h, await png({ w: q.w, h: q.h, data: new Uint8Array(Uint32Array.from(q.px).buffer) }, 2)];
+  }
   const [, scene, w, h, seal] = name.split(' '),
     now = new Date(),
     p = cutout(scene, +w, +h, { season: seasonOf(now), dark: now.getHours() < 7 || now.getHours() >= 18 });

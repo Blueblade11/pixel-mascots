@@ -34,7 +34,8 @@ export function filling(windows, m) {
 }
 
 /* windows   from the top one down: { id, app, x0, y0, x1, y1, maximised, glass }
-   screens   { id, x0, y0, x1, y1, work: { x0, y0, x1, y1 } }, work is without the taskbar
+   screens   { id, x0, y0, x1, y1, work: { x0, y0, x1, y1 } }, work is without the taskbar. bar: { x0, x1, round }, when that
+             doesn't go from one side to the other, as on a Mac: then the screen goes on beside it
    stayOff   (app) => true for the ones nobody may stand on or in front of
    closed    ids of screens they are to stay away from
    scale     how large things are drawn, 1.5 for 150%
@@ -60,8 +61,17 @@ export function survey({ windows, screens, stayOff = () => false, closed = [], s
     ceilings = [];
   for (const m of free) {
     const { x0, y0, x1, y1 } = m.work;
-    for (const [a, b] of less([[x0, x1]], taken(y1 - px(BODY), y1)).filter(long))
-      floors.push({ screen: m.id, x0: a, x1: b, y: y1 });
+    /* shut: at which ends something is in the way, the side of the Dock */
+    const parts = !m.bar
+      ? [[x0, x1, y1]]
+      : [
+          [x0, m.bar.x0 - m.bar.round, m.y1, [false, true]],
+          [m.bar.x0, m.bar.x1, y1],
+          [m.bar.x1 + m.bar.round, x1, m.y1, [true, false]],
+        ];
+    for (const [from, to, y, shut] of parts)
+      for (const [a, b] of less(to > from ? [[from, to]] : [], taken(y - px(BODY), y)).filter(long))
+        floors.push({ screen: m.id, x0: a, x1: b, y, ...(shut && { shut }) });
     for (const [a, b] of less([[x0, x1]], taken(y0, y0 + px(BODY))).filter(long))
       ceilings.push({ screen: m.id, x0: a, x1: b, y: y0 });
   }

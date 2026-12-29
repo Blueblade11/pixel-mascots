@@ -47,10 +47,10 @@ async function stage(t) {
 for (const who of pets)
   test(`${who === 'gus' ? 'Gus' : 'a guest'} in the nest gets out of it and hides like everybody else`, async t => {
     const { store, world, until } = await stage(t),
-      { nest } = world,
       gus = store.pet('gus'),
+      nest = world.spots.of(gus),
       p = store.pet(who);
-    nest.lay(gus, nest.high || gus.pack.nest.rim, p.x);
+    nest.lay(gus, nest.high || gus.pack.spot.rim, p.x);
     nest.sits(p);
     nest.notice = Infinity; // he doesn't throw anybody out meanwhile
     await until(() => nest.sitter === p && p.busy === 'nest');

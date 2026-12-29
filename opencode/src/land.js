@@ -2,8 +2,8 @@
    Each gives { w, h, px } in drawn pixels. */
 import { cut } from '../../player/backgrounds/index.js';
 import { seasonOf } from '../../player/rules.js';
-import { LETTERS } from './letters.js';
 import { ink } from './page.js';
+import { HIGH, UNDER, dotsOf } from './written.js';
 
 const sheet = (w, h) => {
   const px = new Uint32Array(w * h);
@@ -26,51 +26,17 @@ export function landscape(scene, w, h, dark, date) {
 }
 
 /* ---- words ---- */
-const plain = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
-  known = ch => LETTERS[ch] || LETTERS['?'];
-const HIGH = 10,
-  UNDER = 3;
-/* a letter's shape is made of straight lines: a dot is in it when an odd number of them lies to its left */
-const cells = new Map();
-const cellsOf = ch => {
-  if (cells.has(ch)) return cells.get(ch);
-  const [wide, path] = known(ch),
-    lines = [],
-    out = [];
-  let [x, y, x0, y0] = [0, 0, 0, 0];
-  for (const [, k, args] of path.matchAll(/([MHVz])([^MHVz]*)/g)) {
-    const v = args.trim().split(/[ ,]+/).map(Number);
-    if (k === 'M') [x, y, x0, y0] = [v[0], v[1], v[0], v[1]];
-    else if (k === 'H') x = v[0];
-    else {
-      const to = k === 'V' ? v[0] : y0;
-      if (to !== y) lines.push([x, Math.min(y, to), Math.max(y, to)]);
-      y = to;
-      if (k === 'z') x = x0;
-    }
-  }
-  for (let j = -HIGH - 2; j < UNDER; j++)
-    for (let i = -1; i <= wide; i++) if (lines.filter(([a, b, c]) => a <= i && b <= j && c > j).length % 2) out.push([i, j]);
-  cells.set(ch, { wide, out });
-  return cells.get(ch);
-};
 /* edge: a dark one keeps them readable on snow and on sky */
 export function written(text, colour, edge) {
-  const l = [...plain(text)].map(cellsOf),
-    w = l.reduce((n, c) => n + c.wide, 1),
-    s = sheet(w, HIGH + UNDER + 3);
+  const { wide, dots } = dotsOf(text),
+    s = sheet(wide + 1, HIGH + UNDER + 3);
   for (const [d, c] of edge
     ? [
         [1, edge],
         [0, colour],
       ]
-    : [[0, colour]]) {
-    let at = 0;
-    for (const { wide, out } of l) {
-      for (const [x, y] of out) s.box(c, at + x + d, y + HIGH + 2 + d, 1, 1);
-      at += wide;
-    }
-  }
+    : [[0, colour]])
+    for (const [x, y] of dots) s.box(c, x + d, y + HIGH + 2 + d, 1, 1);
   return s.done;
 }
 const COIN = [

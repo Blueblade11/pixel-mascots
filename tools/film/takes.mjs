@@ -2,6 +2,13 @@
    cast: who is there, from left to right. before: how long they just stand there first. */
 const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'noodle', 'moby', 'gus'],
   together = id => `film.world.together.play('${id}', null, true)`;
+const since = '2026-03-01',
+  /* two of them who are friends, or have fallen out */
+  bonds = l =>
+    `Object.assign(film.mascots.save.bonds, ${JSON.stringify(Object.fromEntries(l.map(([a, b, n]) => [[a, b].sort().join('|'), n])))});`,
+  scene = (id, who, l = [], first = '') => `${bonds(l)} ${first} film.world.together.play('${id}', film.pet('${who}'), true);`,
+  sorry = (n, day) =>
+    `film.mascots.save.ties['gus|rollo'] = { l: [['rob', 'gus', '${since}']], f: { by: 'gus', day: '${since}', tries: ${n}, last: '${day}' } };`;
 /* several of a kind: the first lives here, and the others visit, each in a colour of its own */
 const several = (pack, colours, at, seconds, id, more) => ({
   cast: [pack],
@@ -26,6 +33,49 @@ export const TAKES = {
   standoff: several('bruno', ['cocoa'], [0.3, 0.7], 27, 'standoff'),
   bathhouse: several('bruno', ['sand', 'rose'], [0.2, 0.5, 0.8], 27, 'bathhouse'),
   pile: several('bruno', ['cocoa', 'slate', 'sand'], [0.4, 0.15, 0.65, 0.88], 40, 'pile'),
+  /* friends and feuds (player/friends.js, player/pairs.js) */
+  sorry1: {
+    cast: ['gus', 'rollo', 'brick'],
+    before: 1,
+    seconds: 37,
+    start: scene('sorry', 'gus', [['gus', 'rollo', -6]], sorry(0, '')),
+  },
+  sorry2: {
+    cast: ['gus', 'rollo', 'brick'],
+    before: 1,
+    seconds: 37,
+    start: scene('sorry', 'gus', [['gus', 'rollo', -6]], sorry(1, since)),
+  },
+  sorry3: {
+    cast: ['gus', 'rollo', 'brick'],
+    before: 1,
+    seconds: 38,
+    start: scene('sorry', 'gus', [['gus', 'rollo', -6]], sorry(2, since)),
+  },
+  shake: { cast: ['brick', 'nook', 'bruno'], before: 1, seconds: 18, start: scene('shake', 'brick', [['brick', 'nook', 8]]) },
+  finish: {
+    cast: ['cobble', 'moby', 'rollo'],
+    before: 1,
+    seconds: 18,
+    start: scene('finish', 'cobble', [['cobble', 'moby', 8]]),
+  },
+  keep: { cast: ['bruno', 'gus'], before: 1, seconds: 42, start: scene('keep', 'bruno', [['bruno', 'moby', 8]]) },
+  door: {
+    cast: ['nook', 'gus', 'bruno'],
+    before: 1,
+    seconds: 36,
+    start: `film.world.together.kept.set('bruno', { id: 'nook', picture: film.pet('bruno').pack.thing('melon') }); ${bonds([['bruno', 'nook', 8]])} film.world.together.play('door', film.pet('bruno'), false, film.pet('nook'))`,
+  },
+  standup: { cast: ['rollo', 'gus', 'brick'], before: 1, seconds: 42, start: scene('standup', 'gus', [['brick', 'rollo', 8]]) },
+  line: { cast: ['brick', 'nimbo', 'bruno'], before: 1, seconds: 34, start: scene('line', 'brick') },
+  tellhim: { cast: ['brick', 'bruno', 'nimbo'], before: 1, seconds: 19, start: scene('tellhim', 'brick') },
+  rub: { cast: ['brick', 'nimbo'], before: 1, seconds: 26, start: scene('rub', 'brick') },
+  sauna: { cast: ['cobble', 'moby', 'nook'], before: 1, seconds: 24, start: scene('sauna', 'cobble', [['cobble', 'moby', 8]]) },
+  siesta: { cast: ['bruno', 'gus', 'rollo'], before: 1, seconds: 28, start: scene('siesta', 'bruno', [['bruno', 'gus', 8]]) },
+  cycle: { cast: ['moby', 'nimbo', 'cobble'], before: 1, seconds: 22, start: scene('cycle', 'moby', [['moby', 'nimbo', 8]]) },
+  repairs: { cast: ['brick', 'nook'], before: 1, seconds: 28, start: scene('repairs', 'brick', [['brick', 'nook', 8]]) },
+  weathercock: { cast: ['rollo', 'nook'], before: 1, seconds: 30, start: scene('weathercock', 'rollo', [['nook', 'rollo', 8]]) },
+  fence: { cast: ['brick', 'nimbo', 'gus'], before: 1, seconds: 46, start: scene('fence', 'brick') },
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
   wire: {
     cast: LINE,
@@ -61,6 +111,63 @@ export const TAKES = {
     before: 1,
     seconds: 93.5,
     start: together('dragon'),
+  },
+  /* things of their own that stay (player/spot.js). Bruno's bird brings the tub, he gets in, Gus joins him, and it is packed up */
+  tub: {
+    cast: ['bruno', 'gus', 'rollo'],
+    at: { bruno: 0.3, gus: 0.7, rollo: 0.88 },
+    before: 1,
+    seconds: 44,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), b = film.pet('bruno'), g = film.pet('gus'), n = w.spots.of(b);
+      b.go(() => b.play('bath'), 'act');
+      await wait(15000);
+      g.go(() => n.enter(g), 'nest');
+      await wait(12000);
+      n.press();
+      await wait(4000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Salty unpacks his camp, and the others sit down around the fire */
+  camp: {
+    cast: ['nook', 'cobble', 'moby', 'rollo'],
+    at: { cobble: 0.4, moby: 0.62, nook: 0.08, rollo: 0.92 },
+    before: 1,
+    seconds: 58,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), c = film.pet('cobble'), n = w.spots.of(c);
+      c.go(() => c.play('marshmallow'), 'act');
+      await wait(13000);
+      for (const id of ['moby', 'rollo', 'nook']) {
+        const p = film.pet(id);
+        p.go(() => n.enter(p), 'nest');
+        await wait(5000);
+      }
+      await wait(18000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* both on one page, and your hand moves them, with whoever sits in them */
+  carried: {
+    cast: ['cobble', 'bruno', 'gus'],
+    at: { cobble: 0.35, bruno: 0.7, gus: 0.95 },
+    before: 1,
+    seconds: 40,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), c = film.pet('cobble'), b = film.pet('bruno'), n = w.spots.of(c), m = w.spots.of(b);
+      c.go(() => c.play('marshmallow'), 'act');
+      await wait(10000);
+      b.go(() => b.play('soak'), 'act');
+      await wait(12000);
+      for (const [q, dx] of [[n, -60], [m, 50]]) {
+        const { x, y } = q;
+        q.lifted();
+        for (let i = 0; i <= 30; i++) { q.moved(x + (dx * i) / 30, y - 70 * Math.sin((i / 30) * 1.8)); await wait(50); }
+        q.letGo();
+        await wait(2500);
+      }
+    })()`,
   },
   /* the same on a message box, which ends long before the screen does: --width 1200 --height 380 */
   'dragon-box': {

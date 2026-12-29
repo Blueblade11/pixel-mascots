@@ -487,7 +487,7 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
   display: flex;
   flex-direction: column;
 }
-.pxm-games .pxm-tiles {
+.pxm-quick.pxm-games .pxm-tiles {
   flex: 1;
   grid-template-columns: 1fr;
 }
@@ -690,11 +690,11 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
 .pxm-quick:has(.pxm-four) {
   width: 352px;
 }
-.pxm-four button {
+.pxm-quick:not(.pxm-games) .pxm-four button {
   padding-inline: 2px;
   white-space: nowrap;
 }
-.pxm-tiles.pxm-four {
+.pxm-quick:not(.pxm-games) .pxm-four {
   grid-template-columns: repeat(4, 1fr);
 }
 .pxm-faces {
