@@ -1,8 +1,8 @@
 # Make clothes for the mascots
 
-The easiest way is the page [Dress them](https://dumiflex.github.io/pixel-mascots/dress.html): draw a hat, something for the neck or choose three colours for the body. You draw it for one mascot, the others get theirs from that in their own size, and you can touch up every one. It shows them wearing it while you draw, and saves the file. This page is for writing that file by hand.
+The easiest way is the page [Dress them](https://mascots.dumiflex.dev/dress.html): draw a hat, something for the neck or choose three colours for the body. You draw it for one mascot, the others get theirs from that in their own size, and you can touch up every one. It shows them wearing it while you draw, and saves the file. This page is for writing that file by hand.
 
-Clothes come as a `.mascot` file too, a zip with one text in it, `clothes.json`. Nothing in it is ever run as a program. In DeepSeek Harness, the app for Windows and Linux and ComfyUI you add it in the mascots' **Settings** under **Add a mascot or clothes**. It hangs in the wardrobe then, costs no coins and has the name of its maker on a ribbon. For [the pinboard](https://dumiflex.github.io/pixel-mascots/board.html), press **Send it in** at the end of the page.
+Clothes come as a `.mascot` file too, a zip with one text in it, `clothes.json`. Nothing in it is ever run as a program. In DeepSeek Harness, the app for Windows and Linux and ComfyUI you add it in the mascots' **Settings** under **Add a mascot or clothes**. It hangs in the wardrobe then, costs no coins and has the name of its maker on a ribbon. For [the pinboard](https://mascots.dumiflex.dev/board.html), press **Send it in** at the end of the page.
 
 ## The smallest one
 

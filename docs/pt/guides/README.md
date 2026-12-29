@@ -14,4 +14,4 @@ Como ter os mascotes, um guia para cada lugar onde eles podem viver:
 
 Cada lugar tem seus próprios mascotes. Níveis, moedas e roupas não passam de um para o outro.
 
-Um mascote seu funciona no DeepSeek Harness: [faça um](https://dumiflex.github.io/pixel-mascots/make.html). Você também pode [desenhar roupas](https://dumiflex.github.io/pixel-mascots/dress.html) para os mascotes que já estão aqui: um chapéu, algo para o pescoço ou cores novas, e cada um recebe no seu tamanho.
+Um mascote seu funciona no DeepSeek Harness: [faça um](https://mascots.dumiflex.dev/make.html). Você também pode [desenhar roupas](https://mascots.dumiflex.dev/dress.html) para os mascotes que já estão aqui: um chapéu, algo para o pescoço ou cores novas, e cada um recebe no seu tamanho.

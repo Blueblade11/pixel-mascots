@@ -1,6 +1,6 @@
 /* Mascots and clothes people add themselves: what is here, and a place to drop a new one. */
 import { wornAs } from '../../player/clothes.js';
-const SITE = 'https://dumiflex.github.io/pixel-mascots/';
+const SITE = 'https://mascots.dumiflex.dev/';
 export function createOwn({ React, h, t, useStore, Portrait, Alive, Pic, cut }) {
   /* what is wrong with a file, and where in it */
   const Problems = ({ list }) =>

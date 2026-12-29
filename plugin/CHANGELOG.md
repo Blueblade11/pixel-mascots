@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- **Clothes people made.** Add a hat, something for the neck, other body colours or a whole costume somebody drew: under **Settings › Mascots**, where mascots of your own go in. You see everybody try them on first. Then they hang in the wardrobe for free, with the maker's name on a ribbon. Draw some on the website under [Dress them](https://dumiflex.github.io/pixel-mascots/dress.html), or take them from [the pinboard](https://dumiflex.github.io/pixel-mascots/board.html).
+- **Clothes people made.** Add a hat, something for the neck, other body colours or a whole costume somebody drew: under **Settings › Mascots**, where mascots of your own go in. You see everybody try them on first. Then they hang in the wardrobe for free, with the maker's name on a ribbon. Draw some on the website under [Dress them](https://mascots.dumiflex.dev/dress.html), or take them from [the pinboard](https://mascots.dumiflex.dev/board.html).
+- **The website has moved** to [mascots.dumiflex.dev](https://mascots.dumiflex.dev/). Old links bring you there, and what your mascots learnt there and what you made in the workshop can come along with one click.
 - **The settings page uses the whole width.** On the page of the plugin in DeepSeek Harness the settings stand in two columns now, with up to twelve mascots in one row. In a narrow window they are one column, as before.
 - **More to eat.** Every mascot has seven things on the menu now. New are a geode, coal and a block of salt for Salty, grapes, a banana and a lollipop for Rollo, a lettuce, a pumpkin and dango for Bruno, somebody's sandwich, a doughnut and chips for Gus, and bubble tea for Moby. Everything is eaten in its own way.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
@@ -18,6 +19,7 @@
 - **Nothing comes out of thin air any more.** Everybody's movements were gone through picture by picture. Gus pulls his megaphone and his laptop out from under the wing again instead of just having them, and puts his sunglasses on with his beak. Rollo's hats, helmet and headphones come from behind his back, Nimbo's things slide out from behind him, Salty's golden glove and diamond come from behind the hat. Bruno's chick fetches what it carries, Brick's bricks and pigeon come from above, and snow, ice and flowers go one by one.
 - **Better drawn easter eggs.** 18 of them got new drawings. Salty's monster is a grumpy lump with big teeth, who hangs on to the edge before it slips. Gus shoots at pigs with balloons, Moby is lifted in a cloth by four proper birds, Brick turns to bronze all over and lives in a round igloo, and Nook's wolf looks like a wolf.
 - Fixed: in wide views, pieces of a window or a sliding door no longer turn up on the wrong side of the wall. This was in the rooms of Rollo, Bruno, Gus, Nimbo and Nook.
+- Fixed: Brick and Nook no longer start a campfire. They have no fire, so everybody sat down around nothing.
 
 ## 1.5.0 — 2026-12-29
 

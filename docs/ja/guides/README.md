@@ -14,4 +14,4 @@
 
 マスコットは場所ごとに別々です。レベル、コイン、服は引き継がれません。
 
-自分のマスコットは DeepSeek Harness で使えます: [作り方](https://dumiflex.github.io/pixel-mascots/make.html)。すでにいるマスコットの [服を描く](https://dumiflex.github.io/pixel-mascots/dress.html) こともできます。帽子、首に巻くもの、新しい色。それぞれにぴったりのサイズになります。
+自分のマスコットは DeepSeek Harness で使えます: [作り方](https://mascots.dumiflex.dev/make.html)。すでにいるマスコットの [服を描く](https://mascots.dumiflex.dev/dress.html) こともできます。帽子、首に巻くもの、新しい色。それぞれにぴったりのサイズになります。

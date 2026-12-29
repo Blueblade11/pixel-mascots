@@ -14,4 +14,4 @@ How to get the mascots, one guide for each place they can live in:
 
 Every place keeps its own mascots. Levels, coins and clothes don't travel between them.
 
-A mascot of your own works in DeepSeek Harness: [make one](https://dumiflex.github.io/pixel-mascots/make.html). You can also [draw clothes](https://dumiflex.github.io/pixel-mascots/dress.html) for the mascots that are here, a hat, something for the neck or new colours, and everybody gets it in the right size.
+A mascot of your own works in DeepSeek Harness: [make one](https://mascots.dumiflex.dev/make.html). You can also [draw clothes](https://mascots.dumiflex.dev/dress.html) for the mascots that are here, a hat, something for the neck or new colours, and everybody gets it in the right size.
