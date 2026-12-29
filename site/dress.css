@@ -16,3 +16,5 @@
   .shop:has(.gaits.all) :is(.side, .work) { grid-row: auto; }
   .gaits.all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+#how ul + p { margin-top: 16px; }
