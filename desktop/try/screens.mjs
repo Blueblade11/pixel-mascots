@@ -73,8 +73,9 @@ try {
   check('and Salty on the first', await go('cobble', middle(one)));
   await shot('1-both');
 
-  /* a window over there */
-  await tell(`at two ${Math.round(two.x0 + 300)} ${Math.round(one.y0 - two.y0 ? -200 + 300 : 300)}`);
+  /* a window over there. The page counts from the corner of all screens, the pointer from the one of the first */
+  const top = Number(two.id.split(',')[1]) - two.y0;
+  await tell(`at two ${two.x0 + 300} ${top + 300}`);
   await wait(1200);
   const there = (await ask()).forms.find(f => f.name === 'two'),
     edge = (await desk()).edges.find(e => e.win === there.id);
@@ -90,11 +91,10 @@ try {
 
   /* the real pointer on Rollo, over there */
   const spot = await page.run(() => {
-    const p = pixelMascots.store.pet('rollo'),
-      d = pixelMascots.desk.now;
-    return { x: p.x, y: p.y - p.high * 0.4, taps: p.own.n.tap || 0, up: Math.min(...d.screens.map(s => s.y0)) };
+    const p = pixelMascots.store.pet('rollo');
+    return { x: p.x, y: p.y - p.high * 0.4, taps: p.own.n.tap || 0 };
   });
-  await tell(`mouse ${Math.round(spot.x)} ${Math.round(spot.y - 200)}`);
+  await tell(`mouse ${Math.round(spot.x)} ${Math.round(spot.y + top)}`);
   await wait(500);
   await tell('down');
   await tell('up');
