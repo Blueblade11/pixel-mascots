@@ -1,4 +1,5 @@
 /* The rules that need no page: settings, levels, and what is saved. */
+import { firstDay, isDay, mergeDays, tidyHat } from './birthday.js';
 import { cleanMedals, mergeMedals } from './book.js';
 import { cleanPace, mergePace } from './odds.js';
 import { cleanSnail, mergeSnail } from './parcels.js';
@@ -376,6 +377,15 @@ export function greet(own, now = new Date()) {
   return true;
 }
 
+/* The day somebody moved in, for good: as far back as its save remembers, or today. False when it was known */
+export function moveIn(own, now = new Date()) {
+  if (own.since) return false;
+  const today = dayOf(now),
+    first = firstDay(own, dayOf);
+  own.since = first && first < today ? first : today;
+  return true;
+}
+
 /* ---- peckish ----
    Counts the minutes it was awake in an open window since its last meal, so nobody comes back from a weekend to a hungry
    mascot. All it changes is which small moments it plays; nothing is ever lost. */
@@ -388,7 +398,8 @@ export const hungry = (own, settings) => settings.hunger && own.empty >= HUNGRY;
      snail: how far the snail post is, from parcels.js, where there is one,
      purse: { found: coins found, made: coins to make up for a mascot that started over, rooms: { <id>: paid }, trips: { <background>: paid }, day, lucky: found by luck that day },
      away: the same as pets, for mascots that are not here right now,
-     pets: { <id>: { name, xp, bought: { 'wear:<id>': paid }, wear, colour, back: '' for its own place or another background, snacks: { <food>: n }, empty, place, at, secrets: [ids], badges: [ids], medals: { <achievement>: { step, at } }, n: { <counter>: n }, day, days } } } */
+     pets: { <id>: { name, xp, bought: { 'wear:<id>': paid }, wear, colour, back: '' for its own place or another background, snacks: { <food>: n }, empty, place, at, secrets: [ids], badges: [ids], medals: { <achievement>: { step, at } }, n: { <counter>: n }, day, days,
+       since: the day it moved in, feted: how many of its birthdays were held, see birthday.js } } } */
 const counters = raw =>
   Object.fromEntries(
     Object.entries(raw && typeof raw === 'object' ? raw : {})
@@ -420,7 +431,6 @@ const paid = (raw, ok) =>
       .filter(([k]) => ok(k))
       .map(([k, v]) => [k, Math.min(DEAREST, count(v))]),
   );
-const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d);
 const cleanPurse = raw => {
   const p = raw && typeof raw === 'object' ? raw : {};
   return {
@@ -475,6 +485,8 @@ export function cleanSave(raw, packs) {
       bare: isDay(q.bare) ? q.bare : '',
       day: isDay(q.day) ? q.day : '',
       days: count(q.days),
+      since: isDay(q.since) ? q.since : '',
+      feted: count(q.feted),
     };
     out.pets[p.id].medals = cleanMedals(q.medals, p, out.pets[p.id]);
     /* from before the coins: what its level had opened stays its own */
@@ -488,6 +500,7 @@ export function cleanSave(raw, packs) {
             .map(([k]) => [k, 0]),
         );
     rewards(p, own, out.awards);
+    tidyHat(own);
   }
   /* Mascots that are not here right now, such as one somebody added and took out again: kept as they are for when they
      come back */
@@ -563,6 +576,8 @@ export function mergeSaves(a, b, packs) {
     z.bought = { ...y.bought, ...x.bought };
     const late = x.day > y.day ? x : x.day < y.day ? y : x.days > y.days ? x : y;
     [z.day, z.days] = [late.day, late.days];
+    Object.assign(z, mergeDays(x, y));
+    tidyHat(z);
   }
   /* an award is for something you did: starting over doesn't take it back */
   out.awards = [...new Set([...out.awards, ...other.awards])];

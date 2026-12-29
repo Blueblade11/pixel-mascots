@@ -28,6 +28,7 @@
      extend(description)  what another plugin brings, see addons.js; gives { react, say, remove }. addons: what there is
      snail     { runsOn, hush } where the snail post comes, see parcels.js: how many seconds you count as active after you last did
                something. hush() is true while nobody is to open its bundle by himself. The rarest things cost more there. store.snail: how far it is, or null
+     hush()    true while nobody is to begin a birthday by himself, during a focus timer for example. See birthday.js and party.js
      settings, set(change)   save, edit(fn)   open, show(id, tab)   subscribe(fn)   world */
 import {
   KINDS,
@@ -45,6 +46,7 @@ import {
   keyOf,
   levelsOf,
   mergeSaves,
+  moveIn,
   pieces,
   priceOf,
   purse,
@@ -57,6 +59,7 @@ import {
 } from './rules.js';
 import { TRIPS, backsOf } from './backgrounds/list.js';
 import { createAddons } from './addons.js';
+import { due, hatOf, hats, tidyHat } from './birthday.js';
 import { cleanSnail, gather, owned, pick, topUp, used, wayTo } from './parcels.js';
 import { nextAt, treasures } from './treasures.js';
 import { Sounds } from './sound.js';
@@ -84,11 +87,15 @@ export function createMascots({
   naps,
   glides,
   snail = null,
+  hush,
   starter = false,
   cast = [],
 }) {
   packs = [...packs];
-  for (const p of packs) treasures(p);
+  for (const p of packs) {
+    treasures(p);
+    hats(p);
+  }
   places = [...places];
   defaults = { ...defaults, ...(defaults.places && { places: [...defaults.places] }) };
   /* the ones people added themselves live here without waiting for room */
@@ -311,6 +318,7 @@ export function createMascots({
       if (old) lift(pack.id);
       packs.push(pack);
       rules.ids.push(pack.id);
+      hats(pack);
       addons.fit(pack);
       const known = cleanSave(s.save, packs);
       s.save.pets[pack.id] = known.pets[pack.id];
@@ -363,6 +371,7 @@ export function createMascots({
         /* what the others wear was paid with its levels too, so nobody ends up owing anything */
         v.purse.made += Math.max(0, -purse(v));
       });
+      if (id || !starter) settle();
       for (const p of s.world?.pets || []) if (!id || p.id === id) p.renew();
       if (starter && !id) {
         s.save.met = [];
@@ -492,6 +501,7 @@ export function createMascots({
         naps,
         glides,
         parcels,
+        birthdays,
       }));
       today();
       const day = setInterval(today, 600000),
@@ -578,6 +588,22 @@ export function createMascots({
       s.set({ post: { ...about(s.offered), done: true, hid: false } });
     },
   };
+  /* what the birthdays ask for, see party.js */
+  const birthdays = {
+    hush: hush || (() => false),
+    due: id => (s.save.pets[id] ? due(s.save.pets[id], dayOf(new Date())) : null),
+    /* The candle is out. What it gets for that is its own from now on, and gives its id */
+    held(id, step) {
+      const own = s.save.pets[id];
+      s.edit(() => {
+        own.feted = Math.max(own.feted, step);
+        tidyHat(own);
+      });
+      s.push();
+      return s.pack(id).wear.some(x => x.id === hatOf(own)) ? hatOf(own) : '';
+    },
+    wear: (id, hat) => s.isOn(id, hat) || s.putOn(id, hat),
+  };
   /* what the snail post asks for, see snailpost.js */
   const parcels = snail && {
     runsOn: snail.runsOn,
@@ -648,10 +674,19 @@ export function createMascots({
     delete s.save.pets[id];
     s.world?.know();
   };
+  /* Who lives here has a day it moved in, also from before that was written down. With everything unlocked nobody had to move in, so
+     only those who are out count */
+  const settle = () => {
+    const l = s.met.filter(id => !starter || s.pack(id).custom || s.save.met.includes(id) || s.settings.pets.includes(id));
+    let any = false;
+    for (const id of l) any = moveIn(s.save.pets[id]) || any;
+    if (any) s.keep();
+  };
   /* the first time they see you on a day: that is worth a coin, and a season that has begun brings its clothes */
   const today = () => {
     const w = s.world,
       date = dayOf(new Date());
+    settle();
     if (!w) return;
     for (const p of w.pets) if (greet(p.own)) w.check(p);
     if (s.settings.unlocked) return;
