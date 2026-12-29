@@ -451,6 +451,7 @@ const MEMORY = {
   share: 'share',
   ...Object.fromEntries(['sauna', 'siesta', 'cycle'].map(id => [id, 'cosy'])),
   repairs: 'help',
+  hotel: 'cosy',
   fish: 'rob',
   tongue: 'rob',
 };

@@ -1013,22 +1013,24 @@ add("decree",EGG,"By order of the king",{len:184,once:1,keep:1,pose:f=>{let o=bu
 .6:0,eye:f<22?"calm":f<76?"half":f<98?"open":f<104?"happy":z?"shut":f<146?"wide":"calm"}},held:(d,f)=>{let s=go(f,4,13)*(1-go(f,170,179)),v=go(f,13,23)*(1-go(f,160,170)),k=go(f,23,
 62)*(1-go(f,144,160));if(s<=.01)return;let t=layer();DECREE(t,k,f,v),SCROLL_ROD(t),f>=93&&v>.7&&(part(t,l=>ell(l,43,51,3.6,3.6),REDS,{tidy:!1}),star(t,43,51,1));let down=Math.round(
 14*(1-s))*W;t.forEach((c,i)=>{c&&i+down<t.length&&(s>.98||UY(((i+down)/W|0)-OY)<49)&&(d[i+down]=c)})},fx:(d,f)=>{if(bang(d,f-92,43,50,8),f>106&&f<140)for(let i=0;i<2;i++){let k=(f-
-106+i*14)%28/28;(f-106+i*14>=14||!i)&&grow(d,Math.min(1,k*5,(1-k)*5),60+k*14,20-k*24,l=>word(l,60+k*14+2*Math.sin(k*8),18-k*24,"Z",WHITE))}}}),add("steal-wire",EGG,"Cuts it from th\
-e window",{len:92,once:1,keep:1,pose:f=>{let k=bump(f,4,13,68,78),z=[20,36,52].map(t=>bump(f,t-4,t,t+1,t+6)).reduce((a,b)=>Math.max(a,b));return{...mul(H1(-1-2*z,27),k),lean:2*k,eye:f<
-60?z>.4?"mad":"open":f<84?"happy":"calm",lx:-1}},held:(d,f,P)=>{let u=go(f,0,4)*(1-go(f,78,84)),k=go(f,4,13)*(1-go(f,68,78));if(u<=0)return;let[px,py]=palm(P,0),x=lerp2(MIDDLE+6,px,
-k),y=lerp2(SILLY-3+14*(1-u),py,k),t=[20,36,52].find(t2=>f>=t2-6&&f<t2+5),o=.15+.85*go(f,12,15)*(1-go(f,63,68))*(t===void 0?1:Math.min(1,Math.abs(f-t)/5)),fn=l=>{for(let s of[-1,1])
-line(l,x,y,x-17,y+s*7*o-1,INK,4),line(l,x,y,x-16,y+s*7*o-1,GREY[2],1.6);part(l,m=>{ell(m,x+3,y-3,2.6,2.4),ell(m,x+3,y+3,2.6,2.4)},REDS,{tidy:!1})};k>0?fn(d):inOpening(d,P,fn)},fx:(d,f,P)=>{
-let[x,y]=palm(P,0);for(let t of[20,36,52])bang(d,f-t,x-15,y-1,6)}}),add("steal-door",EGG,"It was open",{len:176,once:1,keep:1,pose:f=>({blind:keys(f,[4,0],[12,1],[92,1],[102,0]),noarms:f>
-6&&f<96,eye:f>100&&f<164?"half":"calm",lx:-1,dx:[36,54,72].some(s=>f>=s&&f<s+3)?1:0,...mul(H1(9,42),bump(f,112,120,146,156))}),fx:(d,f)=>{let H3=[36,54,72],s=go(f,8,26),e=go(f,150,
-174),x=lerp2(-66,-8,s)-58*e,n=H3.find(h=>f<h+8),k=n?bump(f,n-7,n,n+1,n+7):0;come(d,x,(d2,x2)=>{baby(d2,x2,55,f,{kind:1,walk:trip(s,e),look:1,arms:k>.4,shut:f>104&&f<130}),inFrame(x2+
-9,42,lerp2(-.5,1.1,k),0,0,()=>{part(d2,l=>rect(l,-1,-13,3,16),WOOD,{tidy:!1}),part(d2,l=>poly(l,[[2,-15],[8,-17],[8,-6],[2,-8]]),GREY,{tidy:!1})})});for(let h of H3)bang(d,f-h,21,34,
-7);f>104&&f<146&&says(d,-4,-8,"IT WAS OPEN.",say(f,104,146))}}),add("steal-hal",EGG,"Opens it, of course",{len:160,once:1,keep:1,pose:f=>{let o=f>20&&f<60;return{blind:keys(f,[6,0],
-[14,1],[64,1],[72,0]),noarms:f>8&&f<66,eye:f>70&&f<150?"happy":"calm",lx:-1,...mul(H1(8,34+3*wave(f,4)),bump(f,74,82,104,112)),mark:f>12&&f<66?onWall(d=>{let g=.5+.5*Math.sin(f/5);
-ell(d,OPX+5.5,OPY+8,4.4,4.4,INK),ell(d,OPX+5.5,OPY+8,3.4,3.4,"#6e0f16"),ell(d,OPX+5.5,OPY+8,1.6+g*.8,1.6+g*.8,"#ff3a2a"),rect(d,OPX+5,OPY+7,1,1,"#ffe168")}):void 0}},fx:(d,f,P)=>{let s=go(
-f,4,24),j=ramp(f,116,128),x=lerp2(-60,6,s);j<1&&hopIn(d,P,j,x,(l,u,v)=>baby(l,u,v,f,{kind:1,walk:s<1?1:0,fly:j>0,look:1,happy:f>84})),f>28&&f<58&&says(d,-24,-6,"OPEN IT?",say(f,28,
-58),-1),f>68&&f<112&&says(d,6,-8,"SURE.",say(f,68,112))}}),add("steal-pass",EGG,"Everybody may pass",{len:176,once:1,keep:1,pose:f=>{let k=go(f,7,17)*(1-go(f,158,169));return{...mul(
-H1(2,26),k),eye:f>44?"happy":"mad",lx:-1,ly:f>50?1:0,dy:f>28&&f<32?-2.5:0,light:0}},held:(d,f,P)=>{let u=go(f,2,6)*(1-go(f,170,175)),o=go(f,7,17)*(1-go(f,158,169)),v=go(f,17,25)*(1-
-go(f,149,158));if(u>0){let[x,y]=palm(P,0),l=layer();inFrame(lerp2(MIDDLE+26,x,o),lerp2(SILLY-4+14*(1-u),y,o),-Math.PI/2*(1-v),0,0,()=>{part(l,m=>rect(m,-1,-20,3,50),WOOD,{tidy:!1}),
+106+i*14)%28/28;(f-106+i*14>=14||!i)&&grow(d,Math.min(1,k*5,(1-k)*5),60+k*14,20-k*24,l=>word(l,60+k*14+2*Math.sin(k*8),18-k*24,"Z",WHITE))}}});let lawned=t=>{let p=bump(t,.02,.06,.09,
+.15),w=bump(t,.72,.78,.92,.98);return{...mul(H1(2,46),p),...w>0?mul(H1(6+3*Math.sin(t*60),22),w):{},eye:t>.7?"happy":t<.16?"open":"wide",lx:-1,ly:t<.16?1:0}};add("lawn","With the o\
+thers","Rolls out his garden",{len:99,once:1,pose:f=>lawned(f/99)}),add("unlawn","With the others","Rolls up his garden",{len:77,once:1,pose:f=>lawned(1-f/77)}),add("steal-wire",EGG,
+"Cuts it from the window",{len:92,once:1,keep:1,pose:f=>{let k=bump(f,4,13,68,78),z=[20,36,52].map(t=>bump(f,t-4,t,t+1,t+6)).reduce((a,b)=>Math.max(a,b));return{...mul(H1(-1-2*z,27),
+k),lean:2*k,eye:f<60?z>.4?"mad":"open":f<84?"happy":"calm",lx:-1}},held:(d,f,P)=>{let u=go(f,0,4)*(1-go(f,78,84)),k=go(f,4,13)*(1-go(f,68,78));if(u<=0)return;let[px,py]=palm(P,0),x=lerp2(
+MIDDLE+6,px,k),y=lerp2(SILLY-3+14*(1-u),py,k),t=[20,36,52].find(t2=>f>=t2-6&&f<t2+5),o=.15+.85*go(f,12,15)*(1-go(f,63,68))*(t===void 0?1:Math.min(1,Math.abs(f-t)/5)),fn=l=>{for(let s of[
+-1,1])line(l,x,y,x-17,y+s*7*o-1,INK,4),line(l,x,y,x-16,y+s*7*o-1,GREY[2],1.6);part(l,m=>{ell(m,x+3,y-3,2.6,2.4),ell(m,x+3,y+3,2.6,2.4)},REDS,{tidy:!1})};k>0?fn(d):inOpening(d,P,fn)},
+fx:(d,f,P)=>{let[x,y]=palm(P,0);for(let t of[20,36,52])bang(d,f-t,x-15,y-1,6)}}),add("steal-door",EGG,"It was open",{len:176,once:1,keep:1,pose:f=>({blind:keys(f,[4,0],[12,1],[92,1],
+[102,0]),noarms:f>6&&f<96,eye:f>100&&f<164?"half":"calm",lx:-1,dx:[36,54,72].some(s=>f>=s&&f<s+3)?1:0,...mul(H1(9,42),bump(f,112,120,146,156))}),fx:(d,f)=>{let H3=[36,54,72],s=go(f,
+8,26),e=go(f,150,174),x=lerp2(-66,-8,s)-58*e,n=H3.find(h=>f<h+8),k=n?bump(f,n-7,n,n+1,n+7):0;come(d,x,(d2,x2)=>{baby(d2,x2,55,f,{kind:1,walk:trip(s,e),look:1,arms:k>.4,shut:f>104&&
+f<130}),inFrame(x2+9,42,lerp2(-.5,1.1,k),0,0,()=>{part(d2,l=>rect(l,-1,-13,3,16),WOOD,{tidy:!1}),part(d2,l=>poly(l,[[2,-15],[8,-17],[8,-6],[2,-8]]),GREY,{tidy:!1})})});for(let h of H3)
+bang(d,f-h,21,34,7);f>104&&f<146&&says(d,-4,-8,"IT WAS OPEN.",say(f,104,146))}}),add("steal-hal",EGG,"Opens it, of course",{len:160,once:1,keep:1,pose:f=>{let o=f>20&&f<60;return{blind:keys(
+f,[6,0],[14,1],[64,1],[72,0]),noarms:f>8&&f<66,eye:f>70&&f<150?"happy":"calm",lx:-1,...mul(H1(8,34+3*wave(f,4)),bump(f,74,82,104,112)),mark:f>12&&f<66?onWall(d=>{let g=.5+.5*Math.sin(
+f/5);ell(d,OPX+5.5,OPY+8,4.4,4.4,INK),ell(d,OPX+5.5,OPY+8,3.4,3.4,"#6e0f16"),ell(d,OPX+5.5,OPY+8,1.6+g*.8,1.6+g*.8,"#ff3a2a"),rect(d,OPX+5,OPY+7,1,1,"#ffe168")}):void 0}},fx:(d,f,P)=>{
+let s=go(f,4,24),j=ramp(f,116,128),x=lerp2(-60,6,s);j<1&&hopIn(d,P,j,x,(l,u,v)=>baby(l,u,v,f,{kind:1,walk:s<1?1:0,fly:j>0,look:1,happy:f>84})),f>28&&f<58&&says(d,-24,-6,"OPEN IT?",
+say(f,28,58),-1),f>68&&f<112&&says(d,6,-8,"SURE.",say(f,68,112))}}),add("steal-pass",EGG,"Everybody may pass",{len:176,once:1,keep:1,pose:f=>{let k=go(f,7,17)*(1-go(f,158,169));return{
+...mul(H1(2,26),k),eye:f>44?"happy":"mad",lx:-1,ly:f>50?1:0,dy:f>28&&f<32?-2.5:0,light:0}},held:(d,f,P)=>{let u=go(f,2,6)*(1-go(f,170,175)),o=go(f,7,17)*(1-go(f,158,169)),v=go(f,17,
+25)*(1-go(f,149,158));if(u>0){let[x,y]=palm(P,0),l=layer();inFrame(lerp2(MIDDLE+26,x,o),lerp2(SILLY-4+14*(1-u),y,o),-Math.PI/2*(1-v),0,0,()=>{part(l,m=>rect(m,-1,-20,3,50),WOOD,{tidy:!1}),
 part(l,m=>ell(m,.5,-22,4,4),["#c98a1b","#ffe168",WHITE],{tidy:!1})}),o>0?l.forEach((c,i)=>{c&&(v>0||i%W<OPX+OPW+OX)&&(d[i]=c)}):inOpening(d,P,m=>l.forEach((c,i)=>{m[i]=c})),f>26&&f<
 40&&star(d,x,y-22,6-Math.abs(f-32)*.6,WHITE)}},fx:(d,f,P)=>{f>20&&f<50&&says(d,8,-10,"YOU SHALL",say(f,20,50)),f>52&&f<84&&says(d,12,-10,"COME IN",say(f,52,84));for(let i=0;i<3;i++){
 let s=48+i*22,x=lerp2(-60,16,ramp(f,s,s+34)),j=ramp(f,s+34,s+46);f>s&&j<1&&hopIn(d,P,j,x,(l,u,v)=>baby(l,u,v,f,{kind:i+1,walk:j?0:1,fly:j>0,happy:1,look:1}))}}}),add("steal-qblock",
@@ -1189,10 +1191,11 @@ name:"Beach hut",rarity:"epic",season:"summer"},{id:"treehouse",name:"Tree house
 epic"},{id:"fridge",name:"Fridge with a light in it",rarity:"epic"},{id:"caped",name:"A bird? A plane? A house!",rarity:"legendary"},{id:"postie",name:"Star postie",rarity:"legenda\
 ry",reward:"shared"},{id:"court",name:"Throne room",rarity:"legendary",reward:"tip"}],colours:[{id:"paper",name:"Paper"},{id:"night",name:"Night",rarity:"common"},{id:"oak",name:"O\
 ak",rarity:"common"},{id:"barn",name:"Barn",rarity:"uncommon"},{id:"harbour",name:"Harbour",rarity:"uncommon"},{id:"plum",name:"Plum",rarity:"rare"},{id:"gold",name:"Gold",rarity:"\
-epic"}].map(c=>({swatch:SKINS[c.id].f[1],...c})),costume:"caped",hands:{items:kit.ITEMS,rect:kit.rect,at:[0,-1],hook:[0,2],up:!0,whole:kit.whole,cell:kit.cell},mouth:[3,15],swim:{id:"\
-walk",deep:12,say:"We have a pool now."},watches:{notice:["lounge"],warn:["wave","$! Behind you!"],ouch:["scared","Come in and sit down."],blame:["blinds","I saw everything."],gotcha:[
-"switch","I had the light on."],laugh:["ruffle"]},games:{hand:"changes",bite:[2,13,10]},onlooker:{wakes:.6,nosy:.6,shy:.1,own:["dusting","blinds","mouse","water"]},crowd:{bigbad:"s\
-cared",baba:"scared",whack:"laugh",puppet:"laugh",jack:"scared",football:"laugh",rmrf:"scared",tap:"laugh",rooms:"laugh",lift:"laugh"},shake:{bits:dress=>{let c=SKINS[dress?.colour]||
+epic"}].map(c=>({swatch:SKINS[c.id].f[1],...c})),spot:{kind:"garden",sits:["lounge","garden","idle"],leads:["garden"],unpacks:{in:"lawn",out:"unlawn"},name:"A front garden",moved:[
+"My lawn!","We are moving.","Mind the flowers."]},costume:"caped",hands:{items:kit.ITEMS,rect:kit.rect,at:[0,-1],hook:[0,2],up:!0,whole:kit.whole,cell:kit.cell},mouth:[3,15],swim:{
+id:"walk",deep:12,say:"We have a pool now."},watches:{notice:["lounge"],warn:["wave","$! Behind you!"],ouch:["scared","Come in and sit down."],blame:["blinds","I saw everything."],
+gotcha:["switch","I had the light on."],laugh:["ruffle"]},games:{hand:"changes",bite:[2,13,10]},onlooker:{wakes:.6,nosy:.6,shy:.1,own:["dusting","blinds","mouse","water"]},crowd:{bigbad:"\
+scared",baba:"scared",whack:"laugh",puppet:"laugh",jack:"scared",football:"laugh",rmrf:"scared",tap:"laugh",rooms:"laugh",lift:"laugh"},shake:{bits:dress=>{let c=SKINS[dress?.colour]||
 SKINS.paper;return[c.f[1],c.s[1],"#c98f56"]},after:"hammer"},slots:LOOKS,slotNames:{head:"On the roof",neck:"On the front"},dress:(outfit,colour)=>({outfit,colour}),secrets:[{id:"m\
 atrix",name:"He sees it now",hint:"It is raining, but only in there, and it is green"},{id:"lighthouse",name:"A light for the ships",hint:"Somebody out there is looking for the way\
  home",play:SCENES.lighthouse},{id:"vim",name:"How do I leave this",hint:"It is easy to get in"},{id:"sudo",name:"The magic word",hint:"You have to ask properly"},{id:"fork",name:"\
@@ -1284,13 +1287,13 @@ whirr",130:"rummage",148:"ding",162:"sad"},tap:{6:"drip",14:"drip",24:"waves",50
 100:"cheep",112:"chuckle",134:"boing",172:"creak",188:"happy"},rmrf:{8:"keys",42:"click",48:"slide",90:"wind",124:"keys",150:"magic",188:"happy"},rubber:{6:"squeak",36:"hm",50:"hm",
 66:"hm",80:"hm",94:"hm",142:"ding",166:"happy",200:"squeak"},demons:{16:"riff",50:"grumble",58:"blast",76:"blast",94:"blast",104:"monster",120:"blast",168:"happy"},football:{34:"th\
 ump",44:"crack",46:"crash",58:"cheep",84:"grumble",112:"whoosh",130:"cheep",158:"blind",164:"thump",174:"thump",198:"blindup"},balcony:{14:"blind",26:"romance",58:"blindup",72:"hap\
-py",112:"whoosh",126:"cheep",142:"romance"},parcel:{34:"happy",66:"cheep",86:"rustle",128:"hm",150:"grumble",186:"rustle"},"steal-wire":{20:"snip",36:"snip",52:"snip",66:"happy"},"\
-steal-door":{6:"blind",36:"crack",54:"crack",72:"crack",96:"blindup",106:"grumble",150:"patter"},"steal-hal":{8:"space",30:"cheep",64:"blindup",72:"happy",118:"boing",128:"cheep"},
-"steal-pass":{14:"heroic",30:"thump",54:"happy",84:"boing",106:"boing",128:"boing"},"steal-qblock":{8:"slide",20:"arcade",56:"coin",82:"coin",108:"coin",122:"hm",156:"floor"}},soft:{
-types:{3:"key",8:"key",13:"key",18:"key",23:"key",28:"key",33:"key",38:"key",41:"ding",51:"key",56:"key",61:"key",66:"key",71:"key",76:"key",81:"key",86:"key",89:"ding"},idle:{30:"\
-hm"},sway:{24:"creak",64:"tick",72:"tick",80:"tick"},sneak:{12:"creak",36:"creak"},roof:{34:"hm"},peek:{14:"hm",72:"creak"},lounge:{10:"creak",46:"whistle"},hide:{8:"rummage",38:"h\
-m",66:"chuckle"},load:{0:"creak",12:"creak",24:"creak",36:"creak"},think:{4:"hm"},rounds:again([4,12,20,28,36,52,60,68,76,84],"step"),lamp:{12:"creak",30:"click",34:"click",52:"hm"},
-work:{4:"keys",20:"keys",36:"keys"},rush:{2:"keys",12:"keys",22:"keys",32:"keys",42:"keys"},scribe:{6:"creak",26:"rustle",38:"creak",58:"rustle"},unpack:{13:"thump",37:"thump",61:"\
-thump"},torch:{6:"tick",48:"hm"},read:{6:"page",40:"hm",66:"page"},toolbox:{6:"clink",18:"clang",30:"clink",52:"rummage",70:"clink",74:"clang",78:"clink",94:"thump"},hammer:{7:"kno\
-ck",19:"knock",31:"knock",43:"knock"},bare:{4:"creak",60:"hm"},sleep:{24:"snore",72:"snore"},snore:{8:"snore",30:"blindup",56:"snore",78:"blind"},nightcap:{24:"snore",72:"snore"}}}}})(
-HOME,void 0,(...a)=>later(...a));exports.pack=PIXEL_MASCOTS.nook;exports.clock=fn=>{later=fn};
+py",112:"whoosh",126:"cheep",142:"romance"},parcel:{34:"happy",66:"cheep",86:"rustle",128:"hm",150:"grumble",186:"rustle"},lawn:{1:"creak",74:"happy"},unlawn:{70:"creak"},"steal-wi\
+re":{20:"snip",36:"snip",52:"snip",66:"happy"},"steal-door":{6:"blind",36:"crack",54:"crack",72:"crack",96:"blindup",106:"grumble",150:"patter"},"steal-hal":{8:"space",30:"cheep",64:"\
+blindup",72:"happy",118:"boing",128:"cheep"},"steal-pass":{14:"heroic",30:"thump",54:"happy",84:"boing",106:"boing",128:"boing"},"steal-qblock":{8:"slide",20:"arcade",56:"coin",82:"\
+coin",108:"coin",122:"hm",156:"floor"}},soft:{types:{3:"key",8:"key",13:"key",18:"key",23:"key",28:"key",33:"key",38:"key",41:"ding",51:"key",56:"key",61:"key",66:"key",71:"key",76:"\
+key",81:"key",86:"key",89:"ding"},idle:{30:"hm"},sway:{24:"creak",64:"tick",72:"tick",80:"tick"},sneak:{12:"creak",36:"creak"},roof:{34:"hm"},peek:{14:"hm",72:"creak"},lounge:{10:"\
+creak",46:"whistle"},hide:{8:"rummage",38:"hm",66:"chuckle"},load:{0:"creak",12:"creak",24:"creak",36:"creak"},think:{4:"hm"},rounds:again([4,12,20,28,36,52,60,68,76,84],"step"),lamp:{
+12:"creak",30:"click",34:"click",52:"hm"},work:{4:"keys",20:"keys",36:"keys"},rush:{2:"keys",12:"keys",22:"keys",32:"keys",42:"keys"},scribe:{6:"creak",26:"rustle",38:"creak",58:"r\
+ustle"},unpack:{13:"thump",37:"thump",61:"thump"},torch:{6:"tick",48:"hm"},read:{6:"page",40:"hm",66:"page"},toolbox:{6:"clink",18:"clang",30:"clink",52:"rummage",70:"clink",74:"cl\
+ang",78:"clink",94:"thump"},hammer:{7:"knock",19:"knock",31:"knock",43:"knock"},bare:{4:"creak",60:"hm"},sleep:{24:"snore",72:"snore"},snore:{8:"snore",30:"blindup",56:"snore",78:"\
+blind"},nightcap:{24:"snore",72:"snore"}}}}})(HOME,void 0,(...a)=>later(...a));exports.pack=PIXEL_MASCOTS.nook;exports.clock=fn=>{later=fn};

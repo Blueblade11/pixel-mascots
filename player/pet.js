@@ -42,6 +42,7 @@ export class Pet {
       sink: 0,
       side: 0,
       perch: 0, // px above the ground it sits, in a nest or on somebody
+      inFront: '', // how far in front it is meanwhile (spot.js)
       size: 1,
       on: '',
       run: 0,
@@ -447,14 +448,14 @@ export class Pet {
     return holds && !o.item && this.pack.hands ? { ...o, item: lend(this.pack, 'nothing') } : o;
   }
   async play(id, o = {}) {
-    if (this.settles(id, o) && (await this.nests(o))) return;
+    if (this.nestles(id, o) && (await this.nests(o))) return;
     if (!this.pack.chains?.[this.player.id]?.includes(id)) await this.away(); // it needs the same thing in its hand
     this.seen(id);
     await this._(this.player.play(id, { dir: this.dir, ...o }));
   }
   /* does that end in its own thing that stays on the page (spot.js)? Not in the middle of what it plays for you or with others,
      and not with something you have given it */
-  settles(id, o) {
+  nestles(id, o) {
     const { spot } = this.pack;
     return (
       !!spot &&
@@ -2597,7 +2598,8 @@ export class Pet {
     /* whatever went wrong: nobody stays behind in a scene that is over */
     if (!this.part || this.part.open || this.busy !== 'group') this.late = 0;
     else if (t - (this.late ||= t) > 9000) this.go(() => this.back());
-    const n = this.player.step(t, { ...eyes, gaze: gaze && gaze.view(flip), ...minds, flip, room: this.margins }),
+    const shade = this.perch && this.world.spots.under(this)?.def.floats ? { shadow: false } : null; // there is no ground under him
+    const n = this.player.step(t, { ...eyes, gaze: gaze && gaze.view(flip), ...minds, ...shade, flip, room: this.margins }),
       from = this.x + this.behind(t);
     let strode = false;
     if (this.moves.length) {
@@ -2821,7 +2823,7 @@ export class Pet {
         bh = Math.max(0, this.high - seen),
         top = roof ? this.y : this.y - bh;
       this.root.style.visibility = hide ? 'hidden' : '';
-      this.root.style.zIndex = this.row || '';
+      this.root.style.zIndex = this.row || this.inFront || '';
       s.width = p.W * c + 'px';
       s.height = p.H * c + 'px';
       s.transform = `translate(${crisp(at - feet.x * c)}px,${crisp(this.y - feet.y * c + (roof ? -off : off) + lane)}px)${flip ? ` translateX(${2 * feet.x * c}px) scaleX(-1)` : ''}${thin === 1 ? '' : ` translateX(${feet.x * c}px) scaleX(${thin}) translateX(${-feet.x * c}px)`}${flat === 1 ? '' : ` translate(${feet.x * c}px,${feet.y * c}px) scale(${1 + (1 - flat) * 0.45},${flat}) translate(${-feet.x * c}px,${-feet.y * c}px)`}`;

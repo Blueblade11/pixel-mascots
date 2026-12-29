@@ -480,6 +480,8 @@
         124: 'horn',
         172: 'crumble',
       },
+      pool: { 113: 'happy' },
+      unpool: {},
       'steal-wire': { 12: 'slurp', 32: 'slurp', 52: 'slurp', 57: 'munch', 76: 'munch', 88: 'munch', 102: 'happy' },
       'steal-magic': { 18: 'drum', 19: 'magicshow', 60: 'pop', 107: 'twinkle', 120: 'happy' },
       'steal-ballet': { 10: 'musicbox', 114: 'thump', 122: 'giggle' },

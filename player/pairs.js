@@ -364,6 +364,38 @@ export const PAIRS = {
     tell(b, x => x.loop(x.idle()));
     await tell(h, x => brief(x, 'tap', 2400));
   }),
+  /* A house with a light on: that has to be a hotel. He sleeps against the wall, and is very pleased with the service */
+  hotel: two('mop', 'nook', async (s, m, h, tell, g) => {
+    await pairUp(s, g, 12, { room: 12 });
+    tell(h, x => (face(x, m.x), x.loop('idle')));
+    await tell(m, x => (face(x, h.x), x.play('who', { rate: 1.3 })));
+    s.says(m, 'A room, please.', 2000);
+    tell(m, x => x.loop(x.idle()));
+    await s.wait(700);
+    s.react('notice');
+    await s.wait(1500);
+    s.says(h, 'I am the room.', 2200);
+    await s.wait(2400);
+    s.says(m, 'Is there breakfast?', 2000);
+    await tell(h, x => brief(x, 'tap', 2200));
+    /* the light is on for him until he sleeps */
+    tell(h, x => (face(x, m.x), x.loop('evening')), 30000);
+    tell(m, x => (face(x, h.x), x.loop('loaf')), 30000);
+    const box = s.music('musicbox', { loop: true, loud: 0.35 });
+    await s.wait(3200);
+    s.best?.([m, h]);
+    await s.wait(1800);
+    if (h.pack.anims.evening) h.loop('evening', { lit: false });
+    await s.wait(4600);
+    box.stop();
+    await tell(h, x => x.play('bell', { rate: 1.3 }));
+    await tell(m, x => x.act('waking', { rate: 1.2 }));
+    s.says(m, 'Lovely hotel.', 1900);
+    await s.wait(2100);
+    s.says(m, 'The lamp was very kind.', 2300);
+    hearts(s, h, 4);
+    await tell(h, x => brief(x, 'tap', 2400));
+  }),
   /* A house needs one, and he turns with the wind anyway */
   weathercock: two('rollo', 'nook', async (s, r, h, tell, g) => {
     const u = s.u;
