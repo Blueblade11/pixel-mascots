@@ -1084,17 +1084,17 @@ id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["fl
 eat-corn"},{id:"grass",name:"Grass",eat:"eat-grass"},{id:"fish",name:"Fish",eat:"eat-fish",rarity:"common"}].map(f=>({...f,skip:!0})),things:[{id:"shoe",name:"Somebody's shoe",use:"\
 boots",quick:!0},{id:"note",name:"A note",use:"letter",quick:!0,says:!0},{id:"feather",name:"Feather",use:"plume",quick:!0},{id:"egg",name:"An egg",gives:"friend"},{id:"gift",name:"\
 Present",use:"party",gives:"snack"},{id:"book",name:"Book",use:"story",quick:!0},{id:"puddle",name:"Bucket of water",use:"bucket",quick:!0},{id:"key",name:"Your key",use:"bury",quick:!0},
-{id:"ball",name:"Ball",use:"ball",quick:!0}],thing:(id,o)=>kit.as(o,()=>kit.crop(l=>kit.ITEMS[id](l,30,50))),lifts:{run:3,at:18},blamed:!0,pranks:{chase:4,wake:3,fish:3,hat:3},loves:[
-"rain"],grabs:.34,copies:{"cobble:sword":"steal-sword","rollo:magic":"steal-magic","moby:orchestra":"steal-opera","bruno:zen":"steal-zen"},nest:{...kit.NEST,build:"nest",sits:["nes\
-t","brood"],apart:"unnest",torn:kit.torn,pic:kit.nestPic,left:kit.nestLeft,name:"A nest",tools:{sweep:kit.SWEEPS,loud:[24,36,59],knife:[44,60,84]},quiet:["knife"],mine:["That is MY\
- nest.","Out. Now.","I built that. Myself.","Excuse me?"],back:["Mine.","Still warm. Disgusting.","As it should be."],spite:["Then nobody gets it.","My nest, my rules."],top:["Fine\
-. I have a cushion.","I can wait."],moved:["Careful. I live there.","Put it down gently.","Moving day. Fine."]},steals:.75,costume:"bat",wear:[{id:"plain",name:"Just feathers"},{id:"\
-bow",name:"Bow tie",rarity:"common"},{id:"tophat",name:"Top hat",rarity:"common"},{id:"tie",name:"Office tie",rarity:"common"},{id:"winter",name:"Winter scarf",rarity:"common",season:"\
-winter"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter",auto:!1},{id:"santa",name:"Santa hat",rarity:"uncommon",season:"christmas",auto:!1},{id:"straw",name:"Straw \
-hat",rarity:"uncommon"},{id:"bell",name:"Little bell",rarity:"uncommon"},{id:"sailor",name:"Sailor hat",rarity:"uncommon"},{id:"party",name:"Party hat",rarity:"common"},{id:"crown",
-name:"Crown",rarity:"rare"},{id:"glitter",name:"Glitter top hat",rarity:"rare",season:"newyear"},{id:"post",name:"Love letters",rarity:"uncommon",season:"valentine"},{id:"rain",name:"\
-Rain hat and boots",rarity:"rare",season:"spring"},{id:"shell",name:"Egg shell",rarity:"uncommon",season:"easter"},{id:"cap",name:"Cap and sunglasses",rarity:"uncommon",season:"sum\
-mer"},{id:"flatcap",name:"Flat cap and scarf",rarity:"uncommon",season:"autumn"},{id:"vampire",name:"Vampire cape",rarity:"rare",season:"halloween"},{id:"bee",name:"Bee suit",rarity:"\
+{id:"ball",name:"Ball",use:"ball",quick:!0}],thing:(id,o)=>kit.as(o,()=>kit.crop(l=>kit.ITEMS[id](l,30,50))),lifts:{run:3,at:18},blamed:!0,sorry:!0,pranks:{chase:4,wake:3,fish:3,hat:3},
+loves:["rain"],grabs:.34,copies:{"cobble:sword":"steal-sword","rollo:magic":"steal-magic","moby:orchestra":"steal-opera","bruno:zen":"steal-zen"},nest:{...kit.NEST,build:"nest",sits:[
+"nest","brood"],apart:"unnest",torn:kit.torn,pic:kit.nestPic,left:kit.nestLeft,name:"A nest",tools:{sweep:kit.SWEEPS,loud:[24,36,59],knife:[44,60,84]},quiet:["knife"],mine:["That i\
+s MY nest.","Out. Now.","I built that. Myself.","Excuse me?"],back:["Mine.","Still warm. Disgusting.","As it should be."],spite:["Then nobody gets it.","My nest, my rules."],top:["\
+Fine. I have a cushion.","I can wait."],moved:["Careful. I live there.","Put it down gently.","Moving day. Fine."]},steals:.75,costume:"bat",wear:[{id:"plain",name:"Just feathers"},
+{id:"bow",name:"Bow tie",rarity:"common"},{id:"tophat",name:"Top hat",rarity:"common"},{id:"tie",name:"Office tie",rarity:"common"},{id:"winter",name:"Winter scarf",rarity:"common",
+season:"winter"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter",auto:!1},{id:"santa",name:"Santa hat",rarity:"uncommon",season:"christmas",auto:!1},{id:"straw",name:"\
+Straw hat",rarity:"uncommon"},{id:"bell",name:"Little bell",rarity:"uncommon"},{id:"sailor",name:"Sailor hat",rarity:"uncommon"},{id:"party",name:"Party hat",rarity:"common"},{id:"\
+crown",name:"Crown",rarity:"rare"},{id:"glitter",name:"Glitter top hat",rarity:"rare",season:"newyear"},{id:"post",name:"Love letters",rarity:"uncommon",season:"valentine"},{id:"ra\
+in",name:"Rain hat and boots",rarity:"rare",season:"spring"},{id:"shell",name:"Egg shell",rarity:"uncommon",season:"easter"},{id:"cap",name:"Cap and sunglasses",rarity:"uncommon",season:"\
+summer"},{id:"flatcap",name:"Flat cap and scarf",rarity:"uncommon",season:"autumn"},{id:"vampire",name:"Vampire cape",rarity:"rare",season:"halloween"},{id:"bee",name:"Bee suit",rarity:"\
 epic"},{id:"bat",name:"The Dark Honk",rarity:"legendary"},{id:"peacock",name:"Peacock",rarity:"legendary",season:"newyear"},{id:"berry",name:"Dipped strawberry",rarity:"epic",season:"\
 valentine"},{id:"daisy",name:"Daisy",rarity:"epic",season:"spring"},{id:"hen",name:"Mother hen",rarity:"epic",season:"easter"},{id:"flamingo",name:"Flamingo",rarity:"epic",season:"\
 summer"},{id:"fox",name:"Fox in disguise",rarity:"legendary",season:"autumn"},{id:"ghost",name:"Bed sheet ghost",rarity:"epic",season:"halloween"},{id:"penguin",name:"Penguin",rarity:"\

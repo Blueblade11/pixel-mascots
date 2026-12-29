@@ -180,7 +180,7 @@ export const RIVALS = {
       await show;
       face(p, q);
       await s.all([s._(p.act('done')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 2);
+      s.world.together.bond(q, p, 2);
     },
   },
   /* he agrees with everybody. That can be used */
@@ -353,7 +353,7 @@ export const RIVALS = {
         p.player.go(120);
         await show;
         await s._(sits);
-        s.world.together.bond(p, q, -1);
+        s.world.together.bond(q, p, -1);
         return;
       }
       let on = true;
@@ -390,7 +390,7 @@ export const RIVALS = {
       await show;
       face(p, q);
       await s.all([s._(p.act('thanks')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 3);
+      s.world.together.bond(q, p, 3);
     },
   },
   /* prove that you are no robot. Two of them, one question, and a red bin with a hat */
@@ -488,7 +488,7 @@ export const RIVALS = {
       await s.carry(600, t => board.at(x0, s.ground.y, board.h * ease(t)));
       board.away(0);
       await s.all([s._(p.act('done')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 2);
+      s.world.together.bond(q, p, 2);
     },
   },
   /* the lightning has met its match */

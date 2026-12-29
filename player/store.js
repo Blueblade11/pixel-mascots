@@ -358,7 +358,7 @@ export function createMascots({
               again: v.pets[p.id].again + 1,
               bare: dayOf(new Date()),
             };
-        for (const k of Object.keys(v.bonds)) if (!id || k.split('|').includes(id)) delete v.bonds[k];
+        for (const l of [v.bonds, v.ties]) for (const k of Object.keys(l)) if (!id || k.split('|').includes(id)) delete l[k];
         for (const p of packs) rewards(p, v.pets[p.id], v.awards);
         /* what the others wear was paid with its levels too, so nobody ends up owing anything */
         v.purse.made += Math.max(0, -purse(v));
@@ -552,6 +552,7 @@ export function createMascots({
         s.save.awards = next.awards;
         s.save.anew = next.anew;
         s.save.bonds = next.bonds;
+        s.save.ties = next.ties;
         s.save.purse = next.purse;
         if (next.pace) s.save.pace = next.pace;
         if (next.snail) s.save.snail = next.snail;

@@ -8,6 +8,7 @@ import { Gaze } from './gaze.js';
 import { HUNGER, ROAM, SMALL, pauseOf } from './odds.js';
 import { Shake, hold } from './shake.js';
 import { lend, spotOf } from './hands.js';
+import { foeNear, friendNear } from './friends.js';
 import { hatch, pocket, unpack } from './unpack.js';
 import { PAPER } from './post.js';
 
@@ -1626,6 +1627,8 @@ export class Pet {
   }
   /* a small moment; now and then one of the longer ones the pack tells itself */
   idly() {
+    const foe = !this.roof && foeNear(this);
+    if (foe) this.dir = foe.x < this.x ? 1 : -1; // he doesn't even look at him
     const mine = !this.roof && this.reaction('idle');
     if (mine) return void this.go(() => this.respond(mine));
     const l = Object.values(this.pack.moments || {});
@@ -1648,6 +1651,9 @@ export class Pet {
   }
   sleep() {
     this.go(async () => {
+      /* two who like each other sleep side by side */
+      const pal = !this.roof && this.world.settings.wander !== 'none' && this.world.nest.sitter !== this && friendNear(this);
+      if (pal && Math.random() < 0.8) await this.joins(pal);
       /* now and then you see it go to bed; that ends in the pose the first of its ways to sleep begins with */
       const bed = !this.roof && this.world.nest.sitter !== this && this.has('bedtime') && Math.random() < 0.5;
       if (bed) await this.act('bedtime');
@@ -1657,8 +1663,32 @@ export class Pet {
       await NEVER;
     }, 'sleep');
   }
+  /* over to a friend, and close beside him where there is room for that. False when there is none */
+  async joins(q) {
+    const w = this.world,
+      far = (this.half + q.half) * 1.02,
+      side = this.x < q.x ? -1 : 1,
+      [a, b] = this.range(),
+      x = [side, -side]
+        .map(d => q.x + d * far)
+        .find(
+          x =>
+            x >= a &&
+            x <= b &&
+            !w.covers(this, x, this.ground) &&
+            w.pets.every(
+              o => o === this || o === q || o.key !== this.key || Math.abs((o.bound ?? o.x) - x) > (o.half + this.half) * 0.9,
+            ),
+        );
+    if (x === undefined) return false;
+    await this.walk(x);
+    this.dir = q.x < this.x ? -1 : 1;
+    return true;
+  }
   stroll(k) {
     this.go(async () => {
+      const pal = !this.roof && Math.random() < 0.4 && friendNear(this);
+      if (pal && Math.abs(pal.x - this.x) > (this.half + pal.half) * 1.2 && (await this.joins(pal))) return this.act('quiet');
       if (this.pack.pane && this.flies && !this.roof && k > 0.3 && Math.random() < this.pack.pane.odds) return this.pane();
       const oops = this.pack.mishap;
       if (

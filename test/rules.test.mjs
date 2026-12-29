@@ -405,11 +405,12 @@ test('friends and rivals are kept, held in bounds, and survive two windows', () 
     { bonds: { 'cobble|rollo': 40, 'rollo|cobble': 3, 'gus|gus': 4, nobody: 2, 'gus|moby': 'x', 'bruno|gus': -5 } },
     packs,
   );
-  assert.deepEqual(a.bonds, { 'cobble|rollo': 12, 'bruno|gus': -5 });
+  /* from before they remembered anything: a friend is a friend, and starts again from there */
+  assert.deepEqual(a.bonds, { 'cobble|rollo': 5, 'bruno|gus': -5 });
   const b = cleanSave({}, packs);
   b.pets.gus.xp = 50;
   b.bonds = { 'bruno|gus': 2 };
-  assert.equal(mergeSaves(a, b, packs).bonds['cobble|rollo'], 12);
+  assert.equal(mergeSaves(a, b, packs).bonds['cobble|rollo'], 5);
 });
 
 test('switched off secrets: kept in the settings, nonsense is not', () => {
