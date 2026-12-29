@@ -3,3 +3,5 @@ dist/
 icons/
 page/page.js
 page/emojis/
+page/stream.js
+page/frame.js

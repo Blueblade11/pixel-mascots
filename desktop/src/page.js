@@ -13,6 +13,7 @@ import { createThanks } from './thanks.js';
 import { createAsk } from './ask.js';
 import { createCards } from './cards.js';
 import { createAsked } from './asked.js';
+import { createAway } from './away.js';
 import { createDesk } from './desk.js';
 import { createDiary } from './diary.js';
 import { createFocus } from './focus.js';
@@ -26,6 +27,7 @@ import { begins } from './tape.js';
 import { createNews } from './news.js';
 import { frame as framed, hidden, pick } from './pick.js';
 import * as pictures from './pictures/index.js';
+import { LEAST, pace } from './pace.js';
 import { Photographer } from './photographer.js';
 import { print, sheet } from './print.js';
 import { createPeek } from './peek.js';
@@ -47,16 +49,8 @@ for (const p of packs)
     if (a.id === 'answers-100')
       Object.assign(a, { name: 'By your side', how: 'Keep you company for 40 hours', steps: [25, 100, 500], per: 0.4 });
 
-/* About 60 pictures a second are enough while they walk about or stand, also on a screen that shows 180: every one of them costs
-   something, and this app is always open. But whoever runs, flies or falls gets every picture there is, or its edges look
-   doubled on such a screen */
-const LEAST = 12, // ms, and then the next picture the screen shows
-  FAST = 70, // pixels a second: a run is 80 to 120
-  picture = window.requestAnimationFrame.bind(window),
-  never = window.cancelAnimationFrame.bind(window);
 let world = null;
-window.requestAnimationFrame = fn => (world?.pace > FAST ? -picture(fn) : setTimeout(() => picture(fn), LEAST));
-window.cancelAnimationFrame = id => (id < 0 ? never(-id) : clearTimeout(id));
+pace(() => world);
 
 async function begin() {
   const kept = await desktop.begin(),
@@ -77,6 +71,7 @@ async function begin() {
   style.textContent = `@font-face{font-family:'Pixel Mascots';src:url(${font}) format('woff2')}@font-face{font-family:'Pixel Mascots Small';font-weight:700;src:url(${small}) format('woff2')}${css}${look}`;
   document.head.prepend(style);
 
+  const away = createAway({ stream: () => own.stream, desktop });
   const store = createMascots({
     packs,
     key: 'pixel-mascots-desktop',
@@ -88,6 +83,7 @@ async function begin() {
     places: desk.places.filter(p => can.windows || p.id !== 'windows'),
     screens: desk.screens,
     emojis: true,
+    elsewhere: away,
     snail: { runsOn: 30, hush: () => focus.on },
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
@@ -104,6 +100,8 @@ async function begin() {
   });
   if (kept.settings) store.receive('settings', kept.settings);
   if (kept.save) store.receive('save', kept.save);
+  away.start(store);
+  away.turn();
   store.link({ write: (kind, value) => desktop.say('keep', kind, JSON.parse(JSON.stringify(value))) });
   const shelf = createShelf({ store, name: 'pixel-mascots-desktop' });
 
@@ -318,6 +316,7 @@ async function begin() {
     }
     if (tab === 'book') return openBook();
     album.close();
+    if (tab.pet) return store.show(tab.pet, tab.tab); // you clicked one in the stream window
     if (!store.met.length) {
       store.later = false;
       return store.tell();
@@ -484,6 +483,7 @@ async function begin() {
   desktop.on('locked', on => (locked = on));
   desktop.on('own', o => {
     own = o;
+    away.turn();
     store.tell();
   });
   desktop.on('time', x => {
@@ -494,6 +494,7 @@ async function begin() {
   desktop.on('tools', l => (tools = l));
   const news = createNews({ store, list: () => tools, by: x => own.tools[x], focus, say, desktop });
   desktop.on('panel', show);
+  desktop.on('stream', away.take);
   desktop.on('home', () => store.goHome());
   desktop.on('out', on => store.set({ on }));
   const diary = createDiary({ store, t: say, days: () => album.days, write: album.writeDay });

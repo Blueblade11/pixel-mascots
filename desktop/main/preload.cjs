@@ -19,6 +19,7 @@ const HEARD = [
     'tools',
     'friends',
     'friend',
+    'stream',
   ],
   SAID = [
     'ready',
@@ -36,6 +37,7 @@ const HEARD = [
     'book',
     'tools',
     'friends',
+    'stream',
   ];
 contextBridge.exposeInMainWorld('desktop', {
   begin: () => ipcRenderer.invoke('begin'),

@@ -32,6 +32,9 @@
      avoid()   more elements nobody should stand on or in front of, besides what other plugins ask for
      taken(x0, y0, x1, y1)   for a host with very many elements: is something of its own in this box of the window? They look
                for a free spot with it, and ask the page itself only about the few that are left
+     elsewhere { ids(), hand(id) } some of them are in another window right now, which plays them: they stay in the settings and
+               in the panel, but not on this page. Call retune() when that changes. hand(id) of the store is whoever does what you
+               ask in the panel: the mascot itself, or what the host gives for one that is elsewhere
      snail     { runsOn, hush } where the snail post comes, see parcels.js: how many seconds you count as active after you last did
                something. hush() is true while nobody is to open its bundle by himself. The rarest things cost more there. store.snail: how far it is, or null
      settings, set(change)   save, edit(fn)   open, show(id, tab)   subscribe(fn)   world */
@@ -94,6 +97,7 @@ export function createMascots({
   glides,
   avoid,
   taken,
+  elsewhere = null,
   snail = null,
   emojis = false,
   starter = false,
@@ -444,6 +448,7 @@ export function createMascots({
       }
     },
     pet: id => s.world?.pets.find(p => p.id === id),
+    hand: id => s.pet(id) || elsewhere?.hand(id),
     pack: id => packs.find(p => p.id === id),
     wears: p => wearing(p, s.save.pets[p.id], s.settings),
     nameOf: id => s.save.pets[id].name || s.pack(id).name,
@@ -494,7 +499,7 @@ export function createMascots({
         packs,
         cast,
         places,
-        settings: s.settings,
+        settings: here(),
         save: s.save,
         t,
         line,
@@ -672,7 +677,7 @@ export function createMascots({
   const lift = id => {
     const pack = s.pack(id);
     s.save.away[id] = { ...s.save.pets[id], here: false };
-    s.world?.apply({ ...s.settings, pets: s.settings.pets.filter(x => x !== id) });
+    s.world?.apply({ ...here(), pets: here().pets.filter(x => x !== id) });
     packs.splice(packs.indexOf(pack), 1);
     addons.strip(pack);
     rules.ids.splice(rules.ids.indexOf(id), 1);
@@ -722,7 +727,12 @@ export function createMascots({
       pets: wish.pets.filter(id => s.met.includes(id)),
       places: l.length ? l : rules.places.slice(0, 1),
     };
-    s.world?.apply(s.settings);
+    s.world?.apply(here());
+  };
+  /* those of them who are on this page */
+  const here = () => {
+    const l = elsewhere?.ids() || [];
+    return l.length ? { ...s.settings, pets: s.settings.pets.filter(id => !l.includes(id)) } : s.settings;
   };
   fit();
   const other = e => {
