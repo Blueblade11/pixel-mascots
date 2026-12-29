@@ -344,6 +344,12 @@
       crownless: { 4: 'snooze' },
       recrowned: { 5: 'mrp', 9: 'peeps', 34: 'patter', 56: 'heave', 78: 'purr' },
       audit: { 9: 'coin', 41: 'coin', 56: 'coin', 71: 'coin', 86: 'coin', 101: 'coin', 112: 'huh', 146: 'meow', 169: 'coin', 188: 'purr', 220: 'snooze' },
+      'bring-box': { 5: 'thump', 116: 'mrp' },
+      unbox: { 4: 'thump', 88: 'mrp' },
+      boost: { 8: 'heave' },
+      bedded: { 11: 'snooze', 59: 'snooze' },
+      thanked: { 5: 'peeps', 16: 'thump', 33: 'peep', 40: 'peep', 47: 'peep', 72: 'peeps', 112: 'heave' },
+      snap: { 9: 'gulp', 14: 'munch' },
       dine: { 9: 'munch', 24: 'munch', 34: 'purr' },
       scared: { 2: 'eek', 26: 'eek' },
       ko: { 3: 'eek', 19: 'thump', 58: 'sigh' },
@@ -402,6 +408,7 @@
     bag: { first: takes, last: { 27: 'grunt', 11: 'rustle' } },
     /* what it does all day: softer, unless you asked to see it */
     soft: {
+      tossed: { 2: 'huh' },
       idle: { 60: 'hm' },
       swap: { 14: 'peep', 40: 'heave', 58: 'peep' },
       tailwatch: { 24: 'hm', 66: 'mrp' },

@@ -1,19 +1,20 @@
 /* The workshop on make.html: a mascot lies on the bench, and everything here changes it. site/workshop-*.js have a step each;
    this file holds the mascot, keeps it, undoes, and shows it alive on the stage beside the bench. */
 import { PICS, createMascots, css, open, packs, tables } from '../dist/pixel-mascots.mjs';
-import { outside } from './outside.js?v=133';
-import { sameLevel, sounds } from './sounds.js?v=133';
-import { soundLab } from './sound-lab.js?v=133';
-import { portrait } from './wardrobe.js?v=133';
-import { begin } from './workshop-begin.js?v=133';
-import { draw } from './workshop-draw.js?v=133';
-import { fit } from './workshop-fit.js?v=133';
-import { home, idOf } from './workshop-home.js?v=133';
-import { ART } from './workshop-ideas.mjs?v=133';
-import { fresh, forget, keep, kept } from './workshop-keep.mjs?v=133';
-import { FIRST, parts } from './workshop-parts.mjs?v=133';
-import { Work, bounds, cut } from './workshop-sheet.mjs?v=133';
-import { teach } from './workshop-teach.js?v=133';
+import { outside } from './outside.js?v=135';
+import { sameLevel, sounds } from './sounds.js?v=135';
+import { soundLab } from './sound-lab.js?v=135';
+import { portrait } from './wardrobe.js?v=135';
+import { bytes, list } from './board-list.mjs?v=135';
+import { begin } from './workshop-begin.js?v=135';
+import { draw } from './workshop-draw.js?v=135';
+import { fit } from './workshop-fit.js?v=135';
+import { home, idOf } from './workshop-home.js?v=135';
+import { ART } from './workshop-ideas.mjs?v=135';
+import { fresh, forget, keep, kept } from './workshop-keep.mjs?v=135';
+import { FIRST, parts } from './workshop-parts.mjs?v=135';
+import { Work, bounds, cut } from './workshop-sheet.mjs?v=135';
+import { teach } from './workshop-teach.js?v=135';
 
 const $ = id => document.getElementById(id),
   make = (tag, props = {}, ...kids) => {
@@ -487,14 +488,25 @@ $('tables').append(
 
 /* ---- and off it goes: what was on the bench last time, or somebody new ---- */
 const wanted = location.hash.slice(1),
+  from = new URLSearchParams(location.search).get('from'),
   l = await kept(),
   last = l[0] && (await Work.from(l[0].bytes).catch(() => null));
-if (last) await start(last, { key: l[0].key, choice: l[0].choice });
+/* one from the pinboard. It is a copy, and what you were working on is still under Begin, Open one */
+const lent =
+  from &&
+  (await list()
+    .then(all => all.find(x => x.id === from))
+    .then(async x => x && Work.from(await bytes(x)))
+    .catch(e => (console.error(e), null)));
+if (from) globalThis.history.replaceState(null, '', location.pathname + location.hash);
+if (lent) await start(lent);
+else if (last) await start(last, { key: l[0].key, choice: l[0].choice });
 else {
   const { cell, drawn, raw } = parts(FIRST, 'Pip');
   await start(Work.make(raw, cell, drawn), { choice: { ...FIRST } });
 }
-go(steps[wanted] ? wanted : 'begin', undefined, false);
+go(steps[wanted] ? wanted : lent ? 'draw' : 'begin', undefined, false);
+if (from) show.say(lent ? `${lent.raw.name} from the pinboard is on the bench.` : 'That one isn’t on the pinboard, or it can’t be reached.');
 if (wanted.startsWith('f-')) {
   const d = $(wanted);
   if (d) {

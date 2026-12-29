@@ -126,6 +126,16 @@ export const PLAYS = {
     jumping: 'hearts',
     waving: 'wave',
   },
+  mop: {
+    rest: 'idle',
+    tricks: ['quiff', 'sneeze', 'sway'],
+    running: 'work',
+    waiting: 'who',
+    review: 'proud',
+    failed: 'bonk',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
   lump: {
     rest: 'idle',
     tricks: ['yawn', 'tailwatch', 'cup'],
@@ -148,6 +158,7 @@ const TALKS = {
   nimbo: ['think', 'ask', 'ping', 'thunder', 'tick'],
   nook: ['think', 'ask', 'sign'],
   dunk: ['think', 'ponder', 'ask', 'card'],
+  mop: ['think', 'ponder', 'ask'],
   lump: ['think', 'ponder', 'ask', 'sign'],
 };
 

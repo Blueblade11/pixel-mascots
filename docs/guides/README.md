@@ -9,9 +9,11 @@ How to get the mascots, one guide for each place they can live in:
 - [ChatGPT](chatgpt.md), a floating pet for the desktop app
 - [OpenCode](opencode.md), a plugin for the desktop app and the terminal
 - [Pi](pi.md), an extension for the terminal
+- [ComfyUI](comfyui.md), an extension for the canvas and app mode
 - [Windows](windows.md), an app for the desktop itself
+- [Mac](mac.md), an app for the desktop itself
 - [Linux](linux.md), an app for the desktop itself
 
 Every place keeps its own mascots. Levels, coins and clothes don't travel between them.
 
-A mascot of your own works in DeepSeek Harness: [make one](https://dumiflex.github.io/pixel-mascots/make.html).
+A mascot of your own works in DeepSeek Harness: [make one](https://mascots.dumiflex.dev/make.html). You can also [draw clothes](https://mascots.dumiflex.dev/dress.html) for the mascots that are here, a hat, something for the neck or new colours, and everybody gets it in the right size.

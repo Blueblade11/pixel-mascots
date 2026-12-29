@@ -1,6 +1,6 @@
-/* The house from outside, and what is round it: roof, walls, five shops, sky, garden and the ground below. */
-import { INK, Picture, hash, mix, tones } from './pixels.mjs?v=133';
-import { ROOM } from './rooms.js?v=133';
+/* The house from outside, and what is round it: roof, walls, seven shops, sky, garden and the ground below. */
+import { INK, Picture, hash, mix, tones } from './pixels.mjs?v=135';
+import { ROOM } from './rooms.js?v=135';
 
 const BRICK = ['#a8503c', '#b85c44', '#9c4635', '#c26a4e'],
   MORTAR = '#6e3a34';
@@ -18,7 +18,8 @@ function bricks(p, x0, y0, w, h, at = 0) {
     }
 }
 
-/* ---- the house, seen like a doll's house: rooms open, a frame of bricks round them. The ninth is in a tower on the roof ---- */
+/* ---- the house, seen like a doll's house: rooms open, a frame of bricks round them. The ninth is in a tower on the roof,
+   and next to it the tenth has put up his hut ---- */
 export const plan = cols => {
   const side = cols > 2 ? 10 : 5,
     gap = cols > 2 ? 8 : 6,
@@ -35,7 +36,7 @@ export const plan = cols => {
     at: i =>
       i < 8
         ? { x: side + (i % cols) * (ROOM.w + gap), y: 6 + Math.floor(i / cols) * (ROOM.h + slab) }
-        : { x: side + tower * (ROOM.w + gap), y: -ROOM.h - slab },
+        : { x: side + (i === 8 ? tower : cols - 1) * (ROOM.w + gap), y: -ROOM.h - slab },
   };
 };
 export function walls(cols) {
@@ -173,6 +174,87 @@ function tower(p, x, y, slab) {
   for (let i = 0; i < 40; i++)
     p.rect(x - 7 + hash(i + 70) * (w + 12), low + 3 + hash(i + 9) * (slab - 9), 2, 1, i % 2 ? mix(b, a, 0.35) : c);
 }
+/* a hut out of clay, thatched, as they build them high up in the mountains. Somebody carried it up here in one piece */
+function hut(p, x, y, slab) {
+  const w = ROOM.w,
+    mid = x + w / 2,
+    eaves = y - 5,
+    low = y + ROOM.h;
+  /* the chimney, of stones from a field */
+  const cx = x + w - 38;
+  p.part(t => {
+    for (let j = 0; j < 32; j++)
+      for (let i = 0; i < 15; i++) {
+        const r = Math.floor(j / 5),
+          k = (i + (r % 2) * 4) % 8;
+        t.put(cx + i, eaves - 40 + j, k === 7 || j % 5 === 4 ? '#5a5258' : k < 2 || j % 5 === 0 ? '#c4bab2' : i > 11 ? '#7e767a' : '#a0968f');
+      }
+  });
+  p.block(cx - 2, eaves - 43, 19, 4, '#8e8684');
+  /* the walls: clay, with straw in it, on a foot of field stones */
+  p.part(t => {
+    for (const [a, wide] of [
+      [x - 7, 6],
+      [x + w + 1, 6],
+    ])
+      for (let j = -6; j < ROOM.h; j++) {
+        const bump = Math.round(Math.sin(j / 9 + a) * 0.6);
+        t.rect(a + (a < x ? bump : 0), y + j, wide + (a < x ? -bump : bump), 1, '#d8925c');
+        t.rect(a + (a < x ? bump : 0), y + j, 1, 1, '#f0b67e');
+        t.rect(a + wide - 2, y + j, 2, 1, '#b06c42');
+        if (hash(j * 7 + a) > 0.72) t.rect(a + 1 + hash(j + a) * 3, y + j, 2, 1, hash(j) > 0.5 ? '#f2cf8c' : '#a4623c');
+        if (j > ROOM.h - 26) {
+          const r = Math.floor(j / 5);
+          t.rect(a, y + j, wide, 1, j % 5 === 0 ? '#5a5258' : j % 5 === 1 ? '#c4bab2' : ['#a0968f', '#8e8684', '#b0a69e'][r % 3]);
+        }
+      }
+    t.rect(x - 7, y - 6, w + 14, 5, '#d8925c');
+  });
+  p.rect(x - 1, y - 1, w + 2, ROOM.h + 1, INK);
+  /* thatch: long straw in three layers, each hanging over the next one */
+  p.part(t => {
+    const high = 37;
+    for (let j = 0; j < high + 5; j++) {
+      const half = Math.min(82, 26 + Math.sqrt(j / high) * 54 + j * 0.04);
+      for (let i = Math.round(mid - half); i < mid + half; i++) {
+        const edge = hash(i * 3 + 7) * 4;
+        if (j > high + edge) continue;
+        const slope = (i - mid) / 82,
+          lane = Math.floor(i - slope * j * 0.7),
+          layer = [13, 26].find(q => j >= q + hash(lane * 5 + q) * 3 && j < q + 3 + hash(lane * 5 + q) * 3),
+          k = hash(lane * 11 + Math.floor((j + lane * 3) / 9));
+        t.put(
+          i,
+          eaves - high + 3 + j,
+          j > high - 2 + edge * 0.4
+            ? '#94703a'
+            : layer
+              ? '#8a6634'
+              : k > 0.78
+                ? '#f6dc90'
+                : k > 0.34
+                  ? '#dcb45c'
+                  : k > 0.12
+                    ? '#c0944a'
+                    : '#a47c3c',
+        );
+      }
+    }
+  });
+  /* the ridge is tied down, or the wind takes it */
+  p.part(t => {
+    for (let i = -29; i < 29; i++) {
+      const lift = Math.abs(i) > 26 ? 1 : 0;
+      t.rect(mid + i, eaves - 38 + lift, 1, 6 - lift * 2, i % 8 === 0 ? '#c8503c' : i % 3 ? '#e8c472' : '#c89c50');
+    }
+  });
+  /* what it stands on: a beam laid across, with the name on it */
+  p.wood(x - 9, low, w + 18, slab - 1, '#cfa06a', 6);
+  for (const k of [-5, w + 3]) {
+    p.rect(x + k, low + 4, 2, 2, INK);
+    p.rect(x + k, low + 4, 1, 1, '#e8c890');
+  }
+}
 export function roof(cols) {
   const f = plan(cols),
     w = f.w + OVER * 2,
@@ -189,7 +271,7 @@ export function roof(cols) {
     p.block(x + 3, y + 6, 6, 8, '#b8603f');
     p.block(x + 13, y + 8, 6, 6, '#b8603f');
   };
-  chimney(Math.round(w * (wide ? 0.8 : 0.76)));
+  if (wide) chimney(Math.round(w * 0.68));
   /* tiles, each row a little darker towards its lower edge */
   p.part(t => {
     for (let y = 0; y < high - 7; y++) {
@@ -221,7 +303,7 @@ export function roof(cols) {
   const rx = lean(0) - 2;
   for (let x = rx; x < w - rx; x += 12) p.block(x, top - 3, Math.min(11, w - rx - x), 4, '#7d6a98');
   /* dormers: somebody left the light on */
-  for (const cx of (wide ? [0.15, 0.57] : []).map(k => Math.round(w * k))) {
+  for (const cx of (wide ? [0.15, 0.605] : []).map(k => Math.round(w * k))) {
     p.part(t => {
       t.rect(cx - 15, top + 6, 30, 30, '#d8c49e');
       t.rect(cx - 15, top + 6, 2, 30, '#f2e4c4');
@@ -264,38 +346,41 @@ export function roof(cols) {
     p.part(t => t.ell(cx, top + 4, 2, 2, '#ffcf73'), '#7a4a34');
   }
   /* the vane: a goose, who else would sit up there */
-  const vx = Math.round(w * (wide ? 0.69 : 0.62));
-  p.rect(vx, top - 36, 1, 34, INK);
-  p.rect(vx + 1, top - 36, 1, 34, '#8a7a5a');
-  p.rect(vx - 8, top - 19, 18, 1, INK);
-  p.art(vx - 13, top - 21, ['w.w', 'w.w', 'www', 'w.w'], { w: '#4a3a30' });
-  p.art(vx + 12, top - 21, ['eee', 'ee.', 'e..', 'eee'], { e: '#4a3a30' });
-  p.part(t =>
-    t.art(
-      vx - 9,
-      top - 46,
-      [
-        '..ggg...........',
-        '.ggkg...........',
-        'yyggg...........',
-        '..ggg........gg.',
-        '...ggg....ggggg.',
-        '...gggggggggggg.',
-        '...ggggddddggg..',
-        '....gggggdggg...',
-        '.....ggggggg....',
-        '........g.......',
-      ],
-      { g: '#f2c14a', y: '#ff9d3c', k: INK, d: '#c08c22' },
-    ),
-  );
+  const vx = Math.round(w * 0.545);
+  if (wide) {
+    p.rect(vx, top - 36, 1, 34, INK);
+    p.rect(vx + 1, top - 36, 1, 34, '#8a7a5a');
+    p.rect(vx - 8, top - 19, 18, 1, INK);
+    p.art(vx - 13, top - 21, ['w.w', 'w.w', 'www', 'w.w'], { w: '#4a3a30' });
+    p.art(vx + 12, top - 21, ['eee', 'ee.', 'e..', 'eee'], { e: '#4a3a30' });
+    p.part(t =>
+      t.art(
+        vx - 9,
+        top - 46,
+        [
+          '..ggg...........',
+          '.ggkg...........',
+          'yyggg...........',
+          '..ggg........gg.',
+          '...ggg....ggggg.',
+          '...gggggggggggg.',
+          '...ggggddddggg..',
+          '....gggggdggg...',
+          '.....ggggggg....',
+          '........g.......',
+        ],
+        { g: '#f2c14a', y: '#ff9d3c', k: INK, d: '#c08c22' },
+      ),
+    );
+  }
   /* gutter, and a pipe down the side */
   p.block(0, top + high - 7, w, 6, '#8d9aa0');
   p.rect(1, top + high - 5, w - 2, 1, '#5f6c74');
   tower(p, f.at(8).x + OVER, top + high + f.at(8).y, f.slab);
+  hut(p, f.at(9).x + OVER, top + high + f.at(9).y, f.slab);
   p.h = top + high;
   p.data = p.data.slice(0, p.w * p.h * 4);
-  return Object.assign(p, { smoke: { x: Math.round(w * (wide ? 0.8 : 0.76)) + 6, y: top - 46 } });
+  return Object.assign(p, { smoke: wide ? { x: Math.round(w * 0.68) + 6, y: top - 46 } : { x: f.at(9).x + OVER + ROOM.w - 33, y: 2 } });
 }
 
 /* ---- the wall of the ground floor ---- */
@@ -338,7 +423,7 @@ export function street(w, h) {
 }
 
 /* ---- the shops: 90 by 118, six of them in a row, each with something of its own in the window ---- */
-export const SHOP = { w: 90, h: 118 };
+export const SHOP = { w: 80, h: 118 };
 const GOODS = {
   dsh(p, x, y) {
     /* a tank, and a cuddly whale nobody bought yet */
@@ -481,6 +566,57 @@ const GOODS = {
       for (let i = 0; i < 3; i++) t.rect(x + 43 + i * 2, y + 14 + i, 2, 8, ['#e8b468', '#d99a50', '#f0c078'][i]);
     });
   },
+  comfyui(p, x, y) {
+    /* a noodle bar: what is in the bowl is plugged in at both ends */
+    p.glow(x + 24, y + 16, 34, 30, '#ffc9ec', 0.4);
+    const wire = (l, c) => {
+      for (const i of [-1, 1])
+        p.line(
+          l.map(([a, b]) => [a + i, b]),
+          INK,
+        );
+      p.line(l, c);
+    };
+    p.block(x + 2, y + 4, 15, 11, '#4a4458');
+    p.rect(x + 3, y + 5, 13, 2, '#8fabf0');
+    p.rect(x + 5, y + 9, 7, 1, '#8a8498');
+    p.rect(x + 5, y + 11, 5, 1, '#8a8498');
+    p.block(x + 35, y + 7, 14, 10, '#4a4458');
+    p.rect(x + 36, y + 8, 12, 2, '#c993e8');
+    p.rect(x + 40, y + 12, 6, 1, '#8a8498');
+    const bend = (x0, y0, x1, y1) =>
+      Array.from({ length: 9 }, (_, i) => {
+        const k = i / 8;
+        return [x + x0 + (x1 - x0) * k, y + y0 + (y1 - y0) * k * k];
+      });
+    wire(bend(17, 9, 23, 22), '#ffd45e');
+    wire(bend(17, 12, 19, 22), '#ff8fc0');
+    wire(bend(34, 12, 29, 22), '#6fd0ff');
+    p.part(t => {
+      for (const [a, b, c] of [
+        [16, 21, '#ffd45e'],
+        [21, 20, '#ff8fc0'],
+        [26, 20, '#ffd45e'],
+        [31, 21, '#6fd0ff'],
+      ])
+        t.ell(x + a, y + b, 4, 2.4, c);
+    });
+    p.part(t => {
+      for (let j = 0; j < 11; j++) {
+        const half = Math.round(15 - j * j * 0.075);
+        t.rect(x + 24 - half, y + 23 + j, half * 2, 1, j < 2 ? '#fff6e2' : j === 5 || j === 6 ? '#5b7fd6' : '#e8dcc4');
+      }
+    });
+    for (const [a, b] of [
+      [22, 15],
+      [23, 12],
+      [22, 9],
+      [27, 13],
+      [28, 10],
+    ])
+      p.put(x + a, y + b, '#fff3f8');
+    p.part(t => (t.rect(x + 43, y + 21, 1, 13, '#c0563a'), t.rect(x + 46, y + 20, 1, 14, '#c0563a')));
+  },
   chatgpt(p, x, y) {
     /* small clouds in jars */
     p.glow(x + 24, y + 16, 34, 30, '#b8c8ff', 0.4);
@@ -538,6 +674,42 @@ const GOODS = {
     ])
       p.put(x + a, y + b, '#ffffff');
   },
+  mac(p, x, y) {
+    /* a greengrocer, with one laptop among the apples */
+    p.glow(x + 24, y + 16, 34, 30, '#f0dcff', 0.4);
+    p.wood(x + 2, y + 15, 46, 3, '#7a5a8a');
+    for (const [i, c] of ['#e0485a', '#7cc05c', '#f0c04a', '#e0485a', '#7cc05c'].entries()) {
+      const a = x + 7 + i * 9;
+      p.part(t => {
+        t.ell(a - 1.2, y + 11.5, 2.8, 3.4, c);
+        t.ell(a + 1.2, y + 11.5, 2.8, 3.4, c);
+        t.rect(a, y + 6, 1, 3, '#6a4428');
+        t.rect(a + 1, y + 6, 2, 1, '#5fae5c');
+      });
+      p.rect(a - 2, y + 10, 1, 2, '#ffffff90');
+    }
+    /* the laptop, with a row of small things along the bottom */
+    p.block(x + 2, y + 19, 25, 13, '#c4c8d2');
+    for (let j = 0; j < 10; j++) p.rect(x + 4, y + 20 + j, 21, 1, mix('#6a5ad0', '#f0a0c0', j / 10));
+    p.rect(x + 4, y + 20, 21, 1, '#f4f6fa');
+    p.rect(x + 8, y + 27, 13, 3, '#ffffffa0');
+    for (let i = 0; i < 4; i++) p.rect(x + 9 + i * 3, y + 28, 2, 1, ['#3a8af0', '#5ac06a', '#f0a040', '#e85a6a'][i]);
+    p.part(t => (t.rect(x, y + 32, 29, 2, '#dfe2ea'), t.rect(x + 11, y + 32, 7, 1, '#a4a8b4')));
+    /* a crate with more of them */
+    p.part(t => {
+      for (const [a, b, c] of [
+        [34, 24, '#e0485a'],
+        [40, 23, '#7cc05c'],
+        [46, 24, '#e0485a'],
+        [37, 21, '#f0c04a'],
+        [43, 21, '#e0485a'],
+      ])
+        t.ell(x + a, y + b, 3, 3, c);
+    });
+    p.block(x + 30, y + 25, 20, 9, '#b07c48');
+    p.rect(x + 31, y + 28, 18, 1, '#7a5230');
+    p.rect(x + 31, y + 31, 18, 1, '#7a5230');
+  },
   linux(p, x, y) {
     /* a penguin that came with the shop, and tools to take everything apart with */
     p.glow(x + 24, y + 16, 34, 30, '#ffe9a0', 0.4);
@@ -579,56 +751,56 @@ export function shop(id, colour) {
     [a, b, c] = tones(colour),
     low = SHOP.h - 8;
   /* the front, in wood */
-  p.block(1, 4, 88, low - 4, colour);
+  p.block(1, 4, 78, low - 4, colour);
   /* the board for the name, words are put on it by the page */
-  p.block(0, 2, 90, 5, mix(colour, '#fff0cf', 0.15));
-  p.block(3, 8, 84, 24, mix(colour, INK, 0.62));
-  p.rect(5, 10, 80, 1, mix(colour, '#ffe6b0', 0.5));
-  p.rect(5, 29, 80, 1, mix(colour, '#ffe6b0', 0.5));
+  p.block(0, 2, 80, 5, mix(colour, '#fff0cf', 0.15));
+  p.block(3, 8, 74, 24, mix(colour, INK, 0.62));
+  p.rect(5, 10, 70, 1, mix(colour, '#ffe6b0', 0.5));
+  p.rect(5, 29, 70, 1, mix(colour, '#ffe6b0', 0.5));
   p.rect(5, 10, 1, 20, mix(colour, '#ffe6b0', 0.5));
-  p.rect(84, 10, 1, 20, mix(colour, '#ffe6b0', 0.5));
+  p.rect(74, 10, 1, 20, mix(colour, '#ffe6b0', 0.5));
   /* the window */
-  p.block(4, 46, 56, 44, a);
-  p.rect(6, 48, 52, 38, mix(colour, '#1c1428', 0.72));
+  p.block(3, 46, 56, 44, a);
+  p.rect(5, 48, 52, 38, mix(colour, '#1c1428', 0.72));
   for (let j = 0; j < 38; j += 1)
-    p.rect(6, 48 + j, 52, 1, mix(mix(colour, '#ffe0a0', 0.35), '#2a1c30', Math.min(1, 0.35 + j / 70)));
-  GOODS[id](p, 6, 51);
-  p.rect(6, 85, 52, 1, INK);
+    p.rect(5, 48 + j, 52, 1, mix(mix(colour, '#ffe0a0', 0.35), '#2a1c30', Math.min(1, 0.35 + j / 70)));
+  GOODS[id](p, 5, 51);
+  p.rect(5, 85, 52, 1, INK);
   for (let i = 0; i < 9; i++)
     (p.put(18 - i, 48 + i * 2, '#ffffff70'),
       p.put(18 - i, 49 + i * 2, '#ffffff70'),
       p.put(23 - i, 48 + i * 2, '#ffffff40'),
       p.put(23 - i, 49 + i * 2, '#ffffff40'));
-  p.rect(31, 48, 1, 38, a);
-  p.block(2, 88, 60, 4, mix(colour, '#fff0cf', 0.2));
+  p.rect(30, 48, 1, 38, a);
+  p.block(1, 88, 59, 4, mix(colour, '#fff0cf', 0.2));
   for (const x of [7, 34]) (p.rect(x, 96, 23, 10, a), p.rect(x + 1, 97, 22, 9, mix(b, a, 0.35)), p.rect(x, 106, 24, 1, c));
   /* the door */
-  p.block(63, 44, 25, low - 44, mix(colour, INK, 0.3));
-  p.block(66, 48, 19, 27, a);
-  for (let j = 0; j < 23; j++) p.rect(68, 50 + j, 15, 1, mix('#ffe9a8', '#e8a050', j / 26));
-  p.rect(75, 50, 1, 23, a);
-  p.rect(68, 61, 15, 1, a);
-  p.part(t => (t.rect(70, 55, 11, 6, '#fff6dc'), t.put(75, 53, '#8a5236')), '#5a3a2c');
-  p.rect(72, 57, 7, 1, '#c0563a');
-  p.rect(72, 59, 5, 1, '#8a7a6a');
-  p.rect(68, 80, 15, 22, mix(colour, INK, 0.42));
-  p.rect(68, 102, 15, 1, c);
-  p.block(84, 77, 2, 4, '#ffd45e');
+  p.block(61, 44, 17, low - 44, mix(colour, INK, 0.3));
+  p.block(63, 48, 13, 27, a);
+  for (let j = 0; j < 23; j++) p.rect(64, 50 + j, 11, 1, mix('#ffe9a8', '#e8a050', j / 26));
+  p.rect(69, 50, 1, 23, a);
+  p.rect(64, 61, 11, 1, a);
+  p.part(t => (t.rect(65, 55, 9, 6, '#fff6dc'), t.put(69, 53, '#8a5236')), '#5a3a2c');
+  p.rect(67, 57, 5, 1, '#c0563a');
+  p.rect(67, 59, 4, 1, '#8a7a6a');
+  p.rect(64, 80, 11, 22, mix(colour, INK, 0.42));
+  p.rect(64, 102, 11, 1, c);
+  p.block(74, 77, 2, 4, '#ffd45e');
   /* the awning, over both */
   p.part(t => {
     for (let y = 0; y < 14; y++)
-      for (let x = 2 - y * 0.15; x < 88 + y * 0.15; x++) {
+      for (let x = 2 - y * 0.15; x < 78 + y * 0.15; x++) {
         const k = Math.floor(x / 10) % 2,
           col = k ? '#fbf0da' : mix(colour, '#ffffff', 0.12),
           hang = y > 9 && Math.abs((x % 10) - 4.5) > 5.6 - (y - 9) * 1.05;
         if (!hang) t.put(x, 33 + y, y < 2 ? mix(col, '#ffffff', 0.4) : y > 8 ? mix(col, INK, 0.2) : col);
       }
   });
-  for (let y = 47; y < 51; y++) for (let x = 4; x < 87; x++) if (y < 49 || (x + y) % 2) p.put(x, y, '#17131c60');
+  for (let y = 47; y < 51; y++) for (let x = 4; x < 77; x++) if (y < 49 || (x + y) % 2) p.put(x, y, '#17131c60');
   /* two steps, and a lamp */
-  p.block(60, low - 2, 30, 4, '#b8aca4');
-  p.block(56, low + 3, 34, 4, '#a4978f');
-  p.block(1, low, 57, 3, '#9c8f88');
+  p.block(58, low - 2, 22, 4, '#b8aca4');
+  p.block(54, low + 3, 26, 4, '#a4978f');
+  p.block(1, low, 55, 3, '#9c8f88');
   return p;
 }
 

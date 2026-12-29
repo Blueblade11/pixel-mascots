@@ -3,22 +3,27 @@
 import { Scene } from '../../player/scene.js';
 import { selfie, snap, spotFor } from '../../player/snap.js';
 import { going, goings, shotsOf } from './moments.js';
+import { seenBest } from './pick.js';
 import { BIRD, Reporter } from './reporter.js';
 
 export const REST = 10 * 60e3, // ms between two pictures nobody asked for, twice as long after each one you didn't answer
   TIRED = 3, // times it gets longer
   OFTEN = { egg: 0.35, group: 0.3 }, // how often somebody takes one of what you have seen before
   SELFIE = 0.15, // and how often they take one of themselves after they did something together
-  MORE = 5000, // ms after the button was pressed that may still be the best of it
+  MORE = 60000, // ms after the button was pressed that still belong to it: a film goes on to the end
   LOOKS = [2000, 3600], // ms until somebody has noticed
-  STAYS = 40000, // ms the bird waits at most until an easter egg is over
+  STAYS = 60000, // ms the bird waits at most until an easter egg is over
   HEARS = 12000, // and until nobody is told anything anymore
   LATE = 60000, // ms a picture that is owed waits for the bird; then it goes into the book without a question
   LANDS = 6000; // ms until whoever found something in the air is down again and plays what belongs to it
 
 const TAKES = ['photo', 'selfie'], // they take one themselves
+  STORY = 'tornmap', // and a part of the story goes into the book by itself, nobody comes or asks
   /* what all of them do together, or what there is only now and then: the first time counts as it does for an easter egg */
-  BIG = 'party heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal'.split(' ');
+  BIG =
+    'party birthday heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal standoff bathhouse pile tilt vee heist wall shimmer street tempest fountains taller headcount'.split(
+      ' ',
+    );
 
 /* who could walk up with a camera: nobody who is in it, asleep, busy or somewhere else */
 export const free = (w, on) =>
@@ -36,6 +41,14 @@ export const free = (w, on) =>
     );
   });
 
+/* those that say themselves what their picture is, see shot() in player/scene.js: nobody presses the button before that */
+export const SHOTS =
+  'race snow wake chase fish ice lullaby tower campfire fountain bath ride hat tongue revenge hide goal copy band listen carol story photo yawn share sit huff block unplug soak shock behind shove peck bird spell setfree morning hatjet housecall squatter court dragon'.split(
+    ' ',
+  );
+const waits = on => on?.kind === 'group' && SHOTS.includes(on.id);
+const missedIt = on => waits(on) && !on.run.shown;
+
 const keyOf = on => (on.kind === 'egg' ? `${on.by}:${on.id}` : `all:${on.id}`);
 /* everybody who is in it now */
 const castOf = (w, on) => w.pets.filter(p => p === on.run.pet || p.part === on.run);
@@ -43,6 +56,7 @@ const castOf = (w, on) => w.pets.filter(p => p === on.run.pet || p.part === on.r
 export class Photographer {
   /* world(): the one there is now   list(): the last seconds   on(): may they?   hush(): but without anybody coming or asking
      known(id, egg): was that seen before   pictured(on): is there a picture of it in the book
+     part(on, shots, n): part n of the story has been told
      taken({ by, shots, on, first, quiet }): there is a picture; gives what it became, or nothing when there was nothing to see */
   constructor({
     world,
@@ -51,6 +65,7 @@ export class Photographer {
     hush = () => false,
     known,
     pictured = () => true,
+    part = () => {},
     taken,
     asking = () => false,
     missed = () => 0,
@@ -58,7 +73,7 @@ export class Photographer {
     clock = () => performance.now(),
     top = () => 0,
   }) {
-    Object.assign(this, { world, list, on, hush, known, pictured, taken, asking, missed, dice, clock, top });
+    Object.assign(this, { world, list, on, hush, known, pictured, part, taken, asking, missed, dice, clock, top });
     this.last = -Infinity;
     this.runs = new Map(); // what goes on, and what is to become of it
     this.owed = []; // seen for the first time, and nobody has taken it
@@ -72,6 +87,12 @@ export class Photographer {
   }
   start() {
     this.timer ||= setInterval(() => this.step(), 250);
+  }
+  stop() {
+    this.timer = clearInterval(this.timer);
+    this.runs.clear();
+    this.owed = [];
+    this.hits = [];
   }
   /* What was found just now. Against a wall or up in the sky that is written down before there is anything to see of it. Several at
      once are no finds: a backup was brought back */
@@ -98,7 +119,7 @@ export class Photographer {
           : without && BIG.includes(on.id),
       /* found before there were pictures, or when nobody could take one: the next time it is taken */
       often = without ? 1 : OFTEN[on.kind],
-      goes = !TAKES.includes(on.id) && (first || (!hush && this.rested && this.dice() < often));
+      goes = !TAKES.includes(on.id) && on.id !== STORY && (first || (!hush && this.rested && this.dice() < often));
     return {
       ...on,
       on,
@@ -122,7 +143,10 @@ export class Photographer {
     const all = goings(w);
     for (const on of all) if (!this.runs.has(on.run)) this.runs.set(on.run, this.plan(on, now, hush));
     for (const [run, r] of this.runs) {
+      /* whoever stood there with the camera was called away before the button was pressed: somebody else comes */
+      const lost = r.who && !r.pressed && !(r.who.scene?.open && r.who.scene.unseen);
       if (all.some(o => o.run === run)) {
+        if (lost) Object.assign(r, { who: null, taken: false, at: now });
         if (!r.at || now <= r.at || hush) continue;
         r.at = 0;
         if (this.send(w, r.on, r)) continue;
@@ -132,7 +156,13 @@ export class Photographer {
         continue;
       }
       this.runs.delete(run);
-      if (r.first) this.owed.push({ ...r, r, over: now, shots: shotsOf(this.list(), run) });
+      r.shots = shotsOf(this.list(), run); // whoever is still on the way there may take longer than they are kept
+      if (r.id === STORY) {
+        if (run.told && r.shots.length) this.part(r.on, r.shots, run.part);
+        continue;
+      }
+      /* no goal, no picture: the next time */
+      if ((r.first || lost) && !missedIt(r.on)) this.owed.push({ ...r, r, over: now, shots: r.shots });
       if (hush) continue;
       /* they have just taken one of all of them, with the camera on its legs */
       if (r.id === 'photo') {
@@ -180,17 +210,18 @@ export class Photographer {
   flown(w) {
     return !!w.packs?.some(q => q.id === 'bruno');
   }
-  /* What the picture shows is only settled when they are done, or after a few seconds: the best of it may come right after the
-     button was pressed */
+  /* What the picture shows is only settled when they are done: the best of it may come right after the button was pressed, and what
+     moves is there from its beginning to its end */
   async show(by, on, { not, last, shots: had, who, r = {}, quiet } = {}) {
     const at = this.clock();
     if (!quiet) this.last = at;
     r.shows = this.waits = true;
     while (!last && !had && on?.run.open && this.clock() - at < MORE) await new Promise(r => setTimeout(r, 200));
     this.waits = false;
-    const shots = (had || (on ? shotsOf(this.list(), on.run) : this.list())).map(m =>
-      m.on?.with?.includes(not) ? { ...m, on: { ...m.on, with: m.on.with.filter(q => q !== not) } } : m,
-    );
+    const now = on ? shotsOf(this.list(), on.run) : this.list(),
+      shots = (had || (r.shots?.length > now.length ? r.shots : now)).map(m =>
+        m.on?.with?.includes(not) ? { ...m, on: { ...m.on, with: m.on.with.filter(q => q !== not) } } : m,
+      );
     const key = on && !TAKES.includes(on.id) && keyOf(on),
       first = !!key && !this.shot.has(key) && (r.first || this.news.has(key));
     /* asked about at once: before the picture is there, somebody might take another one */
@@ -201,8 +232,13 @@ export class Photographer {
   }
   /* whoever asks stands there until you have said something */
   async stay(p) {
-    p.loop(p.pick('quiet'));
+    p.loop(p.pack.states.idle[0]); // also while you type: lying low would look as if that were all
     while (this.waits || this.asking()) await p.wait(250);
+  }
+  /* is there anything to take yet? The button is pressed when there is, and at the latest when it is over */
+  ready(on) {
+    if (!on.run.open) return true;
+    return on.kind === 'egg' ? seenBest(this.list(), on) : !waits(on) || !!on.run.shown;
   }
   /* somebody nearby comes with a camera */
   send(w, on, r = {}) {
@@ -220,7 +256,11 @@ export class Photographer {
     p.go(async () => {
       const s = (p.scene = new Scene(p));
       s.unseen = true;
-      await s._(snap(s, at, () => this.show(p.id, on, { not: p.id, r })));
+      const press = () => {
+        r.pressed = true;
+        if (!missedIt(on)) this.show(p.id, on, { not: p.id, r });
+      };
+      await s._(snap(s, at, press, { scene: on.run, ready: () => this.ready(on) }));
       s.close();
       await this.stay(p);
     }, 'play');
@@ -241,15 +281,24 @@ export class Photographer {
       from = this.clock();
     let shots = had || [];
     const watch = () => {
+      if (missedIt(on)) return !on.run.open;
       const l = shotsOf(this.list(), on.run);
       if (l.length >= shots.length) shots = l;
       return !on.run.open || this.clock() - from > STAYS;
     };
     try {
-      await bird.come(p, castOf(w, on));
+      /* it looks at whoever it is about, wherever they run */
+      const look = () => {
+        const l = (on.run.open ? on.run.key?.who || castOf(w, on) : [p]).filter(q => !this.out(w, q));
+        return l.length ? l.reduce((x, q) => x + q.x, 0) / l.length : null;
+      };
+      await bird.come(p, castOf(w, on), look);
       if (had) await bird.click();
       else if (on.run.open) {
-        await bird.click();
+        await bird.click(
+          () => this.ready(on),
+          () => !missedIt(on),
+        );
         await bird.over(0, watch);
       }
       if (shots.length && this.on()) {
@@ -261,7 +310,7 @@ export class Photographer {
         let quiet = began;
         await bird.over(0, () => {
           const t = this.clock();
-          if (p.bubble) quiet = t;
+          if (p.bubble && !p.bubble.cloud) quiet = t; // a wish stays for minutes
           return t - quiet > 600 || t - began > HEARS;
         });
         this.show(BIRD, on, { shots, who: () => bird, r });

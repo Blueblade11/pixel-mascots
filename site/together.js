@@ -1,8 +1,8 @@
 /* The page where all of them are at once: the scenes they play with each other, on a button each. */
 import { createMascots, css, packs, paint, putOn } from '../dist/pixel-mascots.mjs';
-import { portrait } from './wardrobe.js?v=133';
-import { tabs } from './tabs.js?v=133';
-import { sameLevel, sounds } from './sounds.js?v=133';
+import { portrait } from './wardrobe.js?v=135';
+import { tabs } from './tabs.js?v=135';
+import { sameLevel, sounds } from './sounds.js?v=135';
 
 const $ = id => document.getElementById(id),
   stage = $('stage'),
@@ -80,6 +80,21 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Sing a lullaby', 'lullaby'],
         ['Pass on a yawn', 'yawn'],
         ['Let the fish go', 'setfree'],
+        ['Say sorry', 'sorry'],
+        ['Rub out the line', 'rub'],
+        ['Secret handshake', 'shake'],
+        ["Finish each other's sentences", 'finish'],
+        ['Keep half for a friend', 'keep'],
+        ['Welcome a friend back', 'door'],
+        ['Stand up for a friend', 'standup'],
+        ['Heat up the sauna', 'sauna'],
+        ['Have a quiet hour', 'siesta'],
+        ['Send the water round', 'cycle'],
+        ['Fix the house', 'repairs'],
+        ['Stay at the hotel', 'hotel'],
+        ['Turn with the wind', 'weathercock'],
+        ['Thank the staff', 'staff'],
+        ['Try out the best bed', 'bed'],
         ['Bring something', () => here().forEach((p, i) => setTimeout(() => p.fetch(), i * 400))],
       ],
     ],
@@ -117,7 +132,10 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Slap with a glove', 'glove'],
         ['Share fairly with Gus', 'halves'],
         ['Return what Gus took', 'returns'],
-        ['Be a lap for Lump', 'lapcat'],
+        ['Follow the llama', 'lead'],
+        ['Mistake somebody', 'mistaken'],
+        ['Spit at somebody', 'stray'],
+        ['Play blind man’s buff', 'buff'],
         ['Pull the plug', 'unplug'],
         ['Rain on somebody', 'soak'],
         ['Give a small shock', 'shock'],
@@ -127,6 +145,9 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Let the yarn loose', 'yarn', true],
         ['Flood the place', 'flood', true],
         ['Settle who was first', 'rival', true],
+        ['Draw a line', 'line'],
+        ['Pass a message on', 'tellhim'],
+        ['Wall somebody off', 'fence'],
       ],
     ],
   ];
@@ -160,10 +181,38 @@ const LEADS = {
   soak: 'nimbo',
   shock: 'nimbo',
   housecall: 'nook',
-  lapcat: 'lump',
   glove: 'dunk',
   halves: 'dunk',
   returns: 'dunk',
+  lead: 'mop',
+  mistaken: 'mop',
+  stray: 'mop',
+  buff: 'mop',
+  sorry: 'gus',
+  standup: 'gus',
+  sauna: 'cobble',
+  siesta: 'bruno',
+  cycle: 'moby',
+  repairs: 'brick',
+  hotel: 'mop',
+  weathercock: 'rollo',
+  staff: 'dunk',
+  bed: 'lump',
+  fence: 'brick',
+};
+/* and with whom it happens, when only one will do */
+const WITH = {
+  rival: 'nimbo',
+  unplug: 'nimbo',
+  sauna: 'moby',
+  siesta: 'gus',
+  cycle: 'nimbo',
+  repairs: 'nook',
+  hotel: 'nook',
+  weathercock: 'nook',
+  staff: 'lump',
+  bed: 'mop',
+  fence: 'nimbo',
 };
 async function start(id, secret) {
   const lead = LEADS[id],
@@ -171,8 +220,8 @@ async function start(id, secret) {
   if (lead && !l.includes(lead)) mascots.set({ pets: ids.filter(x => l.includes(x) || x === lead) });
   for (let i = 0; lead && i < 20 && !(mascots.pet(lead) && !mascots.pet(lead).gone && !mascots.pet(lead).busy); i++)
     await new Promise(ok => setTimeout(ok, 250));
-  if (['rival', 'unplug'].includes(id) && !mascots.settings.pets.includes('nimbo'))
-    mascots.set({ pets: ids.filter(x => mascots.settings.pets.includes(x) || x === 'nimbo') });
+  if (WITH[id] && !mascots.settings.pets.includes(WITH[id]))
+    mascots.set({ pets: ids.filter(x => mascots.settings.pets.includes(x) || x === WITH[id]) });
   if (secret) mascots.pet(lead)?.secret(id);
   else world.together.play(id, ['party', 'heroes', 'race', 'snow'].includes(id) ? one(here().filter(p => !p.held)) : null, true);
 }
@@ -224,7 +273,8 @@ const WHO = {
     nimbo: ['nimbo.html', 'Our take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
     nook: ['nook.html', 'Our take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
     dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
-    lump: ['lump.html', 'A cat who has never walked a step. Three mice do the carrying.'],
+    mop: ['mop.html', 'Our take on Llama and Ollama: a llama with wool in his eyes, who knows everybody.'],
+    lump: ['lump.html', 'A cat who has never walked a step. Three mice do the carrying, and most of the thinking.'],
   },
   TIES = [
     ['Gus chases people', 'Rollo turns invisible, Salty stomps, and Bruno does not move at all.', 'chase'],
@@ -268,7 +318,10 @@ const WHO = {
     ['Dunk throws down his glove', 'He challenges Gus to a duel, with all the rules. Gus eats the glove.', 'glove'],
     ['Dunk shares fairly', 'Half for him, half for Gus. Gus has never heard of halves.', 'halves'],
     ['Dunk brings it back', 'What Gus took yesterday is at your door today, with a bow.', 'returns'],
-    ['Lump needs a lap', 'Somebody has a warm back, and Lump is set down on it. Nobody dares to move until the nap is over.', 'lapcat'],
+    ['Mop knows the way', 'He goes first and everybody follows him. Then there is a wall.', 'lead'],
+    ['Mop meets an old friend', 'He greets them warmly, by the name of somebody else.', 'mistaken'],
+    ['Mop has had enough', 'He spits, and he never misses. It is only never the one he meant.', 'stray'],
+    ['Everybody hides from Mop', 'Blind man’s buff. He didn’t need the blindfold.', 'buff'],
     ['The boulder is loose', 'They run, jump over it, or get knocked flat.', 'boulder', true],
   ];
 const movers = [];
@@ -283,7 +336,7 @@ $('faces').append(
   make(
     'a',
     { href: 'make.html' },
-    make('img', { src: 'site/morel.svg?v=133', alt: '' }),
+    make('img', { src: 'site/morel.svg?v=135', alt: '' }),
     make('h3', { textContent: 'Yours' }),
     make('p', { textContent: 'Draw a few pictures, and it lives here with the others.' }),
   ),

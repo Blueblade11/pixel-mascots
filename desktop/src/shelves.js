@@ -1,4 +1,5 @@
 /* How the moments are spread over the pages of the book: which days there are, and which card goes into which pocket */
+import { monthsOf } from './issue.js';
 import { share } from './pictures/share.js';
 
 const POCKETS = 6;
@@ -6,15 +7,16 @@ const widthOf = m => m.box[2] - m.box[0];
 export const wideAsPhoto = m => widthOf(m) > 94;
 const wideAsCard = m => widthOf(m) > 112;
 
-/* every two pages of the days, from the first day to the last: { day, moments } */
-export function daysOf({ moments, days }, dayKey) {
+/* Every two pages of the days, from the first day to the last: { day, moments }. After the last day of a month that is over comes its
+   newspaper: { day: '2026-12', paper: true, fresh, moments: [] } */
+export function daysOf({ moments, days }, dayKey, now = 0) {
   const all = new Map();
-  for (const k of Object.keys(days)) all.set(k, []);
+  for (const [k, v] of Object.entries(days)) if (v.note || v.minutes || v.lines?.length) all.set(k, []);
   for (const m of moments) {
     const k = dayKey(m.at);
     all.set(k, [...(all.get(k) || []), m]);
   }
-  return [...all]
+  const out = [...all]
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .flatMap(([day, l]) =>
       share(
@@ -22,6 +24,13 @@ export function daysOf({ moments, days }, dayKey) {
         wideAsPhoto,
       ).map(m => ({ day, moments: m })),
     );
+  const papers = monthsOf(moments, dayKey, now);
+  papers.forEach((day, n) => {
+    const at = out.findLastIndex(x => x.day.slice(0, 7) <= day),
+      fresh = n === papers.length - 1 && !days[`${day}-01`]?.read; // an old one isn't news
+    out.splice(at + 1, 0, { day, paper: true, fresh, moments: [] });
+  });
+  return out;
 }
 /* A wide card needs two pockets beside each other. Where only one is left in a row, the next small one goes there first, so there is
    no gap as long as there are small ones */
@@ -57,4 +66,27 @@ export function cardsOf(moments, id, eggs) {
   for (let i = 0; i < Math.max(own.length, rest.length); i++)
     out.push({ eggs: own[i] || none, rest: rest[i] || none, got, more: others.length });
   return out;
+}
+/* Where something lies that you haven't seen yet. A card lies with everybody who is on it, but only whoever it is of leads there: the
+   others only have it as well (guest).
+   days: every two pages, where a picture is new (diary) or waits for your answer   kept: the moments   crew: [who, its easter eggs]
+   story: { sides: on which page each part that has been told lies, seen: how many of them you have looked at }
+   Gives back { tab, who, i, side, id }: which two pages, and which of both */
+export function newsOf({ days, kept, crew, story }) {
+  const l = (story?.sides || []).flatMap((side, n) =>
+    n < story.seen ? [] : [{ tab: 'stories', i: 0, side, id: `story ${n + 1}` }],
+  );
+  days.forEach(({ moments, day, fresh }, i) => {
+    if (fresh) l.push({ tab: 'days', i, side: 0, id: day, paper: day });
+    moments.forEach((m, n) => (m.diary || m.waits) && l.push({ tab: 'days', i, side: n ? 1 : 0, id: m.id }));
+  });
+  for (const [who, eggs] of crew) {
+    if (!kept.some(m => m.fresh && m.who.includes(who))) continue;
+    cardsOf(kept, who, eggs).forEach((page, i) =>
+      [page.eggs.map(s => s?.m), page.rest].forEach((cards, side) => {
+        for (const m of cards) if (m?.fresh) l.push({ tab: 'cards', who, i, side, id: m.id, guest: m.by !== who });
+      }),
+    );
+  }
+  return l;
 }

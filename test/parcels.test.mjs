@@ -42,7 +42,7 @@ test('nobody holds the string over the head while pulling: there the hats are', 
     for (let f = 0; f < p.total(id); f++) {
       const [x, y] = wayOf(p, id, f, 'end', p.turn === 'dir' ? 1 : p.faces);
       assert.ok(Math.abs(x) > p.body.w * 0.3, `${p.id} holds it ${x} away`);
-      assert.ok(y < p.body.h * (p.id === 'gus' ? 1 : 0.6), `${p.id} holds it ${y} high`); // a goose has it in its beak
+      assert.ok(y < p.body.h * (p.id === 'gus' || p.id === 'dunk' ? 1 : 0.6), `${p.id} holds it ${y} high`); // a goose and a duck have it in their bills
     }
   }
 });
@@ -492,7 +492,8 @@ test('everybody tidies the cloth away when the snail has left', async t => {
     g.click();
     await g.until(() => g.post.state === 'cloth', 35000);
     const { bundle } = g.post;
-    await g.until(() => bundle.look.folds === 3, 20000);
+    /* now and then he is off on something of his own, past the edge and back, and nobody else is there to do it */
+    await g.until(() => bundle.look.folds === 3, 45000);
     await g.until(() => !g.post.all.length, 3000);
     assert.ok(!bundle.el.parentElement, id);
     g.stage.stop();

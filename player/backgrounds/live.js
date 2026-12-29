@@ -4,8 +4,10 @@ import { BAY, THRONE, candles } from './throne.js';
 import { HIGH, INK, L, R, T, WIDE, across, along, hash, mix, mod, within } from './brushes.js';
 import { lavafall } from './cave.js';
 import { brink, floors, lantern, steam, waterfall } from './places.js';
+import { CHIMNEY, FLAGS, flags } from './pasture.js';
 import { POLE, bird } from './sill.js';
 import { bricks, drum, jib } from './site.js';
+import { FANS } from './rooms.js';
 import { aurora } from './trips.js';
 
 export const SPEED = 6;
@@ -353,6 +355,27 @@ export const live = {
       }
     });
   },
+  pasture(p, f) {
+    smoke(p, f, CHIMNEY[0], CHIMNEY[1] - 1, '#f0ece8', 24);
+    /* small flags in the wind, one after the other */
+    flags.forEach(([x, y], i) => {
+      const k = Math.sin(f / 2.4 - i * 0.9),
+        c = FLAGS[i % 5];
+      for (let j = 0; j < 4; j++)
+        p.rect(x - 1 + Math.round((j / 3) * k * 1.4), y + 1 + j, 3 - (j > 2), 1, j ? c : mix(c, '#ffffff', 0.35));
+    });
+    /* a large bird goes round up there and hardly moves its wings */
+    const a = f / 26,
+      x = 92 + Math.cos(a) * 46,
+      y = 20 + Math.sin(a) * 7 + T * 0.4,
+      beat = mod(f, 60) < 6 ? (mod(f, 2) ? 1 : -1) : 0;
+    p.rect(x - 1, y, 3, 1, '#2c2a3c');
+    for (const s of [-1, 1])
+      for (let i = 1; i < 6; i++) p.put(x + s * i, y - (i > 3 ? 1 : 0) - (i > 1 ? beat : 0), i > 4 ? '#6a6880' : '#2c2a3c');
+    p.put(x - Math.sign(Math.sin(a)) * 2, y, '#f4f0e8');
+    /* and a butterfly nobody sees */
+    fly(p, f, 98 + Math.sin(f / 17) * 26, 76 + Math.sin(f / 7) * 6, '#f4b04a', '#e0704a');
+  },
   street(p, f, below) {
     within(p, below, night, () => twinkle(p, f, 18, 40, '#ffffff', 31));
     smoke(p, f, 24, 32 - floors(0), '#a8a4d0', 18);
@@ -653,6 +676,27 @@ const inside = {
     if (mod(f, 40) < 3) {
       p.rect(149, 63, 1, 2, '#ffffff');
       p.rect(148, 65, 1, 2, '#ffffff');
+    }
+  },
+  mop(p, f) {
+    /* the fans of the computer and its lights */
+    const spin = mod(f, 4);
+    for (const [cx, cy] of FANS)
+      for (let k = 0; k < 4; k++) {
+        const a = ((k + spin / 4) * Math.PI) / 2;
+        p.put(cx + Math.round(Math.cos(a) * 2), cy + Math.round(Math.sin(a) * 2), '#8fe8ff');
+        p.put(cx + Math.round(Math.cos(a)), cy + Math.round(Math.sin(a)), '#4a9ab8');
+      }
+    for (let i = 0; i < 3; i++) if (hash(i + Math.floor(f / 3) * 5) > 0.4) p.rect(116 + i * 2, 79, 1, 1, '#ffd45e');
+    if (mod(f, 6) < 3) p.rect(90, 55, 2, 1, '#fff0d0');
+    /* warm air over it, for the socks */
+    for (const [x, k] of [
+      [116, 0],
+      [121, 5],
+      [126, 2],
+    ]) {
+      const u = mod(f + k * 2, 14);
+      if (u < 9) p.rect(x + (mod(f + k, 6) < 3 ? 0 : 1), 48 - u, 1, 2, '#ffffff70');
     }
   },
   lump(p, f) {

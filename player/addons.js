@@ -7,12 +7,15 @@
      say(text, opts)     one of them says something; opts: { who, onClick }
    Everything in the description is written down in docs/other-plugins.md. Something wrong in it throws, and says where.
 
+   dress(clothes) does the same for clothes people made (clothes.js). They have no switch of their own, and `from.made` says so.
+
    Things are called `plugin:thing` from then on, so two plugins never get in each other's way, and carry
    `from: { id, name, icon, colour }` for the badge. People can leave a plugin out (the setting `without`): then nothing of it is there, and react() does nothing. */
 import { album } from './animator.js';
 import { types } from './format.js';
 import { fitted } from './guests.js';
 import { MOVES, MOVE_FPS, MOVE_FRAMES, mover } from './moves.js';
+import { brings } from './clothes.js';
 import { open } from './open.js';
 import { PICS, mirrored } from './pictures.js';
 import { kitchen, serve } from './kitchen.js';
@@ -218,7 +221,7 @@ function lend(pack) {
 class Addon {
   constructor(d, store) {
     Object.assign(this, { d, id: d.id, name: d.name, store, on: false, undo: new Map(), last: -1e9, packs: [] });
-    this.from = { id: d.id, name: d.name };
+    this.from = { id: d.id, name: d.name, ...(d.made && { made: d.made }) };
     this.pics = Object.assign(Object.create(null), PICS, d.pictures);
     this.moves = new Set((d.animations || []).map(a => a.id));
     this.clothes = new Set((d.outfits || []).map(a => a.id));
@@ -257,17 +260,19 @@ class Addon {
     };
     if (this.d.icon) this.from.icon = pic(this.d.icon, 'icon', LARGEST.icon);
     if (this.d.colour) this.from.colour = this.d.colour;
-    this.wear = (this.d.outfits || []).map((o, i) => {
-      const at = `outfits[${i}]`;
-      if (o.on === 'full') {
-        if (!o.head && !o.neck && !o.tones) bad(c, at, 'is a whole costume, and needs `head`, `neck` or `tones`');
-        return { ...o, head: o.head && sat(o.head, 'head', `${at}.head`), neck: o.neck && sat(o.neck, 'neck', `${at}.neck`) };
-      }
-      if (!o.picture) return bad(c, `${at}.picture`, 'is missing');
-      const fits = {};
-      for (const [who, v] of Object.entries(o.fits || {})) fits[who] = sat(v, o.on, `${at}.fits.${who}`, o.pin);
-      return { ...o, fits, [o.on]: sat(o.picture, o.on, `${at}.picture`, o.pin) };
-    });
+    if (this.d.made) this.wear = this.d.outfits.map(o => ({ ...o, fits: {} }));
+    else
+      this.wear = (this.d.outfits || []).map((o, i) => {
+        const at = `outfits[${i}]`;
+        if (o.on === 'full') {
+          if (!o.head && !o.neck && !o.tones) bad(c, at, 'is a whole costume, and needs `head`, `neck` or `tones`');
+          return { ...o, head: o.head && sat(o.head, 'head', `${at}.head`), neck: o.neck && sat(o.neck, 'neck', `${at}.neck`) };
+        }
+        if (!o.picture) return bad(c, `${at}.picture`, 'is missing');
+        const fits = {};
+        for (const [who, v] of Object.entries(o.fits || {})) fits[who] = sat(v, o.on, `${at}.fits.${who}`, o.pin);
+        return { ...o, fits, [o.on]: sat(o.picture, o.on, `${at}.picture`, o.pin) };
+      });
     this.eats = (this.d.snacks || []).map((x, i) => ({ ...x, pic: pic(x.picture, `snacks[${i}].picture`, LARGEST.snack) }));
     this.films = (this.d.animations || []).map((a, i) => ({
       ...a,
@@ -323,10 +328,11 @@ class Addon {
         put(l[on], name);
       },
       sew = (on, name, x) => {
+        if (typeof x === 'function') x = { ...x(pack), bare: true }; // made for each head, see clothes.js
         /* the drawing goes after its name: nobody asks for it any more by then */
         out.push(() => pack.tailor[on](name, null));
         const own = fitted(name, pack.id) || x,
-          cut = own === x ? sewn(pack.custom ? x.pic : peeled(x.pic), x.pin, flip) : sewn(own, own.pin);
+          cut = own === x ? sewn(pack.custom || x.bare ? x.pic : peeled(x.pic), x.pin, flip) : sewn(own, own.pin);
         if (own.front) cut.front = sewn(own.front, own.front.pin);
         pack.tailor[on](name, cut);
         slot(on, name);
@@ -488,57 +494,62 @@ export function createAddons({ store, places, rules }) {
       const c = { problems: [] },
         d = DESCRIPTION.check(raw, '', c);
       fail(c);
-      if (d.id === 'roof' || all.some(x => x.id === d.id)) throw new Error(`pixelMascots: "${d.id}" is taken already`);
-      const x = new Addon(d, store);
-      x.check(c);
-      fail(c);
-      all.push(x);
-      store.retune();
-      const react = (what, opts = {}) => {
-        const o = checked(REACT, opts);
-        let l = what;
-        if (isText(what)) {
-          l = x.acts.find(a => a.id === what)?.steps;
-          if (!l) throw new Error(`pixelMascots: there is no trick "${what}"`);
-        } else if (what) {
-          const p = { problems: [] };
-          l = x.known(steps.check(what, 'steps', p) || [], p, 'steps');
-          fail(p);
-        }
-        const free = who(x, o);
-        if (!free) return false;
-        const { w } = free,
-          p = l && one(free.l.filter(q => q.pack.tailor && w.free(q, true))),
-          words = w.settings.bubbles && o.text,
-          click = o.onClick || false;
-        /* nobody has a hand free: whoever is there says it at least */
-        if (!p && !words) return false;
-        x.last = now();
-        if (p) {
-          const play = x.play(p.pack, l);
-          w.scene(
-            stage => {
-              if (words) p.say(words, o.onClick || null, 5000);
-              return play(stage);
-            },
-            { lead: p, busy: true },
-          );
-        } else w.news(one(free.l), words, '', '', click);
-        return true;
-      };
-      return {
-        react,
-        say: (words, opts = {}) => react(null, { ...opts, text: words }),
-        remove: () => {
-          if (!all.includes(x)) return;
-          const was = x.on;
-          x.on = false;
-          drop(all, x);
-          if (was) stop(x);
-          store.retune();
-        },
-      };
+      return add(d, c);
     },
+    /* clothes somebody made, which clothes.js has looked at: { remove } */
+    dress: clothes => add(brings(clothes), { problems: [] }),
+  };
+  const add = (d, c) => {
+    if (d.id === 'roof' || all.some(x => x.id === d.id)) throw new Error(`pixelMascots: "${d.id}" is taken already`);
+    const x = new Addon(d, store);
+    x.check(c);
+    fail(c);
+    all.push(x);
+    store.retune();
+    const react = (what, opts = {}) => {
+      const o = checked(REACT, opts);
+      let l = what;
+      if (isText(what)) {
+        l = x.acts.find(a => a.id === what)?.steps;
+        if (!l) throw new Error(`pixelMascots: there is no trick "${what}"`);
+      } else if (what) {
+        const p = { problems: [] };
+        l = x.known(steps.check(what, 'steps', p) || [], p, 'steps');
+        fail(p);
+      }
+      const free = who(x, o);
+      if (!free) return false;
+      const { w } = free,
+        p = l && one(free.l.filter(q => q.pack.tailor && w.free(q, true))),
+        words = w.settings.bubbles && o.text,
+        click = o.onClick || false;
+      /* nobody has a hand free: whoever is there says it at least */
+      if (!p && !words) return false;
+      x.last = now();
+      if (p) {
+        const play = x.play(p.pack, l);
+        w.scene(
+          stage => {
+            if (words) p.say(words, o.onClick || null, 5000);
+            return play(stage);
+          },
+          { lead: p, busy: true },
+        );
+      } else w.news(one(free.l), words, '', '', click);
+      return true;
+    };
+    return {
+      react,
+      say: (words, opts = {}) => react(null, { ...opts, text: words }),
+      remove: () => {
+        if (!all.includes(x)) return;
+        const was = x.on;
+        x.on = false;
+        drop(all, x);
+        if (was) stop(x);
+        store.retune();
+      },
+    };
   };
   return api;
 }

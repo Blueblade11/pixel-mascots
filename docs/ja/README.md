@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="10体のマスコットが一列に並んでいます。Rollo がクッキーを取りにワイヤーで降りてきて、Brick がワイヤーを切り、Gus が疑われてクッキーを食べます。大きな岩がほとんどのみんなの上を転がり、最後に集合写真を撮ります。"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="11体のマスコットが一列に並んでいます。Rollo がクッキーを取りにワイヤーで降りてきて、Brick がワイヤーを切り、Gus が疑われてクッキーを食べます。大きな岩がほとんどのみんなの上を転がり、最後に集合写真を撮ります。"></a>
 
 # ピクセルマスコット
 
@@ -12,11 +12,13 @@
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-**[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**、**[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**、**[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**、**[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**、**[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**、**[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**、**[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**、**[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**、**[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)**、**[Lump](https://dumiflex.github.io/pixel-mascots/lump.html)** を実際に見るか、**[全員をまとめて](https://dumiflex.github.io/pixel-mascots/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
+**[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**、**[Dunk](https://mascots.dumiflex.dev/dunk.html)**、**[Mop](https://mascots.dumiflex.dev/mop.html)**、**[Lump](https://mascots.dumiflex.dev/lump.html)** を実際に見るか、**[全員をまとめて](https://mascots.dumiflex.dev/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
 
 ## どこで暮らすか
 
@@ -27,7 +29,9 @@
 | <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | 好きな服を着せた1体がウィンドウの上に浮かび、チャットに反応します                         | 使えます（ウェブサイトで作成） | [ガイド](guides/chatgpt.md)          |
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | メッセージ入力欄の上。デスクトップアプリとターミナルで                                    | 公開中（npm）                  | [ガイド](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | メッセージ入力欄の上。どのターミナルでも、チャットを見守ります                            | 公開中（npm）                  | [ガイド](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | ノードの上とキャンバスの端。動いているノードへ行きます                                    | 利用可能、Manager で           | [ガイド](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | タスクバーとウィンドウの縁の上。どのプログラムでも                                        | テスト版（ダウンロード）       | [ガイド](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Dock の上とその横、そしてウィンドウの縁の上                                               | テスト版（ダウンロード）       | [ガイド](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | 画面の下と、デスクトップが許すならウィンドウの縁の上                                      | テスト版（ダウンロード）       | [ガイド](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="DeepSeek Harness のメッセージ入力欄の上の Moby。質問を送ると飛び乗り、回答が書かれている間は潮を吹き、終わると歌います"></p>
@@ -106,6 +110,14 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 アニメーションは 152 種類あり、どれも [`mascots/dunk/gifs/`](../../mascots/dunk/gifs) に GIF があります。
 
+## Mop
+
+自宅でモデルを動かす人のためのラマ。毛が目にかかっているので、ここにあるものを一度も見たことがありません。本人は見たつもりです。
+
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="パンフルートを吹く"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="知り合いにあいさつする"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="前髪の下に空飛ぶじゅうたん"></p>
+
+アニメーションは 148 種類あり、どれも [`mascots/mop/gifs/`](../../mascots/mop/gifs) に GIF があります。
+
 ## Lump
 
 一歩も歩いたことのないネコです。3匹のネズミがクッションごと Lump を運び、手柄は Lump のものになります。
@@ -118,7 +130,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="スターターファイルのキノコ、Morel の上で跳ねる Gus"></p>
 
-アニメーションを2つ以上描き、できることを書けば、みんなといっしょに暮らします。**[自分で作る](https://dumiflex.github.io/pixel-mascots/make.html)**。プログラミングは不要です。スターターは [`starter/`](../../starter) に、[すべての項目](../../starter/FORMAT.md) の説明もあります。Codex のペットや Aseprite のシートも使えます。
+アニメーションを2つ以上描き、できることを書けば、みんなといっしょに暮らします。**[自分で作る](https://mascots.dumiflex.dev/make.html)**。プログラミングは不要です。スターターは [`starter/`](../../starter) に、[すべての項目](../../starter/FORMAT.md) の説明もあります。Codex のペットや Aseprite のシートも使えます。**[掲示板](https://mascots.dumiflex.dev/board.html)** でみんなに見せたり、ほかの人が作ったマスコットを連れて帰ったりできます。すでにいるマスコットの [服を描く](https://mascots.dumiflex.dev/dress.html) こともできます。帽子、首に巻くもの、新しい色。それぞれにぴったりのサイズになります。
 
 ## 絵文字
 
@@ -126,7 +138,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 ステッカーもあります。128 x 128 ピクセルで、1体につき22枚。各ページから1枚ずつ、または zip でまとめて入手できます。
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="杖を持ち、だれも通さない Salty"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="石の頭になった Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="驚く Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="虹色で笑う Rollo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="考える Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="頭にゆずをのせた Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="ナイフを持つ Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="ガーと鳴く Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="泣く Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="炎に囲まれ、マグカップを持つ Moby"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="はさみをカチカチさせる Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="れんがの壁の前の Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="雨を降らせる Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="画面がクラッシュした Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="ブラインドを下ろした Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="スーツケースを持って走る Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="ごきげんようと言う Dunk"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="小さな悪魔の Dunk"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="食パンのような Lump"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="3匹のネズミに運ばれる、王冠をかぶった Lump"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="杖を持ち、だれも通さない Salty"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="石の頭になった Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="驚く Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="虹色で笑う Rollo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="考える Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="頭にゆずをのせた Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="ナイフを持つ Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="ガーと鳴く Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="泣く Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="炎に囲まれ、マグカップを持つ Moby"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="はさみをカチカチさせる Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="れんがの壁の前の Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="雨を降らせる Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="画面がクラッシュした Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="ブラインドを下ろした Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="スーツケースを持って走る Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="ごきげんようと言う Dunk"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="小さな悪魔の Dunk"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="壁を見つけた Mop"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="つばを吐く Mop"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="食パンのような Lump"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="3匹のネズミに運ばれる、王冠をかぶった Lump"></p>
 
 ## ページで使う
 
@@ -161,7 +173,9 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 | [`claude/`](../../claude)     | Claude のプラグイン。デスクトップアプリの Code タブ用                                                                                             |
 | [`opencode/`](../../opencode) | OpenCode のプラグイン。デスクトップアプリとターミナル用                                                                                           |
 | [`pi/`](../../pi)             | Pi の拡張機能。ターミナル用                                                                                                                       |
+| [`comfyui/`](../../comfyui)   | ComfyUI の拡張機能。キャンバスとアプリモード用                                                                                                    |
 | [`desktop/`](../../desktop)   | Windows デスクトップ用のアプリ                                                                                                                    |
+| [`relay/`](../../relay)       | 友だち同士のマスコットが行き来するための小さなサーバー                                                                                            |
 | [`docs/`](..)                 | 暮らす場所ごとの [ガイド](guides/README.md)、[マスコットの基準](../MASCOTS.md)（英語）、リリースのしくみ                                          |
 | [`starter/`](../../starter)   | 自分のマスコットを始めるための、画像でできたマスコットと、形式のすべての項目                                                                      |
 | [`dist/`](../../dist)         | プレーヤーと全マスコットを1つにしたファイル。`npm run build` で作成                                                                               |

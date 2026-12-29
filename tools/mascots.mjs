@@ -6,7 +6,7 @@ const root = new URL('..', import.meta.url),
   at = p => new URL(p, root),
   read = p => readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n'),
   file = p => fileURLToPath(at(p)).replaceAll('\\', '/');
-const FIRST = ['cobble', 'rollo', 'bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook'],
+const FIRST = ['cobble', 'rollo', 'bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'mop'],
   rank = id => FIRST.indexOf(id) + 1 || 99;
 export const ids = readdirSync(at('mascots/'), { withFileTypes: true })
   .filter(d => d.isDirectory() && existsSync(at(`mascots/${d.name}/pack.js`)))
@@ -22,9 +22,10 @@ const mascot = id =>
     .join('\n');
 const packs = `import { achievementsFor } from ${JSON.stringify(file('player/book.js'))};
 import { badge } from ${JSON.stringify(file('player/icons.js'))};
+import { staged } from ${JSON.stringify(file('player/staged.js'))};
 const PIXEL_MASCOTS = {}, HOME = { PIXEL_MASCOTS };
 ${ids.map(id => `(function (globalThis, module) {\n${mascot(id)}\n})(HOME);`).join('\n')}
-export const packs = ${JSON.stringify(ids)}.map(id => { const p = PIXEL_MASCOTS[id]; p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(id, a, got); return p; });`;
+export const packs = ${JSON.stringify(ids)}.map(id => { const p = PIXEL_MASCOTS[id]; p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(id, a, got); return staged(p); });`;
 export const plugins = [
   {
     name: 'mascots',

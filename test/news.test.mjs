@@ -22,6 +22,7 @@ function stage(t, ids = ['brick', 'nimbo', 'rollo']) {
     surface: () => ({}),
     free: p => p.status !== 'waiting' && !p.asking && !p.held,
   };
+  Object.defineProperty(w, 'family', { get: () => w.pets });
   w.pets = ids.map((id, i) => {
     const p = {
       id,
@@ -201,6 +202,7 @@ test('what the app words differently is only what it means to', () => {
     'snacksHelp',
     'soundHelp',
     'throughHelp',
+    'updatesHelp',
   ]);
   for (const k of both) assert.equal(slots(WORDS[k]), slots(PLUGIN[k]), k);
   const all = { ...PLUGIN, ...WORDS };

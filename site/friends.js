@@ -1,5 +1,5 @@
 /* What each mascot's page says and does. The page itself is friend.js and works the same for all of them. */
-import { setup as knock } from './columns.js?v=133';
+import { setup as knock } from './columns.js?v=135';
 
 export const FRIENDS = {
   cobble: {
@@ -108,6 +108,17 @@ export const FRIENDS = {
       'All finished. I took the liberty of tidying up behind me.',
       'There you are. If it breaks again, it was my cousin.',
       'I beg your pardon, that took a while. There was a queue, and I let everybody go first.',
+    ],
+  },
+  mop: {
+    hello: 'Hello! Lovely to see you. You are over there, are you not?',
+    helpers: 'Asking the small ones what it looks like',
+    answers: [
+      'Done. I had a good look at it, and it looks brown and woolly.',
+      'It is fixed. I walked into it three times, so I know it well.',
+      'All finished. I did it here at home, nobody else has seen it. Nor have I.',
+      'Found it! It was right in front of me. Everything is.',
+      'That is that. Whoever you are: you are welcome, Carl.',
     ],
   },
   lump: {

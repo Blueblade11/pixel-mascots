@@ -1,4 +1,5 @@
 /* What the panel shows, as plain data. The app and the terminal draw it. */
+import { boardMenu } from '../../plugin/src/board.js';
 import { achievementsOf, medalDay, secretsOf } from '../../player/book.js';
 import {
   CHOICES,
@@ -42,6 +43,21 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'court',
     'kings',
     'dragon',
+    'sorry',
+    'rub',
+    'shake',
+    'finish',
+    'keep',
+    'door',
+    'standup',
+    'sauna',
+    'siesta',
+    'cycle',
+    'repairs',
+    'hotel',
+    'weathercock',
+    'staff',
+    'bed',
   ];
 
 const goods = (s, pack, own, kind, more) =>
@@ -141,6 +157,7 @@ export function menuOf(s, pet) {
         'shake',
         'snacks',
         'hunger',
+        'wishes',
         'season',
         'unlocked',
         'sound',
@@ -152,6 +169,7 @@ export function menuOf(s, pet) {
         'helpers',
         'places',
         'updates',
+        'photos',
       ].map(k => [k, settings[k]]),
     ),
     choices: CHOICES,
@@ -179,6 +197,7 @@ export function menuOf(s, pet) {
               s.world.together.nameOf(k) ? 'yours' : GAMES.includes(k) ? 'games' : COSY.includes(k) ? 'cosy' : 'pranks',
             ])
         : [],
+    board: boardMenu(s),
     pets: settings.pets.map(id => {
       const pack = s.pack(id),
         own = s.save.pets[id],
@@ -192,7 +211,7 @@ export function menuOf(s, pet) {
         plain: pack.wear[0].id,
         level: levelOf(own.xp),
         part: Math.round(progress(own.xp) * 100) / 100,
-        mood: `${settings.hunger ? `${t(hungry(own, settings) ? 'peckish' : 'content')} ` : ''}${t('stats', { fed: own.n.feed || 0, played: own.n.play || 0, days: own.days || 1 })}`,
+        mood: `${settings.hunger ? `${t(hungry(own, settings) ? 'peckish' : 'content')} ` : ''}${t('stats', { fed: own.n.feed || 0, played: own.n.play || 0, days: own.days || 1 })}${own.since ? ` ${t('since', { day: medalDay(own.since) })}` : ''}`,
         racks: Object.fromEntries(['head', 'neck', 'hand', 'full'].map(k => [k, pack.slotNames?.[k] || t(`wear_${k}`)])),
         foods: goods(s, pack, own, 'foods', f => ({
           left: own.snacks[f.id] || 0,

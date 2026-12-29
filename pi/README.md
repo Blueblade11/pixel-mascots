@@ -1,6 +1,6 @@
 # Pixel mascots for Pi
 
-Ten small mascots that live on the message box of [Pi](https://pi.dev). They show what Pi is doing: thinking, writing, using a tool, making room in its memory, waiting for you, done or failed. In between they wander about, bring you things, eat, grow, play together and have secrets to find.
+Eleven small mascots that live on the message box of [Pi](https://pi.dev). They show what Pi is doing: thinking, writing, using a tool, making room in its memory, waiting for you, done or failed. In between they wander about, bring you things, eat, grow, play together and have secrets to find.
 
 <p><img src="https://raw.githubusercontent.com/DumiFlex/pixel-mascots/main/docs/guides/images/pi.gif" width="800" alt="Pi in a terminal: Rollo changes colour while a question is thought over and Gus lays out things in front of Bruno, then Rollo hammers and Gus sorts folders. When the answer is there, Rollo holds up a tick and Gus gets a medal"></p>
 
@@ -15,8 +15,10 @@ Then start Pi, or type `/reload`. It needs Pi 1.12 or newer and a terminal with 
 ## Use
 
 - The first time, a window asks who moves in. The others follow for coins, which levels and the snail post bring.
-- `/mascots` opens the panel: snacks, tricks, outfits, what they found, settings. The three dots beside a mascot do the same. The arrows or Tab go from button to button, Enter presses, 1 to 5 change the page, Escape closes it.
+- Each of them has a birthday, counted from the day it moved in: a cupcake after a month, and every year a cake, a song and a hat nobody can buy.
+- `/mascots` opens the panel: snacks, tricks, outfits, what they found, their album, settings. The three dots beside a mascot do the same. The arrows or Tab go from button to button, Enter presses, 1 to 6 change the page, Escape closes it.
 - `/feed` gives everybody a snack.
+- They keep an album, a page in the panel: now and then one of them takes a picture of something special, and a red number says how many are new. **Save** and **Save film** put one into your `Downloads` folder, and **Keep this moment** under **Care** takes one of the last ten seconds. The pictures are in `pixel-mascots/book` in Pi's own folder.
 - Click them, stroke them, pick them up and put them down somewhere else. They walk on the message box, Rollo can hang from the top, and Gus flies up to your messages. **Settings › Places** turns places off.
 - Are they in the way? **Settings › Sound** has a quiet mode: sit still, only peek or hide.
 
@@ -24,7 +26,7 @@ Then start Pi, or type `/reload`. It needs Pi 1.12 or newer and a terminal with 
 
 - Only what is painted covers the text. What is behind them can still be selected and scrolled, and they are not in what you copy.
 - They step aside while one of Pi's own menus is open.
-- In a terminal with Kitty's graphics (Kitty, Ghostty) or Sixel (Windows Terminal 1.22 or newer, foot, WezTerm and others) they are real pictures, and the text shows right up to their outline. They ask the terminal by themselves; there is nothing to set.
+- In a terminal with Kitty's graphics (Kitty, Ghostty, Rex) or Sixel (Windows Terminal 1.22 or newer, foot, WezTerm and others) they are real pictures, and the text shows right up to their outline. They ask the terminal by themselves; there is nothing to set.
 - Anywhere else, and inside tmux, they are drawn with block characters, so any terminal with 24-bit colour will do. **Settings › App** has finer ones for a font that knows them (Cascadia Code does since 2404.23), and blocks for a terminal whose pictures go wrong.
 - Pi passes the mouse on in full screen, which is how it starts. With `"tuiMode": "regular"` they are there too, but only listen to `/mascots` and `/feed`.
 - There is no sound.

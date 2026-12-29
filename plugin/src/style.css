@@ -74,10 +74,11 @@
   flex-direction: column;
 }
 .pxm-card {
+  container: pxm-card / inline-size;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  max-width: 520px;
+  max-width: 1240px; /* as much as the page has, and no more than still reads well in two columns */
 }
 .pxm-inside {
   container: pxm / size;
@@ -301,6 +302,7 @@
 }
 .pxm-hud {
   position: absolute;
+  z-index: 1; /* a church tower is no reason not to reach a button */
   inset: 10px 10px auto 12px;
   display: flex;
   align-items: flex-start;
@@ -1297,6 +1299,18 @@ label.pxm-field {
   border-radius: 4px;
   overflow: hidden;
 }
+.pxm-tried {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px 6px;
+}
+.pxm-tried > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
 .pxm-problems {
   margin: 0;
   padding-left: 18px;
@@ -1375,9 +1389,144 @@ label.pxm-field {
     font-size: 17px;
   }
 }
+/* A page of its own with room for it: the settings stand in two columns, so an answer stays near its words. Who is here goes
+   over both, and as many as fit stand in one row. */
+@container pxm-card (min-width: 780px) {
+  .pxm-set {
+    display: block;
+    columns: 2;
+    column-gap: 56px;
+    /* the line above the first of each column is the one of the tabs already */
+    clip-path: inset(1px -8px -8px);
+  }
+  .pxm-set > * {
+    break-inside: avoid;
+  }
+  .pxm-set > .pxm-field:first-child {
+    border-top: 1px solid transparent;
+  }
+  .pxm-set > :has(> .pxm-arrivals) {
+    column-span: all;
+  }
+  .pxm-kinds.pxm-top {
+    column-gap: 22px;
+  }
+}
+@container pxm-card (min-width: 560px) {
+  .pxm-arrivals .pxm-grid {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .pxm-ui .pxm-switch,
   .pxm-ui .pxm-switch::after {
     transition: none;
   }
+}
+
+/* the pinboard: one picture, and a button on each photo with the name under it */
+.pxm-board {
+  position: relative;
+  margin: 10px auto 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #7a5230;
+}
+.pxm-board > canvas {
+  display: block;
+}
+.pxm-board > button {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 4px 5px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #241c30;
+  font: 17px/1 var(--pxm-pixel);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+.pxm-ui .pxm-board > button[type]:hover:not(:disabled):not(.pxm-key) {
+  background: #ffd45e33;
+}
+.pxm-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+div.pxm-notes > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  white-space: normal;
+}
+.pxm-paper {
+  padding: 9px 12px 10px;
+  border-left: 5px solid #7fd46a;
+  background: #fff3c4;
+  color: #241c30;
+}
+.pxm-paper.pxm-best {
+  border-color: #ffc83d;
+}
+.pxm-paper.pxm-rivals {
+  border-color: #f0506a;
+}
+.pxm-paper > * {
+  display: block;
+}
+.pxm-paper > b {
+  font: 19px/1.1 var(--pxm-pixel);
+}
+.pxm-paper > em {
+  margin: 1px 0 5px;
+  font-style: normal;
+  font-weight: 600;
+}
+.pxm-paper > small {
+  color: #4b4258;
+  font-size: 12px;
+}
+.pxm-paper > small + small {
+  margin-top: 3px;
+}
+/* ---- the book of moments, see book.js: what asks, what looks out from behind the panel, and the book itself ---- */
+.pxm-over-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pxm-over-book {
+  display: grid;
+  place-items: center;
+}
+.pxm-over-book > * {
+  pointer-events: auto;
+}
+/* over the edge of the panel, and never over its buttons */
+.pxm-over-peek .pxm-peek {
+  right: 56px;
+}
+.pxm-ui button.pxm-book-key {
+  position: relative;
+}
+.pxm-ui .pxm-book-key .pxm-fresh {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  margin: 0;
+}
+.pxm-ui .pxm-fresh {
+  margin-left: 8px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #e2574c;
+  color: #fff;
+  font: 700 12px/1.2 var(--pxm-font);
 }

@@ -13,6 +13,7 @@ const look = (id, name, rarity, more) => ({ id, name, rarity, ...more });
 Object.assign(own, {
   about: 'A cat who has never walked a step, and the three mice who see to that', feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 8, back: 30, w: 42, h: 35, over: 14, reach: 34 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => (SOLO[id] ? SOLO[id](f, o) : kit.frame(id, f, o)), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
+  wish: { act: 'cheese', pic: 'cheese-10' }, // what only Lump wishes for: that somebody pays the staff
   gaze: { speed: 2.8, patience: 12 }, // how Lump looks at the pointer, see player/gaze.js: slowly, and it isn't worth much time
   peeks: .3, // how far they stay behind the edge of the page when a mouse looks round the corner, in body widths
   states: {
@@ -33,7 +34,7 @@ Object.assign(own, {
   ],
   /* for player/kings.js: his crown, and the mice without him. at: where each of them is, from the middle of the picture */
   crown: () => kit.crop(l => kit.crown(l, 38, 40)),
-  crew: (at, { f, runs, dir, arms, low }, look) => kit.picture(52, 18, l => at.forEach(({ x, i }) => kit.crew(l, x, 0, runs ? { ...kit.legs(f + i * 2, 6, 1.8, 2), side: -dir } : { arms: arms ? 'up' : 0, sq: low ? 1.5 : 0, happy: 0, up: arms && !low && (f + i * 5) % 14 < 5 }, look))),
+  crew: (at, { f, runs, dir, arms, low, shut, gx }, look) => kit.picture(52, 18, l => at.forEach(({ x, i }) => kit.crew(l, x, 0, runs ? { ...kit.legs(f + i * 2, 6, 1.8, 2), side: -dir } : { arms: arms ? 'up' : 0, sq: low ? 1.5 : 0, happy: 0, up: arms && !low && (f + i * 5) % 14 < 5, shut, gx }, look))),
   thing: id => kit.crop(l => kit.ITEMS[id](l, 30, 50)),
   costume: 'hero', // what Lump wears among the heroes
   wear: [
@@ -45,11 +46,14 @@ Object.assign(own, {
     look('sushi', 'Salmon on rice', 'epic'), look('bread', 'Loaf', 'epic'), look('pharaoh', 'As in the old days', 'legendary'), look('hero', 'Weapon Zzz', 'legendary'), look('postie', 'Post, lying down', 'legendary', { reward: 'shared' }), look('king', 'His Majesty', 'legendary'), look('court', 'Lord of the change', 'legendary', { reward: 'tip' }),
   ],
   colours: [{ id: 'cream', name: 'Cream' }, { id: 'ginger', name: 'Ginger', rarity: 'common' }, { id: 'smoke', name: 'Smoke', rarity: 'common' }, { id: 'night', name: 'Night', rarity: 'uncommon' }, { id: 'seal', name: 'Dipped in cocoa', rarity: 'uncommon' }, { id: 'mint', name: 'Mint', rarity: 'rare' }, { id: 'gold', name: 'Gold', rarity: 'epic' }].map(c => ({ swatch: FURS[c.id][0][1], ...c })),
+  spot: { kind: 'box', sits: ['idle', 'stare', 'wash', 'yawn'], leads: ['knead'], unpacks: { in: 'bring-box', out: 'unbox' }, staff: kit.STAFF, name: 'A box, one size too small', moved: ['It fits.', 'Mind the staff.', 'This side up.'] }, // what stays on the page, player/spot.js
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -5], hook: [4, 1] }, // what the paw can carry, how a thing is drawn, and where the grip is from the spot things are drawn at
+  games: { hand: 'stays', glad: 'proud', sad: 'sulk', eats: 'snap', bite: [9, 23, 5] }, // when Lump plays with you, see mascots/README.md
   mouth: [25, 18],
   swim: { id: 'float', deep: 6 },                                                                    // when the page is under water (player/water.js): rowed, of course
   watches: { notice: ['stare'], warn: ['ask', 'Hm.'], ouch: ['blame'], blame: ['blame', '$.'], gotcha: ['sigh', 'Fine.'], laugh: ['well'] }, // what Lump does while others are on stage
   onlooker: { wakes: 1.3, nosy: 0.3, shy: 0.1, own: ['wash', 'yawn', 'swap', 'knead'] }, // while others are on stage: they can come over here if it is important
+  stages: { serenade: { scene: 'backyard', up: [0, 16], down: [180, 198] }, blimp: { scene: 'north', up: [2, 16], down: [158, 174], moves: [34, 70, 132, 160] } }, // the scenes behind his easter eggs, player/staged.js
   crowd: { serenade: 'scared', boss: 'scared', vacuum: 'scared', liquid: 'laugh', cucumber: 'laugh', flap: 'laugh', dejavu: 'laugh', strike: 'dance', piper: 'dance' }, // how the others take the easter eggs
   shake: { out: ['yarn', 'ball', 'bell', 'book', 'box'], after: 'puffed', bits: ({ colour }) => FURS[colour || 'cream'][0].slice(1) }, // held and shaken: everything that ever got lost under that belly
   slots: LOOKS,

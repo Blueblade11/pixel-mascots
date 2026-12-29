@@ -20,8 +20,8 @@ const { data, ps, tell, launch, connect } = begin({
 });
 let app = null,
   page = null;
-/* Linux switches its consoles with Ctrl, Alt and an F key */
-const [AWAY, KEEP] = process.platform === 'linux' ? ['J', 'K'] : ['F11', 'F12'];
+/* Linux switches its consoles with Ctrl, Alt and an F key, and a Mac may keep F11 for itself */
+const [AWAY, KEEP] = process.platform !== 'win32' ? ['J', 'K'] : ['F11', 'F12'];
 /* asked at its door: under Wayland the one that runs isn't the one that was started */
 const gone = () =>
   fetch('http://127.0.0.1:9336/json').then(
@@ -42,12 +42,12 @@ const start = async () => {
     const x = await page.send('Page.captureScreenshot', { format: 'png', clip });
     fs.writeFileSync(path.join(out, `moments-${n}.png`), x.result.data, 'base64');
   },
-  /* presses the button of that name in the book, as soon as it is there */
+  /* presses the button of that name in the book, as soon as it is there. A tab also says what is new behind it: "Cards. A new picture in it" */
   press = async name => {
     const ok = await until(
       () =>
         page.run(name => {
-          const b = [...document.querySelectorAll('.pxm-book button')].find(x => x.ariaLabel === name);
+          const b = [...document.querySelectorAll('.pxm-book button')].find(x => x.ariaLabel?.split('. ')[0] === name);
           b?.click();
           return !!b;
         }, name),
@@ -56,7 +56,8 @@ const start = async () => {
     if (!ok) throw new Error(`no button ${name}`);
     await wait(500);
   },
-  has = name => page.run(name => [...document.querySelectorAll('.pxm-book button')].some(x => x.ariaLabel === name), name),
+  has = name =>
+    page.run(name => [...document.querySelectorAll('.pxm-book button')].some(x => x.ariaLabel?.split('. ')[0] === name), name),
   saved = end => fs.readdirSync(into).filter(f => f.endsWith(end)),
   starts = (f, l) => fs.readFileSync(path.join(into, f)).subarray(0, l.length).equals(Buffer.from(l)),
   list = () => JSON.parse(fs.readFileSync(path.join(data, 'mascots/moments.json'), 'utf8'));
@@ -93,8 +94,17 @@ try {
   await press('Moving');
   await wait(1500);
   await shot('2-postcard');
+  /* what it says about it has a place of its own: nothing else moves */
+  const lies = () =>
+      page.run(() => {
+        const { x, y, width, height } = document.querySelector('.pxm-leaf').getBoundingClientRect();
+        return [x, y, width, height].map(Math.round).join();
+      }),
+    before = await lies();
   await press('Save');
   check('and one that moves', !!(await until(async () => saved('.gif').length === 1, 40000)), saved(''));
+  check('it says so', !!(await until(() => page.run(() => /gif/.test(document.querySelector('.pxm-said')?.textContent)), 10000)));
+  check('and the window stays as it was', (await lies()) === before, [before, await lies()]);
   if (process.argv.includes('--keys')) {
     const says = () => page.run(() => document.querySelector('.pxm-said')?.textContent || ''),
       /* what another program would get, asked from outside the app */
@@ -152,6 +162,28 @@ try {
   await press('Done');
   await press('Close');
   check('and back to the cards', !!(await until(async () => (await has('Cards')) && !(await has('Meadow')), 10000)));
+
+  /* who left a tip. The names are made up here, so nobody has to be asked */
+  await page.run(() =>
+    pixelMascots.thanks.put({
+      donors: [{ name: 'Mira', on: '2026-12-29' }, ...Array.from({ length: 11 }, (_, i) => ({ name: `n${i}` }))],
+    }),
+  );
+  await press('Thanks');
+  check(
+    'the gallery',
+    !!(await until(() => page.run(() => /Mira/.test(document.querySelector('.pxm-book ol')?.textContent)), 10000)),
+  );
+  await shot('5-thanks');
+  /* on a small screen the book shows one page at a time, so it takes one more */
+  const free = () => has('You? Leave a tip, and your picture hangs here.');
+  for (let i = 0; i < 3 && !(await free()); i++) {
+    await press('Turn the page');
+    await until(free, 2000);
+  }
+  check('and the last frame is free', await free());
+  await press('Cards');
+  await until(() => has('The crane kick'), 10000);
 
   /* the backup, and back to it after the book was emptied */
   check('a backup', typeof (await page.run(() => desktop.backup())) === 'string', saved('.mascots'));

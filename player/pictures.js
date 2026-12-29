@@ -140,6 +140,33 @@ export const PLAYED = {
       '..w.............',
     ],
   ),
+  panpipes: pair(
+    'mouth',
+    [
+      'kkkkkkkkkkk',
+      'kOkOkOkOkOk',
+      'kokokokokok',
+      'kRRRRRRRRRk',
+      'kokokokokok',
+      'kokokokokkk',
+      'kokokokkk..',
+      'kokokkk....',
+      'kokkk......',
+      'kkk........',
+    ],
+    [
+      'kkkkkkkkkkk',
+      'kOkOkOkOkOk',
+      'kokokokokok',
+      'kRRRRRRRRRk',
+      'kokokokokok',
+      'kokokokokkk',
+      'kokokokkk..',
+      'kokokkk....',
+      'kokkk......',
+      'kkk........',
+    ],
+  ),
   accordion: pair(
     'hand',
     [

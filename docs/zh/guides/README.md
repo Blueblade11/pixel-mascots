@@ -9,9 +9,11 @@
 - [ChatGPT](chatgpt.md)，桌面应用的浮动宠物
 - [OpenCode](opencode.md)，用于桌面应用和终端的插件
 - [Pi](pi.md)，用于终端的扩展
+- [ComfyUI](comfyui.md)，用于画布和应用模式的扩展
 - [Windows](windows.md)，桌面本身的应用
+- [Mac](mac.md)，桌面本身的应用
 - [Linux](linux.md)，桌面本身的应用
 
 每个地方都有各自的吉祥物。等级、金币和衣服不会互通。
 
-你自己的吉祥物可以用在 DeepSeek Harness 里：[做一只](https://dumiflex.github.io/pixel-mascots/make.html)。
+你自己的吉祥物可以用在 DeepSeek Harness 里：[做一只](https://mascots.dumiflex.dev/make.html)。你也可以给已有的宠物 [画服装](https://mascots.dumiflex.dev/dress.html)：帽子、围在脖子上的东西或新的颜色，每只都会得到合身的尺寸。

@@ -83,6 +83,15 @@ test('what scrolls gets what the rest leaves over, and never scrolls past its en
   assert.equal(all.under(1, 2)[0], l[5]);
 });
 
+test('a box can be made higher later on: in a tall window the panel is', () => {
+  const b = box({ height: 5 });
+  b.arrange(10);
+  assert.equal(b.height, 5);
+  b.height = 12;
+  b.arrange(10);
+  assert.equal(b.height, 12);
+});
+
 test('the colour behind each column is read off a line of text', () => {
   const { grounds, text } = screen.groundOf('\x1b[48;2;1;2;3mab\x1b[1mc\x1b[49m d\x1b[44me\x1b[0m\x1b]8;;x\x07f漢\x1b[7mg');
   assert.equal(text, 'abc def漢g');
@@ -310,11 +319,33 @@ const frame = s => `\x1b[?2026h${s}\x1b[?2026l`;
 
 test('a terminal is asked what it can, and pictures are only for one that says so', async () => {
   const { p, sent } = await terminal('\x1b[?62;4;22c');
-  assert.equal(sent[0], '\x1b[16t\x1b[c');
+  assert.ok(sent[0].endsWith('\x1b[16t\x1b[c'));
   assert.deepEqual(p.cell(), [10, 20]);
   assert.ok(p.ready);
   assert.ok(!(await terminal('\x1b[?62;22c')).p.ready);
   assert.equal(p.hear('a'), false);
+});
+
+test('a terminal nobody knows gets pictures when it says it could show one', async () => {
+  const yes = '\x1b_Gi=7513;OK\x1b\\';
+  const { p, sent, take } = await terminal('\x1b[?62;22;52c'); // Rex, for one
+  assert.ok(sent[0].startsWith('\x1b_Ga=q,') && sent[0].endsWith('\x1b[c'), 'asked first, answered first');
+  assert.ok(!p.ready && !p.told);
+  assert.equal(p.hear(yes), true, 'Pi does not hear of it');
+  assert.ok(p.ready && p.told, 'also when it answers this one last');
+  p.hear('\x1b[?62;22;52c');
+  take();
+  p.put([dot(3, 4, 'a')]);
+  assert.match(take(), /\x1b_Ga=t,/);
+  const no = (await terminal('\x1b_Gi=7513;ENOTSUPPORTED\x1b\\')).p;
+  no.hear('\x1b[?62;22c');
+  assert.ok(!no.ready);
+  const both = await terminal(yes);
+  both.p.hear('\x1b[?62;4c');
+  both.take();
+  both.p.put([dot(3, 4, 'a')]);
+  assert.match(both.take(), /\x1bP0;1/, 'Sixel stays Sixel');
+  assert.ok(!(await terminal('\x1b[?62;22c', { TERM: 'xterm-kitty' })).p.told);
 });
 
 test('Sixel: clear stays clear, and as many colours as a terminal has', () => {
@@ -326,6 +357,18 @@ test('Sixel: clear stays clear, and as many colours as a terminal has', () => {
     30,
   );
   assert.ok(new Set(many.match(/#\d+;2;/g)).size <= 256);
+});
+
+test('a photo with too many colours keeps its own: each is shown as one close to it', () => {
+  /* a soft sky over cream paper: as coarse steps both would turn into other colours */
+  const px = Uint32Array.from({ length: 3000 }, (_, i) =>
+      i < 1000 ? 0xfff5fafe : (0xff000000 | ((90 + (i % 100)) << 16) | ((60 + (i % 37)) << 8) | (120 + (i % 61))) >>> 0,
+    ),
+    [colours, numbers] = pictures.fewer(px),
+    off = (a, b) => Math.max(...[0, 8, 16].map(n => Math.abs(((a >>> n) & 255) - ((b >>> n) & 255))));
+  assert.ok(colours.length <= 256);
+  assert.equal(colours[numbers.get(0xfff5fafe)], 0xfff5fafe, 'the paper is the same');
+  for (const v of new Set(px)) assert.ok(off(v, colours[numbers.get(v)]) <= 12);
 });
 
 test('Sixel: where a picture was, the lines come back as Pi had them', async () => {

@@ -18,6 +18,11 @@ const { ps, tell, launch, connect } = begin({
 let app = null,
   code = 0;
 try {
+  /* somebody is there: after minutes without anybody, Gus would get up for the first move and say "Welcome back!" */
+  await tell('mouse 300 200');
+  await wait(100);
+  await tell('mouse 310 200');
+  await wait(1500);
   app = launch();
   const page = await connect();
   await until(() => page.run(() => !!window.pixelMascots?.store.world), 30000);
@@ -42,7 +47,7 @@ try {
   const now = () =>
       page.run(() => {
         const { store } = pixelMascots,
-          n = store.world.nest,
+          n = store.world.spots.of(store.pet('gus')),
           r = n.near?.getBoundingClientRect();
         if (!r) return { on: false };
         const x = r.left + r.width / 2,
@@ -82,8 +87,19 @@ try {
       await until(async () => (await now()).still, 5000);
       await wait(400);
     };
-  await page.run(() => {
-    const g = pixelMascots.store.pet('gus');
+  /* beside a Mac's Dock there can be too little ground for one: he goes where there is the most */
+  await page.run(async () => {
+    const { store, desk } = pixelMascots,
+      g = store.pet('gus'),
+      wide = s => s.x1 - s.x0,
+      [s] = store.world
+        .surfaces()
+        .filter(s => desk.lineOf(s.el)?.kind === 'floor')
+        .sort((a, b) => wide(b) - wide(a));
+    if (g.key !== s.key) {
+      g.go(() => g.jump(s, (s.x0 + s.x1) / 2));
+      await new Promise(ok => setTimeout(ok, 3500));
+    }
     g.go(() => g.play('nest'), 'act');
   });
   check('Gus sits in his nest', !!(await until(async () => (await now()).sitter === 'gus', 20000)));

@@ -1,6 +1,7 @@
 /* What lies around says what it is when the pointer rests on it: its name, who brought it and what a click does. One tag for
    all of them. It goes by the pointer alone and is one plain bubble, so it also works where a host draws the elements itself. */
 import { clamp } from './rules.js';
+import { Spot } from './spot.js';
 import { el, now } from './util.js';
 
 const WAIT = 550, // this long the pointer has to stay on it
@@ -14,14 +15,15 @@ export class Tag {
   }
   /* what is there to be named; a thing in somebody's mouth or hands is still that thing */
   all() {
-    const { things, toy, nest } = this.world;
+    const { things, toy, spots, wishes } = this.world;
     return [
       ...things.set,
       ...things.coins,
       ...things.kept,
       ...(things.mail ? [things.mail] : []),
       ...(toy ? [toy] : []),
-      ...(nest?.on ? [nest] : []),
+      ...(spots?.all || []),
+      ...(wishes?.on?.el?.cloud ? [wishes.on] : []),
     ];
   }
   /* what the host has no words for is left out */
@@ -31,21 +33,23 @@ export class Tag {
   }
   text(t) {
     const w = this.world;
-    if (t === w.nest) return [w.line(t.def.name), ...t.tips((k, v) => this.word(k, v))].filter(Boolean).join('\n');
+    if (t instanceof Spot) return [w.line(t.def.name), ...t.tips((k, v) => this.word(k, v))].filter(Boolean).join('\n');
     const [name, more] =
-      t === w.toy
-        ? [this.word('ball'), this.word('ballTip')]
-        : w.things.coins.has(t)
-          ? [this.word('coin'), this.word('coinTip')]
-          : t.thing.keeper
-            ? [t.thing.name, t.thing.keeper.tip()]
-            : t === w.things.mail
-              ? [t.thing.name, this.word('parcelTip')]
-              : [t.thing.name, !w.things.meals.has(t) && this.word('thingTip', { name: t.pet.name })];
+      t === w.wishes?.on
+        ? [t.words, this.word('wishTip')]
+        : t === w.toy
+          ? [this.word('ball'), this.word('ballTip')]
+          : w.things.coins.has(t)
+            ? [this.word('coin'), this.word('coinTip')]
+            : t.thing.keeper
+              ? [t.thing.name, t.thing.keeper.tip()]
+              : t === w.things.mail
+                ? [t.thing.name, this.word('parcelTip')]
+                : [t.thing.name, !w.things.meals.has(t) && this.word('thingTip', { name: t.pet.name })];
     return [name, more].filter(Boolean).join('\n');
   }
   box(t) {
-    if (t === this.world.nest) return t.box();
+    if (t instanceof Spot) return t.box();
     const r = t.el.getBoundingClientRect();
     return r.height ? r : t.c.getBoundingClientRect();
   }
@@ -86,7 +90,7 @@ export class Tag {
       q.held === true ||
       q.falls ||
       q.on === false ||
-      !q.el.isConnected ||
+      !q.el?.isConnected ||
       q.el.style.visibility === 'hidden' ||
       !this.under(q)
     )
@@ -99,7 +103,7 @@ export class Tag {
       this.el = el('div', 'pxm-extra pxm-say pxm-tag', w.layer);
       this.el.setAttribute('role', 'tooltip');
       this.el.textContent = text;
-    } else if (q === w.nest) {
+    } else if (q instanceof Spot) {
       /* somebody sat down in it or got up while you read what a click does */
       const text = this.text(q);
       if (text !== this.el.textContent) this.el.textContent = text;

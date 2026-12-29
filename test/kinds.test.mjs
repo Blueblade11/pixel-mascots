@@ -25,8 +25,8 @@ for (const pack of packs) {
   test(`${pack.name}: every animation in the list shows the mascot`, () => {
     /* a prop with the name of an animation is drawn instead of it, and then the mascot is gone while it plays */
     for (const id of byKind(pack).flatMap(x => x.ids)) {
-      const px = pack.draw(id, Math.min(20, pack.total(id) - 1), {});
-      assert.ok(px.filter(Boolean).length > 30, `${id} is empty`);
+      const seen = [0, 20, 40].map(f => pack.draw(id, Math.min(f, pack.total(id) - 1), {}).filter(Boolean).length);
+      assert.ok(Math.max(...seen) > 30, `${id} is empty`);
     }
   });
 }

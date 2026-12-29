@@ -11,7 +11,7 @@ const need = createRequire(import.meta.url),
     return need(file);
   };
 
-for (const name of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'lump'])
+for (const name of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'mop', 'lump'])
   test(`${name} carries whole things, also after getting them out`, () => {
     const used = fresh(name),
       items = Object.keys(used.ITEMS);
@@ -53,4 +53,17 @@ test("Nimbo's rain cloud is above his hat", () => {
   const M = fresh('nimbo'),
     top = outfit => M.draw('sulk', 101, { outfit, steady: true, cycles: 1, shadow: false }).findIndex(Boolean);
   assert.ok(Math.floor(top('tophat') / M.W) < Math.floor(top('plain') / M.W) - 5);
+});
+
+/* Salty's staff lay behind him when he hurried, with only its tip looking out, and his fist closed on nothing */
+test("Salty's staff is in front of him when he hurries and when he picks it up", () => {
+  const M = fresh('cobble'),
+    wood = (id, f, dir) => {
+      const px = M.draw(id, f, { dir, outfit: 'plain' });
+      return new Set(px.flatMap((c, i) => (/^#(7d4b2b|ab7343)$/.test(c) ? [i % M.W] : []))).size;
+    };
+  for (const dir of [1, -1]) {
+    for (let f = 0; f < 8; f++) assert.ok(wood('run', f, dir) >= 20, `run ${f} ${dir}: ${wood('run', f, dir)}`);
+    for (let f = 74; f < 79; f++) assert.ok(wood('relit', f, dir) >= 20, `relit ${f} ${dir}: ${wood('relit', f, dir)}`);
+  }
 });

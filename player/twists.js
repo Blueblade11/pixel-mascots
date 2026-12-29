@@ -173,7 +173,7 @@ export const TWISTS = {
         q = g.pet,
         u = s.u,
         W = Math.max(p.half, q.half) * 3,
-        H = Math.min(s.ground.y, Math.max(p.high, q.high) * 2.6),
+        H = Math.min(s.ground.y - s.screen.y0, Math.max(p.high, q.high) * 2.6),
         y = s.ground.y;
       s.shade(0.4);
       const cone = s.box(
@@ -229,7 +229,7 @@ export const TWISTS = {
         face(p, q);
       }
       const e = Math.sign(q.x - p.x) || 1;
-      if (s.world.together.mood(p, q) > -3 && Math.random() < 0.6) {
+      if (s.world.together.mood(p, q) > -3 && s.luck('room for two') < 0.6) {
         /* there is room for two */
         await s.walk(clamp(q.x - e * near(p, q, 0.9), ...p.range()), 'run');
         on = () => (p.x + q.x) / 2;
@@ -238,10 +238,10 @@ export const TWISTS = {
         s.sound('tada');
         s.burst(light.x, y - H * 0.6, ['#ffd45e', '#ffffff', '#ff9ec4'], 24, 100, 2 * u);
         await s.all([s._(p.act('done')), g.do(x => x.act('done'))]);
-        s.world.together.bond(p, q, 2);
+        s.world.together.bond(q, p, 2);
         return;
       }
-      s.world.together.bond(p, q, -1);
+      s.world.together.bond(q, p, -1);
       await s.walk(clamp(q.x - e * near(p, q, 0.6), ...p.range()), 'run');
       const off = g.do(async x => {
         x.dir = -e;
@@ -601,7 +601,7 @@ export const TWISTS = {
         u = s.u,
         [d, to] = beside(p, q, near(p, q, can(q, 'spout') ? 1.7 : 1.3));
       /* it burns, or he is liquid, until something happens; then the rest of the drawing */
-      const [stay, rest] = p.id === 'cobble' ? [[46, 64], 65] : [[63, 87], 112],
+      const [stay, rest] = p.pack.id === 'cobble' ? [[46, 64], 65] : [[63, 87], 112],
         show = s.play(id, { stay });
       await s.wait(2600);
       if (can(q, 'spout')) {
@@ -631,7 +631,7 @@ export const TWISTS = {
         await s._(g.do(x => x.act('done')));
         p.dir = d;
         await s._(p.act('thanks'));
-        s.world.together.bond(p, q, 2);
+        s.world.together.bond(q, p, 2);
         return;
       }
       /* or there are two who think so */
@@ -646,7 +646,7 @@ export const TWISTS = {
       g.do(x => x.loop(x.pick('quiet')));
       await show;
       await s.all([s._(p.act('tickle')), g.do(x => x.act('tickle'))]);
-      s.world.together.bond(p, q, 2);
+      s.world.together.bond(q, p, 2);
     },
   },
   /* somebody else has one, too */
@@ -759,7 +759,7 @@ export const TWISTS = {
       const x0 = p.x,
         x1 = q.x,
         meet = Math.max(0, Math.abs(mouth(q)[0] - mouth(p)[0]) / 2 - 1.5 * u);
-      const fond = s.world.together.mood(p, q) > -3 && Math.random() < 0.65;
+      const fond = s.world.together.mood(p, q) > -3 && s.luck('fond') < 0.65;
       if (fond) {
         for (let i = 1; i <= 4; i++) {
           s.sound('slurp', { x: mid, pitch: 1 + i * 0.12 });
@@ -784,7 +784,7 @@ export const TWISTS = {
           });
         await s.wait(700);
         await s.all([s._(p.act('tickle')), g.do(x => x.act('tickle'))]);
-        s.world.together.bond(p, q, 3);
+        s.world.together.bond(q, p, 3);
         return;
       }
       /* or one of them is quicker, and the other one comes with it */
@@ -870,7 +870,7 @@ export const TWISTS = {
       p.land(s.ground, p.x);
       face(p, q);
       await s.all([s._(p.act('thanks')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 3);
+      s.world.together.bond(q, p, 3);
     },
   },
   /* it was this big, until somebody ate it */

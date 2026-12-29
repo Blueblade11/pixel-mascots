@@ -20,13 +20,15 @@ const QUIET = [
   'sing',
   ...['over', 'peek'], // over the edge in the quiet hours
   ...['walk', 'carry', 'pace', 'hang-walk'], // no footsteps, see below
-  ...['mic', 'guitar', 'marimba', 'trumpet', 'tuba', 'drums', 'keys', 'squeeze', 'fiddle', 'triangle'].map(i => `${i}-wait`),
+  ...['mic', 'guitar', 'marimba', 'trumpet', 'tuba', 'drums', 'keys', 'squeeze', 'fiddle', 'flute', 'triangle'].map(
+    i => `${i}-wait`,
+  ),
 ];
 
 const tunes = tunesOf(KIT);
 const [gus, nook] = ['gus', 'nook'].map(id => packs.find(p => p.id === id));
 const sane = (name, x) => {
-  const most = name === 'dancepop' || tunes[name] ? 9 : 3; // seconds
+  const most = ['dancepop', 'birthday'].includes(name) || tunes[name] ? 9 : 3; // seconds
   const top = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   assert.ok(x.every(Number.isFinite), `${name} is broken`);
   assert.ok(top > 0.05 && top <= 0.85, `${name} peaks at ${top}`);

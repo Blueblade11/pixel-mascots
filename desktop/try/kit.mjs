@@ -1,11 +1,12 @@
-/* What the try-outs share: windows of their own to move about (windows.ps1, on Linux windows.mjs), the app with an empty memory, and its page */
-import { spawn } from 'node:child_process';
+/* What the try-outs share: windows of their own to move about (windows.ps1, on Linux windows.mjs, on a Mac windows.m), the app with an empty memory, and its page */
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const linux = process.platform === 'linux';
+export const linux = process.platform === 'linux',
+  mac = process.platform === 'darwin';
 export const wait = ms => new Promise(ok => setTimeout(ok, ms));
 export const until = async (fn, ms = 15000) => {
   for (const t = Date.now(); Date.now() - t < ms; await wait(100)) {
@@ -19,6 +20,20 @@ export const check = (what, ok, more = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${more === '' ? '' : `  ${JSON.stringify(more)}`}`);
   if (!ok) failed.push(what);
 };
+/* the Mac's helper is put together where it runs */
+function built(dir) {
+  const to = path.join(dir, 'mascots-try');
+  execFileSync('clang', [
+    '-fobjc-arc',
+    '-w',
+    '-framework',
+    'Cocoa',
+    fileURLToPath(new URL('windows.m', import.meta.url)),
+    '-o',
+    to,
+  ]);
+  return to;
+}
 /* own: what the app is to know when it starts. MASCOTS_CLOSED="0,0,1920x1080": screens it stays away from, for a computer
    where somebody has something else on them (more than one: separated by a space). It never takes the keyboard then either */
 export function begin({ exe, port, own, more = [], env = {} }) {
@@ -30,20 +45,22 @@ export function begin({ exe, port, own, more = [], env = {} }) {
   fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify({ closed, ...own }));
   const ps = linux
     ? spawn('node', [fileURLToPath(new URL('windows.mjs', import.meta.url)), dir], { stdio: 'inherit' })
-    : spawn(
-        'powershell',
-        [
-          '-NoProfile',
-          '-ExecutionPolicy',
-          'Bypass',
-          '-File',
-          fileURLToPath(new URL('windows.ps1', import.meta.url)),
-          '-Dir',
-          dir,
-          ...more,
-        ],
-        { stdio: 'inherit', windowsHide: closed.length > 0 },
-      );
+    : mac
+      ? spawn(built(dir), [dir, ...more], { stdio: 'inherit' })
+      : spawn(
+          'powershell',
+          [
+            '-NoProfile',
+            '-ExecutionPolicy',
+            'Bypass',
+            '-File',
+            fileURLToPath(new URL('windows.ps1', import.meta.url)),
+            '-Dir',
+            dir,
+            ...more,
+          ],
+          { stdio: 'inherit', windowsHide: closed.length > 0 },
+        );
   const tell = async line => {
     fs.writeFileSync(path.join(dir, 'do.tmp'), line);
     fs.renameSync(path.join(dir, 'do.tmp'), path.join(dir, 'do.txt'));
@@ -67,20 +84,21 @@ export function begin({ exe, port, own, more = [], env = {} }) {
       stdio: 'inherit',
     });
   /* Taken hold of too early, before the app has loaded its page, the line can stay silent for good. A new one answers */
-  async function connect() {
+  /* which: 'index' is the page over the desktop, 'stream' and 'frame' are the window for streams */
+  async function connect(which = 'index') {
     for (let i = 0; i < 4; i++) {
-      const page = await attach();
+      const page = await attach(which);
       if (page) return page;
       console.log('the page doesn’t answer, once more');
     }
     throw new Error('the page never came');
   }
-  async function attach() {
+  async function attach(which) {
     const target = await until(
       /* one question can stay unanswered for good, and fetch would wait five minutes for it */
       async () =>
         (await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(5000) })).json()).find(
-          t => t.type === 'page',
+          t => t.type === 'page' && t.url.endsWith(`/${which}.html`),
         ),
       60000,
     );
@@ -155,7 +173,7 @@ export const climb = (page, id, win) =>
         s = store.world.surfaces().find(q => desk.lineOf(q.el)?.win === win);
       if (!s) return false;
       p.go(() => p.jump(s, (s.x0 + s.x1) / 2));
-      for (let i = 0; i < 80 && p.key !== s.key; i++) await new Promise(ok => setTimeout(ok, 50));
+      for (let i = 0; i < 500 && p.key !== s.key; i++) await new Promise(ok => setTimeout(ok, 50));
       await new Promise(ok => setTimeout(ok, 1300));
       return desk.under(p)?.win === win;
     },
@@ -207,7 +225,15 @@ export async function cost(seconds) {
         }
       })
       .reduce((a, [c, m]) => [a[0] + c, a[1] + m], [0, 0]);
-  const ask = async () => (linux ? ours() : theirs());
+  /* "1:02.35 80144 /Applications/…" */
+  const macs = () =>
+    execFileSync('ps', ['-axo', 'time=,rss=,comm='])
+      .toString()
+      .split('\n')
+      .filter(l => /Pixel Mascots\.app/.test(l))
+      .map(l => l.trim().split(/\s+/))
+      .reduce((a, [t, m]) => [a[0] + t.split(':').reduce((s, x) => s * 60 + Number(x), 0), a[1] + m * 1024], [0, 0]);
+  const ask = async () => (linux ? ours() : mac ? macs() : theirs());
   const theirs = () =>
     new Promise(ok => {
       let s = '';

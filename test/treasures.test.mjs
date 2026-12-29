@@ -7,7 +7,7 @@ import { findOf } from '../player/finds.js';
 import { FITTED, fitted } from '../player/guests.js';
 import { PARCELS, pick, used } from '../player/parcels.js';
 import { DEFAULTS, bought, cleanSave, mergeSaves, onShow, priceOf, rewards } from '../player/rules.js';
-import { TREASURES, letGo, nextAt, treasures } from '../player/treasures.js';
+import { GIFTS, TREASURES, letGo, nextAt, treasures } from '../player/treasures.js';
 
 const settings = { ...DEFAULTS },
   fresh = o => cleanSave({ snail: {}, ...o }, packs);
@@ -31,7 +31,7 @@ function openMany(save, n, who = packs, set = settings) {
 }
 
 test('all that is drawn for them is among it, and everybody has every one of them, once', () => {
-  assert.deepEqual(TREASURES.map(x => x.id).sort(), [...FITTED].sort());
+  assert.deepEqual([...TREASURES, ...GIFTS].map(x => x.id).sort(), [...FITTED].sort());
   assert.equal(new Set(TREASURES.map(x => x.reward)).size, TREASURES.length);
   assert.ok(TREASURES.every((x, i) => !i || x.at > TREASURES[i - 1].at));
   for (const p of packs) {

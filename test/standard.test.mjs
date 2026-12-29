@@ -33,7 +33,7 @@ for (const p of packs)
     least('secrets for the winter', 2, p.secrets.filter(s => s.wear).length);
     least('copies', 4, Object.keys(p.copies || {}).length);
     least('cuts', 1, p.cuts ? 1 : 0);
-    least('foods', 4, p.foods.length);
+    least('foods', 7, p.foods.length);
     least('things', 8, p.things.length);
     least('looks', 30, p.wear.length);
     least('colours', 4, p.colours.length);
@@ -169,7 +169,7 @@ test('the chicken legs stand where they stand', () => {
 });
 
 /* a thing with parts, turned a little: its parts stay where they are on it */
-for (const id of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'lump'])
+for (const id of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'mop', 'lump'])
   test(`a tool of ${id}'s stays in one piece at every angle`, async () => {
     const { layer, turned, rect } = (await import(`../mascots/${id}/art.js`)).default.kit;
     for (let a = -0.5; a <= 0.5; a += 0.03) {

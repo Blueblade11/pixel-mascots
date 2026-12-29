@@ -10,6 +10,7 @@ import { player as load } from '../../opencode/src/load.js';
 import { openPage } from '../../opencode/src/open.js';
 import { painter } from '../../opencode/src/paint.js';
 import { createPanel } from '../../opencode/src/terminal-panel.js';
+import { say } from '../../plugin/src/words.js';
 import { createGrid } from './boxes.js';
 import { createKeep } from './keep.js';
 import { createPictures } from './pictures.js';
@@ -66,7 +67,7 @@ function start(ctx, tui) {
     copy = v => (v ? JSON.parse(JSON.stringify(v)) : undefined),
     keep = createKeep(join(getAgentDir(), `${NAME}.json`), other => {
       for (const kind of ['save', 'settings']) if (other[kind]) stage.store?.receive(kind, copy(other[kind]));
-      for (const k of ['size', 'large', 'blocks', 'greeted']) if (k in other) keep.data[k] = other[k];
+      for (const k of ['size', 'large', 'blocks', 'told', 'greeted']) if (k in other) keep.data[k] = other[k];
     }),
     own = keep.data;
   let page = null, // the whole screen, in cells
@@ -78,6 +79,7 @@ function start(ctx, tui) {
     pieces = [], // the pictures of them
     cutFor = '', // and what they had to make room for
     timer = null,
+    slides = null, // the book of moments, once they are there
     gone = false;
 
   /* 'pictures', or blocks: 'fine' ones for eight pixels in a cell, 'plain' ones for four quarters */
@@ -111,6 +113,7 @@ function start(ctx, tui) {
     openPage(url);
     ctx.ui.notify(`Opened in your browser: ${url}`, 'info');
   };
+  for (const p of player.packs) p.loose = true; // a scene behind somebody would hide the messages
   const stage = player.createStage({
     packs: player.packs,
     key: `pi-${NAME}`,
@@ -118,6 +121,7 @@ function start(ctx, tui) {
     letters: letters(),
     density: 1,
     still: () => false,
+    clouds: false,
     screens: () =>
       deep().map(q => {
         const [w, h] = grain();
@@ -148,6 +152,7 @@ function start(ctx, tui) {
     update() {},
     notes() {},
     open: visit,
+    slides: () => slides,
     host: HOST,
   });
   const signals = createSignals(kind => stage.moment(kind));
@@ -254,6 +259,8 @@ function start(ctx, tui) {
     let moves = false;
     screen.listen();
     pictures.ask();
+    /* until 0.1.0 such a terminal only got blocks. Whoever picked a kind of them had no pictures to pick, so that counts once more */
+    if (pictures.told && !own.told) keep.set({ told: true, ...(own.blocks && { blocks: 'auto' }) });
     /* the panel lies over it, but only once it is drawn: until then the box may still move */
     if (!panel.open) place = w >= NARROW && h >= LOWEST ? screen.box() : null;
     else if (!window.bounds()) place = screen.box() || place;
@@ -292,6 +299,8 @@ function start(ctx, tui) {
         keep.set({ greeted: true });
         panel.show('care');
       }
+      if (!slides && stage.store?.world)
+        slides = player.createSlides({ store: stage.store, t: say, dir: join(getAgentDir(), NAME, 'book') });
       if (stage.store && !stage.store.version) stage.store.version = version();
     } else {
       screen.hide();
@@ -336,6 +345,7 @@ function start(ctx, tui) {
     window.close();
     pictures.stop();
     screen.stop();
+    slides?.stop();
     stage.stop();
   };
   timer = setTimeout(turn, BEAT);
