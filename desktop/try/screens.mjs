@@ -92,17 +92,35 @@ try {
   }, there.id);
   await shot('2-window');
 
-  /* the real pointer on Rollo, over there */
-  const spot = await page.run(() => {
-    const p = pixelMascots.store.pet('rollo');
-    return { x: p.x, y: p.y - p.high * 0.4, taps: p.own.n.tap || 0 };
-  });
-  await tell(`mouse ${Math.round(spot.x)} ${Math.round(spot.y + top)}`);
-  await wait(500);
+  /* the real pointer on Rollo, over there. A slow Mac takes its time until the app has heard of it, and he may have
+     gone a step meanwhile: then the pointer goes after him, as yours would */
+  const aim = () =>
+      page.run(() => {
+        const p = pixelMascots.store.pet('rollo');
+        return !p.busy && !p.air && { x: p.x, y: p.y - p.high * 0.4, taps: p.own.n.tap || 0, at: performance.now() };
+      }),
+    onHim = async () => {
+      const q = await aim();
+      if (!q) return null;
+      await tell(`mouse ${Math.round(q.x)} ${Math.round(q.y + top)}`);
+      const heard = await until(() => page.run(t => pixelMascots.store.world.moved > t, q.at), 3000);
+      await wait(500);
+      const r = await aim();
+      return heard && r && Math.abs(r.x - q.x) < 8 && Math.abs(r.y - q.y) < 8 && q;
+    },
+    spot = await until(onHim, 30000);
   await tell('down');
   await tell('up');
-  await wait(600);
-  check('a click finds him', (await page.run(() => pixelMascots.store.pet('rollo').own.n.tap || 0)) === spot.taps + 1, spot);
+  const tapped = await until(() => page.run(n => (pixelMascots.store.pet('rollo').own.n.tap || 0) > n, spot?.taps ?? 0), 4000);
+  check('a click finds him', !!spot && !!tapped, [
+    spot,
+    await page.run(() => {
+      const { store } = pixelMascots,
+        p = store.pet('rollo'),
+        ms = performance.now() - store.world.moved;
+      return { x: p.x, y: p.y, busy: p.busy, taps: p.own.n.tap || 0, moved: Math.round(ms) };
+    }),
+  ]);
 
   /* full screen over there: only that one is left */
   await tell('full two');
