@@ -715,7 +715,7 @@ export const TIES = {
         [g] = s.invite(true, q);
       if (!g) return;
       const over = !!t.feud(p, q),
-        d = await pairUp(s, g, 60, { room: 30 });
+        d = await pairUp(s, g, 40, { room: 30 });
       /* it has been there all the time, and he was standing on it */
       const mid = q.x,
         line = chalkLine(s, mid);
@@ -733,7 +733,7 @@ export const TIES = {
         p.loop(p.pick('quiet'));
         await s.wait(750);
       }
-      const creep = p.pack.moves.sneak || p.pack.moves.walk,
+      const creep = p.pack.moves.sneak ? { ...p.pack.moves.sneak, rate: 2 } : p.pack.moves.walk,
         sneaky = s.music('tiptoe', { loop: true, loud: 0.5 });
       await s._(p.stride(mid - d * 3 * u, creep));
       p.dir = d;
@@ -972,7 +972,12 @@ export const TIES = {
         x.loop(x.pick('scared'));
       }, 30000);
       h.do(async x => {
-        await come(x, s, clamp(start + d * 170 * u, ...x.range()), 'walk');
+        await come(
+          x,
+          s,
+          clamp(start + d * 170 * u, x.range()[0] + 2 * p.half + 14 * u, x.range()[1] - 2 * p.half - 14 * u),
+          'walk',
+        );
         x.dir = d;
         x.loop(x.idle());
       }, 12000);
@@ -1001,7 +1006,7 @@ export const TIES = {
       p.loop(p.pack.moves.carry.id, { item: run.name, rate: 0.01, had: true, steady: true });
       h.do(async x => {
         s.says(x, 'Give it back.', 2000);
-        await brief(x, has(x, 'stomp') ? 'stomp' : has(x, 'shout') ? 'shout' : 'waiting', 2000);
+        await (has(x, 'stomp') ? brief(x, 'stomp', 2000) : sulk(x, 2000));
         x.loop(x.idle());
       });
       s.best?.([p, f]);

@@ -86,10 +86,11 @@ const BRICKS = ['#c25a3c', '#d16a48', '#b54f35'],
   BW = 9,
   BH = 5,
   COLS = 3,
-  ROWS = 6;
+  ROWS = 6,
+  WALL = 86;
 /* n bricks of the wall stand, the others lie in a heap beside it. wet: how much of it the rain has taken, 0 to 1 */
 const wall = (n, wet = 0) => {
-  const W = 72,
+  const W = WALL,
     H = ROWS * BH,
     out = pic(W, H, () => null),
     left = 34,
@@ -118,7 +119,7 @@ const wall = (n, wet = 0) => {
   if (!wet) return out;
   /* it was never fired: it runs down, and becomes wider */
   const low = pic(W, H, (x, y) => {
-    const drop = Math.round(H * wet * (0.86 + 0.1 * Math.sin(x * 1.7))),
+    const drop = Math.round(H * wet * (0.88 + 0.12 * Math.sin(x * 0.55) * (1 - wet))),
       c = y >= drop ? out.px[(y - drop) * W + x] : null,
       from = Math.abs(x - left - 15) / (8 + 24 * wet);
     if (from < 1 && H - 1 - y < (1 - from * from) * 6 * wet)
@@ -131,13 +132,13 @@ const wall = (n, wet = 0) => {
 /* it hangs in the wind, and it points */
 const ARROW = sketch(
   { k: INK, y: '#ffd45e', o: '#d9a441' },
-  '....kkk.............kk..',
-  '..kkyyk...........kkyyk.',
-  'kkyyyykkkkkkkkkkkkkyyyyk',
-  'kyyyyyyyyyyyyyyyyyyyyook',
-  'kkooookkkkkkkkkkkkkooook',
-  '..kkook...........kkook.',
-  '....kkk.............kk..',
+  '..kk.............kkk....',
+  '.kyykk...........kyykk..',
+  'kyyyykkkkkkkkkkkkkyyyykk',
+  'kyyyyyyyyyyyyyyyyyyyyyyk',
+  'kooookkkkkkkkkkkkkooookk',
+  '.kookk...........kookk..',
+  '..kk.............kkk....',
 );
 
 export const PAIRS = {
@@ -206,6 +207,7 @@ export const PAIRS = {
   /* The only quiet hour of the day. Nobody dares to move */
   siesta: two('bruno', 'gus', async (s, b, q, tell, g) => {
     const u = s.u;
+    s.star = q; // on his back
     await pairUp(s, g, 14, { room: 20 });
     tell(b, x => (face(x, q.x), x.loop('bathnap')));
     await s.wait(700);
@@ -244,7 +246,10 @@ export const PAIRS = {
         const side = Math.sign(b.x - x.x) || 1;
         s.says(x, 'Shh.', 1500, { loud: 0.3 });
         await x.wait(900);
-        await x.walk(clamp(b.x + side * (b.half + x.half + 34 * u), ...x.range()), 'sneak');
+        await x.walk(
+          clamp(b.x - side * (b.half + x.half + (side === b.dir ? 2 * q.half + 24 * u : 30 * u)), ...x.range()),
+          'sneak',
+        );
         face(x, b.x);
         s.says(x, 'He is asleep. Finally.', 2300, { loud: 0.3 });
         x.loop(x.pick('quiet'));
@@ -362,6 +367,7 @@ export const PAIRS = {
   /* A house needs one, and he turns with the wind anyway */
   weathercock: two('rollo', 'nook', async (s, r, h, tell, g) => {
     const u = s.u;
+    s.star = r; // on the roof, in front of the chimney
     await pairUp(s, g, 20, { room: 20 });
     tell(h, x => (face(x, r.x), x.loop('idle')));
     const d = Math.sign(h.x - r.x) || 1;
@@ -459,7 +465,7 @@ export const PAIRS = {
       const d = Math.sign(n.x - b.x) || 1,
         turned = l => (d > 0 ? l : pic(l.w, l.h, (x, y) => l.px[y * l.w + l.w - 1 - x])),
         full = COLS * ROWS,
-        heap = pic(29, 15, (x, y) => wall(0).px[(y + ROWS * BH - 15) * 72 + x]);
+        heap = pic(29, 15, (x, y) => wall(0).px[(y + ROWS * BH - 15) * WALL + x]);
       let site;
       tell(n, x => (face(x, b.x), x.loop(x.pick('quiet'))));
       const near = b.x;
@@ -470,7 +476,7 @@ export const PAIRS = {
           await x.walk(near, 'carry');
           const pile = await it.down();
           s.sound('clatter', { x: x.x });
-          const at = pile.where() + d * 21.5 * u; // the heap is at the left end of the whole picture
+          const at = pile.where() + d * (WALL / 2 - 14.5) * u; // the heap is at the left end of the whole picture
           site = s.prop(turned(wall(0)), at, s.ground.y, '', { of: x });
           pile.away(0);
         },
@@ -495,7 +501,7 @@ export const PAIRS = {
       s.says(b, 'Finally. Peace.', 1900);
       await tell(b, x => brief(x, 'done', 2000));
       /* somebody looks over it */
-      const over = site.where() + d * 13 * u;
+      const over = site.where() + d * (49 - WALL / 2) * u;
       let pours = false,
         wet = 0,
         on = 'wall';
