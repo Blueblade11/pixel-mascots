@@ -55,6 +55,7 @@ static CGPoint pointer(void) {
 static void post(CGEventRef e) { CGEventPost(kCGHIDEventTap, e); CFRelease(e); }
 static void mouse(CGEventType t, CGPoint p, int dx, int dy) {
   CGEventRef e = CGEventCreateMouseEvent(NULL, t, p, kCGMouseButtonLeft);
+  CGEventSetFlags(e, 0); /* else it holds whatever keys the last shortcut had */
   CGEventSetIntegerValueField(e, kCGMouseEventDeltaX, dx);
   CGEventSetIntegerValueField(e, kCGMouseEventDeltaY, dy);
   if (t == kCGEventLeftMouseDown || t == kCGEventLeftMouseUp) CGEventSetIntegerValueField(e, kCGMouseEventClickState, 1);
@@ -67,6 +68,13 @@ static void key(CGKeyCode k, UniChar c, CGEventFlags flags) {
     if (c) CGEventKeyboardSetUnicodeString(e, 1, &c);
     post(e);
     usleep(12000);
+  }
+  /* and let go of what was held with it: a picture dragged with Control and Option down goes nowhere */
+  if (flags) {
+    CGEventRef e = CGEventCreateKeyboardEvent(NULL, 59, false);
+    CGEventSetType(e, kCGEventFlagsChanged);
+    CGEventSetFlags(e, 0);
+    post(e);
   }
 }
 static NSString *run(NSString *path, NSArray *args) {
@@ -131,6 +139,11 @@ static NSString *obey(NSArray<NSString *> *c, NSString *dir) {
       if ([w[(id)kCGWindowLayer] intValue] == 0) return @"yes";
     }
     return there ? @"no" : @"failed: no window of the app";
+  } else if ([what isEqual:@"listed"]) {
+    /* what a program for streams sees: ordinary windows, by name */
+    for (NSDictionary *w in CFBridgingRelease(CGWindowListCopyWindowInfo(kCGWindowListOptionAll, 0)))
+      if ([w[(id)kCGWindowName] isEqual:rest] && [w[(id)kCGWindowLayer] intValue] == 0) return @"yes";
+    return @"no";
   } else if ([what isEqual:@"idle"]) return [NSString stringWithFormat:@"%d", (int)CGEventSourceSecondsSinceLastEventType(kCGEventSourceStateHIDSystemState, kCGAnyInputEventType)];
   else if ([what isEqual:@"crop"])
     return run(@"/usr/sbin/screencapture", @[ @"-x", @"-R", [NSString stringWithFormat:@"%@,%@,%@,%@", c[1], c[2], c[3], c[4]], [[c subarrayWithRange:NSMakeRange(5, c.count - 5)] componentsJoinedByString:@" "] ]);

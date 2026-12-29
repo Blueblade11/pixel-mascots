@@ -137,7 +137,8 @@ jobs:
       - run: node desktop/try/stream.mjs "$APP" "$OUT"
       - run: node desktop/try/quick.mjs "$APP" "$OUT" --keys
       - run: node desktop/try/mail.mjs "$APP" "$OUT"
-      - run: node desktop/try/games.mjs "$APP" "$OUT"
+      - run: node desktop/try/games.mjs "$APP" "$OUT" --keys
+      - run: npm --prefix relay ci && node desktop/try/friends.mjs "$APP" "$OUT"
       - run: node desktop/try/drag.mjs "$APP" "$OUT"
       - run: node desktop/try/tools.mjs "$APP" "$OUT"
       - if: always()
