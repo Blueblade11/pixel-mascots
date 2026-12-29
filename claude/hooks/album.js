@@ -478,17 +478,17 @@ w-1,aside2+stage.x)),p2=backgrounds_exports.stageOf(stage.scene,w,h,{feet,middle
 p2.data,w,h),0,0),stage.flip&&x.setTransform(-1,0,0,1,w,0),x.drawImage(one3,0,0),x.setTransform(1,0,0,1,0,0),c}let p=backgrounds_exports.cut(scene,w,h,{feet,season,dark,f:Math.floor(
 ms/1e3*backgrounds_exports.SPEED)});return x.putImageData(new ImageData(p.data,w,h),0,0),c}var two=n=>String(n).padStart(2,"0"),dayOf=d=>`${two(d.getDate())}/${two(d.getMonth()+1)}`,dateOf=d=>`${dayOf(d)}/${d.getFullYear()}`,clockOf=d=>`${two(d.getHours())}:${two(d.getMinutes())}`,
 SCENES2={selfie:"Selfie!",party:"The party",heroes:"Heroes",race:"The race",snow:"Snowball fight",chase:"After you!",wake:"Good morning!",fish:"My fish!",ice:"On the ice",lullaby:"\
-The lullaby",tower:"The tower",campfire:"Around the fire",fountain:"The fountain",bath:"The hot bath",ride:"Hold on tight",hat:"Nice hat!",tongue:"Snack attack",revenge:"Getting ev\
-en",peck:"Bird attack",nest:"The new nest",spell:"A bit of magic",setfree:"Swim away!",morning:"Good morning!",hatjet:"Up it goes",hide:"Hide and seek",goal:"Goal!",copy:"Copycat",
-band:"The band",carol:"The carol",story:"A scary story",photo:"Say cheese!",yawn:"So sleepy",share:"For you",sit:"Side by side",huff:"Not talking",block:"No way past",unplug:"Light\
-s out",soak:"A bit of rain",shock:"Bzzt!",behind:"It wasn’t me",shove:"Move along",steal:"Mine now",listen:"Good music",housecall:"Come on in",squatter:"That is my nest!",court:"\
-At court",dragon:"The knight and the dragon",sorry:"Sorry about that",line:"My side, your side",tellhim:"Pass it on",rub:"The line is gone",shake:"The secret handshake",finish:"Two\
- voices, one sentence",keep:"Half for a friend",door:"Welcome back!",standup:"Hands off!",sauna:"In the sauna",siesta:"A quiet hour",cycle:"Round it goes",repairs:"Fixing the house",
-weathercock:"Where the wind blows",fence:"A wall between them",tornmap:"The torn map"},ALONE=[[/^(honk|loud)/,"Honk!"],[/^(flap|stretch|preen)/,"A good stretch"],[/^(sleep|oneleg|bathnap|snore|nap|hang-sleep)/,
-"Fast asleep"],[/^yawn|^hang-yawn/,"So sleepy"],[/^(eat|drink|crumb|toast|sip|snack|hang-snack)/,"Snack time"],[/^(run|flee|chase)/,"In a hurry"],[/^(walk|sneak)/,"Out for a walk"],
-[/^(fly|glide|takeoff|touchdown|hover)/,"Up in the air"],[/^(dance|groove|party|rave)/,"Dancing"],[/^(sing|croon|carols|song|trumpet|marimba|guitar|tuba|drums|keys|squeeze)/,"Music\
-!"],[/^(wave|hello|hey|wait-wave)/,"Hello there"],[/^(hearts|nuzzle|tap-hearts|tap-nuzzle|hug)/,"Friends"],[/^(giggle|tickle)/,"That tickles!"],[/^(sneeze|hang-sneeze)/,"Achoo!"],[
-/^(coin)/,"A coin!"],[/^(ball|play-ball|hold)/,"With the ball"],[/^(scared|wake-jump|fright)/,"Oh no!"],[/^(sulk|grumpy|tantrum)/,"In a mood"],[/^(jump|leap|roll)/,"Hop!"],[/^(hang)/,
+The lullaby",tower:"The tower",campfire:"Around the fire",birthday:"Happy birthday!",cupcake:"One month already!",fountain:"The fountain",bath:"The hot bath",ride:"Hold on tight",hat:"\
+Nice hat!",tongue:"Snack attack",revenge:"Getting even",peck:"Bird attack",nest:"The new nest",spell:"A bit of magic",setfree:"Swim away!",morning:"Good morning!",hatjet:"Up it goe\
+s",hide:"Hide and seek",goal:"Goal!",copy:"Copycat",band:"The band",carol:"The carol",story:"A scary story",photo:"Say cheese!",yawn:"So sleepy",share:"For you",sit:"Side by side",
+huff:"Not talking",block:"No way past",unplug:"Lights out",soak:"A bit of rain",shock:"Bzzt!",behind:"It wasn’t me",shove:"Move along",steal:"Mine now",listen:"Good music",housecall:"\
+Come on in",squatter:"That is my nest!",court:"At court",dragon:"The knight and the dragon",sorry:"Sorry about that",line:"My side, your side",tellhim:"Pass it on",rub:"The line is\
+ gone",shake:"The secret handshake",finish:"Two voices, one sentence",keep:"Half for a friend",door:"Welcome back!",standup:"Hands off!",sauna:"In the sauna",siesta:"A quiet hour",
+cycle:"Round it goes",repairs:"Fixing the house",weathercock:"Where the wind blows",fence:"A wall between them",tornmap:"The torn map"},ALONE=[[/^(honk|loud)/,"Honk!"],[/^(flap|stretch|preen)/,
+"A good stretch"],[/^(sleep|oneleg|bathnap|snore|nap|hang-sleep)/,"Fast asleep"],[/^yawn|^hang-yawn/,"So sleepy"],[/^(eat|drink|crumb|toast|sip|snack|hang-snack)/,"Snack time"],[/^(run|flee|chase)/,
+"In a hurry"],[/^(walk|sneak)/,"Out for a walk"],[/^(fly|glide|takeoff|touchdown|hover)/,"Up in the air"],[/^(dance|groove|party|rave)/,"Dancing"],[/^(sing|croon|carols|song|trumpet|marimba|guitar|tuba|drums|keys|squeeze)/,
+"Music!"],[/^(wave|hello|hey|wait-wave)/,"Hello there"],[/^(hearts|nuzzle|tap-hearts|tap-nuzzle|hug)/,"Friends"],[/^(giggle|tickle)/,"That tickles!"],[/^(sneeze|hang-sneeze)/,"Acho\
+o!"],[/^(coin)/,"A coin!"],[/^(ball|play-ball|hold)/,"With the ball"],[/^(scared|wake-jump|fright)/,"Oh no!"],[/^(sulk|grumpy|tantrum)/,"In a mood"],[/^(jump|leap|roll)/,"Hop!"],[/^(hang)/,
 "Just hanging"],[/^(skate|slip|slide)/,"On the ice"],[/^(fish)/,"Gone fishing"],[/^(bath|soak|spa|puddle|shower|rainy|bubbles)/,"Bath time"],[/^(read|story|recital)/,"A good book"],
 [/^(cold|snowman|flake|boots)/,"Brrr!"],[/^(campfire|marshmallow|tale)/,"By the fire"]],clothesOf=(pack3,wear)=>pack3?.wear.filter(x=>wear.split("+").includes(x.id)&&x!==pack3.wear[0])||
 [],wornBy=(pack3,wear)=>clothesOf(pack3,wear).map(x=>low(x.name)).join(", ");function recordOf({m,at:at3,store,now:now2=new Date}){let{on}=m,line2=store.line||(x=>x),lead2=on?.by||
@@ -1298,12 +1298,12 @@ photo",moving:!1}):settle(id3,what2==="yes")},async inFrame(m,k,most){let f=m&&a
 ...m,id:newId(),fresh:!0,diary:!0};if(!await desktop.store({...all,cuts:m.cuts.map(c=>c.toDataURL())}))return!1;let{ms,still:still2,cuts,...plain3}=all;return edits++,book2={...book2,
 moments:[...book2.moments,plain3]},changed2(),!0},keep(only2,as="card"){let shots=[...moments.list],k=pick(shots,only2);return k?(go({shots,only:only2||k.on?.by,at:k.at,from:k.from,
 to:k.to,recs:{},now:new Date,as,moving:!1}),!0):!1}};return me}var REST=10*6e4,TIRED=3,OFTEN={egg:.35,group:.3},SELFIE=.15,MORE2=6e4,LOOKS3=[2e3,3600],STAYS=6e4,HEARS=12e3,LATE=6e4,LANDS=6e3,TAKES=["photo","selfie"],STORY="tornmap",BIG2="party\
- heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal standoff bathhouse pile tilt vee heist wall shimmer street tempest fountains taller".split(
-" "),free=(w,on)=>w.pets.filter(p=>{let lead2=on.run.pet,part4=p.part?.open&&p.part,only2=!part4||part4.crowd?.has(p);return p!==lead2&&p.key===lead2.key&&only2&&!(p.scene?.open&&p.
-scene!==on.run)&&!(p.dead||p.gone||p.leaving||p.parting||p.held||p.air||p.roof||p.side||p.sink||p.asleep||p.item)&&!["held","drop","thrown","secret","moment","danger","play","leave",
-"sleep"].includes(p.busy)}),SHOTS="race snow wake chase fish ice lullaby tower campfire fountain bath ride hat tongue revenge hide goal copy band listen carol story photo yawn shar\
-e sit huff block unplug soak shock behind shove peck bird spell setfree morning hatjet housecall squatter court dragon".split(" "),waits=on=>on?.kind==="group"&&SHOTS.includes(on.id),
-missedIt=on=>waits(on)&&!on.run.shown,keyOf2=on=>on.kind==="egg"?`${on.by}:${on.id}`:`all:${on.id}`,castOf=(w,on)=>w.pets.filter(p=>p===on.run.pet||p.part===on.run),Photographer=class{constructor({
+ birthday heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal standoff bathhouse pile tilt vee heist wall shimmer street tempest fountains tal\
+ler".split(" "),free=(w,on)=>w.pets.filter(p=>{let lead2=on.run.pet,part4=p.part?.open&&p.part,only2=!part4||part4.crowd?.has(p);return p!==lead2&&p.key===lead2.key&&only2&&!(p.scene?.
+open&&p.scene!==on.run)&&!(p.dead||p.gone||p.leaving||p.parting||p.held||p.air||p.roof||p.side||p.sink||p.asleep||p.item)&&!["held","drop","thrown","secret","moment","danger","play",
+"leave","sleep"].includes(p.busy)}),SHOTS="race snow wake chase fish ice lullaby tower campfire fountain bath ride hat tongue revenge hide goal copy band listen carol story photo y\
+awn share sit huff block unplug soak shock behind shove peck bird spell setfree morning hatjet housecall squatter court dragon".split(" "),waits=on=>on?.kind==="group"&&SHOTS.includes(
+on.id),missedIt=on=>waits(on)&&!on.run.shown,keyOf2=on=>on.kind==="egg"?`${on.by}:${on.id}`:`all:${on.id}`,castOf=(w,on)=>w.pets.filter(p=>p===on.run.pet||p.part===on.run),Photographer=class{constructor({
 world,list:list5,on,hush=()=>!1,known:known2,pictured=()=>!0,part:part4=()=>{},taken,asking=()=>!1,missed=()=>0,dice:dice2=Math.random,clock=()=>performance.now(),top=()=>0}){Object.
 assign(this,{world,list:list5,on,hush,known:known2,pictured,part:part4,taken,asking,missed,dice:dice2,clock,top}),this.last=-1/0,this.runs=new Map,this.owed=[],this.had=new Map,this.
 news=new Set,this.shot=new Set,this.hits=[]}get rested(){return this.clock()-this.last>REST*2**Math.min(TIRED,this.missed())}start(){this.timer||=setInterval(()=>this.step(),250)}stop(){

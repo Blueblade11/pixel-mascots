@@ -291,6 +291,7 @@ export function createPages(kit) {
           null,
           s.settings.hunger && `${t(hungry(own, s.settings) ? 'peckish' : 'content')} `,
           t('stats', { fed: count('feed'), played: count('play'), days: own.days || 1 }),
+          own.since && ` ${t('since', { day: medalDay(own.since, language()) })}`,
         ),
       ),
       h(Games, { pack }),

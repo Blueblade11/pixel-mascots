@@ -26,6 +26,7 @@ The same mascots, living on your desktop instead of in a page. They walk along t
 - **Cards by airmail.** A picture saved as **Airmail** takes the mascot on it along, in any chat and without a server. Its striped edge says which one it is, what it wears and the name you gave under **Friends**. Pasted or dropped on a mascot, it leaps out of the card for half an hour.
 - **Wish for something** once a day, such as a picture with a friend or a snack. A small cloud over a head shows it, a click makes it happen, and it brings a coin.
 - **Get post** while you work: a snail brings a bundle after 15 active minutes and another after 90 more, with snacks, sometimes coins, and now and then something to wear.
+- **Have a birthday**, counted from the day they moved in: a cupcake after a month, and every year a cake of their own, a song and a hat nobody can buy.
 
 Clicks go through to your windows, except on a mascot itself. Click one to tickle it, drag it anywhere, right-click it or press its three dots for a small menu with a photo to share, a snack, outfits, the book and its panel. The icon by the clock opens the panel too, and its menu sends everybody away or brings them back. That is the same switch as **Show mascots**, the first setting: the app remembers it, and while nobody is out it looks at nothing. When you ask a mascot for something and it stands behind the panel, the panel closes, so you can see it.
 
