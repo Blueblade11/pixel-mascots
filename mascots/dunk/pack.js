@@ -19,7 +19,7 @@ Object.assign(own, {
   mishap: { odds: .05, level: 2, play: MISHAP },
   cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [28, 13], word: 'SNIP', tell: 'tuts' },
   pranks: { glove: 5, halves: 5, returns: 5 }, loves: ['rain'], // what he starts with the others, see player/gentleman.js
-  foods: [{ id: 'bread', name: 'Bread', eat: 'eat' }, { id: 'peas', name: 'Peas', eat: 'eat-peas' }, { id: 'sandwich', name: 'Cucumber sandwich', eat: 'eat-sandwich' }, { id: 'tart', name: 'Cherry tart', eat: 'eat-tart', rarity: 'common' }],
+  foods: [{ id: 'bread', name: 'Bread', eat: 'eat' }, { id: 'peas', name: 'Peas', eat: 'eat-peas' }, { id: 'sandwich', name: 'Cucumber sandwich', eat: 'eat-sandwich' }, { id: 'tart', name: 'Cherry tart', eat: 'eat-tart', rarity: 'common' }, { id: 'corn', name: 'Corn on the cob', eat: 'eat-corn' }, { id: 'biscuits', name: 'Tea and two biscuits', eat: 'eat-biscuit', rarity: 'common' }, { id: 'jelly', name: 'Raspberry jelly', eat: 'eat-jelly', rarity: 'uncommon' }],
   things: [
     { id: 'key', name: 'Your key', use: 'keyback', quick: true }, { id: 'shoe', name: 'Somebody\'s shoe', use: 'polish', quick: true }, { id: 'letter', name: 'His post', use: 'letter', quick: true, says: true }, { id: 'tome', name: 'Long novel', use: 'story', quick: true }, { id: 'stone', name: 'Flat stone', use: 'stones', quick: true },
     { id: 'boat', name: 'Paper boat', use: 'boat', quick: true }, { id: 'ball', name: 'Croquet ball', use: 'ball', quick: true }, { id: 'cup', name: 'Cup of tea', use: 'tea', quick: true }, { id: 'brush', name: 'Brush', use: 'dust', quick: true }, { id: 'gift', name: 'Present', use: 'party', gives: 'snack' }, { id: 'egg', name: 'An egg', gives: 'friend' },
