@@ -37,12 +37,12 @@ x=>x.tie).sort((a,b)=>ORDER.indexOf(a.tie)-ORDER.indexOf(b.tie)).map(({id,tie})=
 name:x=>s.nameOf(x),today:dayOf(new Date),lang:language()})}));function boardMenu(s){let ids=here(s);if(ids.length<2)return null;let board=boardOf(s.save,ids);return{title:say("boa\
 rd"),help:say("boardHelp"),size:[board.w,board.h],photo:[PHOTO.w,PHOTO.h],photos:board.photos,name:`board ${boardName(board,Object.fromEntries(ids.map(id=>[id,[s.wears(s.pack(id)),
 coloured(s.pack(id),s.save.pets[id],s.settings)||"",s.nameOf(id)]])))}`,who:ids.map(id=>({id,name:s.nameOf(id),notes:notesOf(s,id),alone:say("boardAlone",{name:s.nameOf(id)})}))}}var GAMES=["race","goal","hide","snow","ice","chase","tower","heroes","copy","fountain","ride"],COSY=["party","campfire","carol","band","listen","bath","story","photo","sit","lulla\
-by","share","yawn","setfree","court","dragon","sorry","rub","shake","finish","keep","door","standup","sauna","siesta","cycle","repairs","weathercock"],WORDS=Object.fromEntries([...[
-"who","where","does","sound","progress","app"].map(k=>`group_${k}`),...["size","wander","side","surprises","ears","quiet"].flatMap(k=>CHOICES[k].map(x=>`${k}_${x}`)),"on","onHelp",
-"sWho","whoHelp","size","places","place_chat","wander","side","sideHelp","forget","forgetHelp","forgetDo","surprisesOften","things","thingsHelp","tidy","sleep","never","bubbles","e\
-yes","company","helpers","sound","ears","earsHelp","quiet","season","earn","hunger","wishes","snail","unlocked","unlockedHelp","backs","backHelp","backLook","backStop","sealed","se\
-aledTip","sealedGo","whatsNew","update","dismiss","updates","reset","resetHelp","resetDo","sAgain","againHelp","againAll","againYes","againNo","photos","photosHelp","keepNow","keep\
-Nobody","book","book_open","book_close","book_note","book_name_edit","book_back","book_on","sTips","tipAsk","tipped","tipThanks","sCredits","letterTo","letter"].map(k=>[k,say(k)])),
+by","share","yawn","setfree","court","dragon","sorry","rub","shake","finish","keep","door","standup","sauna","siesta","cycle","repairs","hotel","weathercock"],WORDS=Object.fromEntries(
+[...["who","where","does","sound","progress","app"].map(k=>`group_${k}`),...["size","wander","side","surprises","ears","quiet"].flatMap(k=>CHOICES[k].map(x=>`${k}_${x}`)),"on","onH\
+elp","sWho","whoHelp","size","places","place_chat","wander","side","sideHelp","forget","forgetHelp","forgetDo","surprisesOften","things","thingsHelp","tidy","sleep","never","bubble\
+s","eyes","company","helpers","sound","ears","earsHelp","quiet","season","earn","hunger","wishes","snail","unlocked","unlockedHelp","backs","backHelp","backLook","backStop","sealed",
+"sealedTip","sealedGo","whatsNew","update","dismiss","updates","reset","resetHelp","resetDo","sAgain","againHelp","againAll","againYes","againNo","photos","photosHelp","keepNow","k\
+eepNobody","book","book_open","book_close","book_note","book_name_edit","book_back","book_on","sTips","tipAsk","tipped","tipThanks","sCredits","letterTo","letter"].map(k=>[k,say(k)])),
 goods=(s,pack,own,kind,more)=>byRarity(pack[kind].filter(x=>onShow(kind,x,own)||sealed(kind,x,own))).map(x=>{let has=bought(kind,x,own,s.settings);return{id:x.id,name:x.name,rare:RARITY[rarityOf(
 x)].colour,...has?{}:x.reward?{sealed:!0,about:say("sealed")}:{price:priceOf(x,!0),about:[say(`rarity_${rarityOf(x)}`),x.season&&say(`free_${x.season}`)].filter(Boolean).join(". ")},
 ...more(x)}}),rackOf=pack=>{let placed=Object.values(pack.slots||{}).flat();return x=>["head","neck","hand","full"].find(k=>pack.slots?.[k]?.includes(x.id))||(pack.slots&&!placed.includes(
@@ -169,9 +169,9 @@ pack.badge(id,got!=="none"&&got))};async function scenery(name,packs2){if(name.s
 7||now2.getHours()>=18});if(seal){let left=(p.w>>1)-sizeOf("seal")[0],top=p.h-34;for(let[x,y,n,ink]of partsOf("seal")){let dot=[1,3,5].map(i=>parseInt(ink.slice(i,i+2),16));for(let k=0;k<
 4*n;k++)p.data.set(dot,((top+2*y+(k&1))*p.w+left+2*x+(k>>1))*4)}}return[+w,+h,await png(p,2)]}function picture(packs2,name){let[kind,id,...rest]=name.split(" "),pack=packs2.find(p=>p.
 id===id);try{return MAKE[kind](pack,...rest)}catch{return[1,1,""]}}import{createBook}from"./album.js";import cobble,{clock as cobbleClock}from"./pack-cobble.js";import rollo,{clock as rolloClock}from"./pack-rollo.js";import bruno from"./pack-bruno.js";import gus from"./pack-gus.js";
-import moby from"./pack-moby.js";import brick from"./pack-brick.js";import nimbo from"./pack-nimbo.js";import nook from"./pack-nook.js";import noodle from"./pack-noodle.js";cobbleClock(
-setTimeout);rolloClock(setTimeout);var packs=[cobble,rollo,bruno,gus,moby,brick,nimbo,nook,noodle];for(let p of packs)p.colours||=[],p.achievements=achievementsFor(p),p.badge=(a,got)=>badge(
-p.id,a,got),staged(p);var plain2=(_,v)=>{if(typeof v=="function")throw new TypeError("no name");return v};var drawer=new Map,WANDERS={cobble:["marshmallow"],moby:["shower","ponder","rush","proud","sulk","shaken"]},thrift={every:1,together:1,owed:!1};function reuse(pack){let had=null,next=0,
+import moby from"./pack-moby.js";import brick from"./pack-brick.js";import nimbo from"./pack-nimbo.js";import nook from"./pack-nook.js";import dunk from"./pack-dunk.js";import mop from"./pack-mop.js";
+import noodle from"./pack-noodle.js";cobbleClock(setTimeout);rolloClock(setTimeout);var packs=[cobble,rollo,bruno,gus,moby,brick,nimbo,nook,dunk,mop,noodle];for(let p of packs)p.colours||=
+[],p.achievements=achievementsFor(p),p.badge=(a,got)=>badge(p.id,a,got),staged(p);var plain2=(_,v)=>{if(typeof v=="function")throw new TypeError("no name");return v};var drawer=new Map,WANDERS={cobble:["marshmallow"],moby:["shower","ponder","rush","proud","sulk","shaken"]},thrift={every:1,together:1,owed:!1};function reuse(pack){let had=null,next=0,
 runs=o=>"cycles"in o&&!o.steady,rough=new Map([[pack.moves?.fly?.id,12],[pack.moves?.walk?.id,24],[pack.states?.idle?.[0],24],[pack.hang?.states?.idle?.[0],24]]),waits=(id,o)=>runs(
 o)&&had?.id===id&&performance.now()<next&&(thrift.owed=!0),make=(id,f,o)=>{let t0=performance.now(),px=draw(id,f,o),t1=performance.now();return runs(o)&&(next=t1+(t1-t0)*(2*thrift.
 together-1)),px},keep=(id,o,px)=>(runs(o)&&(had={id,px}),px),{draw}=pack,rounds=new Map,round=id=>{let r=rounds.get(id);return r||rounds.set(id,r={into:pack.intro(id),out:pack.outro(

@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Les neuf mascottes en rang. Rollo descend au bout d'un fil pour un cookie, Brick coupe le fil, Gus est accusé et mange le cookie. Un rocher roule sur presque tout le monde, et à la fin il y a une photo de groupe."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Les onze mascottes en rang. Rollo descend au bout d'un fil pour un cookie, Brick coupe le fil, Gus est accusé et mange le cookie. Un rocher roule sur presque tout le monde, et à la fin il y a une photo de groupe."></a>
 
 # Mascottes en pixels
 
@@ -18,7 +18,7 @@ De petites mascottes vivantes, dessinées en code. Pas d'images, pas de biblioth
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Regarde **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)** et **[Noodle](https://mascots.dumiflex.dev/noodle.html)** en direct, ou **[tout le monde à la fois](https://mascots.dumiflex.dev/together.html)** : clique, lance, envoie un message, clique sur ce qu'on t'apporte, ou laisse-les tranquilles et regarde.
+Regarde **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)**, **[Mop](https://mascots.dumiflex.dev/mop.html)** et **[Noodle](https://mascots.dumiflex.dev/noodle.html)** en direct, ou **[tout le monde à la fois](https://mascots.dumiflex.dev/together.html)** : clique, lance, envoie un message, clique sur ce qu'on t'apporte, ou laisse-les tranquilles et regarde.
 
 ## Où elles vivent
 
@@ -102,13 +102,29 @@ Notre version d'OpenCode : une petite maison sur deux jambes, et il y a quelqu'u
 
 Il y a 139 animations, chacune aussi en GIF dans [`mascots/nook/gifs/`](../../mascots/nook/gifs).
 
+## Dunk
+
+Un colvert bien élevé, et le cousin de Gus. Ce que Gus prend, Dunk le rapporte, avec une révérence.
+
+<p><img src="../../mascots/dunk/gifs/fiddle.gif" width="190" alt="Joue du violon"> <img src="../../mascots/dunk/gifs/tea.gif" width="190" alt="Le thé de quatre heures"> <img src="../../mascots/dunk/gifs/jekyll.gif" width="240" alt="L'autre Dunk"></p>
+
+Il y a 152 animations, chacune aussi en GIF dans [`mascots/dunk/gifs/`](../../mascots/dunk/gifs).
+
+## Mop
+
+Un lama pour celles et ceux qui font tourner leurs modèles à la maison. La laine lui tombe sur les yeux, alors il n'a jamais rien vu de tout ça. Il est sûr que si.
+
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="Joue de la flûte de Pan"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="Dit bonjour à quelqu'un qu'il connaît"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="Il y a un tapis volant sous sa frange"></p>
+
+Il y a 148 animations, chacune aussi en GIF dans [`mascots/mop/gifs/`](../../mascots/mop/gifs).
+
 ## Noodle
 
 Notre version de ComfyUI : un fennec, et surtout des oreilles. Il entend tout, rien ne le laisse dormir, et il préférerait faire ça allongé. De temps en temps, il mange un câble.
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Mange un câble"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Joue de la harpe"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Fait un château de sable"></p>
 
-Il y a 164 animations, chacune aussi en GIF dans [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+Il y a 166 animations, chacune aussi en GIF dans [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
 
 ## Les tiennes
 
@@ -122,7 +138,7 @@ Chaque animation existe en GIF dans `gifs/`, et une deuxième fois dans `gifs/em
 
 Il y a aussi des autocollants, 128 x 128 pixels, 22 par mascotte. Les pages les proposent un par un ou en zip.
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty avec son bâton, il ne laisse passer personne"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty en tête de pierre"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo émerveillé"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo aux couleurs de l'arc-en-ciel, mort de rire"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno réfléchit"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno avec un yuzu sur la tête"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus avec un couteau"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus cacarde"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby pleure"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby avec une tasse, entouré de feu"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick fait claquer ses pinces"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick devant un mur de briques"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo pleut"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo avec un écran planté"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook, store baissé"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook file avec sa valise"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle avec un câble dans la gueule"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle endormi sous sa couette"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty avec son bâton, il ne laisse passer personne"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty en tête de pierre"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo émerveillé"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo aux couleurs de l'arc-en-ciel, mort de rire"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno réfléchit"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno avec un yuzu sur la tête"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus avec un couteau"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus cacarde"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby pleure"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby avec une tasse, entouré de feu"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick fait claquer ses pinces"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick devant un mur de briques"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo pleut"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo avec un écran planté"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook, store baissé"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook file avec sa valise"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk te souhaite une bonne journée"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk en petit diable"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop a trouvé le mur"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop crache"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle avec un câble dans la gueule"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle endormi sous sa couette"></p>
 
 ## En utiliser une sur une page
 

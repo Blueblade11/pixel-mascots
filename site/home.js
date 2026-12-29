@@ -88,6 +88,8 @@ const FIRST = {
     brick: 'click',
     nimbo: 'wave',
     nook: 'wave',
+    dunk: 'bow',
+    mop: 'greet',
     noodle: 'yawn',
   },
   pets = () => [...worlds.values()].map(w => w.world?.pets[0]).filter(Boolean);
@@ -162,6 +164,8 @@ const ANSWERS = {
     brick: 'It’s open!',
     nimbo: 'Hello, hello!',
     nook: 'Password?',
+    dunk: 'Do come in!',
+    mop: 'Who said that?',
     noodle: 'I heard you.',
   },
   bell = $('bell'),

@@ -23,6 +23,7 @@ const SCENES = {
   tempest: ['nimbo', 3],
   fountains: ['moby', 3],
   taller: ['cobble', 2],
+  headcount: ['mop', 3],
   yawns: ['noodle', 3],
 };
 

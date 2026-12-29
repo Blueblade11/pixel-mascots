@@ -19,13 +19,26 @@ import { POOL } from './spots/pool.js';
 import { WALL } from './spots/wall.js';
 import { CLOUD } from './spots/cloud.js';
 import { GARDEN } from './spots/garden.js';
+import { POND } from './spots/pond.js';
+import { COATS } from './spots/coats.js';
 import { WIRES } from './spots/wires.js';
 
 const GRAVITY = 2600;
 /* what doesn't get anybody out of it: he does that sitting down */
 const STAYS = ['nest', 'tap', 'sleep', 'thrown', 'held', 'leave'];
 /* the ones that are drawn here. Gus has his nest among his own drawings: he builds it by hand */
-const KINDS = { tub: TUB, camp: CAMP, lamp: LAMP, pool: POOL, wall: WALL, cloud: CLOUD, garden: GARDEN, wires: WIRES };
+const KINDS = {
+  tub: TUB,
+  camp: CAMP,
+  lamp: LAMP,
+  pool: POOL,
+  wall: WALL,
+  cloud: CLOUD,
+  garden: GARDEN,
+  pond: POND,
+  coats: COATS,
+  wires: WIRES,
+};
 const MOST = 2,
   PACE = 150; // ms a picture stays while it only stands there
 /* what a nest measures, in drawn pixels. ends: how far it reaches to each side of its middle; wall: how high its near side is;
@@ -63,6 +76,8 @@ export class Spot {
       flies: null, // what one of them throws to another
       mood: '', // what somebody has done to it: the light is on, the flowers are gone
       moodTill: 0,
+      level: 0, // and how far that has come, where it doesn't happen at once: the water sinks slowly
+      flowed: 0,
       flick: 0, // since when he has his tongue at the switch
       sinks: 0, // how far somebody who bounces on it has pushed it down
       keeps: null,
@@ -224,7 +239,10 @@ export class Spot {
         t: g.k === 'in' ? t : 1 - t,
         f: Math.floor((w.last - g.t0) / 62),
         at: g.at,
+        mood: this.mood,
+        level: this.flow(),
         bird: g.bird?.(),
+        ...g.more?.(),
       });
       return this.paint(far, near);
     }
@@ -234,12 +252,29 @@ export class Spot {
       flick = this.flick && d.flicks ? Math.round(6 * arch((w.last - this.flick) / d.flicks.ms)) / 6 : 0,
       asleep = !!this.owner.asleep,
       { mood, sinks } = this,
-      key = [low, f, mood, sinks, flick, asleep].join();
+      level = this.flow(),
+      key = [low, f, mood, sinks, flick, asleep, level].join();
     if (this.shown === key) return;
     this.shown = key;
     const kept = (d.kept ??= {}),
-      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep }));
+      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep, level }));
     this.paint(far, near, true);
+  }
+  /* The water in it goes down and comes up again bit by bit, and never jumps. How low it is: 0 full, 1 as low as it gets */
+  flow() {
+    const { flows } = this.def,
+      { last, still } = this.world;
+    if (!flows) return 0;
+    const to = this.mood === flows.low ? 1 : 0,
+      up = to < this.level,
+      step = (up ? flows.up : flows.down) / flows.steps;
+    if (still) this.level = to;
+    else if (to === this.level) this.flowed = last;
+    else if (last - this.flowed >= step) {
+      this.flowed = last;
+      this.level = Math.round(this.level * flows.steps + (up ? -1 : 1)) / flows.steps;
+    }
+    return this.level;
   }
   /* far, near: { w, h, px, x, y }, with the ground under its middle at (x, y). none for one without a pixel in it */
   paint(far, near, idles) {
@@ -668,16 +703,17 @@ export class Spot {
   teases(p) {
     const d = this.def.tease,
       far = d.x * this.u,
+      side = d.side || 1, // which side of it he does that from
       [a, b] = p.range(),
-      reach = (p.pack.mouth?.[0] ?? p.pack.body.w / 2) * 1.35 * p.cell,
+      reach = (p.pack.mouth?.[0] ?? p.pack.body.w / 2) * 1.35 * p.cell * side,
       to = this.x + far + reach;
     if (to < a || to > b || this.world.crowded(p, to, p.ground)) return false;
     p.go(async () => {
       await p.walk(to);
       for (let i = 0; i < d.times; i++) {
         if (!this.on || this.busy || p.key !== this.key || Math.abs(this.x + far + reach - p.x) > 8 * this.u) return;
-        p.dir = -1;
-        const done = p.player.play(d.plays, { dir: -1 });
+        p.dir = -side;
+        const done = p.player.play(d.plays, { dir: -side, laid: true });
         await p.each(() => p.player.id !== d.plays || p.player.f >= d.at);
         if (p.player.id !== d.plays || !this.on) return;
         this.world.sounds.effect(d.cue, { by: p, x: p.x, loud: 0.7 });
@@ -829,7 +865,7 @@ export class Spot {
     if (p.key !== this.key || Math.abs(this.x - p.x) > gap(side) * 1.5) return this.enter(p); // you moved it meanwhile
     if (this.def.walks) {
       await p.walk(this.x + seat.x * this.u);
-      if (this.on && !this.held && !this.falls && Math.abs(p.x - this.x) < 8 * this.u) this.sits(p, i);
+      if (this.on && !this.held && !this.falls && Math.abs(p.x - this.x - seat.x * this.u) < 8 * this.u) this.sits(p, i);
       return this.sat.has(p);
     }
     this.hops.push({ p, into: true, inside: false, t0: now() });
@@ -994,8 +1030,15 @@ export class Spot {
      meanwhile it comes all the same, and waits for him */
   async bring(p, x) {
     const w = this.world,
-      d = defOf(p),
+      d = defOf(p);
+    let from = this.beside(p, x, d);
+    if (from === undefined && d.side) {
+      /* he has to stand at that end of it: then it lies a little further away from the edge */
+      const [a, b] = p.range(),
+        far = d.ends[d.side < 0 ? 0 : 1] * this.u + p.half + 2 * this.u;
+      x = this.room(d.side < 0 ? a + far : b - far, p.ground, d);
       from = this.beside(p, x, d);
+    }
     if (from === undefined) return false;
     await p.walk(from);
     if (this.on || !w.spots.room(this)) return false;
@@ -1039,8 +1082,12 @@ export class Spot {
         if (this.seat(q).beside) this.leaves(q);
         else q.go(() => this.out(q), 'act');
       }
-    const to = this.beside(p);
-    await this.out(p);
+    let to = this.beside(p);
+    if (this.def.walks && to !== undefined && this.sat.delete(p)) {
+      p.perch = 0;
+      this.empty(); // on his feet, straight to where he packs up
+    } else await this.out(p);
+    to = this.beside(p); // where he came out, somebody may stand on the other side
     if (to === undefined) return this.fade();
     if (p.key !== this.key) await p.jump(this.surface, to);
     await p.walk(to);

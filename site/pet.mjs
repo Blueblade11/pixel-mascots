@@ -116,6 +116,26 @@ export const PLAYS = {
     jumping: 'hearts',
     waving: 'wave',
   },
+  dunk: {
+    rest: 'idle',
+    tricks: ['preen', 'dust', 'bow'],
+    running: 'work',
+    waiting: 'knock',
+    review: 'proud',
+    failed: 'sorry',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
+  mop: {
+    rest: 'idle',
+    tricks: ['quiff', 'sneeze', 'sway'],
+    running: 'work',
+    waiting: 'who',
+    review: 'proud',
+    failed: 'bonk',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
   noodle: {
     rest: 'idle',
     tricks: ['ears', 'unfinished', 'harp'],
@@ -137,6 +157,8 @@ const TALKS = {
   brick: ['think', 'ponder', 'ask', 'clang'],
   nimbo: ['think', 'ask', 'ping', 'thunder', 'tick'],
   nook: ['think', 'ask', 'sign'],
+  dunk: ['think', 'ponder', 'ask', 'card'],
+  mop: ['think', 'ponder', 'ask'],
   noodle: ['think', 'ponder', 'ask', 'sign', 'listen', 'queue', 'beg', 'chew', 'greet', 'tummy'],
 };
 

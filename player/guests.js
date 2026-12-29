@@ -400,6 +400,18 @@ const PIECES = {
         deep: 6,
       }),
     nook: () => propeller({ w: 23, h: 9, blade: 10, band: '#1f8a40', deep: 2 }),
+    /* green would be lost on him as well */
+    dunk: () => propeller({ w: 15, h: 7, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 2 }),
+    mop: () =>
+      propeller({
+        w: 19,
+        h: 10,
+        blade: 9,
+        panels: ['#2f9a9a', '#fff3d6'],
+        blades: ['#e2495b', '#ffd45e'],
+        band: '#20757a',
+        deep: 6,
+      }),
     /* it nearly lifts him, with the ears */
     noodle: () => propeller({ w: 12, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#4fd0e8', '#ffd45e'], band: '#a82c47', deep: 3 }), // prettier-ignore
   },
@@ -458,6 +470,9 @@ const PIECES = {
       }),
     nimbo: () => beret({ w: 27, h: 11, hang: 1.5, deep: 6 }),
     nook: () => beret({ w: 23, h: 9, deep: 2 }),
+    /* straight, as one wears it */
+    dunk: () => beret({ w: 15, h: 7, deep: 2 }),
+    mop: () => beret({ w: 21, h: 9, hang: 1.5, deep: 5 }),
     noodle: () => beret({ w: 12, h: 6, hang: 1, deep: 3 }),
   },
   'clean-paste:hat': {
@@ -470,6 +485,8 @@ const PIECES = {
     brick: () => paper({ w: 28, h: 13, brim: 5, news: '#6b7690', deep: 3 }),
     nimbo: () => paper({ w: 27, h: 12, brim: 5, news: '#e2495b', deep: 6 }),
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
+    dunk: () => paper({ w: 15, h: 7, out: 1, deep: 2 }),
+    mop: () => paper({ w: 19, h: 12, out: 1, brim: 4, news: '#6b7690', deep: 6 }),
     noodle: () => paper({ w: 11, h: 8, out: 0, brim: 3, news: '#6b7690', deep: 3 }),
   },
   /* what the chest in the story has for everybody (story.js); Moby has one of his own */
@@ -517,6 +534,8 @@ const PIECES = {
     nimbo: () => camera({ w: 15, h: 8, strap: V(16, 2, 7, 1), pin: [0, 3] }),
     /* one that watches the street */
     nook: () => camera({ w: 11, h: 7, lens: 2, pin: [0, -1] }),
+    dunk: () => ({ ...camera({ w: 11, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
+    mop: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
     noodle: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
   },
   'hwmon:fan': {
@@ -540,6 +559,9 @@ const PIECES = {
     nimbo: () => fan({ size: 11, strap: V(16, 2, 5, 1), pin: [0, 4], c: ['#8a3fc4', '#c77dff', '#f0d6ff'] }),
     /* air conditioning */
     nook: () => fan({ size: 11, pin: [-14, 7] }),
+    dunk: () => ({ ...fan({ size: 11, pin: [0, 2] }), cord: { colours: ['#e2495b', '#a82c47'] } }),
+    /* he has two of these at home, and they are never off */
+    mop: () => ({ ...fan({ size: 11 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
     /* for hot ears */
     noodle: () => ({ ...fan({ size: 11 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
@@ -569,6 +591,8 @@ const PIECES = {
     brick: () => ({ ...clip({ w: 9, h: 8, long: 6, pin: [1, 0] }), cord: { at: [5, 3], colours: ['#7ddb8f', '#2f9a55'] } }),
     nimbo: () => clip({ w: 12, h: 10, long: 7, strap: V(16, 2, 5, 1), pin: [0, 3] }),
     nook: () => clip({ w: 10, h: 8, long: 6, pin: [0, -2] }),
+    dunk: () => ({ ...clip({ w: 8, h: 8, wide: 4, long: 6, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
+    mop: () => ({ ...clip({ w: 10, h: 10 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
     noodle: () => ({ ...clip({ w: 10, h: 9, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
 };
@@ -672,7 +696,7 @@ const SNACKS = {
     COOKIE,
   ],
 };
-const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, noodle: 1 };
+const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, dunk: 1, mop: 1, noodle: 1 };
 
 /* how much a head slopes when it looks to the side */
 const SLOPE = { bruno: -0.14, rollo: 0.12 };

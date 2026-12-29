@@ -151,6 +151,114 @@ const SURPRISES = (() => {
     box(4, 35, w - 8, 1, '#c9965e');
     for (let i = 6; i < w - 5; i += 4) box(i, 37, 2, 2, '#7a5230');
   };
+  /* Dunk: dinner is served under a silver cover, and it is him. A click, and he hands over the bread */
+  const dunk = p => {
+    const { w, h, box } = p,
+      up = Math.round(14 * p.up),
+      tip = p.wig > 0 ? Math.round(Math.sin(p.wig * 1.3)) : 0,
+      hop = p.pop >= 0 ? Math.round(Math.sin((p.pop / 11) * Math.PI) * 5) : 0,
+      cx = 33,
+      foot = 33;
+    if (up) {
+      /* his head, as far as the cover lets it be seen */
+      const y = foot - Math.min(17, up + 3);
+      for (const [a, b, c] of [[-7, 14, 0], [-8, 16, 1], [-9, 18, 2]]) box(cx + a, y + c, b, foot - y - c, INK);
+      box(cx - 7, y + 1, 14, foot - y - 1, '#2f8a5c');
+      box(cx - 8, y + 3, 16, foot - y - 3, '#2f8a5c');
+      box(cx - 5, y + 1, 9, 1, '#5cb884');
+      box(cx + 5, y + 4, 3, foot - y - 4, '#1f6446');
+      for (const s of [-1, 1]) {
+        const e = cx + s * 5 - 1 - (s < 0 ? 1 : 0);
+        if (p.f % 44 < 3) box(e, y + 6, 3, 1, INK);
+        else {
+          box(e, y + 4, 3, 4, INK);
+          box(e + (p.look > 0 ? 2 : 0), y + 4, 1, 1, '#fff');
+        }
+      }
+      if (up > 7) {
+        box(cx - 5, y + 9, 10, 5, INK);
+        box(cx - 4, y + 9, 8, 2, '#f7c64a');
+        box(cx - 4, y + 12, 8, 1, '#d8962a');
+      }
+      if (up > 11) box(cx - 8, foot - 3, 16, 3, '#ffffff');
+    }
+    /* the cover */
+    const base = foot - up - hop;
+    for (let j = 0; j < 20; j++) {
+      const a = Math.round(20 * Math.sqrt(1 - ((19 - j) / 20.5) ** 2)),
+        x = cx + tip,
+        y = base - 20 + j;
+      box(x - a - 1, y, a * 2 + 2, 1, INK);
+      box(x - a, y, a * 2, 1, '#c4ccd8');
+      box(x - a + 2, y, Math.max(2, Math.round(a * 0.5)), 1, '#eef3f8');
+      box(x + Math.round(a * 0.55), y, a - Math.round(a * 0.55), 1, '#8e9aac');
+    }
+    box(cx + tip - 9, base - 21, 18, 1, INK);
+    box(cx + tip - 22, base - 2, 44, 3, INK);
+    box(cx + tip - 21, base - 2, 42, 1, '#eef3f8');
+    box(cx + tip - 21, base - 1, 42, 1, '#8e9aac');
+    box(cx + tip - 3, base - 26, 6, 6, INK);
+    box(cx + tip - 2, base - 25, 4, 4, '#e8b83a');
+    box(cx + tip - 2, base - 25, 2, 1, '#fff0a8');
+    /* the tray, and a cloth */
+    box(3, foot, w - 6, 3, INK);
+    box(4, foot, w - 8, 1, '#eef3f8');
+    box(4, foot + 1, w - 8, 1, '#8e9aac');
+    box(1, foot + 3, w - 2, h - foot - 3, INK);
+    box(2, foot + 4, w - 4, h - foot - 5, '#fffaf0');
+    for (let x = 4; x < w - 4; x += 6) box(x, foot + 4, 1, h - foot - 5, '#d8d0c4');
+    if (p.pop >= 0)
+      for (let i = 0; i < 9; i++) {
+        const a = (Math.PI * (i + 0.5)) / 9,
+          r = 8 + p.pop * 2.8;
+        box(cx - Math.cos(a) * r * 1.3, foot - 6 - Math.sin(a) * r * 0.9 + p.pop * p.pop * 0.12, 2, 2, ['#e6b06a', '#ffe0a8', '#c98f4e'][i % 3]);
+      }
+  };
+  /* Mop: somebody he greets every morning. She is a cactus. Come close and she lifts her hat, and a click makes her bloom */
+  const mop = p => {
+    const { w, h, box } = p,
+      up = Math.round(4 * p.up),
+      s = p.wig > 0 ? Math.round(Math.sin(p.wig * 1.4)) : 0,
+      hop = p.pop >= 0 ? Math.round(Math.sin((p.pop / 11) * Math.PI) * 4) : 0,
+      cx = 33,
+      foot = 33;
+    /* arms and body: a pillar with round ends, ink first */
+    const pillar = (x, y, wide, high, lean) => {
+      for (const ink of [1, 0])
+        for (let j = -ink; j < high + ink; j++) {
+          const end = Math.min(j + ink, high - 1 - j + ink),
+            cut = j < high / 2 ? (end < 1 ? 2 : end < 2 ? 1 : 0) : 0,
+            at = x + (j < high / 2 ? lean : 0);
+          if (ink) box(at + cut - 1, y + j, wide - cut * 2 + 2, 1, INK);
+          else {
+            box(at + cut, y + j, wide - cut * 2, 1, '#4f9a5c');
+            box(at + cut, y + j, 2, 1, '#86c878');
+            box(at + wide - cut - 2, y + j, 2, 1, '#2f6e48');
+            if (wide > 8 && j > 1) box(at + (wide >> 1), y + j, 1, 1, '#3c8450');
+          }
+        }
+    };
+    const wave = p.up > 0.6 ? (p.f >> 2) % 2 : 0;
+    pillar(cx - 19 + s, foot - 15, 6, 11, 0);
+    box(cx - 18, foot - 8, 12, 6, INK); box(cx - 17, foot - 7, 11, 4, '#4f9a5c'); box(cx - 17, foot - 4, 11, 1, '#2f6e48'); box(cx - 18 + s, foot - 9, 4, 4, '#4f9a5c');
+    pillar(cx + 13 + s, foot - 20 - (up ? 2 : 0) - wave, 6, 13 + (up ? 2 : 0) + wave, 0);
+    box(cx + 6, foot - 11, 13, 6, INK); box(cx + 6, foot - 10, 12, 4, '#4f9a5c'); box(cx + 6, foot - 7, 12, 1, '#2f6e48'); box(cx + 14 + s, foot - 12, 4, 4, '#4f9a5c');
+    pillar(cx - 8, foot - 21, 16, 23, s);
+    for (const [x, y] of [[-6, -13], [4, -18], [-5, -5], [5, -6], [2, -11], [-17, -11], [15, -14]]) box(cx + x + (y < -11 ? s : 0), foot + y, 1, 2, '#fff6d8');
+    /* a face, if you like: two holes a woodpecker made. They only show when nobody but you looks */
+    if (p.up > 0.3) for (const e of [-5, 3]) if (p.f % 50 > 2) { box(cx + e + s, foot - 15, 3, 3, INK); box(cx + e + s + (p.look > 0 ? 2 : p.look < 0 ? 0 : 1), foot - 15, 1, 1, '#fff'); } else box(cx + e + s, foot - 14, 3, 1, INK);
+    /* flowers, for a moment */
+    if (p.pop >= 0) for (const [x, y] of [[-17, -17], [15, -22], [-10, -13], [8, -16]]) { box(cx + x - 1, foot + y, 5, 3, INK); box(cx + x, foot + y - 1, 3, 5, INK); box(cx + x, foot + y, 3, 3, '#f47aa8'); box(cx + x + 1, foot + y + 1, 1, 1, '#ffe48a'); }
+    /* her hat */
+    const y = foot - 22 - up - hop, x = cx + s * 2;
+    box(x - 14, y, 28, 4, INK); box(x - 13, y + 1, 26, 2, '#f0d08a'); box(x - 13, y + 2, 26, 1, '#c89a50');
+    box(x - 8, y - 6, 16, 7, INK); box(x - 7, y - 7, 14, 1, INK); box(x - 7, y - 6, 14, 6, '#f0d08a'); box(x - 7, y - 6, 3, 6, '#fff0c0'); box(x + 5, y - 6, 2, 6, '#c89a50');
+    box(x - 7, y - 2, 14, 3, '#d8563c'); box(x + 3, y - 4, 4, 4, '#f47aa8'); box(x + 4, y - 3, 1, 1, '#ffe48a');
+    /* the pot */
+    box(cx - 14, foot, 28, 5, INK); box(cx - 13, foot + 1, 26, 3, '#d8703c'); box(cx - 13, foot + 1, 26, 1, '#f4a05c'); box(cx + 9, foot + 1, 4, 3, '#a84a28');
+    for (let j = 0; j < h - foot - 5; j++) { const a = 11 - (j >> 2); box(cx - a - 1, foot + 5 + j, a * 2 + 2, 1, INK); if (j < h - foot - 6) { box(cx - a, foot + 5 + j, a * 2, 1, j === 3 || j === 4 ? '#f8e4bc' : '#c8602f'); box(cx + a - 3, foot + 5 + j, 3, 1, j === 3 || j === 4 ? '#c8a878' : '#98401f'); } }
+    sparks(p, ['#f47aa8', '#ffe48a', '#ffffff'], cx, foot - 14);
+  };
   /* Noodle: a duvet with somebody under it. The ears come up first, and they turn towards you. A click is an alarm clock */
   const noodle = p => {
     const { w, h, box } = p,
@@ -226,7 +334,7 @@ const SURPRISES = (() => {
       for (const s of [-1, 1])
         for (let i = 0; i < 3; i++) box(cx + s * (22 + i * 3 + p.pop * 0.7), 10 + i * 6 - (i === 0 ? p.pop * 0.4 : 0), 4, 2, ['#ffd45e', '#ff7a5c', '#ffd45e'][i]);
   };
-  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, noodle };
+  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, noodle };
   return { draw };
 })();
 /* press: what a click does. still: no movement for people who asked for none. who: whose page this is */

@@ -36,6 +36,8 @@ const OWN = {
   brick: { snap: 'Snap', wall: 'Talking to a wall' },
   nimbo: { rain: 'Raining', crash: 'Crashed' },
   nook: { home: 'Nobody home', move: 'Moving out' },
+  mop: { bonk: 'Into the wall', spit: 'Spitting' },
+  dunk: { goodday: 'Good day', devil: 'A bit of a devil' },
   noodle: { nap: 'Taking a nap', wire: 'Not a noodle' },
 };
 const EGGS = [3, 8];

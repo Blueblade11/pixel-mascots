@@ -32,7 +32,7 @@ test('a background leaves no gap, at any width', () => {
       assert.equal(clear(p), 0, `${x} at ${width}`);
     }
 });
-test('with one mascot or with nine of them: narrow, wide and tall pictures are filled too', () => {
+test('with one mascot or with eleven of them: narrow, wide and tall pictures are filled too', () => {
   for (const x of SCENES)
     for (const [w, h] of [
       [84, 200],

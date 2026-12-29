@@ -13,18 +13,21 @@ import { cave } from './cave.js';
 import { dunes } from './dunes.js';
 import { live, SPEED } from './live.js';
 import { meadow } from './meadow.js';
+import { pasture } from './pasture.js';
 import * as places from './places.js';
+import { river } from './river.js';
 import { rooms } from './rooms.js';
 import { seafloor } from './sea.js';
 import { site } from './site.js';
 import { throneRoom } from './throne.js';
 import * as first from './stages.js';
 import * as second from './scenery.js';
+import * as third from './outings.js';
 import * as trips from './trips.js';
 export { FEET, HIGH, SPEED, WIDE };
 export { NAMES, OWN, REWARDS, TRIPS, backsOf, nameOf } from './list.js';
 
-const DRAW = { meadow, cave, dunes, seafloor, site, throne: throneRoom };
+const DRAW = { meadow, cave, river, dunes, seafloor, site, pasture, throne: throneRoom };
 for (const id of ['rainforest', 'spring', 'pond', 'harbour', 'clouds', 'street']) DRAW[id] = places[id];
 for (const id of ['beach', 'city', 'desert', 'woods', 'cabin', 'moon']) DRAW[id] = trips[id];
 for (const id in rooms) DRAW['room:' + id] = rooms[id];
@@ -72,7 +75,7 @@ export function cut(scene, w, h, { f = 0, feet = h - (HIGH - FEET), ...look } = 
 /* What some easter eggs are played in front of (player/staged.js). They are no backgrounds one can pick, so they have no name.
    middle: the column of the picture whoever it is stands on; on: how far what moves in it has got, 0 to 1;
    flip: it will be shown the other way round, so words have to be written backwards */
-const stages = { ...first, ...second };
+const stages = { ...first, ...second, ...third };
 export const STAGES = Object.keys(stages);
 export function stageOf(scene, w, h, { feet = h - (HIGH - FEET), middle = w >> 1, on = 1, flip = false } = {}) {
   const half = Math.max(middle, w - middle) + 1,

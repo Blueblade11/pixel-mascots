@@ -1199,6 +1199,346 @@ function nook(p) {
   dim(p, 0.36);
 }
 
+/* ---- Dunk: a parlour, and on the shelf what has to go back to its owners ---- */
+const portrait = (p, x, y) => {
+  p.part(t => (t.ell(x, y, 9, 11.4, '#c8963c'), t.ell(x - 0.6, y - 0.6, 8, 10.4, '#f0cc70')));
+  p.ell(x, y, 6.8, 9.2, INK);
+  p.ell(x, y, 6, 8.4, '#d8c49c');
+  p.art(
+    x - 5,
+    y - 7,
+    [
+      '...hhhh....',
+      '...hhhh....',
+      '...rrrr....',
+      '..hhhhhh...',
+      '...gggg....',
+      '..ogkgg....',
+      '.oogggg....',
+      '....ggg....',
+      '...wwwww...',
+      '..cccccccc.',
+      '..cycccccc.',
+      '..cccccccc.',
+    ],
+    { h: '#2b2838', r: '#b8564a', g: '#2f8a5c', k: INK, o: '#f0b43c', w: '#ffffff', c: '#5a4a72', y: '#ffd45e' },
+  );
+};
+function dunk(p) {
+  shell(p, {
+    wall: [
+      '#4f7a6c',
+      q => {
+        for (let x = 0; x < W; x += 16) {
+          q.rect(x, 0, 1, WALL, '#5f8c7c');
+          q.rect(x + 8, 0, 1, WALL, '#456c60');
+        }
+        for (let r = 0; r < 5; r++)
+          for (let i = 0; i < W / 16; i++)
+            q.art(i * 16 + 2, r * 16 + (i % 2) * 8 + 3, ['..l..', '.lgl.', 'lgggl', '.lgl.', '..l..'], {
+              l: '#6b9a88',
+              g: '#5a8676',
+            });
+        /* panels along the foot of it */
+        q.rect(0, 58, W, 18, '#e6dcc4');
+        q.rect(0, 57, W, 1, INK);
+        q.rect(0, 58, W, 1, '#fffaf0');
+        q.rect(0, 60, W, 1, '#c4b698');
+        for (let x = 3; x < W; x += 20) {
+          q.rect(x, 63, 15, 10, '#cdbf9f');
+          q.rect(x + 1, 64, 14, 9, '#f4ecd8');
+          q.rect(x + 1, 64, 13, 8, '#e0d5ba');
+        }
+      },
+    ],
+    skirt: '#f0e8d4',
+    floor: '#8a5f44',
+  });
+  beam(p, '#f0e8d4');
+  /* the window, with his river in it */
+  pane(p, 50, 14, 34, 34, '#f6eeda', t => {
+    sky(t, ['#9ab8dc', '#c4d2dc', '#f4e2c0', '#5b95b4', '#4a86ae']);
+    t.ell(5, 18, 9, 4, '#7ba064');
+    t.ell(24, 18, 9, 5, '#b89850');
+    t.rect(0, 18, 30, 1, '#4f7a66');
+    for (let i = 0; i < 9; i++) t.rect(hash(i) * 28, 20 + hash(i + 5) * 9, 4, 1, '#a8cbd8');
+  });
+  for (const [x, s] of [
+    [45, 1],
+    [79, -1],
+  ])
+    p.part(t => {
+      for (let j = 0; j < 40; j++) {
+        const w = 10 - Math.round(4 * Math.sin(Math.min(1, j / 26) * Math.PI * 0.5)) + (j > 27 ? 2 : 0),
+          at = s > 0 ? x : x + 10 - w;
+        t.rect(at, 12 + j, w, 1, '#7a2f45');
+        for (let i = 1; i < w; i += 3) t.put(at + i, 12 + j, '#a34a60');
+        t.put(at + w - 1, 12 + j, '#561f35');
+        if (j === 26 || j === 27) t.rect(at, 12 + j, w, 1, '#e8c05a');
+      }
+    });
+  p.wood(41, 9, 52, 3, '#c99b5a');
+  /* what Gus took this week, with a label on each */
+  under(p, 5, 83, 34);
+  shelves(p, 6, 26, 32, 55, '#7a4a2e', [
+    (x, y) => {
+      p.part(t => {
+        for (let j = 0; j < 8; j++) t.rect(x + 6 - Math.min(4, j * 0.8), y - 9 + j, 2 + Math.min(8, j * 1.6), 1, '#e8b83a');
+        t.rect(x + 1, y - 1, 12, 1, '#c08c22');
+      });
+      p.part(t => {
+        t.rect(x + 17, y - 5, 5, 5, '#4a86ae');
+        t.rect(x + 17, y - 5, 1, 5, '#7cb4d0');
+        t.rect(x + 22, y - 4, 2, 3, '#4a86ae');
+      });
+    },
+    (x, y) => {
+      p.part(t => {
+        t.rect(x + 3, y - 10, 4, 8, '#5a7a4c');
+        t.rect(x + 3, y - 4, 9, 4, '#5a7a4c');
+        t.rect(x + 3, y - 10, 1, 9, '#86a86c');
+        t.rect(x + 2, y - 1, 11, 1, '#33402c');
+      });
+      p.part(t => {
+        for (let j = 0; j < 5; j++) t.rect(x + 19 - j / 2, y - 11 + j, 1 + j, 1, '#d6453d');
+        t.rect(x + 17, y - 6, 5, 3, '#f2c9a4');
+        t.rect(x + 17, y - 4, 5, 4, '#f4f0e8');
+        t.rect(x + 16, y - 2, 7, 2, '#4a7ab0');
+      });
+    },
+    (x, y) => {
+      p.part(t => {
+        t.ell(x + 7, y - 5, 5, 5, '#f4ecdc');
+        t.ell(x + 7, y - 5, 3.6, 3.6, '#ffffff');
+        t.rect(x + 3, y - 11, 3, 2, '#d0453c');
+        t.rect(x + 9, y - 11, 3, 2, '#d0453c');
+      });
+      p.rect(x + 7, y - 8, 1, 4, INK);
+      p.rect(x + 7, y - 5, 3, 1, INK);
+      p.part(t => {
+        t.rect(x + 16, y - 6, 8, 2, '#c8d0dc');
+        t.rect(x + 18, y - 3, 6, 3, '#d8a04a');
+        t.ell(x + 17, y - 4, 2, 2, '#c8d0dc');
+      });
+    },
+  ]);
+  for (const [x, y] of [
+    [20, 40],
+    [33, 40],
+    [21, 57],
+    [32, 57],
+    [21, 75],
+    [33, 75],
+  ]) {
+    p.rect(x - 2, y - 1, 4, 3, '#fff8e4');
+    p.rect(x - 1, y, 2, 1, '#b8564a');
+  }
+  p.block(11, 17, 22, 8, '#fff8ea');
+  /* an arrow that means: back to where it came from */
+  p.art(15, 19, ['..r..........', '.rr..........', 'rrrrrrrrrrrrr', '.rr..........', '..r..........'], { r: '#b8564a' });
+  /* the desk: a letter, a pen, tea and a green lamp */
+  under(p, 90, 84, 44);
+  p.wood(92, 66, 3, 18, '#6e4429');
+  p.wood(129, 66, 3, 18, '#6e4429');
+  p.wood(115, 66, 14, 13, '#8a5736');
+  p.rect(119, 69, 6, 1, '#e8c05a');
+  p.rect(116, 72, 12, 1, '#54301e');
+  p.rect(119, 75, 6, 1, '#e8c05a');
+  p.wood(89, 62, 46, 4, '#8a5736');
+  p.part(t => {
+    t.rect(96, 58, 6, 4, '#f8f2e4');
+    t.rect(102, 59, 1, 2, '#f8f2e4');
+    t.rect(94, 61, 10, 1, '#c8dce4');
+  });
+  p.rect(97, 58, 4, 1, '#a8683c');
+  p.part(t => t.rect(106, 60, 10, 2, '#fff8e8'), '#8a7a64');
+  p.rect(108, 60, 5, 1, '#8a9ab0');
+  p.part(t => {
+    t.rect(118, 59, 3, 3, '#34405c');
+    for (let j = 0; j < 9; j++) t.rect(119 + j / 2, 58 - j, j > 2 ? 2 : 1, 1, '#ffffff');
+  });
+  p.part(t => {
+    t.rect(127, 52, 1, 9, '#d8a83c');
+    t.rect(124, 60, 7, 2, '#d8a83c');
+    for (let j = 0; j < 5; j++) t.rect(123 - j * 0.5, 47 + j, 9 + j, 1, j < 1 ? '#7fd09c' : j < 4 ? '#3f9a66' : '#2c7a50');
+  });
+  p.rect(122, 52, 11, 1, '#fff2c0');
+  p.glow(127, 56, 24, 18, '#ffe2a0', 0.5);
+  /* great-grandfather, who had the hat first */
+  portrait(p, 111, 32);
+  rug(p, 67, 66, '#34506e', '#e8c878');
+  dim(p, 0.4);
+}
+
+/* ---- Mop: a hut from the mountains, and a computer that answers from down there on the floor ---- */
+const WOVEN = ['r..r..r.', 'rr.r.rr.', '.y.w.y..', 'y.www.y.', '.y.w.y..', 'rr.r.rr.', 'r..r..r.'];
+function mop(p) {
+  shell(p, {
+    wall: [
+      '#e2bd92',
+      q => {
+        for (let i = 0; i < W * 0.8; i++) {
+          const x = hash(i * 3 + 1) * W,
+            y = hash(i * 7 + 5) * WALL;
+          q.rect(x, y, 2 + hash(i) * 4, 1, i % 3 ? '#d6ae82' : '#eecda6');
+        }
+        q.rect(0, 53, W, 27, '#b8623e');
+        q.rect(0, 53, W, 1, '#d8845a');
+        q.rect(0, 41, W, 11, '#f0dcb8');
+        q.rect(0, 41, W, 1, '#a04a34');
+        q.rect(0, 51, W, 1, '#a04a34');
+        for (let x = 0; x < W; x += 8) q.art(x, 43, WOVEN, { r: '#b84a3a', y: '#d8983a', w: '#4a7a8c' });
+        for (let i = 0; i < W * 0.4; i++)
+          q.rect(hash(i * 5 + 2) * W, 55 + hash(i * 9) * 20, 2 + hash(i + 3) * 4, 1, i % 2 ? '#a85634' : '#c8724c');
+      },
+    ],
+    skirt: '#7a4630',
+    floor: '#b08258',
+  });
+  beam(p, '#6a4630');
+  /* the loom, with a blanket half done. The pattern goes wrong further up */
+  under(p, 4, 83, 36);
+  p.wood(6, 20, 4, 63, '#8f5f3c');
+  p.wood(33, 20, 4, 63, '#8f5f3c');
+  p.part(t => {
+    t.rect(10, 28, 23, 44, '#e8d8b8');
+    for (let x = 11; x < 33; x += 2) t.rect(x, 28, 1, 22, '#a8906c');
+    for (let y = 50; y < 72; y++)
+      for (let x = 10; x < 33; x++) {
+        const off = y < 57 ? Math.floor((57 - y) / 2) * 2 : 0,
+          k = (Math.abs(((x + off) % 12) - 6) + (y % 8 < 4 ? y % 4 : 3 - (y % 4))) % 6;
+        t.put(x, y, y % 8 === 0 ? '#8a3a2c' : k < 2 ? '#e0a040' : k < 4 ? '#c8583c' : '#4a7a8c');
+      }
+  });
+  p.wood(3, 23, 37, 5, '#a87148');
+  p.wood(3, 72, 37, 5, '#a87148');
+  p.wood(12, 47, 19, 2, '#d8b078');
+  /* a window onto the mountains */
+  pane(p, 53, 12, 30, 25, '#8f5f3c', t => {
+    sky(t, ['#7cbbe6', '#a0d0ec', '#c4e2ee', '#d8e8d8']);
+    for (let x = 0; x < t.w; x++) {
+      const y = 6 + Math.abs(x - 9) * 0.9,
+        z = 8 + Math.abs(x - 21) * 0.8,
+        top = Math.min(y, z);
+      t.rect(x, top, 1, t.h - top, '#7d86a8');
+      t.rect(x, top, 1, Math.max(1, 5 - Math.abs((y < z ? x - 9 : x - 21) * 0.6)), '#ffffff');
+      t.rect(x, 17 + Math.sin(x / 5), 1, 6, '#96a04a');
+    }
+  });
+  /* a portrait, upside down, and the mirror with its face to the wall. Nobody has told him */
+  frame(p, 41, 14, 10, 13, '#c89a4c', t => {
+    t.rect(0, 0, t.w, t.h, '#8fb8b0');
+    t.rect(1, 0, 4, 3, '#d8743c');
+    t.rect(2, 3, 2, 3, '#d8743c');
+    t.rect(1, 5, 4, 3, '#b8522c');
+    t.rect(1, 5, 3, 1, '#fff0dc');
+    t.put(1, 8, '#d8743c');
+    t.put(4, 8, '#d8743c');
+  });
+  p.line(
+    [
+      [87, 16],
+      [92, 11],
+      [97, 16],
+    ],
+    '#6a5040',
+  );
+  p.part(
+    t => (
+      t.ell(92, 22, 6, 7, '#a87a50'),
+      t.ell(92, 22, 4.4, 5.4, '#8a6040'),
+      t.rect(88, 22, 9, 1, '#a87a50'),
+      t.rect(92, 17, 1, 11, '#a87a50')
+    ),
+  );
+  /* a bed of straw with a blanket */
+  under(p, 42, 84, 38);
+  p.part(t => {
+    for (let y = 72; y < 84; y++)
+      for (let x = 42; x < 79; x++) {
+        if (y < 74 + (hash(x * 3) > 0.5 ? 1 : 0) - (x < 48 ? 2 : 0)) continue;
+        const k = hash(Math.floor((x + y * 2) / 3) * 5 + y);
+        t.put(x, y, k > 0.7 ? '#f0d078' : k > 0.3 ? '#dcb458' : '#b88a3c');
+      }
+  });
+  p.part(t => {
+    for (let y = 71; y < 83; y++)
+      for (let x = 55; x < 74; x++)
+        t.put(x, y, x < 57 ? '#e8785a' : x % 5 === 0 ? '#e8b84a' : y > 80 ? '#983a30' : y % 4 === 3 ? '#4a7a8c' : '#c04e3c');
+    for (let x = 55; x < 74; x += 2) t.put(x, 83, '#f0dcb8');
+  });
+  p.part(t => (t.ell(48, 71, 6, 3.4, '#f6ead2'), t.ell(47, 70, 4, 1.6, '#ffffff')));
+  /* the shelf with everything that is no use against a fringe */
+  board(p, 84, 37, 46, '#8f5f3c');
+  p.part(t => {
+    t.rect(87, 30, 7, 7, '#8fc0c8');
+    t.rect(87, 30, 1, 7, '#d8f0f0');
+  });
+  for (const [x, c, h] of [
+    [88, '#e0584a', 6],
+    [90, '#f0c050', 8],
+    [92, '#4a9a6a', 5],
+  ])
+    p.rect(x, 30 - h, 1, h, c);
+  p.part(t => {
+    /* a hair dryer */
+    t.rect(99, 28, 9, 5, '#d86a9a');
+    t.rect(99, 28, 9, 1, '#ffa8c8');
+    t.rect(97, 29, 2, 3, '#5a4a58');
+    t.rect(104, 33, 3, 4, '#a84a78');
+  });
+  p.part(t => {
+    /* and glasses, on a stand */
+    t.rect(118, 33, 2, 4, '#a87148');
+    t.rect(116, 36, 6, 1, '#a87148');
+  });
+  p.part(t => (t.ell(115, 31, 3, 2.6, '#c8ecf4'), t.ell(122, 31, 3, 2.6, '#c8ecf4'), t.rect(117, 30, 3, 1, '#3a3440')));
+  p.put(114, 30, '#ffffff');
+  p.put(121, 30, '#ffffff');
+  /* the computer: it answers from down there, not from far away */
+  under(p, 81, 84, 32);
+  p.wood(83, 65, 3, 19, '#8a5c38');
+  p.wood(107, 65, 3, 19, '#8a5c38');
+  p.wood(80, 62, 32, 4, '#b8804e');
+  p.block(94, 59, 6, 3, '#4a4650');
+  p.block(86, 43, 22, 16, '#5a5560');
+  p.rect(88, 45, 18, 12, '#2a1820');
+  for (const [y, w, c] of [
+    [47, 11, '#ffb070'],
+    [49, 7, '#e07a4a'],
+    [51, 13, '#ffb070'],
+    [53, 9, '#e07a4a'],
+  ])
+    p.rect(90, y, w, 1, c);
+  p.glow(97, 51, 24, 20, '#ff9a5a', 0.3);
+  under(p, 112, 84, 20);
+  p.block(113, 53, 17, 31, '#3c3a48');
+  p.rect(115, 56, 13, 21, '#1a1a26');
+  for (const [x, y] of [
+  [121, 63],
+  [121, 72],
+]) {
+    p.ell(x, y, 4, 4, '#4a5a70');
+    p.ell(x, y, 3, 3, '#22283a');
+    p.put(x, y, '#c8f4ff');
+  }
+  p.rect(115, 79, 8, 1, '#1a1a26');
+  p.glow(121, 67, 20, 24, '#5ac8ff', 0.4);
+  /* socks dry on it */
+  for (const [x, c] of [
+    [114, '#e8c04a'],
+    [119, '#5a9ab0'],
+    [124, '#d8604a'],
+  ])
+    p.part(t => {
+      t.rect(x, 51, 3, 6, c);
+      t.rect(x, 56, 4, 2, c);
+      t.rect(x, 52, 3, 1, '#f8ecd4');
+    });
+  rug(p, 68, 54, '#a83e34', '#f0c868');
+  dim(p, 0.36);
+}
+
 /* ---- Noodle: a bed, a clock he doesn't look at, and wires that go somewhere ---- */
 const lead = (p, pts, [ink, c, light]) => {
   /* a wire that hangs through these points, with its outline */
@@ -1354,7 +1694,7 @@ function noodle(p) {
   dim(p, 0.4);
 }
 
-export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, noodle };
+export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, noodle };
 export function room(id) {
   const p = new Picture(W, H);
   ROOMS[id](p);

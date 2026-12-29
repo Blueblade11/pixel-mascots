@@ -74,6 +74,7 @@ export const SCENES = {
   siesta: 'A quiet hour',
   cycle: 'Round it goes',
   repairs: 'Fixing the house',
+  hotel: 'A room for the night',
   weathercock: 'Where the wind blows',
   fence: 'A wall between them',
   tornmap: 'The torn map',

@@ -20,6 +20,8 @@ export const LIKES = {
   brick: ['hearts', 'ponder', 'nod', 'proud', 'measure', 'click'],
   nimbo: ['hearts', 'ponder', 'nod', 'proud', 'emoji', 'bow'],
   nook: ['hearts', 'think', 'nod', 'wave', 'read'],
+  mop: ['hearts', 'ponder', 'nod', 'proud', 'stare', 'lost', 'sway'],
+  dunk: ['hearts', 'ponder', 'nod', 'proud', 'bow', 'read'],
   noodle: ['hearts', 'ponder', 'nod', 'ears', 'proud', 'yawn'],
 };
 /* a mascot that came later does what all of them can */

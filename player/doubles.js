@@ -962,6 +962,80 @@ export const DOUBLES = {
       );
     },
   }),
+  /* is everybody here? He counts them, and never himself. Somebody has to be missing */
+  headcount: kind('mop', 3, {
+    longest: 90000,
+    play: async s => {
+      const c = crew(s, 6),
+        { all, tell } = c,
+        u = s.u,
+        n = all.length,
+        spots = await line(s, c, 54, i => (i ? -1 : 1), 66),
+        first = all[0],
+        last = all[n - 1],
+        idle = x => x.loop(x.pick('quiet'));
+      const count = async (who, others) => {
+        s.says(who, 'Is everybody here?', 1700);
+        await s.wait(1900);
+        for (const [i, p] of others.entries()) {
+          s.says(who, `${i + 1}`, 620, { pitch: 0.9 + i * 0.06 });
+          tell(p, x => x.act('nod', { rate: 1.6 }).then(() => idle(x)));
+          await s.wait(760);
+        }
+        await s.wait(500);
+      };
+      await count(first, all.slice(1));
+      s.says(first, 'One of us is missing!', 2000, { pitch: 1.2 });
+      await s.wait(500);
+      await s.all(all.map((p, i) => tell(p, x => x.wait(i * 70).then(() => x.act('scared', { rate: 1.3 })))));
+      /* they look for him, each in another direction, and two of them find somebody */
+      const [a, b] = [all[1], all[2]],
+        mid = (spots[1] + spots[2]) / 2,
+        near = Math.min(23 * u, (spots[2] - spots[1]) / 2);
+      s.says(a, 'Hello?', 1300);
+      setTimeout(() => s.open && s.says(b, 'Hello?', 1300, { pitch: 1.15 }), 700);
+      await s.all(
+        all.map((p, i) =>
+          tell(p, async x => {
+            await x.wait(i * 90);
+            await x.walk(clamp(spots[i] + (p === a ? -14 : p === b ? 14 : i ? 26 : -22) * u, ...x.range()));
+            idle(x);
+            if (p !== a && p !== b) return;
+            await x.walk(p === a ? mid - near : mid + near);
+            idle(x);
+          }),
+        ),
+      );
+      s.sound('knock', { x: mid, loud: 0.6 });
+      await s.all([a, b].map(p => tell(p, x => x.act('scared', { rate: 1.6 }))));
+      s.says(a, 'Found one!', 1500);
+      await s.wait(500);
+      s.says(b, 'Found one!', 1500, { pitch: 1.15 });
+      await s.wait(1700);
+      await s.all(
+        all.map((p, i) =>
+          tell(p, async x => {
+            await x.walk(spots[i]);
+            x.dir = p === last ? -1 : 1;
+            idle(x);
+          }),
+        ),
+      );
+      await count(last, all.slice(0, -1).reverse());
+      /* and there he is, right beside them */
+      await tell(first, async x => {
+        x.dir = -1;
+        idle(x);
+        await x.wait(500);
+        await x.play('lamp');
+        idle(x);
+      });
+      s.says(first, 'There you are. Now we are all here!', 2300);
+      await s.wait(900);
+      s.sound('tada', { loud: 0.5 });
+      await s.all(all.map((p, i) => tell(p, x => x.wait(i * 90).then(() => x.act('party', { rate: 1.2 })))));
+    },
+  }),
   /* one yawn is enough for all of them. And nobody wants to be the first to get up */
   yawns: kind('noodle', 3, {
     longest: 90000,

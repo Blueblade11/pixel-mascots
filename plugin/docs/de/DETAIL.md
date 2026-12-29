@@ -10,6 +10,8 @@ Kleine Pixel-Maskottchen, die in deinem Fenster leben. Sie stehen auf dem Nachri
 - **Brick**, unsere Version von Claude: ein kleiner Block aus Ton, in jeder Hinsicht solide
 - **Nimbo**, unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm und dem Wetter zur Laune
 - **Nook**, unsere Version von OpenCode: ein kleines Haus auf zwei Beinen und der Kerl, der darin wohnt
+- **Dunk**, eine Stockente mit sehr guten Manieren, die zurückbringt, was Gus genommen hat
+- **Mop**, ein Lama mit Wolle in den Augen, das den Kleiderständer grüßt und alle beim falschen Namen nennt
 - **Noodle**, ein Fennek mit Ohren so groß wie er selbst, der alles hört und lieber liegen würde
 
 Fang mit einem an, am Ende sind alle auf einmal da.

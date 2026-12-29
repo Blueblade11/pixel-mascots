@@ -18,13 +18,15 @@ function bricks(p, x0, y0, w, h, at = 0) {
     }
 }
 
-/* ---- the house, seen like a doll's house: rooms open, a frame of bricks round them. The ninth is in a tower on the roof ---- */
+/* ---- the house, seen like a doll's house: rooms open, a frame of bricks round them. On the roof the ninth
+   has a tower, the tenth a hut and the eleventh a dune. On a narrow page only the first two of them fit up there ---- */
+const UPSTAIRS = [1, 3, 2, 0];
 export const plan = cols => {
   const side = cols > 2 ? 10 : 5,
     gap = cols > 2 ? 8 : 6,
     slab = 18,
-    rows = 8 / cols,
-    tower = cols > 2 ? 1 : 0,
+    wide = cols > 2,
+    rows = wide ? 2 : 5,
     w = side * 2 + cols * ROOM.w + (cols - 1) * gap;
   return {
     cols,
@@ -33,9 +35,9 @@ export const plan = cols => {
     slab,
     h: 6 + rows * (ROOM.h + slab),
     at: i =>
-      i < 8
-        ? { x: side + (i % cols) * (ROOM.w + gap), y: 6 + Math.floor(i / cols) * (ROOM.h + slab) }
-        : { x: side + tower * (ROOM.w + gap), y: -ROOM.h - slab },
+      i < 8 || (i > 9 && !wide)
+        ? { x: side + (i % cols) * (ROOM.w + gap), y: 6 + Math.floor((i < 8 ? i : i - 2) / cols) * (ROOM.h + slab) }
+        : { x: side + (wide ? UPSTAIRS[i - 8] : i - 8) * (ROOM.w + gap), y: -ROOM.h - slab },
   };
 };
 export function walls(cols) {
@@ -47,7 +49,7 @@ export function walls(cols) {
   p.rect(f.w - 1, 0, 1, f.h, INK);
   p.rect(1, 0, 1, f.h, '#e09a78');
   for (let r = 0; r < f.rows; r++) {
-    const y = f.at(r * cols).y + ROOM.h;
+    const y = 6 + r * (ROOM.h + f.slab) + ROOM.h;
     /* a ledge of stone between two floors, with a place for the name under each room */
     const [a, b, c, d] = tones('#cdb894');
     p.rect(0, y, f.w, f.slab, b);
@@ -64,8 +66,8 @@ export function walls(cols) {
     for (let i = 0; i < f.w / 3; i++)
       p.rect(hash(i + r * 90) * f.w, y + 4 + hash(i + 9 + r) * (f.slab - 9), 2, 1, i % 2 ? mix(b, a, 0.35) : c);
   }
-  for (let i = 0; i < 8; i++) {
-    const { x, y } = f.at(i);
+  for (let k = 0; k < f.rows * cols; k++) {
+    const { x, y } = f.at(k < 8 ? k : k + 2);
     p.rect(x - 1, y - 1, ROOM.w + 2, ROOM.h + 1, INK);
   }
   return p;
@@ -157,7 +159,10 @@ function tower(p, x, y, slab) {
   p.ell(mid, eaves - 16, 6.6, 6.6, '#7a4a34');
   p.ell(mid, eaves - 16, 5.6, 5.6, '#ffcf73');
   p.rect(mid - 4, eaves - 20, 8, 3, '#ffe6a2');
-  p.part(t => t.art(mid - 4, eaves - 19, ['f.....f', 'fp...pf', 'fpf.fpf', '.fffff.', '.kfffk.', '.wwkww.', '..www..'], { f: '#f0bf7c', p: '#f2a493', k: INK, w: '#fff4e2' }), '#8a5a24');
+  p.part(
+    t => t.art(mid - 3, eaves - 16, ['.yyy.', 'ykyyy', 'oyyyy', '.yyyy', 'yyyyy'], { y: '#ffe25a', k: INK, o: '#ff9d3c' }),
+    '#8a5a24',
+  );
   p.block(x - 10, eaves - 1, w + 20, 5, '#8d9aa0');
   p.rect(x - 9, eaves + 1, w + 18, 1, '#5f6c74');
   /* the ledge */
@@ -173,6 +178,189 @@ function tower(p, x, y, slab) {
   for (let i = 0; i < 40; i++)
     p.rect(x - 7 + hash(i + 70) * (w + 12), low + 3 + hash(i + 9) * (slab - 9), 2, 1, i % 2 ? mix(b, a, 0.35) : c);
 }
+/* a hut out of clay, thatched, as they build them high up in the mountains. Somebody carried it up here in one piece */
+function hut(p, x, y, slab) {
+  const w = ROOM.w,
+    mid = x + w / 2,
+    eaves = y - 5,
+    low = y + ROOM.h;
+  /* the chimney, of stones from a field */
+  const cx = x + w - 38;
+  p.part(t => {
+    for (let j = 0; j < 32; j++)
+      for (let i = 0; i < 15; i++) {
+        const r = Math.floor(j / 5),
+          k = (i + (r % 2) * 4) % 8;
+        t.put(
+          cx + i,
+          eaves - 40 + j,
+          k === 7 || j % 5 === 4 ? '#5a5258' : k < 2 || j % 5 === 0 ? '#c4bab2' : i > 11 ? '#7e767a' : '#a0968f',
+        );
+      }
+  });
+  p.block(cx - 2, eaves - 43, 19, 4, '#8e8684');
+  /* the walls: clay, with straw in it, on a foot of field stones */
+  p.part(t => {
+    for (const [a, wide] of [
+      [x - 7, 6],
+      [x + w + 1, 6],
+    ])
+      for (let j = -6; j < ROOM.h; j++) {
+        const bump = Math.round(Math.sin(j / 9 + a) * 0.6);
+        t.rect(a + (a < x ? bump : 0), y + j, wide + (a < x ? -bump : bump), 1, '#d8925c');
+        t.rect(a + (a < x ? bump : 0), y + j, 1, 1, '#f0b67e');
+        t.rect(a + wide - 2, y + j, 2, 1, '#b06c42');
+        if (hash(j * 7 + a) > 0.72) t.rect(a + 1 + hash(j + a) * 3, y + j, 2, 1, hash(j) > 0.5 ? '#f2cf8c' : '#a4623c');
+        if (j > ROOM.h - 26) {
+          const r = Math.floor(j / 5);
+          t.rect(a, y + j, wide, 1, j % 5 === 0 ? '#5a5258' : j % 5 === 1 ? '#c4bab2' : ['#a0968f', '#8e8684', '#b0a69e'][r % 3]);
+        }
+      }
+    t.rect(x - 7, y - 6, w + 14, 5, '#d8925c');
+  });
+  p.rect(x - 1, y - 1, w + 2, ROOM.h + 1, INK);
+  /* thatch: long straw in three layers, each hanging over the next one */
+  p.part(t => {
+    const high = 37;
+    for (let j = 0; j < high + 5; j++) {
+      const half = Math.min(82, 26 + Math.sqrt(j / high) * 54 + j * 0.04);
+      for (let i = Math.round(mid - half); i < mid + half; i++) {
+        const edge = hash(i * 3 + 7) * 4;
+        if (j > high + edge) continue;
+        const slope = (i - mid) / 82,
+          lane = Math.floor(i - slope * j * 0.7),
+          layer = [13, 26].find(q => j >= q + hash(lane * 5 + q) * 3 && j < q + 3 + hash(lane * 5 + q) * 3),
+          k = hash(lane * 11 + Math.floor((j + lane * 3) / 9));
+        t.put(
+          i,
+          eaves - high + 3 + j,
+          j > high - 2 + edge * 0.4
+            ? '#94703a'
+            : layer
+              ? '#8a6634'
+              : k > 0.78
+                ? '#f6dc90'
+                : k > 0.34
+                  ? '#dcb45c'
+                  : k > 0.12
+                    ? '#c0944a'
+                    : '#a47c3c',
+        );
+      }
+    }
+  });
+  /* the ridge is tied down, or the wind takes it */
+  p.part(t => {
+    for (let i = -29; i < 29; i++) {
+      const lift = Math.abs(i) > 26 ? 1 : 0;
+      t.rect(mid + i, eaves - 38 + lift, 1, 6 - lift * 2, i % 8 === 0 ? '#c8503c' : i % 3 ? '#e8c472' : '#c89c50');
+    }
+  });
+  /* what it stands on: a beam laid across, with the name on it */
+  p.wood(x - 9, low, w + 18, slab - 1, '#cfa06a', 6);
+  for (const k of [-5, w + 3]) {
+    p.rect(x + k, low + 4, 2, 2, INK);
+    p.rect(x + k, low + 4, 1, 1, '#e8c890');
+  }
+}
+/* a dune with a den in it. He carried the sand up here himself, one paw at a time, because it is warm to lie on. The ears are
+   made of sand too, and so is the goose's place between them */
+function den(p, x, y, slab) {
+  const w = ROOM.w,
+    mid = x + w / 2,
+    low = y + ROOM.h,
+    [dark, , sand, light] = tones('#e6bd80');
+  /* two ears, as he sees himself */
+  for (const s of [-1, 1])
+    p.part(t => {
+      for (let j = 0; j < 36; j++) {
+        const half = Math.min(11, 1 + j * 0.62),
+          cx = mid + s * (48 - j * 0.28);
+        t.rect(cx - half, y - 47 + j, half * 2, 1, '#e6bd80');
+        t.rect(cx - half, y - 47 + j, 2, 1, light);
+        t.rect(cx + half - 2, y - 47 + j, 2, 1, dark);
+        if (j > 8) t.rect(cx - half + 4, y - 47 + j, half * 2 - 8, 1, j < 13 ? '#f6c0b0' : '#eba294');
+      }
+    });
+  /* the goose turns with the wind, who else would sit up there */
+  p.rect(mid - 1, y - 38, 1, 28, INK);
+  p.rect(mid, y - 38, 1, 28, '#8a7a5a');
+  p.rect(mid - 9, y - 23, 18, 1, INK);
+  p.art(mid - 14, y - 25, ['w.w', 'w.w', 'www', 'w.w'], { w: '#4a3a30' });
+  p.art(mid + 11, y - 25, ['eee', 'ee.', 'e..', 'eee'], { e: '#4a3a30' });
+  p.part(t =>
+    t.art(
+      mid - 9,
+      y - 47,
+      [
+        '..ggg...........',
+        '.ggkg...........',
+        'yyggg...........',
+        '..ggg........gg.',
+        '...ggg....ggggg.',
+        '...gggggggggggg.',
+        '...ggggddddggg..',
+        '....gggggdggg...',
+        '.....ggggggg....',
+        '........g.......',
+      ],
+      { g: '#f2c14a', y: '#ff9d3c', k: INK, d: '#c08c22' },
+    ),
+  );
+  /* the dune: smooth on top, and the wind has drawn lines on it */
+  p.part(t => {
+    for (let X = x - 9; X < x + w + 9; X++) {
+      const k = (X - mid) / (w / 2 + 9),
+        up = Math.round(y + 2 - 17 * Math.sqrt(Math.max(0, 1 - k ** 4)) + Math.sin(X / 13) * 1.2);
+      for (let Y = up; Y < low; Y++) {
+        const wave = (Y + Math.round(Math.sin(X / 9 + Y / 40) * 2.4)) % 7,
+          deep = Y - up,
+          edge = k > 0.93;
+        t.put(
+          X,
+          Y,
+          deep < 2
+            ? light
+            : edge
+              ? mix(sand, dark, 0.7)
+              : wave === 0
+                ? mix(sand, dark, 0.45)
+                : wave === 1
+                  ? mix(sand, light, 0.5)
+                  : sand,
+        );
+      }
+    }
+  });
+  p.rect(x - 1, y - 1, w + 2, ROOM.h + 1, INK);
+  /* grass that likes it dry, and what he hasn't eaten yet of the wires */
+  for (const [at, k] of [
+    [x - 2, 0],
+    [x + 30, 1],
+    [x + w - 6, 2],
+  ])
+    for (let i = -2; i < 3; i++)
+      for (let j = 0; j < 7 - Math.abs(i); j++)
+        p.rect(
+          at + i + (i * j) / 5,
+          y - 8 - j - (k === 1 ? 5 : 0) + (k ? 0 : 3),
+          1,
+          1,
+          j > 4 ? '#b8c46a' : i % 2 ? '#6f8c46' : '#86a552',
+        );
+  /* what it stands on, with the name on it */
+  p.wood(x - 9, low, w + 18, slab - 1, '#c08a5a', 9);
+  for (const [c, from, to, sag] of [
+    ['#4fd0e8', x + 4, x + 40, 5],
+    ['#ff7a9c', x + 92, x + 130, 4],
+  ])
+    for (let X = from; X < to; X++) {
+      const k = (X - from) / (to - from),
+        Y = low + 1 + Math.round(Math.sin(k * Math.PI) * sag);
+      p.rect(X, Y, 1, 3, INK);
+      p.rect(X, Y + 1, 1, 1, c);
+    }
+}
 export function roof(cols) {
   const f = plan(cols),
     w = f.w + OVER * 2,
@@ -181,15 +369,6 @@ export function roof(cols) {
     top = UP,
     lean = y => Math.round((high - 8 - y) * 0.62) + 2,
     wide = cols > 2;
-  const chimney = x => {
-    const y = top - 50;
-    p.part(t => bricks(t, x, y + 16, 22, 56, 5));
-    p.rect(x + 17, y + 17, 5, 54, '#17131c50');
-    p.block(x - 2, y + 14, 26, 5, '#cdb894');
-    p.block(x + 3, y + 6, 6, 8, '#b8603f');
-    p.block(x + 13, y + 8, 6, 6, '#b8603f');
-  };
-  chimney(Math.round(w * (wide ? 0.8 : 0.76)));
   /* tiles, each row a little darker towards its lower edge */
   p.part(t => {
     for (let y = 0; y < high - 7; y++) {
@@ -221,7 +400,7 @@ export function roof(cols) {
   const rx = lean(0) - 2;
   for (let x = rx; x < w - rx; x += 12) p.block(x, top - 3, Math.min(11, w - rx - x), 4, '#7d6a98');
   /* dormers: somebody left the light on */
-  for (const cx of (wide ? [0.15, 0.57] : []).map(k => Math.round(w * k))) {
+  for (const cx of (wide ? [0.15] : []).map(k => Math.round(w * k))) {
     p.part(t => {
       t.rect(cx - 15, top + 6, 30, 30, '#d8c49e');
       t.rect(cx - 15, top + 6, 2, 30, '#f2e4c4');
@@ -263,39 +442,15 @@ export function roof(cols) {
     });
     p.part(t => t.ell(cx, top + 4, 2, 2, '#ffcf73'), '#7a4a34');
   }
-  /* the vane: a goose, who else would sit up there */
-  const vx = Math.round(w * (wide ? 0.69 : 0.62));
-  p.rect(vx, top - 36, 1, 34, INK);
-  p.rect(vx + 1, top - 36, 1, 34, '#8a7a5a');
-  p.rect(vx - 8, top - 19, 18, 1, INK);
-  p.art(vx - 13, top - 21, ['w.w', 'w.w', 'www', 'w.w'], { w: '#4a3a30' });
-  p.art(vx + 12, top - 21, ['eee', 'ee.', 'e..', 'eee'], { e: '#4a3a30' });
-  p.part(t =>
-    t.art(
-      vx - 9,
-      top - 46,
-      [
-        '..ggg...........',
-        '.ggkg...........',
-        'yyggg...........',
-        '..ggg........gg.',
-        '...ggg....ggggg.',
-        '...gggggggggggg.',
-        '...ggggddddggg..',
-        '....gggggdggg...',
-        '.....ggggggg....',
-        '........g.......',
-      ],
-      { g: '#f2c14a', y: '#ff9d3c', k: INK, d: '#c08c22' },
-    ),
-  );
   /* gutter, and a pipe down the side */
   p.block(0, top + high - 7, w, 6, '#8d9aa0');
   p.rect(1, top + high - 5, w - 2, 1, '#5f6c74');
   tower(p, f.at(8).x + OVER, top + high + f.at(8).y, f.slab);
+  hut(p, f.at(9).x + OVER, top + high + f.at(9).y, f.slab);
+  if (wide) den(p, f.at(10).x + OVER, top + high + f.at(10).y, f.slab);
   p.h = top + high;
   p.data = p.data.slice(0, p.w * p.h * 4);
-  return Object.assign(p, { smoke: { x: Math.round(w * (wide ? 0.8 : 0.76)) + 6, y: top - 46 } });
+  return Object.assign(p, { smoke: { x: f.at(9).x + OVER + ROOM.w - 33, y: 2 } });
 }
 
 /* ---- the wall of the ground floor ---- */

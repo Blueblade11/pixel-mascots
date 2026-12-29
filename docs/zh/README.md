@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="九只吉祥物排成一排。Rollo 吊着钢丝下来拿饼干，Brick 剪断钢丝，Gus 背了黑锅，还吃掉了饼干。一块大石头从大多数伙伴身上滚过，最后大家拍了一张合影。"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="十一只吉祥物排成一排。Rollo 吊着钢丝下来拿饼干，Brick 剪断钢丝，Gus 背了黑锅，还吃掉了饼干。一块大石头从大多数伙伴身上滚过，最后大家拍了一张合影。"></a>
 
 # 像素吉祥物
 
@@ -18,7 +18,7 @@
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-来看看活生生的 **[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**和**[Noodle](https://mascots.dumiflex.dev/noodle.html)**，或者 **[大家一起](https://mascots.dumiflex.dev/together.html)**：点一点、扔一扔、发条消息、点它们带给你的东西，或者什么都不做，看着就好。
+来看看活生生的 **[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**、**[Dunk](https://mascots.dumiflex.dev/dunk.html)**、**[Mop](https://mascots.dumiflex.dev/mop.html)**和**[Noodle](https://mascots.dumiflex.dev/noodle.html)**，或者 **[大家一起](https://mascots.dumiflex.dev/together.html)**：点一点、扔一扔、发条消息、点它们带给你的东西，或者什么都不做，看着就好。
 
 ## 它们住在哪里
 
@@ -102,13 +102,29 @@
 
 共有 139 个动画，每个在 [`mascots/nook/gifs/`](../../mascots/nook/gifs) 里也有 GIF。
 
+## Dunk
+
+一只彬彬有礼的绿头鸭，也是 Gus 的表亲。Gus 拿走什么，Dunk 就还回来，还鞠个躬。
+
+<p><img src="../../mascots/dunk/gifs/fiddle.gif" width="190" alt="拉小提琴"> <img src="../../mascots/dunk/gifs/tea.gif" width="190" alt="四点钟的茶"> <img src="../../mascots/dunk/gifs/jekyll.gif" width="240" alt="另一个 Dunk"></p>
+
+共有 152 个动画，每个在 [`mascots/dunk/gifs/`](../../mascots/dunk/gifs) 里也有 GIF。
+
+## Mop
+
+为在自己家里跑模型的人准备的羊驼。毛一直垂在眼睛前面，所以这里的一切他都没见过。他坚信自己见过。
+
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="吹排箫"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="向熟人打招呼"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="他的刘海下面有一张飞毯"></p>
+
+共有 148 个动画，每个在 [`mascots/mop/gifs/`](../../mascots/mop/gifs) 里也有 GIF。
+
 ## Noodle
 
 我们版本的 ComfyUI：一只耳廓狐，大半是耳朵。他什么都听得见，所以什么都吵得到他，而且他更愿意躺着做事。他时不时会吃掉一根电线。
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="吃电线"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="弹竖琴"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="堆沙堡"></p>
 
-共有 164 个动画，每个在 [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) 里也有 GIF。
+共有 166 个动画，每个在 [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) 里也有 GIF。
 
 ## 你自己的
 
@@ -122,7 +138,7 @@
 
 还有贴纸，128 x 128 像素，每只吉祥物 22 张。各页面可以单张下载，也可以下载 zip。
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty 拿着法杖，谁也不让过"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="变成石头脑袋的 Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="惊叹的 Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="彩虹色的 Rollo，在大笑"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="思考的 Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="头顶柚子的 Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="拿着刀的 Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="嘎嘎叫的 Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="哭泣的 Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby 拿着杯子，四周是火"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="夹着钳子的 Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="砖墙前的 Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="下雨的 Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="屏幕崩溃的 Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="放下百叶窗的 Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="提着行李箱跑掉的 Nook"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="嘴里叼着电线的 Noodle"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="盖着被子睡觉的 Noodle"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty 拿着法杖，谁也不让过"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="变成石头脑袋的 Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="惊叹的 Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="彩虹色的 Rollo，在大笑"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="思考的 Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="头顶柚子的 Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="拿着刀的 Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="嘎嘎叫的 Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="哭泣的 Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby 拿着杯子，四周是火"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="夹着钳子的 Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="砖墙前的 Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="下雨的 Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="屏幕崩溃的 Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="放下百叶窗的 Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="提着行李箱跑掉的 Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk 祝你日安"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="扮成小恶魔的 Dunk"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop 找到了墙"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="吐口水的 Mop"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="嘴里叼着电线的 Noodle"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="盖着被子睡觉的 Noodle"></p>
 
 ## 在网页上使用
 

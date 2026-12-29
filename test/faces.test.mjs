@@ -42,7 +42,13 @@ const shapes = (pack, id) => {
 test('eyes keep their shape however the body is turned', () => {
   /* looking ahead and to the side, blinking and being partly behind something make a few shapes, no more. Turned along with
      the body it was twice as many or worse */
-  const most = { nook: { run: 5, flee: 4, roll: 64 }, brick: { shaken: 4, drag: 3 }, moby: { flee: 1, drag: 3 } };
+  const most = {
+    nook: { run: 5, flee: 4, roll: 64 },
+    brick: { shaken: 4, drag: 3 },
+    moby: { flee: 1, drag: 3 },
+    dunk: { fall: 1, flee: 2, slip: 3, faint: 3 },
+    mop: { fall: 2, shaken: 2, run: 2, flee: 3, jump: 4, leap: 4 },
+  };
   for (const [name, l] of Object.entries(most))
     for (const [id, n] of Object.entries(l)) {
       const found = shapes(

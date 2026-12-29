@@ -169,7 +169,7 @@ test('the chicken legs stand where they stand', () => {
 });
 
 /* a thing with parts, turned a little: its parts stay where they are on it */
-for (const id of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'noodle'])
+for (const id of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'mop', 'noodle'])
   test(`a tool of ${id}'s stays in one piece at every angle`, async () => {
     const { layer, turned, rect } = (await import(`../mascots/${id}/art.js`)).default.kit;
     for (let a = -0.5; a <= 0.5; a += 0.03) {

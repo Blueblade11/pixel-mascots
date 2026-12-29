@@ -1,6 +1,6 @@
 /* What is filmed: real scenes, started the way the buttons on the pages start them.
    cast: who is there, from left to right. before: how long they just stand there first. */
-const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'noodle', 'moby', 'gus'],
+const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'dunk', 'mop', 'noodle', 'moby', 'gus'],
   together = id => `film.world.together.play('${id}', null, true)`;
 const since = '2026-03-01',
   /* two of them who are friends, or have fallen out */
@@ -67,7 +67,7 @@ export const TAKES = {
     start: `film.world.together.kept.set('bruno', { id: 'nook', picture: film.pet('bruno').pack.thing('melon') }); ${bonds([['bruno', 'nook', 8]])} film.world.together.play('door', film.pet('bruno'), false, film.pet('nook'))`,
   },
   standup: { cast: ['rollo', 'gus', 'brick'], before: 1, seconds: 42, start: scene('standup', 'gus', [['brick', 'rollo', 8]]) },
-  line: { cast: ['brick', 'nimbo', 'bruno'], before: 1, seconds: 34, start: scene('line', 'brick') },
+  line: { cast: ['brick', 'nimbo', 'bruno'], before: 1, seconds: 46, start: scene('line', 'brick') },
   tellhim: { cast: ['brick', 'bruno', 'nimbo'], before: 1, seconds: 19, start: scene('tellhim', 'brick') },
   rub: { cast: ['brick', 'nimbo'], before: 1, seconds: 26, start: scene('rub', 'brick') },
   sauna: { cast: ['cobble', 'moby', 'nook'], before: 1, seconds: 24, start: scene('sauna', 'cobble', [['cobble', 'moby', 8]]) },
@@ -76,6 +76,7 @@ export const TAKES = {
   repairs: { cast: ['brick', 'nook'], before: 1, seconds: 28, start: scene('repairs', 'brick', [['brick', 'nook', 8]]) },
   weathercock: { cast: ['rollo', 'nook'], before: 1, seconds: 30, start: scene('weathercock', 'rollo', [['nook', 'rollo', 8]]) },
   fence: { cast: ['brick', 'nimbo', 'gus'], before: 1, seconds: 46, start: scene('fence', 'brick') },
+  hotel: { cast: ['mop', 'nook'], before: 1, seconds: 46, start: scene('hotel', 'mop') },
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
   wire: {
     cast: LINE,
@@ -85,13 +86,13 @@ export const TAKES = {
   },
   /* Salty's easter egg: the boulder is loose */
   boulder: {
-    cast: ['moby', 'rollo', 'brick', 'nimbo', 'cobble', 'gus', 'noodle', 'nook', 'bruno'],
+    cast: ['moby', 'rollo', 'brick', 'nimbo', 'cobble', 'gus', 'dunk', 'mop', 'noodle', 'nook', 'bruno'],
     seconds: 10,
     start: `film.pet('cobble').secret('boulder')`,
   },
   /* everybody close together, with Brick on the outside: he sets up the camera, and they gather beside it */
   photo: {
-    cast: ['rollo', 'cobble', 'nimbo', 'nook', 'moby', 'bruno', 'noodle', 'gus', 'brick'],
+    cast: ['rollo', 'cobble', 'nimbo', 'nook', 'moby', 'bruno', 'mop', 'dunk', 'noodle', 'gus', 'brick'],
     seconds: 13,
     start: `film.world.together.play('photo', film.pet('brick'), true)`,
   },
@@ -162,7 +163,7 @@ export const TAKES = {
       o.go(async () => { await n.flicks(o); o.sleep(); }, 'nest');
       await wait(5000);
       n.teases(g);
-      await wait(14000);
+      await wait(24000);
       o.stay();
       await wait(1000);
       n.call(q => n.takeApart(q), true);
@@ -173,7 +174,7 @@ export const TAKES = {
     cast: ['moby', 'rollo'],
     at: { moby: 0.3, rollo: 0.85 },
     before: 1,
-    seconds: 34,
+    seconds: 46,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('moby'), n = w.spots.of(o);
       o.go(() => o.play('shower'), 'act');
@@ -189,7 +190,7 @@ export const TAKES = {
     cast: ['brick', 'rollo'],
     at: { brick: 0.3, rollo: 0.85 },
     before: 1,
-    seconds: 34,
+    seconds: 46,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('brick'), n = w.spots.of(o);
       o.go(() => o.play('bricks'), 'act');
@@ -212,7 +213,7 @@ export const TAKES = {
       await wait(12000);
       const g = film.pet('gus');
       g.go(() => n.enter(g), 'nest');
-      await wait(14000);
+      await wait(24000);
       n.call(q => n.takeApart(q), true);
     })()`,
   },
@@ -229,6 +230,36 @@ export const TAKES = {
       const g = film.pet('gus');
       n.teases(g);
       await wait(26000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Dunk makes a pond, Gus drinks from it, and he fills it again */
+  pond: {
+    cast: ['dunk', 'gus'],
+    at: { dunk: 0.45, gus: 0.97 },
+    before: 1,
+    seconds: 64,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('dunk'), n = w.spots.of(o);
+      o.go(() => o.play('puddle'), 'act');
+      await wait(15000);
+      n.teases(film.pet('gus'));
+      await wait(28000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Mop rolls out his rug, and tells his best friend everything. Gus isn't impressed */
+  coats: {
+    cast: ['gus', 'mop'],
+    at: { gus: 0.06, mop: 0.9 },
+    before: 1,
+    seconds: 68,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('mop'), n = w.spots.of(o);
+      o.go(() => o.play('confide'), 'act');
+      await wait(21000);
+      n.teases(film.pet('gus'));
+      await wait(24000);
       n.call(q => n.takeApart(q), true);
     })()`,
   },
@@ -355,8 +386,8 @@ export const TAKES = {
     seconds: 12,
     start: `void film.pet('gus').go(() => film.pet('gus').walk(720))`,
   },
-  listen: { cast: LINE, seconds: 34, start: together('listen') },
-  band: { cast: LINE, seconds: 34, start: together('band') },
+  listen: { cast: LINE, seconds: 46, start: together('listen') },
+  band: { cast: LINE, seconds: 46, start: together('band') },
   /* little wishes: a cloud, the pointer on it, a click, and the coin at the end: --height 320. Before it there is the coin of the day */
   ...Object.fromEntries(
     [

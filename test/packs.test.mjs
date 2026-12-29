@@ -8,6 +8,8 @@ import { reach } from '../player/book.js';
 import { borrow, holds } from '../player/hands.js';
 import { pail } from '../player/pail.js';
 import { PRANKS } from '../player/pranks.js';
+import { GENTLE } from '../player/gentleman.js';
+import { BLIND } from '../player/blind.js';
 import { DROWSY } from '../player/drowsy.js';
 import { PLAYS } from '../player/plays.js';
 import { PESKY } from '../player/pesky.js';
@@ -96,7 +98,9 @@ for (const p of [...packs, (await starter()).pack])
     await t.test('what it starts with the others', () => {
       for (const id in p.pranks || {})
         assert.ok(
-          (PRANKS[id] || PLAYS[id] || PESKY[id] || MISCHIEF[id] || HOUSECALLS[id] || DROWSY[id])?.lead({ pack: p }),
+          (PRANKS[id] || PLAYS[id] || PESKY[id] || MISCHIEF[id] || HOUSECALLS[id] || GENTLE[id] || BLIND[id] || DROWSY[id])?.lead(
+            { pack: p },
+          ),
           `no scene called ${id}`,
         );
       for (const [what, [id]] of Object.entries(p.watches || {})) {
@@ -429,6 +433,19 @@ test('the icicles stay as far below the snow on his cap while Brick bobs', () =>
     },
     was = gap(0);
   for (let f = 1; f < 96; f++) assert.equal(gap(f), was, `picture ${f}`);
+});
+test('the sign behind Mop is never written backwards, whichever way he faces', () => {
+  const mop = packs.find(p => p.id === 'mop'),
+    sign = flip => {
+      const px = mop.draw('noon', 90, { flip }),
+        at = [];
+      for (let i = 0; i < mop.W * mop.H; i++)
+        if (px[i] === '#7a3a22') at.push([flip ? mop.W - 1 - (i % mop.W) : i % mop.W, Math.floor(i / mop.W)]);
+      const left = Math.min(...at.map(([x]) => x));
+      return at.map(([x, y]) => `${x - left},${y}`).sort();
+    };
+  assert.ok(sign(false).length > 20, 'there is a word on it');
+  assert.deepEqual(sign(true), sign(false));
 });
 
 /* These are put down by the middle of their picture, so they float or sink when they aren't drawn round it (see secrets.js) */

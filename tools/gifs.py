@@ -21,7 +21,7 @@ EMOJI = [(3, 1), (2, 1), (3, 2), (2, 2), (1, 1), (1, 2)]   # scale, and every ho
 CLOSE, MOST = 1.04, 1.12                          # how much room an emoji leaves around the mascot, and how much more when there is something to see
 SPECK, KEEP = 5, .9                               # a loose bit up to this many pixels is a spark; how many of those must be in the picture
 REST = ['idle', 'idle-calm']                       # the animation in which he just stands there
-WHOLE = {'gus': ['mirror']}                       # means nothing without the thing next to him: the emoji has everything in it
+WHOLE = {'gus': ['mirror'], 'mop': ['abbey', 'circle']}                       # means nothing without the thing next to him: the emoji has everything in it
 INKS = {9: (28, 24, 32)}                          # the shadow, see-through elsewhere
 
 

@@ -10,6 +10,8 @@ De petites mascottes en pixels qui vivent dans ta fenêtre. Elles se tiennent su
 - **Brick**, notre version de Claude : un petit bloc d'argile, solide dans tous les sens du terme
 - **Nimbo**, notre version de ChatGPT : un nuage avec un visage sur un écran, et la météo de son humeur
 - **Nook**, notre version d'OpenCode : une petite maison sur deux jambes, et celui qui y habite
+- **Dunk**, un colvert très bien élevé, qui rapporte ce que Gus a pris
+- **Mop**, un lama avec la laine dans les yeux, qui salue le porte-manteau et appelle tout le monde par le mauvais nom
 - **Noodle**, un fennec aux oreilles aussi grandes que lui, qui entend tout et préférerait s'allonger
 
 Commence avec une, tu finiras avec toutes à la fois.

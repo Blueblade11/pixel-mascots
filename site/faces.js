@@ -1,4 +1,4 @@
-/* The page with the emojis and GIFs of all eight. The emojis are small pictures and there at once. The GIFs together weigh
+/* The page with the emojis and GIFs of all ten. The emojis are small pictures and there at once. The GIFs together weigh
    more than 150 MB, so they are drawn here by the player, which only comes when somebody wants to see them. */
 import { MASCOTS, NAMES, emojisOf } from './emojis.js?v=134';
 

@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="site/banner.gif" width="100%" alt="All nine mascots in a row. Rollo comes down on a wire for a cookie, Brick cuts it, Gus gets the blame and eats the cookie. A boulder rolls over most of them, and at the end there is a group photo."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="site/banner.gif" width="100%" alt="All eleven mascots in a row. Rollo comes down on a wire for a cookie, Brick cuts it, Gus gets the blame and eats the cookie. A boulder rolls over most of them, and at the end there is a group photo."></a>
 
 # Pixel mascots
 
@@ -18,7 +18,7 @@ Small living mascots, drawn in code. No images, no libraries. They live in the t
 <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-See **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)** and **[Noodle](https://mascots.dumiflex.dev/noodle.html)** live, or **[everybody at once](https://mascots.dumiflex.dev/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
+See **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)**, **[Mop](https://mascots.dumiflex.dev/mop.html)** and **[Noodle](https://mascots.dumiflex.dev/noodle.html)** live, or **[everybody at once](https://mascots.dumiflex.dev/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
 
 ## Where they live
 
@@ -102,13 +102,29 @@ Our take on OpenCode: a small house on two legs, and somebody is home. What he n
 
 There are 139 animations, each also a GIF in [`mascots/nook/gifs/`](mascots/nook/gifs).
 
+## Dunk
+
+A mallard with manners, and the cousin of Gus. What Gus takes, Dunk brings back, with a bow.
+
+<p><img src="mascots/dunk/gifs/fiddle.gif" width="190" alt="Playing the violin"> <img src="mascots/dunk/gifs/tea.gif" width="190" alt="Tea at four"> <img src="mascots/dunk/gifs/jekyll.gif" width="240" alt="The other Dunk"></p>
+
+There are 159 animations, each also a GIF in [`mascots/dunk/gifs/`](mascots/dunk/gifs).
+
+## Mop
+
+Our take on Llama and Ollama: a llama for people who run their models at home. The wool hangs in his eyes, so he has never seen any of this. He is sure he has.
+
+<p><img src="mascots/mop/gifs/flute.gif" width="200" alt="Playing the pan pipes"> <img src="mascots/mop/gifs/greet.gif" width="170" alt="Saying hello to somebody he knows"> <img src="mascots/mop/gifs/carpet.gif" width="260" alt="There is a flying carpet under his fringe"></p>
+
+There are 153 animations, each also a GIF in [`mascots/mop/gifs/`](mascots/mop/gifs).
+
 ## Noodle
 
 Our take on ComfyUI: a fennec, and mostly ears. He hears everything, he sleeps through none of it, and he would rather do it lying down. Every now and then he eats a wire.
 
 <p><img src="mascots/noodle/gifs/wire.gif" width="190" alt="Eating a wire"> <img src="mascots/noodle/gifs/harp.gif" width="190" alt="Playing the harp"> <img src="mascots/noodle/gifs/castle.gif" width="190" alt="Building a sandcastle"></p>
 
-There are 164 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/noodle/gifs).
+There are 166 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/noodle/gifs).
 
 ## Your own
 
@@ -122,7 +138,7 @@ Every animation is there as a GIF in `gifs/`, and once more in `gifs/emoji/` for
 
 There are also stickers, 128 x 128 pixels, 22 for each mascot. The pages have them one by one or as a zip.
 
-<p><img src="mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty with his staff, letting nobody pass"> <img src="mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty as a stone head"> <img src="mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo amazed"> <img src="mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo in rainbow colours, laughing"> <img src="mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno thinking"> <img src="mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno with a yuzu on his head"> <img src="mascots/gus/emojis/gus_knife.png" width="64" alt="Gus with a knife"> <img src="mascots/gus/emojis/gus_honk.png" width="64" alt="Gus honking"> <img src="mascots/moby/emojis/moby_cry.png" width="64" alt="Moby crying"> <img src="mascots/moby/emojis/moby_fine.png" width="64" alt="Moby with a mug, surrounded by fire"> <img src="mascots/brick/emojis/brick_snap.png" width="64" alt="Brick snapping his pincers"> <img src="mascots/brick/emojis/brick_wall.png" width="64" alt="Brick in front of a brick wall"> <img src="mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo raining"> <img src="mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo with a crashed screen"> <img src="mascots/nook/emojis/nook_home.png" width="64" alt="Nook with the blinds down"> <img src="mascots/nook/emojis/nook_move.png" width="64" alt="Nook running off with his suitcase"> <img src="mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle with a wire in his mouth"> <img src="mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle asleep under his duvet"></p>
+<p><img src="mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty with his staff, letting nobody pass"> <img src="mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty as a stone head"> <img src="mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo amazed"> <img src="mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo in rainbow colours, laughing"> <img src="mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno thinking"> <img src="mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno with a yuzu on his head"> <img src="mascots/gus/emojis/gus_knife.png" width="64" alt="Gus with a knife"> <img src="mascots/gus/emojis/gus_honk.png" width="64" alt="Gus honking"> <img src="mascots/moby/emojis/moby_cry.png" width="64" alt="Moby crying"> <img src="mascots/moby/emojis/moby_fine.png" width="64" alt="Moby with a mug, surrounded by fire"> <img src="mascots/brick/emojis/brick_snap.png" width="64" alt="Brick snapping his pincers"> <img src="mascots/brick/emojis/brick_wall.png" width="64" alt="Brick in front of a brick wall"> <img src="mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo raining"> <img src="mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo with a crashed screen"> <img src="mascots/nook/emojis/nook_home.png" width="64" alt="Nook with the blinds down"> <img src="mascots/nook/emojis/nook_move.png" width="64" alt="Nook running off with his suitcase"> <img src="mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk wishes you a good day"> <img src="mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk as a small devil"> <img src="mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop has found the wall"> <img src="mascots/mop/emojis/mop_spit.png" width="64" alt="Mop spits"> <img src="mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle with a wire in his mouth"> <img src="mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle asleep under his duvet"></p>
 
 ## Use one on a page
 
@@ -186,7 +202,7 @@ How to work on this repository, and how a new version comes out: [CONTRIBUTING.m
 
 ## Credits
 
-Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project. Noodle is a fan-made mascot based on ComfyUI, and on the fennec its users are fond of. Not affiliated with Comfy Org.
+Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project. Mop is a fan-made mascot based on Llama and Ollama. Not affiliated with Meta or Ollama. Noodle is a fan-made mascot based on ComfyUI, and on the fennec its users are fond of. Not affiliated with Comfy Org.
 
 Some of Gus's tricks are inspired by Desktop Goose and Untitled Goose Game. Not affiliated with them. Some of Moby's tricks are inspired by Docker's whale. Not affiliated with them. Many easter eggs and costumes are a nod to films, games and memes, all in our own drawings: see the [credits](CREDITS.md).
 

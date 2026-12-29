@@ -1,10 +1,10 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="一列に並んで何かたくらんでいる9体のマスコット"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="一列に並んで何かたくらんでいる11体のマスコット"></a>
 
 # DeepSeek Harness のピクセルマスコット
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · **日本語** · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-メッセージ入力欄の上で暮らす9体の小さなマスコットです。チャットのようすを見せ、あなたが必要なときは知らせてくれます。その合間に食べて、育って、遊んで、いたずらもします。
+メッセージ入力欄の上で暮らす11体の小さなマスコットです。チャットのようすを見せ、あなたが必要なときは知らせてくれます。その合間に食べて、育って、遊んで、いたずらもします。
 
 ## インストール
 
@@ -37,6 +37,8 @@ DSH 0.2.2 以降が必要です。新しいバージョンが出ると、マス�
 | <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html)   | 私たちが考えた Claude。小さな粘土のブロック                             |
 | <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html)   | 私たちが考えた ChatGPT。画面に顔が映る雲                                |
 | <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)     | 私たちが考えた OpenCode。小さな家で、中に誰かいます                     |
+| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)     | 礼儀正しいマガモ。Gus が取ったものを返しに来ます                        |
+| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)       | 毛が目にかかったラマ。みんなの名前をまちがえて覚えています              |
 | <img src="https://mascots.dumiflex.dev/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://mascots.dumiflex.dev/noodle.html) | 私たちが考えた ComfyUI。ほとんど耳のフェネックで、いまにも横になりそう  |
 
 最初の1体はあなたが選びます。ほかのみんなは、その子のレベルが上がるとやってきます。設定で一度に全員を呼ぶこともできます。

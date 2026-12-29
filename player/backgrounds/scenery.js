@@ -1865,3 +1865,108 @@ export function deck(more, { up, down } = {}) {
   });
   return p;
 }
+
+/* the airfield at night, in the fog. `on` is how far the last plane has got: from the runway to out of sight */
+export function airfield(more, { up, down, on = 0 } = {}) {
+  const p = sheet(more, up, down);
+  sky(p, ['#262b48', '#30365a', '#3d4469', '#4d5478', '#626a8c', '#7a819e'], 84);
+  p.glow(120, 34, 24, 22, '#fff4c8', 0.34);
+  disc(p, 120, 34, 8, '#fff3c4');
+  disc(p, 121, 35, 6, '#fffbe6');
+  streaks(
+    p,
+    [
+      [118, 40, 34],
+      [58, 30, 40],
+      [84, 46, 30],
+      [4, 38, 40],
+      [160, 32, 34],
+    ],
+    ['#6a7296', '#555c80'],
+  );
+  /* what is left of a town behind it */
+  for (let x = L; x < R; x++) {
+    const y = 78 - Math.round(rough(x, 5, 30) * 5);
+    for (let j = y; j < 86; j++) p.put(x, j, '#565d80');
+  }
+  /* the hangar, with somebody still at work */
+  const hangar = (x, w) =>
+    p.part(t => {
+      for (let i = 0; i < w; i++) {
+        const h = 11 + Math.round(9 * Math.sqrt(Math.max(0, 1 - ((i - w / 2) / (w / 2)) ** 2)));
+        t.rect(x + i, 88 - h, 1, h, i % 6 ? '#474d6c' : '#3f4562');
+        t.rect(x + i, 88 - h, 1, 2, '#7d84a6');
+      }
+      t.rect(x + 7, 77, w - 14, 11, '#ffd98a');
+      t.rect(x + 7, 77, w - 14, 2, '#c99a5c');
+      for (let i = 13; i < w - 8; i += 7) t.rect(x + i, 77, 1, 11, '#a87e50');
+    });
+  hangar(30, 42);
+  hangar(-24, 42);
+  hangar(196, 42);
+  /* the tower, and its lamp */
+  p.part(t => {
+    t.rect(134, 60, 8, 28, '#4c5272');
+    t.rect(134, 60, 2, 28, '#7d84a6');
+    t.rect(130, 50, 16, 9, '#ffe6a0');
+    for (const x of [134, 138, 142]) t.rect(x, 50, 1, 9, '#5a5470');
+    t.rect(129, 47, 18, 3, '#5c6384');
+    t.rect(129, 59, 18, 2, '#3f4562');
+    t.rect(138, 41, 1, 6, '#7d84a6');
+  });
+  p.glow(138, 40, 8, 7, '#ff6a5a', 0.7);
+  p.rect(137, 39, 3, 2, '#ff9a86');
+  /* the tarmac is wet, and shows every lamp once more */
+  for (let y = 86; y < B; y++)
+    for (let x = L; x < R; x++)
+      p.put(x, y, y === 86 ? '#8088a6' : hash(x * 0.5 + y * 9.1) > 0.9 ? '#535a78' : y < 91 ? '#454b69' : '#3b415d');
+  each(18, x => {
+    p.glow(x, 89, 6, 4, '#ffd87a', 0.6);
+    p.rect(x, 88, 2, 2, '#fff0b8');
+    p.rect(x, 91, 2, 1, '#c8a866');
+    p.rect(x, 93, 1, 2, '#8a7a66');
+  });
+  /* the plane has two engines and a tail that sits on the ground, until it is fast enough */
+  if (on < 1) {
+    const x0 = 62 + 124 * on,
+      rise = Math.max(0, Math.min(1, (on - 0.12) / 0.8)),
+      y0 = 78 - 66 * rise * rise * (3 - 2 * rise),
+      nose = (on < 0.12 ? 0.16 * (1 - on / 0.12) : 0) + 0.26 * Math.min(1, rise * 4),
+      at = u => y0 - u * nose;
+    p.part(t => {
+      for (let u = -20; u <= 18; u++) {
+        const h = u > 15 ? 4 : u > 12 ? 6 : u > -6 ? 8 : u > -13 ? 6 : 4,
+          y = Math.round(at(u) - h / 2);
+        t.rect(x0 + u, y, 1, h, '#b4bccd');
+        t.rect(x0 + u, y, 1, 2, '#eef2f8');
+        t.rect(x0 + u, y + h - 1, 1, 1, '#7c86a0');
+      }
+      for (let u = -21; u < -14; u++)
+        t.rect(x0 + u, Math.round(at(u) - 3 - Math.min(8, (-13 - u) * 1.5)), 1, 4 + Math.min(8, (-13 - u) * 1.5), '#c8505a');
+      for (let u = -23; u < -13; u++) t.rect(x0 + u, Math.round(at(u)), 1, 2, '#8c96b0');
+    });
+    for (const u of [-9, -5, -1, 3, 7]) p.rect(x0 + u, Math.round(at(u) - 2), 2, 2, '#ffe08a');
+    p.rect(x0 + 13, Math.round(at(13) - 2), 3, 2, '#39405c');
+    p.part(t => {
+      for (let u = -7; u < 9; u++) t.rect(x0 + u, Math.round(at(u) + 2), 1, 3, u > 5 ? '#eef2f8' : '#8c96b0');
+      for (let u = 5; u < 12; u++) t.rect(x0 + u, Math.round(at(u) + 2), 1, 4, '#6b748e');
+      if (rise < 0.3) t.rect(x0 + 4, Math.round(at(4) + 5), 3, 4, '#39405c');
+    });
+    const long = Math.round(on * 24) % 2;
+    p.rect(x0 + 13, Math.round(at(13) + (long ? -2 : 1)), 1, long ? 12 : 6, '#ffffffb0');
+  }
+  /* and the fog over all of it */
+  for (const [x, y, w] of [
+    [48, 82, 34],
+    [108, 79, 30],
+    [128, 86, 28],
+    [66, 91, 26],
+    [4, 80, 38],
+    [166, 82, 36],
+  ]) {
+    p.rect(x, y, w, 2, '#a4aac470');
+    p.rect(x + 5, y - 1, w - 13, 1, '#a4aac470');
+    p.rect(x + 3, y + 2, w - 9, 1, '#a4aac450');
+  }
+  return p;
+}

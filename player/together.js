@@ -21,6 +21,8 @@ import { DRAGON } from './court-dragon.js';
 import { NESTS } from './squatter.js';
 import { TIES, absent, friendNear } from './friends.js';
 import { PAIRS } from './pairs.js';
+import { GENTLE } from './gentleman.js';
+import { BLIND } from './blind.js';
 import { TWISTS } from './twists.js';
 import { DROWSY } from './drowsy.js';
 
@@ -384,6 +386,8 @@ const SCENES = {
   ...DRAGON,
   ...NESTS,
   ...DROWSY,
+  ...GENTLE,
+  ...BLIND,
   ...TIES,
   ...PAIRS,
 };
@@ -449,6 +453,7 @@ const MEMORY = {
   share: 'share',
   ...Object.fromEntries(['sauna', 'siesta', 'cycle'].map(id => [id, 'cosy'])),
   repairs: 'help',
+  hotel: 'cosy',
   fish: 'rob',
   tongue: 'rob',
 };
