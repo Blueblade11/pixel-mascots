@@ -536,7 +536,7 @@ const home = (() => {
           make('span', { className: 'hint', textContent: bad ? 'There is nothing to save yet: draw something first.' : 'One small file. Open it here again any time, or give it to a friend: nothing in it is ever run as a program.' }), // prettier-ignore
         ),
         make('h3', { textContent: 'How to wear it' }),
-        make('ol', {}, ...['Open the mascots’ Settings, in DeepSeek Harness, in the app for Windows and Linux, or in ComfyUI with Wildcard Pipeline.', 'Press Add a mascot or clothes, and choose the file. You see it on your mascots first.', 'It hangs in the wardrobe of everybody it is for. It costs no coins.'].map(textContent => make('li', { textContent }))), // prettier-ignore
+        make('ol', {}, ...['Open the mascots’ Settings, in DeepSeek Harness, in ComfyUI, or in the app for Windows and Linux.', 'Press Add a mascot or clothes, and choose the file. You see it on your mascots first.', 'It hangs in the wardrobe of everybody it is for. It costs no coins.'].map(textContent => make('li', { textContent }))), // prettier-ignore
         make('h3', { textContent: 'Put it on the pinboard' }),
         make('p', { className: 'hint' }, 'Show it to everybody on ', make('a', { href: 'board.html', textContent: 'the pinboard' }), '. For that it has to be your own drawing, without logos or characters of others. Others may then use and change it, as long as they say it is from you. You need an account at GitHub.'), // prettier-ignore
         ...(bad
