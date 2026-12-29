@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Os oito mascotes em fila, aprontando alguma"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Os nove mascotes em fila, aprontando alguma"></a>
 
 # Mascotes de pixel para o DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · **Português**
 
-Oito pequenos mascotes que vivem na sua caixa de mensagem. Eles mostram o que seus chats estão fazendo, avisam quando um precisa de você, e nos intervalos comem, crescem, brincam e se metem em confusão.
+Nove pequenos mascotes que vivem na sua caixa de mensagem. Eles mostram o que seus chats estão fazendo, avisam quando um precisa de você, e nos intervalos comem, crescem, brincam e se metem em confusão.
 
 ## Instalação
 
@@ -27,16 +27,17 @@ Você precisa do DSH 0.2.2 ou mais recente. Quando há uma versão nova, um masc
 
 ## Quem se muda
 
-|                                                                                        |                                                                  |                                                                                         |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | uma pedrinha com um chapéu grande                                                       |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | um camaleão que também se pendura na barra de título                                    |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | uma capivara, e o passarinho que faz todo o trabalho                                    |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | um ganso que pega coisas que não são dele                                               |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)   | a nossa versão do DeepSeek: uma baleia pequena que engoliu quase tudo o que você perdeu |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html) | a nossa versão do Claude: um pequeno bloco de argila                                    |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | a nossa versão do ChatGPT: uma nuvem com um rosto em uma tela                           |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | a nossa versão do OpenCode: uma casinha, e tem alguém em casa                           |
+|                                                                                        |                                                                    |                                                                                         |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html)   | uma pedrinha com um chapéu grande                                                       |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html)   | um camaleão que também se pendura na barra de título                                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html)   | uma capivara, e o passarinho que faz todo o trabalho                                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)       | um ganso que pega coisas que não são dele                                               |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)     | a nossa versão do DeepSeek: uma baleia pequena que engoliu quase tudo o que você perdeu |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html)   | a nossa versão do Claude: um pequeno bloco de argila                                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html)   | a nossa versão do ChatGPT: uma nuvem com um rosto em uma tela                           |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)     | a nossa versão do OpenCode: uma casinha, e tem alguém em casa                           |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://dumiflex.github.io/pixel-mascots/noodle.html) | a nossa versão do ComfyUI: um feneco, quase todo orelhas, prestes a se deitar           |
 
 Você escolhe o primeiro. Os outros chegam conforme ele sobe de nível, ou todos de uma vez com uma configuração.
 
@@ -99,7 +100,7 @@ Para usá-lo a partir do repositório, clone-o e adicione a pasta `plugin`: `dsh
 
 ## Créditos
 
-Salty é um mascote feito por fãs e baseado no mascote do [Basalt](https://github.com/jesdga95/basalt). Sem ligação com o projeto Basalt. Moby é um mascote feito por fãs e baseado na baleia do DeepSeek. Sem ligação com a DeepSeek. Brick é um mascote feito por fãs e baseado no Claude, e no Clawd, o mascote do Claude Code. Sem ligação com a Anthropic. Nimbo é um mascote feito por fãs e baseado no ChatGPT, e no companheiro do app Codex. Sem ligação com a OpenAI. Nook é um mascote feito por fãs e baseado no logotipo do OpenCode. Sem ligação com o projeto OpenCode.
+Salty é um mascote feito por fãs e baseado no mascote do [Basalt](https://github.com/jesdga95/basalt). Sem ligação com o projeto Basalt. Moby é um mascote feito por fãs e baseado na baleia do DeepSeek. Sem ligação com a DeepSeek. Brick é um mascote feito por fãs e baseado no Claude, e no Clawd, o mascote do Claude Code. Sem ligação com a Anthropic. Nimbo é um mascote feito por fãs e baseado no ChatGPT, e no companheiro do app Codex. Sem ligação com a OpenAI. Nook é um mascote feito por fãs e baseado no logotipo do OpenCode. Sem ligação com o projeto OpenCode. Noodle é um mascote feito por fãs e baseado no feneco de que gosta quem usa o ComfyUI. Sem ligação com a Comfy Org.
 
 Alguns truques do Gus são inspirados em Desktop Goose e Untitled Goose Game. Sem ligação com eles. Alguns truques do Moby são inspirados na baleia do Docker. Sem ligação com eles. Muitos easter eggs e fantasias são uma homenagem a filmes, jogos e memes, todos com desenhos nossos: veja os [créditos](https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md) (em inglês).
 

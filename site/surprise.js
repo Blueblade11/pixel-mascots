@@ -151,7 +151,82 @@ const SURPRISES = (() => {
     box(4, 35, w - 8, 1, '#c9965e');
     for (let i = 6; i < w - 5; i += 4) box(i, 37, 2, 2, '#7a5230');
   };
-  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook };
+  /* Noodle: a duvet with somebody under it. The ears come up first, and they turn towards you. A click is an alarm clock */
+  const noodle = p => {
+    const { w, h, box } = p,
+      up = 4 + Math.round(9 * p.up),
+      tw = p.wig > 0 ? Math.round(Math.sin(p.wig * 1.4) * 2) : 0,
+      jump = p.pop >= 0 ? Math.round(Math.sin((p.pop / 11) * Math.PI) * 3) : 0,
+      cx = 33,
+      line = 27,
+      top = line - up - jump;
+    /* the ears are never quite under it */
+    for (const s of [-1, 1]) {
+      const tall = 13,
+        foot = top + 4,
+        lean = 0.45 + (p.up > 0.6 ? 0 : 0.25);
+      const at = j => cx + s * (6 + j * lean) + (j / tall) * (tw + (p.up > 0.6 ? p.look : 0)),
+        half = j => [4, 5, 5, 5, 5, 4, 4, 3, 3, 2, 1, 1, 0][j] ?? 0;
+      for (let j = 0; j < tall; j++) box(at(j) - half(j) - 1, foot - j - 1, half(j) * 2 + 3, 3, INK);
+      for (let j = 0; j < tall; j++) {
+        box(at(j) - half(j), foot - j, half(j) * 2 + 1, 1, '#f0bf7c');
+        if (half(j) > 1 && j < tall - 2) box(at(j) - half(j) + 1, foot - j, half(j) * 2 - 1, 1, j < 4 ? '#fff4e2' : '#f2a493');
+        box(at(j) + half(j), foot - j, 1, 1, '#c98548');
+      }
+    }
+    const round = [6, 8, 10, 11, 11, 12, 12, 12, 13, 15, 14, 12, 10];
+    if (up || jump) {
+      for (let j = 0; j < 13 && top + j < line + 4; j++) box(cx - round[j] - 1, top + j - (j ? 0 : 1), round[j] * 2 + 2, j ? 1 : 2, INK);
+      for (let j = 1; j < 13 && top + j < line + 4; j++) {
+        box(cx - round[j], top + j, round[j] * 2, 1, j > 8 ? '#fff4e2' : '#f0bf7c');
+        box(cx + round[j] - 2, top + j, 2, 1, j > 8 ? '#e0cdb2' : '#c98548');
+      }
+      box(cx - 5, top + 1, 7, 1, '#ffe2ae');
+      box(cx - 4, top + 8, 8, 5, '#fff4e2');
+      const wide = p.pop >= 0;
+      for (const s of [-1, 1]) {
+        const e = cx + s * 7 - 2;
+        if (wide) {
+          box(e, top + 4, 4, 5, INK);
+          box(e + 1, top + 5, 1, 1, '#fff');
+        } else if (p.f % 46 < 4) box(e, top + 7, 4, 1, INK);
+        else {
+          box(e, top + 5, 4, 1, INK);
+          box(e, top + 6, 4, 2, '#fff');
+          box(e + 1 + (p.look > 0 ? 1 : p.look < 0 ? -1 : 0), top + 6, 2, 2, INK);
+        }
+      }
+      box(cx - 1, top + 9, 3, 2, INK);
+      /* and his neck, as far down as the duvet */
+      if (top + 13 < line + 2) {
+        box(cx - 10, top + 13, 20, line + 2 - top - 13, INK);
+        box(cx - 9, top + 13, 18, line + 2 - top - 13, '#f0bf7c');
+        box(cx - 5, top + 13, 10, line + 2 - top - 13, '#fff4e2');
+        for (const s of [-1, 1]) box(cx + s * 11 - 3, top + 13, 6, 1, INK);
+      }
+    }
+    /* the duvet, with a hump where the rest of him is */
+    const SQ = ['#5b8cff', '#ff9fb6', '#ffd45e', '#6fd0b8', '#a07cf4', '#ff9a5c'];
+    const hump = x => line - Math.round(3 * Math.sin((x / (w - 1)) * Math.PI) + (x > 40 ? 3 * Math.sin(((x - 40) / 25) * Math.PI) : 0));
+    for (let x = 1; x < w - 1; x++) box(x, hump(x) - 1, 1, h - hump(x) + 1, INK);
+    for (let x = 2; x < w - 2; x++)
+      for (let y = hump(x); y < h - 1; y++) {
+        const c = SQ[(Math.floor(x / 11) + Math.floor((y - 20) / 8) * 2) % 6];
+        box(x, y, 1, 1, y === hump(x) ? '#ffffff' : c);
+        if (y > hump(x) && (x % 11 === 0 || (y - 20) % 8 === 0)) box(x, y, 1, 1, '#17131c40');
+      }
+    if (p.up < 0.3 && p.pop < 0) {
+      const z = (p.f >> 3) % 3;
+      box(52, 8 - z, 6, 1, '#cfc4f0');
+      box(55, 9 - z, 2, 1, '#cfc4f0');
+      box(53, 10 - z, 2, 1, '#cfc4f0');
+      box(52, 11 - z, 6, 1, '#cfc4f0');
+    }
+    if (p.pop >= 0)
+      for (const s of [-1, 1])
+        for (let i = 0; i < 3; i++) box(cx + s * (22 + i * 3 + p.pop * 0.7), 10 + i * 6 - (i === 0 ? p.pop * 0.4 : 0), 4, 2, ['#ffd45e', '#ff7a5c', '#ffd45e'][i]);
+  };
+  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, noodle };
   return { draw };
 })();
 /* press: what a click does. still: no movement for people who asked for none. who: whose page this is */

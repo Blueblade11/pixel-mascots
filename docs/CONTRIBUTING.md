@@ -34,7 +34,7 @@ The DeepSeek Harness plugin speaks every language DSH offers: `en`, `zh`, `ja`, 
 | Name, description and text on DSH's Plugins page | `plugin/locale/<language>.json`, `plugin/docs/DETAIL.md` and `plugin/docs/<language>/DETAIL.md`                                       |
 | READMEs and guides                               | `docs/<language>/README.md`, `docs/<language>/guides/` and `plugin/docs/<language>/README.md`                                         |
 
-A mascot says something with `say()`, which looks it up. Mascots people add keep their own words. The names of the eight, words drawn into a picture, messages for people who make a mascot file, the changelog and this page stay English, and so do the website, the desktop app, OpenCode and Pi for now.
+A mascot says something with `say()`, which looks it up. Mascots people add keep their own words. The names of the nine, words drawn into a picture, messages for people who make a mascot file, the changelog and this page stay English, and so do the website, the desktop app, OpenCode and Pi for now.
 
 ## A release
 

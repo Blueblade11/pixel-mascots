@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Les huit mascottes en rang. Rollo descend au bout d'un fil pour un cookie, Brick coupe le fil, Gus est accusé et mange le cookie. Un rocher roule sur presque tout le monde, et à la fin il y a une photo de groupe."></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Les neuf mascottes en rang. Rollo descend au bout d'un fil pour un cookie, Brick coupe le fil, Gus est accusé et mange le cookie. Un rocher roule sur presque tout le monde, et à la fin il y a une photo de groupe."></a>
 
 # Mascottes en pixels
 
@@ -16,7 +16,7 @@ De petites mascottes vivantes, dessinées en code. Pas d'images, pas de biblioth
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Regarde **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)** et **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** en direct, ou **[tout le monde à la fois](https://dumiflex.github.io/pixel-mascots/together.html)** : clique, lance, envoie un message, clique sur ce qu'on t'apporte, ou laisse-les tranquilles et regarde.
+Regarde **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** et **[Noodle](https://dumiflex.github.io/pixel-mascots/noodle.html)** en direct, ou **[tout le monde à la fois](https://dumiflex.github.io/pixel-mascots/together.html)** : clique, lance, envoie un message, clique sur ce qu'on t'apporte, ou laisse-les tranquilles et regarde.
 
 ## Où elles vivent
 
@@ -98,6 +98,14 @@ Notre version d'OpenCode : une petite maison sur deux jambes, et il y a quelqu'u
 
 Il y a 139 animations, chacune aussi en GIF dans [`mascots/nook/gifs/`](../../mascots/nook/gifs).
 
+## Noodle
+
+Notre version de ce qu'aiment bien les gens qui utilisent ComfyUI : un fennec, et surtout des oreilles. Il entend tout, rien ne le laisse dormir, et il préférerait faire ça allongé. De temps en temps, il mange un câble.
+
+<p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Mange un câble"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Joue de la harpe"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Fait un château de sable"></p>
+
+Il y a 163 animations, chacune aussi en GIF dans [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+
 ## Les tiennes
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus rebondit sur Morel, un champignon du fichier de départ"></p>
@@ -110,7 +118,7 @@ Chaque animation existe en GIF dans `gifs/`, et une deuxième fois dans `gifs/em
 
 Il y a aussi des autocollants, 128 x 128 pixels, 22 par mascotte. Les pages les proposent un par un ou en zip.
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty avec son bâton, il ne laisse passer personne"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty en tête de pierre"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo émerveillé"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo aux couleurs de l'arc-en-ciel, mort de rire"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno réfléchit"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno avec un yuzu sur la tête"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus avec un couteau"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus cacarde"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby pleure"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby avec une tasse, entouré de feu"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick fait claquer ses pinces"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick devant un mur de briques"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo pleut"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo avec un écran planté"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook, store baissé"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook file avec sa valise"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty avec son bâton, il ne laisse passer personne"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty en tête de pierre"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo émerveillé"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo aux couleurs de l'arc-en-ciel, mort de rire"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno réfléchit"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno avec un yuzu sur la tête"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus avec un couteau"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus cacarde"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby pleure"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby avec une tasse, entouré de feu"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick fait claquer ses pinces"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick devant un mur de briques"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo pleut"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo avec un écran planté"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook, store baissé"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook file avec sa valise"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle avec un câble dans la gueule"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle endormi sous sa couette"></p>
 
 ## En utiliser une sur une page
 
@@ -172,7 +180,7 @@ Comment travailler sur ce dépôt, et comment sort une nouvelle version : [CONTR
 
 ## Crédits
 
-Salty est une mascotte de fan d'après la mascotte de [Basalt](https://github.com/jesdga95/basalt). Sans lien avec le projet Basalt. Moby est une mascotte de fan d'après la baleine de DeepSeek. Sans lien avec DeepSeek. Brick est une mascotte de fan d'après Claude, et d'après Clawd, la mascotte de Claude Code. Sans lien avec Anthropic. Nimbo est une mascotte de fan d'après ChatGPT, et d'après le compagnon de l'app Codex. Sans lien avec OpenAI. Nook est une mascotte de fan d'après le logo d'OpenCode. Sans lien avec le projet OpenCode.
+Salty est une mascotte de fan d'après la mascotte de [Basalt](https://github.com/jesdga95/basalt). Sans lien avec le projet Basalt. Moby est une mascotte de fan d'après la baleine de DeepSeek. Sans lien avec DeepSeek. Brick est une mascotte de fan d'après Claude, et d'après Clawd, la mascotte de Claude Code. Sans lien avec Anthropic. Nimbo est une mascotte de fan d'après ChatGPT, et d'après le compagnon de l'app Codex. Sans lien avec OpenAI. Nook est une mascotte de fan d'après le logo d'OpenCode. Sans lien avec le projet OpenCode. Noodle est une mascotte de fan d'après le fennec que les gens qui utilisent ComfyUI aiment bien. Sans lien avec Comfy Org.
 
 Certains tours de Gus s'inspirent de Desktop Goose et d'Untitled Goose Game. Sans lien avec eux. Certains tours de Moby s'inspirent de la baleine de Docker. Sans lien avec eux. Beaucoup d'easter eggs et de costumes sont des clins d'œil à des films, des jeux et des mèmes, tous dans nos propres dessins : voir les [crédits](../../CREDITS.md) (en anglais).
 

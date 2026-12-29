@@ -1,5 +1,5 @@
 /* The letter from everybody, with the ways to leave a tip as its stamps */
-const NAMES = ['Salty', 'Rollo', 'Bruno', 'Gus', 'Moby', 'Brick', 'Nimbo', 'Nook'],
+const NAMES = ['Salty', 'Rollo', 'Bruno', 'Gus', 'Moby', 'Brick', 'Nimbo', 'Nook', 'Noodle'],
   TIPS = [
     [
       'GitHub Sponsors',

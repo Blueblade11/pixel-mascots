@@ -88,6 +88,7 @@ const FIRST = {
     brick: 'click',
     nimbo: 'wave',
     nook: 'wave',
+    noodle: 'yawn',
   },
   pets = () => [...worlds.values()].map(w => w.world?.pets[0]).filter(Boolean);
 function moveIn(e, { createMascots, packs }) {
@@ -143,8 +144,8 @@ const doors = new IntersectionObserver(
 /* they are a big file, and the house doesn't wait for it: a room is dark until somebody is home */
 let player;
 import('../dist/pixel-mascots.mjs').then(
-  all8 => {
-    player = all8;
+  everybody => {
+    player = everybody;
     document.head.append(Object.assign(document.createElement('style'), { textContent: player.css }));
     all('.room').forEach(e => doors.observe(e));
   },
@@ -161,6 +162,7 @@ const ANSWERS = {
     brick: 'It’s open!',
     nimbo: 'Hello, hello!',
     nook: 'Password?',
+    noodle: 'I heard you.',
   },
   bell = $('bell'),
   calm = matchMedia('(prefers-reduced-motion: reduce)');

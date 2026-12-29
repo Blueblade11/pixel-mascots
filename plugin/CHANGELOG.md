@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: Noodle, a fennec for everybody who uses ComfyUI. He is mostly ears, hears everything, and would rather lie down. He plays the harp, digs, builds sandcastles and now and then eats a wire, and some days the end of his tail hasn't finished loading. He has 29 secrets, 47 looks (one is his duvet, and he stays in it), dunes and a room of his own, and three scenes with the others: he wires everybody up as a workflow, shares his tail as a pillow, and hears you coming.
+- Fixed: things that are drawn in front of a window in a room no longer show up a second time at its other side.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
 - Fixed: whoever sat in Gus's nest stayed up in quiet hours. Now they get out of it and hide like everybody else.
 - **A woolly hat for Gus.** Purple with a white bobble, knitted from the wool of his winter scarf.

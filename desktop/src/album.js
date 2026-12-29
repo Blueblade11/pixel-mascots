@@ -49,6 +49,7 @@ const COLOURS = {
   brick: '#d9775a',
   nimbo: '#6f7fe8',
   nook: '#8d8f99',
+  noodle: '#e0a35c',
 };
 const MORE = ['#d98aa8', '#5fae9a', '#b08ad9', '#c9a24a'];
 const image = src =>

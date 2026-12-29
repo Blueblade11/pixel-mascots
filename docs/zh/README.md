@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="八只吉祥物排成一排。Rollo 吊着钢丝下来拿饼干，Brick 剪断钢丝，Gus 背了黑锅，还吃掉了饼干。一块大石头从大多数伙伴身上滚过，最后大家拍了一张合影。"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="九只吉祥物排成一排。Rollo 吊着钢丝下来拿饼干，Brick 剪断钢丝，Gus 背了黑锅，还吃掉了饼干。一块大石头从大多数伙伴身上滚过，最后大家拍了一张合影。"></a>
 
 # 像素吉祥物
 
@@ -16,7 +16,7 @@
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-来看看活生生的 **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**、**[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**、**[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**、**[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**、**[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**、**[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**、**[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**和**[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**，或者 **[大家一起](https://dumiflex.github.io/pixel-mascots/together.html)**：点一点、扔一扔、发条消息、点它们带给你的东西，或者什么都不做，看着就好。
+来看看活生生的 **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**、**[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**、**[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**、**[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**、**[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**、**[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**、**[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**、**[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**和**[Noodle](https://dumiflex.github.io/pixel-mascots/noodle.html)**，或者 **[大家一起](https://dumiflex.github.io/pixel-mascots/together.html)**：点一点、扔一扔、发条消息、点它们带给你的东西，或者什么都不做，看着就好。
 
 ## 它们住在哪里
 
@@ -98,6 +98,14 @@
 
 共有 139 个动画，每个在 [`mascots/nook/gifs/`](../../mascots/nook/gifs) 里也有 GIF。
 
+## Noodle
+
+我们心目中 ComfyUI 用户喜爱的那只动物：一只耳廓狐，大半是耳朵。他什么都听得见，所以什么都吵得到他，而且他更愿意躺着做事。他时不时会吃掉一根电线。
+
+<p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="吃电线"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="弹竖琴"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="堆沙堡"></p>
+
+共有 163 个动画，每个在 [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) 里也有 GIF。
+
 ## 你自己的
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus 在 Morel（入门文件里的蘑菇）上弹跳"></p>
@@ -110,7 +118,7 @@
 
 还有贴纸，128 x 128 像素，每只吉祥物 22 张。各页面可以单张下载，也可以下载 zip。
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty 拿着法杖，谁也不让过"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="变成石头脑袋的 Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="惊叹的 Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="彩虹色的 Rollo，在大笑"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="思考的 Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="头顶柚子的 Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="拿着刀的 Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="嘎嘎叫的 Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="哭泣的 Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby 拿着杯子，四周是火"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="夹着钳子的 Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="砖墙前的 Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="下雨的 Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="屏幕崩溃的 Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="放下百叶窗的 Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="提着行李箱跑掉的 Nook"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty 拿着法杖，谁也不让过"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="变成石头脑袋的 Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="惊叹的 Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="彩虹色的 Rollo，在大笑"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="思考的 Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="头顶柚子的 Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="拿着刀的 Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="嘎嘎叫的 Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="哭泣的 Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby 拿着杯子，四周是火"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="夹着钳子的 Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="砖墙前的 Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="下雨的 Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="屏幕崩溃的 Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="放下百叶窗的 Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="提着行李箱跑掉的 Nook"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="嘴里叼着电线的 Noodle"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="盖着被子睡觉的 Noodle"></p>
 
 ## 在网页上使用
 
@@ -172,7 +180,7 @@ node tools/film/edit.mjs takes out              # 并剪辑: banner.gif（放进
 
 ## 致谢
 
-Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。
+Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。Noodle 是以 ComfyUI 用户喜爱的耳廓狐为原型的粉丝作品，与 Comfy Org 无关。
 
 Gus 的一些把戏受 Desktop Goose 和 Untitled Goose Game 启发，与它们无关。Moby 的一些把戏受 Docker 的鲸鱼启发，与 Docker 无关。许多彩蛋和服装是在向电影、游戏和梗致敬，全部由我们自己绘制：见 [致谢](../../CREDITS.md)（英文）。
 

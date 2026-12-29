@@ -113,6 +113,7 @@ div.ledge { height: 24px; }
 .surprise.nimbo span { top: 80px; text-shadow: 3px 0 #2a2350, 0 3px #2a2350, -3px 0 #2a2350, 0 -3px #2a2350; }
 .surprise.moby span { top: 90px; text-shadow: 3px 0 #17305c, 0 3px #17305c; }
 .surprise.nook span { top: 84px; text-shadow: 3px 0 #23252b, 0 3px #23252b, -3px 0 #23252b, 0 -3px #23252b; }
+.surprise.noodle span { top: 86px; text-shadow: 3px 0 #1f2c5c, 0 3px #1f2c5c, -3px 0 #1f2c5c, 0 -3px #1f2c5c; }
 
 /* outfits: a kind, and a picture of each */
 .pick { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }

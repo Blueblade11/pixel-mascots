@@ -11,6 +11,7 @@ The mascots love films, games, old stories and memes, and it shows. Every drawin
 - Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic.
 - Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI.
 - Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project.
+- Noodle is a fan-made mascot based on the fennec that people who use ComfyUI are fond of. Not affiliated with Comfy Org.
 
 ## Tricks inspired by others
 
@@ -28,5 +29,6 @@ The mascots love films, games, old stories and memes, and it shows. Every drawin
 - **Brick**: the pyramids, The Mummy, Jenga, the clay tablet about the bad copper of Ea-nasir, the Terracotta Army, Toy Story, "Crab Rave" by Noisestorm, Cast Away, The Wizard of Oz, Pink Floyd's The Wall, Super Mario Bros., the Golem of Prague, Rodin's The Thinker, MC Hammer, Rubik's Cube, Portal, the anvils of old cartoons, the Golden Gate Bridge, "Project Vend" and its tungsten cubes. The costume "I can brick this all day" is a nod to Captain America.
 - **Nimbo**: Clippy, the blue screen, dial-up modems, CAPTCHAs, 2001: A Space Odyssey, Terminator 2, the flying cloud of Dragon Ball, Zeus, Benjamin Franklin's kite, Back to the Future, Twister, Mary Poppins, Snake, Van Gogh's The Starry Night. "The magic word is please" is a nod to Shazam.
 - **Nook**: The Matrix, Vim and everybody who never got out of it, the sudo sandwich of xkcd, the fork bomb, Doctor Who's police box, the hut of Baba Yaga, The Three Little Pigs, Hitchcock's Rear Window, Whac-A-Mole, Punch and Judy, Magritte's The Son of Man and The Treachery of Images, the Droste effect, the jack-in-the-box, `rm -rf`, rubber duck debugging, "Can it run Doom?", Romeo and Juliet, The Chronicles of Narnia. The costume "A bird? A plane? A house!" is a nod to Superman.
+- **Noodle**: The Little Prince and his fox, Aesop's fox and the grapes, the lamp of Aladdin, Dumbo and his feather, the "Wow!" signal of 1977, the spaghetti harvest the BBC reported on 1 April 1957, the hands of early computer pictures, the avocado armchair and the astronaut on a horse, the Sandman, Inception, the nine tails of the kitsune, Miles "Tails" Prower, the fox on a globe, a song that asked what the fox says, the bat-eared animals on Egyptian tombs, Anubis, Leon Theremin, Sleeping Beauty. "The Ears Without Fear" is a nod to Daredevil.
 
 Something of yours is in here and you would like it credited differently, or gone? Open an issue.

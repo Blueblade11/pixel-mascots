@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="site/banner.gif" width="100%" alt="All eight mascots in a row. Rollo comes down on a wire for a cookie, Brick cuts it, Gus gets the blame and eats the cookie. A boulder rolls over most of them, and at the end there is a group photo."></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="site/banner.gif" width="100%" alt="All nine mascots in a row. Rollo comes down on a wire for a cookie, Brick cuts it, Gus gets the blame and eats the cookie. A boulder rolls over most of them, and at the end there is a group photo."></a>
 
 # Pixel mascots
 
@@ -16,7 +16,7 @@ Small living mascots, drawn in code. No images, no libraries. They live in the t
 <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-See **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)** and **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** live, or **[everybody at once](https://dumiflex.github.io/pixel-mascots/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
+See **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** and **[Noodle](https://dumiflex.github.io/pixel-mascots/noodle.html)** live, or **[everybody at once](https://dumiflex.github.io/pixel-mascots/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
 
 ## Where they live
 
@@ -98,6 +98,14 @@ Our take on OpenCode: a small house on two legs, and somebody is home. What he n
 
 There are 139 animations, each also a GIF in [`mascots/nook/gifs/`](mascots/nook/gifs).
 
+## Noodle
+
+Our take on what people who use ComfyUI are fond of: a fennec, and mostly ears. He hears everything, he sleeps through none of it, and he would rather do it lying down. Every now and then he eats a wire.
+
+<p><img src="mascots/noodle/gifs/wire.gif" width="190" alt="Eating a wire"> <img src="mascots/noodle/gifs/harp.gif" width="190" alt="Playing the harp"> <img src="mascots/noodle/gifs/castle.gif" width="190" alt="Building a sandcastle"></p>
+
+There are 163 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/noodle/gifs).
+
 ## Your own
 
 <p><img src="starter/trampoline.gif" width="420" alt="Gus bouncing on Morel, a mushroom from the starter file"></p>
@@ -110,7 +118,7 @@ Every animation is there as a GIF in `gifs/`, and once more in `gifs/emoji/` for
 
 There are also stickers, 128 x 128 pixels, 22 for each mascot. The pages have them one by one or as a zip.
 
-<p><img src="mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty with his staff, letting nobody pass"> <img src="mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty as a stone head"> <img src="mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo amazed"> <img src="mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo in rainbow colours, laughing"> <img src="mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno thinking"> <img src="mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno with a yuzu on his head"> <img src="mascots/gus/emojis/gus_knife.png" width="64" alt="Gus with a knife"> <img src="mascots/gus/emojis/gus_honk.png" width="64" alt="Gus honking"> <img src="mascots/moby/emojis/moby_cry.png" width="64" alt="Moby crying"> <img src="mascots/moby/emojis/moby_fine.png" width="64" alt="Moby with a mug, surrounded by fire"> <img src="mascots/brick/emojis/brick_snap.png" width="64" alt="Brick snapping his pincers"> <img src="mascots/brick/emojis/brick_wall.png" width="64" alt="Brick in front of a brick wall"> <img src="mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo raining"> <img src="mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo with a crashed screen"> <img src="mascots/nook/emojis/nook_home.png" width="64" alt="Nook with the blinds down"> <img src="mascots/nook/emojis/nook_move.png" width="64" alt="Nook running off with his suitcase"></p>
+<p><img src="mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty with his staff, letting nobody pass"> <img src="mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty as a stone head"> <img src="mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo amazed"> <img src="mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo in rainbow colours, laughing"> <img src="mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno thinking"> <img src="mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno with a yuzu on his head"> <img src="mascots/gus/emojis/gus_knife.png" width="64" alt="Gus with a knife"> <img src="mascots/gus/emojis/gus_honk.png" width="64" alt="Gus honking"> <img src="mascots/moby/emojis/moby_cry.png" width="64" alt="Moby crying"> <img src="mascots/moby/emojis/moby_fine.png" width="64" alt="Moby with a mug, surrounded by fire"> <img src="mascots/brick/emojis/brick_snap.png" width="64" alt="Brick snapping his pincers"> <img src="mascots/brick/emojis/brick_wall.png" width="64" alt="Brick in front of a brick wall"> <img src="mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo raining"> <img src="mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo with a crashed screen"> <img src="mascots/nook/emojis/nook_home.png" width="64" alt="Nook with the blinds down"> <img src="mascots/nook/emojis/nook_move.png" width="64" alt="Nook running off with his suitcase"> <img src="mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle with a wire in his mouth"> <img src="mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle asleep under his duvet"></p>
 
 ## Use one on a page
 
@@ -172,7 +180,7 @@ How to work on this repository, and how a new version comes out: [CONTRIBUTING.m
 
 ## Credits
 
-Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project.
+Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project. Noodle is a fan-made mascot based on the fennec that people who use ComfyUI are fond of. Not affiliated with Comfy Org.
 
 Some of Gus's tricks are inspired by Desktop Goose and Untitled Goose Game. Not affiliated with them. Some of Moby's tricks are inspired by Docker's whale. Not affiliated with them. Many easter eggs and costumes are a nod to films, games and memes, all in our own drawings: see the [credits](CREDITS.md).
 

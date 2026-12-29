@@ -7,7 +7,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const FPS = 30,
-  W = 1800,
+  W = 2080,
   H = 492; // the takes are twice as large, so a close-up of 2 still shows whole pixels
 
 /* from, to: seconds of the take, always at its real speed: to make it shorter, cut. zoom: 1 or 4/3, so that a drawn pixel
@@ -93,7 +93,7 @@ for (const name of names.length ? names : Object.keys(CUTS)) {
       '-i',
       mp4,
       '-vf',
-      'fps=15,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+      'fps=15,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
       join(out, `${name}.gif`),
     ]);
 }

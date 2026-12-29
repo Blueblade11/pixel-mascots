@@ -1,6 +1,6 @@
 # Pixel mascots for Claude Code
 
-Eight pixel mascots that live on top of the message box in the Code tab of the Claude desktop app. They walk over the chat, react to what Claude is doing, can be picked up and thrown, earn snacks and wear outfits.
+Nine pixel mascots that live on top of the message box in the Code tab of the Claude desktop app. They walk over the chat, react to what Claude is doing, can be picked up and thrown, earn snacks and wear outfits.
 
 You need Claude Code 2.1.331 or newer. They only show up in the desktop app: a terminal has too little room for them.
 
