@@ -2,9 +2,9 @@
 const own = PIXEL_MASCOTS.brick, { kit, COLOURS: SKINS, W: PIC_W, H: PIC_H, OX: LEFT, OY: TOP, FLOOR: GROUND, FPS: RATE, A: ANIM } = own;
 const { lerp } = kit, SNOWY = ['beanie', 'santa', 'scarf'], LOOKS = own.SLOTS;
 /* the slabs people stack */
-const SOLO = Object.fromEntries([['#b4553a', '#d97757', '#f2a283'], ['#b98f55', '#e3bd80', '#f6dcaa'], ['#8a2f28', '#c4553f', '#e58a70']].map((c, i) => ['slab' + i, () => { const l = kit.layer(), u = PIC_W / 2 - LEFT, v = PIC_H / 2 - TOP; kit.whole(u, v, () => { kit.part(l, q => kit.rect(q, u - 16, v - 5, 32, 10), c, { tidy: false }); for (const x of [-10, 0, 10]) kit.rect(l, u + x - 2, v - 2, 3, 3, c[0]); }); return l; }]));
+const SOLO = Object.fromEntries([['#b4553a', '#d97757', '#f2a283'], ['#b98f55', '#e3bd80', '#f6dcaa'], ['#8a2f28', '#c4553f', '#e58a70']].map((c, i) => ['slab' + i, () => { const l = kit.layer(), u = PIC_W / 2 - LEFT, v = PIC_H / 2 - TOP; kit.pixels(() => { kit.part(l, q => kit.rect(q, u - 16, v - 5, 32, 10), c, { tidy: false }); for (const x of [-10, 0, 10]) kit.rect(l, u + x - 2, v - 2, 3, 3, c[0]); }); return l; }]));
 /* what stands about in his longer secrets, each around the middle of the picture: a stone, a small one pushing it, who lives in the pyramid, a domino, the claw */
-const MIDX = PIC_W / 2 - LEFT, MIDY = PIC_H / 2 - TOP, alone = fn => (f = 0) => { const l = kit.layer(); kit.whole(MIDX, MIDY, () => fn(l, MIDX, MIDY, f)); return l; };
+const MIDX = PIC_W / 2 - LEFT, MIDY = PIC_H / 2 - TOP, alone = fn => (f = 0) => { const l = kit.layer(); kit.pixels(() => fn(l, MIDX, MIDY, f)); return l; };
 const LIMESTONE = ['#b98f55', '#e3bd80', '#f6dcaa'], LINEN = ['#b3a98c', '#e6dfc6', '#fbf7e8'], STEEL = ['#6d748c', '#a9b0c6', '#e2e6f2'];
 const stone = (l, u, v) => { kit.part(l, q => kit.rect(q, u - 9, v - 5, 18, 10), LIMESTONE, { tidy: false }); for (const [x, y] of [[-5, -1], [3, 2], [1, -3]]) kit.rect(l, u + x, v + y, 2, 1, LIMESTONE[0]); };
 const mummy = (l, u, v, f, sits) => {
@@ -14,13 +14,14 @@ const mummy = (l, u, v, f, sits) => {
 };
 const claw = (l, u, v, o) => { for (const s of [-1, 1]) for (const [k, c] of [[3, kit.INK], [1, STEEL[2]]]) { const a = [[u + s * 3, v - 9], [u + s * (8 + 5 * o), v - 6], [u + s * (9 + 6 * o), v + 3], [u + s * (3 + 7 * o), v + 9]]; for (let i = 1; i < a.length; i++) kit.line(l, ...a[i - 1], ...a[i], c, k); } kit.part(l, q => kit.rect(q, u - 5, v - 13, 10, 6), STEEL, { tidy: false }); kit.rect(l, u - 2, v - 11, 4, 2, '#e0393f'); };
 Object.assign(SOLO, {
-  stone: alone(stone), haul: alone((l, u, v, f) => { kit.baby(l, u + 15, v + 6, f, { kind: 2, walk: true }); stone(l, u, v); }), mate: alone((l, u, v, f) => kit.baby(l, u, v + 6, f, { kind: 2, walk: true })),
+  stone: alone(stone), haul: alone((l, u, v, f) => { kit.baby(l, u + 15, v + 4, f, { kind: 2, walk: true }); stone(l, u, v); }), mate: alone((l, u, v, f) => kit.baby(l, u, v + 4, f, { kind: 2, walk: true })),
   mummy: alone((l, u, v, f) => mummy(l, u, v, f)), throne: alone((l, u, v, f) => mummy(l, u, v, f, true)),
   domino: alone((l, u, v) => { kit.part(l, q => kit.rect(q, u - 4, v - 13, 8, 26), ['#b9bccb', '#f4f1ea', '#ffffff'], { tidy: false }); kit.rect(l, u - 3, v, 6, 1, '#8d90a5'); for (const [x, y] of [[-2, -10], [1, -5], [-2, -5], [1, -10], [0, 6]]) kit.rect(l, u + x, v + y, 2, 2, '#2a2230'); }),
   clawopen: alone((l, u, v) => claw(l, u, v, 1)), clawshut: alone((l, u, v) => claw(l, u, v, 0)),
 });
 const hats = LOOKS.head.filter(c => !['rocket', 'hearts', 'nest', 'chocbunny', 'dropped', 'squirrel', 'candle'].includes(c));
 Object.assign(own, {
+  wish: { scene: 'tower', words: 'wishTower', pic: 'tower' }, // what only he wishes for
   about: 'Our take on Claude: a small block of clay, solid in every sense', basedOn: { what: 'Claude, and on Clawd, the mascot of Claude Code', owner: 'Anthropic' }, feet: { x: 36 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 7, back: 23, w: 34, h: 28, over: 8, reach: 24 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => (SOLO[id] ? SOLO[id](f) : kit.frame(id, f, o)), intro: kit.introOf, outro: kit.outroOf, hold: id => ANIM[id]?.up, undo: true, stands: id => ANIM[id]?.at && (36 - ANIM[id].at[0]) * kit.SIZE, fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 5, patience: 14 }, // how it looks at the pointer, see player/gaze.js
@@ -36,7 +37,7 @@ Object.assign(own, {
   pace: { id: 'walk', speed: ANIM.walk.speed },                                     // slower than when it is going somewhere
   mishap: { odds: .05, level: 3, play: MISHAP },
   moves: Object.fromEntries([['walk', { rate: 1.7 }], ['run', { rate: 1.7 }], ['carry', { rate: 1.7 }], ['sneak'], ['roll', { level: 2 }], ['fly', { rate: 1.7, level: 3 }], ['flee', { hidden: true }], ['skate', { wear: SNOWY, ice: true }]].map(([k, more]) => [k, { id: k, speed: ANIM[k].speed, ...more }])),
-  cuts: { play: 'steal-wire', bites: [30, 46, 62], at: [50, 29], word: 'SNIP', tell: 'click' }, heavy: .7, insulated: true, pranks: { unplug: 5, block: 4, tower: 3, campfire: 2 },                                                  // what he starts with the others
+  cuts: { play: 'steal-wire', bites: [30, 46, 62], at: [50, 29], word: 'SNIP', tell: 'click' }, heavy: .7, insulated: true, pranks: { unplug: 5, block: 4, tower: 3 },                                                  // what he starts with the others
   foods: [{ id: 'bread', name: 'Loaf of bread', eat: 'eat' }, { id: 'water', name: 'Glass of water', eat: 'drink' }, { id: 'cheese', name: 'Cheese', eat: 'eat-cheese' }, { id: 'waffle', name: 'Waffle', eat: 'eat-waffle' }, { id: 'soup', name: 'Hot soup', eat: 'eat-soup' }, { id: 'cake', name: 'Slice of cake', eat: 'eat-cake', rarity: 'common' }, { id: 'lump', name: 'Lump of clay', eat: 'eat-lump', rarity: 'uncommon' }],
   things: [
     { id: 'bricks', name: 'Small bricks', use: 'bricks', quick: true }, { id: 'weight', name: 'Dumbbell', use: 'lift', quick: true }, { id: 'paint', name: 'Pot of paint', use: 'paint', quick: true }, { id: 'level', name: 'Spirit level', use: 'measure', quick: true }, { id: 'cup', name: 'Cup of tea', use: 'tea', quick: true }, { id: 'yoyo', name: 'Yo-yo', use: 'yoyo', quick: true },
@@ -57,6 +58,7 @@ Object.assign(own, {
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -1], hook: [0, 2], up: true, whole: kit.whole, cell: kit.cell }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [5, 11], swim: { id: 'walk', sinks: true, after: 'melt', say: 'I do not float.' },
   watches: { notice: ['tall', '!'], warn: ['wave', '$!'], ouch: ['dent'], blame: ['click', 'Again?'], gotcha: ['stomp', 'Aha!'], laugh: ['ruffle'] }, // what it does while others are on stage
+  games: { hand: 'rock', bite: [1, 11, 10] }, // when it plays with you, see mascots/README.md
   onlooker: { wakes: 0.9, nosy: 0.3, shy: 0.1, own: ['measure', 'bits', 'pebble', 'click'] }, // while others are on stage: he has work to do
   crowd: { claw: 'scared', anvil: 'scared', jenga: 'laugh', shuffle: 'dance', rave: 'dance', golem: 'scared', rubik: 'laugh', dominos: 'laugh', right: 'laugh', tungsten: 'scared', bridge: 'laugh' }, // how the others take his easter eggs
   shake: { bits: o => kit.clayOf(o), after: 'stare' },
@@ -75,6 +77,7 @@ Object.assign(own, {
     { id: 'salute', name: 'One shot for the king', hint: 'A castle has its own way to say good day', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
+  stages: { wilson: { scene: 'island', up: [0, 14], down: [234, 250], sides: [58, 58], high: 78 }, bridge: { scene: 'bay', up: [6, 24], down: [178, 198], sides: [58, 58], high: 78 }, oz: { scene: 'emerald', up: [0, 13], down: [188, 206] }, golem: { scene: 'oldtown', up: [2, 18], down: [140, 158] }, igloo: { scene: 'arctic', up: [0, 14], down: [142, 158] }, rave: { scene: 'boardwalk', up: [0, 12], down: [128, 142], sides: [60, 60], high: 76 } },   // the scenes behind his easter eggs (player/staged.js)
   copies: { 'cobble:sword': 'steal-sword', 'moby:blocks': 'steal-blocks', 'bruno:slab': 'steal-slab', 'cobble:boulder': 'steal-boulder' },
   achievements: [
     { id: 'click-25', name: 'Click, click', how: 'See him snap his pincers 25 times', when: { count: 'anim:click', of: 25 } }, { id: 'lump-5', name: 'You are what you eat', how: 'Give him 5 lumps of clay', when: { count: 'feed:lump', of: 5 } }, { id: 'bricks-10', name: 'Building permit', how: 'Give him small bricks 10 times', when: { count: 'item:bricks', of: 10 } }, { id: 'cactus-5', name: 'Free hugs', how: 'Give him the cactus 5 times', when: { count: 'item:cactus', of: 5 } },

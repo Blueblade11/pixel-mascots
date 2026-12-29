@@ -5,16 +5,17 @@
 import { DARK, Print, box, dots, grain, line, make, mix, wide } from './grid.js';
 import { backdrop } from './backdrop.js';
 import { SHEET } from './cut.js';
+import { BLUE, CREAM, RED, around, stripes } from './airmail.js';
 
 /* Behind them the background, with its ground under their feet. When they are high up, the picture goes up with them.
    paint: what else lies behind them   at(ms): the same picture, that much later */
-function behind(w, h, feet, cut, look, top = 6, paint = () => {}) {
+export function behind(w, h, feet, cut, look, top = 6, paint = () => {}) {
   const { box: b, ground } = cut;
   let dy = feet - ground;
   if (b[1] + dy < top) dy = Math.min(top - b[1], h - 4 - b[3]);
   dy = Math.round(dy);
-  const at = ms => {
-    const c = backdrop({ w, h, feet: ground + dy, ms, ...look });
+  const at = (ms, on) => {
+    const c = backdrop({ w, h, feet: ground + dy, ms, on, ...look });
     paint(c.getContext('2d'));
     return c;
   };
@@ -37,11 +38,13 @@ const paper = (w, h, colour = '#fffdf7', low = '#e9e3d6') => {
 const wideOf = cut => cut.box[2] - cut.box[0],
   highOf = cut => cut.box[3] - cut.box[1];
 
-export function photo({ facts, cut, look }) {
+/* low: as tall as all the others, for a page where every one has its place */
+export function photo({ facts, cut, look, low }) {
   const w = wideOf(cut) > 94 ? (wideOf(cut) > 168 ? 254 : 172) : 98,
-    h = 100,
-    p = paper(w + 18, 140),
-    { under, ...at } = behind(w, h, 88, cut, look),
+    /* somebody on somebody's back needs more paper */
+    h = low ? 100 : Math.max(100, Math.min(236, Math.ceil(cut.ground - cut.box[1]) + 18)),
+    p = paper(w + 18, h + 40),
+    { under, ...at } = behind(w, h, h - 12, cut, look),
     [over, x] = make(w, h);
   /* light on the glass */
   for (let j = 0; j < h; j++) {
@@ -53,8 +56,8 @@ export function photo({ facts, cut, look }) {
   box(p.x, '#c9c2b4', 8, 8, w + 2, 1);
   box(p.x, '#c9c2b4', 8, 8, 1, h + 2);
   p.window(9, 9, under, over);
-  const n = p.title(facts.name, p.w / 2, 125, { align: 'center', colour: '#3b3448', most: w, lines: 1 });
-  p.small(facts.date, p.w / 2, n > 1 ? 137 : 135, { align: 'center', colour: '#9a92a6', size: n > 1 ? 6.4 : 7.4 });
+  const n = p.title(facts.name, p.w / 2, h + 25, { align: 'center', colour: '#3b3448', most: w, lines: 1 });
+  p.small(facts.date, p.w / 2, h + (n > 1 ? 37 : 35), { align: 'center', colour: '#9a92a6', size: n > 1 ? 6.4 : 7.4 });
   return { print: p, ...at };
 }
 
@@ -118,6 +121,22 @@ export function postcard({ facts, cut, look, face }) {
   p.small(facts.who, 14, h + 64, { colour: '#6d6478', size: 8, most });
   p.small(`${facts.date}, ${facts.where}`, 14, h + 74, { colour: '#978b86', most });
   return { print: p, ...at };
+}
+
+/* The same with an edge that says who comes with it, see airmail.js. visit: what it says */
+export function airmail({ visit, ...o }) {
+  const card = postcard(o),
+    { print: q } = card,
+    a = around(q.w, q.h),
+    p = new Print(a.w, a.h),
+    ink = c => `rgb(${c.join()})`;
+  box(p.x, ink(BLUE), 0, 0, a.w, a.h);
+  box(p.x, ink(CREAM), 6, 6, a.w - 12, a.h - 12);
+  stripes(visit, a.cells).forEach((s, i) => box(p.x, ink([RED, CREAM, BLUE][s]), ...a.cells[i]));
+  p.x.drawImage(q.c, a.x, a.y);
+  p.hole = { ...q.hole, x: q.hole.x + a.x, y: q.hole.y + a.y };
+  p.words = q.words.map(w => ({ ...w, x: w.x + a.x, y: w.y + a.y }));
+  return { ...card, print: p };
 }
 
 /* ---- the collecting card ---- */
@@ -263,7 +282,7 @@ export function card({ facts, cut, look, words }) {
 
   /* the picture */
   const feet = h - 14,
-    behindIt = kind === 'egg' && rays(w, h, feet - Math.min(70, 8 + highOf(cut) / 2)),
+    behindIt = kind === 'egg' && !look.stage && rays(w, h, feet - Math.min(70, 8 + highOf(cut) / 2)),
     { under, ...at } = behind(w, h, feet, cut, look, 6, y => behindIt && y.drawImage(behindIt, 0, 0)),
     [over, o] = make(w, h);
   gloss(o, w, h, kind);
@@ -315,4 +334,4 @@ export function little({ facts, cut, look }) {
   p.small(facts.date, W / 2, 119, { align: 'center', colour: m.soft, size: 7 });
   return { print: p, ...at };
 }
-export const FORMATS = { postcard, photo, card };
+export const FORMATS = { postcard, airmail, photo, card };

@@ -1,13 +1,10 @@
 /* The book your moments are kept in: the cover, a page for every day, and pockets for the cards of each mascot. Drawn on the same
    grid as the pictures. A page is a list of what lies on it, from the bottom to the top. */
-import { paint } from '../../../player/index.js';
+import { paint, still } from '../../../player/index.js';
+import { ICONS, INKS } from './icons.js';
+import { month, weekday } from '../dates.js';
 import { show } from './show.js';
-import { DARK, Print, SMALL, box, dice, dots, grain, line, make, mix } from './grid.js';
-
-const measure = (x, text, size) => {
-  x.font = `700 ${size}px '${SMALL}'`;
-  return x.measureText(text).width;
-};
+import { DARK, Print, box, dice, dim, dots, grain, letter, line, make, measure, mix } from './grid.js';
 
 const PAPER = '#fdf4df',
   SHADE = '#eddfc1',
@@ -27,11 +24,20 @@ export const PAGE = { x: PX, y: PY, w: PW, h: PH };
 export const LEFT = PX + 18,
   RIGHT = MID + 20;
 
-/* a mascot in its own picture, and the box around it. wear: what it has on */
+/* a mascot in its own picture, and the box around it. wear: what it has on. Standing there it has no smoke, which would count as part
+   of it: a stamp cut off at 48 pixels would show Nook's smoke and no face */
 function drawn(pack, id, f, wear = pack.wear[0].id, colour = pack.colours[0]?.id) {
   if (!pack.anims[id]) id = [pack.states.idle].flat(2).find(x => pack.anims[x]);
-  const [c, g] = make(pack.W, pack.H);
-  paint(c, pack.W, pack.H, pack.draw(id, f, { dir: -1, ...pack.dress?.(wear, colour) }));
+  const [c, g] = make(pack.W, pack.H),
+    stands = [pack.states.idle].flat(2).includes(id);
+  paint(
+    c,
+    pack.W,
+    pack.H,
+    stands
+      ? still(pack, wear, colour, { id, f, dir: -1, solo: 1 })
+      : pack.draw(id, f, { dir: -1, ...pack.dress?.(wear, colour), solo: 1 }),
+  );
   const { data } = g.getImageData(0, 0, pack.W, pack.H);
   let [a, b, r, d] = [pack.W, pack.H, 0, 0];
   for (let y = 0, i = 3; y < pack.H; y++)
@@ -187,37 +193,49 @@ function layers(p) {
 }
 /* lit: the part of it that lights up when it is pointed at, [left, top, right, bottom] in from its edges. Not over an outline, and
    not beside what is drawn there. fold: the side the corner of a page is folded on */
-const spot = (p, does, x, y, w, h, label, more) => p.spots.push({ does, x, y, w, h, label, ...more });
+export const spot = (p, does, x, y, w, h, label, more) => p.spots.push({ does, x, y, w, h, label, ...more });
 
+/* what is on the tabs at its side */
+const TABS = {
+  days: ['.w...w.', 'wwwwwww', 'w.....w', 'w.w.w.w', 'w.....w', 'w.w.w.w', 'wwwwwww'],
+  cards: ['..wwwww', '..w...w', 'wwwww.w', 'w...w.w', 'w...w.w', 'w...www', 'wwwww..'],
+  thanks: ['.ww.ww.', 'wwwwwww', 'wwwwwww', 'wwwwwww', '.wwwww.', '..www..', '...w...'],
+};
 /* ---- the open book, with nothing on it yet ---- */
 /* half: only one page is seen at a time, and each of them gets its own fold then (one.js) */
-export function open(tab, t, half, news) {
+/* A page takes a while where there is no browser. So these stop now and then, and whoever draws there gives the others a turn
+   (album.js); `whole` goes on until it is done */
+export const whole = steps => {
+  let q;
+  do q = steps.next();
+  while (!q.done);
+  return q.value;
+};
+export function* open(tab, t, half, news) {
   const p = new Print(BOOK.w, BOOK.h),
     { x } = p;
   layers(p);
   p.news = news;
   /* its shadow on whatever is behind it */
   for (let i = 5; i > 0; i--) soft(x, 'rgba(24,16,40,.07)', BX - 2, BY + i + 3, BW + 4, BH + 1, 3);
-  ['days', 'cards'].forEach((k, i) => {
+  (news?.tabs || Object.keys(TABS)).forEach((k, i) => {
     const on = k === tab,
       y = BY + 26 + i * 50,
       w = on ? 34 : 27,
-      c = ['#d9534a', '#4f83cc'][i];
+      c = ['#d9534a', '#4f83cc', '#c98a2b'][i];
     soft(x, DARK, BX + BW - 6, y, w + 6, 40, 2);
     soft(x, c, BX + BW - 6, y + 1, w + 5, 38, 2);
     box(x, mix(c, '#ffffff', 0.4), BX + BW, y + 1, w - 3, 1);
     box(x, mix(c, '#000000', 0.25), BX + BW, y + 38, w - 3, 1);
     for (let q = 0; q < 5; q++) box(x, `rgba(20,10,20,${0.3 - q * 0.05})`, BX + BW + q, y + 1, 1, 38);
-    const icon =
-      k === 'days'
-        ? ['.w...w.', 'wwwwwww', 'w.....w', 'w.w.w.w', 'w.....w', 'w.w.w.w', 'wwwwwww']
-        : ['..wwwww', '..w...w', 'wwwww.w', 'w...w.w', 'w...w.w', 'w...www', 'wwwww..'];
-    dots(x, icon, { w: '#ffffff' }, BX + BW + (on ? 12 : 9), y + 8);
+    dots(x, TABS[k], { w: '#ffffff' }, BX + BW + (on ? 12 : 9), y + 8);
     spot(p, { tab: k }, BX + BW, y, w, 40, told(t, t(`book_${k}`), news?.[k]), { on, lit: [0, 1, 1, 1] });
     p.small(t(`book_${k}`), BX + BW + (on ? 16 : 13), y + 28, { colour: '#ffffff', align: 'center', size: 7.6 });
     mark(p, BX + BW + w - 7, y + 3, news?.[k]);
   });
+  yield;
   leather(x, BX, BY, BW, BH);
+  yield;
   for (const [a, b, i, j] of [
     [BX + 2, BY + 2, 1, 1],
     [BX + BW - 3, BY + 2, -1, 1],
@@ -235,7 +253,9 @@ export function open(tab, t, half, news) {
   for (let i = 0; i < 900; i++)
     box(x, r() > 0.5 ? '#f8ebcf' : '#fffaeb', PX + r() * (PW * 2 - 2), PY + r() * (PH - 1), r() > 0.7 ? 2 : 1, 1);
   /* it bends down towards the middle, and is a little darker at the edges */
-  for (let y = 0; y < PH; y++)
+  yield;
+  for (let y = 0; y < PH; y++) {
+    if (y % 100 === 99) yield;
     for (let i = 0; i < 30; i++) {
       const v = (1 - i / 30) ** 2;
       for (const a of half ? [] : [MID - 1 - i, MID + i])
@@ -243,6 +263,7 @@ export function open(tab, t, half, news) {
       if (i < 10)
         for (const a of [PX + i, PX + PW * 2 - 1 - i]) if ((1 - i / 10) * 0.55 > grain(a, y)) box(x, '#f3e5c5', a, PY + y);
     }
+  }
   if (half) return p;
   for (let y = 0; y < PH; y += 1) box(x, '#a98a5c', MID, PY + y);
   for (let i = 0; i < 4; i++) {
@@ -386,13 +407,6 @@ function steps(p, id, a, b, n, colour = '#e4d2ab') {
     dots(p.x, turned, { o: colour }, a + i * 12, b + (i % 2 ? 6 : 0) - Math.round(4 * Math.sin(i / 3)));
   }
 }
-const ICONS = {
-  egg: ['..kkk..', '.kwyyk.', 'kwyyyyk', 'kryyryk', 'kyrryrk', '.kyyyk.', '..kkk..'],
-  heart: ['.kk.kk.', 'kwrkrrk', 'krrrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'],
-  time: ['..kkk..', '.kwkwk.', 'kwwkwwk', 'kwwkkwk', 'kwwwwwk', '.kwwwk.', '..kkk..'],
-  star: ['...k...', '..kyk..', 'kkkykkk', 'kyyyyyk', '.kyyyk.', 'kyykyyk', 'kkk.kkk'],
-};
-const INKS = { k: DARK, w: '#ffffff', y: '#ffd45e', r: '#e2495b' };
 
 /* the same for who listens to the page */
 const told = (t, word, n) => (n ? `${word}. ${t(n > 1 ? 'book_new_n' : 'book_new_1', { n })}` : word);
@@ -422,10 +436,11 @@ const SCATTER = {
 };
 /* day: { at, under, page, season, feet, sits, lines, note, moments: [{ id, name, wide, laid, cut, card: { laid, cut } }] }
    first: no page of this day lies before this one, so what happened and what you wrote is here */
-export function dayPages(day, t) {
-  const p = open('days', t, day.half, day.news),
+export function* dayPages(day, t) {
+  const p = yield* open('days', t, day.half, day.news),
     { x } = p,
     d = new Date(day.at);
+  yield;
   /* the leaf of a calendar */
   under(x, LEFT, PY + 13, 38, 42);
   soft(x, DARK, LEFT - 1, PY + 12, 40, 44, 2);
@@ -433,13 +448,13 @@ export function dayPages(day, t) {
   soft(x, '#d9534a', LEFT, PY + 13, 38, 14, 1);
   box(x, '#b53d37', LEFT, PY + 26, 38, 1);
   for (const a of [9, 27]) (box(x, DARK, LEFT + a, PY + 10, 3, 6), box(x, '#dfe7f5', LEFT + a + 1, PY + 10, 1, 5));
-  p.small(t(`mon_${d.getMonth()}`).slice(0, 3).toUpperCase(), LEFT + 19, PY + 24, {
+  p.small(month(day.at), LEFT + 19, PY + 24, {
     colour: '#ffffff',
     align: 'center',
     size: 7.4,
   });
   p.title(String(d.getDate()), LEFT + 19, PY + 48, { align: 'center', colour: INK });
-  p.title(t(`day_${d.getDay()}`), LEFT + 48, PY + 34, { colour: INK });
+  p.title(weekday(day.at), LEFT + 48, PY + 34, { colour: INK });
   p.small(day.under, LEFT + 48, PY + 49, { colour: SOFT, size: 9 });
   const stick = (m, as, a, b) => {
     put(p, as.laid, as.cut, a, b);
@@ -461,6 +476,7 @@ export function dayPages(day, t) {
   });
   for (let i = 0; day.first && i < 6; i++) for (let a = 0; a < 284; a += 3) box(x, RULE, LEFT + 2 + a, y + 4 + i * 17, 2, 1);
   steps(p, day.feet, LEFT + 112, y + 5 * 17 + 13, 11);
+  yield;
   /* the other page. A wide one lies across it, else the second one is a card and lies beside the others */
   const wide = rest[0]?.wide,
     [one, two, three] = wide ? [rest[0], null, rest[1]] : rest;
@@ -477,6 +493,7 @@ export function dayPages(day, t) {
     stick(three, three, RIGHT + 14, PY + 190);
     tape(p, RIGHT + 14 + 38, PY + 185, 40, 'stripes');
   }
+  yield;
   /* what you wrote takes the room that is left */
   const top = PY + (two ? 80 + two.card.laid.print.h : wide || one ? 214 : 60),
     from = three || two ? RIGHT + 146 : RIGHT + 4,
@@ -498,12 +515,12 @@ export function dayPages(day, t) {
   if (day.sits) p.top.drawImage(day.sits, LEFT + 190, BY + 3 - day.sits.height);
   return p;
 }
-const numbers = (p, n) => {
+export const numbers = (p, n) => {
   p.small(String(n), PX + 18, PY + PH - 5, { colour: SOFT, size: 8 });
   p.small(String(n + 1), PX + PW * 2 - 18, PY + PH - 5, { colour: SOFT, size: 8, align: 'right' });
 };
 /* the corners you turn the pages with. [back, on]: whether there is one before and after it */
-function turn(p, [back, on] = [], t, news) {
+export function turn(p, [back, on] = [], t, news) {
   if (back) fold(p, -1, PX, t, news?.back);
   if (on) fold(p, 1, PX + PW * 2 - 1, t, news?.on);
 }
@@ -521,6 +538,27 @@ export function fold(p, side, a, t, news) {
     fold: side,
   });
   mark(p, side < 0 ? a + 22 : a - 14, b - 14, news);
+}
+
+/* ---- the newspaper of a month ---- */
+/* front: { laid, cut } and inside: { print, stories: [{ id, name, picture }] }, see paper.js */
+export function* paperPages({ month, front, inside, name, page, turns, half, news, fresh }, t) {
+  const p = yield* open('days', t, half, news),
+    [a, b, y] = [LEFT - 6, RIGHT - 6, PY + 12],
+    { print } = front.laid;
+  put(p, front.laid, front.cut, a, y);
+  put(p, { print: inside.print }, null, b, y);
+  spot(p, { paper: month }, a, y, print.w, print.h, name);
+  if (fresh) label(p, t('book_new'), a + print.w - 44, y - 9, 30);
+  inside.stories.forEach((s, i) => {
+    const r = inside.print.room[i];
+    p.lies.push({ picture: s.picture, x: b + r.x, y: y + r.y, w: r.w, h: r.h });
+    spot(p, { take: s.id }, b + r.x, y + r.y, r.w, r.h, s.name);
+  });
+  numbers(p, page);
+  turn(p, turns, t, news);
+  ribbon(p);
+  return p;
 }
 
 /* ---- the cards ---- */
@@ -586,12 +624,12 @@ const risen = (m, w, n) => k => {
   mark(p, w - 9, 6, n);
   const [o, g] = make(c.width * k, c.height * k);
   g.drawImage(c, 0, 0, o.width, o.height);
-  write(g, { w, h: c.height }, k, p.high || []);
+  write(g, k, p.high);
   return o;
 };
 /* slots, kept: the six pockets of each page: { id, name, laid, cut, fresh }, { shape, hint, nr } or nothing */
-export function cardPages({ who, crew, slots, kept, page, turns, half, news }, t) {
-  const p = open('cards', t, half, news);
+export function* cardPages({ who, crew, slots, kept, page, turns, half, news }, t) {
+  const p = yield* open('cards', t, half, news);
   const { x } = p;
   /* one tab for each of them, with its head */
   const y = BY - TAB.h - 2,
@@ -611,6 +649,7 @@ export function cardPages({ who, crew, slots, kept, page, turns, half, news }, t
       ...(seen < w ? { rise: risen(m, w, n) } : { lit: [1, 5, 1, 0] }),
     });
   });
+  yield;
   /* behind the book */
   const book = make(BOOK.w, BOOK.h);
   book[1].drawImage(p.c, 0, 0);
@@ -618,6 +657,7 @@ export function cardPages({ who, crew, slots, kept, page, turns, half, news }, t
   x.drawImage(tabs[0], 0, 0);
   x.drawImage(book[0], 0, 0);
 
+  yield;
   /* who they are of */
   soft(x, DARK, LEFT - 1, PY + 6, 50, 49, 4);
   soft(x, GOLD[1], LEFT, PY + 7, 48, 47, 4);
@@ -637,9 +677,10 @@ export function cardPages({ who, crew, slots, kept, page, turns, half, news }, t
     if (i < who.got) (box(x, '#ffffffaa', a, PY + 40, b - a, 2), box(x, '#00000022', a, PY + 46, b - a, 1));
   }
   const place = (side, i) => [(side ? RIGHT + 4 : LEFT) + (i % 3) * 98, PY + 63 + Math.floor(i / 3) * 144];
-  const fill = (side, l) => {
+  const fill = function* (side, l) {
     let i = 0;
     for (const s of l) {
+      yield;
       const [a, b] = place(side, i),
         w = s?.laid ? s.laid.print.w : 88;
       pocket(p, a, b, w);
@@ -665,10 +706,10 @@ export function cardPages({ who, crew, slots, kept, page, turns, half, news }, t
       i += w > 100 ? 2 : 1;
     }
   };
-  fill(0, slots);
+  yield* fill(0, slots);
   p.title(t('book_rest'), RIGHT + 4, PY + 29, { colour: INK });
   p.small(who.rest, RIGHT + 4, PY + 45, { colour: SOFT, size: 9 });
-  fill(1, kept);
+  yield* fill(1, kept);
   numbers(p, page);
   turn(p, turns, t, news);
   crew.forEach((m, i) => mark(p, seats[i].a + seats[i].seen - 5, y + 2, m.id !== who.id && news?.of(m.id)));
@@ -1000,7 +1041,7 @@ export function alone({
     r += lines * 12 + 10;
     /* a bin beside the words, so it is found at once */
     const RED = '#b3483f',
-      wide = Math.ceil(measure(x, more[0], 9)) + 32;
+      wide = Math.ceil(measure(more[0], 9)) + 32;
     soft(x, RED, c, r - 14, wide, 21, 3);
     soft(x, '#fff6ee', c + 1, r - 13, wide - 2, 19, 2);
     dots(
@@ -1023,6 +1064,7 @@ export function alone({
       box(x, DARK, f, top, m, 38);
       const [see, v] = make((m - 2) * 2, 72);
       v.drawImage(strip.back, Math.round((see.width - strip.back.width) / 2), 0);
+      dim(v, q, see.width, 72);
       if (q) v.drawImage(q, Math.round(see.width / 2 - 132), strip.down);
       p.lies.push({ picture: see, x: f + 1, y: top + 1, w: m - 2, h: 36 });
     };
@@ -1071,23 +1113,21 @@ export function asks({ laid, cut, word, keys }) {
 }
 
 /* all of it at k times the size */
-export function printBook(p, k) {
+export function* printBook(p, k) {
   const [c, x] = make(p.w * k, p.h * k);
   x.drawImage(p.c, 0, 0, p.w * k, p.h * k);
+  yield;
   for (const { laid, cut, picture, x: a, y: b, w, h } of p.lies) {
     x.imageSmoothingEnabled = !!picture && k % 2 > 0; // the small ones look from further away
     if (picture) x.drawImage(picture, a * k, b * k, w * k, h * k);
     else x.drawImage(show(laid, cut, k)[0], a * k, b * k);
+    yield;
   }
   x.imageSmoothingEnabled = false;
   x.drawImage(p.over, 0, 0, p.w * k, p.h * k);
-  for (const l of [p.words, p.high || []]) write(x, p, k, l);
+  yield;
+  for (const l of [p.words, p.high || []]) write(x, k, l);
   return c;
 }
 /* words over a picture that is k times the size of p */
-export function write(x, { w, h }, k, words) {
-  if (!words?.length) return;
-  const q = new Print(w, h);
-  q.words = words;
-  x.drawImage(show({ print: q }, null, k)[0], 0, 0);
-}
+export const write = (x, k, words) => words?.length && letter(x, words, k);

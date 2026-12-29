@@ -1,7 +1,11 @@
 /* The rules that need no page: settings, levels, and what is saved. */
 import { cleanMedals, mergeMedals } from './book.js';
 import { cleanPace, mergePace } from './odds.js';
+import { isEmojiKey } from './emojis.js';
 import { cleanSnail, mergeSnail } from './parcels.js';
+import { SLOTS, fits, pieces } from './wear.js';
+
+export { SLOTS, fits, has, isOn, pieces, putOn } from './wear.js';
 
 export const MAX_THINGS = 8,
   MAX_HELPERS = 8,
@@ -26,6 +30,8 @@ export const DEFAULTS = {
   panel: 'side',
   quietTyping: true,
   company: true, // while you type they sit with you, see company.js
+  photos: true, // one of them may take a picture, where the host has the book of moments
+  askMe: false, // and ask about it at once; otherwise it waits in the book
   snail: true, // the snail post, where the host has it, see snailpost.js
   quietFrom: '',
   quietTo: '',
@@ -35,6 +41,7 @@ export const DEFAULTS = {
   shake: false,
   snacks: true,
   hunger: true,
+  wishes: true, // now and then one of them wishes for something, see wishes.js
   unlocked: false,
   season: true,
   sound: false,
@@ -64,12 +71,15 @@ const SWITCHES = [
   'bubbles',
   'quietTyping',
   'snail',
+  'photos',
+  'askMe',
   'company',
   'eyes',
   'through',
   'shake',
   'snacks',
   'hunger',
+  'wishes',
   'season',
   'unlocked',
   'sound',
@@ -79,6 +89,14 @@ const SWITCHES = [
 export const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 /* which way to look to see what is at x: 1 is right. What is right in front of you (near) turns nobody round */
 export const towards = (x, from, was, near = 0) => (Math.abs(x - from) > near ? Math.sign(x - from) : was);
+/* a number from 0 to 1 that is the same everywhere for the same seed and word */
+export function luckOf(seed, word) {
+  let n = (seed ^ 0x9e3779b9) >>> 0;
+  for (const c of `${word}`) n = Math.imul(n ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  n = Math.imul(n ^ (n >>> 15), 0x85ebca6b);
+  n = Math.imul(n ^ (n >>> 13), 0xc2b2ae35);
+  return ((n ^ (n >>> 16)) >>> 0) / 2 ** 32;
+}
 export const one = list => list[Math.floor(Math.random() * list.length)];
 const isTime = t => typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 const text = (v, n) =>
@@ -116,12 +134,12 @@ export function cleanSettings(raw, { ids, places, defaults = {}, fresh = [] }) {
       done: s.post.done === true,
       hid: s.post.hid === true,
     };
-  /* those that are not known are kept, at the end: a custom mascot is still being read when the page opens */
-  if (Array.isArray(s.pets))
-    out.pets = [
-      ...only(s.pets, ids),
-      ...[...new Set(s.pets)].filter(x => typeof x === 'string' && isId(x) && !ids.includes(x)).slice(0, 40),
-    ];
+  /* In the order they moved in: the first one is who goes to work. Those that are not known are kept, at the end: a custom
+     mascot is still being read when the page opens */
+  if (Array.isArray(s.pets)) {
+    const l = [...new Set(s.pets)].filter(x => typeof x === 'string' && isId(x));
+    out.pets = [...l.filter(x => ids.includes(x)), ...l.filter(x => !ids.includes(x)).slice(0, 40)];
+  }
   /* secrets that don't play by themselves any more, 'mascot:secret' */
   if (Array.isArray(s.muted))
     out.muted = [...new Set(s.muted)].filter(k => typeof k === 'string' && /^[\w-]{1,40}:[\w-]{1,40}$/.test(k)).slice(0, 2000);
@@ -164,7 +182,7 @@ export function carriedAlong(x, was, is, half = 0) {
 /* ---- levels ---- */
 /* the first TOOLS steps of an answer count, so hundreds of them don't make a grown-up overnight */
 export const TOOLS = 4;
-export const XP = { done: 6, tool: 1, helper: 2, fed: 3, play: 2, secret: 5, thing: 2, badge: 8 };
+export const XP = { done: 6, tool: 1, helper: 2, fed: 3, play: 2, game: 6, secret: 5, thing: 2, badge: 8 };
 export const levelXp = level => 15 * (level - 1) ** 2;
 export const levelOf = xp => Math.min(MAX_LEVEL, 1 + Math.floor(Math.sqrt(Math.max(0, xp) / 15)));
 export const progress = xp => {
@@ -309,42 +327,12 @@ export function festive(pack, settings, now = new Date()) {
   }
   return other;
 }
-/* A hat, something round the neck and something to hold go together, as "bow+tophat", when the pack says what goes where:
-   slots: { neck: [ids], head: [ids], hand: [ids], full: [ids] }. Of each kind it wears one; a full costume goes with
-   nothing. The first outfit can be in a slot too: it is what is there when nothing else of that slot is. */
-export const SLOTS = ['neck', 'head', 'hand'];
-export const pieces = wear => String(wear || '').split('+');
-export const has = (wear, list) => list.includes(wear) || pieces(wear).some(x => list.includes(x));
-const slotOf = (pack, id) => SLOTS.findIndex(k => pack.slots?.[k]?.includes(id));
-export function fits(pack, wear) {
-  const l = pieces(wear);
-  if (!l.every(x => pack.wear.some(w => w.id === x))) return false;
-  if (l.length === 1) return true;
-  const at = l.map(x => slotOf(pack, x));
-  return !l.includes(pack.wear[0].id) && at.every((n, i) => n >= 0 && (!i || n > at[i - 1]));
-}
 /* the same for what is saved, where something of a plugin that isn't there right now may be among it */
 const fitsLater = (pack, wear) => {
   const l = pieces(wear),
     here = l.filter(x => !isForeign(x) || pack.wear.some(w => w.id === x));
   return l.length <= SLOTS.length && (!here.length || fits(pack, here.join('+')));
 };
-/* what it wears after you picked one more piece, or picked one it already had on */
-export function putOn(pack, now, id) {
-  const bare = pack.wear[0].id,
-    slot = slotOf(pack, id);
-  if (slot < 0) return id;
-  const on = SLOTS.map((_, n) => pieces(now).find(x => x !== bare && slotOf(pack, x) === n));
-  on[slot] = id === bare || on[slot] === id ? undefined : id;
-  return on.filter(Boolean).join('+') || bare;
-}
-/* is this piece on? */
-export function isOn(pack, now, id) {
-  const l = pieces(now),
-    slot = slotOf(pack, id);
-  if (l.includes(id)) return true;
-  return id === pack.wear[0].id && slot >= 0 && l.every(x => slotOf(pack, x) >= 0 && slotOf(pack, x) !== slot);
-}
 /* what it wears: your pick, or something for the season while you have picked nothing. Right after it started over it wears
    nothing at all, and puts something on by itself again next season */
 const BARE_DAYS = 45;
@@ -386,7 +374,8 @@ export const hungry = (own, settings) => settings.hunger && own.empty >= HUNGRY;
    { v, awards: [what was earned on the page they live on, for good], met: [ids of those who moved in], anew: how often everything was started over,
      pace: { t: seconds on screen, due, rare, past }, from odds.js, once something happened by itself,
      snail: how far the snail post is, from parcels.js, where there is one,
-     purse: { found: coins found, made: coins to make up for a mascot that started over, rooms: { <id>: paid }, trips: { <background>: paid }, day, lucky: found by luck that day },
+     purse: { found: coins found, made: coins to make up for a mascot that started over, rooms: { <id>: paid }, trips: { <background>: paid }, day, lucky: found by luck that day, won: the last day a small game brought a snack },
+     wish: { day, had: whether somebody has wished for something that day }, from wishes.js,
      away: the same as pets, for mascots that are not here right now,
      pets: { <id>: { name, xp, bought: { 'wear:<id>': paid }, wear, colour, back: '' for its own place or another background, snacks: { <food>: n }, empty, place, at, secrets: [ids], badges: [ids], medals: { <achievement>: { step, at } }, n: { <counter>: n }, day, days } } } */
 const counters = raw =>
@@ -401,8 +390,18 @@ export const BOND = 12,
   FRIENDS = 5,
   RIVALS = -5;
 export const pair = (a, b) => [a, b].sort().join('|');
+/* The record of a mascot that is only visiting: like everybody else's, but never saved. What it wears was paid for at home */
+export function visiting(pack, { name, xp, wear, colour, place, at } = {}) {
+  const own = cleanSave({ pets: { [pack.id]: { name, xp, wear, colour, place, at } } }, [pack]).pets[pack.id];
+  for (const [kind, l] of [
+    ['wear', pieces(own.wear)],
+    ['colours', [own.colour]],
+  ])
+    for (const id of l) if (pack[kind].some(x => x.id === id)) own.bought[keyOf(kind, id)] = 0;
+  return own;
+}
 /* those who already had something to settle before they met you */
-export const BORN = { 'brick|nimbo': -6, 'brick|nook': 4, 'nimbo|nook': 2, 'dunk|gus': -5 };
+export const BORN = { 'brick|nimbo': -6, 'brick|nook': 4, 'mop|nook': 4, 'nimbo|nook': 2, 'dunk|gus': -5 };
 export const bondOf = (save, k) => save.bonds[k] ?? BORN[k] ?? 0;
 const bonds = raw => {
   const out = {};
@@ -430,6 +429,7 @@ const cleanPurse = raw => {
     trips: paid(p.trips, isId),
     day: isDay(p.day) ? p.day : '',
     lucky: count(p.lucky),
+    won: isDay(p.won) ? p.won : '',
   };
 };
 export function cleanSave(raw, packs) {
@@ -437,6 +437,7 @@ export function cleanSave(raw, packs) {
     out = { v: 1, met: [], anew: count(s.anew), pets: {}, away: {}, purse: cleanPurse(s.purse), bonds: bonds(s.bonds) };
   if (s.pace) out.pace = cleanPace(s.pace);
   if (s.snail) out.snail = cleanSnail(s.snail);
+  if (isDay(s.wish?.day)) out.wish = { day: s.wish.day, had: s.wish.had === true };
   out.awards = Array.isArray(s.awards) ? [...new Set(s.awards.filter(isAward))].slice(0, 40) : [];
 
   for (const p of packs) {
@@ -481,7 +482,7 @@ export function cleanSave(raw, packs) {
     const own = out.pets[p.id],
       all = Object.fromEntries(KINDS.flatMap(k => p[k].map(x => [keyOf(k, x.id), x])));
     own.bought = q.bought
-      ? paid(q.bought, k => k in all || isForeign(k.slice(k.indexOf(':') + 1)))
+      ? paid(q.bought, k => k in all || isEmojiKey(k) || isForeign(k.slice(k.indexOf(':') + 1)))
       : Object.fromEntries(
           Object.entries(all)
             .filter(([, x]) => priceOf(x) && levelOf(own.xp) >= (x.level || RARITY[rarityOf(x)].from))
@@ -538,11 +539,14 @@ export function mergeSaves(a, b, packs) {
       trips: { ...d.trips, ...c.trips },
       day: late.day,
       lucky: c.day === d.day ? Math.max(c.lucky, d.lucky) : late.lucky,
+      won: c.won >= d.won ? c.won : d.won,
     };
   }
   if (other.snail && (!out.snail || other.anew > out.anew))
     out.snail = { ...other.snail, topped: other.snail.topped || !!out.snail?.topped };
   else if (other.snail && other.anew === out.anew) out.snail = mergeSnail(out.snail, other.snail);
+  if (other.wish && !(out.wish?.day > other.wish.day))
+    out.wish = { day: other.wish.day, had: other.wish.had || (out.wish?.day === other.wish.day && out.wish.had) };
   if (out.pace && other.pace) out.pace = mergePace(out.pace, other.pace);
   else if (other.pace) out.pace = other.pace;
   out.anew = Math.max(out.anew, other.anew);

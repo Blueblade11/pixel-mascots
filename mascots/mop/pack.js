@@ -4,6 +4,7 @@ const WARM = ['beanie', 'chullo', 'scarf', 'pompoms', 'santa', 'tree', 'snowman'
 Object.assign(own, {
   about: 'Our take on Llama and Ollama: a llama who sees nothing, and knows the way', basedOn: { what: 'Llama and Ollama', owner: 'Meta or Ollama' }, feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 40, h: 40, over: 6, reach: 27, back: 21 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => kit.frame(id, f, o), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
+  wish: { act: 'flute', pic: 'pipes-10' }, // what only he wishes for
   gaze: { speed: 3, patience: 10 }, // he turns to where he hears the pointer, see player/gaze.js
   peeks: .2, // how far his feet stay behind the edge of the page when he looks round the corner, in body widths
   states: {
@@ -26,6 +27,7 @@ Object.assign(own, {
     { id: 'pipes', name: 'Pan pipes', use: 'flute', quick: true }, { id: 'ball', name: 'Ball', use: 'ball', quick: true }, { id: 'map', name: 'Old map', use: 'read', quick: true }, { id: 'gift', name: 'Present', use: 'party', gives: 'snack' }, { id: 'egg', name: 'An egg', gives: 'friend' },
   ],
   thing: id => kit.crop(l => kit.ITEMS[id](l, 30, 50)),
+  stages: { abbey: { scene: 'crossing', up: [2, 18], down: [150, 166] }, selfie: { scene: 'citadel', up: [2, 18], down: [142, 158] }, noon: { scene: 'western', up: [2, 16], down: [166, 182] }, circle: { scene: 'savanna', up: [2, 16], down: [166, 182], moves: [40, 84] } }, // the scenes behind his easter eggs (player/staged.js)
   copies: { 'cobble:saber': 'steal-saber', 'nimbo:captcha': 'steal-captcha', 'nook:matrix': 'steal-matrix', 'rollo:juggle': 'steal-juggle' }, // whose easter egg he has a version of his own of, after he has watched it
   costume: 'super', // what he wears among the heroes
   wear: [
@@ -40,6 +42,7 @@ Object.assign(own, {
   ],
   colours: [{ id: 'rust', name: 'Rust' }, { id: 'cream', name: 'Cream', rarity: 'common' }, { id: 'choc', name: 'Milk and chocolate', rarity: 'common' }, { id: 'grey', name: 'Grey', rarity: 'common' }, { id: 'coal', name: 'Coal', rarity: 'uncommon' }, { id: 'blossom', name: 'Blossom', rarity: 'rare' }, { id: 'gold', name: 'Gold', rarity: 'epic' }].map(c => ({ swatch: WOOLS[c.id][0][2], ...c })),
   hands: { items: kit.ITEMS, rect: kit.rect, at: [-1, -4] }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
+  games: { hand: 'rock', glad: 'proud', bite: [26, 10, 4] }, // when he plays with you, see ../README.md. A hoof is always a rock
   mouth: [23, 22], swim: { id: 'walk', deep: 14, say: 'Is it raining?' },
   watches: { notice: ['lost', 'Is something on?'], warn: ['bump', 'Behind you! Or in front!'], ouch: ['wave', 'What was that?'], blame: ['spat', 'That was the lamp.'], gotcha: ['well', 'I saw that coming.'], laugh: ['cheer'] }, // what he does while others are on stage
   onlooker: { wakes: 1.6, nosy: 0.7, shy: 0.1, own: ['moth', 'lost', 'yawn'] }, // while others are on stage: he comes to see, and looks at something else
@@ -53,7 +56,7 @@ Object.assign(own, {
     { id: 'abbey', name: 'Across the road', hint: 'Four of them, a zebra crossing, and a street in London' }, { id: 'selfie', name: 'They came for the ruins', hint: 'A famous old city in the mountains. Somebody is in the way' }, { id: 'carpet', name: 'It still flies', hint: 'It is somewhere under his fringe, rolled up' }, { id: 'mop', name: 'Somebody had to', hint: 'Has the floor always been so clean?' },
     { id: 'rapunzel', name: 'Let it down', hint: 'There is a tower without stairs' }, { id: 'barber', name: 'Only the ends, please', hint: 'It would take somebody small, and very quick' }, { id: 'coyote', name: 'Nobody told him', hint: 'You only fall once you look down' }, { id: 'luck', name: 'A nice quiet walk', hint: 'He has never had an accident, he says' },
     { id: 'cowbell', name: 'More of it', hint: 'There is a fever, and only one thing helps' }, { id: 'quiff', name: 'He has left the building', hint: 'That fringe goes the other way, too' }, { id: 'thread', name: 'One loose end', hint: 'It should have been left alone' }, { id: 'noon', name: 'High noon', hint: 'This town is not big enough for him and a cactus' },
-    { id: 'circle', name: 'Everything the light touches', hint: 'Somebody was born, and everybody has to see it' }, { id: 'chess', name: 'Without looking', hint: 'Grandmasters do it with a blindfold' }, { id: 'optician', name: 'The first line, please', hint: 'He has an appointment about his eyes' }, { id: 'tail', name: 'Pin it on', hint: 'A game for birthdays, and he is good at the first half', play: SCENES.tail },
+    { id: 'circle', name: 'The circle of wool', hint: 'Somebody was born, and everybody has to see it' }, { id: 'chess', name: 'Without looking', hint: 'Grandmasters do it with a blindfold' }, { id: 'optician', name: 'The first line, please', hint: 'He has an appointment about his eyes' }, { id: 'tail', name: 'Pin it on', hint: 'A game for birthdays, and he is good at the first half', play: SCENES.tail },
     { id: 'wall', name: 'Who put that there?', hint: 'Throw him at the side of the window, hard', on: 'wall', play: SCENES.wall }, { id: 'space', name: 'It was dark up there', hint: 'Throw him straight up, out of sight', on: 'space', play: SCENES.space },
     { id: 'flake', name: 'One landed on him', hint: 'He needs something warm to wear, and a moment', wear: WARM }, { id: 'slalom', name: 'Every single gate', hint: 'Dress him for the snow, and keep out of the way', wear: WARM }, { id: 'pole', name: 'They told him not to', hint: 'Something warm to wear, a lamp post, and hard frost', wear: WARM },
     /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */

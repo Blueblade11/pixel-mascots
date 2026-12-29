@@ -595,7 +595,9 @@ export const PLAYS = {
           await s.carry(900, t => (water.level = ease(t)));
           q.loop(q.pick('party'), { shadow: false });
           cheer('party');
+          s.shot([p, q]);
           await s.wait(1900);
+          s.endShot();
           off = true;
           await s.carry(420, t => (water.level = 1 - ease(t)));
         }
@@ -665,9 +667,12 @@ export const PLAYS = {
         await tell(q, enter);
         await s.wait(350);
       }
+      const full = () => s.shot([p], wide < 200 * u && box);
+      if (!warm.length) full();
       await s.wait(warm.length ? 1200 : 3000);
       for (const q of warm) {
         await tell(q, enter);
+        full();
         await s.wait(900);
         hot = 1;
         box.el.animate(
@@ -677,6 +682,7 @@ export const PLAYS = {
         for (const x of in_)
           if (x !== q && !has(x, 'unmoved')) x === p ? p.loop(p.pick('scared')) : tell(x, z => z.loop(z.pick('scared')));
         await s.wait(1300);
+        s.endShot();
         /* everybody out, except for him and whoever nothing can upset */
         const jump = x => async z => {
           splash(s, z.x, brim, 10, 34);
@@ -692,6 +698,7 @@ export const PLAYS = {
         hot = 0;
       }
       await s.wait(warm.length ? 700 : 1500);
+      s.endShot();
       await put(s, [box], false);
       for (const x of in_) {
         x.under = false;
@@ -718,7 +725,7 @@ export const PLAYS = {
       p.loop(p.idle());
       let up = false,
         off = false;
-      const sudden = Math.random() < 0.5;
+      const sudden = s.luck('sudden') < 0.5;
       const ride = g.do(async x => {
         await hop(x, p.x, p.y - back(p), 34 * s.u);
         x.dir = p.dir;
@@ -736,6 +743,7 @@ export const PLAYS = {
       }, 30000);
       await until(p, () => up || !g.here, 2500);
       if (!g.here) return;
+      s.shotWhile(() => up && !off && g.here, [p, q]);
       await s.wait(500);
       const m = { ...p.pack.moves.walk, rate: 1.8 };
       await s._(p.stride(p.x + (far - p.x) * 0.55, m));
@@ -827,10 +835,13 @@ export const PLAYS = {
       it.dx = z => facing(z) * seat.x * z.cell;
       it.dy = z => seat.y * z.cell + it.h;
       p.loop(p.pick('quiet'));
+      s.shot([p, q], it);
       s.burst(p.x, p.y - p.high, ['#ffd45e', '#ffffff'], 10, 30 * u, 2 * u);
       await until(p, () => Math.abs(q.x - p.x) < (q.half + p.half) * 1.1 || !g.here, 9000);
       if (!g.here) return;
       await s.wait(900);
+      s.shot([p, q], it);
+      s.wait(200).then(() => s.endShot());
       p.loop(p.pick('scared'));
       const own = [q.x + facing(q) * hat.dx * q.cell, q.y - hat.dy * q.cell];
       it.flip = false;
@@ -896,7 +907,7 @@ export const PLAYS = {
         goal = own ? holds(q) : [x0, y0 - (picture.h / 2) * u];
       let out = 0,
         full = false;
-      s.line(
+      const licks = s.line(
         T.colour,
         3 * u,
         () => {
@@ -906,6 +917,7 @@ export const PLAYS = {
         },
         p,
       );
+      s.shotWhile(() => out > 0.5, [p, q], it, licks);
       await s.carry(170, t => (out = t));
       full = true;
       it.el.style.visibility = '';
@@ -1067,6 +1079,7 @@ export const PLAYS = {
           ],
         });
       if (own) s.wait(130).then(() => tip(1.9, false));
+      s.shot([p, q], !own && it);
       await s.wait(330);
       wet = true;
       s.sound('splash', { x: q.x, loud: 1 });
@@ -1083,6 +1096,7 @@ export const PLAYS = {
       for (const g of rest) g.do(x => x.act('tickle').then(() => x.loop(x.pick('party'))));
       await s.wait(500);
       let left = null;
+      s.endShot();
       if (own) {
         for (const a of [1.2, 0.5, 0]) {
           tip(a, false);
@@ -1195,12 +1209,14 @@ export const PLAYS = {
           continue;
         }
         found.add(g);
+        s.shot([p, g.pet], props[i]);
         s.sound('tada');
         props[i].el.animate(
           [0, 2, -2, 2, 0].map(k => ({ marginLeft: k * u + 'px' })),
           { duration: 200 },
         );
         await s._(p.act(has(p, 'shout') ? 'shout' : 'meet', { rate: 1.5 }));
+        s.endShot();
         s.world.count(p, 'found');
       }
       await put(s, props.filter(Boolean), false);
@@ -1238,7 +1254,7 @@ export const PLAYS = {
         mid = (x0 + x1) / 2,
         right = p.x < mid,
         d = right ? 1 : -1,
-        keeper = one(l).pet,
+        keeper = s.pickOne('keeper', l).pet,
         line = (right ? x1 : x0) - d * (30 * u + keeper.half),
         team = all.filter(q => q !== keeper),
         most = Math.max(...team.map(q => q.half)),
@@ -1280,7 +1296,7 @@ export const PLAYS = {
       const watch = ball.where,
         kid = s.little({ x: s.inside((line + spot) / 2), watch });
       kid.rise();
-      const bird = referee(s, watch),
+      const bird = referee(s, watch, team.slice(0, 3)),
         cheat = cheater(team.slice(0, 3), s);
       if (bird) await bird.come((right ? x1 : x0) - d * 15 * u, y - net.h * u);
       let goals = 0,
@@ -1329,8 +1345,8 @@ export const PLAYS = {
           await tell(q, x => x.walk(clamp(places.get(x), ...x.range())));
         }
         /* He takes a megaphone to the one who runs up, and the ball ends up in it. With his next word it comes out again */
-        const plug = !plugged && keeper.pack.plugs && s.world.odds.rare('plug', s.asked),
-          save = plug || Math.random() < 0.42,
+        const plug = !plugged && keeper.pack.plugs && s.rare('plug'),
+          save = plug || s.luck('save') < 0.42,
           high = rnd(4, 26) * u,
           into = (right ? x1 : x0) - d * 12 * u,
           hands = line - d * keeper.half * 0.6;
@@ -1413,8 +1429,10 @@ export const PLAYS = {
           tell(q, x => x.act('party', { rate: 1.2 }));
           await s.carry(420, t => ball.at(into, y - high * (1 - t) * (1 - t)));
           s.world.count(q, 'goals');
+          s.shot([q, keeper], goal, ball); // the ball in the net, and who put it there
         }
         await s.wait(900);
+        s.endShot();
         tell(q, async x => {
           await x.walk(clamp(places.get(x), ...x.range()));
           x.dir = d;
@@ -1464,7 +1482,9 @@ export const PLAYS = {
       p.loop(p.pick('thinking'));
       await s.wait(1700);
       await same('tickle', { rate: 1.2 });
+      s.wait(900 + l.length * 170).then(() => s.shot([p]));
       await same(has(p, 'faint') ? 'faint' : 'failed', { rate: 1.1 }, true);
+      s.endShot();
       /* now they are all lying there, and he gets up again */
       if (has(p, 'revive')) await s._(p.act('revive', { rate: 1.4 }));
       await s._(p.act('done'));
@@ -1478,7 +1498,7 @@ export const PLAYS = {
     several: true,
     whole: true,
     mood: 2,
-    play: async (s, l, { early = s.world.odds.rare('early', s.asked) } = {}) => {
+    play: async (s, l, { early = s.rare('early') } = {}) => {
       const p = s.pet,
         u = s.u,
         tell = teller(s, l),
@@ -1535,9 +1555,11 @@ export const PLAYS = {
       let sung = Math.ceil((others.length + (early ? 1 : 0)) / 4) * 4;
       if (early && sung < 8) sung = 8;
       if (singer) await bar(sung, singer);
+      s.shot([singer || p]);
       s.every(520, () => s.burst(one(all).x + rnd(-30, 30) * u, s.ground.y - rnd(60, 110) * u, NOTES, 10, 40 * u, 2 * u));
       await s.wait(t0 + (sung + 4) * BAR - now()); // once round with everybody in it
       playing.clear();
+      s.endShot();
       for (const q of others) tell(q, wait);
       /* he had the last word, and he knows it */
       const drop = singer && tell(singer, x => x.act(has(x, 'micdrop') ? 'micdrop' : 'done'), 7000);
@@ -1590,12 +1612,14 @@ export const PLAYS = {
       s.every(BAR / 2, () => {
         for (const q of all) if (!has(q, 'listen') && !q.gone && q.player.id === q.pick('nod')) note(s, q);
       });
+      s.wait(start + (gear.size + 1) * step + 1200 - now()).then(() => now() < end && s.shot([s.pet])); // all of them have theirs
       await s.all(
         mix([...gear]).map((q, i) =>
           tell(q, async x => (await listen(x, start + (i + 1) * step, end, on), nod(x)), end - start + 9000),
         ),
       );
       while (on() && now() < end) await s.wait(200);
+      s.endShot();
       music?.stop?.();
       await s.wait(BAR / 4);
     },
@@ -1653,6 +1677,7 @@ export const PLAYS = {
           line = i;
           s.say(song.words[i][1], 1000 * ((song.words[i + 1]?.[0] ?? song.length) - song.words[i][0]) - 150);
         }
+        if (t > 1 && !s.key) s.shot([s.pet]);
         for (const q of all) {
           const on = (song.parts[q.pack.id] || []).some(([at, d]) => t >= at && t < at + d);
           if (singing.get(q) === on) continue;
@@ -1662,6 +1687,7 @@ export const PLAYS = {
         await s.wait(50);
       }
       singing.clear();
+      s.endShot();
       await s.wait(500);
       s.shade(0);
       for (const q of all) {
@@ -1694,8 +1720,8 @@ export const PLAYS = {
         left = (p.x - p.view.x0) / u,
         max = Math.max(1.2, Math.min(3, (y - p.view.y0 - 10) / (shape.h * u))),
         lean = clamp(shape.foot * max - left, 0, 24), // near the edge of the page it leans in, and none of its face is cut off
-        size = room(shape, max, lean + SWAY),
-        wall = { ...size, px: cast(shape, size, { size: 1 }) },
+        area = room(shape, max, lean + SWAY),
+        wall = { ...area, px: cast(shape, area, { size: 1 }) },
         dark = s.prop(wall, p.x, y, 'pxm-back');
       let big = 1,
         open = 0,
@@ -1707,7 +1733,7 @@ export const PLAYS = {
         if (t - drawn < 66) return true; // as often as the others are drawn, or its edge would swim
         drawn = t;
         const k = (big - 1) / Math.max(0.1, max - 1);
-        paint(dark.el, size.w, size.h, cast(shape, size, { size: big, lean: k * (lean + SWAY * Math.sin(t / 620)), open }));
+        paint(dark.el, area.w, area.h, cast(shape, area, { size: big, lean: k * (lean + SWAY * Math.sin(t / 620)), open }));
         return true;
       });
       st.opacity = 0;
@@ -1716,8 +1742,8 @@ export const PLAYS = {
       st.opacity = 0.88;
       for (const [k, g] of [
         [0.35, null],
-        [0.7, one(l)],
-        [1, one(l)],
+        [0.7, s.pickOne('scared', l)],
+        [1, s.pickOne('scared', l)],
       ]) {
         const from = big,
           to = 1 + (max - 1) * k;
@@ -1731,8 +1757,10 @@ export const PLAYS = {
       s.sound('sting', { x: p.x, loud: 0.9 });
       await s.carry(260, t => (open = lerp(0.4, 1, t)));
       s.each(l, x => x.loop(x.pick('scared')), 260);
+      s.wait(500).then(() => s.shot([p], dark));
       await s.wait(1100);
       s.says({ x: p.x + (lean / 2) * u, y: y - 33 * max * u }, 'BOO!', 1300); // over its eyes
+      s.wait(700).then(() => s.endShot());
       /* into the arms of the one who never minds, or of the biggest */
       const brave = l.find(g => has(g.pet, 'unmoved')) || l.reduce((m, g) => (size(g.pet) > size(m.pet) ? g : m)),
         rest = l.filter(g => g !== brave);
@@ -1811,9 +1839,11 @@ export const PLAYS = {
       await s.walk(own, 'run');
       p.dir = d;
       p.loop(p.pick('party'));
-      const away = l.length > 1 && Math.random() < 0.6 ? one(l) : null; // there is always one
+      const away = l.length > 1 && s.luck('away') < 0.6 ? s.pickOne('who looks away', l) : null; // there is always one
       away?.do(z => ((z.dir = -d), z.loop(z.pick('moment'))));
+      s.shot([p]);
       await s.wait(1500);
+      s.endShot();
       flash(s, x - d * 2 * u, box.y - 16 * u);
       const shot = picture(s, all);
       shot.el.style.opacity = 0; // still in the camera
@@ -1882,7 +1912,9 @@ export const PLAYS = {
         p.loop(p.pick('thinking'));
         await s.wait(1000);
       }
+      s.shot([p]); // the last one awake
       await s._(yawn(p));
+      s.endShot();
       p.loop(p.pick('asleep'));
       await s.wait(6000);
       dawn = true;
@@ -1949,6 +1981,10 @@ export const PLAYS = {
       await s.carry(300, t =>
         halves.forEach((h, k) => h.prop.at(mid + (k ? 1 : -1) * (w / 2 + 3 * t) * u, s.ground.y - 8 * u * hill(t))),
       );
+      s.shot(
+        [p, q],
+        halves.map(h => h.prop),
+      );
       const crumbs = (x, y) => {
         for (let i = 0; i < 6; i++)
           s.bit(x, y, {
@@ -1974,6 +2010,7 @@ export const PLAYS = {
             to = h.x - x.dir * x.apart('gift');
           if (Math.abs(to - x.x) > 2) await x.stride(clamp(to, ...x.range()), x.pack.moves.walk);
           const { el } = h.prop;
+          s.endShot();
           x.wait(60).then(() => (el.style.visibility = 'hidden'));
           await x.act('take', { item: left[0], rate: 1.2 });
           hold(left[0]);
@@ -2030,6 +2067,7 @@ export const PLAYS = {
       g.do(x => ((x.dir = d), x.loop(x.pick('quiet'))));
       p.dir = d;
       p.loop(p.pick('quiet'));
+      s.shot([p, q]);
       s.every(1500, () =>
         s.bit((p.x + q.x) / 2 + rnd(-8, 8) * s.u, p.y - Math.max(p.high, q.high) - 2 * s.u, {
           text: '♥',
@@ -2069,10 +2107,12 @@ export const PLAYS = {
       p.dir = side;
       p.loop(p.idle());
       g.do(x => ((x.dir = -side), x.loop(x.idle())));
+      s.shot([p, q]);
       await s.wait(1100);
       const sulk = x => x.act(has(x, 'snubbed') ? 'snubbed' : 'waiting', { rate: 1.2 });
       await s.all([s._(sulk(p)), g.do(sulk)]);
       music?.stop();
+      s.endShot();
       g.do(x => x.walk(x.x - side * rnd(50, 110) * s.u));
       await s.walk(p.x + side * rnd(60, 130) * s.u);
     },

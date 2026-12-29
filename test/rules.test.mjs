@@ -59,6 +59,8 @@ test('a place that came later starts as the host has it, one switched off stays 
   assert.deepEqual(places({ places: ['box'], knows: ['box'] }, { defaults: { places: ['box'] } }), ['box']);
 });
 test('no mascot at all is a valid choice', () => assert.deepEqual(cleanSettings({ pets: [] }, here).pets, []));
+test('who moved in first is still the first after a reload', () =>
+  assert.deepEqual(cleanSettings({ pets: ['rollo', 'my-own', 'cobble', 'rollo'] }, here).pets, ['rollo', 'cobble', 'my-own']));
 test('quiet hours can run past midnight', () => {
   const at = h => new Date(2026, 0, 5, h),
     s = { quietFrom: '22:00', quietTo: '07:00' };
@@ -187,6 +189,23 @@ test('the boulder is called Salty, and saves still know him as cobble', () => {
   assert.equal(packs.find(p => p.id === 'cobble').name, 'Salty');
   const { cobble } = cleanSave({ pets: { cobble: { xp: 900, name: 'Pebbles' } } }, packs).pets;
   assert.deepEqual([cobble.xp, cobble.name], [900, 'Pebbles']);
+});
+
+test('Salty is as big rolled up as he is standing', () => {
+  const p = packs.find(x => x.id === 'cobble'),
+    middle = p.feet.x,
+    /* how tall he is above the middle of his feet, without the staff and the pebble that runs ahead */
+    tall = (id, f, outfit) => {
+      const d = p.draw(id, f, { outfit, dir: 1, cycles: 1e6 }),
+        ys = d.flatMap((c, i) => (c && c.length < 9 && Math.abs((i % p.W) - middle) < 12 ? [(i / p.W) | 0] : []));
+      return Math.max(...ys) - Math.min(...ys) + 1;
+    };
+  const him = tall('idle', 0, 'plain');
+  for (const f of [20, 50, 90]) {
+    assert.ok(Math.abs(tall('boulder', f, 'plain') - him) < 3, `the boulder at ${f}`);
+    assert.ok(Math.abs(tall('roll', f, 'disco') - him) < 3, `a disco ball at ${f}`);
+    assert.ok(tall('roll', f, 'plain') >= him, `with his hat on at ${f}`);
+  }
 });
 
 test('Salty wears one of each: a hat, something round the neck and a staff', () => {
@@ -342,10 +361,7 @@ test('you start with the one you choose, and the others wait for levels', () => 
   s.save.pets.gus.xp = levelXp(3);
   assert.equal(s.room, true);
   s.choose('rollo');
-  assert.deepEqual(
-    [s.settings.pets, s.room, s.next],
-    [['rollo', 'gus'].sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), false, { n: 4, of: 7 }],
-  );
+  assert.deepEqual([s.settings.pets, s.room, s.next], [['gus', 'rollo'], false, { n: 4, of: 7 }]);
 });
 test('the panel stays when the last one goes out, and moves on to another one before that', () => {
   const s = store();

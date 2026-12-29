@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="10体のマスコットが一列に並んでいます。Rollo がクッキーを取りにワイヤーで降りてきて、Brick がワイヤーを切り、Gus が疑われてクッキーを食べます。大きな岩がほとんどのみんなの上を転がり、最後に集合写真を撮ります。"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="10体のマスコットが一列に並んでいます。Rollo がクッキーを取りにワイヤーで降りてきて、Brick がワイヤーを切り、Gus が疑われてクッキーを食べます。大きな岩がほとんどのみんなの上を転がり、最後に集合写真を撮ります。"></a>
 
 # ピクセルマスコット
 
@@ -12,23 +12,25 @@
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-**[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**、**[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**、**[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**、**[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**、**[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**、**[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**、**[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**、**[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**、**[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)**、**[Mop](https://dumiflex.github.io/pixel-mascots/mop.html)** を実際に見るか、**[全員をまとめて](https://dumiflex.github.io/pixel-mascots/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
+**[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**、**[Dunk](https://mascots.dumiflex.dev/dunk.html)**、**[Mop](https://mascots.dumiflex.dev/mop.html)** を実際に見るか、**[全員をまとめて](https://mascots.dumiflex.dev/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
 
 ## どこで暮らすか
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                                                                                                                                                                               | 場所                 | そこですること                                                                            | 状態                           |                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------ |
-| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a>                                                                                   | **DeepSeek Harness** | メッセージ入力欄の上。チャットを見守り、食べて、育って、遊びます。見つける秘密もあります  | 使えます（npm）                | [ガイド](guides/deepseek-harness.md) |
-| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a>                                                                                                                   | **Claude**           | デスクトップアプリの Code タブで、メッセージ入力欄の上。Claude のしていることに反応します | 使えます（コマンド1つで追加）  | [ガイド](guides/claude.md)           |
-| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | 好きな服を着せた1体がウィンドウの上に浮かび、チャットに反応します                         | 使えます（ウェブサイトで作成） | [ガイド](guides/chatgpt.md)          |
-| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | メッセージ入力欄の上。デスクトップアプリとターミナルで                                    | 公開中（npm）                  | [ガイド](guides/opencode.md)         |
-| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | メッセージ入力欄の上。どのターミナルでも、チャットを見守ります                            | 公開中（npm）                  | [ガイド](guides/pi.md)               |
-| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | タスクバーとウィンドウの縁の上。どのプログラムでも                                        | テスト版（ダウンロード）       | [ガイド](guides/windows.md)          |
-| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | 画面の下と、デスクトップが許すならウィンドウの縁の上                                      | テスト版（ダウンロード）       | [ガイド](guides/linux.md)            |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 場所 | そこですること | 状態 | |
+| --- | --- | --- | --- | --- |
+| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a> | **DeepSeek Harness** | メッセージ入力欄の上。チャットを見守り、食べて、育って、遊びます。見つける秘密もあります | 使えます（npm） | [ガイド](guides/deepseek-harness.md) |
+| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a> | **Claude** | デスクトップアプリの Code タブで、メッセージ入力欄の上。Claude のしていることに反応します | 使えます（コマンド1つで追加） | [ガイド](guides/claude.md) |
+| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a> | **ChatGPT** | 好きな服を着せた1体がウィンドウの上に浮かび、チャットに反応します | 使えます（ウェブサイトで作成） | [ガイド](guides/chatgpt.md) |
+| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode** | メッセージ入力欄の上。デスクトップアプリとターミナルで | 公開中（npm） | [ガイド](guides/opencode.md) |
+| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a> | **Pi** | メッセージ入力欄の上。どのターミナルでも、チャットを見守ります | 公開中（npm） | [ガイド](guides/pi.md) |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a> | **ComfyUI** | ノードの上とキャンバスの端。動いているノードへ行きます | 利用可能、Manager で | [ガイド](guides/comfyui.md) |
+| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a> | **Windows** | タスクバーとウィンドウの縁の上。どのプログラムでも | テスト版（ダウンロード） | [ガイド](guides/windows.md) |
+| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a> | **Linux** | 画面の下と、デスクトップが許すならウィンドウの縁の上 | テスト版（ダウンロード） | [ガイド](guides/linux.md) |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="DeepSeek Harness のメッセージ入力欄の上の Moby。質問を送ると飛び乗り、回答が書かれている間は潮を吹き、終わると歌います"></p>
 
@@ -118,7 +120,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="スターターファイルのキノコ、Morel の上で跳ねる Gus"></p>
 
-アニメーションを2つ以上描き、できることを書けば、みんなといっしょに暮らします。**[自分で作る](https://dumiflex.github.io/pixel-mascots/make.html)**。プログラミングは不要です。スターターは [`starter/`](../../starter) に、[すべての項目](../../starter/FORMAT.md) の説明もあります。Codex のペットや Aseprite のシートも使えます。**[掲示板](https://dumiflex.github.io/pixel-mascots/board.html)** でみんなに見せたり、ほかの人が作ったマスコットを連れて帰ったりできます。
+アニメーションを2つ以上描き、できることを書けば、みんなといっしょに暮らします。**[自分で作る](https://mascots.dumiflex.dev/make.html)**。プログラミングは不要です。スターターは [`starter/`](../../starter) に、[すべての項目](../../starter/FORMAT.md) の説明もあります。Codex のペットや Aseprite のシートも使えます。**[掲示板](https://mascots.dumiflex.dev/board.html)** でみんなに見せたり、ほかの人が作ったマスコットを連れて帰ったりできます。
 
 ## 絵文字
 
@@ -153,22 +155,23 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 ## フォルダー
 
-| フォルダー                    | 中身                                                                                                                                              |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`mascots/`](../../mascots)   | マスコットごとに1フォルダー。`art.js`（絵）、`pack.js`（プレーヤーに必要な情報）、`secrets.js`、`gifs/`、`emojis/`。[追加のしかた](../MASCOTS.md) |
-| [`player/`](../../player)     | ページの上で生き生きさせる部分。移動、反応、レベル、保存。ライブラリなし                                                                          |
-| [`plugin/`](../../plugin)     | DeepSeek Harness のプラグイン                                                                                                                     |
-| [`claude/`](../../claude)     | Claude のプラグイン。デスクトップアプリの Code タブ用                                                                                             |
-| [`opencode/`](../../opencode) | OpenCode のプラグイン。デスクトップアプリとターミナル用                                                                                           |
-| [`pi/`](../../pi)             | Pi の拡張機能。ターミナル用                                                                                                                       |
-| [`desktop/`](../../desktop)   | Windows デスクトップ用のアプリ                                                                                                                    |
-| [`relay/`](../../relay)       | 友だち同士のマスコットが行き来するための小さなサーバー                                                                                            |
-| [`docs/`](..)                 | 暮らす場所ごとの [ガイド](guides/README.md)、[マスコットの基準](../MASCOTS.md)（英語）、リリースのしくみ                                          |
-| [`starter/`](../../starter)   | 自分のマスコットを始めるための、画像でできたマスコットと、形式のすべての項目                                                                      |
-| [`dist/`](../../dist)         | プレーヤーと全マスコットを1つにしたファイル。`npm run build` で作成                                                                               |
-| [`test/`](../../test)         | テスト。`npm test` で実行                                                                                                                         |
-| [`site/`](../../site)         | ウェブサイト。ページは `pages/` に、スクリプト、スタイル、画像もここに                                                                            |
-| [`tools/`](../../tools)       | 上のファイルを作り、アニメーションの飛びやはみ出しを調べ、一覧画像を描き、GIF を作る                                                              |
+| フォルダー | 中身 |
+| --- | --- |
+| [`mascots/`](../../mascots) | マスコットごとに1フォルダー。`art.js`（絵）、`pack.js`（プレーヤーに必要な情報）、`secrets.js`、`gifs/`、`emojis/`。[追加のしかた](../MASCOTS.md) |
+| [`player/`](../../player) | ページの上で生き生きさせる部分。移動、反応、レベル、保存。ライブラリなし |
+| [`plugin/`](../../plugin) | DeepSeek Harness のプラグイン |
+| [`claude/`](../../claude) | Claude のプラグイン。デスクトップアプリの Code タブ用 |
+| [`opencode/`](../../opencode) | OpenCode のプラグイン。デスクトップアプリとターミナル用 |
+| [`pi/`](../../pi) | Pi の拡張機能。ターミナル用 |
+| [`comfyui/`](../../comfyui) | ComfyUI の拡張機能。キャンバスとアプリモード用 |
+| [`desktop/`](../../desktop) | Windows デスクトップ用のアプリ |
+| [`relay/`](../../relay) | 友だち同士のマスコットが行き来するための小さなサーバー |
+| [`docs/`](..) | 暮らす場所ごとの [ガイド](guides/README.md)、[マスコットの基準](../MASCOTS.md)（英語）、リリースのしくみ |
+| [`starter/`](../../starter) | 自分のマスコットを始めるための、画像でできたマスコットと、形式のすべての項目 |
+| [`dist/`](../../dist) | プレーヤーと全マスコットを1つにしたファイル。`npm run build` で作成 |
+| [`test/`](../../test) | テスト。`npm test` で実行 |
+| [`site/`](../../site) | ウェブサイト。ページは `pages/` に、スクリプト、スタイル、画像もここに |
+| [`tools/`](../../tools) | 上のファイルを作り、アニメーションの飛びやはみ出しを調べ、一覧画像を描き、GIF を作る |
 
 ウェブサイトを自分のコンピューターで見るには、`npm start` を実行し（Node が必要）、表示されたアドレスを開きます。
 

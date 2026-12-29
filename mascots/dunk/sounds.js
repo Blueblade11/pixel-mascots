@@ -62,6 +62,13 @@
       /* the kettle: it thinks about it first */
       kettle: k => k.mix([k.chip(0, 0.7, [[0, 900], [0.6, 1650], [1, 1700]], { duty: 0.5, vib: [11, 0.3], env: k.SWELL }), k.chip(0, 0.7, 4200, { w: 'noise', env: k.SWELL, g: 0.5 })], { loud: 0.45 }), // prettier-ignore
       stamp: k => k.mix([k.chip(0, 0.09, [[0, 190], [1, 70]], { w: k.TRI, env: k.DOWN, g: 1.6 }), k.chip(0, 0.04, 1700, { w: 'noise', env: k.DOWN, g: 0.6 })], { loud: 0.55 }), // prettier-ignore
+      /* along the cob like a typewriter: seven keys, all but the last alike */
+      kernels: k => k.mix(Array.from({ length: 7 }, (_, i) => [k.chip(i * 0.1, 0.03, 2400 + (i % 2) * 300, { w: 'noise', env: k.DOWN, g: 0.8 }), k.chip(i * 0.1, 0.03, 420 + (i % 3) * 40, { w: k.TRI, env: k.DOWN })]), { loud: 0.45 }), // prettier-ignore
+      /* the end of the row, and the carriage goes back */
+      row: k => k.mix([bell(k, 0, 1976, 0.35, 0.9), k.chip(0.1, 0.2, [[0, 700], [1, 2600]], { w: 'noise', env: k.SWELL, g: 0.4 })], { loud: 0.4 }), // prettier-ignore
+      plop: k => k.mix([k.chip(0, 0.1, [[0, 260], [0.4, 180], [1, 620]], { w: k.TRI, env: k.DOWN, g: 1.4 }), k.chip(0.04, 0.09, 2600, { w: 'noise', env: k.DOWN, g: 0.4 })], { loud: 0.5 }), // prettier-ignore
+      /* it takes a while until it has finished */
+      wobble: k => k.mix(Array.from({ length: 5 }, (_, i) => k.chip(i * 0.13, 0.13, [[0, 190], [0.5, 300 - i * 18], [1, 190]], { w: k.TRI, env: k.SWELL, g: 1.4 - i * 0.25 })), { loud: 0.5 }), // prettier-ignore
     },
     cues: {
       preen: again([12, 24, 38], 'rustle'),
@@ -117,6 +124,9 @@
       coin: { 14: 'splash', 26: 'splash', 38: 'coin', 46: 'glad' },
       ...Object.fromEntries(['eat', 'eat-sandwich', 'eat-tart'].map(a => [a, meal])),
       'eat-peas': { 7: 'peck', 14: 'pop', 31: 'peck', 38: 'pop', 55: 'peck', 62: 'pop', 86: 'glad' },
+      'eat-corn': { 8: 'kernels', 20: 'kernels', 32: 'row', 41: 'kernels', 53: 'kernels', 65: 'row', 82: 'rustle', 92: 'glad' },
+      'eat-biscuit': { 8: 'snap', 25: 'drip', 37: 'peck', 48: 'hm', 64: 'snap', 81: 'drip', 91: 'oh', 95: 'plop', 104: 'peck', 120: 'chuckle' },
+      'eat-jelly': { 9: 'wobble', 28: 'hallo', 50: 'wobble', 80: 'gulp', 87: 'gulp', 95: 'wobble', 112: 'chuckle' },
       drink: { 12: 'gulp', 36: 'gulp', 60: 'glad' },
       tummy: { 7: 'tummy', 26: 'sorry' },
       hungry: { 10: 'hm', 60: 'tummy' },
@@ -204,7 +214,7 @@
         132: 'chuckle',
       },
       midnight: { 26: 'twinkle', 38: 'march', 104: 'crack', 118: 'crack', 128: 'peck' },
-      minuet: { 8: 'minuet', 160: 'hallo' },
+      announce: { 14: 'step', 36: 'whoosh', 54: 'whoosh', 72: 'strain', 92: 'squeak' },
       letter: { 8: 'page', 30: 'scribble', 54: 'scribble', 84: 'glad', 100: 'stamp' },
       boat: { 14: 'rustle', 30: 'rustle', 50: 'whoosh', 80: 'drip', 100: 'glad' },
       polish: { ...again([12, 20, 28, 36, 44], 'squeak'), 64: 'twinkle' },

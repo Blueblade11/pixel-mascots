@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Marked } from 'marked';
 
 const GITHUB = 'https://github.com/DumiFlex/pixel-mascots/blob/main/',
-  SITE = 'https://dumiflex.github.io/pixel-mascots/',
+  SITE = 'https://mascots.dumiflex.dev/',
   DESKTOP = 'https://github.com/DumiFlex/pixel-mascots/releases?q=desktop',
   read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 /* name of the file, what the shop is called in site/outside.js, its colour, its name, what the big buttons do, and its logo in docs/icons */
@@ -27,6 +27,7 @@ export const PLACES = [
     'opencode-dark',
   ],
   ['pi', 'pi', '#a8553f', 'Pi', [['See it on npm', 'https://www.npmjs.com/package/pi-pixel-mascots']], 'pi'],
+  ['comfyui', 'comfyui', '#8a4f9e', 'ComfyUI', [], 'comfyui'],
   ['chatgpt', 'chatgpt', '#2f7a66', 'ChatGPT', [['Pick a mascot', './#house']], 'openai-dark'],
   [
     'windows',
@@ -93,9 +94,9 @@ export const page = ({ title, about, here, body, script = '' }) => `<!DOCTYPE ht
 <html lang="en"><head><meta charset="utf-8"><title>${escape(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${escape(about)}">
-<link rel="icon" href="site/logo.png?v=133"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(about)}"><meta property="og:site_name" content="Pixel mascots"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="${SITE}site/card-house.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A house with ten rooms and a pixel mascot in each of them">
-<link rel="preload" href="site/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="site/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site/fonts.css?v=133">
-<link rel="stylesheet" href="site/top.css?v=133"><link rel="stylesheet" href="site/guide.css?v=133"><link rel="modulepreload" href="site/guide.js?v=133"><link rel="modulepreload" href="site/outside.js?v=133"><link rel="modulepreload" href="site/rooms.js?v=133"><link rel="modulepreload" href="site/pixels.mjs?v=133"></head>
+<link rel="icon" href="site/icons/logo.ico?v=134" sizes="16x16 20x20 24x24 32x32 40x40 48x48 64x64"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(about)}"><meta property="og:site_name" content="Pixel mascots"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="${SITE}site/card-house.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A house with ten rooms and a pixel mascot in each of them">
+<link rel="preload" href="site/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="site/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site/fonts.css?v=134">
+<link rel="stylesheet" href="site/top.css?v=134"><link rel="stylesheet" href="site/guide.css?v=134"><link rel="modulepreload" href="site/guide.js?v=134"><link rel="modulepreload" href="site/outside.js?v=134"><link rel="modulepreload" href="site/rooms.js?v=134"><link rel="modulepreload" href="site/pixels.mjs?v=134"></head>
 <body>
 <nav class="top" aria-label="Pages"><div class="in"><b><a href="./">Pixel mascots</a></b>${[
   ['./#house', 'Meet them'],
@@ -109,7 +110,7 @@ export const page = ({ title, about, here, body, script = '' }) => `<!DOCTYPE ht
   .join('')}</div></nav>
 ${body}
 <footer class="foot"><div class="in"><nav aria-label="More"><a href="https://github.com/DumiFlex/pixel-mascots">GitHub</a><a href="https://github.com/DumiFlex/pixel-mascots/issues">Report a problem</a><a href="${GITHUB}CREDITS.md">Credits</a><a href="https://wp.dumiflex.dev/impressum">Impressum</a></nav><p>Made by <a href="https://github.com/DumiFlex">DumiFlex</a>. The mascots are fan-made and not affiliated with any of the projects they are based on or live in. Salty is based on the mascot of <a href="https://github.com/jesdga95/basalt">Basalt</a>.</p></div></footer>
-<script type="module" src="site/guide.js?v=133"></script>${script}</body></html>
+<script type="module" src="site/guide.js?v=134"></script>${script}</body></html>
 `;
 
 const button = ([name, href, kind], i) =>

@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Os dez mascotes em fila. Rollo desce por um cabo atrás de um biscoito, Brick corta o cabo, Gus leva a culpa e come o biscoito. Uma pedra rola por cima de quase todos, e no fim há uma foto em grupo."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Os dez mascotes em fila. Rollo desce por um cabo atrás de um biscoito, Brick corta o cabo, Gus leva a culpa e come o biscoito. Uma pedra rola por cima de quase todos, e no fim há uma foto em grupo."></a>
 
 # Mascotes de pixel
 
@@ -12,23 +12,25 @@ Pequenos mascotes vivos, desenhados em código. Sem imagens, sem bibliotecas. El
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Veja **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**, **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** e **[Mop](https://dumiflex.github.io/pixel-mascots/mop.html)** ao vivo, ou **[todos de uma vez](https://dumiflex.github.io/pixel-mascots/together.html)**: clique, arremesse, envie uma mensagem, clique no que trazem para você, ou deixe-os em paz e observe.
+Veja **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)** e **[Mop](https://mascots.dumiflex.dev/mop.html)** ao vivo, ou **[todos de uma vez](https://mascots.dumiflex.dev/together.html)**: clique, arremesse, envie uma mensagem, clique no que trazem para você, ou deixe-os em paz e observe.
 
 ## Onde eles vivem
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                                                                                                                                                                               | Onde                 | O que fazem lá                                                                                          | Situação                     |                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------------------------------- |
-| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a>                                                                                   | **DeepSeek Harness** | Na caixa de mensagem. Eles acompanham seus chats, comem, crescem, brincam e têm segredos para descobrir | Pronto, no npm               | [Guia](guides/deepseek-harness.md) |
-| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a>                                                                                                                   | **Claude**           | Na caixa de mensagem, na aba Code do app para computador. Eles reagem ao que o Claude faz               | Pronto, basta um comando     | [Guia](guides/claude.md)           |
-| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | Um deles, vestido por você, flutua sobre suas janelas e reage aos seus chats                            | Pronto, feito no site        | [Guia](guides/chatgpt.md)          |
-| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | Na caixa de mensagem, no app para computador e no terminal                                              | Pronto, no npm               | [Guia](guides/opencode.md)         |
-| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Na caixa de mensagem, em qualquer terminal. Eles acompanham seus chats                                  | Pronto, no npm               | [Guia](guides/pi.md)               |
-| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Na barra de tarefas e nas bordas das suas janelas, com qualquer programa                                | Versão de teste, para baixar | [Guia](guides/windows.md)          |
-| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | Na parte de baixo da tela e, onde a área de trabalho permite, nas bordas das suas janelas               | Versão de teste, para baixar | [Guia](guides/linux.md)            |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Onde | O que fazem lá | Situação | |
+| --- | --- | --- | --- | --- |
+| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a> | **DeepSeek Harness** | Na caixa de mensagem. Eles acompanham seus chats, comem, crescem, brincam e têm segredos para descobrir | Pronto, no npm | [Guia](guides/deepseek-harness.md) |
+| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a> | **Claude** | Na caixa de mensagem, na aba Code do app para computador. Eles reagem ao que o Claude faz | Pronto, basta um comando | [Guia](guides/claude.md) |
+| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a> | **ChatGPT** | Um deles, vestido por você, flutua sobre suas janelas e reage aos seus chats | Pronto, feito no site | [Guia](guides/chatgpt.md) |
+| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode** | Na caixa de mensagem, no app para computador e no terminal | Pronto, no npm | [Guia](guides/opencode.md) |
+| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a> | **Pi** | Na caixa de mensagem, em qualquer terminal. Eles acompanham seus chats | Pronto, no npm | [Guia](guides/pi.md) |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a> | **ComfyUI** | Em cima dos seus nós e nas bordas da tela de trabalho. Eles vão até o nó que está trabalhando | Pronta, no Manager | [Guia](guides/comfyui.md) |
+| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a> | **Windows** | Na barra de tarefas e nas bordas das suas janelas, com qualquer programa | Versão de teste, para baixar | [Guia](guides/windows.md) |
+| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a> | **Linux** | Na parte de baixo da tela e, onde a área de trabalho permite, nas bordas das suas janelas | Versão de teste, para baixar | [Guia](guides/linux.md) |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby na caixa de mensagem do DeepSeek Harness: ele cai nela quando uma pergunta é enviada, solta um jato d'água enquanto a resposta é escrita e canta quando ela fica pronta"></p>
 
@@ -118,7 +120,7 @@ São 148 animações, cada uma também em GIF em [`mascots/mop/gifs/`](../../mas
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus pulando em Morel, um cogumelo do arquivo inicial"></p>
 
-Desenhe pelo menos duas animações, escreva o que ele sabe fazer, e ele vive com os outros: **[faça o seu](https://dumiflex.github.io/pixel-mascots/make.html)**. Sem programar. O ponto de partida está em [`starter/`](../../starter), com [todos os campos](../../starter/FORMAT.md). Pets do Codex e folhas do Aseprite também funcionam. Mostre-o a todos no **[mural](https://dumiflex.github.io/pixel-mascots/board.html)**, ou leve para casa um que outra pessoa fez.
+Desenhe pelo menos duas animações, escreva o que ele sabe fazer, e ele vive com os outros: **[faça o seu](https://mascots.dumiflex.dev/make.html)**. Sem programar. O ponto de partida está em [`starter/`](../../starter), com [todos os campos](../../starter/FORMAT.md). Pets do Codex e folhas do Aseprite também funcionam. Mostre-o a todos no **[mural](https://mascots.dumiflex.dev/board.html)**, ou leve para casa um que outra pessoa fez.
 
 ## Emojis
 
@@ -153,22 +155,23 @@ Há também figurinhas, de 128 x 128 pixels, 22 para cada mascote. As páginas t
 
 ## Pastas
 
-| Pasta                         | O que há nela                                                                                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`mascots/`](../../mascots)   | Uma pasta por mascote: `art.js` (desenhos), `pack.js` (o que o player precisa saber), `secrets.js`, `gifs/`, `emojis/`. [Como adicionar um](../MASCOTS.md) |
-| [`player/`](../../player)     | O que faz com que vivam em uma página: mover-se, reagir, níveis, salvar. Sem bibliotecas                                                                   |
-| [`plugin/`](../../plugin)     | O plug-in para o DeepSeek Harness                                                                                                                          |
-| [`claude/`](../../claude)     | O plugin para o Claude, para a aba Code do app de computador                                                                                               |
-| [`opencode/`](../../opencode) | O plugin para o OpenCode, para o app de computador e o terminal                                                                                            |
-| [`pi/`](../../pi)             | A extensão para o Pi, para o terminal                                                                                                                      |
-| [`desktop/`](../../desktop)   | O app para a área de trabalho do Windows                                                                                                                   |
-| [`relay/`](../../relay)       | O pequeno servidor pelo qual os mascotes dos amigos se visitam                                                                                             |
-| [`docs/`](..)                 | [Guias](guides/README.md) para cada lugar onde eles vivem, [o padrão dos nossos mascotes](../MASCOTS.md) (em inglês), e como funcionam os lançamentos      |
-| [`starter/`](../../starter)   | Um mascote feito de imagens para começar o seu, e todos os campos do formato                                                                               |
-| [`dist/`](../../dist)         | O player e todos os mascotes em um só arquivo, criado por `npm run build`                                                                                  |
-| [`test/`](../../test)         | Testes, executados com `npm test`                                                                                                                          |
-| [`site/`](../../site)         | O site: suas páginas em `pages/`, e seus scripts, estilos e imagens                                                                                        |
-| [`tools/`](../../tools)       | Cria os arquivos acima, procura saltos e cortes em uma animação, desenha folhas de contato, faz os GIFs                                                    |
+| Pasta | O que há nela |
+| --- | --- |
+| [`mascots/`](../../mascots) | Uma pasta por mascote: `art.js` (desenhos), `pack.js` (o que o player precisa saber), `secrets.js`, `gifs/`, `emojis/`. [Como adicionar um](../MASCOTS.md) |
+| [`player/`](../../player) | O que faz com que vivam em uma página: mover-se, reagir, níveis, salvar. Sem bibliotecas |
+| [`plugin/`](../../plugin) | O plug-in para o DeepSeek Harness |
+| [`claude/`](../../claude) | O plugin para o Claude, para a aba Code do app de computador |
+| [`opencode/`](../../opencode) | O plugin para o OpenCode, para o app de computador e o terminal |
+| [`pi/`](../../pi) | A extensão para o Pi, para o terminal |
+| [`comfyui/`](../../comfyui) | A extensão para o ComfyUI, para a tela de trabalho e o modo App |
+| [`desktop/`](../../desktop) | O app para a área de trabalho do Windows |
+| [`relay/`](../../relay) | O pequeno servidor pelo qual os mascotes dos amigos se visitam |
+| [`docs/`](..) | [Guias](guides/README.md) para cada lugar onde eles vivem, [o padrão dos nossos mascotes](../MASCOTS.md) (em inglês), e como funcionam os lançamentos |
+| [`starter/`](../../starter) | Um mascote feito de imagens para começar o seu, e todos os campos do formato |
+| [`dist/`](../../dist) | O player e todos os mascotes em um só arquivo, criado por `npm run build` |
+| [`test/`](../../test) | Testes, executados com `npm test` |
+| [`site/`](../../site) | O site: suas páginas em `pages/`, e seus scripts, estilos e imagens |
+| [`tools/`](../../tools) | Cria os arquivos acima, procura saltos e cortes em uma animação, desenha folhas de contato, faz os GIFs |
 
 Para ver o site no seu computador, execute `npm start` (precisa do Node) e abra o endereço que aparece.
 

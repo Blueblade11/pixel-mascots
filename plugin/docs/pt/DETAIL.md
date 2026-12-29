@@ -19,11 +19,12 @@ Comece com um, acabe com todos de uma vez.
 
 - **Situação.** Eles pensam, escrevem e usam ferramentas junto com a resposta. Os subagentes aparecem como pequenos ajudantes. Quando um chat precisa de você, um mascote avisa, e clicar nele abre esse chat.
 - **Cuidados.** Respostas prontas rendem petiscos. Alimentar e brincar dá experiência. Ninguém passa fome e nada nunca se perde.
-- **Brincar.** Arremesse, faça cócegas, passe a bola. O que eles trazem faz alguma coisa quando você clica.
+- **O livro dos momentos.** De vez em quando um deles tira uma foto de algo especial, e cada segredo ganha a sua na primeira vez. Elas vão para um livro com uma página para cada dia e uma carta para cada segredo, e esperam ali uma semana, a não ser que você as guarde. Copie uma foto ou salve como foto, postal ou carta, parada ou animada. Só os mascotes aparecem, nunca a sua tela. As fotos ficam em `pixel-mascots/book`, na sua pasta do DSH, e não vão para nenhum outro lugar.
+- **Brincar.** Arremesse, faça cócegas, passe a bola. O que eles trazem faz alguma coisa quando você clica. Ou jogue com um deles: pedra, papel e tesoura, pegar petiscos ou recuperar sua chave enquanto ele olha para o outro lado.
 - **Juntos.** Eles fazem festas, apostam corrida, se vestem de heróis, fogem da pedra do Salty, roubam a cena uns dos outros e às vezes um peixe.
 - **Moedas e estações.** Os níveis trazem moedas para roupas, cores e petiscos, e o correio caracol também, que passa até duas vezes por dia enquanto você trabalha. Cada estação tem suas próprias roupas, grátis quando ela chega.
 - **Achados.** Cada mascote tem seus próprios segredos e conquistas. As conquistas são medalhas: a maioria começa no bronze e segue para prata e ouro.
-- **Os seus.** Nas configurações você pode adicionar um mascote de um arquivo, um pet do Codex ou uma folha do Aseprite, ou [fazer um](https://dumiflex.github.io/pixel-mascots/make.html) sem programar.
+- **Os seus.** Nas configurações você pode adicionar um mascote de um arquivo, um pet do Codex ou uma folha do Aseprite, ou [fazer um](https://mascots.dumiflex.dev/make.html) sem programar.
 - **Som.** Ligado desde o início, a meio volume: Gus grasna, Moby canta e o passarinho do Bruno pia, como em um portátil antigo. Escolha um mascote e ele diz oi. O alto-falante no topo do painel desliga, e o controle abaixo dele ajusta o volume. O som é igual nos dois ouvidos. Para ouvi-los do lado em que estão, escolha estéreo nas configurações. Cada animação tem seus sons, os easter eggs têm melodias próprias, e juntos eles cantam uma canção de Natal, cada um com sua voz e sua parte. Não se ouve nada enquanto você digita, no modo silencioso ou quando a página está escondida.
 - **Silêncio.** Deixe-os sentados, só espiando por cima da borda, ou escondidos, sempre ou entre dois horários. De início, eles ficam parados enquanto você digita.
 

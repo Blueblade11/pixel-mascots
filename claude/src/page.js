@@ -4,6 +4,10 @@
    Nothing here touches the real globals: in the desktop app this runs in a window that is Claude's, where some can't be
    changed and the others are in use. build.mjs puts what is exported here in the place of the globals instead, in the
    player too (`inject`). */
+import { Picture, blobOf, looksOf, mark, matrices } from '../../desktop/src/flat/page.js';
+import { breaks } from '../../desktop/src/flat/breaks.js';
+import { ONE, Pen, times } from '../../desktop/src/flat/pen.js';
+
 /* ---- the clock: run(now) does what is due ---- */
 const timers = new Map(),
   frames = new Map();
@@ -95,15 +99,7 @@ class Motion {
 }
 
 /* ---- where a transform puts things: [a, b, c, d, x, y], as in CSS ---- */
-export const times = (p, q) => [
-  p[0] * q[0] + p[2] * q[1],
-  p[1] * q[0] + p[3] * q[1],
-  p[0] * q[2] + p[2] * q[3],
-  p[1] * q[2] + p[3] * q[3],
-  p[0] * q[4] + p[2] * q[5] + p[4],
-  p[1] * q[4] + p[3] * q[5] + p[5],
-];
-export const ONE = [1, 0, 0, 1, 0, 0];
+export { ONE, times };
 const known = new Map();
 function matrix(text, e) {
   if (!text) return ONE;
@@ -133,92 +129,35 @@ function matrix(text, e) {
                     ? [1, 0, 0, v[0], 0, 0]
                     : name === 'skewX'
                       ? [1, 0, Math.tan(turn), 1, 0, 0]
-                      : ONE,
+                      : name === 'matrix'
+                        ? v
+                        : ONE,
     );
   }
   if (known.size > 4000) known.clear();
   known.set(text, m);
   return m;
 }
-
-/* ---- the canvas: pixels, and the few ways the player fills them ---- */
-const inks = new Map();
-/* #rgb to #rrggbbaa as the number a pixel is kept as */
-export const ink = c => {
-  let v = inks.get(c);
-  if (v === undefined) {
-    const h = c.length < 6 ? '#' + [...c.slice(1)].map(x => x + x).join('') : c,
-      at = i => parseInt(h.slice(i, i + 2) || 'ff', 16);
-    inks.set(c, (v = ((at(7) << 24) | (at(5) << 16) | (at(3) << 8) | at(1)) >>> 0));
-  }
-  return v;
-};
-const over = (a, b) => {
-  const k = (a >>> 24) / 255;
-  if (k === 1 || !b) return a;
-  if (!k) return b;
-  const kb = (b >>> 24) / 255,
-    o = k + kb * (1 - k),
-    ch = s => Math.round((((a >>> s) & 255) * k + ((b >>> s) & 255) * kb * (1 - k)) / o) << s;
-  return ((Math.round(o * 255) << 24) | ch(16) | ch(8) | ch(0)) >>> 0;
-};
-class Paint {
-  constructor(c) {
-    Object.assign(this, { c, m: ONE, box: null, stack: [], fillStyle: '#000' });
-  }
-  createImageData(w, h) {
-    return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) };
-  }
-  putImageData(img) {
-    const q = new Uint32Array(img.data.buffer);
-    this.c.px = q.slice();
-    this.c.turn++;
-  }
-  save() {
-    this.stack.push([this.m, this.box]);
-  }
-  restore() {
-    [this.m, this.box] = this.stack.pop() || [ONE, null];
-  }
-  translate(x, y) {
-    this.m = times(this.m, [1, 0, 0, 1, x, y]);
-  }
-  scale(x, y) {
-    this.m = times(this.m, [x, 0, 0, y, 0, 0]);
-  }
-  beginPath() {}
-  rect(...r) {
-    this.path = r;
-  }
-  clip() {
-    this.box = this.path;
-  }
-  dot(x, y, v) {
-    const { c, box: b } = this;
-    if (x < 0 || y < 0 || x >= c.width || y >= c.height || (b && (x < b[0] || y < b[1] || x >= b[0] + b[2] || y >= b[1] + b[3])))
-      return;
-    const i = y * c.width + x;
-    c.px[i] = over(v, c.px[i]);
-  }
-  fillRect(x, y, w, h) {
-    const v = ink(this.fillStyle);
-    for (let b = y; b < y + h; b++) for (let a = x; a < x + w; a++) this.dot(a + this.m[4], b + this.m[5], v);
-    this.c.turn++;
-  }
-  drawImage(from, x, y, w = from.width, h = from.height) {
-    const n = from.width / w;
-    for (let b = 0; b < h; b++)
-      for (let a = 0; a < w; a++) {
-        const v = from.px[Math.floor(b * n) * from.width + Math.floor(a * n)],
-          X = x + a;
-        if (v) this.dot(this.m[0] < 0 ? this.m[4] - X - 1 : this.m[4] + X, this.m[5] + y + b, v);
-      }
-    this.c.turn++;
+/* for the book of moments, see desktop/src/flat */
+export const DOMMatrix = matrices(matrix, times);
+export const Image = Picture;
+export class ImageData {
+  constructor(data, w, h = data.length / 4 / w) {
+    Object.assign(this, { width: w, height: h, data });
   }
 }
 
 /* ---- elements ---- */
-const LEVELS = { 'pxm-front': 5, 'pxm-back': 0, 'pxm-top': 3, 'pxm-behind': 1, 'pxm-among': 2, 'pxm-shade': 0, 'pxm-say': 6 },
+const LEVELS = {
+    'pxm-front': 5,
+    'pxm-back': 0,
+    'pxm-top': 3,
+    'pxm-behind': 1,
+    'pxm-among': 2,
+    'pxm-shade': 0,
+    'pxm-say': 6,
+    'pxm-wish': 6,
+  },
   FIRST = { 'pxm-pet': 2, 'pxm-thing': 4, 'pxm-ball': 4, 'pxm-little': 4, 'pxm-extra': 4 };
 const camel = k => (k.startsWith('--') ? k : k.replace(/-(\w)/g, (_, x) => x.toUpperCase()));
 class Style {
@@ -321,10 +260,24 @@ export class Element {
   blank() {
     if (!this.px) return;
     this.px = new Uint32Array(this._w * this._h);
+    this.pen?.fresh();
     this.turn++;
   }
   getContext() {
-    return (this.pen ||= new Paint(this));
+    return (this.pen ||= new Pen(this));
+  }
+  /* it is its own address: there is nobody here who would load it from anywhere */
+  toDataURL() {
+    return this;
+  }
+  mark() {
+    return mark(this);
+  }
+  toBlob(fn) {
+    blobOf(
+      this,
+      breaks(r => setTimeout(r)),
+    ).then(fn, () => fn(null));
   }
   /* ---- the tree ---- */
   put(e, i) {
@@ -337,6 +290,10 @@ export class Element {
       e.remove();
       this.put(e, this.kids.length);
     }
+  }
+  appendChild(e) {
+    this.append(e);
+    return e;
   }
   prepend(e) {
     this.put(e, 0);
@@ -384,6 +341,12 @@ export class Element {
     go(this);
     return out;
   }
+  get children() {
+    return this.kids;
+  }
+  querySelector(tag) {
+    return this.getElementsByTagName(tag)[0] || null;
+  }
   matches() {
     return false;
   }
@@ -419,6 +382,12 @@ export class Element {
         ? this.wrapped
         : (this.wrapped = { text: this.textContent, l: lines(this.textContent, this.most) })
     ).l;
+  }
+  get offsetLeft() {
+    return parseFloat(this.style.left) || 0;
+  }
+  get offsetTop() {
+    return parseFloat(this.style.top) || 0;
   }
   get clientWidth() {
     return this.offsetWidth;
@@ -501,6 +470,7 @@ export const document = {
   hidden: false,
   visibilityState: 'visible',
   baseURI: 'https://localhost/',
+  fonts: { load: async () => [] }, // they are in the pen
   body: layer,
   createElement: tag => new Element(tag),
   hasFocus: () => document.focused !== false,
@@ -508,7 +478,7 @@ export const document = {
   removeEventListener,
   elementsFromPoint: (x, y) => under.filter(e => x >= e.left && x <= e.right && y >= e.top && y <= e.bottom),
 };
-export const getComputedStyle = () => ({ backgroundColor: 'transparent', cursor: 'auto' });
+export const getComputedStyle = looksOf;
 export let devicePixelRatio = 2;
 export const setDensity = n => {
   devicePixelRatio = n;
@@ -528,7 +498,7 @@ export const localStorage = {
 
 /* ---- the hand: what the pointer does, given to what is under it ---- */
 const hand = { on: null, pressed: null };
-const SOLID = ['pxm-hit', 'pxm-more', 'pxm-thing', 'pxm-coin', 'pxm-ball', 'pxm-little', 'pxm-press'];
+const SOLID = ['pxm-wish', 'pxm-hit', 'pxm-more', 'pxm-thing', 'pxm-coin', 'pxm-ball', 'pxm-little', 'pxm-press'];
 function touches(e, x, y) {
   if (e.style.pointerEvents === 'none' || e.style.visibility === 'hidden') return false;
   if (e.names.has('pxm-more') && !e.parentElement.names.has('pxm-near')) return false;

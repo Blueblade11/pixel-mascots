@@ -148,3 +148,36 @@ test('a hat stays where it belongs while its wearer looks round', () => {
     }
   assert.ok(Math.min(...dots) > 5, 'his beak is there');
 });
+
+test("Bruno's hats sit on the middle of his head when he looks at you, whichever side he came from", () => {
+  const p = packs.find(x => x.id === 'bruno'),
+    middle = (wear, x) => {
+      const o = {
+          dir: 1,
+          steady: true,
+          gaze: { k: 1, x, y: 0, qk: 1, qx: -1, qy: 0 },
+        },
+        at = w => p.draw('idle', 10, { ...p.dress(w, p.colours[0].id), ...o }),
+        [bare, hat] = [at('plain'), at(wear)],
+        columns = hat.flatMap((c, i) => (c && c !== bare[i] && i % p.W < p.W * 0.45 ? [i % p.W] : []));
+      return (Math.min(...columns) + Math.max(...columns)) / 2;
+    };
+  for (const hat of ['straw', 'tophat', 'towel', 'party', 'cowboy']) {
+    const [a, b] = [middle(hat, -0.02), middle(hat, 0.02)];
+    assert.ok(Math.abs(a - b) <= 1, `${hat}: ${a} and ${b}`);
+  }
+});
+
+test('what Moby wears leaves his far eye free when he looks back', () => {
+  const p = packs.find(x => x.id === 'moby'),
+    gaze = { k: 1, x: 1, y: 0, qk: 1, qx: 0, qy: 0 };
+  for (const wear of ['plain', 'firework', 'cupid', 'meadow', 'egg', 'island', 'ginger', 'bow']) {
+    const d = p.draw('idle', 10, { ...p.dress(wear, p.colours[0].id), dir: 1, steady: true, gaze }),
+      row = (y, xs) => xs.map(x => d[y * p.W + x]),
+      eye = [61, 62, 63].flatMap(y => row(y, [67, 68])),
+      round = new Set([61, 62, 63].flatMap(y => row(y, [65, 69])));
+    assert.equal(new Set(eye).size, 1, `${wear}: something lies on his eye`);
+    assert.equal(round.size, 1, `${wear}: something touches his eye`);
+    assert.ok(!round.has(eye[0]), `${wear}: his eye is there`);
+  }
+});
