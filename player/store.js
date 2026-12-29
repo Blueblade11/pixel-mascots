@@ -98,6 +98,7 @@ export function createMascots({
   avoid,
   taken,
   elsewhere = null,
+  clouds,
   snail = null,
   emojis = false,
   starter = false,
@@ -526,6 +527,7 @@ export function createMascots({
         naps,
         taken,
         glides,
+        clouds,
         parcels,
       }));
       today();
@@ -590,6 +592,7 @@ export function createMascots({
         s.save.purse = next.purse;
         if (next.pace) s.save.pace = next.pace;
         if (next.snail) s.save.snail = next.snail;
+        if (next.wish) s.save.wish = next.wish;
         s.save.away = next.away;
         fit();
       }

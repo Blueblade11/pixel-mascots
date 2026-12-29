@@ -1679,10 +1679,10 @@ if(!on||this.bird)return;let p=on.run.pet;if(!this.flown(w))return;r.flies=!0;le
 return!on.run.open;let l=shotsOf(this.list(),on.run);return l.length>=shots.length&&(shots=l),!on.run.open||this.clock()-from2>STAYS};try{let look2=()=>{let l=(on.run.open?on.run.key?.
 who||castOf(w,on):[p]).filter(q=>!this.out(w,q));return l.length?l.reduce((x,q)=>x+q.x,0)/l.length:null};if(await bird.come(p,castOf(w,on),look2),had?await bird.click():on.run.open&&
 (await bird.click(()=>this.ready(on),()=>!missedIt(on)),await bird.over(0,watch)),shots.length&&this.on()){w.pets.some(q=>!q.gone&&Math.abs(q.x-bird.x)<q.half+16*w.unit)||await bird.
-land(p.gone||p.air||p.roof||p.side?p.ground.y:p.y);let began=this.clock(),quiet=began;await bird.over(0,()=>{let t=this.clock();return p.bubble&&(quiet=t),t-quiet>600||t-began>HEARS}),
-this.show(BIRD,on,{shots,who:()=>bird,r}),await bird.over(0,()=>!this.waits&&!this.asking())}await bird.leave()}catch{}finally{bird.gone(),this.bird=null,r.flies=!1}}together(w){let p=w.
-pets.find(q=>q.pack.anims.selfie&&!q.busy&&!q.asleep&&!q.air&&!q.roof&&!q.gone);return p?(p.go(async()=>{let s=p.scene=new Scene(p),l=s.invite();l.length&&(s.name="selfie",await s.
-_(selfie(s,l,()=>this.show(p.id,going(w),{last:!0}))),s.close(),await this.stay(p))},"moment"),p):!1}};function outbox(most,mark3=""){let n=0,id2=0,waiting=[];return{get length(){return waiting.length},send(text3){let parts2=[];for(let i=0;i<text3.length||!i;){let long2=most;for(;long2>
+land(p.gone||p.air||p.roof||p.side?p.ground.y:p.y);let began=this.clock(),quiet=began;await bird.over(0,()=>{let t=this.clock();return p.bubble&&!p.bubble.cloud&&(quiet=t),t-quiet>
+600||t-began>HEARS}),this.show(BIRD,on,{shots,who:()=>bird,r}),await bird.over(0,()=>!this.waits&&!this.asking())}await bird.leave()}catch{}finally{bird.gone(),this.bird=null,r.flies=
+!1}}together(w){let p=w.pets.find(q=>q.pack.anims.selfie&&!q.busy&&!q.asleep&&!q.air&&!q.roof&&!q.gone);return p?(p.go(async()=>{let s=p.scene=new Scene(p),l=s.invite();l.length&&(s.
+name="selfie",await s._(selfie(s,l,()=>this.show(p.id,going(w),{last:!0}))),s.close(),await this.stay(p))},"moment"),p):!1}};function outbox(most,mark3=""){let n=0,id2=0,waiting=[];return{get length(){return waiting.length},send(text3){let parts2=[];for(let i=0;i<text3.length||!i;){let long2=most;for(;long2>
 1&&JSON.stringify(text3.slice(i,i+long2)).length>most;)long2=Math.floor(long2*.8);parts2.push(text3.slice(i,i+long2)),i+=long2}id2++,waiting.push(...parts2.map((p,i)=>({piece:[++n,
 `${mark3}${id2}`,i,parts2.length,p],at:-1/0})))},next(t,many=3){let q=waiting.slice(0,many).find(x=>t-x.at>2500);return q&&(q.at=t),q?.piece},get first(){return waiting[0]?.piece},
 got(numbers2){waiting=waiting.filter(x=>!numbers2.includes(x.piece[0]))},clear(){waiting=[]}}}function inbox(){let parts2=new Map,seen=[];return{get seen(){return seen},take([n,id2,

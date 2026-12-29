@@ -28,6 +28,7 @@ export const inStream = (settings, s) => ({
   quietFrom: '',
   quietTo: '',
   snail: false,
+  wishes: false, // nobody can click there
   updates: false,
   through: false,
   shake: false,
