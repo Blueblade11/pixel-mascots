@@ -1,7 +1,7 @@
 /* Built by claude/build.mjs. Change claude/src, player/ or mascots/, not this file. */
-import{Animator,CHOICES,LINKS,MAX_HELPERS,MAX_THINGS,ONE,PARCELS,Pet,RARITY,TIPS,achievementsFor,achievementsOf,badge,bought,byRarity,chunk,coloured,createMascots,crewOf,cupboard,cut,
-deflate,document,dots,due,emit,hungry,joined,layer,letters,levelOf,localStorage,medalDay,nameOf,nap,onShow,paint,partsOf,point,priceOf,progress,putOn,rarityOf,run,say,sealed,seasonOf,
-secretsOf,setDensity,setTimeout,sizeOf,snailLine,staged,stampOf,still,textOf,times,under}from"./shared.js";var GAMES=["race","goal","hide","snow","ice","chase","tower","heroes","copy","fountain","ride"],COSY=["party","campfire","carol","band","listen","bath","story","photo","sit","lulla\
+import{Animator,CHOICES,LINKS,MAX_HELPERS,MAX_THINGS,PARCELS,Pet,RARITY,TIPS,achievementsFor,achievementsOf,badge,bought,byRarity,coloured,createMascots,crewOf,hungry,levelOf,medalDay,
+nap,onShow,paint,partsOf,priceOf,progress,putOn,rarityOf,say,sealed,seasonOf,secretsOf,sizeOf,snailLine,staged,stampOf,still,textOf}from"./shared.js";import{ONE,chunk,
+cupboard,cut,deflate,document,dots,due,emit,joined,layer,letters,localStorage,nameOf,point,run,setDensity,setTimeout,times,under}from"./scenes.js";var GAMES=["race","goal","hide","snow","ice","chase","tower","heroes","copy","fountain","ride"],COSY=["party","campfire","carol","band","listen","bath","story","photo","sit","lulla\
 by","share","yawn","setfree","court","dragon"],WORDS=Object.fromEntries([...["who","where","does","sound","progress","app"].map(k=>`group_${k}`),...["size","wander","side","surpris\
 es","ears","quiet"].flatMap(k=>CHOICES[k].map(x=>`${k}_${x}`)),"on","onHelp","sWho","whoHelp","size","places","place_chat","wander","side","sideHelp","forget","forgetHelp","forgetD\
 o","surprisesOften","things","thingsHelp","tidy","sleep","never","bubbles","eyes","company","helpers","sound","ears","earsHelp","quiet","season","earn","hunger","wishes","snail","u\
