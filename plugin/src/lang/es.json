@@ -217,6 +217,7 @@
     "all_standup": "Defender a un amigo",
     "all_sauna": "Calentar la sauna",
     "all_siesta": "Una hora tranquila",
+    "all_contest": "Ver quién duerme más",
     "all_cycle": "Hacer circular el agua",
     "all_repairs": "Arreglar la casa",
     "all_hotel": "Dormir en el hotel",
@@ -614,8 +615,7 @@
     "savedNot": "No ha funcionado. Prueba otra carpeta.",
     "copied": "Copiado. Pégalo en un chat o una imagen.",
     "copiedNot": "No ha funcionado. Prueba con Guardar.",
-    "share": "Compartir",
-    "all_contest": "Ver quién duerme más"
+    "share": "Compartir"
   },
   "texts": {
     "A small boulder with a big hat": "Una roca pequeña con un sombrero grande",

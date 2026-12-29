@@ -217,6 +217,7 @@
     "all_standup": "Einem Freund beistehen",
     "all_sauna": "Die Sauna anheizen",
     "all_siesta": "Eine ruhige Stunde",
+    "all_contest": "Wettschlafen",
     "all_cycle": "Das Wasser im Kreis schicken",
     "all_repairs": "Das Haus reparieren",
     "all_hotel": "Im Hotel übernachten",
@@ -614,8 +615,7 @@
     "savedNot": "Das hat nicht geklappt. Versuch einen anderen Ordner.",
     "copied": "Kopiert. Füg es in einen Chat oder ein Bild ein.",
     "copiedNot": "Das hat nicht geklappt. Versuch Speichern.",
-    "share": "Teilen",
-    "all_contest": "Wettschlafen"
+    "share": "Teilen"
   },
   "texts": {
     "A small boulder with a big hat": "Ein kleiner Felsbrocken mit einem großen Hut",

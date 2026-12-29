@@ -217,6 +217,7 @@
     "all_standup": "Defender um amigo",
     "all_sauna": "Aquecer a sauna",
     "all_siesta": "Uma hora de sossego",
+    "all_contest": "Ver quem dorme mais",
     "all_cycle": "Pôr a água a circular",
     "all_repairs": "Arranjar a casa",
     "all_hotel": "Dormir no hotel",
@@ -614,8 +615,7 @@
     "savedNot": "Não deu certo. Tente outra pasta.",
     "copied": "Copiado. Cole em um chat ou em uma imagem.",
     "copiedNot": "Não deu certo. Tente Salvar.",
-    "share": "Compartilhar",
-    "all_contest": "Ver quem dorme mais"
+    "share": "Compartilhar"
   },
   "texts": {
     "A small boulder with a big hat": "Uma pedrinha com um chapelão",

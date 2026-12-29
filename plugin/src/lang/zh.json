@@ -217,6 +217,7 @@
     "all_standup": "为朋友出头",
     "all_sauna": "热热的桑拿",
     "all_siesta": "安静一小时",
+    "all_contest": "看谁睡得更久",
     "all_cycle": "让水转起来",
     "all_repairs": "修房子",
     "all_hotel": "住一晚酒店",
@@ -614,8 +615,7 @@
     "savedNot": "没有成功。换个文件夹试试。",
     "copied": "已复制。粘贴到聊天或图片里吧。",
     "copiedNot": "没有成功。试试保存。",
-    "share": "分享",
-    "all_contest": "看谁睡得更久"
+    "share": "分享"
   },
   "texts": {
     "A small boulder with a big hat": "戴着大帽子的小石头",

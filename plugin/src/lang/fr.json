@@ -217,6 +217,7 @@
     "all_standup": "Défendre un ami",
     "all_sauna": "Chauffer le sauna",
     "all_siesta": "Une heure de calme",
+    "all_contest": "Voir qui dort le plus longtemps",
     "all_cycle": "Faire tourner l’eau",
     "all_repairs": "Réparer la maison",
     "all_hotel": "Dormir à l’hôtel",
@@ -614,8 +615,7 @@
     "savedNot": "Ça n’a pas marché. Essaie un autre dossier.",
     "copied": "Copié. Colle-le dans un chat ou une image.",
     "copiedNot": "Ça n’a pas marché. Essaie Enregistrer.",
-    "share": "Partager",
-    "all_contest": "Voir qui dort le plus longtemps"
+    "share": "Partager"
   },
   "texts": {
     "A small boulder with a big hat": "Un petit rocher avec un grand chapeau",

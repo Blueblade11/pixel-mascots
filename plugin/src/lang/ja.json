@@ -217,6 +217,7 @@
     "all_standup": "友だちをかばう",
     "all_sauna": "サウナをわかす",
     "all_siesta": "静かなひととき",
+    "all_contest": "どちらが長く眠れるか",
     "all_cycle": "水をぐるぐる回す",
     "all_repairs": "家を直す",
     "all_hotel": "ホテルに泊まる",
@@ -614,8 +615,7 @@
     "savedNot": "うまくいきませんでした。別のフォルダーで試してください。",
     "copied": "コピーしました。チャットや画像に貼り付けられます。",
     "copiedNot": "うまくいきませんでした。保存を試してください。",
-    "share": "共有",
-    "all_contest": "どちらが長く眠れるか"
+    "share": "共有"
   },
   "texts": {
     "A small boulder with a big hat": "大きな帽子をかぶった小さな岩",
