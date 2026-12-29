@@ -1060,8 +1060,12 @@ export class Spot {
         if (this.seat(q).beside) this.leaves(q);
         else q.go(() => this.out(q), 'act');
       }
-    const to = this.beside(p);
-    await this.out(p);
+    let to = this.beside(p);
+    if (this.def.walks && to !== undefined && this.sat.delete(p)) {
+      p.perch = 0;
+      this.empty(); // on his feet, straight to where he packs up
+    } else await this.out(p);
+    to = this.beside(p); // where he came out, somebody may stand on the other side
     if (to === undefined) return this.fade();
     if (p.key !== this.key) await p.jump(this.surface, to);
     await p.walk(to);
