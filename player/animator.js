@@ -16,7 +16,11 @@ export const album = new Album(ink);
 const drawn = new WeakMap(); // what is on a canvas, and how many times as large it is painted there
 export const onCanvas = canvas => drawn.get(canvas); // { w, h, px }, for whoever wants to draw it somewhere else
 export function paint(canvas, w, h, px) {
-  if (canvas.show) return canvas.show(w, h, px); // a canvas that isn't one of a browser takes the picture as it is
+  /* a canvas that isn't one of a browser takes the picture as it is */
+  if (canvas.show) {
+    drawn.set(canvas, { w, h, px, n: 1 });
+    return canvas.show(w, h, px);
+  }
   const n = drawn.get(canvas)?.n || 1,
     W = w * n;
   drawn.set(canvas, { w, h, px, n });
@@ -45,7 +49,7 @@ export function paint(canvas, w, h, px) {
 export function sharp(canvas, cell) {
   const d = drawn.get(canvas),
     size = cell * density();
-  if (!d || !(size > 0)) return;
+  if (!d || !(size > 0) || canvas.show) return;
   const even = Math.abs(size - Math.round(size)) < 0.01,
     n = even || size < 1 ? 1 : Math.abs(size * 2 - Math.round(size * 2)) < 0.02 ? Math.round(size * 2) : Math.ceil(size) * 2;
   canvas.style.imageRendering = even ? '' : 'auto';
@@ -152,7 +156,7 @@ export class Animator {
   }
   /* Puts the prop away from wherever it is now, so nothing vanishes. False when there is nothing to put away. */
   finish(rate = 2, now = performance.now()) {
-    if (!this.id || this.opts.laid) return false; // nothing has been drawn yet, or what he has with him lies on the page (nest.js)
+    if (!this.id || this.opts.laid) return false; // nothing has been drawn yet, or what he has with him lies on the page (spot.js)
     const p = this.pack,
       [into, last, thrown = Infinity] = p.hold?.(this.id) || [0, Infinity], // from where to where in the loop it has the thing in its hand, and when it lets go of it
       round = p.total(this.id) - p.intro(this.id) - p.outro(this.id),
@@ -236,7 +240,7 @@ export class Animator {
     return Math.round((p.total(id) - p.intro(id) - p.outro(id)) * 0.55);
   }
   draw(f, look) {
-    const o = { ...this.dress, ...this.opts, ...look, cycles: this.cycles };
+    const o = { ...this.dress, ...this.opts, ...this.bare, ...look, cycles: this.cycles };
     if (this.open) o.talk = this.open;
     if (this.mix < 1) {
       this.mix = Math.min(1, this.mix + 1 / STEPS);
@@ -246,6 +250,7 @@ export class Animator {
     const { W, H } = this.pack;
     if (this.canvas.show) {
       this.pic = this.pack.draw(this.id, f, o);
+      this.shown = [this.id, f, o];
       return paint(this.canvas, W, H, this.pic);
     }
     const { drawn: px, kept } = album.get(this.pack, this.id, f, o);

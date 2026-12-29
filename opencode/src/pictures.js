@@ -1,8 +1,10 @@
 /* Small still pictures for the panel, by name: { w, h, px }, or null when there is no such thing. */
+import { drawNamed } from '../../player/board.js';
 import { document } from './page.js';
 import { paint } from '../../player/animator.js';
-import { tidy } from '../../player/tidy.js';
+import { still } from '../../player/tidy.js';
 import { coin, landscape, written } from './land.js';
+import { dotsOf } from './written.js';
 
 /* one frame round where the mascot stands. whole: a tail or a tall hat that sticks out makes it larger */
 function cut(pack, px, pad, whole) {
@@ -11,7 +13,6 @@ function cut(pack, px, pad, whole) {
     x0 = Math.max(0, Math.min(pack.W - w, Math.round(pack.feet.x - w / 2))),
     y0 = Math.max(0, pack.feet.y + 2 - h);
   if (whole) {
-    px = tidy(pack, px);
     let [x1, y1] = [x0 + w, y0 + h];
     px.forEach((on, i) => {
       if (!on) return;
@@ -45,11 +46,11 @@ function trim({ w, h, px }) {
 }
 const MAKE = {
   /* how it looks in an outfit and a colour */
-  wear: (pack, wear, colour) => cut(pack, pack.draw(pack.states.idle[0], 0, pack.dress(wear, colour)), 20, true),
+  wear: (pack, wear, colour) => cut(pack, still(pack, wear, colour), 20, true),
   thing: (pack, id) => pack.thing(id, 0),
   /* one moment out of an animation */
   play: (pack, id, wear) =>
-    cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), pack.dress(wear, pack.colours[0]?.id)), 14),
+    cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), { ...pack.dress(wear, pack.colours[0]?.id), solo: 1 }), 14),
   badge: (pack, id, got) => pack.badge(id, got !== 'none' && got),
 };
 /* what is whole already */
@@ -64,6 +65,7 @@ export function picture(packs, name) {
     pack = packs.find(p => p.id === id);
   try {
     if (READY[kind]) return READY[kind](id, ...rest);
+    if (kind === 'board') return trim(drawNamed(packs, id, dotsOf));
     return trim(MAKE[kind](pack, ...rest));
   } catch {
     return null;

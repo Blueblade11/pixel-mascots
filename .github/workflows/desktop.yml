@@ -1,6 +1,6 @@
 name: desktop
 
-# Builds the desktop app for Windows and for Linux and tries it there, with real windows and a real pointer. The files and
+# Builds the desktop app for Windows, for Linux and for the Mac and tries it there, with real windows and a real pointer. The files and
 # pictures of the try-outs are kept with the run. Nothing is published.
 
 on:
@@ -42,6 +42,12 @@ jobs:
       - run: node desktop/try/focus.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - run: node desktop/try/moments.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try --keys
       - run: node desktop/try/parcel.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try/parcel
+      - run: node desktop/try/nest.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try/nest
+      - run: node desktop/try/frame.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
+      - run: node desktop/try/stream.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
+      - run: node desktop/try/cheers.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
+      - run: node desktop/try/quick.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try --keys
+      - run: node desktop/try/mail.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - run: node desktop/try/drag.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - run: node desktop/try/tools.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - if: always()
@@ -83,6 +89,63 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: try-out-linux
+          path: desktop/dist/try
+
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        # the newest with Apple's own processor, and one with Intel's
+        os: [macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      APP: desktop/dist/${{ matrix.os == 'macos-15-intel' && 'mac' || 'mac-arm64' }}/Pixel Mascots.app/Contents/MacOS/Pixel Mascots
+      OUT: desktop/dist/try
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - run: npm ci
+      - run: npm ci
+        working-directory: desktop
+      # the chat that pictures are dragged into runs on Electron itself
+      - run: node desktop/node_modules/electron/install.js
+      # in a pull request the packer leaves the signature out by itself. Ours is the free one, so there is no secret in it
+      - run: npm run dist:mac
+        working-directory: desktop
+        env:
+          CSC_FOR_PULL_REQUEST: true
+      - run: codesign --verify --deep --strict desktop/dist/mac*/*.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pixel-mascots-${{ matrix.os }}
+          path: desktop/dist/Pixel-Mascots-*.dmg
+          if-no-files-found: error
+      # a small Dock leaves room on either side of it, so they are tried there too
+      - run: defaults write com.apple.dock tilesize -int 28 && defaults write com.apple.dock show-recents -bool false && killall Dock
+      - run: node desktop/try/try.mjs "$APP" "$OUT"
+      - run: node desktop/try/screens.mjs "$APP" "$OUT"
+      - run: node desktop/try/look.mjs "$APP" "$OUT" --now
+      - run: node desktop/try/focus.mjs "$APP" "$OUT"
+      - run: node desktop/try/moments.mjs "$APP" "$OUT" --keys
+      - run: node desktop/try/parcel.mjs "$APP" "$OUT/parcel"
+      - run: node desktop/try/nest.mjs "$APP" "$OUT/nest"
+      - run: node desktop/try/frame.mjs "$APP" "$OUT"
+      - run: node desktop/try/stream.mjs "$APP" "$OUT"
+      - run: node desktop/try/quick.mjs "$APP" "$OUT" --keys
+      - run: node desktop/try/mail.mjs "$APP" "$OUT"
+      - run: node desktop/try/games.mjs "$APP" "$OUT" --keys
+      - run: npm --prefix relay ci && node desktop/try/friends.mjs "$APP" "$OUT"
+      - run: node desktop/try/drag.mjs "$APP" "$OUT"
+      - run: node desktop/try/tools.mjs "$APP" "$OUT"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: try-out-${{ matrix.os }}
           path: desktop/dist/try
 
   # Plasma 6 is only in the newer Ubuntu

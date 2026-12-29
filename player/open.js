@@ -3,8 +3,10 @@
 
    open([{ name, bytes }], { taken, known, decode })
      gives { pack, mascot, file, problems, from }: the finished pack, the clean manifest, and the bytes of a tidy .mascot to
-     keep or to give back. pack is null when an error is among the problems. */
+     keep or to give back. pack is null when an error is among the problems.
+     Clothes people made (clothes.js) come as `clothes` instead of a pack, and `from` is 'clothes'. */
 import { FORMAT, LIMITS, check, goodId } from './format.js';
+import { CLOTHES, look } from './clothes.js';
 import { custom } from './custom.js';
 
 const MB = n => `${Math.round((n / 1048576) * 10) / 10} MB`;
@@ -284,6 +286,19 @@ async function read(files, { taken = [], known = [], decode = pixels }) {
   let raw,
     from = 'mascot',
     tags = null;
+  /* clothes for the ones that are there already */
+  const worn = !get('mascot.json') && get(CLOTHES);
+  if (worn) {
+    const { clothes, problems } = look(json(worn));
+    return {
+      pack: null,
+      mascot: null,
+      clothes,
+      file: clothes && zip([{ name: CLOTHES, bytes: worn.bytes }]),
+      from: 'clothes',
+      problems,
+    };
+  }
   const own =
       get('mascot.json') ||
       jsons.find(f => /"format"\s*:/.test(new TextDecoder().decode(f.bytes.subarray(0, 4000))) && json(f)?.sheet),
@@ -325,7 +340,7 @@ async function read(files, { taken = [], known = [], decode = pixels }) {
         big = s && Math.ceil(Math.max(...s) / LIMITS.cell);
       if (big > 1) raw.sheet.shrink = big;
     } else if (pet) no('has a pet.json, but no sheet of 1536 by 1872 beside it');
-    else if (jsons.length) no('holds no mascot.json');
+    else if (jsons.length) no('holds no mascot.json and no clothes.json');
     else if (pictures.length)
       no(
         'is only a picture. It needs a mascot.json beside it that says where the animations are, or the JSON that Aseprite exports. Choose both files together',

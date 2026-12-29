@@ -1,7 +1,7 @@
 /* What becomes of Brick's and Nimbo's easter eggs when somebody else walks into them. Works like the rest of twists.js, which
    takes these in: s is the stage of the one whose easter egg it is, g the one who walks in, id the drawing that belongs to it. */
 import { clamp } from './rules.js';
-import { ease, hill, lerp } from './util.js';
+import { alone, ease, hill, lerp } from './util.js';
 import { hop, until } from './plays.js';
 import { at, beside, face, holds, lend, near, over, quick, sulk } from './twists.js';
 
@@ -14,7 +14,7 @@ const stands = x => x.loop(x.pick('quiet'));
 /* how high the drawing of somebody is right now, over its feet: where one can stand on it */
 const topOf = p => {
   const { W, feet } = p.pack,
-    pic = p.player.pic;
+    pic = alone(p.player.pic);
   for (let y = 0; pic && y < feet.y; y++) if (pic[y * W + feet.x]) return (feet.y - y - 2) * p.cell;
   return p.high;
 };
@@ -60,6 +60,7 @@ export const RIVALS = {
         await walks(p.x);
         /* does it hold? */
         stands(x);
+        s.best([p, x]); // in the middle of it
         await x.wait(500);
         for (let i = 0; i < 2; i++) {
           await x.over(380, t => {
@@ -70,6 +71,7 @@ export const RIVALS = {
           s.sound('creak', { x: p.x, loud: 0.5 });
         }
         await x.wait(700);
+        s.endShot();
         await walks(p.x - d * end);
         await down(x, s, p.x - d * off);
         x.dir = d;
@@ -180,7 +182,7 @@ export const RIVALS = {
       await show;
       face(p, q);
       await s.all([s._(p.act('done')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 2);
+      s.world.together.bond(q, p, 2);
     },
   },
   /* he agrees with everybody. That can be used */
@@ -353,7 +355,7 @@ export const RIVALS = {
         p.player.go(120);
         await show;
         await s._(sits);
-        s.world.together.bond(p, q, -1);
+        s.world.together.bond(q, p, -1);
         return;
       }
       let on = true;
@@ -390,14 +392,14 @@ export const RIVALS = {
       await show;
       face(p, q);
       await s.all([s._(p.act('thanks')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 3);
+      s.world.together.bond(q, p, 3);
     },
   },
   /* prove that you are no robot. Two of them, one question, and a red bin with a hat */
   hydrants: {
     nice: true,
     for: ['nimbo:captcha'],
-    by: q => q.id === 'brick',
+    by: q => q.pack.id === 'brick',
     play: async (s, g, id) => {
       const p = s.pet,
         q = g.pet,
@@ -488,7 +490,7 @@ export const RIVALS = {
       await s.carry(600, t => board.at(x0, s.ground.y, board.h * ease(t)));
       board.away(0);
       await s.all([s._(p.act('done')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 2);
+      s.world.together.bond(q, p, 2);
     },
   },
   /* the lightning has met its match */

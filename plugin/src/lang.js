@@ -11,7 +11,7 @@ import ru from './lang/ru.json';
 import zh from './lang/zh.json';
 import { speak } from './words.js';
 
-const LANGS = { zh, ja, es, fr, de, ru, pt };
+export const LANGS = { zh, ja, es, fr, de, ru, pt };
 
 /* everything in a pack that people get to read, as [where it is, its key] */
 export function* readable(p) {
@@ -25,14 +25,14 @@ export function* readable(p) {
   for (const k of ['foods', 'things', 'wear', 'colours', 'acts']) for (const x of p[k] || []) yield [x, 'name'];
   for (const x of p.secrets || []) yield* ['name', 'hint'].map(k => [x, k]);
   for (const x of p.achievements || []) yield* ['name', 'how'].map(k => [x, k]);
-  if (p.nest) yield [p.nest, 'name'];
+  if (p.spot) yield [p.spot, 'name'];
   for (const l of [
     p.slotNames,
     p.sayings,
     p.post,
     p.recalls?.lines,
     p.pane?.lines,
-    ...['mine', 'back', 'spite', 'top'].map(k => p.nest?.[k]),
+    ...['mine', 'back', 'spite', 'top', 'moved'].map(k => p.spot?.[k]),
   ])
     if (l) for (const k of Object.keys(l)) yield [l, k];
 }

@@ -272,6 +272,7 @@ export const SHARED = {
   ufo: () => mix([chip(0, 1, [[0, 620], [1, 760]], { w: TRI, vib: [7, 3.5], env: SWELL })], { loud: 0.5, echo: [0.17, 0.3] }), // prettier-ignore
   organ: () => mix([[45, 57, 60, 64], [44, 56, 59, 64]].flatMap((l, i) => l.map(n => chip(i * 0.4, i ? 0.7 : 0.38, note(n + 12), { duty: 0.5, env: DOWN, g: 0.6 }))), { loud: 0.75, echo: [0.18, 0.3] }), // prettier-ignore
   suspense: () => mix([tune(0, [[57, 10], [60, 10], [58, 10], [63, 26]], { w: TRI, g: 1.2 }), tune(0, [[69, 10], [72, 10], [70, 10], [75, 26]], { duty: 0.5, g: 0.16 })], { loud: 0.6, echo: [0.2, 0.3] }), // prettier-ignore
+  birthday: () => mix([tune(0, [[67, 11], [67, 5], [69, 16], [67, 16], [72, 16], [71, 32], [67, 11], [67, 5], [69, 16], [67, 16], [74, 16], [72, 32], [67, 11], [67, 5], [79, 16], [76, 16], [72, 16], [71, 16], [69, 24], [77, 11], [77, 5], [76, 16], [72, 16], [74, 16], [72, 36]], { duty: 0.25 }), tune(16 * FRAME, [[48, 16], [55, 16], [55, 16], [43, 16], [55, 16], [55, 16], [43, 16], [53, 16], [53, 16], [48, 16], [55, 16], [55, 16], [48, 16], [52, 16], [55, 16], [53, 16], [57, 24], [53, 16], [48, 16], [55, 16], [43, 16], [48, 36]], { w: TRI, g: 1.2 })], { loud: 0.55, echo: [0.18, 0.2] }), // prettier-ignore
   waltz: () => mix([tune(0, [[76, 12], [79, 6], [83, 12], [81, 6], [79, 18]], { duty: 0.5 }), tune(0, [[52, 6], [64, 6], [64, 6], [50, 6], [62, 6], [62, 24]], { w: TRI })], { loud: 0.55 }), // prettier-ignore
   riff: () => mix([tune(0, [[64, 6], [67, 6], [null, 3], [69, 6], [67, 3], [72, 14]], { duty: 0.25 }), tune(0, [[40, 9], [40, 6], [45, 9], [43, 14]], { w: TRI, g: 1.4 })], { loud: 0.6 }), // prettier-ignore
   ditty: () => mix([tune(0, [[72, 9], [74, 5], [76, 9], [81, 5], [79, 14], [76, 5], [77, 9], [74, 5], [72, 9], [71, 5], [72, 30]], { w: TRI, vib: [6, 0.25], g: 1.2 }), tune(0, [48, 60, 53, 57, 55, 59, 48].map(n => [n, 14]), { duty: 0.125, g: 0.4 })], { loud: 0.6 }), // prettier-ignore
@@ -679,15 +680,21 @@ export class Sounds {
       song = { ...none, pets: new Set(pets) },
       band = pets.map(p => p.pack.sounds?.plays || p.pack.id),
       lead = band.indexOf(leadOf(band)),
+      made = [],
       parts = new Map();
     const c = await this.clear(song, async c => {
       song.pets.clear();
       for (const [i, p] of pets.entries()) {
         const { sounds } = p.pack,
           first = i === lead,
-          x = mix(partOf(KIT, band[i], first, sounds?.sing || hum), { loud: 0.8 });
-        parts.set(p, { x: this.buffer(c, loop(x, RATE)), loud: loudOf(band[i], first, band.some(sings)) });
-        await pause();
+          k = `${keyOf(p.pack)} in the band ${first}`;
+        if (!this.ready.has(k)) {
+          const x = mix(partOf(KIT, band[i], first, sounds?.sing || hum), { loud: 0.8 });
+          this.ready.set(k, this.buffer(c, loop(x, RATE)));
+          await pause();
+        }
+        made.push(k);
+        parts.set(p, { x: this.ready.get(k), loud: loudOf(band[i], first, band.some(sings)) });
       }
     });
     if (!c) return none;
@@ -719,6 +726,7 @@ export class Sounds {
       this.song = null;
       end();
       for (const { play } of parts.values()) play.stop(c.currentTime + 0.6);
+      for (const k of made) this.ready.delete(k); // they are large
     };
     return song;
   }

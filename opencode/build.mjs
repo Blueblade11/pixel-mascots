@@ -50,19 +50,26 @@ exports.clock = fn => { later = fn; };`,
     format: 'cjs',
     /* the player's page is ours, never that of whoever this runs in */
     inject: src('page.js'),
-    define: { 'globalThis.devicePixelRatio': 'devicePixelRatio', 'globalThis.requestIdleCallback': 'undefined' },
+    define: {
+      'globalThis.devicePixelRatio': 'devicePixelRatio',
+      'window.devicePixelRatio': 'devicePixelRatio',
+      'globalThis.requestIdleCallback': 'undefined',
+    },
     plugins: [
       {
         name: 'mascots',
         setup(b) {
           b.onResolve({ filter: /^mascots$/ }, () => ({ path: 'mascots', namespace: 'mascots' }));
+          /* node presses together far quicker */
+          b.onResolve({ filter: /^\.\/zip\.js$/ }, () => ({ path: at('opencode/src/zip.js').pathname }));
           b.onResolve({ filter: /^\.\/pack-\w+\.cjs$/ }, a => ({ path: a.path, external: true }));
           b.onLoad({ filter: /.*/, namespace: 'mascots' }, () => ({
             resolveDir: at('player/').pathname,
             contents: `import { achievementsFor } from './book.js';
 import { badge } from './icons.js';
+import { staged } from './staged.js';
 const all = [${ids.map(id => `require('./pack-${id}.cjs')`).join(', ')}];
-export const packs = all.map(({ pack: p, clock }) => { clock(setTimeout); p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); return p; });`,
+export const packs = all.map(({ pack: p, clock }) => { clock(setTimeout); p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); return staged(p); });`,
           }));
         },
       },

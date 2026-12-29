@@ -8,6 +8,8 @@ const FILES = {
   folder: v => `Pixel-Mascots-${v}-x64.zip`,
   appimage: v => `Pixel-Mascots-${v}-x86_64.AppImage`,
   deb: v => `Pixel-Mascots-${v}-amd64.deb`,
+  'mac-arm64': v => `Pixel-Mascots-${v}-mac-arm64.dmg`,
+  'mac-x64': v => `Pixel-Mascots-${v}-mac-x64.dmg`,
 };
 /* list: what GitHub gives. how: what this one came as, so the next one does too. One that isn't there for it yet is no news */
 export function pick(list, how) {
@@ -17,7 +19,7 @@ export function pick(list, how) {
     .sort(([a], [b]) => rank(b) - rank(a));
   if (!version) return null;
   const file = r.assets?.find(a => a.name === FILES[how](version));
-  if (!file && /^(appimage|deb)$/.test(how)) return null;
+  if (!file && /^(appimage|deb|mac-.*)$/.test(how)) return null;
   return { version, notes: r.html_url, file: file?.browser_download_url || r.html_url };
 }
 export async function newest(fetch, how) {

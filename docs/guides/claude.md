@@ -37,8 +37,10 @@ Then start a new session in the Code tab. A session that is already open doesn't
 
 - `/mascots` opens their panel: care, outfits, finds and settings.
 - Pick one up with the mouse and let go, or throw him.
+- The mascots keep a book of moments. The button with the open book, over the picture in their panel, opens it. Now and then one of them takes a picture of something special and puts it in there, and a red number says how many are new. Leaf through the days and the cards, choose another background or other clothes for a picture, and write something about the day. **Save** puts a picture, still or moving, into your `Downloads` folder. **Keep this moment** under **Care** takes one of the last ten seconds. The book needs Claude Code 2.1.337 or newer and stays in `~/.claude/pixel-mascots`.
 - Sound is off until you turn it on under **Settings › Sound**.
 - While you work, a post snail brings a bundle, at most twice a day: snacks, sometimes coins, and now and then something to wear. Click it, on its back too, and one of them opens it. The snail puts it down and leaves again while you go on working, and the bundle waits for you. You can pick the snail up and put it somewhere else, like the mascots. **Settings › Progress** says how far away the next one is and what can be in it. Every so often a bundle has something you can't buy, such as a beret or a propeller cap, in the right size for each of them.
+- Now and then one of them would like something: a picture with a friend, a snack, its hat on. A small cloud over its head shows what. Click it, and it happens and brings a coin. It is one wish a day, and when you do nothing it goes away by itself. The switch is **Wish for something now and then** in the settings.
 - Rather nobody at all? Turn off **Settings › Mascots › Show mascots**, and they all leave until you switch it on again. Levels and clothes stay.
 
 ## Update and remove

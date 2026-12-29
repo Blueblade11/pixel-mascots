@@ -8,9 +8,13 @@ import { reach } from '../player/book.js';
 import { borrow, holds } from '../player/hands.js';
 import { pail } from '../player/pail.js';
 import { PRANKS } from '../player/pranks.js';
+import { GENTLE } from '../player/gentleman.js';
+import { BLIND } from '../player/blind.js';
+import { DROWSY } from '../player/drowsy.js';
 import { PLAYS } from '../player/plays.js';
 import { PESKY } from '../player/pesky.js';
 import { MISCHIEF } from '../player/mischief.js';
+import { SEDAN } from '../player/litter.js';
 import { HOUSECALLS } from '../player/neighbours.js';
 import { WATCHES } from '../player/scene.js';
 import { TWISTS } from '../player/twists.js';
@@ -57,7 +61,7 @@ const drawn = (px, w, h) => {
 /* the versions with helpers drawn in are for pictures: on a page the real little ones come */
 const PICTURES = ['call', 'crew', 'teach', 'thanks', ...['call', 'watch', 'teach', 'thanks'].map(k => `team-${k}`)];
 const read = f => (existsSync(f) ? readFileSync(f, 'utf8') : '');
-const PLAYER = readdirSync('player')
+const PLAYER = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)]
   .filter(f => f.endsWith('.js') && !/icon|format|custom|open/.test(f))
   .map(f => read(`player/${f}`))
   .join('\n');
@@ -95,7 +99,19 @@ for (const p of [...packs, (await starter()).pack])
     await t.test('what it starts with the others', () => {
       for (const id in p.pranks || {})
         assert.ok(
-          (PRANKS[id] || PLAYS[id] || PESKY[id] || MISCHIEF[id] || HOUSECALLS[id])?.lead({ pack: p }),
+          (
+            PRANKS[id] ||
+            PLAYS[id] ||
+            PESKY[id] ||
+            MISCHIEF[id] ||
+            HOUSECALLS[id] ||
+            GENTLE[id] ||
+            BLIND[id] ||
+            SEDAN[id] ||
+            DROWSY[id]
+          )?.lead({
+            pack: p,
+          }),
           `no scene called ${id}`,
         );
       for (const [what, [id]] of Object.entries(p.watches || {})) {
@@ -428,4 +444,35 @@ test('the icicles stay as far below the snow on his cap while Brick bobs', () =>
     },
     was = gap(0);
   for (let f = 1; f < 96; f++) assert.equal(gap(f), was, `picture ${f}`);
+});
+test('the sign behind Mop is never written backwards, whichever way he faces', () => {
+  const mop = packs.find(p => p.id === 'mop'),
+    sign = flip => {
+      const px = mop.draw('noon', 90, { flip }),
+        at = [];
+      for (let i = 0; i < mop.W * mop.H; i++)
+        if (px[i] === '#7a3a22') at.push([flip ? mop.W - 1 - (i % mop.W) : i % mop.W, Math.floor(i / mop.W)]);
+      const left = Math.min(...at.map(([x]) => x));
+      return at.map(([x, y]) => `${x - left},${y}`).sort();
+    };
+  assert.ok(sign(false).length > 20, 'there is a word on it');
+  assert.deepEqual(sign(true), sign(false));
+});
+
+/* These are put down by the middle of their picture, so they float or sink when they aren't drawn round it (see secrets.js) */
+test('what walks or lies about in the secrets of Brick and Nimbo is drawn round the middle of its picture', () => {
+  const low = (id, what) => {
+    const p = packs.find(q => q.id === id);
+    return Math.max(
+      ...[0, 1, 2, 3, 4, 5, 6, 7].map(f => {
+        const last = p.draw(what, f, {}).findLastIndex(Boolean);
+        return Math.floor(last / p.W) + 1 - p.H / 2;
+      }),
+    );
+  };
+  for (const what of ['stone', 'haul', 'mate', 'slab0', 'slab1', 'slab2']) assert.equal(low('brick', what), 6, what);
+  assert.equal(low('brick', 'mummy'), 10);
+  assert.equal(low('brick', 'domino'), 14);
+  assert.equal(low('nimbo', 'hammy'), 7);
+  for (const n of [0, 1, 2, 3]) assert.equal(low('nimbo', `popup${n}`), 16);
 });

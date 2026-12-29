@@ -6,6 +6,7 @@
 
    createPictures({ tui })
      ready          whether this terminal can, once it has said so
+     told           whether it has Kitty's graphics and nobody would have known without asking
      cell()         how large a cell is, in pixels
      hear(data)     what the terminal answers comes in like a key. true: it was meant for us
      cut(sheet, k)  a painted sheet as pieces, k times as large
@@ -21,6 +22,8 @@ const MANY = 4, // rows written anew at once: the text has moved
   KEPT = 300, // pictures the terminal keeps for being shown again, or we as Sixel
   BEGIN = '\x1b[?2026h',
   END = '\x1b[?2026l',
+  MINE = 7513, // the number of the one pixel that is asked about
+  TRY = `\x1b_Ga=q,t=d,f=32,o=z,s=1,v=1,i=${MINE};${deflateSync(new Uint8Array(4)).toString('base64')}\x1b\\`, // could you show this
   ASK = '\x1b[16t\x1b[c'; // how large is a cell, and what can you do
 
 const step = (sum, v) => Math.imul(sum ^ v, 16777619);
@@ -53,30 +56,65 @@ export function crop(q, x0, y0, x1, y1) {
   return { ...q, x: a, y: b, w: c - a, h: d - b, wide, high, px, key: `${q.key} ${a - q.x} ${b - q.y} ${c - a} ${d - b}` };
 }
 
+/* A terminal has 256 colours for a Sixel picture. When there are more, as in a photo of the album, the group that is furthest apart is
+   cut in two until there are 256 groups, and each is shown as the colour in its middle.
+   Gives [the colours, which of them each one is] */
+export function fewer(px, most = 256) {
+  const often = new Map();
+  for (const v of px) if (v) often.set(v, (often.get(v) || 0) + 1);
+  const all = [...often.keys()];
+  if (all.length <= most) return [all, new Map(all.map((v, i) => [v, i]))];
+  const at = (v, c) => (v >>> (8 * c)) & 255;
+  const group = l => {
+    let wide = -1,
+      by = 0;
+    for (let c = 0; c < 3; c++) {
+      let [a, b] = [255, 0];
+      for (const v of l) [a, b] = [Math.min(a, at(v, c)), Math.max(b, at(v, c))];
+      if (b - a > wide) [wide, by] = [b - a, c];
+    }
+    return { l, wide, by };
+  };
+  const groups = [group(all)];
+  while (groups.length < most) {
+    const i = groups.reduce((best, g, n) => (g.wide > groups[best].wide ? n : best), 0),
+      { l, by } = groups[i];
+    l.sort((a, b) => at(a, by) - at(b, by));
+    const mid = (at(l[0], by) + at(l.at(-1), by)) / 2,
+      cut = l.findIndex(v => at(v, by) > mid);
+    groups.splice(i, 1, group(l.slice(0, cut)), group(l.slice(cut)));
+  }
+  const numbers = new Map();
+  return [
+    groups.map(({ l }, n) => {
+      const sum = [0, 0, 0];
+      let many = 0;
+      for (const v of l) {
+        const k = often.get(v);
+        numbers.set(v, n);
+        many += k;
+        for (let c = 0; c < 3; c++) sum[c] += at(v, c) * k;
+      }
+      return (
+        (0xff000000 | (Math.round(sum[2] / many) << 16) | (Math.round(sum[1] / many) << 8) | Math.round(sum[0] / many)) >>> 0
+      );
+    }),
+    numbers,
+  ];
+}
 /* Sixel: six rows of pixels at a time, one colour after the other. Clear stays clear */
 export function sixel(px, wide, high) {
-  /* a terminal has 256 colours for a picture: when there are more, those that are nearly the same become one */
-  let numbers,
-    mask = 0xffffffff;
-  for (const m of [0xffffffff, 0xfffcfcfc, 0xfff8f8f8, 0xfff0f0f0, 0xffe0e0e0]) {
-    mask = m;
-    numbers = new Map();
-    for (let i = 0; i < px.length && numbers.size <= 256; i++) {
-      const v = (px[i] & m) >>> 0;
-      if (px[i] && !numbers.has(v)) numbers.set(v, numbers.size);
-    }
-    if (numbers.size <= 256) break;
-  }
+  const [colours, numbers] = fewer(px);
   let out = `\x1bP0;1;0q"1;1;${wide};${high}`;
   const part = v => Math.round((v & 255) / 2.55);
-  for (const [v, n] of numbers) out += `#${n};2;${part(v)};${part(v >>> 8)};${part(v >>> 16)}`;
+  colours.forEach((v, n) => (out += `#${n};2;${part(v)};${part(v >>> 8)};${part(v >>> 16)}`));
   for (let y = 0; y < high; y += 6) {
     const rows = new Map();
     for (let j = 0; j < 6 && y + j < high; j++)
       for (let x = 0; x < wide; x++) {
         const v = px[(y + j) * wide + x];
         if (!v) continue;
-        const n = numbers.get((v & mask) >>> 0);
+        const n = numbers.get(v);
         if (!rows.has(n)) rows.set(n, new Uint8Array(wide));
         rows.get(n)[x] |= 1 << j;
       }
@@ -106,9 +144,11 @@ const kitty = (px, wide, high, id) => {
   return out;
 };
 
-/* what this terminal is, as far as it says so itself. Others have Kitty's graphics too, but not all of it */
+/* These have Kitty's graphics for sure. Others are asked with a picture like ours, and a terminal that has Sixel too is given that */
 const KITTY = () => !!(process.env.KITTY_WINDOW_ID || process.env.GHOSTTY_RESOURCES_DIR || /kitty|ghostty/i.test(`${process.env.TERM} ${process.env.TERM_PROGRAM}`)), // prettier-ignore
-  INSIDE = () => !!(process.env.TMUX || process.env.STY);
+  INSIDE = () => !!(process.env.TMUX || process.env.STY),
+  /* and these two would print the question */
+  SIMPLE = () => process.env.TERM_PROGRAM === 'Apple_Terminal' || process.env.TERM === 'linux';
 
 export function createPictures({ tui }) {
   const terminal = tui.terminal,
@@ -117,6 +157,8 @@ export function createPictures({ tui }) {
     from = 1 + Math.floor(Math.random() * 0x7fff) * 0x10000; // another window's pictures have others
   let size = null,
     way = null, // 'kitty' or 'sixel'
+    says = false, // that it could show the picture it was asked about
+    known = false, // what it is, without asking
     asked = '',
     count = 0,
     now = [], // what is on the screen
@@ -210,20 +252,28 @@ export function createPictures({ tui }) {
     get ready() {
       return !!(size && way) && tui.mode !== 'regular' && Array.isArray(tui.previousScreen);
     },
+    /* whether it is known only by what it answered */
+    get told() {
+      return it.ready && way === 'kitty' && !known;
+    },
     cell: () => size || [8, 16],
     /* asked again when the window changed, for then the letters may have */
     ask() {
       const key = `${terminal.columns} ${terminal.rows}`;
       if (key === asked || INSIDE()) return;
       asked = key;
-      write(ASK);
+      write(SIMPLE() ? ASK : TRY + ASK);
     },
     hear(data) {
       const s = /^\x1b\[6;(\d+);(\d+)t$/.exec(data),
-        can = /^\x1b\[\?([\d;]+)c$/.exec(data);
+        can = /^\x1b\[\?([\d;]+)c$/.exec(data),
+        kitty = new RegExp(`^\\x1b_G(?:[^;]*,)?i=${MINE}(?:,[^;]*)?;(.*)\\x1b\\\\$`).exec(data);
       if (s && +s[1] > 3 && +s[2] > 3) size = [+s[2], +s[1]];
-      if (can) way = KITTY() ? 'kitty' : can[1].split(';').includes('4') ? 'sixel' : null;
-      return !!(s || can);
+      if (kitty) says = kitty[1] === 'OK';
+      if (can) known = KITTY();
+      if (can) way = known ? 'kitty' : can[1].split(';').includes('4') ? 'sixel' : null;
+      if (says) way ||= 'kitty'; // some answer this one last
+      return !!(s || can || kitty);
     },
     cut({ w, h, px, rows: [y0, y1] }, k, hide) {
       const [cw, ch] = it.cell(),

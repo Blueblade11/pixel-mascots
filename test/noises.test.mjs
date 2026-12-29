@@ -89,7 +89,7 @@ test('sounds that somebody put there stay there, also while it takes something o
 });
 test('says what is wrong with a sound', () => {
   const m = JSON.parse(text);
-  m.sound = { voice: 'froog', plays: 'violin', pitch: 40 };
+  m.sound = { voice: 'froog', plays: 'bagpipe', pitch: 40 };
   m.animations.walk.sounds = { one: 'step', 2: 'stepp' };
   m.nature.starts.soak = 2;
   const l = check(m).problems,

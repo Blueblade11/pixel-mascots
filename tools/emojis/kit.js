@@ -308,7 +308,7 @@ const hand = (m, st, kind, x, y, s = 1, turn = 0, flip = 1) =>
     `translate(${x} ${y}) rotate(${turn}) scale(${s * flip} ${s})`,
     HANDS[kind](m.hand || m.skins(st), { s: m.ink, w: 5 / s, k: s }),
   );
-const arm = (m, st, d, w = 13) => tube(d, (m.hand || m.skins(st))[1], w, { ink: m.ink });
+const arm = (m, st, d, w = 13) => tube(d, (m.arm || m.hand || m.skins(st))[1], w, { ink: m.ink });
 
 /* both passes, moved as one */
 const sticker = draw => {

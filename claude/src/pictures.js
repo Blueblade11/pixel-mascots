@@ -1,8 +1,10 @@
 /* Small still pictures for the panel. The hooks ask for them by name, because the drawings are in here. */
+import { dotsOf as lettersOf } from '../../opencode/src/written.js';
 import { paint } from '../../player/animator.js';
+import { drawNamed } from '../../player/board.js';
 import { cut as cutout } from '../../player/backgrounds/index.js';
 import { seasonOf } from '../../player/rules.js';
-import { tidy } from '../../player/tidy.js';
+import { still } from '../../player/tidy.js';
 import { partsOf, sizeOf } from '../../plugin/src/tips.js';
 import { document } from './page.js';
 import { png } from './png.js';
@@ -15,7 +17,6 @@ function cut(pack, px, pad, whole) {
     x0 = Math.max(0, Math.min(pack.W - w, Math.round(pack.feet.x - w / 2))),
     y0 = Math.max(0, pack.feet.y + 2 - h);
   if (whole) {
-    px = tidy(pack, px);
     let [x1, y1] = [x0 + w, y0 + h];
     px.forEach((on, i) => {
       if (!on) return;
@@ -83,17 +84,23 @@ function shapes(pic) {
 }
 const MAKE = {
   /* how it looks in an outfit and a colour */
-  wear: (pack, wear, colour) => shapes(cut(pack, pack.draw(pack.states.idle[0], 0, pack.dress(wear, colour)), 20, true)),
+  wear: (pack, wear, colour) => shapes(cut(pack, still(pack, wear, colour), 20, true)),
   thing: (pack, id) => shapes(pack.thing(id, 0)),
   /* one moment out of an animation */
   play: (pack, id, wear) =>
-    shapes(cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), pack.dress(wear, pack.colours[0]?.id)), 14)),
+    shapes(
+      cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), { ...pack.dress(wear, pack.colours[0]?.id), solo: 1 }), 14),
+    ),
   badge: (pack, id, got) => shapes(pack.badge(id, got !== 'none' && got)),
 };
 /* what is behind them, the meadow by day or by night, as it is outside: a mod isn't told whether Claude is light or dark.
    name: 'land beach 210 90', with ' seal' after it while it waits for a tip: nothing can lie on a picture in the panel, so the
    seal is in it. This one takes a moment */
-export async function scenery(name) {
+export async function scenery(name, packs) {
+  if (name.startsWith('board ')) {
+    const q = trim(dotsOf(drawNamed(packs, name.slice(6), lettersOf)));
+    return [q.w, q.h, await png({ w: q.w, h: q.h, data: new Uint8Array(Uint32Array.from(q.px).buffer) }, 2)];
+  }
   const [, scene, w, h, seal] = name.split(' '),
     now = new Date(),
     p = cutout(scene, +w, +h, { season: seasonOf(now), dark: now.getHours() < 7 || now.getHours() >= 18 });

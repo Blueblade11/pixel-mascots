@@ -1,6 +1,8 @@
 /* What a moment is called, and what is written on its picture. All of it from what is saved with it, so a picture can be made
    again later. */
 import { backgrounds } from '../../../player/index.js';
+import { say } from '../../../plugin/src/words.js';
+import { both, low } from '../dates.js';
 import { lookAt } from './backdrop.js';
 
 const two = n => String(n).padStart(2, '0');
@@ -22,6 +24,8 @@ export const SCENES = {
   lullaby: 'The lullaby',
   tower: 'The tower',
   campfire: 'Around the fire',
+  birthday: 'Happy birthday!',
+  cupcake: 'One month already!',
   fountain: 'The fountain',
   bath: 'The hot bath',
   ride: 'Hold on tight',
@@ -52,6 +56,31 @@ export const SCENES = {
   behind: 'It wasn’t me',
   shove: 'Move along',
   steal: 'Mine now',
+  listen: 'Good music',
+  housecall: 'Come on in',
+  squatter: 'That is my nest!',
+  court: 'At court',
+  dragon: 'The knight and the dragon',
+  sorry: 'Sorry about that',
+  line: 'My side, your side',
+  tellhim: 'Pass it on',
+  rub: 'The line is gone',
+  shake: 'The secret handshake',
+  finish: 'Two voices, one sentence',
+  keep: 'Half for a friend',
+  door: 'Welcome back!',
+  standup: 'Hands off!',
+  sauna: 'In the sauna',
+  siesta: 'A quiet hour',
+  contest: 'Who sleeps longer',
+  cycle: 'Round it goes',
+  repairs: 'Fixing the house',
+  hotel: 'A room for the night',
+  weathercock: 'Where the wind blows',
+  staff: 'A word of thanks',
+  bed: 'The best bed',
+  fence: 'A wall between them',
+  tornmap: 'The torn map',
 };
 /* and what one of them does alone, by the name of the animation */
 const ALONE = [
@@ -87,55 +116,62 @@ const ALONE = [
 const clothesOf = (pack, wear) => pack?.wear.filter(x => wear.split('+').includes(x.id) && x !== pack.wear[0]) || [];
 export const wornBy = (pack, wear) =>
   clothesOf(pack, wear)
-    .map(x => x.name.toLowerCase())
+    .map(x => low(x.name))
     .join(', ');
 
 /* what is saved with a moment besides its pictures. k: what pick() and aim() found */
 export function recordOf({ m, at, store, now = new Date() }) {
   const { on } = m,
+    line = store.line || (x => x), // these names are English in here
     lead = on?.by || at.who[0],
     of = m.crew.find(c => c.id === lead),
     pack = store.pack(lead),
     egg = on?.kind === 'egg' && pack?.secrets.find(s => s.id === on.id),
     wear = of?.wear || '',
     dressed = clothesOf(pack, wear),
-    kind = egg ? 'egg' : at.who.length > 1 ? 'together' : dressed.length ? 'season' : 'everyday';
+    /* everybody who took part, also those there was no room for in the picture */
+    who = [...new Set([...at.who, lead, ...(on?.with || [])])].filter(id => at.who.includes(id) || store.pack(id)),
+    kind = egg ? 'egg' : who.length > 1 ? 'together' : dressed.length ? 'season' : 'everyday';
   return {
     at: now.getTime(),
     kind,
     of: on?.id || of?.anim || '',
     by: lead,
-    who: at.who.length ? at.who : [lead],
+    who,
     name: egg
       ? egg.name
       : on?.kind === 'group'
-        ? SCENES[on.id] || store.world.together.nameOf(on.id) || 'All together'
-        : at.who.length > 1
-          ? 'Side by side'
-          : ALONE.find(([r]) => r.test(of?.anim || ''))?.[1] || `Just ${store.nameOf(lead)}`,
-    names: (at.who.length ? at.who : [lead]).map(id => store.nameOf(id)),
+        ? line(SCENES[on.id]) || store.world.together.nameOf(on.id) || line('All together')
+        : who.length > 1
+          ? line('Side by side')
+          : line(ALONE.find(([r]) => r.test(of?.anim || ''))?.[1]) || say('justOne', { name: store.nameOf(lead) }),
+    names: who.map(id => store.nameOf(id)),
     wears: wornBy(pack, wear),
     said: m.said || '',
     back: store.scene(lead).scene,
     ...(egg && { nr: [pack.secrets.indexOf(egg) + 1, pack.secrets.length] }), // the pocket it has in the book
   };
 }
-const join = l => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
 /* the words for a picture of it. t: words.js */
 export function factsOf(r, t) {
   const d = new Date(r.at);
   return {
     kind: r.kind,
     name: r.name,
-    who: join(r.names),
+    who: both(r.names),
     date: dateOf(d),
     day: dayOf(d),
     clock: clockOf(d),
     wears: r.wears || t('nothing'),
-    where: t(`back_${lookOf(r).scene.split(':')[0]}`),
+    where: stageOf(r) ? placeIn(`stage_${r.stage.scene}`, t) : t(`back_${lookOf(r).scene.split(':')[0]}`),
     nr: r.nr ? t('nrOf', { n: r.nr[0], all: r.nr[1] }) : r.who.length > 1 ? t('friendsN', { n: r.who.length }) : '',
   };
 }
+/* the plugins have no name for the scenes of easter eggs */
+const placeIn = (k, t) => (t(k) === k ? t('stage_any') : t(k));
+const stageOf = r => (backgrounds.STAGES.includes(r.stage?.scene) ? r.stage : null);
 /* where it is. A moment from before there was a choice is at home with the one it is about */
-export const lookOf = r =>
-  lookAt([r.back, backgrounds.OWN[r.by]].find(x => backgrounds.SCENES.includes(x)) || 'meadow', new Date(r.at));
+export const lookOf = r => ({
+  ...lookAt([r.back, backgrounds.OWN[r.by]].find(x => backgrounds.SCENES.includes(x)) || 'meadow', new Date(r.at)),
+  ...(stageOf(r) && { stage: r.stage }),
+});

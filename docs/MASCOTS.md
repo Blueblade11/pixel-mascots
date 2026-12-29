@@ -23,16 +23,20 @@ What a mascot of this project has, how it behaves and where it has to turn up, s
 
 Every mascot has **one place of his own** where his things come from and go back to, and it says who he is:
 
-| Mascot | His place                                                      |
-| ------ | -------------------------------------------------------------- |
-| Salty  | Out of his hat                                                 |
-| Rollo  | Behind his back, with his tail                                 |
-| Bruno  | His bird fetches it                                            |
-| Gus    | Under his wing, or dragged in from outside because it's stolen |
-| Moby   | He has it in his mouth                                         |
-| Brick  | A drawer in himself                                            |
-| Nimbo  | Pulled out of his fluff                                        |
-| Nook   | Through the window or the door. Nobody else does that          |
+| Mascot | His place                                                        |
+| ------ | ---------------------------------------------------------------- |
+| Salty  | Out of his hat                                                   |
+| Rollo  | Behind his back, with his tail                                   |
+| Bruno  | His bird fetches it                                              |
+| Gus    | Under his wing, or dragged in from outside because it's stolen   |
+| Moby   | He has it in his mouth                                           |
+| Brick  | A drawer in himself                                              |
+| Nimbo  | Pulled out of his fluff                                          |
+| Nook   | Through the window or the door. Nobody else does that            |
+| Dunk   | Out of a puddle, or he knows where Gus has hidden it and gets it |
+| Mop    | Out of his wool, once he has felt about for it                   |
+| Lump   | From under the belly, where everything lost ends up              |
+| Noodle | Behind his tail: his nose goes in, the thing comes out           |
 
 **A thing keeps its size, its shape and its look** from the moment it is seen until it is gone:
 
@@ -78,6 +82,7 @@ In `art.js`, `item` is for things people give him. Everything else that goes on 
 - You recognise him by his outline alone, and still when he is 40 pixels high.
 - His eyes can always be seen. Arms never go over them.
 - Hands really hold what they hold, and every thing can be recognised.
+- **Always look at the hands.** Go through every pose with a paw, a wing or a fin off the floor, in every costume, at eight times the size. The arm starts at the shoulder, bends once at the elbow, and its hand is as wide as the others. It is one outline from the body to the fingers: no line across the shoulder, no gap, nothing that comes out of nowhere.
 - Letters are never mirrored, whichever way he faces.
 - What is hard stays hard: a house, a brick or a rock doesn't stretch when it jumps. The legs bend, and what is loose on it swings.
 - A face keeps its pixels. When the body turns, eyes and mouth go where the turn takes them, upright or turned by a quarter, and are never drawn at an angle (`level` in most `art.js`, `place` in Nook's). `test/faces.test.mjs` counts their shapes.
@@ -99,9 +104,11 @@ In `art.js`, `item` is for things people give him. Everything else that goes on 
 | Looks                   | 30 or more, sorted into head, neck, hand and costumes (`slots`). For each season something small and a whole costume, Christmas does for the winter. A costume changes his outline. Hats sit right in every pose, also when he sleeps |
 | Colours                 | 4 or more                                                                                                                                                                                                                             |
 | Hero costume            | `costume`, with a hero pose in golden rays                                                                                                                                                                                            |
-| Food, things            | 4 dishes, 8 things. Each does something, and he eats what he was given                                                                                                                                                                |
+| Birthday                | A cake of his own in `player/cakes.js`, about as wide as he is, with one joke, and the width of his head in `FIT` in `player/cake-hat.js`, so the cake to wear sits in the middle and a pixel over on each side                       |
+| Food, things            | 7 dishes, 8 things. Each does something, and he eats what he was given                                                                                                                                                                |
 | Achievements            | 8 of his own, each with a drawn medal (`tools/badges.mjs`)                                                                                                                                                                            |
 | Special moves           | 4 or more in `acts.js`                                                                                                                                                                                                                |
+| A wish of his own       | `wish` in the pack: what he would like now and then, with the picture for the cloud over his head                                                                                                                                     |
 | His temper              | `gaze` (how he looks at the pointer), `shake` with `shaken` and `woozy`, `swim`, `slip`, `watches`, `onlooker`, `pranks`, `crowd`                                                                                                     |
 | His little ones         | They help as subagents and come along in scenes                                                                                                                                                                                       |
 | Emojis                  | 22, in `tools/emojis/<id>.js`                                                                                                                                                                                                         |
@@ -113,7 +120,7 @@ Give rarities by what the others have: the same thing is equally rare for all of
 - He leaves by the side. Down only when there is no side. Off an edge he jumps, or flies if he can.
 - He is calm. How often things happen by themselves is in `player/odds.js`, for all of them alike. Don't add to it.
 - Words are in speech bubbles that cover no face and no other bubble. Only noises stand there as loose letters.
-- He never suffers and never begs. Hungry moments are jokes.
+- He never suffers and never begs. Hungry moments are jokes, and nobody minds when a wish isn't granted.
 - A scene that is cut short lets everybody in it go.
 - An action that has to be watched closes the panel it was started from.
 
@@ -124,7 +131,7 @@ Give rarities by what the others have: the same thing is equally rare for all of
 - The band: an instrument nobody else has (`player/band.js`, its picture in `player/pictures.js`) that he plays while the others play theirs, and a turn to begin the carol (`player/carol.js`).
 - Whom he gets on with from the start (`BORN` in `player/rules.js`), and his lines in `site/together.js`.
 - His own things others can take (`props`), and how he holds theirs (`hands`).
-- At least one scene only he can start, and one of his secrets that others join (`player/together.js`, `player/twists.js`; Nook's are in `player/neighbours.js`).
+- At least one scene only he can start, and one of his secrets that others join (`player/together.js`, `player/twists.js`; Nook's are in `player/neighbours.js`, Dunk's in `player/gentleman.js`, Mop's in `player/blind.js`, Lump's in `player/litter.js`, Noodle's in `player/drowsy.js`).
 - Who comes by in a scene is the real mascot, and walks in from the side.
 - Those who watch react the way they are: `crowd`, `watches`, `onlooker`, `insulated`, `heavy`, `unmoved`. Nobody has to stand there and stare: everybody notices in their own time and looks first, and only whoever is in the way moves. In a scene use `s.aside(a, b)` for that, and `s.each(guests, …)` when several of them do the same, so they don't do it at the very same instant.
 - Not everything is Gus's fault. A joke that blames him needs an ending for when he isn't there.
@@ -154,9 +161,9 @@ Give rarities by what the others have: the same thing is equally rare for all of
 | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tailor` in `mascots/<id>/art.js`                                                                                  | Where a hat, a scarf, a colour and a snack from another plugin go on him                                                                                                                                                                                                                                               |
 | `player/backgrounds/`                                                                                              | His place in `places.js` or a file of its own like `cave.js`, his room in `rooms.js`, what the room has to the sides and high up in `bays.js`, what moves in both in `live.js`, and `OWN` in `list.js`. Mountains, grass, sand and house walls come from `nature.js`, so all backgrounds have the same level of detail |
-| `site/pages/<id>.html`                                                                                             | His page, and his face in the row of faces on the others                                                                                                                                                                                                                                                               |
+| `site/pages/<id>.html`                                                                                             | His page, with `site/icons/<id>.ico` for its tab (the build makes it, and `test/logo.test.mjs` looks), and his window in the row of the others on every page. Who lives next door follows from the order of that row                                                                                                   |
 | `site/rooms.js`, `site/home.js`, `site/pages/index.html`                                                           | His room in the house on the front page, and what he does when you arrive                                                                                                                                                                                                                                              |
-| `site/friends.js`, `friend.css`, `surprise.js`                                                                     | The scene behind him, his colours, what the surprise button does                                                                                                                                                                                                                                                       |
+| `site/friends.js`, `mascot.css`, `surprise.js`                                                                     | What he says, where his surprise button has its words, what it does. The places behind him come from the backgrounds                                                                                                                                                                                                   |
 | `site/together.js`, `site/pages/together.html`                                                                     | Who he is, whom he likes, a button for his scene                                                                                                                                                                                                                                                                       |
 | `site/card-<id>.png`                                                                                               | The picture for shared links, 1200 by 630                                                                                                                                                                                                                                                                              |
 | `site/pet.mjs`, `site/emojis.js`, `site/sound-lab.js`                                                              | The pet for ChatGPT, his emojis, the page for trying out sounds                                                                                                                                                                                                                                                        |

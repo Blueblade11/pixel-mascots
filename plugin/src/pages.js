@@ -1,7 +1,9 @@
 /* What is under the stage: looking after a mascot, dressing it, and what has been found. */
 import { achievementsOf, medalDay, secretsOf } from '../../player/book.js';
+import { PHOTO, boardOf, drawBoard } from '../../player/board.js';
 import { icon } from '../../player/icons.js';
 import { RARITY, bought, byRarity, coloured, hungry, one, onShow, rarityOf, sealed } from '../../player/rules.js';
+import { here, notesOf } from './board.js';
 import { language } from './words.js';
 
 /* what they can do together, by what kind of evening it is; anything else is a prank */
@@ -13,6 +15,7 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'band',
     'listen',
     'housecall',
+    'lapcat',
     'bath',
     'story',
     'photo',
@@ -22,7 +25,24 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'yawn',
     'setfree',
     'court',
+    'kings',
     'dragon',
+    'sorry',
+    'rub',
+    'shake',
+    'finish',
+    'keep',
+    'door',
+    'standup',
+    'sauna',
+    'siesta',
+    'contest',
+    'cycle',
+    'repairs',
+    'hotel',
+    'weathercock',
+    'staff',
+    'bed',
   ];
 
 export function createPages(kit) {
@@ -33,12 +53,14 @@ export function createPages(kit) {
     useStore,
     Portrait,
     Thing,
+    Pic,
     View,
     Coins,
     Stamp,
     Bar,
     rarity,
     From,
+    source,
     Offer,
     Buy,
     Kinds,
@@ -47,9 +69,8 @@ export function createPages(kit) {
     invite,
     picked,
   } = kit;
-  const free = (s, pack) => !!s.pet(pack.id) && s.world.mode() !== 'hidden';
-  const source = x => x.from && t('fromPlugin', x.from);
-  const about = x => [source(x), rarity(x), x.season && t(`free_${x.season}`)].filter(Boolean).join('. ');
+  const free = (s, pack) => !!s.hand(pack.id) && s.world.mode() !== 'hidden';
+  const about = x => [x.from && source(x.from), rarity(x), x.season && t(`free_${x.season}`)].filter(Boolean).join('. ');
 
   /* somebody can move in, or everybody is hiding: said once, on top */
   function Notes() {
@@ -78,7 +99,7 @@ export function createPages(kit) {
   function Snacks({ pack }) {
     const s = useStore(),
       own = s.save.pets[pack.id],
-      pet = s.pet(pack.id),
+      pet = s.hand(pack.id),
       [sel, setSel] = React.useState(null),
       has = f => bought('foods', f, own, s.settings),
       want = pack.foods.find(f => f.id === sel && !has(f));
@@ -99,7 +120,7 @@ export function createPages(kit) {
               type: 'button',
               className: `pxm-item${open ? '' : ' pxm-shop'}`,
               style: { '--rare': RARITY[rarityOf(f)].colour },
-              title: [f.name, rarity(f), source(f)].filter(Boolean).join(', '),
+              title: [f.name, rarity(f), f.from && source(f.from)].filter(Boolean).join(', '),
               'aria-label': open ? `${f.name}, ${t('left', { n })}` : t('buyFor', { name: f.name, n: s.priceOf(f) }),
               'aria-pressed': open ? undefined : want === f,
               disabled: open && (!n || !free(s, pack)),
@@ -154,7 +175,7 @@ export function createPages(kit) {
       [now, setNow] = React.useState(picked.together),
       w = s.world?.together,
       pet = s.pet(pack.id),
-      ok = free(s, pack);
+      ok = !!pet && free(s, pack);
     if (!w || s.settings.pets.length < 2) return null;
     const all = w.scenes(s.settings.pets),
       kindOf = k => (w.nameOf(k) ? 'yours' : GAMES.includes(k) ? 'games' : COSY.includes(k) ? 'cosy' : 'pranks'),
@@ -191,10 +212,42 @@ export function createPages(kit) {
     );
   }
 
+  /* the small games you play with it, see player/games.js */
+  function Games({ pack }) {
+    const s = useStore(),
+      pet = s.pet(pack.id),
+      list = (pet && s.world?.games.list(pet)) || [];
+    if (!list.length) return null;
+    return h(
+      'section',
+      null,
+      h('div', { className: 'pxm-title' }, h('h3', null, t('game')), h('small', null, t('gameHelp'))),
+      h(
+        'div',
+        { className: 'pxm-row' },
+        list.map(id =>
+          h(
+            'button',
+            {
+              key: id,
+              type: 'button',
+              disabled: !free(s, pack),
+              onClick: () => {
+                s.world.games.start(id, pet);
+                kit.acted?.(pack.id);
+              },
+            },
+            t(`game_${id}`),
+          ),
+        ),
+      ),
+    );
+  }
+
   function Care({ pack }) {
     const s = useStore(),
       own = s.save.pets[pack.id],
-      pet = s.pet(pack.id),
+      pet = s.hand(pack.id),
       ok = free(s, pack),
       count = k => own.n[k] || 0;
     const does = (name, fn, { x = {}, ...more } = {}) =>
@@ -234,7 +287,8 @@ export function createPages(kit) {
           /* last, so nothing moves when it says something else */
           does(t(s.world?.toy ? 'ballAway' : 'playBall'), () => {
             if (!s.world.toy) act(pack, 'kick');
-            s.world.ball(pet);
+            if (pet.far) pet.ball();
+            else s.world.ball(pet);
             s.tell();
           }),
         ),
@@ -243,10 +297,80 @@ export function createPages(kit) {
           null,
           s.settings.hunger && `${t(hungry(own, s.settings) ? 'peckish' : 'content')} `,
           t('stats', { fed: count('feed'), played: count('play'), days: own.days || 1 }),
+          own.since && ` ${t('since', { day: medalDay(own.since, language()) })}`,
         ),
       ),
+      h(Games, { pack }),
       h(Together, { pack }),
       kit.extra?.care && h(kit.extra.care, { off: !s.writable }),
+    );
+  }
+
+  /* The pinboard: a photo of everybody, and strings between those who are friends or have fallen out. Whoever is tapped says
+     why, underneath */
+  function Board({ pack }) {
+    const s = useStore(),
+      [now, setNow] = React.useState(pack.id),
+      [k, setK] = React.useState(2),
+      ref = React.useRef(null),
+      why = React.useRef(null),
+      ids = here(s),
+      who = ids.includes(now) ? now : ids[0],
+      board = boardOf(s.save, ids),
+      looks = ids.map(id => `${id} ${s.wears(s.pack(id))} ${coloured(s.pack(id), s.save.pets[id], s.settings)}`).join(),
+      data = React.useMemo(
+        () => drawBoard(s.packs, board, p => p.dress(s.wears(p), coloured(p, s.save.pets[p.id], s.settings)), who),
+        [JSON.stringify(board), looks, who],
+      );
+    React.useEffect(() => setNow(pack.id), [pack.id]);
+    /* as large as fits, in whole or half dots */
+    React.useLayoutEffect(() => {
+      const room = ref.current?.clientWidth;
+      if (room) setK(Math.max(1, Math.min(3, Math.floor((room / board.w) * 2) / 2)));
+    });
+    const notes = notesOf(s, who);
+    return h(
+      'section',
+      { ref },
+      h('p', null, t('boardHelp')),
+      h(
+        'div',
+        { className: 'pxm-board', style: { width: board.w * k } },
+        h(Pic, { data, k }),
+        board.photos.map(p =>
+          h(
+            'button',
+            {
+              key: p.id,
+              type: 'button',
+              'aria-pressed': p.id === who,
+              style: { left: p.x * k, top: p.y * k, width: PHOTO.w * k, height: PHOTO.h * k },
+              onClick: () => {
+                setNow(p.id);
+                /* the first thing the board says about it may be further down */
+                const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                requestAnimationFrame(() => why.current?.firstChild.scrollIntoView({ block: 'nearest', behavior }));
+              },
+            },
+            s.nameOf(p.id),
+          ),
+        ),
+      ),
+      h(
+        'div',
+        { ref: why, className: 'pxm-notes', 'aria-live': 'polite' },
+        notes.length
+          ? notes.map(x =>
+              h(
+                'div',
+                { key: x.id, className: `pxm-paper pxm-${x.tie}` },
+                h('b', null, x.name),
+                h('em', null, x.word),
+                x.why.map((line, i) => h('small', { key: i }, line)),
+              ),
+            )
+          : h('p', null, t('boardAlone', { name: s.nameOf(who) })),
+      ),
     );
   }
 
@@ -260,6 +384,7 @@ export function createPages(kit) {
       ok = free(s, pack),
       n = secrets.filter(x => x.found).length,
       got = badges.filter(x => x.got).length,
+      pals = s.settings.pets.length > 1,
       [have, all] = part === 'secrets' ? [n, secrets.length] : [got, badges.length];
     const secret = x => {
       const off = s.settings.muted.includes(`${pack.id}:${x.id}`);
@@ -287,7 +412,7 @@ export function createPages(kit) {
                 disabled: !ok,
                 'aria-label': t('replay', { name: x.name }),
                 onClick: () => {
-                  s.pet(pack.id).secret(x.id);
+                  s.hand(pack.id).secret(x.id);
                   act(pack, typeof x.play === 'string' ? x.play : x.id, { wear: x.wear?.[0] });
                 },
               },
@@ -330,28 +455,31 @@ export function createPages(kit) {
         list: [
           ['secrets', `${t('secrets')} ${n}/${secrets.length}`],
           ['achievements', `${t('achievements')} ${got}/${badges.length}`],
+          ...(pals ? [['board', t('board')]] : []),
         ],
-        now: part,
+        now: part === 'board' && !pals ? 'achievements' : part,
         pick: x => setPart((picked.finds = x)),
       }),
-      h(
-        'section',
-        null,
-        h(
-          'div',
-          { className: 'pxm-count' },
-          h(Bar, { part: have / all }),
-          h('small', null, have < all ? t('toGo', { n: all - have }) : t('allFound')),
-        ),
-        h('p', null, t(part === 'achievements' ? 'achievementsHelp' : n ? 'secretsHelp' : 'secretsNone')),
-        h(
-          'div',
-          { className: 'pxm-list', role: 'list' },
-          part === 'secrets'
-            ? [...secrets].sort((a, b) => b.found - a.found || a.locked - b.locked).map(secret)
-            : [...badges].sort((a, b) => b.got - a.got || b.n / b.of - a.n / a.of).map(badge),
-        ),
-      ),
+      part === 'board' && pals
+        ? h(Board, { pack })
+        : h(
+            'section',
+            null,
+            h(
+              'div',
+              { className: 'pxm-count' },
+              h(Bar, { part: have / all }),
+              h('small', null, have < all ? t('toGo', { n: all - have }) : t('allFound')),
+            ),
+            h('p', null, t(part === 'achievements' ? 'achievementsHelp' : n ? 'secretsHelp' : 'secretsNone')),
+            h(
+              'div',
+              { className: 'pxm-list', role: 'list' },
+              part === 'secrets'
+                ? [...secrets].sort((a, b) => b.found - a.found || a.locked - b.locked).map(secret)
+                : [...badges].sort((a, b) => b.got - a.got || b.n / b.of - a.n / a.of).map(badge),
+            ),
+          ),
     );
   }
 
@@ -433,7 +561,7 @@ export function createPages(kit) {
                 type: 'button',
                 className: `pxm-item${open ? '' : ' pxm-shop'}`,
                 style: { '--rare': RARITY[rarityOf(x)].colour },
-                title: [x.name, rarity(x), source(x)].filter(Boolean).join(', '),
+                title: [x.name, rarity(x), x.from && source(x.from)].filter(Boolean).join(', '),
                 'aria-label': open ? x.name : `${t('tryOn', { name: x.name })}, ${costs(s, x)}`,
                 'aria-pressed': tried || (open && on && !trying.now),
                 disabled: open && !s.writable,

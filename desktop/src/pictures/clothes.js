@@ -1,6 +1,7 @@
 /* Somebody in a picture of the book wears something else: drawn again from the poses the picture remembers (poses.js). What was
    drawn first stays as it is, so they can always go back to it. */
 import { byRarity, putOn } from '../../../player/index.js';
+import { poseOf } from '../moments.js';
 import { around, spot } from '../pick.js';
 import { print } from '../print.js';
 import { SHEET } from './cut.js';
@@ -86,10 +87,7 @@ export function parts(film, i, clothes, things, packOf) {
 /* Some scenes dress them: a superhero stays one. Is there a piece among these that would be seen on them in this picture? */
 export function shows(part, wear, kind, list) {
   const { pack } = part,
-    drawn = w => {
-      const [id, f, o] = wearing(part, w).shown;
-      return pack.draw(id, f, o);
-    },
+    drawn = w => poseOf(wearing(part, w)),
     now = drawn(wear);
   return list.slice(0, 4).some(x => {
     if (wearsIt(pack, wear, kind, x.id)) return false;
@@ -105,8 +103,10 @@ export function dressed(film, clothes, things, packOf) {
       enumerable: true,
       configurable: true,
       get() {
-        const [c, x] = make(SHEET.w, SHEET.h);
+        const [c, x] = make(SHEET.w, film.cuts[0].height);
         print(x, parts(film, i, clothes, things, packOf), 0, 0);
+        if (film.dark?.[i]) c.dark = film.dark[i];
+        if (film.on) c.on = film.on[i];
         Object.defineProperty(cuts, i, { value: c, enumerable: true });
         return c;
       },
@@ -124,4 +124,4 @@ export function places(l) {
 export const boxWith = (box, l) =>
   places(l)
     .reduce((b, [, q]) => around(b, q), box)
-    .map((v, i) => Math.round(Math.min(i % 2 ? SHEET.h : SHEET.w, Math.max(0, v))));
+    .map((v, i) => Math.round(Math.min(i % 2 ? SHEET.most : SHEET.w, Math.max(0, v))));

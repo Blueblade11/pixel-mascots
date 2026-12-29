@@ -1,12 +1,13 @@
-/* The nest that stays on the page: Gus builds it, sits in it, and it is still there when he isn't (player/nest.js) */
+/* The nest that stays on the page: Gus builds it, sits in it, and it is still there when he isn't (player/spot.js) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
 import { NEST } from '../player/odds.js';
-import { NESTS, Nest } from '../player/nest.js';
+import { Spots, defOf } from '../player/spot.js';
+import { NESTS, spite } from '../player/squatter.js';
 
-const gus = packs.find(p => p.nest),
-  { nest } = gus,
+const gus = packs.find(p => p.spot?.build),
+  nest = gus.spot,
   FAR = 1e9;
 
 /* he is drawn with the nest while he builds it, and without it as soon as it lies on the page. Nobody may see that change */
@@ -73,7 +74,8 @@ function world(l = [floor]) {
     calm: () => false,
     crowded: () => false,
   };
-  w.nest = new Nest(w);
+  w.spots = new Spots(w);
+  w.nest = w.spots.of({ id: 'gus' });
   return w;
 }
 const somebody = (w, id, x, on = 'floor') => {
@@ -108,15 +110,15 @@ const somebody = (w, id, x, on = 'floor') => {
 const built = (w, p, x = 500, on = p.on) => {
   const n = w.nest;
   Object.assign(n, { on: true, owner: p, key: on, ground: w.surface(on), y: w.surface(on).y, high: nest.rim, x });
-  Object.assign(n, { show() {}, order() {}, put() {}, until: FAR, notice: FAR, back: FAR, guest: FAR, old: FAR });
+  Object.assign(n, { show() {}, order() {}, put() {}, notice: FAR, back: FAR, guest: FAR, old: FAR });
   return n;
 };
 
 test('it lies on the ground with both ends, and only where there is room for it', () => {
   const w = world(),
     p = somebody(w, 'gus', 500);
-  assert.equal(w.nest.room(5, floor), 54);
-  assert.equal(w.nest.room(999, floor), 946);
+  assert.equal(w.nest.room(5, floor, defOf(p)), 54);
+  assert.equal(w.nest.room(999, floor, defOf(p)), 946);
   assert.ok(w.nest.fits(p));
   assert.ok(!w.nest.fits({ ...p, ground: { ...floor, x1: 120 } }));
 });
@@ -172,6 +174,27 @@ test('while he is away somebody else sits down in it, and he does something abou
   assert.deepEqual(NESTS.squatter.pick(p), [q]);
   assert.equal(NESTS.squatter.pick(q), null, 'nobody else owns it');
 });
+test('rather than leave it to somebody else he takes it apart, and both are in the picture of it', async () => {
+  const w = world(),
+    p = somebody(w, 'gus', 560),
+    q = somebody(w, 'bruno', 500),
+    n = built(w, p),
+    shots = [];
+  Object.assign(p, { walk() {}, act() {} });
+  n.takeApart = () => {};
+  const s = {
+    world: w,
+    u: 1,
+    says() {},
+    react() {},
+    wait() {},
+    _: x => x,
+    shot: (who, front) => shots.push([who, front]),
+    endShot: () => shots.push('end'),
+  };
+  await spite(s, p, { pet: q, do() {} }, 1);
+  assert.deepEqual(shots, [[[p, q], n.front], 'end']);
+});
 test('nobody starts anything about it while it is quiet', () => {
   const w = world(),
     p = somebody(w, 'gus', 800),
@@ -193,7 +216,8 @@ test('what it lies on goes away: it falls to the next edge below, and never hang
   n.step(0.03);
   w.last = 1200;
   Object.assign(n, { far: { style: {} }, near: { style: {} }, front: { style: {} } });
-  Nest.prototype.put.call(n);
+  n.pics = [nest, nest];
+  Object.getPrototypeOf(n).put.call(n);
   assert.notEqual(n.near.style.visibility, 'hidden', 'it is seen until it falls');
   w.last = 1400;
   n.step(0.03);
@@ -229,4 +253,154 @@ test('every tool he drives them out with is one of his own animations, and hits 
     assert.ok(gus.anims[id], id);
     for (const f of hits) assert.ok(f > 0 && f < gus.total(id), `${id}: ${f}`);
   }
+});
+
+/* ---- your hand ---- */
+/* what a mascot can do when it is carried about in it */
+const carried = p =>
+  Object.assign(p, {
+    pick: k => k,
+    loop: id => (p.looks = id),
+    hush() {},
+    stay: () => (p.stayed = p.on),
+    wobble() {},
+    walk: async x => (p.x = x),
+    say: s => (p.said = s),
+    glance: async () => {},
+    wait: async () => {},
+    high: 60,
+    async go(fn, busy) {
+      this.busy = busy;
+      await fn();
+    },
+  });
+const ride = (w, n, ms = 2000) => {
+  for (const end = w.last + ms; w.last < end;) {
+    w.last += 33;
+    n.ride();
+    n.step(0.033);
+  }
+};
+const handy = l => {
+  const w = world(l);
+  Object.assign(w, {
+    standing: () => l,
+    free: p => p.status === 'idle' && !p.held && p.busy !== 'group',
+    line: s => s,
+    wake() {},
+  });
+  return w;
+};
+test('you carry it to another edge, and whoever sits in it goes along', () => {
+  const w = handy([floor, card]),
+    g = carried(somebody(w, 'gus', 900)),
+    q = carried(somebody(w, 'bruno', 500)),
+    n = built(w, g);
+  n.sits(q);
+  n.lifted();
+  assert.ok(n.held && q.held && q.air);
+  assert.equal(q.busy, 'held');
+  n.moved(400, 40);
+  n.step(0.03);
+  assert.equal(n.sitter, q, 'it stays in there');
+  assert.deepEqual([q.x, q.y], [400, 40 - q.perch]);
+  n.letGo();
+  ride(w, n);
+  assert.deepEqual([n.key, n.x, n.y], ['card', 400, 100]);
+  assert.ok(!n.held && !n.falls && !q.held && !q.air);
+  assert.equal(q.on, 'card');
+  assert.equal(q.stayed, 'card', 'and that is remembered');
+  assert.equal(n.sitter, q);
+});
+test('let go of past the end of everything, or below it, it comes to lie on the nearest edge with all of it', () => {
+  const w = handy([floor, card]),
+    n = built(w, carried(somebody(w, 'gus', 900)));
+  for (const [x, y, key, to] of [
+    [-80, 200, 'floor', 54],
+    [500, 380, 'floor', 500],
+    [205, 50, 'card', 254],
+  ]) {
+    n.lifted();
+    n.moved(x, y);
+    n.letGo();
+    ride(w, n);
+    assert.deepEqual([n.key, n.x], [key, to]);
+  }
+});
+test('the edge goes away while it falls onto it: it falls on, to the next one', () => {
+  const l = [floor, card],
+    w = handy(l),
+    n = built(w, carried(somebody(w, 'gus', 900)));
+  n.lifted();
+  n.moved(400, 0);
+  n.letGo();
+  ride(w, n, 60);
+  l.pop();
+  ride(w, n);
+  assert.deepEqual([n.key, n.y], ['floor', 300]);
+});
+test('it goes while somebody is up in the air in it: he falls, and nobody is stuck in your hand', () => {
+  const w = handy([floor]),
+    g = carried(somebody(w, 'gus', 500)),
+    n = built(w, g);
+  n.sits(g);
+  let fell = false;
+  g.fall = async () => (fell = true);
+  g.back = async () => {};
+  n.lifted();
+  n.moved(500, 100);
+  n.clear();
+  assert.ok(fell && !g.held && !g.air);
+});
+test('nobody takes it out of a scene, or away from who is just getting in', () => {
+  const w = handy([floor]),
+    g = carried(somebody(w, 'gus', 800)),
+    q = carried(somebody(w, 'rollo', 500)),
+    n = built(w, g);
+  g.player = { id: 'idle' };
+  assert.ok(!n.busy);
+  n.hops = [{ p: q }];
+  assert.ok(n.busy);
+  n.hops = [];
+  n.sits(q);
+  assert.ok(!n.busy);
+  n.keeps = q;
+  assert.ok(n.busy);
+  n.keeps = null;
+  g.busy = 'nest';
+  g.player.id = nest.apart;
+  assert.ok(n.busy, 'he is taking it apart');
+});
+test('what you ask of him while he is busy he does afterwards, and not much later', () => {
+  const w = handy([floor]),
+    g = carried(somebody(w, 'gus', 800)),
+    n = built(w, g),
+    did = [];
+  g.player = { id: 'idle' };
+  n.takeApart = async () => did.push('apart');
+  g.busy = 'group';
+  n.call(q => n.takeApart(q), true);
+  assert.equal(did.length, 0);
+  g.busy = '';
+  n.thinks(g, 1);
+  assert.deepEqual(did, ['apart']);
+  g.busy = 'group';
+  n.call(q => n.takeApart(q), true);
+  w.last += 60000;
+  g.busy = '';
+  n.thinks(g, 1);
+  assert.equal(did.length, 1, 'that was long ago');
+});
+test('its tag says what a click does right now', () => {
+  const w = handy([floor]),
+    g = carried(somebody(w, 'gus', 800)),
+    q = carried(somebody(w, 'rollo', 500)),
+    n = built(w, g),
+    first = () => n.tips(k => k)[0];
+  assert.equal(first(), 'nestIn');
+  n.sits(q);
+  assert.equal(first(), 'nestBack');
+  n.leaves(q);
+  n.sits(g);
+  assert.equal(first(), 'nestOut');
 });

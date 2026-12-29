@@ -17,6 +17,7 @@ import {
   night,
   pane,
   plant,
+  portrait,
   rack,
   rug,
   shelves,
@@ -25,7 +26,7 @@ import {
   walls,
   wide,
 } from './furniture.js';
-import { further } from './bays.js';
+import { further, catHead } from './bays.js';
 
 /* first the walls, then what stands to the left and right, and what is high up */
 const shell = (p, id, o) => {
@@ -350,7 +351,7 @@ function bruno(p) {
   p.part(t => t.rect(19, 72, 6, 6, '#f7e6c4'));
   p.ell(21.5, 74.5, 2, 2, '#f2b632');
   for (let i = 0; i < 4; i++) {
-    const x = 107 + i * 6,
+    const x = 109 + i * 6,
       top = 14 + hash(i) * 14;
     p.part(t => {
       t.rect(x, top, 3, 68 - top, '#6fae58');
@@ -375,10 +376,159 @@ function bruno(p) {
       );
     }
   }
-  under(p, 104, 83, 27);
-  p.block(105, 68, 25, 15, '#5a6f86');
-  p.rect(105, 72, 25, 1, '#8fa8bd');
-  p.ell(117, 77, 3, 3, '#8fa8bd');
+  under(p, 106, 83, 27);
+  p.block(107, 68, 25, 15, '#5a6f86');
+  p.rect(107, 72, 25, 1, '#8fa8bd');
+  p.ell(119, 77, 3, 3, '#8fa8bd');
+  dim(p, 0.4);
+}
+
+/* ---- Dunk: the front parlour, and a shelf for what has to go back ---- */
+function dunk(p) {
+  shell(p, 'dunk', {
+    tile: 16,
+    wall: [
+      '#4f7a6c',
+      (q, k) => {
+        for (let x = 0; x < W; x += 16) {
+          q.rect(x, 0, 1, WALL, '#5f8c7c');
+          q.rect(x + 8, 0, 1, WALL, '#456c60');
+        }
+        for (let r = 0; r < 5; r++)
+          for (let i = 0; i < W / 16; i++)
+            q.art(i * 16 + 2, r * 16 + (i % 2) * 8 + 3, ['..l..', '.lgl.', 'lgggl', '.lgl.', '..l..'], {
+              l: '#6b9a88',
+              g: '#5a8676',
+            });
+        if (k) return;
+        /* panels along the foot of it */
+        q.rect(0, 58, W, 17, '#e6dcc4');
+        q.rect(0, 57, W, 1, INK);
+        q.rect(0, 58, W, 1, '#fffaf0');
+        q.rect(0, 60, W, 1, '#c4b698');
+        for (let x = 3; x < W; x += 20) {
+          q.rect(x, 63, 15, 10, '#cdbf9f');
+          q.rect(x + 1, 64, 14, 9, '#f4ecd8');
+          q.rect(x + 1, 64, 13, 8, '#e0d5ba');
+        }
+      },
+    ],
+    skirt: '#f0e8d4',
+    floor: '#8a5f44',
+  });
+  beam(p, '#f0e8d4');
+  /* the window, with his river in it */
+  pane(p, 50, 14, 34, 34, '#f6eeda', t => {
+    view(t, ['#9ab8dc', '#c4d2dc', '#f4e2c0', '#5b95b4', '#4a86ae']);
+    t.ell(5, 18, 9, 4, '#7ba064');
+    t.ell(24, 18, 9, 5, '#b89850');
+    t.rect(0, 18, 30, 1, '#4f7a66');
+    for (let i = 0; i < 9; i++) t.rect(hash(i) * 28, 20 + hash(i + 5) * 9, 4, 1, '#a8cbd8');
+  });
+  for (const [x, s] of [
+    [45, 1],
+    [79, -1],
+  ])
+    p.part(t => {
+      for (let j = 0; j < 40; j++) {
+        const w = 10 - Math.round(4 * Math.sin(Math.min(1, j / 26) * Math.PI * 0.5)) + (j > 27 ? 2 : 0),
+          at = s > 0 ? x : x + 10 - w;
+        t.rect(at, 12 + j, w, 1, '#7a2f45');
+        for (let i = 1; i < w; i += 3) t.put(at + i, 12 + j, '#a34a60');
+        t.put(at + w - 1, 12 + j, '#561f35');
+        if (j === 26 || j === 27) t.rect(at, 12 + j, w, 1, '#e8c05a');
+      }
+    });
+  p.wood(41, 9, 52, 3, '#c99b5a');
+  /* what Gus took this week, with a label on each */
+  under(p, 5, 83, 34);
+  shelves(p, 6, 26, 32, 55, '#7a4a2e', [
+    (x, y) => {
+      p.part(t => {
+        for (let j = 0; j < 8; j++) t.rect(x + 6 - Math.min(4, j * 0.8), y - 9 + j, 2 + Math.min(8, j * 1.6), 1, '#e8b83a');
+        t.rect(x + 1, y - 1, 12, 1, '#c08c22');
+      });
+      p.part(t => {
+        t.rect(x + 17, y - 5, 5, 5, '#4a86ae');
+        t.rect(x + 17, y - 5, 1, 5, '#7cb4d0');
+        t.rect(x + 22, y - 4, 2, 3, '#4a86ae');
+      });
+    },
+    (x, y) => {
+      p.part(t => {
+        t.rect(x + 3, y - 10, 4, 8, '#5a7a4c');
+        t.rect(x + 3, y - 4, 9, 4, '#5a7a4c');
+        t.rect(x + 3, y - 10, 1, 9, '#86a86c');
+        t.rect(x + 2, y - 1, 11, 1, '#33402c');
+      });
+      p.part(t => {
+        for (let j = 0; j < 5; j++) t.rect(x + 19 - j / 2, y - 11 + j, 1 + j, 1, '#d6453d');
+        t.rect(x + 17, y - 6, 5, 3, '#f2c9a4');
+        t.rect(x + 17, y - 4, 5, 4, '#f4f0e8');
+        t.rect(x + 16, y - 2, 7, 2, '#4a7ab0');
+      });
+    },
+    (x, y) => {
+      p.part(t => {
+        t.ell(x + 7, y - 5, 5, 5, '#f4ecdc');
+        t.ell(x + 7, y - 5, 3.6, 3.6, '#ffffff');
+        t.rect(x + 3, y - 11, 3, 2, '#d0453c');
+        t.rect(x + 9, y - 11, 3, 2, '#d0453c');
+      });
+      p.rect(x + 7, y - 8, 1, 4, INK);
+      p.rect(x + 7, y - 5, 3, 1, INK);
+      p.part(t => {
+        t.rect(x + 16, y - 6, 8, 2, '#c8d0dc');
+        t.rect(x + 18, y - 3, 6, 3, '#d8a04a');
+        t.ell(x + 17, y - 4, 2, 2, '#c8d0dc');
+      });
+    },
+  ]);
+  for (const [x, y] of [
+    [20, 40],
+    [33, 40],
+    [21, 57],
+    [32, 57],
+    [21, 75],
+    [33, 75],
+  ]) {
+    p.rect(x - 2, y - 1, 4, 3, '#fff8e4');
+    p.rect(x - 1, y, 2, 1, '#b8564a');
+  }
+  p.block(11, 17, 22, 8, '#fff8ea');
+  /* an arrow that means: back to where it came from */
+  p.art(15, 19, ['..r..........', '.rr..........', 'rrrrrrrrrrrrr', '.rr..........', '..r..........'], { r: '#b8564a' });
+  /* the desk: a letter, a pen, tea and a green lamp */
+  under(p, 90, 84, 44);
+  p.wood(92, 66, 3, 18, '#6e4429');
+  p.wood(129, 66, 3, 18, '#6e4429');
+  p.wood(115, 66, 14, 13, '#8a5736');
+  p.rect(119, 69, 6, 1, '#e8c05a');
+  p.rect(116, 72, 12, 1, '#54301e');
+  p.rect(119, 75, 6, 1, '#e8c05a');
+  p.wood(89, 62, 46, 4, '#8a5736');
+  p.part(t => {
+    t.rect(96, 58, 6, 4, '#f8f2e4');
+    t.rect(102, 59, 1, 2, '#f8f2e4');
+    t.rect(94, 61, 10, 1, '#c8dce4');
+  });
+  p.rect(97, 58, 4, 1, '#a8683c');
+  p.part(t => t.rect(106, 60, 10, 2, '#fff8e8'), '#8a7a64');
+  p.rect(108, 60, 5, 1, '#8a9ab0');
+  p.part(t => {
+    t.rect(118, 59, 3, 3, '#34405c');
+    for (let j = 0; j < 9; j++) t.rect(119 + j / 2, 58 - j, j > 2 ? 2 : 1, 1, '#ffffff');
+  });
+  p.part(t => {
+    t.rect(127, 52, 1, 9, '#d8a83c');
+    t.rect(124, 60, 7, 2, '#d8a83c');
+    for (let j = 0; j < 5; j++) t.rect(123 - j * 0.5, 47 + j, 9 + j, 1, j < 1 ? '#7fd09c' : j < 4 ? '#3f9a66' : '#2c7a50');
+  });
+  p.rect(122, 52, 11, 1, '#fff2c0');
+  p.glow(127, 56, 24, 18, '#ffe2a0', 0.5);
+  /* great-grandfather, who had the hat first */
+  portrait(p, 111, 32);
+  rug(p, 67, 66, '#34506e', '#e8c878');
   dim(p, 0.4);
 }
 
@@ -1029,8 +1179,462 @@ function nook(p) {
   dim(p, 0.36);
 }
 
+/* ---- Mop: a hut full of wool, where the computer keeps everything warm ---- */
+/* where its fans turn, see live.js */
+export const FANS = [
+  [121, 63],
+  [121, 72],
+];
+/* a band as they weave it: steps and diamonds */
+const BAND = ['r..r..r.', 'rr.r.rr.', '.y.w.y..', 'y.www.y.', '.y.w.y..', 'rr.r.rr.', 'r..r..r.'];
+function mop(p) {
+  shell(p, 'mop', {
+    tile: 24,
+    wall: [
+      '#e2bd92',
+      (q, k) => {
+        for (let i = 0; i < W * 0.8; i++) {
+          const x = hash(i * 3 + 1) * W,
+            y = hash(i * 7 + 5) * WALL;
+          q.rect(x, y, 2 + hash(i) * 4, 1, i % 3 ? '#d6ae82' : '#eecda6');
+        }
+        if (k) return;
+        q.rect(0, 53, W, 27, '#b8623e');
+        q.rect(0, 53, W, 1, '#d8845a');
+        q.rect(0, 41, W, 11, '#f0dcb8');
+        q.rect(0, 41, W, 1, '#a04a34');
+        q.rect(0, 51, W, 1, '#a04a34');
+        for (let x = 0; x < W; x += 8) q.art(x, 43, BAND, { r: '#b84a3a', y: '#d8983a', w: '#4a7a8c' });
+        for (let i = 0; i < W * 0.4; i++)
+          q.rect(hash(i * 5 + 2) * W, 55 + hash(i * 9) * 20, 2 + hash(i + 3) * 4, 1, i % 2 ? '#a85634' : '#c8724c');
+      },
+    ],
+    skirt: '#7a4630',
+    floor: '#b08258',
+  });
+  beam(p, '#6a4630');
+  /* the loom, with a blanket half done. The pattern goes wrong further up */
+  under(p, 4, 83, 36);
+  p.wood(6, 20, 4, 63, '#8f5f3c');
+  p.wood(33, 20, 4, 63, '#8f5f3c');
+  p.part(t => {
+    t.rect(10, 28, 23, 44, '#e8d8b8');
+    for (let x = 11; x < 33; x += 2) t.rect(x, 28, 1, 22, '#a8906c');
+    for (let y = 50; y < 72; y++)
+      for (let x = 10; x < 33; x++) {
+        const off = y < 57 ? Math.floor((57 - y) / 2) * 2 : 0,
+          k = (Math.abs(((x + off) % 12) - 6) + (y % 8 < 4 ? y % 4 : 3 - (y % 4))) % 6;
+        t.put(x, y, y % 8 === 0 ? '#8a3a2c' : k < 2 ? '#e0a040' : k < 4 ? '#c8583c' : '#4a7a8c');
+      }
+  });
+  p.wood(3, 23, 37, 5, '#a87148');
+  p.wood(3, 72, 37, 5, '#a87148');
+  p.wood(12, 47, 19, 2, '#d8b078');
+  /* a window onto the mountains */
+  pane(p, 53, 12, 30, 25, '#8f5f3c', t => {
+    view(t, ['#7cbbe6', '#a0d0ec', '#c4e2ee', '#d8e8d8']);
+    for (let x = 0; x < t.w; x++) {
+      const y = 6 + Math.abs(x - 9) * 0.9,
+        z = 8 + Math.abs(x - 21) * 0.8,
+        top = Math.min(y, z);
+      t.rect(x, top, 1, t.h - top, '#7d86a8');
+      t.rect(x, top, 1, Math.max(1, 5 - Math.abs((y < z ? x - 9 : x - 21) * 0.6)), '#ffffff');
+      t.rect(x, 17 + Math.sin(x / 5), 1, 6, '#96a04a');
+    }
+  });
+  /* a portrait, upside down, and the mirror with its face to the wall. Nobody has told him */
+  frame(p, 41, 14, 10, 13, '#c89a4c', t => {
+    t.rect(0, 0, t.w, t.h, '#8fb8b0');
+    t.rect(1, 0, 4, 3, '#d8743c');
+    t.rect(2, 3, 2, 3, '#d8743c');
+    t.rect(1, 5, 4, 3, '#b8522c');
+    t.rect(1, 5, 3, 1, '#fff0dc');
+    t.put(1, 8, '#d8743c');
+    t.put(4, 8, '#d8743c');
+  });
+  p.line(
+    [
+      [87, 16],
+      [92, 11],
+      [97, 16],
+    ],
+    '#6a5040',
+  );
+  p.part(
+    t => (
+      t.ell(92, 22, 6, 7, '#a87a50'),
+      t.ell(92, 22, 4.4, 5.4, '#8a6040'),
+      t.rect(88, 22, 9, 1, '#a87a50'),
+      t.rect(92, 17, 1, 11, '#a87a50')
+    ),
+  );
+  /* a bed of straw with a blanket */
+  under(p, 42, 84, 38);
+  p.part(t => {
+    for (let y = 72; y < 84; y++)
+      for (let x = 42; x < 79; x++) {
+        if (y < 74 + (hash(x * 3) > 0.5 ? 1 : 0) - (x < 48 ? 2 : 0)) continue;
+        const k = hash(Math.floor((x + y * 2) / 3) * 5 + y);
+        t.put(x, y, k > 0.7 ? '#f0d078' : k > 0.3 ? '#dcb458' : '#b88a3c');
+      }
+  });
+  p.part(t => {
+    for (let y = 71; y < 83; y++)
+      for (let x = 55; x < 74; x++)
+        t.put(x, y, x < 57 ? '#e8785a' : x % 5 === 0 ? '#e8b84a' : y > 80 ? '#983a30' : y % 4 === 3 ? '#4a7a8c' : '#c04e3c');
+    for (let x = 55; x < 74; x += 2) t.put(x, 83, '#f0dcb8');
+  });
+  p.part(t => (t.ell(48, 71, 6, 3.4, '#f6ead2'), t.ell(47, 70, 4, 1.6, '#ffffff')));
+  /* the shelf with everything that is no use against a fringe */
+  board(p, 84, 37, 46, '#8f5f3c');
+  p.part(t => {
+    t.rect(87, 30, 7, 7, '#8fc0c8');
+    t.rect(87, 30, 1, 7, '#d8f0f0');
+  });
+  for (const [x, c, h] of [
+    [88, '#e0584a', 6],
+    [90, '#f0c050', 8],
+    [92, '#4a9a6a', 5],
+  ])
+    p.rect(x, 30 - h, 1, h, c);
+  p.part(t => {
+    /* a hair dryer */
+    t.rect(99, 28, 9, 5, '#d86a9a');
+    t.rect(99, 28, 9, 1, '#ffa8c8');
+    t.rect(97, 29, 2, 3, '#5a4a58');
+    t.rect(104, 33, 3, 4, '#a84a78');
+  });
+  p.part(t => {
+    /* and glasses, on a stand */
+    t.rect(118, 33, 2, 4, '#a87148');
+    t.rect(116, 36, 6, 1, '#a87148');
+  });
+  p.part(t => (t.ell(115, 31, 3, 2.6, '#c8ecf4'), t.ell(122, 31, 3, 2.6, '#c8ecf4'), t.rect(117, 30, 3, 1, '#3a3440')));
+  p.put(114, 30, '#ffffff');
+  p.put(121, 30, '#ffffff');
+  /* the computer: it answers from down there, not from far away */
+  under(p, 81, 84, 32);
+  p.wood(83, 65, 3, 19, '#8a5c38');
+  p.wood(107, 65, 3, 19, '#8a5c38');
+  p.wood(80, 62, 32, 4, '#b8804e');
+  p.block(94, 59, 6, 3, '#4a4650');
+  p.block(86, 43, 22, 16, '#5a5560');
+  p.rect(88, 45, 18, 12, '#2a1820');
+  for (const [y, w, c] of [
+    [47, 11, '#ffb070'],
+    [49, 7, '#e07a4a'],
+    [51, 13, '#ffb070'],
+    [53, 9, '#e07a4a'],
+  ])
+    p.rect(90, y, w, 1, c);
+  p.glow(97, 51, 24, 20, '#ff9a5a', 0.3);
+  under(p, 112, 84, 20);
+  p.block(113, 53, 17, 31, '#3c3a48');
+  p.rect(115, 56, 13, 21, '#1a1a26');
+  for (const [x, y] of FANS) {
+    p.ell(x, y, 4, 4, '#4a5a70');
+    p.ell(x, y, 3, 3, '#22283a');
+    p.put(x, y, '#c8f4ff');
+  }
+  p.rect(115, 79, 8, 1, '#1a1a26');
+  p.glow(121, 67, 20, 24, '#5ac8ff', 0.4);
+  /* socks dry on it */
+  for (const [x, c] of [
+    [114, '#e8c04a'],
+    [119, '#5a9ab0'],
+    [124, '#d8604a'],
+  ])
+    p.part(t => {
+      t.rect(x, 51, 3, 6, c);
+      t.rect(x, 56, 4, 2, c);
+      t.rect(x, 52, 3, 1, '#f8ecd4');
+    });
+  rug(p, 68, 54, '#a83e34', '#f0c868');
+  dim(p, 0.36);
+}
+
+/* ---- Noodle: a den under the dunes, where everything is a bed. Also the desk ---- */
+/* the boxes on the wall and what joins them: [x, y, w, h, colour of the top], [from, to] */
+const cushion = (p, x, y, w, h, c) =>
+  p.part(t => {
+    const [a, b, d] = tones(c);
+    t.ell(x, y - h / 2, w / 2, h / 2, b);
+    t.rect(x - w * 0.34, y - h * 0.62, w * 0.68, h * 0.4, b);
+    t.rect(x - w * 0.3, y - h + 1, w * 0.5, 1, d);
+    t.rect(x - w * 0.26, y - 1, w * 0.6, 1, a);
+    t.put(x, y - h / 2, a);
+    for (const m of [-1, 1]) t.rect(x + m * (w / 2) - (m > 0 ? 0 : 1), y - h / 2 - 1, 1, 2, '#ffd86a');
+  });
+export const NOODLES = [
+  ['#ff8fb0', [[57, 19], [61, 19], [63, 27], [67, 27]]], // prettier-ignore
+  ['#ffd45e', [[57, 34], [61, 34], [63, 30], [67, 30]]], // prettier-ignore
+  ['#6cc4f4', [[82, 28], [86, 28], [87, 21], [91, 21]]], // prettier-ignore
+];
+function noodle(p) {
+  shell(p, 'noodle', {
+    tile: 20,
+    wall: [
+      '#c98f74',
+      (q, k) => {
+        /* sand that has been pressed for a long time: it lies in bands */
+        for (let r = 0; r < 4; r++)
+          for (let x = 0; x < W; x++) {
+            const y = r * 20 + 9 + Math.round(Math.sin(x / 17 + r * 2) * 2 + Math.sin(x / 7) * 0.8);
+            q.rect(x, y, 1, 3, '#d8a184');
+            q.put(x, y + 3, '#a9715f');
+          }
+        for (let i = 0; i < W * 0.7; i++)
+          q.rect(hash(i * 3 + 2) * W, hash(i * 7 + 4) * WALL, 1 + hash(i) * 3, 1, i % 3 ? '#b87f69' : '#e4b496');
+        if (k) return;
+        q.rect(0, 64, W, 16, '#a56c60');
+        for (let x = 0; x < W; x++) q.rect(x, 62 + Math.round(Math.sin(x / 11) * 1.5), 1, 3, '#b67a68');
+      },
+    ],
+    skirt: '#8c564e',
+    floor: '#b57a62',
+  });
+  beam(p, '#7a4a48');
+  /* small lights on a cord. It was the shortest way to the socket */
+  for (let x = -30; x < 164; x++) p.put(x, 11 + Math.round(Math.abs(Math.sin((x + 30) / 14)) * 5), '#4a2c3c');
+  for (let i = 0; i < 14; i++) {
+    const x = -23 + i * 14,
+      y = 12 + Math.round(Math.abs(Math.sin((x + 30) / 14)) * 5);
+    p.rect(x - 1, y, 2, 3, ['#ffd86a', '#ff9ab8', '#8fd8ff', '#b8f0a0'][i % 4]);
+    p.glow(x, y + 2, 9, 9, '#ffd890', 0.4);
+  }
+  night(p, 25, 31);
+  /* a plan on the wall: boxes, and noodles between them. It works. He doesn't know why either */
+  p.wood(42, 9, 74, 38, '#8a5a40');
+  p.rect(44, 11, 70, 34, '#343045');
+  for (let y = 13; y < 45; y += 4) for (let x = 46; x < 114; x += 4) p.put(x, y, '#454059');
+  for (const [x, y, w, h, c] of [
+    [46, 14, 11, 9, '#b85a8a'],
+    [46, 29, 11, 9, '#c8963c'],
+    [68, 23, 14, 12, '#5a6ac0'],
+    [92, 15, 18, 19, '#4a9a78'],
+  ]) {
+    p.part(t => (t.rect(x, y, w, h, '#5c5872'), t.rect(x, y, w, 3, c)), '#1c1828');
+    if (w < 18) for (let j = y + 5; j < y + h - 1; j += 2) p.rect(x + 2, j, w - 5, 1, '#827e9c');
+  }
+  /* what comes out of it is a picture of him, asleep */
+  p.rect(94, 20, 14, 12, '#2a3a6a');
+  p.art(
+    95,
+    23,
+    ['..f....f....', '.fpf..fpf...', '.ffffffff...', '.ffffffffff.', '.fkkffkkffff', '.wwwwwwfffff', '..wwwwffffff'],
+    {
+      f: '#f0bf7c',
+      p: '#f0a090',
+      k: INK,
+      w: '#fff4e0',
+    },
+  );
+  for (const [c, l] of NOODLES) {
+    p.line(
+      l.map(([x, y]) => [x, y + 1]),
+      '#1c1828',
+    );
+    p.line(l, c);
+    for (const [x, y] of [l[0], l[3]]) p.rect(x - 1, y - 1, 2, 2, c);
+  }
+  p.block(66, 38, 18, 5, '#e0705a');
+  p.rect(70, 40, 10, 1, '#fff0d8');
+  /* the bed: everything soft there is, in a heap, and a duvet over it */
+  under(p, 28, 86, 78);
+  for (const [x, y, w, h, c] of [
+    [41, 76, 24, 14, '#2f8f98'],
+    [62, 71, 26, 15, '#e0705a'],
+    [84, 74, 26, 15, '#6f9a5c'],
+    [52, 81, 24, 13, '#e8b84a'],
+    [94, 82, 22, 13, '#c86a94'],
+    [36, 86, 20, 11, '#8a6ad0'],
+  ])
+    cushion(p, x, y, w, h, c);
+  p.part(t => {
+    const cols = ['#8264cf', '#64b5f6', '#8264cf', '#ff7a7a', '#ffd24a'];
+    for (let x = 44; x < 99; x++) {
+      const u = (x - 44) / 55,
+        top = 77 - Math.sin(u * Math.PI) * 6 + Math.sin(x / 5) * 0.8;
+      for (let y = Math.round(top); y < 87 + Math.round(Math.sin(x / 4) * 0.8); y++) {
+        const i = Math.floor((x - 44) / 11),
+          j = Math.max(0, Math.floor((y - top) / 7)),
+          c = cols[(i * 2 + j * 3) % 5];
+        t.put(
+          x,
+          y,
+          (x - 44) % 11 === 0 || Math.floor(y - top) % 7 === 6
+            ? mix(c, '#2a1c58', 0.4)
+            : y < top + 1
+              ? mix(c, '#ffffff', 0.45)
+              : c,
+        );
+      }
+    }
+  });
+  /* the computer keeps his feet warm, so it is allowed to stay */
+  under(p, 108, 84, 26);
+  p.block(110, 66, 22, 18, '#8a5a40');
+  p.rect(112, 74, 18, 1, '#5c3a34');
+  p.block(111, 47, 20, 16, '#e4d8c8');
+  p.rect(113, 49, 16, 11, '#1c1830');
+  p.block(118, 63, 6, 3, '#c4b4a4');
+  p.glow(121, 55, 26, 22, '#a8c8ff', 0.35);
+  /* a bowl of noodles on top of it all */
+  p.part(t => (t.rect(114, 41, 14, 2, '#e0483c'), t.rect(115, 43, 12, 2, '#e0483c'), t.rect(117, 45, 8, 1, '#a82c34')));
+  p.rect(115, 42, 12, 1, '#fff0d8');
+  p.part(t => (t.rect(115, 39, 12, 2, '#ffdf9a'), t.line([[125, 39], [130, 33]], '#a8703c'))); // prettier-ignore
+  for (let x = 116; x < 126; x += 2) p.put(x, 39, '#e8b45e');
+  /* the number that is up now. His is 407 */
+  p.block(3, 52, 18, 11, '#3c3a48');
+  p.rect(5, 54, 14, 7, '#1c1018');
+  p.art(8, 55, ['.r.rrr', 'rr...r', '.r.rrr', '.r.r..', 'rrrrrr'], { r: '#ff5a4a' });
+  p.glow(12, 58, 16, 12, '#ff6a5a', 0.3);
+  p.wood(-1, 63, 26, 3, '#8a5a40');
+  rug(p, 68, 62, '#4a4690', '#ffd890');
+  dim(p, 0.4);
+}
+
 /* ---- what stands to the left and right of it all ---- */
+/* ---- Lump: a palace, as far as Lump is concerned ---- */
+function lump(p) {
+  shell(p, 'lump', {
+    tile: 24,
+    wall: [
+      '#7a2f42',
+      q => {
+        for (let x = 0; x < W; x += 16) {
+          q.rect(x, 0, 8, 90, '#823548');
+          q.rect(x, 0, 1, 90, '#6a2638');
+        }
+        /* small gold fish, wherever you look */
+        for (let r = 0; r < 4; r++)
+          for (let i = 0; i < W / 16; i++)
+            q.art(i * 16 + 2, 4 + r * 24 + (i % 2) * 12, ['.gg.g', 'gggg.', '.gg.g'], { g: '#b98a4a' });
+      },
+    ],
+    skirt: '#5a2a30',
+    floor: '#8a5a44',
+  });
+  beam(p, '#5a2f2c');
+  rug(p, 67, 74, '#3f5f86', '#e8c05a');
+  /* the owner of all this */
+  frame(p, 47, 13, 40, 34, '#d8a540', t => {
+    view(t, ['#46624e', '#3f5a48', '#385040']);
+    t.poly(
+      [
+        [0, 0],
+        [9, 0],
+        [4, 14],
+        [0, 20],
+      ],
+      '#a83248',
+    );
+    t.rect(5, 23, 26, 6, '#b8344c');
+    t.rect(5, 23, 26, 1, '#e8707c');
+    t.part(q => (q.ell(20, 18, 11, 6, '#ecc27e'), q.rect(14, 21, 14, 3, '#d9a55e')), '#3a2430');
+    catHead(t, 8, 12);
+    t.part(q => q.art(9, 8, ['y.y.y.y', 'yyryryy', 'yyyyyyy'], { y: '#ffd45e', r: '#e2495b' }), '#3a2430');
+  });
+  p.rect(60, 48, 14, 3, INK);
+  p.rect(61, 49, 12, 1, '#e8c05a');
+  /* the scratching post. As good as new, it has never been used */
+  under(p, 4, 84, 30);
+  p.wood(4, 78, 30, 5, '#8a5a3a');
+  p.block(13, 34, 10, 44, '#d8b888');
+  for (let y = 36; y < 78; y += 2) p.rect(14, y, 8, 1, '#b8945f');
+  p.part(t => (t.rect(5, 29, 27, 5, '#6a8fb0'), t.rect(5, 29, 27, 1, '#a8c8dc')));
+  p.line(
+    [
+      [30, 34],
+      [31, 42],
+    ],
+    '#f0e8d8',
+  );
+  p.part(t => (t.rect(28, 42, 7, 5, '#fff6dc'), t.rect(29, 44, 4, 1, '#d6453d')));
+  /* a goldfish on a small table: company */
+  under(p, 36, 84, 18);
+  p.wood(43, 70, 4, 13, '#7a4a32');
+  p.wood(37, 67, 17, 3, '#9a6242');
+  p.part(t => {
+    t.ell(45, 59, 7.5, 7, '#8fd0e6');
+    t.rect(40, 51, 11, 2, '#d8f2fa');
+  });
+  p.rect(39, 56, 13, 1, '#d8f2fa');
+  p.rect(41, 64, 9, 2, '#e0c08a');
+  p.put(40, 60, '#ffffff');
+  /* where the staff lives */
+  p.part(t => {
+    t.ell(66, 75, 5, 5, '#ffcf74');
+    t.rect(61, 76, 11, 4, '#ffcf74');
+  });
+  p.rect(61, 80, 11, 1, '#5a2a30');
+  p.part(t => t.rect(73, 72, 4, 8, '#8a5a3a'));
+  p.put(74, 76, '#ffe27a');
+  p.glow(66, 79, 18, 14, '#ffb85a', 0.5);
+  /* the armchair. This one has been used */
+  under(p, 88, 84, 40);
+  p.part(t => {
+    const [a, b, c] = tones('#c89a3e');
+    t.rect(94, 48, 28, 32, b);
+    t.ell(108, 49, 14, 6, b);
+    t.rect(95, 47, 3, 22, c);
+    t.rect(119, 49, 3, 26, a);
+    for (const [x, y] of [
+      [102, 52],
+      [108, 55],
+      [114, 52],
+    ])
+      t.put(x, y, a);
+  });
+  p.part(
+    t => (
+      t.rect(88, 64, 8, 18, '#d8ac50'),
+      t.rect(88, 64, 8, 2, '#f4d080'),
+      t.rect(120, 64, 8, 18, '#a87c30'),
+      t.rect(120, 64, 8, 2, '#d8ac50')
+    ),
+  );
+  p.part(t => (t.rect(96, 69, 24, 6, '#e0b458'), t.rect(96, 69, 24, 1, '#fbe0a0'), t.rect(96, 75, 24, 6, '#94702c')));
+  /* claws, and what comes out of it */
+  for (const x of [89, 91, 93]) p.rect(x, 67, 1, 11 - (x % 4), '#fff3dc');
+  p.part(t => (t.ell(90, 82, 3, 2, '#fff3dc'), t.ell(86, 83, 2, 1.4, '#ffffff')), '#8f7a50');
+  lamp(p, 108, 5, '#8a3a4c', '#ffd08a');
+  dim(p, 0.4);
+}
+
 const EXTRA = {
+  lump(p) {
+    /* boxes: whatever came in them is somewhere else */
+    under(p, -28, 85, 28);
+    p.block(-26, 64, 24, 20, '#c89a68');
+    p.rect(-16, 65, 4, 18, '#e8c898');
+    p.block(-22, 50, 17, 13, '#d8aa78');
+    p.rect(-15, 51, 3, 11, '#f0d4a8');
+    p.part(t => (t.rect(-27, 48, 6, 2, '#b88858'), t.rect(-6, 48, 6, 2, '#e0b888')));
+    /* the bell for the staff */
+    p.rect(142, T + 5, 2, 50 - T, '#e8c05a');
+    for (let y = T + 6; y < 54; y += 4) p.rect(142, y, 2, 1, '#a87c30');
+    p.part(t => (t.ell(142.5, 57, 3, 3, '#b8344c'), t.rect(140, 59, 6, 6, '#d8606a')));
+    under(p, 146, 85, 18);
+    p.part(t => {
+      const [a, b, d] = tones('#4f7a98');
+      for (let j = 0; j < 26; j++) {
+        const half = 3 + 5 * Math.sin((j / 26) * 3) + (j < 3 ? 1 : 0);
+        t.rect(155 - half, 58 + j, half * 2, 1, b);
+        t.rect(155 - half, 58 + j, 2, 1, d);
+        t.rect(155 + half - 2, 58 + j, 2, 1, a);
+      }
+    });
+    p.line(
+      [
+        [153, 62],
+        [156, 68],
+        [154, 73],
+        [158, 80],
+      ],
+      '#e8c05a',
+    );
+  },
   cobble(p) {
     /* a cauldron */
     under(p, -27, 88, 26);
@@ -1212,6 +1816,83 @@ const EXTRA = {
     p.rect(149, 65, 1, 2, '#ffe27a');
     p.glow(149, 60, 20, 20, '#b8c8ff', 0.4);
   },
+  mop(p) {
+    /* a spinning wheel */
+    under(p, -28, 85, 27);
+    p.part(t => {
+      for (let i = 0; i < 90; i++)
+        for (const r of [10, 9])
+          t.put(-17 + Math.cos((i / 90) * 6.283) * r, 61 + Math.sin((i / 90) * 6.283) * r, r > 9 ? '#c8905a' : '#8f5f3c');
+      for (let k = 0; k < 4; k++)
+        t.line(
+          [
+            [-17 + Math.cos((k * Math.PI) / 4) * 8, 61 + Math.sin((k * Math.PI) / 4) * 8],
+            [-17 - Math.cos((k * Math.PI) / 4) * 8, 61 - Math.sin((k * Math.PI) / 4) * 8],
+          ],
+          '#a87148',
+        );
+      t.ell(-17, 61, 1.6, 1.6, '#e0b070');
+    });
+    p.wood(-27, 73, 25, 3, '#8f5f3c');
+    p.wood(-25, 76, 3, 9, '#8f5f3c');
+    p.wood(-7, 76, 3, 9, '#8f5f3c');
+    p.wood(-5, 56, 2, 17, '#8f5f3c');
+    p.part(t => (t.ell(-4, 54, 3.4, 4.4, '#f0b078'), t.ell(-5, 52, 1.8, 2, '#ffd4a4')));
+    /* wool in a basket */
+    under(p, 136, 86, 26);
+    p.part(t => {
+      for (const [x, y, c] of [
+        [142, 69, '#d8743c'],
+        [150, 66, '#4a8a9c'],
+        [156, 70, '#e8c04a'],
+        [148, 72, '#c04e3c'],
+      ]) {
+        const [a, b, d] = tones(c);
+        t.ell(x, y, 5, 5, b);
+        for (let i = -3; i < 4; i += 2)
+          t.line(
+            [
+              [x + i - 1, y - 3],
+              [x + i + 1, y + 3],
+            ],
+            i < 0 ? d : a,
+          );
+      }
+    });
+    p.part(t => {
+      const [a, b, d] = tones('#c89a5a');
+      for (let j = 0; j < 13; j++)
+        for (let i = -12 + Math.floor(j / 5); i < 12 - Math.floor(j / 5); i++)
+          t.put(149 + i, 73 + j, j < 2 ? d : (Math.floor(i / 3) + Math.floor(j / 2)) % 2 ? b : a);
+    });
+  },
+  noodle(p) {
+    /* a harp, bigger than he is */
+    under(p, -27, 86, 25);
+    p.part(t => {
+      const [a, b, d] = tones('#d8a03c');
+      for (let j = 0; j < 46; j++) t.rect(-25, 39 + j, 3, 1, j % 9 === 4 ? d : b);
+      for (let i = 0; i < 20; i++) t.rect(-24 + i, 38 + Math.round(Math.sin(i / 4.2) * 3.4), 1, 4, i % 3 ? b : a);
+      for (let j = 0; j < 40; j++) t.rect(-5 - j * 0.42, 42 + j, 4, 1, j % 2 ? b : a);
+      t.rect(-27, 83, 15, 3, a);
+      t.ell(-24, 37, 3, 3, d);
+    });
+    for (let i = 0; i < 7; i++) p.rect(-20 + i * 2, 43 + Math.round(Math.sin((i * 2 + 4) / 4.2) * 3.4), 1, 34 - i * 5, '#fff4d8');
+    /* a cupboard for wires. They are sorted, by colour */
+    under(p, 138, 86, 24);
+    p.wood(139, 34, 22, 52, '#8a5a40');
+    for (let r = 0; r < 4; r++) {
+      const y = 37 + r * 12;
+      p.rect(141, y, 18, 9, '#4a2c34');
+      p.rect(141, y + 9, 18, 1, '#b8805a');
+      for (let i = 0; i < 2; i++) {
+        const c = ['#ff8fb0', '#6cc4f4', '#ffd45e', '#8fd08a', '#b89aff', '#ff9a5a', '#6cc4f4', '#ff8fb0'][r * 2 + i],
+          x = 145.5 + i * 9;
+        p.part(t => (t.ell(x, y + 5, 3.6, 3.4, c), t.ell(x, y + 5, 1.4, 1.4, '#4a2c34')));
+        p.rect(x - 2, y + 2, 3, 1, mix(c, '#ffffff', 0.5));
+      }
+    }
+  },
   nook(p) {
     /* coats, and an umbrella */
     under(p, -21, 85, 14);
@@ -1237,8 +1918,62 @@ const EXTRA = {
       (x, y, w) => books(p, x + 1, y, w - 1, 71),
     ]);
   },
+  dunk(p) {
+    /* his bath, on lion's feet, and somebody small in it */
+    under(p, -26, 86, 28);
+    p.part(t => {
+      t.rect(-9, 57, 2, 12, '#d8a83c');
+      t.rect(-13, 56, 6, 2, '#f0cc70');
+      t.rect(-10, 54, 4, 1, '#d8a83c');
+    });
+    p.part(t => t.art(-22, 63, ['.yy....', 'oyky...', '.yyy..y', '.yyyyyy', '..yyyyy'], { y: '#ffd45e', k: INK, o: '#f0862c' }));
+    p.part(t => {
+      const [a, b, d] = tones('#e8eef0');
+      t.rect(-27, 68, 30, 2, '#ffffff');
+      for (let j = 0; j < 12; j++) {
+        const in_ = (j / 11) ** 2 * 5;
+        t.rect(-26 + in_, 70 + j, 28 - in_ * 2, 1, b);
+        t.rect(-26 + in_, 70 + j, 4, 1, d);
+        t.rect(-2 - in_, 70 + j, 4, 1, mix(a, b, 0.4));
+      }
+      for (const x of [-21, -7]) t.rect(x, 82, 4, 4, '#d8a83c');
+    });
+    p.rect(-26, 68, 28, 1, '#8fd0ea');
+    /* a violin, and what he plays from */
+    under(p, 137, 86, 24);
+    p.part(t => {
+      t.rect(153, 58, 1, 24, '#4a4e5c');
+      for (let j = 0; j < 5; j++)
+        (t.rect(152 - j * 1.4, 81 + j, 2, 1, '#4a4e5c'), t.rect(153 + j * 1.4, 81 + j, 2, 1, '#4a4e5c'));
+      t.rect(146, 46, 15, 12, '#6a7080');
+    });
+    p.rect(147, 45, 13, 11, '#fff8e8');
+    p.rect(153, 45, 1, 11, '#c8b898');
+    for (const y of [47, 50, 53]) {
+      p.rect(148, y, 4, 1, '#8a94a4');
+      p.rect(155, y, 4, 1, '#8a94a4');
+    }
+    for (const [x, y] of [
+      [149, 48],
+      [151, 51],
+      [156, 48],
+      [158, 54],
+    ])
+      p.rect(x, y, 1, 2, INK);
+    p.part(t => {
+      t.rect(141, 57, 2, 12, '#4a2c1c');
+      t.rect(140, 55, 4, 3, '#7a4a2e');
+      t.ell(141.5, 71, 4, 3.6, '#c8703a');
+      t.rect(139, 73, 6, 3, '#a8562a');
+      t.ell(141.5, 79, 5, 4.6, '#c8703a');
+      t.rect(138, 70, 2, 3, '#e89a5c');
+      t.rect(137, 78, 2, 3, '#e89a5c');
+      t.rect(141, 58, 1, 21, '#fff0cf');
+      t.rect(140, 79, 4, 2, '#4a2c1c');
+    });
+  },
 };
-const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook };
+const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump, noodle };
 export const rooms = Object.fromEntries(
   Object.entries(ROOMS).map(([id, draw]) => [
     id,

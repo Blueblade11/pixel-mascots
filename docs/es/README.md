@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Las ocho mascotas en fila. Rollo baja por un cable a por una galleta, Brick corta el cable, a Gus le echan la culpa y se come la galleta. Una roca pasa rodando por encima de casi todos, y al final hay una foto de grupo."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Las doce mascotas en fila. Rollo baja por un cable a por una galleta, Brick corta el cable, a Gus le echan la culpa y se come la galleta. Una roca pasa rodando por encima de casi todos, y al final hay una foto de grupo."></a>
 
 # Mascotas de píxeles
 
@@ -12,11 +12,13 @@ Pequeñas mascotas vivas, dibujadas con código. Sin imágenes, sin bibliotecas.
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Mira a **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)** y **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** en vivo, o a **[todos a la vez](https://dumiflex.github.io/pixel-mascots/together.html)**: haz clic, lánzalos, envía un mensaje, haz clic en lo que te traen, o déjalos en paz y mira.
+Mira a **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)**, **[Mop](https://mascots.dumiflex.dev/mop.html)**, **[Lump](https://mascots.dumiflex.dev/lump.html)** y **[Noodle](https://mascots.dumiflex.dev/noodle.html)** en vivo, o a **[todos a la vez](https://mascots.dumiflex.dev/together.html)**: haz clic, lánzalos, envía un mensaje, haz clic en lo que te traen, o déjalos en paz y mira.
 
 ## Dónde viven
 
@@ -27,7 +29,9 @@ Mira a **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Roll
 | <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | Una de ellas, vestida por ti, flota sobre tus ventanas y reacciona a tus chats                          | Listo, se hace en la web          | [Guía](guides/chatgpt.md)          |
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | Sobre el cuadro de mensaje, en la app de escritorio y en el terminal                                    | Listo, en npm                     | [Guía](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Sobre el cuadro de mensaje, en cualquier terminal. Siguen tus chats                                     | Listo, en npm                     | [Guía](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Sobre tus nodos y en los bordes del lienzo. Van al nodo que está trabajando                             | Lista, en el Manager              | [Guía](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Por la barra de tareas y los bordes de tus ventanas, con cualquier programa                             | Versión de prueba, para descargar | [Guía](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Por el Dock y a su lado, y los bordes de tus ventanas                                                   | Versión de prueba, para descargar | [Guía](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | Por la parte de abajo de la pantalla y, donde el escritorio lo permite, los bordes de tus ventanas      | Versión de prueba, para descargar | [Guía](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby sobre el cuadro de mensaje de DeepSeek Harness: cae encima cuando se envía una pregunta, lanza un chorro mientras se escribe la respuesta y canta cuando está lista"></p>
@@ -98,11 +102,43 @@ Nuestra versión de OpenCode: una casita con dos piernas, y hay alguien en casa.
 
 Hay 139 animaciones, cada una también como GIF en [`mascots/nook/gifs/`](../../mascots/nook/gifs).
 
+## Dunk
+
+Un ánade real con modales, y primo de Gus. Lo que Gus se lleva, Dunk lo devuelve, con una reverencia.
+
+<p><img src="../../mascots/dunk/gifs/fiddle.gif" width="190" alt="Toca el violín"> <img src="../../mascots/dunk/gifs/tea.gif" width="190" alt="El té de las cuatro"> <img src="../../mascots/dunk/gifs/jekyll.gif" width="240" alt="El otro Dunk"></p>
+
+Hay 152 animaciones, cada una también como GIF en [`mascots/dunk/gifs/`](../../mascots/dunk/gifs).
+
+## Mop
+
+Una llama para quienes ejecutan sus modelos en casa. La lana le tapa los ojos, así que nunca ha visto nada de esto. Está convencido de que sí.
+
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="Toca la flauta de Pan"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="Saluda a alguien que conoce"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="Bajo su flequillo hay una alfombra voladora"></p>
+
+Hay 148 animaciones, cada una también como GIF en [`mascots/mop/gifs/`](../../mascots/mop/gifs).
+
+## Lump
+
+Un gato que nunca ha dado un paso. Tres ratones llevan a Lump sobre un cojín, y Lump se lleva el mérito.
+
+<p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="Tres ratones llevan a Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="Se asusta de un pepino"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="Una pata para la suerte"></p>
+
+Hay 148 animaciones, cada una también como GIF en [`mascots/lump/gifs/`](../../mascots/lump/gifs).
+
+## Noodle
+
+Nuestra versión de ComfyUI: un fénec, y sobre todo orejas. Lo oye todo, no duerme durante nada y preferiría hacerlo tumbado. De vez en cuando se come un cable.
+
+<p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Se come un cable"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Toca el arpa"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Hace un castillo de arena"></p>
+
+Hay 166 animaciones, cada una también como GIF en [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+
 ## Las tuyas
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus rebota sobre Morel, una seta del archivo inicial"></p>
 
-Dibuja al menos dos animaciones, escribe lo que sabe hacer, y vivirá con las demás: **[haz la tuya](https://dumiflex.github.io/pixel-mascots/make.html)**. Sin programar. El punto de partida está en [`starter/`](../../starter), con [todos los campos](../../starter/FORMAT.md). También sirven los pets de Codex y las hojas de Aseprite.
+Dibuja al menos dos animaciones, escribe lo que sabe hacer, y vivirá con las demás: **[haz la tuya](https://mascots.dumiflex.dev/make.html)**. Sin programar. El punto de partida está en [`starter/`](../../starter), con [todos los campos](../../starter/FORMAT.md). También sirven los pets de Codex y las hojas de Aseprite. Enséñala a todos en **[el tablón](https://mascots.dumiflex.dev/board.html)**, o llévate una que haya hecho otra persona. También puedes [dibujar ropa](https://mascots.dumiflex.dev/dress.html) para las mascotas que ya están: un sombrero, algo para el cuello o colores nuevos, y cada una lo recibe en su talla.
 
 ## Emojis
 
@@ -110,7 +146,7 @@ Cada animación está como GIF en `gifs/`, y otra vez en `gifs/emoji/` para Disc
 
 También hay stickers, de 128 x 128 píxeles, 22 por mascota. Las páginas los tienen uno a uno o en un zip.
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty con su bastón, no deja pasar a nadie"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty como cabeza de piedra"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo asombrado"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo con los colores del arcoíris, riéndose"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno piensa"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno con un yuzu en la cabeza"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus con un cuchillo"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus grazna"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby llora"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby con una taza, rodeado de fuego"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick chasquea las pinzas"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick delante de un muro de ladrillos"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo llueve"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo con la pantalla colgada"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook con la persiana bajada"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook corriendo con su maleta"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty con su bastón, no deja pasar a nadie"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty como cabeza de piedra"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo asombrado"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo con los colores del arcoíris, riéndose"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno piensa"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno con un yuzu en la cabeza"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus con un cuchillo"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus grazna"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby llora"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby con una taza, rodeado de fuego"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick chasquea las pinzas"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick delante de un muro de ladrillos"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo llueve"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo con la pantalla colgada"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook con la persiana bajada"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook corriendo con su maleta"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk te desea un buen día"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk de diablillo"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop ha encontrado la pared"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop escupe"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="Lump en forma de pan"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="Lump con corona, llevado por tres ratones"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle con un cable en la boca"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle dormido bajo su edredón"></p>
 
 ## Usar una en una página
 
@@ -145,7 +181,9 @@ Solo necesitas [`mascots/cobble/art.js`](../../mascots/cobble/art.js).
 | [`claude/`](../../claude)     | El plugin para Claude, para la pestaña Code de la app de escritorio                                                                                               |
 | [`opencode/`](../../opencode) | El plugin para OpenCode, para la app de escritorio y el terminal                                                                                                  |
 | [`pi/`](../../pi)             | La extensión para Pi, para el terminal                                                                                                                            |
+| [`comfyui/`](../../comfyui)   | La extensión para ComfyUI, para el lienzo y el modo App                                                                                                           |
 | [`desktop/`](../../desktop)   | La app para el escritorio de Windows                                                                                                                              |
+| [`relay/`](../../relay)       | El pequeño servidor por el que las mascotas de los amigos se visitan                                                                                              |
 | [`docs/`](..)                 | [Guías](guides/README.md) para cada lugar donde viven, [la norma de nuestras mascotas](../MASCOTS.md) (en inglés), y cómo funcionan las versiones                 |
 | [`starter/`](../../starter)   | Una mascota hecha de imágenes para empezar la tuya, y todos los campos del formato                                                                                |
 | [`dist/`](../../dist)         | El reproductor y todas las mascotas en un solo archivo, creado con `npm run build`                                                                                |
@@ -172,7 +210,7 @@ Cómo trabajar en este repositorio, y cómo sale una versión nueva: [CONTRIBUTI
 
 ## Créditos
 
-Salty es una mascota hecha por fans y basada en la mascota de [Basalt](https://github.com/jesdga95/basalt). Sin relación con el proyecto Basalt. Moby es una mascota hecha por fans y basada en la ballena de DeepSeek. Sin relación con DeepSeek. Brick es una mascota hecha por fans y basada en Claude, y en Clawd, la mascota de Claude Code. Sin relación con Anthropic. Nimbo es una mascota hecha por fans y basada en ChatGPT, y en el compañero de la app Codex. Sin relación con OpenAI. Nook es una mascota hecha por fans y basada en el logotipo de OpenCode. Sin relación con el proyecto OpenCode.
+Salty es una mascota hecha por fans y basada en la mascota de [Basalt](https://github.com/jesdga95/basalt). Sin relación con el proyecto Basalt. Moby es una mascota hecha por fans y basada en la ballena de DeepSeek. Sin relación con DeepSeek. Brick es una mascota hecha por fans y basada en Claude, y en Clawd, la mascota de Claude Code. Sin relación con Anthropic. Nimbo es una mascota hecha por fans y basada en ChatGPT, y en el compañero de la app Codex. Sin relación con OpenAI. Nook es una mascota hecha por fans y basada en el logotipo de OpenCode. Sin relación con el proyecto OpenCode. Noodle es una mascota hecha por fans y basada en ComfyUI, y en el fénec al que tienen cariño quienes lo usan. Sin relación con Comfy Org.
 
 Algunos trucos de Gus se inspiran en Desktop Goose y Untitled Goose Game. Sin relación con ellos. Algunos trucos de Moby se inspiran en la ballena de Docker. Sin relación con ellos. Muchos easter eggs y disfraces son un guiño a películas, juegos y memes, todos con dibujos nuestros: mira los [créditos](../../CREDITS.md) (en inglés).
 

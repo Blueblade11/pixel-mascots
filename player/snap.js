@@ -2,7 +2,7 @@
    way of its own. The light stays at the camera: nothing flashes over the page. Whoever keeps pictures of the stage leaves out
    what has the class `pxm-snap`, and whoever holds the camera. */
 import { lerp } from './util.js';
-import { lend } from './hands.js';
+import { holds, lend } from './hands.js';
 import { release } from './mischief.js';
 import { flash, sketch, until } from './plays.js';
 import { middle } from './order.js';
@@ -51,6 +51,7 @@ const CAMERA = sketch(KEY, ...BODY, ...LEGS),
   ROW = sketch(CLAY, ...BRICK);
 const STONE = sketch(CLAY, '.kkk.', 'keeek', 'kdddk', 'kkkkk'),
   SPARK = sketch({ w: '#ffffff', y: '#ffe168' }, '..y..', '..w..', 'ywwwy', '..w..', '..y..');
+const PHONE = sketch({ k: '#17131c', g: '#4a4560', s: '#9fdcff', w: '#ffffff' }, '.kkkk.', 'kggwgk', 'kggggk', 'kggggk', 'kggggk', 'kggggk', '.kkkk.'); // prettier-ignore
 const turned = (pic, d) =>
   d > 0 ? pic : { ...pic, px: pic.px.map((_, i) => pic.px[Math.floor(i / pic.w) * pic.w + pic.w - 1 - (i % pic.w)]) };
 
@@ -61,9 +62,23 @@ const PLAYED = {
   nimbo: ['photo', 39], // he has one himself
 };
 /* how far behind the camera it stands, in drawn pixels in front of its feet. side: the only one it can turn to */
-const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34 },
+const GAPS = {
+    gus: 44,
+    moby: 48,
+    cobble: 46,
+    bruno: 46,
+    nook: 36,
+    nimbo: 0,
+    rollo: 50,
+    brick: 34,
+    dunk: 44,
+    mop: 44,
+    lump: 46,
+    noodle: 44,
+  },
   SIDES = { cobble: -1 },
-  OWN = 34; // how far off somebody with a camera of his own stays
+  OWN = 34, // how far off somebody with a camera of his own stays
+  HELD = [34, 15]; // where he holds it then: how far in front of him and how high
 
 const played = async (s, id, f, press) => {
   const p = s.pet,
@@ -105,6 +120,43 @@ const WAYS = {
     await s._(until(p, () => p.player.id === 'switch' && p.player.f >= 10, 6000));
     press();
     await s._(until(p, () => p.player.id !== 'switch' || p.player.f >= 23, 3000));
+  },
+  /* one asks before one presses a button */
+  async dunk(s, at, press) {
+    await s.play('bow');
+    await pressed(s, at, press);
+  },
+  /* he says hello to the camera. It looks like somebody he knows */
+  async mop(s, at, press) {
+    await s.play('greet');
+    await pressed(s, at, press);
+  },
+  /* he plugs himself in: a wire out of his tail, over to the button */
+  async noodle(s, at, press) {
+    const p = s.pet;
+    p.act('take', { rate: 1.2, item: lend(p.pack, 'nothing') });
+    await s.wait(420);
+    let out = 0;
+    const from = () => [p.x + p.dir * 15 * p.cell, p.y - 15 * p.cell];
+    for (const [colour, wide] of [
+      ['#17131f', 3],
+      ['#ff9cf9', 1],
+    ])
+      s.line(
+        colour,
+        wide * s.u,
+        () => {
+          if (out <= 0) return null;
+          const [x, y] = from();
+          return [x, y, lerp(x, at.x, out), lerp(y, at.y, out)];
+        },
+        p,
+      );
+    await s.carry(380, t => (out = t));
+    press();
+    await s.wait(260);
+    await s.carry(320, t => (out = 1 - t));
+    out = -1;
   },
   /* the last stone lands on the button */
   async brick(s, at, press) {
@@ -173,13 +225,15 @@ function room(scene, pets) {
 }
 /* where somebody would stand to take a picture of this scene: { x, d, at }, at the camera. Nothing when there is no room for it */
 export function spotFor(p, scene) {
-  const w = p.world,
-    u = w.unit,
-    ends = room(scene, w.pets),
+  const ends = room(scene, p.world.pets);
+  return Number.isFinite(ends[0]) ? beside(p, ends) : null;
+}
+/* the same beside whatever is between these two */
+export function beside(p, ends) {
+  const u = p.world.unit,
     [x0, x1] = p.range(),
-    gap = (GAPS[p.id] ?? 30) * u,
-    own = p.id === 'nimbo';
-  if (!Number.isFinite(ends[0])) return null;
+    gap = (GAPS[p.pack.id] ?? 30) * u,
+    own = p.pack.id === 'nimbo';
   return (
     [-1, 1]
       .map(side => {
@@ -187,14 +241,21 @@ export function spotFor(p, scene) {
           at = edge + side * (own ? OWN : 17) * u;
         return { x: at + side * gap, d: -side, at };
       })
-      .filter(q => q.x >= x0 && q.x <= x1 && (!SIDES[p.id] || SIDES[p.id] === q.d))
+      .filter(q => q.x >= x0 && q.x <= x1 && (!SIDES[p.pack.id] || SIDES[p.pack.id] === q.d))
       .sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0] || null
   );
 }
-/* s: the stage of whoever takes it. taken(): the moment the button is pressed */
-export async function snap(s, { x, d, at }, taken) {
+/* s: the stage of whoever takes it. taken(): the moment the button is pressed. ready(): is there anything to see yet. scene: what
+   it is a picture of, which may move to the other side of the camera: then he goes round and puts it up there */
+export async function snap(s, spot, taken, { scene, ready = () => true } = {}) {
+  for (let i = 0; spot && s.open; i++) {
+    if (await take(s, spot, taken, ready, i < 2 && scene)) return;
+    spot = spotFor(s.pet, scene);
+  }
+}
+async function take(s, { x, d, at }, taken, ready, scene) {
   const p = s.pet,
-    { id } = p,
+    { id } = p.pack,
     u = s.u,
     bricks = id === 'brick',
     own = id === 'nimbo';
@@ -230,28 +291,56 @@ export async function snap(s, { x, d, at }, taken) {
     if (done || !s.open) return;
     done = true;
     s.sound('camera');
-    if (!own) flash(s, at + d * 8 * u, top.y + 4 * u);
+    if (own) flash(s, p.x + d * HELD[0] * p.cell, p.y - HELD[1] * p.cell);
+    else flash(s, at + d * 8 * u, top.y + 4 * u);
     taken();
   };
+  const gone = async () => {
+    await s.wait(300);
+    await s.all(parts.reverse().map((e, i) => s.wait(i * 90).then(() => e.down(300))));
+  };
+  /* what it is about is behind the camera */
+  const past = () => {
+    const l = scene?.open ? scene.key?.who || [scene.pet, ...s.world.pets.filter(q => q.part === scene)] : [];
+    return l.length > 0 && (l.reduce((n, q) => n + q.x, 0) / l.length - at) * d < 0;
+  };
+  await s._(until(p, ready, 120000));
+  if (past()) {
+    await s._(until(p, () => !past(), 1500)); // they may only run to and fro
+    if (past()) return gone();
+  }
   const way = WAYS[id] || (PLAYED[id] ? (z, _, go) => played(z, ...PLAYED[id], go) : pressed);
   await s.wait(200);
   await way(s, top, press);
   press();
   p.loop(p.pick('quiet'));
-  await s.wait(300);
-  await s.all(parts.reverse().map((e, i) => s.wait(i * 90).then(() => e.down(300))));
+  await gone();
+  return true;
 }
-/* somebody holds a phone out in front, and the others come and stand beside it. gone(f): the pictures of it without the phone */
-export async function selfie(s, l, taken) {
-  const p = s.pet;
-  await s.gather(l, 0);
+/* somebody holds a phone out in front, and the others come and stand beside it. taken(): the moment it does. there: they stand there already.
+   Gus has a way of his own for it, everybody else holds it up like anything they show around */
+export async function selfie(s, l, taken, there = false) {
+  const p = s.pet,
+    own = p.pack.anims.selfie;
+  if (!there) await s.gather(l, 0);
   s.each(l, z => {
     z.dir = Math.sign(p.x - z.x) || 1;
     z.loop(z.pick('party'));
   });
   await s.wait(500);
+  if (!own) return holding(s, taken);
   const done = s.play('selfie');
   await s._(until(p, () => p.player.id === 'selfie' && p.player.f >= p.pack.intro('selfie') + 43, 9000));
   taken();
   await done;
+}
+async function holding(s, taken) {
+  const p = s.pet;
+  await s._(p.act('take', { rate: 1.6, item: p.pack.hands && lend(p.pack, 'phone for a selfie', PHONE) }));
+  await s.wait(500);
+  const [x, y] = holds(p);
+  s.sound('camera');
+  flash(s, x, y - 3 * p.cell);
+  taken();
+  await s.wait(700);
 }

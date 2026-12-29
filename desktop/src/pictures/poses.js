@@ -17,32 +17,49 @@ const short = l => l.map(v => Math.round(v * 1e5) / 1e5);
 export function posesOf(l, at, only) {
   const things = [],
     known = new Map(); // the same thing is in many of them
+  const same = new WeakMap(); // most of them are even the same pixels
   const thing = (p, w, h) => {
+    if (same.has(p.px)) return same.get(p.px);
     const [c] = make(w, h);
     print(c.getContext('2d'), [{ ...p, m: [1, 0, 0, 1, 0, 0], clip: null, fade: 1 }], 0, 0);
     const url = c.toDataURL();
-    if (!known.has(url)) known.set(url, things.push(url) - 1);
-    return known.get(url);
+    /* where a canvas is its own address it says itself what is on it (src/flat) */
+    const key = url.mark?.() ?? url;
+    if (!known.has(key)) known.set(key, things.push(url) - 1);
+    same.set(p.px, known.get(key)); // print() has drawn it now, if nobody had
+    return known.get(key);
   };
   const frames = l.map(m =>
-    (frame(m, only)?.parts || [])
+    (frame(m, only, at.who)?.parts || [])
       .filter(p => !p.pet || at.who.includes(p.pet))
       .map(p => {
         const [a, b, c, d, e, f] = p.m,
           where = {
             m: short([a, b, c, d, e - at.left, f - at.up]),
             ...(p.clip && { clip: short(p.clip) }),
+            ...(p.within && { within: short(p.within.map((v, i) => v - (i % 2 ? at.up : at.left))) }),
             ...((p.fade ?? 1) < 1 && { fade: Math.round(p.fade * 100) / 100 }),
           };
         if (p.pack && p.pet && plain(p.shown)) return { pet: p.pet, shown: p.shown, wears: p.wears, ...where };
         if (p.pack) return { thing: thing(p, p.pack.W, p.pack.H), ...where };
         if (p.px) return { thing: thing(p, p.w, p.h), ...where };
-        if (p.text) return { text: p.text, colour: p.colour, size: p.size, ...where };
+        if (p.text) return { text: p.text, colour: p.colour, size: p.size, ...(p.mid && { mid: [p.wide, p.tall] }), ...where };
+        if (p.look) return { look: p.look, wide: p.wide, tall: p.tall, ...where };
         return { colour: p.colour, wide: p.wide, tall: p.tall, ...where };
       }),
   );
   return { things, frames };
 }
+/* one from before easter eggs had a scene looks as it did then */
+const before = ([id, f, o], pack) => (pack?.stages?.[id] && !o.solo ? [id, f, { ...o, solo: true, plain: true }] : [id, f, o]);
 /* and the parts of one of them again, as print() takes them. things: the pictures, loaded   packOf: a mascot by its id */
 export const partsOf = (parts, things, packOf) =>
-  parts.map(p => (p.pet ? { ...p, pack: packOf(p.pet) } : 'thing' in p ? { ...p, sheet: things[p.thing] } : p));
+  parts.map(p =>
+    p.pet
+      ? { ...p, shown: before(p.shown, packOf(p.pet)), pack: packOf(p.pet) }
+      : 'thing' in p
+        ? { ...p, sheet: things[p.thing] }
+        : p.mid
+          ? { ...p, wide: p.mid[0], tall: p.mid[1] }
+          : p,
+  );

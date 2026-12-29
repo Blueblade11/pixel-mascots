@@ -1,6 +1,6 @@
 /* The panel in the desktop app: a stage with the mascot on it, and under it care, outfits, finds, settings and about. It is the
    "Stage" look of the DSH plugin (plugin/src), out of what Claude lets a mod draw. */
-import { GROUND, bar, coinPicture, ink, landscape, line, plate, purse, title } from './land.js';
+import { GROUND, bar, bookKey, coinPicture, ink, landscape, line, plate, purse, title } from './land.js';
 
 const BLUE = '#6ea0ff',
   SOFT = '#8888881c',
@@ -387,30 +387,46 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
   /* they stand further down in a picture than on the landscape */
   const ground = Image ? 18 : GROUND;
   const alive = out && to.actor({ pet: p.id, wear, colour, cue: see.cue, cell: code, height: STAGE, ground });
+  /* the book of moments is made of whole pictures, so it needs what shows them */
+  const album = Image && menu.book,
+    shelf = () => {
+      const n = album.news,
+        word = [menu.words.book_open, n > 0 && `${n} new`].filter(Boolean).join(', ');
+      return Button({
+        key: 'book',
+        label: word,
+        plain: true,
+        onPress: () => to.book('open'),
+        children: [Box({ key: 'book-key', padding: 0, hover: { backgroundColor: OVER }, children: [image(bookKey(n), word)] })],
+      });
+    };
   /* in a narrow panel the middle is where the name ends */
   const tight = width < 360, // here it is too narrow for a name, a mascot and a purse side by side
     aside = tight ? 132 : width < 520 ? 76 : 0;
-  const onStage = () => [
-    over(
-      [
-        alive ||
-          Box({
-            width: '100%',
-            height: '100%',
-            alignItems: 'flex-end',
-            justifyContent: 'center',
-            paddingBottom: (ground - 6) / code.h,
-            children: [pic(`wear ${p.id} ${wear} ${colour}`, 180, 0, 120)],
-          }),
-      ],
-      { mono: true, left: aside / code.w, top: 0, width: (width - aside) / code.w, height: '100%' },
-    ),
-    over([image(label, `${p.name}, level ${p.level}`)], { left: 16 / cell.w, top: 12 / cell.h }),
-    over(
-      [image(coins, `${menu.coins} coins`)],
-      tight ? { left: 10 / cell.w, bottom: 2 / cell.h } : { right: 12 / cell.w, top: 12 / cell.h },
-    ),
-  ];
+  const onStage = () =>
+    [
+      over(
+        [
+          alive ||
+            Box({
+              width: '100%',
+              height: '100%',
+              alignItems: 'flex-end',
+              justifyContent: 'center',
+              paddingBottom: (ground - 6) / code.h,
+              children: [pic(`wear ${p.id} ${wear} ${colour}`, 180, 0, 120)],
+            }),
+        ],
+        { mono: true, left: aside / code.w, top: 0, width: (width - aside) / code.w, height: '100%' },
+      ),
+      over([image(label, `${p.name}, level ${p.level}`)], { left: 16 / cell.w, top: 12 / cell.h }),
+      over(
+        [image(coins, `${menu.coins} coins`)],
+        tight ? { left: 10 / cell.w, bottom: 2 / cell.h } : { right: 12 / cell.w, top: 12 / cell.h },
+      ),
+      /* the red number sticks out of it, so it begins a little further to the left and higher up */
+      album && over([shelf()], { right: 12 / cell.w, top: (tight ? 4 : 48) / cell.h }),
+    ].filter(Boolean);
   const stage = Box({
     height: STAGE / cell.h,
     width: width / cell.w,
@@ -574,6 +590,7 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
       ...p.acts.map(([id, name, play]) => [`act-${id}`, name, () => (to.ask('act', p.id, id), act(play))]),
       /* its words change, so it stands where it pushes nobody away */
       ['ball', menu.ball ? 'Put the ball away' : 'Play ball', () => (to.ask('ball', p.id), menu.ball || act('kick'))],
+      ...(album ? [['keep', menu.words.keepNow, () => to.book('keep')]] : []),
     ];
     const some = k => menu.scenes.filter(s => s[2] === k);
     const snacks = tab =>
@@ -700,10 +717,56 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
       more,
     ];
   };
+  /* The pinboard: a photo of everybody, and why whoever is chosen likes whom. Nothing can lie on a picture here, so the names
+     are buttons over it. The reasons stand beside it where there is room, so nothing has to be scrolled */
+  const friends = () => {
+    const { board } = menu,
+      who =
+        board.who.find(x => x.id === (see.friend?.[0] === p.id && see.friend[1])) ||
+        board.who.find(x => x.id === p.id) ||
+        board.who[0],
+      NOTE = 190,
+      beside = width >= board.size[0] + 12 + NOTE,
+      k = Math.max(1, Math.min(2, Math.floor(((width - (beside ? 12 + NOTE : 0)) / board.size[0]) * 2) / 2)),
+      [columns, rows] = [Math.round((board.size[0] * k) / cell.w), Math.round((board.size[1] * k) / cell.h)],
+      q = to.pic(board.name + who.id);
+    const picture = Box({
+        width: columns,
+        height: rows,
+        flexShrink: 0,
+        children: q?.[2] ? [Image({ source: { png: q[2] }, columns, rows, alt: board.title })] : [],
+      }),
+      notes = section(
+        [
+          say(who.name, { weight: 'semibold', size: 'heading' }),
+          ...(who.notes.length ? [] : [dim(who.alone)]),
+          ...who.notes.map(n =>
+            Box({
+              flexDirection: 'column',
+              paddingX: 'sm',
+              paddingY: 'sm',
+              borderStyle: 'round',
+              borderColor: n.ink,
+              children: [say(`${n.name}: ${n.word}`, { weight: 'semibold' }), ...n.why.map(x => dim(x))],
+            }),
+          ),
+        ],
+        { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+      );
+    return [
+      dim(board.help),
+      row(
+        board.who.map(x =>
+          press(`friend-${x.id}`, x.name, () => to.look({ friend: [p.id, x.id] }), x === who ? { variant: 'primary' } : {}),
+        ),
+      ),
+      ...(beside ? [row([picture, notes], { alignItems: 'flex-start', flexWrap: 'nowrap' })] : [picture, notes]),
+    ];
+  };
   const finds = () => {
     const found = p.secrets.filter(x => x.found).length,
       got = p.badges.filter(x => x.got).length,
-      kind = see.finds === 'badges' ? 'badges' : 'secrets',
+      kind = see.finds === 'badges' || (see.finds === 'board' && menu.board) ? see.finds : 'secrets',
       [have, all] = kind === 'secrets' ? [found, p.secrets.length] : [got, p.badges.length];
     const item = (left, name, more, right) =>
       Box({
@@ -740,16 +803,19 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
       backgroundColor: SOFT,
       children: [say('?', { weight: 'bold', size: 'heading', dimColor: true })],
     });
+    const tabs = words(
+      'finds',
+      [
+        ['secrets', `Secrets ${found}/${p.secrets.length}`],
+        ['badges', `Achievements ${got}/${p.badges.length}`],
+        ...(menu.board ? [['board', menu.board.title]] : []),
+      ],
+      kind,
+      k => to.look({ finds: k, page: 0 }),
+    );
+    if (kind === 'board') return [tabs, ...friends()];
     return [
-      words(
-        'finds',
-        [
-          ['secrets', `Secrets ${found}/${p.secrets.length}`],
-          ['badges', `Achievements ${got}/${p.badges.length}`],
-        ],
-        kind,
-        k => to.look({ finds: k, page: 0 }),
-      ),
+      tabs,
       row([progress(have / all, width - 84), dim(have < all ? `${all - have} to go` : 'All found')], { flexWrap: 'nowrap' }),
       dim(
         kind === 'secrets'
@@ -1012,9 +1078,11 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
         choice('tidy', w.tidy, '', minutes),
         choice('sleep', w.sleep, '', minutes),
         tick('hunger', w.hunger),
+        tick('wishes', w.wishes),
         tick('bubbles', w.bubbles),
         tick('eyes', w.eyes),
         tick('company', w.company),
+        ...(album ? [tick('photos', w.photos, w.photosHelp)] : []),
         choice('helpers', w.helpers),
       ],
       sound: () => [...(menu.audio ? [volume, choice('ears', w.ears, w.earsHelp)] : []), choice('quiet', w.quiet)],

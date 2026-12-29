@@ -1,15 +1,15 @@
 /* The page around any mascot from the player: which one is in <body data-mascot>. What is different
    about each of them (what he says, what is behind him) is in friends.js. */
 import { achievementsOf, createMascots, css, icon as badge, packs, paint, secretsOf } from '../dist/pixel-mascots.mjs';
-import { redraw as scene } from './scene.js?v=133';
-import { FRIENDS } from './friends.js?v=133';
-import { chatgpt } from './chatgpt.js?v=133';
-import { emojis } from './emojis.js?v=133';
-import { gallery } from './gallery.js?v=133';
-import { byKind, pieces } from './kinds.mjs?v=133';
-import { sameLevel, sounds } from './sounds.js?v=133';
-import { tabs } from './tabs.js?v=133';
-import { wardrobe } from './wardrobe.js?v=133';
+import { neighbours, place, redraw as scene } from './place.js?v=135';
+import { FRIENDS } from './friends.js?v=135';
+import { chatgpt } from './chatgpt.js?v=135';
+import { emojis } from './emojis.js?v=135';
+import { gallery } from './gallery.js?v=135';
+import { byKind, pieces } from './kinds.mjs?v=135';
+import { sameLevel, sounds } from './sounds.js?v=135';
+import { tabs } from './tabs.js?v=135';
+import { wardrobe } from './wardrobe.js?v=135';
 
 const $ = id => document.getElementById(id);
 const id = document.body.dataset.mascot;
@@ -26,8 +26,8 @@ document.head.append(make('style', { textContent: css }));
 const mascots = createMascots({
   packs: [pack], cast: packs, key: sameLevel(`pixel-mascots-page-${id}`),
   defaults: { pets: [id], places: about.branch ? ['box', 'ceiling'] : ['box'], size: 'medium', side: 'middle', wander: 'lots', surprises: 'sometimes', season: false, snacks: false, unlocked: true },
-  places: [{ id: 'box', elements: () => [$('box')] }, ...(about.branch ? [{ id: 'ceiling', hang: true, elements: () => [$('branch')] }] : [])],
-  t: (key, v = {}) => ({ found: `You found a secret: ${v.name}`, badge: `Achievement: ${v.name}`, ball: 'A ball. Throw it', thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`, needsYou: 'Say something?', open: v.name })[key] || '',
+  places: [{ id: 'box', elements: () => [$('floor')] }, ...(about.branch ? [{ id: 'ceiling', hang: true, elements: () => [$('branch')] }] : [])],
+  t: (key, v = {}) => ({ found: `You found a secret: ${v.name}`, badge: `Achievement: ${v.name}`, ball: 'A ball. Throw it', thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`, nestIn: `Click: ${v.name} gets in`, nestOut: `Click: ${v.name} gets out`, nestBack: `Click: ${v.name} takes it back`, nestPack: `Right-click: ${v.name} packs it away`, nestDrag: 'Drag: put it somewhere else', needsYou: 'Say something?', open: v.name })[key] || '',
 });
 mascots.edit(v => { const own = v.pets[id]; for (const f of pack.foods) own.snacks[f.id] = 99; });
 if (mascots.settings.size !== 'medium') mascots.set({ size: 'medium' });
@@ -98,7 +98,7 @@ function wayBack(from) {
 }
 new IntersectionObserver(l => { if (l.at(-1).isIntersecting) back?.remove(); }).observe($('rows'));
 emojis($('faces'), id);
-$('faces').append(make('a', { href: 'emojis.html', textContent: 'The emojis and GIFs of all eight' }));
+$('faces').append(make('a', { href: 'emojis.html', textContent: 'The emojis and GIFs of all twelve' }));
 /* The real thing, not just its picture: a part of a secret plays the secret it is from, a snack gets eaten, a move moves,
    what belongs on the branch goes there, and everything else plays where he is. */
 const lists = k => new RegExp(`["'\`]${k}["'\`]`), scenes = l => l.filter(x => typeof x.play === 'function');
@@ -133,8 +133,9 @@ function perform(k) {
 if (!still) { const tick = t => { requestAnimationFrame(tick); for (const c of seen) { const f = Math.floor((t / 1000) * pack.fps(c.k)) % pack.total(c.k); if (f !== c.f) put(c, (c.f = f)); } }; requestAnimationFrame(tick); }
 
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Press Ctrl+C'; } setTimeout(() => { $('copy').textContent = 'Copy'; }, 1800); };
-const page = { stage, mascots, me, scene, say, secret, paint: (c, pic) => paint(c, pic.w, pic.h, pic.px) };
+const page = { place, stage, mascots, me, scene, say, secret, paint: (c, pic) => paint(c, pic.w, pic.h, pic.px) };
 about.setup?.(page);
 say('it', about.hello);
 window.friend = { mascots, me };
 stage.classList.remove('waiting');
+neighbours(packs, paint);

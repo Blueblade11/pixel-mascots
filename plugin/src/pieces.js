@@ -2,7 +2,7 @@
 import { paint, sharp } from '../../player/animator.js';
 import { cut as cutout } from '../../player/backgrounds/index.js';
 import { coinIcon } from '../../player/coin.js';
-import { tidy } from '../../player/tidy.js';
+import { still } from '../../player/tidy.js';
 import { rarityOf, seasonOf } from '../../player/rules.js';
 import { markOf, shortened } from './badges.js';
 import { partsOf, sizeOf } from './tips.js';
@@ -30,7 +30,6 @@ export function createPieces({ React, h, t, useStore }) {
     const out = [];
     /* a tail or a tall hat that sticks out: the picture grows with it */
     if (whole) {
-      px = tidy(pack, px);
       let [x1, y1] = [x0 + w, y0 + hi];
       px.forEach((on, i) => {
         if (!on) return;
@@ -49,7 +48,8 @@ export function createPieces({ React, h, t, useStore }) {
     const data = React.useMemo(() => {
       const id = anim || (hangs ? pack.hang.states.idle[0] : pack.states.idle[0]),
         f = anim ? Math.floor(pack.total(id) * 0.55) : 0;
-      return cut(pack, pack.draw(id, f, pack.dress(wear, colour)), pack.body.w + pad, pack.body.h + pad, hangs, !anim);
+      const px = anim ? pack.draw(id, f, { ...pack.dress(wear, colour), solo: 1 }) : still(pack, wear, colour, { id });
+      return cut(pack, px, pack.body.w + pad, pack.body.h + pad, hangs, !anim);
     }, [pack, anim, wear, colour, pad, hangs]);
     return h(Pic, { data, max: size, k: tall && k * data.h > tall ? Math.floor((tall / data.h) * 4) / 4 || 0.25 : k });
   }
@@ -65,7 +65,7 @@ export function createPieces({ React, h, t, useStore }) {
     }, [pack, id]);
     const data = React.useMemo(() => {
       const dress = pack.dress(pack.wear[0].id, pack.colours[0]?.id);
-      return cut(pack, pack.draw(id, f % pack.total(id), { ...dress, cycles: 1e6 }), pack.body.w + 34, pack.body.h + 27);
+      return cut(pack, pack.draw(id, f % pack.total(id), { ...dress, cycles: 1e6, solo: 1 }), pack.body.w + 34, pack.body.h + 27);
     }, [pack, id, f]);
     return h(Pic, { data, max: size });
   }
@@ -111,14 +111,18 @@ export function createPieces({ React, h, t, useStore }) {
   const rarity = thing => t(`rarity_${rarityOf(thing)}`);
 
   /* the ribbon on what another plugin brought: across the top of a card, or a short one in a line of text */
+  /* another plugin, or somebody who made it */
+  const source = from =>
+    from.made ? (from.made.by ? t('madeBy', { name: from.made.by }) : t('handmade')) : t('fromPlugin', from);
   const From = ({ x: { from }, small }) => {
     if (!from) return null;
-    const { icon, colour } = markOf(from);
+    const { icon, colour } = markOf(from),
+      name = from.made ? from.made.by || t('handmade') : from.name;
     return h(
       'small',
-      { className: `pxm-from${small ? ' pxm-small' : ''}`, style: { '--ribbon': colour }, title: t('fromPlugin', from) },
+      { className: `pxm-from${small ? ' pxm-small' : ''}`, style: { '--ribbon': colour }, title: source(from) },
       h(Pic, { data: icon, k: 1 }),
-      h('span', null, small ? from.name : shortened(from.name)),
+      h('span', null, small ? name : shortened(name)),
     );
   };
 
@@ -267,6 +271,7 @@ export function createPieces({ React, h, t, useStore }) {
     Update,
     News,
     Pic,
+    cut,
     Portrait,
     Alive,
     Thing,
@@ -276,6 +281,7 @@ export function createPieces({ React, h, t, useStore }) {
     Bar,
     rarity,
     From,
+    source,
     Offer,
     Buy,
     Kinds,

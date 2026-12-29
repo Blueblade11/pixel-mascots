@@ -1,11 +1,11 @@
 /* The page for making a mascot of your own: it opens a file the way the plugin does, says what is wrong, and lets you try it. */
-import { tabs } from './tabs.js?v=133';
-import { sameLevel, sounds } from './sounds.js?v=133';
+import { tabs } from './tabs.js?v=135';
+import { sameLevel, sounds } from './sounds.js?v=135';
 import { STATES, createMascots, css, edit, open, packs, tables, written } from '../dist/pixel-mascots.mjs';
-import { soundLab } from './sound-lab.js?v=133';
-import { lookLab } from './look-lab.js?v=133';
-import { portrait } from './wardrobe.js?v=133';
-import { TOGETHER } from './friends.js?v=133';
+import { soundLab } from './sound-lab.js?v=135';
+import { lookLab } from './look-lab.js?v=135';
+import { portrait } from './wardrobe.js?v=135';
+import { TOGETHER } from './friends.js?v=135';
 
 const $ = id => document.getElementById(id),
   stage = $('stage'),
@@ -61,6 +61,11 @@ const mascots = createMascots({
       badge: `Achievement: ${v.name}`,
       ball: 'A ball. Throw it',
       thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`,
+      nestIn: `Click: ${v.name} gets in`,
+      nestOut: `Click: ${v.name} gets out`,
+      nestBack: `Click: ${v.name} takes it back`,
+      nestPack: `Right-click: ${v.name} packs it away`,
+      nestDrag: `Drag: put it somewhere else`,
       open: v.name,
     })[key] || '',
 });

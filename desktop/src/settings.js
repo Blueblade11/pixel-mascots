@@ -1,5 +1,6 @@
 /* The app's own part of the settings: programs, screens and what they notice */
 import { TOOLS } from './news.js';
+import { streamSettings } from './stream-settings.js';
 
 /* what was pressed, as main/files.js wants it, or '' while it isn't one yet: Ctrl or Alt, and a letter, a number or F1 to F12 */
 export function shortcutOf(e) {
@@ -7,10 +8,14 @@ export function shortcutOf(e) {
   if (!key || !(e.ctrlKey || e.altKey) || e.metaKey) return '';
   return [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift', key].filter(Boolean).join('+');
 }
+/* as the keys are called there */
+const keysOf = (x, mac) => (mac ? x.replace('Ctrl', 'Control').replace('Alt', 'Option') : x).replaceAll('+', ' + ');
 export const extra =
-  ({ own, life, desktop, acted, page, openBook, snap }) =>
+  ({ own, life, desktop, acted, pages, openBook, snap, menu }) =>
   kit => {
-    const { React, h, t, useStore, Field, Switch, Portrait } = kit;
+    const { React, h, t, useStore, Field, Switch, Portrait } = kit,
+      { Row: Stream, Menu } = streamSettings(kit, { own, desktop, menu });
+    menu.View = Menu;
     function Programs({ off }) {
       const [l, set] = React.useState([]),
         asked = React.useRef(0);
@@ -135,7 +140,7 @@ export const extra =
           h(
             'button',
             { type: 'button', 'aria-pressed': asks, onClick: () => set(!asks), onKeyDown: press, onBlur: () => set(false) },
-            asks ? t('keysPress') : now ? now.replaceAll('+', ' + ') : t('keysNone'),
+            asks ? t('keysPress') : now ? keysOf(now, own().can.mac) : t('keysNone'),
           ),
           now && h('button', { type: 'button', onClick: () => put('') }, t('keysOff')),
         ),
@@ -295,6 +300,7 @@ export const extra =
         own().startup !== null && tick(off, 'startup'),
         (own().still || own().move) && tick(off, 'move', 'moveHelp'),
         tick(off, 'frame', 'frameHelp'),
+        h(Stream, { off }),
         own().can.private && tick(off, 'private', 'privateHelp'),
         own().can.keys && h(Shortcut, { which: 'away' }),
         own().can.keys && h(Shortcut, { which: 'keep' }),
@@ -303,7 +309,7 @@ export const extra =
     return {
       extra: { care: p => h(React.Fragment, null, h(Kept, p), h(ShowMe, p)), where: Where, does: Does, app: Desk },
       acted,
-      page: { id: 'time', View: page(kit) },
+      pages: Object.entries(pages).map(([id, page]) => ({ id, View: page(kit) })),
       alone: true,
       shakes: own().can.shake,
       types: own().can.types,

@@ -9,6 +9,7 @@ import { now } from './util.js';
 import { Scene } from './scene.js';
 import { until } from './plays.js';
 import { GOLD, Page, is, royal, tipTo } from './court.js';
+import { pretender } from './kings.js';
 
 const AGAIN = { bow: 75e3, halt: 200e3, mimic: 240e3, knight: 150e3, guest: 150e3, rival: 300e3, ninja: 240e3, same: 900e3 }; // this long until the same two do it again
 
@@ -57,7 +58,7 @@ export class Manners {
     for (const p of w.pets) {
       if (!strolls(p)) continue;
       const near = q => q && q !== p && idle(q) && q.key === p.key && !w.together.show(q);
-      const crowned = q => q !== king && looks(q).includes('crown');
+      const crowned = q => q !== king && (looks(q).includes('crown') || pretender(q));
       if (king) {
         const other = p === king ? w.pets.find(q => crowned(q) && near(q)) : crowned(p) && near(king) && king;
         if (other && towards(p, other) && apart(p, other) < 26 * u && this.may('rival', p === king ? other : p))
@@ -101,7 +102,9 @@ export class Manners {
   }
   /* Two crowns. A king doesn't bow first, and the other one doesn't either */
   rival(p, q) {
-    const to = p.way.x,
+    const other = [p, q].find(pretender);
+    if (other) return this.world.together.play('kings', other); // that is one crown too many, see kings.js
+    const on = p.onward(),
       each = async (x, y, wait, line) => {
         turn(x, y);
         still(x);
@@ -120,12 +123,13 @@ export class Manners {
     q.go(() => each(q, p, 1700, 'No, you first.'));
     p.go(async () => {
       await each(p, q, 0, 'You first.');
-      await p.walk(to);
+      await on();
     });
   }
   /* He goes on tiptoe. When the castle looks his way he stands as still as a flower pot, and it is none the wiser */
   ninja(guard, p) {
     const to = p.way.x,
+      on = p.errand && p.onward(),
       u = this.world.unit,
       d = Math.sign(guard.x - p.x) || 1,
       tiptoe = { ...p.pack.moves.sneak, rate: 1.7 },
@@ -158,11 +162,12 @@ export class Manners {
       still(p);
       await p.wait(500);
       await p.play('tickle-giggle', { rate: 1.1 });
+      await on?.();
     });
   }
   /* The same hat! Most are pleased about it. Only one of them can be the real one with the red hat */
   same(p, q, look) {
-    const to = p.way.x,
+    const on = p.onward(),
       santa = look === 'santa',
       [a, b] = santa ? ['I am the real one!', 'No, I am!'] : ['You have good taste.', 'So do you.'],
       each = async (x, y, wait, line) => {
@@ -181,7 +186,7 @@ export class Manners {
     q.go(() => each(q, p, 1300, b));
     p.go(async () => {
       await each(p, q, 0, a);
-      await p.walk(to);
+      await on();
     });
   }
   bow(q, king) {
@@ -196,7 +201,7 @@ export class Manners {
   }
   /* the gate is shut until the castle knows who it is. It always knows who it is */
   halt(guard, p) {
-    const to = p.way.x;
+    const on = p.onward();
     guard.go(async () => {
       turn(guard, p);
       guard.say('Halt! Who goes there?', null, 1700);
@@ -216,7 +221,7 @@ export class Manners {
       await p.act('hello');
       still(p);
       await p.wait(900);
-      await p.walk(to);
+      await on();
     });
   }
   /* right behind him, step for step. When he turns round there is nothing to see */
@@ -278,7 +283,8 @@ export class Manners {
         /* the pointer, or the air in front of him for a finger that is gone again */
         you = () => {
           const at = w.pointer && !w.pointer.touch && w.look ? w.look : { x: king.x - d * 26 * u, y: king.y - 34 * u };
-          return [clamp(at.x, 30 * u, s.w - 30 * u), clamp(at.y, 34 * u, s.h - 8 * u)];
+          const v = w.view(at.x, at.y);
+          return [clamp(at.x, v.x0 + 30 * u, v.x1 - 30 * u), clamp(at.y, v.y0 + 34 * u, v.y1 - 8 * u)];
         },
         near = d > 0 ? 17 : -5,
         away = d > 0 ? -5 : 17,
