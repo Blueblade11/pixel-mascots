@@ -34,6 +34,9 @@ export const WORDS = {
   snailKept: 'New among the outfits: {what}. Click here to put it on.',
   seasonNew: 'New for the season: {what}',
   rewardNew: 'A present for you: {what}',
+  birthdayMonth: 'One month with you! Such a birthday needs a cupcake.',
+  birthdayYear: 'A year with you! The cake is a hat now, among the outfits.',
+  birthdayYears: '{n} years with you! The cake hat has another candle.',
   coins: 'Coins: {n}',
   coinsHelp:
     'Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer something is, the more it costs. Season clothes are free once their season is here.',
@@ -245,6 +248,7 @@ export const WORDS = {
   hush: 'Quiet for now, they only peek over the edge',
   unhush: 'End quiet',
   stats: 'Fed {fed} times, played {played} times, days in a row: {days}.',
+  since: 'Moved in on {day}.',
   peckish: 'Could eat something.',
   content: 'Well fed.',
   secrets: 'Secrets',

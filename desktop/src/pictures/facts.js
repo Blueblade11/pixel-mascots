@@ -24,6 +24,8 @@ export const SCENES = {
   lullaby: 'The lullaby',
   tower: 'The tower',
   campfire: 'Around the fire',
+  birthday: 'Happy birthday!',
+  cupcake: 'One month already!',
   fountain: 'The fountain',
   bath: 'The hot bath',
   ride: 'Hold on tight',
