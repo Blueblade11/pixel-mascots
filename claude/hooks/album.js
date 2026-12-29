@@ -1,7 +1,8 @@
 /* Built by claude/build.mjs. Change claude/src, player/ or mascots/, not this file. */
-import{DOMMatrix,INK,INSTRUMENTS,Image,ImageData,LIGHTS,LINKS,Picture,Pieces,RARITY,SCENES,SEASONS,Scene,__export,addEventListener,backgrounds_exports,begin,breaks,byRarity,cancelAnimationFrame,
-chunk,cleanFlat,clearInterval,clearTimeout,crisp,cut,devicePixelRatio,document,ease,el,fits,flash,fonts,getComputedStyle,hill,holds,isKept,joined,language,lend,lerp,levelOf,matchMedia,
-middle,mix,onCanvas,pack,paint,putOn,release,removeEventListener,requestAnimationFrame,say,sceneOf,setInterval,setTimeout,shine,signed,sketch,still,textOf,tones,unpack,until,waterOn}from"./shared.js";var ID=/^[0-9a-f]{12}$/,DAY=/^\d{4}-\d\d-\d\d$/,PNG=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/,KINDS=["everyday","season","together","egg"],AS=["card","photo","postcard","airmail"],
+import{INSTRUMENTS,LIGHTS,LINKS,RARITY,SEASONS,Scene,byRarity,cleanFlat,crisp,ease,el,fits,flash,hill,holds,isKept,language,lend,lerp,levelOf,middle,onCanvas,pack,paint,putOn,release,
+say,sceneOf,shine,signed,sketch,still,textOf,unpack,until,waterOn}from"./shared.js";import{DOMMatrix,INK,Image,ImageData,Picture,Pieces,SCENES,__export,addEventListener,
+backgrounds_exports,begin,breaks,cancelAnimationFrame,chunk,clearInterval,clearTimeout,cut,devicePixelRatio,document,fonts,getComputedStyle,joined,matchMedia,mix,removeEventListener,
+requestAnimationFrame,setInterval,setTimeout,tones}from"./scenes.js";var ID=/^[0-9a-f]{12}$/,DAY=/^\d{4}-\d\d-\d\d$/,PNG=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/,KINDS=["everyday","season","together","egg"],AS=["card","photo","postcard","airmail"],
 PLACE=/^(room:)?[a-z]{2,20}$/,CHANGES=["as","back","fresh","diary","waits","pic","name","clothes","box","wears","was"],WEAR=/^[\w:+-]{1,200}$/,ICONS=["egg","heart","time","star"],text=(x,most=80)=>typeof x==
 "string"?x.slice(0,most):"",whole=(x,from2,to)=>Number.isFinite(x)?Math.min(to,Math.max(from2,Math.round(x))):from2,list=(l,most,one2)=>Array.isArray(l)?l.slice(0,most).map(one2):[],
 share=x=>Number.isFinite(x)?Math.min(1,Math.max(0,x)):0,boxed=l=>Array.isArray(l)&&l.length===4&&l.map(x=>whole(x,0,300)),cleanClothes=raw=>Object.fromEntries(Object.entries(raw&&typeof raw==
