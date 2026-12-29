@@ -4129,7 +4129,7 @@ pot2){let swing=pot2.t<1?0:3*Math.sin(pot2.since/90)*clamp01(1-pot2.since/900);p
 t<1?pot2.t*Math.PI*2:0)}if(spark?.t===1&&fire(p,f,ease3(clamp01(spark.since/700))*(1+.35*arc(clamp01(spark.since/700)))),wood&&sticks(p,wood.x,wood.y,turn2(wood.t,1)),STONES.forEach(
 ([x],i)=>{let[from,long,each]=T2.stones,q=flies(ms,[from+i*each,long],hat,[FIRE2+x,-1],24+i*3);q&&pebbles[i](p,q.x,q.y-(q.since<140?3*arc(q.since/140):0))}),spark&&spark.t<1){disc2(
 p,spark.x,spark.y,1.6,1.6,"#ff9a35"),p.put(spark.x,spark.y,"#fff6cf");for(let i=1;i<5;i++)p.put(spark.x-i*2,spark.y-i*.6+i%2,i<3?"#ffd45e":"#ff8a35")}})}},CAMP={ends:[27,46],wall:0,
-hop:22,side:-1,seats:[{x:0,up:6,own:!0,dir:1},{x:49,beside:!0,dir:-1},{x:-72,beside:!0,dir:1},{x:49,beside:!0,dir:-1,next:1}],treat:{f:78,from:[20,18],pic:picture5(p=>p.part(t=>t.rect(
+hop:22,side:-1,seats:[{x:0,up:6,own:!0,dir:1},{x:49,beside:!0,dir:-1},{x:-80,beside:!0,dir:1},{x:49,beside:!0,dir:-1,next:1}],treat:{f:78,from:[20,18],pic:picture5(p=>p.part(t=>t.rect(
 -2,-4,4,4,"#c8935a")))},hit:[-28,-14,47,1],sound:"knock",ms:{in:MS,out:5200},cues:{in:[[500,"pop"],[1200,"thump"],...STONES.map((_,i)=>[1920+i*130,"step"]),[2350,"pop"],[2910,"knoc\
 k"],[2950,"pop"],[3650,"knock"],[3850,"pop"],[4470,"clink"],[4750,"whoosh"],[5130,"fire"]],out:[[300,"whoosh"],[900,"clink"],[1500,"pop"],[2200,"pop"],[2700,"pop"],[3300,"pop"],[4700,
 "pop"]]},loop:LOOP2,calls:(p,k)=>({id:p.pack.spot.unpacks[k],cycles:1}),asks:[8,25],with:(p,far2)=>({at:[far2,-40]}),pic:s=>s.k?coming2(s):{far:picture5(p=>{log2(p,0,-5),stands2(p,

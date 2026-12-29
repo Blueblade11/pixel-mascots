@@ -159,7 +159,7 @@ export const CAMP = {
   seats: [
     { x: 0, up: 6, own: true, dir: 1 },
     { x: 49, beside: true, dir: -1 },
-    { x: -72, beside: true, dir: 1 }, // he has to get past there to his log
+    { x: -80, beside: true, dir: 1 }, // he has to get past there to his log
     { x: 49, beside: true, dir: -1, next: 1 },
   ],
   /* now and then he toasts one for somebody else (`treats` in the pack): the frame in which it leaves the stick, and where that is */

@@ -61,17 +61,17 @@ export const TAKES = {
     cast: ['nook', 'cobble', 'moby', 'rollo'],
     at: { cobble: 0.4, moby: 0.62, nook: 0.08, rollo: 0.92 },
     before: 1,
-    seconds: 44,
+    seconds: 58,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), c = film.pet('cobble'), n = w.spots.of(c);
       c.go(() => c.play('marshmallow'), 'act');
       await wait(13000);
-      for (const id of ['nook', 'moby', 'rollo']) {
+      for (const id of ['moby', 'rollo', 'nook']) {
         const p = film.pet(id);
         p.go(() => n.enter(p), 'nest');
-        await wait(1200);
+        await wait(5000);
       }
-      await wait(16000);
+      await wait(18000);
       n.call(q => n.takeApart(q), true);
     })()`,
   },
