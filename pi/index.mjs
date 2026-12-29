@@ -273,15 +273,15 @@ host.quick&&section(box2("quick",own().quick,host.quick,()=>setOwn({quick:!own()
 row2(menu.crew.map(x=>col([pic(looksOf(x),CREW,3),say2(x.name)],{width:CREW,alignItems:"center"})),{marginTop:1,columnGap:1}):say2(menu.crew.map(x=>x.name).join(", "),{bold:!0,marginTop:1}),
 row2(TIPS.map(x=>press(`tip-${x.id}`,x.name,()=>visit(x.url),{main:!0})),{marginTop:1}),say2(say(menu.tipped?"tipThanks":"tipAsk"),{marginTop:1}),!menu.tipped&&press("left-a-tip",say(
 "tipped"),()=>show("thank"))),menu.version&&line(say("version",{v:menu.version}),menu.newer?row2([say2(say("newerNew")),again("app-update")]):!panel.told&&say2(host.newest,{dim:!0}),
-panel.told&&say2(panel.told,{dim:!0})),line(say("sCredits"),say2("Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT and Nook\
- on the OpenCode logo. Not affiliated with any of them.",{dim:!0})),row2(LINKS.map(([k,url])=>press(`link-${k}`,say(k),()=>visit(url))))]}},first=()=>[section(!rich&&head("Who move\
-s in first?"),say2("The others follow later, once you know each other better.",{dim:!0,marginTop:rich?1:0})),rich&&row2(menu.others.map(x=>card(`in-${x.id}`,x.name,()=>ask("choose",
-x.id),{image:looksOf(x),w:across(38),h:4,note:x.about}))),...(rich?[]:menu.others).map(x=>row2([press(`in-${x.id}`,x.name.padEnd(7),()=>ask("choose",x.id),{on:see.pet===x.id}),say2(
-x.about,{dim:!0,flexGrow:1,flexShrink:1,flexBasis:0})],{flexWrap:"no-wrap",marginBottom:1}))],offer=x=>row2([say2(`${x.name}. ${x.about}`,{bold:!0,flexShrink:1}),row2([press("not-n\
-ow",STOPS[see.trying.type]||"Take off",()=>look({trying:null})),x.sealed?press("letter",say("sealedGo"),()=>look({tab:"about",trying:null,sure:""}),{main:!0}):x.price>menu.coins?say2(
-`${coins(x.price-menu.coins)} short`,{dim:!0}):press("buy",`Buy for ${coins(x.price)}`,()=>{let{type}=see.trying;ask("buy",p.id,type,x.id),type!=="foods"&&ask(PUTS[type],p.id,x.id),
-look({trying:null}),type!=="foods"&&act("party")},{main:!0})],{flexShrink:0})],{marginTop:1}),beside=()=>rich&&renderer.width>=76&&renderer.height<40,left=()=>renderer.width<90?26:
-28,face=()=>Math.floor(left()/4),faces=()=>Math.ceil(((menu?.pets.length||0)+(menu?.others.length&&p?1:0))/4),high=()=>Math.max(12,Math.min(rich?38:26,renderer.height-6)),tall=()=>high()>
+panel.told&&say2(panel.told,{dim:!0})),line(say("sCredits"),say2("Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT, Nook on\
+ the OpenCode logo and Mop on Llama and Ollama. Not affiliated with any of them.",{dim:!0})),row2(LINKS.map(([k,url])=>press(`link-${k}`,say(k),()=>visit(url))))]}},first=()=>[section(
+!rich&&head("Who moves in first?"),say2("The others follow later, once you know each other better.",{dim:!0,marginTop:rich?1:0})),rich&&row2(menu.others.map(x=>card(`in-${x.id}`,x.
+name,()=>ask("choose",x.id),{image:looksOf(x),w:across(38),h:4,note:x.about}))),...(rich?[]:menu.others).map(x=>row2([press(`in-${x.id}`,x.name.padEnd(7),()=>ask("choose",x.id),{on:see.
+pet===x.id}),say2(x.about,{dim:!0,flexGrow:1,flexShrink:1,flexBasis:0})],{flexWrap:"no-wrap",marginBottom:1}))],offer=x=>row2([say2(`${x.name}. ${x.about}`,{bold:!0,flexShrink:1}),
+row2([press("not-now",STOPS[see.trying.type]||"Take off",()=>look({trying:null})),x.sealed?press("letter",say("sealedGo"),()=>look({tab:"about",trying:null,sure:""}),{main:!0}):x.price>
+menu.coins?say2(`${coins(x.price-menu.coins)} short`,{dim:!0}):press("buy",`Buy for ${coins(x.price)}`,()=>{let{type}=see.trying;ask("buy",p.id,type,x.id),type!=="foods"&&ask(PUTS[type],
+p.id,x.id),look({trying:null}),type!=="foods"&&act("party")},{main:!0})],{flexShrink:0})],{marginTop:1}),beside=()=>rich&&renderer.width>=76&&renderer.height<40,left=()=>renderer.width<
+90?26:28,face=()=>Math.floor(left()/4),faces=()=>Math.ceil(((menu?.pets.length||0)+(menu?.others.length&&p?1:0))/4),high=()=>Math.max(12,Math.min(rich?38:26,renderer.height-6)),tall=()=>high()>
 24?10:7,wide=()=>renderer.width>=84,empty=b=>{for(let c of b.getChildren())c.destroyRecursively()},build=()=>{let now=`${rich} ${wide()} ${high()} ${renderer.width} ${beside()&&faces()}`,
 page=`${see.tab} ${see.tab==="settings"&&see.group} ${see.pet}`;now!==frame?(frame=now,empty(root),setUp()):[crowd,top,body.content,foot].forEach(b=>b&&empty(b)),see.page!==page&&(body.
 scrollTop=0),see.page=page,items=[];let x=trying(),room=Math.min(10,Math.floor((Math.min(88,renderer.width-2)-8)/(menu?.pets.length||1))-1),portraits=w=>[...menu.pets.map(q=>press(

@@ -317,7 +317,9 @@ const strands = (d, P, side, s, c) => { const a = Math.round(P.wx), h = Math.rou
 const lipsOn = (d, P, o) => level(26, 32, (x, y) => { const b = clamp(Math.max(P.beak, o.talk || 0)), r = (u, v, w, h, c = INK) => rect(d, x + u, y + v, w, h, c), ch = Math.round(P.chew), g = P.grin; r(-1, -1, 1, 1); r(2, -1, 1, 1); r(0, 0, 2, 1); if (b < .15) { r(0, 1, 2, 1); r(-3 + ch, 2, 8, 1); if (g === 'smile') { r(-4, 1, 1, 1); r(5, 1, 1, 1); } if (g === 'down') { r(-4, 3, 1, 1); r(5, 3, 1, 1); } return; } const n = Math.max(1, Math.round(b * 4)); r(-2, 1, 6, 1); r(-3, 2, 8, n); r(-2, 2 + n, 6, 1); if (n > 1) r(-2, 1 + n, 6, 1, '#b8455a'); });
 /* hats sit on the wool; when it is blown back they lie further back too */
 const TOPY = 18.6;
-const wear = (d, P, o, S, side, s, X) => { const hat = wears(o).find(k => HATS[k]), y = TOPY + Math.round(P.lift >= .7 ? -2 : P.wy) - (P.bow > .5 ? -1.4 : 0); if (hat) { const [u, v] = at(CX + (s > 0 || !side ? 0 : 1), y), f = (!side && HATS[hat].front) || HATS[hat]; if (M[0] < .85) hatArt(d, f, CX, y + (Math.abs(P.rot) > 2 ? clamp(f[0].length - (f[3] || 0) - 3, 0, 8) : 0), s < 0); else still(() => hatArt(d, f, Math.round(u + (P.hatx || 0)), Math.round(v + (P.haty || 0)), s < 0)); } S.suit?.hat?.(d, P, S, side, X); for (const k of wears(o)) onTop[k]?.(d, P, S, side, X); };
+const wear = (d, P, o, S, side, s, X) => { const hat = wears(o).find(k => HATS[k]), y = TOPY + Math.round(P.lift >= .7 ? -2 : P.wy) - (P.bow > .5 ? -1.4 : 0); if (hat) { const [u, v] = at(CX + (s > 0 || !side ? 0 : 1), y), g = (!side && HATS[hat].front) || HATS[hat], f = Math.abs(P.rot) > 2 && !LENT[hat] ? crumpled(g) : g; if (M[0] < .85) hatArt(d, f, CX, y + (Math.abs(P.rot) > 2 ? clamp(f[0].length - (f[3] || 0) - 3, 0, 8) : 0), s < 0); else still(() => hatArt(d, f, Math.round(u + (P.hatx || 0)), Math.round(v + (P.haty || 0)), s < 0)); } S.suit?.hat?.(d, P, S, side, X); for (const k of wears(o)) onTop[k]?.(d, P, S, side, X); };
+/* while he lies on his back a tall hat is crumpled between his head and the floor */
+const crumpled = (h, room = 10) => { const n = h[0].length - (h[3] || 0) - room; return n > 0 ? [h[0].filter((r, i) => i < 7 || i >= 7 + n), ...h.slice(1)] : h; };
 const hatArt = (d, h, x, y, flip) => { const [rows, c, pal, deep = 0] = h, w = rows[0].length; inked(d, flip ? Math.round(x) - (w - 1 - c) : Math.round(x) - c, Math.round(y) - rows.length + deep, rows, pal, flip); };
 const onTop = {};
 /* how much higher or lower the top of his wool is than when he just stands there: what sits on it goes with it, and deeper into it (n) while he lies on his back */
@@ -418,84 +420,204 @@ const HP = { r: '#d62f3f', R: '#a81b2c', p: '#f0616a', w: '#ffffff', l: '#c9cbe6
 const mid = (...rows) => { const w = Math.max(...rows.map(r => r.length)); return rows.map(r => '.'.repeat((w - r.length) >> 1) + r + '.'.repeat((w - r.length + 1) >> 1)); };
 /* a hat is as wide as the wool and sits down on it. `out`: it holds his ears down, so they stick out at the sides (2: lower, under a brim); without it they stand up behind it. `front`: how it looks from there, where that is something else */
 const hat = (rows, middle, deep, more = {}) => Object.assign([rows, middle, HP, deep], more), OUT = { out: 1 };
-const DOME = ['tuuttttttTT', 'tuuuttttttttTTT', 'tuuttttttttttttTT'];
 Object.assign(HATS, {
   santa: hat([
-    '........rrrrr........',
-    '......rrrrrrrrr......',
-    '.....rprrrrrrrrrr....',
-    '....rpprrrrrrrRrrR...',
-    '...rpprrrrrrrrR.rrR..',
-    '..rpprrrrrrrrrRR.RR..',
-    '..rprrrrrrrrrrrR.www.',
-    '.rpprrrrrrrrrrrR.wwwl',
-    '.rrrrrrrrrrrrrRR.wwll',
-    'wwwwwwwwwwwwwwwwww.l.',
-    'wwwwwwwwwwwwwwwwwl...',
-    'lwllwllwllwllwllwl...',
-  ], 9, 5, OUT),
-  beanie: hat(mid('wwl', 'wwwwl', 'lwwll', ...DOME, 'tuttttttttttttttT', 'utTutTutTutTutTutTT', 'utTutTutTutTutTutTT', 'tTTtTTtTTtTTtTTtTTT'), 9, 5, OUT),
+    '.......rrrrrrr...........',
+    '.....rpprrrrrrrrr........',
+    '....rpprrrrrrrrrrRR......',
+    '...rpprrrrrrrrrrrrRR.....',
+    '..rpprrrrrrrrrrrRRrRR....',
+    '..rpprrrrrrrrrrrRR.RRR...',
+    '.rpprrrrrrrrrrrrRRR.RR...',
+    '.rpprrrrrrrrrrrrrRR.RRR..',
+    '.rprrrrrrrrrrrrrrRR.wwww.',
+    'wwwwwwwwwwwwwwwwwwwwwwwwl',
+    'wwwwwwwwwwwwwwwwwwwwwwwll',
+    'wwwwwwwwwwwwwwwwwwwlwwwll',
+    'lwlllwlllwlllwlllwl..lll.',
+  ], 9, 6, OUT),
+  beanie: hat([
+    '........wwww.........',
+    '.......wwwwwl........',
+    '......wwwwwwll.......',
+    '......wwwwwwll.......',
+    '.......lwwwlll.......',
+    '........llll.........',
+    '......ttttttTTT......',
+    '....TuuTttTtTTTTT....',
+    '...tTutTttTttTTTTT...',
+    '..tuTttTttTttTTTTTT..',
+    '..tuTttTttTtTTTTTTT..',
+    '.TuuTttTttTtTTTTTTTT.',
+    '.TttTttTttTtTTTTTTTT.',
+    '.uutuutuutuutuutuutu.',
+    'uutuutuutuutuutuutttt',
+    'uutuutuutuutuuttttttT',
+    'ttTttTttTttTttTttTttT',
+    '.TtTTtTTtTTtTTtTTtTT.',
+  ], 10, 6, OUT),
   chullo: hat([
-    '........yhy........',
-    '........yyY........',
-    '......rprrrrR......',
-    '....rpprrrrrrRR....',
-    '...rprrrrrrrrrRR...',
-    '..ywyywyywyywyywy..',
-    '..tuttuttuttuttuT..',
-    '.wtwtwtwtwtwtwtwtw.',
-    '.rrrrrrrrrrrrrrrRR.',
-    'yYyYyYyYyYyYyYyYyYy',
-    '...........rprrrRR.',
-    '...........rywyrRR.',
-    '............rrrRR..',
-    '.............yY....',
-    '.............yY....',
-  ], 9, 10, { out: 1, front: hat([
-    '........yhy........',
-    '........yyY........',
-    '......rprrrrR......',
-    '....rpprrrrrrRR....',
-    '...rprrrrrrrrrRR...',
-    '..ywyywyywyywyywy..',
-    '..tuttuttuttuttuT..',
-    '.wtwtwtwtwtwtwtwtw.',
-    '.rrrrrrrrrrrrrrrRR.',
-    'yYyYyYyYyYyYyYyYyYy',
-    'rprrR.........rrrRR',
-    'rywyR.........rywyR',
-    '.rrR...........rrR.',
-    '.yY.............yY.',
-    '.yY.............yY.',
-  ], 9, 10) }),
-  lampshade: hat(mid('yhhyyyyyyyy', 'qhqqqoooooO', 'qhqqqqoooooOO', 'qhhqqqoooooOO', 'qhhqqqqoooooOOO', 'qhhqqqqooooooOO', 'qhhqqqqqooooooOOO', 'qhhqqqqqoooooooOO', 'yhyyhyyhyyhyyhyyhyy', 'yhyyhyyhyyhyyhyyhyy', 'y.Y.y.Y.y.Y.y.Y.y.Y'), 9, 5, OUT),
+    '.........yhy.........',
+    '........yhhY.........',
+    '.........yY..........',
+    '........rrrRR........',
+    '......rprrrrRRR......',
+    '.....rpprrrrRRRR.....',
+    '....yyyyyyyyyyyyy....',
+    '...twwttwwttwwttww...',
+    '..wwttwwttwwttwwttw..',
+    '..yyyyyyyyyyyyyyyyy..',
+    '.rpprrrrrrrrRRRRRRRR.',
+    '.phprrhrrrhrRRhRRRhR.',
+    '.RyRhRyRhRyRhRyRhRyR.',
+    'rrhrrrhrrrhrRRhRRRhRR',
+    'rrrrrrrrrrrrRRRRRRRRR',
+    '.............rprrrR..',
+    '.............rywyrR..',
+    '.............rwtwrR..',
+    '..............ryrR...',
+    '...............rR....',
+    '...............yY....',
+    '...............Yy....',
+    '...............yY....',
+    '...............yy....',
+  ], 10, 14, { out: 1, front: hat([
+    '.........yhy.........',
+    '........yhhY.........',
+    '.........yY..........',
+    '........rrrRR........',
+    '......rprrrrRRR......',
+    '.....rpprrrrRRRR.....',
+    '....yyyyyyyyyyyyy....',
+    '...twwttwwttwwttww...',
+    '..wwttwwttwwttwwttw..',
+    '..yyyyyyyyyyyyyyyyy..',
+    '.rpprrrrrrrrRRRRRRRR.',
+    '.phprrhrrrhrRRhRRRhR.',
+    '.RyRhRyRhRyRhRyRhRyR.',
+    'rrhrrrhrrrhrRRhRRRhRR',
+    'rrrrrrrrrrrrRRRRRRRRR',
+    'rprrrR.........rprrrR',
+    'rywyrR.........rywyrR',
+    'rwtwrR.........rwtwrR',
+    '.ryrR...........ryrR.',
+    '..rR.............rR..',
+    '..yY.............yY..',
+    '..Yy.............Yy..',
+    '..yY.............yY..',
+    '..yy.............yy..',
+  ], 10, 14) }),
+  lampshade: hat([
+    '.....yhhyyyyyyyY.....',
+    '.....qhqqqoooooO.....',
+    '....qhhqqqoooooOO....',
+    '....qhhqqqoooooOO....',
+    '...qhhqqqoooooooOO...',
+    '...qhhqqqqooooooOO...',
+    '..qhhqqqqoooooooOOO..',
+    '..qhhqqqqqooooooOOO..',
+    '.qhhqqqqqoooooooOOOO.',
+    '.qhhhqqqqqooooooOOOO.',
+    'yyhhyyyyyyyyyyyyYYYYY',
+    'YyyyyyyyyyyyyyyyyYYYY',
+    'y.y.y.y.y.y.y.y.y.Y.Y',
+    'Y.Y.Y.Y.Y.Y.Y.Y.Y.Y.Y',
+  ], 10, 6, OUT),
   cone: hat(mid('qoO', 'qoO', 'qooOO', 'whwlS'.replace('h', 'w').replace('S', 'l'), 'wwwwwll', 'wwwwwll', 'qqoooOO', 'qqooooOOO', 'wwwwwwwll', 'wwwwwwwwwll', 'qqooooooOOO', 'qqqooooooOOOO', 'qqqoooooooooooooOOOOO', 'OOOOOOOOOOOOOOOOOOOOO'), 10, 4, { out: 2 }),
-  tophat: hat(mid('bnnbbbbbbbbbBBB', 'bnnbbbbbbbbbBBB', 'bnnbbbbbbbbBB', 'bnnbbbbbbbbBB', 'bnnbbbbbbbbBB', 'bnnbbbbbbbbBB', 'rpprrrrrrrrRR', 'rpprrrrrrrrRR', 'nnnbbbbbbbbbbbbbbbBBB', 'BBBBBBBBBBBBBBBBBBB'), 10, 4, OUT),
+  tophat: hat([
+    '......nbbbbbbbbbbbB......',
+    '.....nnnnnnbbbbbbbbB.....',
+    '.....bnnbbbbbbbbbBBB.....',
+    '.....bnnbbbbbbbbbBBB.....',
+    '......bnnbbbbbbbbBB......',
+    '......bnnbbbbbbbbBB......',
+    '......bnnbbbbbbbbBB......',
+    '......bnnbbbbbbbbBB......',
+    '......bnnbbbbbbbbBB......',
+    '......bnnbbbbbbbbBB......',
+    '......rpprrrrrrrrRR......',
+    '......rpprrrrrrrrRR......',
+    '......rpprrrrrrrrRR......',
+    'nb....rpprrrrrrrrRR....BB',
+    'nnbbbbbbbbbbbbbbbbbbbbbBB',
+    '.nnnnbbbbbbbbbbbbbbbbBBB.',
+    '...BBBBBBBBBBBBBBBBBBB...',
+  ], 12, 5, { out: 2 }),
   cap: hat([
-    '.............rrR.......',
-    '.........rrrrrrrrR.....',
-    '.......rwwwrrrrrrrRR...',
-    '......wwwwwrprrrrrrRR..',
-    '.....wwwwwwrprrrrrrrR..',
-    '.....wwwwwwrprrrrrrrRR.',
-    '.....wwwwwwrrrrrrrrrRR.',
-    '.....wwwwwwrrrrrrrrrRR.',
-    '..rrrrrrrrrrRRRRRRRRRR.',
-    'rpprrrrrrrrR...........',
-    'RRRRRRRRR..............',
-  ], 13, 5, { out: 1, front: hat(mid('rrR', 'rrwwwwwrR', 'rrwwwwwwwwwrR', 'rrwwwwwwwwwwwrR', 'rrwwwwwwwwwwwRR', 'rrrwwwwwwwwwwwrRR', 'rrrwwwwwwwwwwwrRR', 'RRRRRRRRRRRRRRRRR', 'rrppprrrrrrrrrrrRR'.slice(1), 'rppprrrrrrrrrrrrrRR', 'RRRRRRRRRRRRRRRRR'), 9, 5) }),
-  crown: hat(mid('y...y...y...y...y', 'yy.yhy.yhy.yhy.yY', 'yyyyhyyyhyyyhyyyY', 'yhyyyyyyyyyyyyyyY', 'yhyrryyytyyyrryYY', 'yhyrryyytyyyrryYY', 'YYYYYYYYYYYYYYYYY'), 8, 4, OUT),
+    '...............rR.........',
+    '.............rrrRR........',
+    '..........rpprrrrRRRR.....',
+    '........wwwwwlrrrrRRRRR...',
+    '.......wwwyywlrrrrRRRRRR..',
+    '.......wwyywwlrrrrRRRRRRR.',
+    '......wwyyyywlrrrrRRRRRRR.',
+    '......wwwyywwlrrrRRRRRRRR.',
+    '......wwyywwwlrrrrRRRRRRRR',
+    '......wwwwwwwlrrrrRRRRRRRR',
+    '......rrrrrrrrrrrRRRRRRRRR',
+    '..rrrrrrrrrrrRRRRRRRRRRRRR',
+    'ppprrrrrrrrrrR............',
+    'rrrrrrrrrrRR..............',
+    '.RRRRRRRR.................',
+  ], 15, 7, { out: 1, front: hat([
+    '.........rR..........',
+    '.......rrrrrRR.......',
+    '.....rpprrrrRRRR.....',
+    '...rpprwwwwwwlRRRR...',
+    '..rppwwwwwyywwwlRRR..',
+    '.rppwwwwwyywwwwwlRRR.',
+    '.rppwwwwyyyywwwwlRRR.',
+    'ppppwwwwwyywwwwwlRRRR',
+    'rrrrwwwwyywwwwwwlRRRR',
+    'rrrrwwwwwwwwwwwwlRRRR',
+    'RRRRRRRRRRRRRRRRRRRRR',
+    '.ppprrrrrrrrrrrrrrR..',
+    'rpprrrrrrrrrrrrrrrrRR',
+    'RRRRRRRRRRRRRRRRRRRRR',
+  ], 10, 7) }),
+  crown: hat([
+    '.........y.........',
+    '........yhY........',
+    '.........y.........',
+    '.....rrrrrrRRR.....',
+    '.y.rpprrrrrRRRRR.y.',
+    'yhypprrrryrRRRRRyhY',
+    '.yppyrrrryrRRRyRRY.',
+    'yyryhyrryhYRRyhYRyY',
+    'yyyyyyyyyyyyyyyyyYY',
+    'hhyyyyyyyyyyyyyyYYY',
+    'yhyrryyyttyyyrryyYY',
+    'yhyRryyyTtyyyRryYYY',
+    'yyyyyyyyyyyyyyyyYYY',
+    'wwwwwwwwwwwwwwwwwwl',
+    'wkwwwkwwwkwwwkwwwkl',
+    'lllllllllllllllllll',
+  ], 9, 6, OUT),
   headlamp: hat([
     '........nbbB.......',
     '........nbbB.......',
-    '.ssss...nbbB.......',
-    'sssssS..nbbB.......',
-    'hhysssnbnbbBbbbbbBB',
-    'hhyssSnbnbbBbbbbbBB',
-    'hhysssBBBBBBBBBBBBB',
-    'sssssS.............',
-    '.sSSS..............',
-  ], 10, 8, { front: hat(mid('nbbbB', 'nbbbB', 'ssssS', 'sshhysS', 'nnbbbbsshhhysSbbbbB', 'nnbbbbshhhyysSbbbbB', 'BBBBBBsshyysSSBBBBB', 'ssyysSS', 'sSSSS'), 9, 8) }),
+    '........nooB.......',
+    '..ssss..nbbB.......',
+    '.sSSSSs.nbbB.......',
+    'sSyhhySsnbbBbbbbbBB',
+    'sShwwhSSoooooooooOO',
+    'sShwwhSSoooooooooOO',
+    'sSyhhySsBBBBBBBBBBB',
+    '.sSSSSs............',
+    '..SSSS.............',
+  ], 10, 9, { front: hat([
+    '.......nbbbB.......',
+    '.......nbbbB.......',
+    '.......nooOB.......',
+    '.......ssssS.......',
+    '......sSSSSSS......',
+    '.....sSyhhhySS.....',
+    '..nnbsShwwwhSSbbB..',
+    'nnboosShwwwhSSoobbB',
+    'nnboosSyhhhySSoobbB',
+    '.BBBBBsSSSSSSBBBBB.',
+    '.......SSSSS.......',
+  ], 9, 9) }),
   bow: hat([
     '.mmm.........mmm.',
     'mCCmm.......mCCmm',
@@ -507,60 +629,121 @@ Object.assign(HATS, {
     'cmmcc.......cmmcc',
     '.ccc.........ccc.',
   ], 8, 5, OUT),
-  party: hat(mid('y.h.y', '.yhy.', 'yhyyY', 'vxV', 'vxvvV', 'yhyyY', 'vxvvvvV', 'vxvvvvV', 'yhyyyyyyY', 'vxvvvvvVV', 'vxxvvvvvvVV', 'yhyyyyyyyyyYY', 'uwuwuwuwuwuwuwuwu', 'wuwuwuwuwuwuwuwuw'), 8, 4, OUT),
+  party: hat([
+    '.....y.y.y.....',
+    '......yhy......',
+    '.....yhhhy.....',
+    '......yhy......',
+    '......vvV......',
+    '.....xvvV......',
+    '.....xvvvV.....',
+    '.....yhyyY.....',
+    '....xvvvvV.....',
+    '....xvmvvvV....',
+    '...xvvvvvvV....',
+    '...xvvvvmvV....',
+    '...yhyyyyyyY...',
+    '..xvvvvvvvvV...',
+    '..xvvmvvvvvvV..',
+    '.xvvvvvvvmvVV..',
+    '.yhhyyyyyyyyyY.',
+  ], 7, 3),
   bunny: hat([
-    '..www.........www..',
-    '.wwwww.......wwwwl.',
-    '.wmmwl.......wmmwl.',
-    '.wmmwl.......wmmwl.',
-    '.wmmwl.......wmmwl.',
-    '.wmmwl.......wmmwl.',
-    '.wmmwl.......wmmwl.',
-    '..wmwl.......wmwl..',
-    '...wwl.......wwl...',
-    '..wwwwwwwwwwwwwwl..',
-    '.wwwwwwwwwwwwwwwll.',
-    '.lllllllllllllllll.',
-  ], 9, 4, OUT),
+    '..www..............',
+    '.wwwwl.......www...',
+    '.wmmwl......wwwwl..',
+    '.wmmwl.....wwmmwwl.',
+    '.wmmwl.....wmmllwwl',
+    '.wmmwl.....wmmwlwwl',
+    '.wmmwl.....wmmwl.wl',
+    '.wmmwl.....wmmwl...',
+    '.wmmwl.....wmmwl...',
+    '.wmmwl.....wmmwl...',
+    '.wwmwl.cc.cwwmwl...',
+    '..wwwlcmmcmmcwwl...',
+    '.wwwwwcmmCmmcwwwwl.',
+    'wwwwwwwcc.ccwwwwwll',
+    'wwllllll...lllllwwl',
+    'll...............ll',
+  ], 8, 7, OUT),
   witch: hat([
-    '..............vvV......',
-    '............vxvvVV.....',
-    '...........vxvvV.VV....',
-    '..........vxvvvV.......',
-    '..........vxvvvV.......',
-    '.........vxvvvvVV......',
-    '.........vxvvvvvV......',
-    '........vxvvvvvvVV.....',
-    '.......vxxvvvvvvvVV....',
-    '.......oqooyyyoooOO....',
-    '.......oqooyoyoooOO....',
-    '....xxvvvvvyyyvvvvVVV..',
-    'xxxxvvvvvvvvvvvvvvvvVVV',
-    '..VVVVVVVVVVVVVVVVVVV..',
-  ], 12, 4, { out: 2 }),
+    '...............vvvV.......',
+    '.............vxvvvVV......',
+    '............vxvvvV.VV.....',
+    '...........vxvvvvV..V.....',
+    '...........vxvvvvV........',
+    '..........vxvvvvvVV.......',
+    '..........vxvvvvvvV.......',
+    '.........vxxvvvvvvVV......',
+    '.........vxvvvvvvvvV......',
+    '........vxxvvvvvvvvVV.....',
+    '........oqqoohhyoooOO.....',
+    '........oqqoohoyoooOO.....',
+    '........oqqoohhyoooOO.....',
+    'xx....vvvvvvvvvvvvvvvVV...',
+    'xxxxvvvvvvvvvvvvvvvvvvvVVV',
+    '.xvvvvvvvvvvvvvvvvvvvvVVVV',
+    '...VVVVVVVVVVVVVVVVVV..VV.',
+  ], 13, 5, { out: 2 }),
   wreath: hat([
-    '..m.....w.....x.....y..',
-    '.mym...wyw...xyx...yoy.',
-    '..mg.g..wg.g..xg.g..yg.',
-    'igGgigGgigGgigGgigGgigG',
-    '.GgiGgGgiGgGgiGgGgiGgG.',
-  ], 11, 5),
-  straw: hat(mid('aeeaaaaaaAA', 'aeeaeaaaaaaAA', 'aeeaaaeaaaaAA', 'aeeaaaaaaeaAA', 'rpprrrrrrrrRR', 'rpprrrrrrrrRR', 'eeaeaaeaaeaaeaaeaaeaaAAA', 'eaaaeaaaeaaaeaaaeaaaeaaAA'.slice(0, 24), 'AAAAAAAAAAAAAAAAAAAA'), 12, 4, { out: 2 }),
-  acorn: hat(mid('fd', 'fdD', 'dD', 'iiggGgggG', 'iigGgggGgggGG', 'iggggGgggGgggGG', 'iigGgggGgggGgggGG', 'iggggGgggGgggGggG', 'iigGgggGgggGgggGgGG', 'iggggGgggGgggGgggGG', 'GGGGGGGGGGGGGGGGG'), 9, 5, OUT),
+    '...mm.......ww.......xx...',
+    '..mmmm.....wwww.....xxxx..',
+    '.mmyymm.i.wwyyww.i.xxyyxx.',
+    '.mmyymmiigwwyywwiigxxyyxx.',
+    'iimmmmiigGgwwwwiigGgxxxxig',
+    'igGmmGgigGgiwwGgigGgixxGgG',
+    'GgGgGiGgGgGiGgGgGiGgGgGiGG',
+    '.GG.GgGG.GGgG.GgGG.GGgG.G.',
+  ], 12, 6),
+  straw: hat([
+    '..........eaaAaAA..........',
+    '........eeeAaeaAAAA........',
+    '.......aeeaeaaAAAAAA.......',
+    '......aeeeaaAaeAAAAAA......',
+    '......eeeaAaeaaAAwwAww.....',
+    '......aaAaeaaAaAwwwwwww....',
+    '......rpprrrrrrrrwyyyw.....',
+    '......rpprrrrrrrwwyyyww....',
+    '......RRRRRRRRRRRwwwww.....',
+    '...eeaeaaeaaeaaeawwawwaA...',
+    '.eeaeaaeaaeaaeaaeaaeaaeaAA.',
+    'eeaaAAAAAAAAAAAAAAAAAAAaaAA',
+    '.AAA...................AAA.',
+  ], 13, 5, { out: 2 }),
+  acorn: hat([
+    '..............ii.....',
+    '.........Dd..iggGG...',
+    '.........DddiggGggG..',
+    '.........dDD.GGggG...',
+    '.......ddddddd.GG....',
+    '.....DDfdDDddDDd.....',
+    '...dffdddddddddddd...',
+    '..dDDfdDDddDDddDDdd..',
+    '.dfffddddddddddddddd.',
+    '.DDfdDDddDDddDDddDDd.',
+    'ffffddddddddddddddddd',
+    'DddDDddDDddDDddDDddDD',
+    'ddddddddddddddddddddd',
+    'DDDDDDDDDDDDDDDDDDDDD',
+    '.dfdfdfdfdfdfdfdfddD.',
+  ], 10, 6, OUT),
   nest: hat([
-    '........uuuu.........',
-    '.......uuuuuu........',
-    '......ouukuuut.......',
-    '.....oouuuuuut....tT.',
-    '......zzuuutttttttT..',
-    '......zzzuutTTTTtT...',
-    '.......zzzuuuttT.....',
-    'f.a.......zz......f.a',
-    'aaffaaaffaaaffaaaffad',
-    'faaddfaaddfaaddfaaddf',
-    '.dfaafdfaafdfaafdfad.',
-    '..DdffDddffDddffDdD..',
-  ], 10, 4, OUT),
+    '........uuuu...........',
+    '.......uuuuuu..........',
+    '......ouukuuut.........',
+    '.....oouuuuuut....tT...',
+    '......zzuuutttttttT....',
+    '......zzzuutTTTTtT.....',
+    '.......zzzuuuttT.......',
+    'f.a.......zz......f.a..',
+    '.a.f.a..f.a.f.a..f.a.fa',
+    'ffaaffaafffaaffaaffaafd',
+    'aafddaafddaaffdaafddaad',
+    'dfaadffaadfdaadffaaddfd',
+    '.ddaafddaafddaafddaafd.',
+    '..DdffdDdffdDdffdDdfD..',
+    '....DDDDDDDDDDDDDDD....',
+  ], 11, 6, OUT),
 });
 for (const h of Object.values(HATS)) for (const r of h[0]) if (r.length !== h[0][0].length) throw Error('hat ' + h[0].join('/'));
 /* curlers sit in the wool in rows, glasses sit on it: these are drawn where the wool is */
@@ -625,7 +808,7 @@ const beeWing = (d, P, X, far) => Math.abs(P.rot) < 2 && X.body(() => { const bu
   const t = buzz * .16; wing(38 + o, 37, -.55 - t, 13, 3); wing(37 + o, 37, -1.1 - t, 17, 4.2); });
 SUITS.bee = { smooth: 1, c: [['#b5701a', '#e09a26', '#ffcf3d', '#fff0a8'], null, null, ['#1d1a28', '#302c40', '#4b4661', '#7a7494']], tailc: ['#1d1a28', '#302c40', '#4b4661', '#7a7494'], on: (d, P, X) => X.body(() => dye(d, X.shape, X.C[0], (x, y) => (x > 29 && Math.floor(x / 4) % 2 ? ['#17131f', '#26222f', '#3a354d', '#6d6785'] : null))), back: (d, P, X) => beeWing(d, P, X, 1), over: (d, P, X) => beeWing(d, P, X, 0), hat: (d, P, S, side, X) => { const y = ontop(P, 5) + 1; for (const m of [-1, 1]) { line(d, X(26) + m * 2, 17 + y, X(26) + m * 4, 11 + y, INK); rect(d, X(26) + m * 4 - 1, 9 + y, 3, 3, INK); rect(d, X(26) + m * 4 - 1, 9 + y, 2, 1, '#6d6785'); } } };
 SUITS.icecream = { smooth: 1, c: [['#c4668a', '#e892b2', '#ffc2d8', '#fff0f6'], ['#a8692c', '#cf9147', '#f0bd72', '#ffe2ae'], null, ['#a8692c', '#cf9147', '#f0bd72', '#ffe2ae']], on: (d, P, X) => X.body(() => { [[29, 38], [34, 43], [38, 38], [42, 45], [46, 40], [31, 46], [39, 42], [49, 44]].forEach(([x, y], i) => rect(d, x, y, i % 2 ? 1 : 3, i % 2 ? 2 : 1, ['#45cbd0', '#ffd14d', '#8b62e0', '#ffffff'][i % 4])); }), boots: 0, hat: (d, P, S, side, X) => { const y = ontop(P, 4); part(d, l => ell(l, X(26), 15.4 + y, 2.8, 2.8), REDS, { tidy: false }); rect(d, X(26) - 1, 14 + y, 1, 1, WHITE); line(d, X(26), 12 + y, X(26) + 2, 9 + y, GREEN[0]); if (P.lift < .7) for (const [x, v, i] of [[20, 23, 0], [25, 21, 1], [30, 24, 2]]) rect(d, X(x), v + y, 2, 1, ['#45cbd0', '#ffd14d', '#8b62e0'][i]); } };
-SUITS.toadstool = { smooth: 1, noears: 1, c: [['#b99e7a', '#dcc7a2', '#fbf0d9', '#ffffff'], null, null, null], on: (d, P, X) => X.body(() => { for (let i = 0; i < 12; i++) rect(d, 26 + i * 2.2, 47 - (i % 3), 1, 2, '#7ccf58'); }), hat: (d, P, S, side, X) => { const y = (P.lift >= .7 ? -3 : Math.round(P.wy)) + (P.bow > .5 ? 3 : 0), c = X(26); part(d, l => { for (let i = -12; i <= 12; i++) { const h = Math.round(10 * Math.sqrt(1 - (i / 13) ** 2)); rect(l, c + i, 21 + y - h, 1, h + 1); } }, REDS, { tidy: false }); rect(d, c - 11, 21 + y, 23, 1, '#dcc7a2'); for (const [x, v, r] of [[-7, 17, 1.8], [0, 14, 2.2], [6, 17, 1.8], [-2, 19, 1], [10, 19, 1]]) ell(d, c + x, v + y, r, r, WHITE); } };
+SUITS.toadstool = { smooth: 1, noears: 1, c: [['#b99e7a', '#dcc7a2', '#fbf0d9', '#ffffff'], null, null, null], on: (d, P, X) => X.body(() => { for (let i = 0; i < 12; i++) rect(d, 26 + i * 2.2, 47 - (i % 3), 1, 2, '#7ccf58'); }), hat: (d, P, S, side, X) => { const y = Math.abs(P.rot) > 2 ? 7 : (P.lift >= .7 ? -3 : Math.round(P.wy)) + (P.bow > .5 ? 3 : 0), c = X(26); part(d, l => { for (let i = -12; i <= 12; i++) { const h = Math.round(12 * Math.sqrt(1 - (i / 13) ** 2)), e = Math.abs(i) > 9 ? 1 : 0; rect(l, c + i, 23 + y - h - e, 1, h + 1); } }, REDS, { tidy: false }); rect(d, c - 9, 23 + y, 19, 1, '#dcc7a2'); for (const [x, v, r] of [[-7, 18, 2.2], [0, 14, 2.2], [6, 18, 2.2]]) ell(d, c + x, v + y, r, r, WHITE); } };
 SUITS.astro = { smooth: 1, noears: 1, c: [['#8d93ad', '#c3c8da', '#f0f2fa', '#ffffff'], ['#8d93ad', '#c3c8da', '#f0f2fa', '#ffffff'], SNOUT, null], boots: ['#8d93ad', '#c3c8da', '#f0f2fa'], notail: 0, on: (d, P, X) => { X.body(() => { flat(d, GREY, l => rect(l, 38, 30, 11, 8)); rect(d, 40, 32, 3, 2, REDS[1]); rect(d, 44, 32, 3, 2, BLUE[1]); flat(d, ['#33479c', '#5b7be0', '#a9bdf5'], l => rect(l, 30, 40, 5, 4)); rect(d, 31, 41, 1, 1, '#8dffb0'); rect(d, 33, 41, 1, 1, REDS[1]); rect(d, 40, 42, 6, 1, REDS[1]); }); ribbon(d, P, SILVER); }, mop: () => RUST,
   hat: (d, P, S, side, X) => { const b = P.bow > .5, c = side && !b ? X(23) : 26, y = b ? 25 : 27, r = b ? 11 : 13; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const q = Math.hypot(i, j); if (q <= r && q > r - 1.4) rect(d, c + i, y + j, 1, 1, '#dff0ff'); if (q <= r + 1 && q > r) rect(d, c + i, y + j, 1, 1, INK); } curve(d, [[c - 9, y - 4], [c - 8, y - 8], [c - 6, y - 9], [c - 3, y - 10]], 1.6, 1.6, WHITE); } };
 const CORN = ['#b8791a', '#ffc83a', '#ffeb9c'], NIGHT4 = ['#14203f', '#21407c', '#3566bd', '#7ea6ee'];
@@ -963,6 +1146,13 @@ const NIGHT = ['#1c2036', '#2d3557', '#4d5a8c'], STONE = ['#6d6a80', '#9d9ab2', 
 const nods = (f, ...l) => l.reduce((n, a) => n + bump(f, a, a + 4, a + 5, a + 10), 0);
 const boxed = (l, x, y, w, h, C) => part(l, m => rect(m, x, y, w, h), C, { tidy: false });
 const hits = (d, f, at, x, y) => { const k = f - at; if (k >= 0 && k < 7) for (const [i, j] of [[-4, -4], [4, -4], [-5, 2], [5, 2], [0, -6]]) rect(d, Math.round(x + i * (1 + k * .25)), Math.round(y + j * (1 + k * .25)), 1, 1, WHITE); };
+/* a picture as wide as it goes, drawn once and then kept: fn draws it, in a frame of ink from (x, y), w wide and h high */
+const VIEWS = {}, view = (d, id, x, y, w, h, fn) => { if (!VIEWS[id]) still(() => { const t = layer(), o = VIEWS[id] = layer(); fn(t); rect(o, x - 1, y - 1, w + 2, h + 2, INK); window2(o, t, x, y, w, h); }); const l = VIEWS[id]; for (let i = 0; i < l.length; i++) if (l[i]) d[i] = l[i]; };
+/* of t only what is seen through that frame */
+const window2 = (d, t, x, y, w, h) => { for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) { const i = (v + OY) * W + u + OX, c = t[i]; if (c) d[i] = c; } };
+/* a head of leaves: dark at the bottom, lit from the left, with single leaves on it */
+const LEAVES = ['#1f5a3c', '#2f7d4c', '#4ea35c', '#86c66e'];
+const crown2 = (l, bs, C = LEAVES) => { const on = (k, dx, dy, c) => bs.forEach(([x, y, r]) => ell(l, x + dx * r, y + dy * r, r * k, r * k * .86, c)); on(1, 0, 0, C[0]); on(.86, -.1, -.14, C[1]); on(.56, -.26, -.34, C[2]); bs.forEach(([x, y, r], n) => { for (let i = 0; i < r * 2.2; i++) { const a = i * 2.4 + n, q = r * (.3 + .62 * ((i * 7 + n * 3) % 10) / 10), u = x + q * Math.cos(a), v = y + q * .84 * Math.sin(a); rect(l, Math.round(u), Math.round(v), 2, 1, v - y < -r * .2 && u < x + r * .3 ? C[3] : v < y + r * .3 ? C[2] : C[1]); } }); };
 /* one great cloud that covers all of him, and then goes to pieces */
 const BILLOW = [[0, 0, 12], [-13, 4, 9], [12, 5, 9], [-9, -11, 9], [6, -8, 9], [-20, -6, 6], [18, -3, 6], [-8, -20, 7], [-3, 9, 8], [7, 4, 10], [9, 10, 7], [-18, 9, 6]];
 const puffed = (d, q, c = ['#8f8bab', '#c9c5dd', '#f1eefb']) => { if (q < 0 || q > 22) return; const k = Math.min(1, (q + 2) / 4), t = Math.max(0, (q - 8) / 14); if (t < .2) part(d, l => BILLOW.forEach(([x, y, r]) => ell(l, 35 + x * k, 38 + y * k, r * k, r * .9 * k)), c); else BILLOW.forEach(([x, y, r], i) => { const z = r * (.85 - t * .85); if (z > 1) part(d, l => ell(l, 35 + x * (1 + t * .7), 38 + y * (1 + t * .5) - 8 * t, z, z * .9), c, { tidy: false }); }); };
@@ -986,7 +1176,7 @@ E('emperor', 'He used to be somebody', 184, { item: 'flask', at: [9, 55], back: 
 E('player', 'The best player of 1997', 160, { pose: f => { const on = f > 26 && f < 138, b = on && f % 8 < 3; return { hy: b ? 3 : 0, hx: b ? -2 : 0, wy: on && !b ? -1 : 0, by: b ? 1 : 0, tail: on ? (f % 16 < 8 ? 2 : -2) : 0, l1y: on && f % 16 < 4 ? -2 : 0, ...(f > 98 && f < 118 ? { face: 0, beak: .7, hy: -2, hx: 1 } : {}) }; }, bg: (d, f) => scene(d, f, 160, l => { boxed(l, -15, 16, 27, 41, ['#23263a', '#3a3f5c', '#6b7298']); rect(l, -13, 18, 23, 2, GOLD[0]); word(l, -12, 24, 'MP3', '#4dff6a'); rect(l, -14, 22, 24, 1, INK); for (let i = 0; i < 8; i++) { const on = f > 26 && f < 138, h = on ? 2 + Math.round(9 * Math.abs(Math.sin(f * (.21 + i * .043) + i * 2.1))) : 1; for (let j = 0; j < h; j++) rect(l, -13 + i * 3, 44 - j, 2, 1, j > 8 ? REDS[1] : j > 5 ? GOLD[1] : '#4dff6a'); } rect(l, -13, 47, 23, 1, INK); if (f > 20) rect(l, -13 + Math.round(21 * ramp(f, 26, 138)), 46, 2, 3, WHITE); for (let i = 0; i < 4; i++) rect(l, -13 + i * 6, 51, 4, 3, i === 1 && f > 22 && f < 30 ? GOLD[1] : '#9aa1c4'); }, -2), fx: (d, f) => { if (f > 30 && f < 136) notes(d, f, 64, [[10, 16, 0, '#4dff6a'], [14, 10, 24, GOLD[1]]]); says2(d, f, 98, 122, 42, 4, 'YEEHAA', -1); } });
 
 /* those responsible have been replaced by llamas */
-E('credits', 'Those responsible', 184, { pose: f => ({ ...breathe(f), face: f > 118 && f < 150 ? 0 : 1, chew: f < 60 || f > 124 ? chew(f) : 0, hx: f > 124 && f < 146 ? 3 : 0, tail: wag(f, 60, 80), e2: f > 92 && f < 98 ? .4 : 0 }), bg: (d, f) => { scene(d, f, 184, l => { boxed(l, -14, -16, 84, 74, ['#0d0b12', '#17131f', '#2b2637']); const t = [[16, 60, ['DIRECTED BY', '40 LLAMAS']], [66, 110, ['AND ONE WHO', 'CAN NOT SEE']], [116, 164, ['WE ARE SORRY']]].find(([a, b]) => f > a && f < b); if (t) t[2].forEach((s, i) => { const w = [...s].reduce((n, k) => n + (k === ' ' ? 3 : LETTERS[k][0].length + 1), 0); let x = 28 - (w >> 1); for (const p of MIRROR ? s.split(' ').reverse() : s.split(' ')) { word(l, x, -10 + i * 9, p, GOLD[1]); x += [...p].reduce((n, k) => n + LETTERS[k][0].length + 1, 3); } }); }, 28); [[64, 1], [2, 4]].forEach(([x, k], i) => { const t = go(f, 70 + i * 20, 90 + i * 20) * (1 - go(f, 160, 172)); if (t > 0) sunk(d, t, 26, l => cria(l, x, 55, f, { kind: k, wag: 1, open: f % 24 < 6 })); }); } });
+E('credits', 'Those responsible', 184, { pose: f => ({ ...breathe(f), face: f > 118 && f < 150 ? 0 : 1, chew: f < 60 || f > 124 ? chew(f) : 0, hx: f > 124 && f < 146 ? 3 : 0, tail: wag(f, 60, 80), e2: f > 92 && f < 98 ? .4 : 0 }), bg: (d, f) => { scene(d, f, 184, l => { boxed(l, -14, -16, 84, 74, ['#0d0b12', '#17131f', '#2b2637']); const t = [[16, 60, ['DIRECTED BY', '40 LLAMAS']], [66, 110, ['AND ONE WHO', 'CAN NOT SEE']], [116, 164, ['WE ARE SORRY']]].find(([a, b]) => f > a && f < b); if (t) t[2].forEach((s, i) => { const w = [...s].reduce((n, k) => n + (k === ' ' ? 3 : LETTERS[k][0].length + 1), 0); let x = 28 - (w >> 1); for (const p of MIRROR ? s.split(' ').reverse() : s.split(' ')) { word(l, x, -10 + i * 9, p, GOLD[1]); x += [...p].reduce((n, k) => n + LETTERS[k][0].length + 1, 3); } }); }, 28); [[60, 1, 1], [0, 4, -1]].forEach(([x, k, m], i) => { const t = ramp(f, 66 + i * 20, 90 + i * 20) * (1 - ramp(f, 148, 172)), u = x + m * 24 * (1 - t), l = layer(); if (t > 0) { mirrored(l, u, m < 0, n => criaAt(n, u, 55, f, { kind: k, walk: t < 1, wag: t >= 1, open: t >= 1 && f % 24 < 6 })); window2(d, l, -13, -15, 82, 72); } }); } });
 
 /* act four. She has left him, or it is raining */
 E('drama', 'Such a drama', 176, { pose: f => { const a = bump(f, 18, 26, 50, 58), b = bump(f, 60, 68, 78, 82), k = go(f, 82, 94) * (1 - go(f, 134, 146)); return { face: f > 62 && f < 80 ? 0 : 1, hy: -3 * a - 2 * b + 18 * k, hx: 2 * a - 8 * k, ha: 16 * a, l1x: -5 * a, l1y: -9 * a, beak: a > .5 && f % 10 < 6 ? .8 : b > .6 ? .9 : .3 * k, rot: 180 * DEG * k, dy: -10 * arc(k) + 2 * k, lift: k > .92 ? 2 : 0, eye: f > 112 && f < 122 ? 'open' : 'shut', wy: f > 145 && f < 149 ? 2 : 0, ...(f > 152 && f < 168 ? { face: 0, hy: 6 * bump(f, 152, 157, 161, 167), ha: 0 } : {}), l3y: -3 * bump(f, 100, 103, 104, 108) }; }, bg: (d, f) => scene(d, f, 176, l => { boxed(l, -14, 14, 13, 43, VELVET); boxed(l, 58, 14, 13, 43, VELVET); for (const x of [-11, -7, 61, 65]) rect(l, x, 18, 1, 38, VELVET[0]); boxed(l, -15, 0, 88, 15, VELVET); for (let i = 0; i < 11; i++) { ell(l, -11 + i * 8, 14, 3.4, 3, VELVET[2]); rect(l, -15 + i * 8, 2, 1, 12, VELVET[0]); } rect(l, -15, 1, 88, 2, GOLD[1]); }, 28), fx: (d, f) => { dust(d, f - 93, 38, 18); says2(d, f, 26, 54, 48, 16, 'ALAS', -1); if (f > 106) { const t = ramp(f, 106, 116), u = ramp(f, 134, 143), l = layer(); ITEMS.rosa(l, lerp(lerp(60, 40, t), 14, u), lerp(lerp(56, 43, t), 55, u) - 26 * arc(t) - 7 * arc(u)); lower(d, l, 14 * go(f, 160, 173)); } } });
@@ -999,7 +1189,7 @@ E('two', 'Which way?', 176, { pose: f => { const p = f > 74 && f < 116, s = p ? 
 
 /* she is supposed to be blind. He is the best they ever had */
 ITEMS.scales = (d, x, y) => flat(d, GOLD, l => { rect(l, x - 9, y - 4, 19, 1); rect(l, x, y - 6, 1, 3); rect(l, x - 9, y - 1, 7, 2); rect(l, x + 3, y - 1, 7, 2); });
-E('justice', 'Blind, as it should be', 176, { item: 'scales', at: [6, 55], pose: f => { const pk = bump(f, 0, 6, 8, 16) + go(f, 164, 170) * (1 - go(f, 175, 176)); if (f < 16 || f > 162) return pose(DOWN(7, 49), f < 16 ? bump(f, -1, 6, 8, 16) : go(f, 163, 170));  const up = go(f, 18, 28) * (1 - go(f, 152, 162)), b = bump(f, 116, 122, 126, 132) + bump(f, 134, 138, 142, 148); return { dy: -14 * up, hy: -1 + 3 * b, hx: -3 * b, ha: 4 * Math.sin(TAU * f / 48) * (f < 100 ? 1 : 0), e1: f > 40 && f < 60 ? .3 : 0, e2: f > 62 && f < 82 ? -.3 : 0, chew: f > 124 && f < 156 ? chew(f) : 0, tail: wag(f, 146, 158), noshadow: 1 }; }, bg: (d, f) => rises(d, go(f, 18, 28) * (1 - go(f, 152, 162)), 38, l => { boxed(l, 18, 42 + 0, 40, 3, STONE); boxed(l, 21, 45, 34, 12, STONE); word(l, 26, 48, 'JUSTICE', STONE[0]); }), fx: (d, f, P) => { const k = 1; for (const [m, at, x, y] of [[-1, 120, -5, 38], [1, 138, 22, 39]]) { /* what he weighed rolls off and down */ const g = f - at, h = y - 2.4 * g + .26 * g * g; if (g < 0 || g > 20) continue; const b = layer(); (m < 0 ? ITEMS.apple : ITEMS.yuzu)(b, Math.round(x + (m < 0 ? -.4 : -.9) * g), Math.round(Math.min(h, 55))); lower(d, b, Math.max(0, h - 55)); } if (f < 8 || f > 170) return ITEMS.scales(d, 6, 55); if (f < 30 || f > 148) { const [x, y] = tip(P); return ITEMS.scales(d, Math.round(x) - 1, Math.round(y) + 6); } const [x, y] = tip(P), a = f < 110 ? .34 * Math.sin(TAU * f / 36) * (1 - ramp(f, 84, 104)) + .3 * go(f, 88, 104)  : .3 - .6 * go(f, 120, 128) + .3 * go(f, 138, 146), u = Math.round(x) - 1, v = Math.round(y) + 3; grow(d, k, u, v - 3, l => { flat(l, GOLD, m => { rect(m, u, v - 3, 1, 4); line(m, u - 11 * Math.cos(a), v + 11 * Math.sin(a), u + 11 * Math.cos(a), v - 11 * Math.sin(a), 1, 2); }); for (const m of [-1, 1]) { const p = Math.round(u + m * 11 * Math.cos(a)), q = Math.round(v - m * 11 * Math.sin(a)); line(l, p, q, p - 3, q + 7, GOLD[0]); line(l, p, q, p + 3, q + 7, GOLD[0]); part(l, t => rect(t, p - 4, q + 8, 9, 2), GOLD, { tidy: false }); { const t = ramp(f, m < 0 ? 32 : 38, m < 0 ? 42 : 48); if (t > 0 && f < (m < 0 ? 120 : 138)) (m < 0 ? ITEMS.apple : ITEMS.yuzu)(l, p, lerp(-24, q + 7, t * t)); } } }); } });
+E('justice', 'Blind, as it should be', 176, { item: 'scales', at: [6, 55], pose: f => { const pk = bump(f, 0, 6, 8, 16) + go(f, 164, 170) * (1 - go(f, 175, 176)); if (f < 16 || f > 162) return pose(DOWN(7, 49), f < 16 ? bump(f, -1, 6, 8, 16) : go(f, 163, 170));  const up = go(f, 18, 28) * (1 - go(f, 152, 162)), b = bump(f, 116, 122, 126, 132) + bump(f, 134, 138, 142, 148); return { dy: -14 * up, hy: -1 + 3 * b, hx: -3 * b, ha: 4 * Math.sin(TAU * f / 48) * (f < 100 ? 1 : 0), e1: f > 40 && f < 60 ? .3 : 0, e2: f > 62 && f < 82 ? -.3 : 0, chew: f > 124 && f < 156 ? chew(f) : 0, tail: wag(f, 146, 158), noshadow: 1 }; }, bg: (d, f) => rises(d, go(f, 18, 28) * (1 - go(f, 152, 162)), 38, l => { boxed(l, 18, 42 + 0, 40, 3, STONE); boxed(l, 21, 45, 34, 12, STONE); word(l, 26, 48, 'JUSTICE', STONE[0]); }), fx: (d, f, P) => { const k = 1; for (const [m, at, x, y] of [[-1, 120, -5, 38], [1, 138, 22, 39]]) { /* what he weighed rolls off and down */ const g = f - at, h = y - 2.4 * g + .26 * g * g; if (g < 0 || g > 20) continue; const b = layer(); (m < 0 ? ITEMS.apple : ITEMS.yuzu)(b, Math.round(x + (m < 0 ? -.4 : -.9) * g), Math.round(Math.min(h, 55))); lower(d, b, Math.max(0, h - 55)); } if (f < 8 || f > 170) return ITEMS.scales(d, 6, 55); if (f < 30 || f > 148) { const [x, y] = tip(P); return ITEMS.scales(d, Math.round(x) - 1, Math.round(y) + 6); } const [x, y] = tip(P), a = f < 110 ? .34 * Math.sin(TAU * f / 36) * (1 - ramp(f, 84, 104)) + .3 * go(f, 88, 104)  : .3 - .6 * go(f, 120, 128) + .3 * go(f, 138, 146), u = Math.round(x) - 1, v = Math.round(y) + 3; grow(d, k, u, v - 3, l => { part(l, m => { rect(m, u - 1, v - 4, 3, 4); line(m, u - 12 * Math.cos(a), v + 12 * Math.sin(a), u + 12 * Math.cos(a), v - 12 * Math.sin(a), 1, 3); }, GOLD, { tidy: false }); for (const m of [-1, 1]) { const p = Math.round(u + m * 12 * Math.cos(a)), q = Math.round(v - m * 12 * Math.sin(a)) + 1; line(l, p, q, p - 5, q + 7, GOLD[0]); line(l, p, q, p + 5, q + 7, GOLD[0]); { const t = ramp(f, m < 0 ? 32 : 38, m < 0 ? 42 : 48); if (t > 0 && f < (m < 0 ? 120 : 138)) (m < 0 ? ITEMS.apple : ITEMS.yuzu)(l, p, lerp(-24, q + 8, t * t)); } part(l, t => { rect(t, p - 6, q + 8, 13, 2); rect(t, p - 4, q + 10, 9, 1); }, GOLD, { tidy: false }); } }); } });
 
 /* a stick, a blindfold, and three goes. The blindfold was his own */
 const CANDY = [REDS[1], GOLD[1], BLUE[1], ROSE[1], GREEN[1], '#8b62e0'];
@@ -1007,10 +1197,62 @@ ITEMS.bat = (d, x, y) => { flat(d, WOOD, m => rect(m, x - 10, y - 1, 21, 2)); fo
 E('swing', 'Three goes', 184, { item: 'bat', at: [6, 55], pose: f => { if (f < 24) return pose(DOWN(14, 50), bump(f, 0, 8, 11, 22)); if (f > 122 && f < 138) return pose(DOWN(14, 50), bump(f, 122, 129, 131, 138));  const s = [30, 58, 86].map(a => bump(f, a, a + 6, a + 7, a + 9)), w = [30, 58, 86].map(a => bump(f, a + 7, a + 9, a + 11, a + 18)), a = s[0] + s[1] + s[2], b = w[0] + w[1] + w[2]; return { ha: 18 * a - 26 * b, hx: 3 * a - 4 * b, hy: -2 * a + 3 * b, lean: -3 * b, face: f > 106 && f < 124 ? 0 : 1, by: f > 139 && f < 144 ? 3 : 0, wy: f > 139 && f < 146 ? 2 : 0, chew: f > 154 ? chew(f) : 0, ...(f > 154 && f < 172 ? { hy: 8 * bump(f, 154, 160, 166, 172), hx: -4 * bump(f, 154, 160, 166, 172) } : {}), tail: wag(f, 150, 170, 2) }; }, bg: (d, f) => { const dn = go(f, 4, 22), y0 = lerp(-30, -5, dn), a = .16 * Math.sin(f / 7) + (f > 95 && f < 125 ? .5 * Math.sin((f - 95) / 5) * (1 - ramp(f, 95, 125)) : 0); if (f < 138) { const k = f < 130 ? 0 : (f - 130) ** 2 * .4; inFrame(22 - 0, y0 - 24, a * (f < 130 ? 1 : 0), 0, 0, () => { { const r = f < 130 ? 0 : (f - 129) * 5; if (22 - r > -8) line(d, 0, -8, 0, 22 - r, WOOD[1]); } const l = layer(); inFrame(0, 24 + k, 0, 0, 0, () => { part(l, m => { ell(m, 0, 4, 7, 4); poly(m, [[-7, 4], [-5, -5], [-2, -5], [-2, 4]]); for (const x of [-5, 3]) rect(m, x, 7, 3, 4); rect(m, 5, -1, 3, 3); }, ROSE, { tidy: false }); for (const [y, c] of [[1, GOLD[1]], [4, TEAL[1]], [6, '#8b62e0']]) rect(l, -5, y, 11, 1, c); }); l.forEach((c, i) => { if (c) d[i] = c; }); }); } }, held: (d, f, P) => { if (f < 9 || f > 129) return; const [x, y] = tip(P); inFrame(x, y, P.ha * DEG * 1.4 * (f > 24 && f < 122 ? 1 : 0), 0, 0, () => ITEMS.bat(d, -7, 0)); }, fx: (d, f) => { if (f < 9 || f > 129) ITEMS.bat(d, 6, 55); hits(d, f, 139, 24, 14); for (let i = 0; i < 16; i++) { const k = f - 139; if (k < 0) break; const t = clamp(k / (12 + i % 5)), x = 23 + (i - 7.5) * 3.6 * t, y = lerp(14, 54 - (i % 3), t * t) - 10 * arc(t) * hash(i + 3), z = f < 160 ? 1 : 1 - ramp(f, 160 + i, 166 + i); if (z > .3 && !(t >= 1 && x > 24 && x < 52 && 0)) { rect(d, Math.round(x), Math.round(y), 3, 2, CANDY[i % 6]); rect(d, Math.round(x) - 1, Math.round(y), 1, 1, WHITE); } } for (const a of [40, 68, 96]) { const k = f - a; if (k >= 0 && k < 5) for (let i = 0; i < 5; i++) raw(d, -2 + i * 2, 38 - i * 5 + k, WHITE); } } });
 
 /* the zebra crossing in the north of London */
-E('abbey', 'Across the road', 168, { pose: f => { const w = f > 18 && f < 136, x = lerp(15, -14, ramp(f, 18, 136)); return { ...(w && !(f > 74 && f < 96) ? step(f, .5, 16, 3) : f > 74 && f < 96 ? feet([-4, 0], [-1, 0], [3, 0], [5, 0]) : {}), dx: f < 18 ? 15 * go(f, 4, 17) : f > 136 ? -14 * (1 - go(f, 140, 156)) : f > 74 && f < 96 ? lerp(15, -14, ramp(74, 18, 136)) : f > 95 ? lerp(lerp(15, -14, ramp(74, 18, 136)), -14, ramp(f, 95, 136)) : x, hx: 0, hy: f % 16 < 4 && w ? 1 : 0, tail: w && f % 16 < 8 ? 1 : 0 }; }, bg: (d, f) => { scene(d, f, 168, l => { for (const x of [-4, 73]) { boxed(l, x, 30, 3, 27, WOOD); part(l, m => { ell(m, x + 1, 18, 9, 11); ell(m, x + (x < 0 ? 5 : -4), 24, 6, 6); }, GREEN); } boxed(l, 8, 24, 46, 6, GREEN); boxed(l, 26, 12, 14, 12, CREAM); poly(l, [[24, 12], [42, 12], [33, 5]], '#8a4a3a'); for (const [x, y] of [[28, 15], [34, 15], [28, 20], [34, 20]]) rect(l, x, y, 3, 3, BLUE[0]); }, 32); const k = go(f, 2, 12) * (1 - go(f, 155, 167)); for (let i = 0; i < 9; i++) if (k > i / 9) rect(d, -13 + i * 11, 55, 7, 2, WHITE); }, fx: (d, f) => { const w = !(f > 74 && f < 96), t = f < 75 ? f : f < 96 ? 74 : f; [[59, 1], [75, 2], [91, 0]].forEach(([x, k], i) => cria(d, x + lerp(15, -14, ramp(t < 75 ? t : lerp(74, 136, ramp(t, 95, 136)), 18, 136)) + 26 * (1 - go(f, 4, 17)) + 26 * go(f, 142, 160), 55, f + i * 5, { kind: k, walk: w })); if (f > 78 && f < 84) { star(d, 60, -4, 3, WHITE); } } });
+const STREET = d => view(d, 'street', -14, -18, 100, 75, l => {
+  rect(l, -14, -18, 100, 44, '#8fcdef'); rect(l, -14, 2, 100, 24, '#b4def4'); rect(l, -14, 14, 100, 12, '#d6eef9');
+  for (const [x, y, w] of [[27, -11, 11], [44, -4, 8]]) { rect(l, x, y, w, 2, WHITE); rect(l, x + 2, y - 2, w - 5, 2, WHITE); rect(l, x + 1, y + 2, w - 3, 1, '#d6eef9'); }
+  /* the far end, where the trees meet */
+  crown2(l, [[30, 16, 5], [35, 18, 4], [40, 18, 4], [45, 15, 5]], ['#4f8f78', '#6aa98a', '#86c09a', '#a5d4ac']);
+  /* the road, narrower and narrower */
+  rect(l, -14, 26, 100, 31, '#c9bfae'); poly(l, [[-60, 57], [34, 22], [42, 22], [136, 57]], '#c9bfae'); poly(l, [[-44, 57], [35, 22], [41, 22], [120, 57]], '#e6dfd0'); poly(l, [[-41, 57], [35.6, 22], [40.4, 22], [117, 57]], '#74748c'); poly(l, [[-20, 57], [37, 22], [39, 22], [96, 57]], '#7e7e97');
+  for (const [y, h] of [[25, 1], [28, 1], [32, 2]]) rect(l, 38, y, 1, h, '#efeee8');
+  /* a white house with a flat roof, behind a wall */
+  rect(l, 53, 2, 20, 24, '#f4efe2'); rect(l, 53, 2, 3, 24, WHITE); rect(l, 52, 0, 22, 2, '#cfc6b4'); rect(l, 52, 0, 22, 1, WHITE); rect(l, 53, 13, 20, 1, '#cfc6b4'); rect(l, 66, -5, 4, 5, '#a8523c'); rect(l, 66, -5, 1, 5, '#cc7658'); rect(l, 65, -6, 6, 1, '#7d3a2c');
+  for (const x of [57, 63, 69]) { rect(l, x, 4, 3, 6, '#5b7fa8'); rect(l, x, 4, 1, 6, '#9cc3e2'); rect(l, x, 7, 3, 1, WHITE); rect(l, x, 16, 3, 5, '#5b7fa8'); rect(l, x, 16, 1, 5, '#9cc3e2'); }
+  /* trees down both sides, the near ones last */
+  for (const [x, y, h] of [[23, 14, 14], [50, 14, 13]]) { rect(l, x, y, 2, h, '#5f4434'); rect(l, x, y, 1, h, '#8a6549'); }
+  crown2(l, [[25, 10, 6], [21, 6, 6], [27, 5, 5]]); crown2(l, [[50, 10, 5], [53, 6, 5]]);
+  for (const [x, y, h] of [[7, 8, 26], [77, 8, 26]]) { rect(l, x, y, 4, h, '#5f4434'); rect(l, x, y, 2, h, '#8a6549'); rect(l, x + 1, y + 6, 1, 5, '#5f4434'); rect(l, x - 1, y + h - 2, 6, 2, '#5f4434'); }
+  crown2(l, [[-9, 8, 11], [14, 6, 9], [3, 10, 10], [-6, -8, 11], [8, -9, 11], [17, -4, 7]]); crown2(l, [[88, 8, 11], [71, 6, 8], [80, 10, 9], [86, -8, 11], [76, -8, 9]]);
+  rect(l, -14, 25, 33, 9, '#2f7d4c'); rect(l, 56, 25, 30, 9, '#2f7d4c'); for (let x = -14; x < 86; x += 3) if (x < 17 || x > 56) { rect(l, x, 25 + (x & 1), 2, 1, '#4ea35c'); rect(l, x + 1, 28 + (x & 1), 2, 1, '#1f5a3c'); }
+  for (const x of [7, 77]) { rect(l, x, 24, 4, 9, '#5f4434'); rect(l, x, 24, 2, 9, '#8a6549'); }
+  /* the low white wall somebody is always writing on */
+  poly(l, [[-14, 30], [19, 25], [19, 29], [-14, 38]], '#ded6c6'); poly(l, [[-14, 29], [19, 24.4], [19, 25.4], [-14, 31]], WHITE); poly(l, [[86, 32], [56, 25], [56, 29], [86, 39]], '#ded6c6'); poly(l, [[86, 31], [56, 24.4], [56, 25.4], [86, 33]], WHITE);
+  /* one small round car parked half on the pavement, and a black one further down */
+  const car = (x, y, C, k) => { part(l, m => { ell(m, x, y - 8 * k, 5.4 * k, 4.6 * k); rect(m, x - 8 * k, y - 7 * k, 16 * k, 5 * k); }, C); rect(l, x - 4 * k, y - 10.4 * k, 8 * k, 3 * k, '#5b7fa8'); rect(l, x - 4 * k, y - 10.4 * k, 3 * k, 1, '#c4e2f4'); for (const m of [-1, 1]) { rect(l, x + m * 6 * k - (m > 0 ? 1 : 0), y - 5 * k, 2, 2, GOLD[2]); rect(l, x + (m > 0 ? 4 * k : -8 * k), y - 2 * k, 4 * k, 2.4 * k, INK); } rect(l, x - 3 * k, y - 3 * k, 6 * k, 1, C[0]); };
+  car(48, 34, ['#2a2738', '#46425c', '#77729a'], .8); car(15, 40, ['#c9c3b6', '#f1ede2', WHITE], 1.15);
+  /* the crossing */
+  rect(l, -14, 43, 100, 1, '#8d8da6'); for (let i = -4; i <= 4; i++) { const a = 38 + i * 14, b = 38 + i * 17; poly(l, [[a - 3.6, 45], [a + 3.6, 45], [b + 4.6, 57], [b - 4.6, 57]], '#f2efe6'); poly(l, [[b - 4.2, 54], [b + 4.4, 54], [b + 4.6, 57], [b - 4.6, 57]], WHITE); }
+});
+/* Four of them, one behind the other. Then once more, backwards: somebody has blinked, he hears */
+const ABBEY = { at: f => -14 * ramp(f, 24, 64) + 14 * ramp(f, 100, 140), still: f => f > 63 && f < 101, legs: f => { const go2 = f < 64 ? step(f - 24, .35, 16, 3) : step(-(f - 100), .35, 16, 2), P = feet([-5, -3], [4, 0], [-4, 0], [5, 0]), k = bump(f, 58, 64, 100, 106); return Object.fromEntries(Object.keys(P).map(n => [n, lerp(go2[n], P[n], k)])); } };
+E('abbey', 'Across the road', 168, {
+  pose: f => { const w = f > 23 && f < 141, moves = w && !ABBEY.still(f); return { ...(w ? ABBEY.legs(f) : {}), dx: ABBEY.at(f), hy: moves && f % 16 < 4 ? 1 : 0, tail: moves ? (f % 16 < 8 ? 1 : 0) : 0, face: f > 78 && f < 94 ? 0 : 1, wy: f > 70 && f < 73 ? -1 : 0, e2: f > 78 && f < 94 ? .3 : 0, chew: f > 144 && f < 158 ? chew(f) : 0 }; },
+  bg: (d, f) => scene(d, f, 168, STREET, 36),
+  fx: (d, f) => {
+    if (f > 12 && f < 155) { const t = layer(), far = 30 * (1 - ramp(f, 16, 62)) + 30 * ramp(f, 102, 144); [[60, 1], [74, 2], [88, 0]].forEach(([x, k], i) => criaAt(t, x + ABBEY.at(f) + 6 + far * (1 + i * .1), 55, f + i * 5, { kind: k, walk: !ABBEY.still(f), up: f > 72 && f < 98 ? 1 : 0 })); window2(d, t, -14, -18, 100, 75); }
+    if (f > 66 && f < 72) for (let i = 0; i < d.length; i++) { const x = i % W - OX, y = (i / W | 0) - OY; if (x >= -14 && x < 86 && y >= -18 && y < 57 && (f < 69 ? (x + y) % 2 : (x + 2 * y) % 5 === 0)) d[i] = WHITE; }
+    says2(d, f, 78, 98, 34, 2, 'AGAIN?', -1); } });
 
 /* they came all this way for the ruins */
-E('selfie', 'They came for the ruins', 160, { pose: f => { const k = bump(f, 24, 50, 110, 128); return { face: f > 40 && f < 118 ? 0 : 1, hx: 6 * k, hy: 0 * k, chew: f > 44 && f < 116 ? chew(f) : 0, ha: f > 84 && f < 104 ? 6 : 0, dx: Math.round(-2 * k), ...(f > 24 && f < 44 ? step(f, .3, 10, 2) : {}), tail: wag(f, 60, 100) }; }, bg: (d, f) => scene(d, f, 160, l => { boxed(l, -13, -8, 80, 66, ['#6cb6e8', '#a9dcf8', '#d8f3ff']); part(l, m => blob(m, [[14, 58], [22, 22], [30, 2], [36, -4], [42, 4], [48, 24], [60, 58]]), ['#2c6a4b', '#46926a', '#7ac08f']); part(l, m => blob(m, [[44, 58], [52, 26], [58, 20], [67, 36], [67, 58]]), ['#24573e', '#3a7a58', '#5fa87c']); for (const [x, y, w] of [[-12, 40, 26], [-12, 46, 34], [-12, 52, 78]]) { part(l, m => rect(m, x, y, w, 6), GREEN, { tidy: false }); rect(l, x, y + 3, w, 3, STONE[1]); for (let i = 0; i < w; i += 5) rect(l, x + i, y + 3, 1, 3, STONE[0]); } boxed(l, -8, 28, 12, 12, STONE); poly(l, [[-8, 28], [4, 28], [-2, 21]], STONE[1]); rect(l, -4, 33, 3, 7, INK); for (const [x, y] of [[46, -4], [-6, 2]]) { rect(l, x, y, 14, 2, WHITE); rect(l, x + 3, y - 2, 8, 2, WHITE); } }, 26), fx: (d, f) => { const k = bump(f, 56, 62, 100, 108); if (k > .1) for (const [x, y, i, j] of [[-10, -5, 1, 1], [63, -5, -1, 1], [-10, 54, 1, -1], [63, 54, -1, -1]]) { rect(d, i > 0 ? x : x - 7, y, 8, 2, WHITE); rect(d, x, j > 0 ? y : y - 6, 2, 8, WHITE); } if (f > 60 && f < 100 && f % 12 < 6) ell(d, 58, -1, 1.6, 1.6, REDS[1]); if (f > 78 && f < 82) for (let i = 0; i < d.length; i++) { const x = i % W - OX, y = (i / W | 0) - OY; if (x > -13 && x < 67 && y > -8 && y < 56 && (x + y) % 2) d[i] = WHITE; } } });
+const RUINS = d => view(d, 'ruins', -14, -18, 100, 75, l => {
+  rect(l, -14, -18, 100, 75, '#8cc9ea'); rect(l, -14, -4, 100, 60, '#b5dff2'); rect(l, -14, 10, 100, 46, '#dcf0f6');
+  /* far mountains, two rows in the haze */
+  poly(l, [[-14, 14], [-4, 4], [4, 10], [12, 2], [22, 12], [58, 12], [66, 4], [74, 9], [86, 0], [86, 50], [-14, 50]], '#a3cbd6'); poly(l, [[-14, 22], [-8, 14], [2, 20], [10, 15], [22, 24], [56, 22], [70, 13], [78, 18], [86, 12], [86, 50], [-14, 50]], '#7fb2b8');
+  /* the steep one everybody knows, and the small one beside it. Light from the left, bare rock on the right */
+  const PEAK = [[12, 44], [19, 33], [23, 24], [25, 13], [29, 3], [31, -5], [36, -10], [42, -11], [47, -8], [49, -1], [54, 5], [56, 14], [62, 22], [66, 32], [76, 44]], CREST = [[6, 44], [10, 34], [15, 25], [18, 23], [21, 26], [24, 34], [28, 44]];
+  poly(l, PEAK, '#3f8155'); poly(l, [[42, -11], [47, -8], [49, -1], [54, 5], [56, 14], [62, 22], [66, 32], [76, 44], [50, 44], [54, 32], [48, 24], [50, 14], [44, 7], [46, -2]], '#2a5f4a'); poly(l, [[19, 33], [23, 24], [25, 13], [29, 3], [31, -5], [36, -10], [39, -10], [34, -2], [35, 6], [29, 14], [30, 24], [24, 33], [20, 44], [12, 44]], '#5da067');
+  for (const [x, y, h] of [[38, -6, 6], [41, 1, 9], [36, 12, 9], [43, 14, 10], [53, 13, 8], [49, 3, 7], [57, 24, 8], [33, 24, 7], [40, 26, 9], [28, 8, 6], [31, 0, 5]]) { rect(l, x, y, 1, h, x > 44 ? '#6f7f88' : '#93a79a'); rect(l, x + 1, y + 2, 2, h - 3, x > 44 ? '#57686f' : '#7a9186'); }
+  poly(l, CREST, '#3f8155'); poly(l, [[18, 23], [21, 26], [24, 34], [28, 44], [19, 44], [20, 33]], '#2a5f4a'); poly(l, [[10, 34], [15, 25], [17, 23.6], [14, 34], [10, 44], [6, 44]], '#5da067');
+  /* clouds hang between them */
+  for (const [x, y, w] of [[-14, 27, 22], [2, 30, 18], [58, 28, 28], [50, 32, 20]]) { rect(l, x, y, w, 3, '#f4fafc'); rect(l, x + 3, y - 1, w - 7, 1, '#f4fafc'); rect(l, x + 2, y + 3, w - 3, 1, '#dcecf2'); }
+  /* terraces, step by step down to him */
+  for (const [y, a, b] of [[34, -14, 8], [39, -14, 16], [44, -14, 86], [50, -14, 86]]) { rect(l, a, y, b - a, 7, '#8a8794'); rect(l, a, y, b - a, 2, '#7ac25f'); rect(l, a, y + 2, b - a, 1, '#4b8a48'); for (let r = 0; r < 2; r++) for (let x = a + (r ? 0 : 3); x < b; x += 6) { rect(l, x, y + 3 + r * 2, 5, 1, '#b4b1bd'); rect(l, x + 5, y + 3 + r * 2, 1, 2, '#6b6877'); } } rect(l, 78, 37, 8, 7, '#8a8794'); rect(l, 74, 41, 12, 3, '#8a8794'); rect(l, 78, 37, 8, 2, '#7ac25f'); rect(l, 74, 41, 4, 2, '#7ac25f');
+  rect(l, -14, 53, 100, 4, '#69ae55'); for (let x = -13; x < 86; x += 5) rect(l, x, 54 + (x & 1), 2, 1, '#8fd070');
+  /* two houses without roofs. The gables still stand */
+  const ruin = (x, y, w, h) => { poly(l, [[x, y], [x, y - h], [x + w / 2, y - h - w * .42], [x + w, y - h], [x + w, y]], '#a5a2b0'); rect(l, x, y - h, 1, h, '#c9c7d2'); rect(l, x + w - 1, y - h, 1, h, '#7a7787'); for (let j = 1; j < h; j += 2) for (let i = 1 + (j % 4); i < w - 2; i += 4) rect(l, x + i, y - j, 2, 1, '#c1becb'); rect(l, x + (w >> 1) - 1, y - 6, 3, 6, '#38364a'); rect(l, x + (w >> 1) - 2, y - 7, 5, 1, '#d8d6de'); };
+  ruin(-11, 34, 12, 8); ruin(1, 39, 11, 7); ruin(76, 41, 9, 6);
+});
+E('selfie', 'They came for the ruins', 160, { pose: f => { const k = bump(f, 24, 50, 110, 128); return { face: f > 40 && f < 118 ? 0 : 1, hx: 6 * k, hy: 0 * k, chew: f > 44 && f < 116 ? chew(f) : 0, ha: f > 84 && f < 104 ? 6 : 0, dx: Math.round(-2 * k), ...(f > 24 && f < 44 ? step(f, .3, 10, 2) : {}), tail: wag(f, 60, 100) }; }, bg: (d, f) => scene(d, f, 160, RUINS, 36), fx: (d, f) => { const k = bump(f, 56, 62, 100, 108); if (k > .1) for (const [x, y, i, j] of [[-10, -14, 1, 1], [81, -14, -1, 1], [-10, 53, 1, -1], [81, 53, -1, -1]]) { rect(d, i > 0 ? x : x - 7, y, 8, 2, WHITE); rect(d, x, j > 0 ? y : y - 6, 2, 8, WHITE); } if (f > 60 && f < 100 && f % 12 < 6) ell(d, 76, -9, 1.6, 1.6, REDS[1]); if (f > 78 && f < 82) for (let i = 0; i < d.length; i++) { const x = i % W - OX, y = (i / W | 0) - OY; if (x >= -14 && x < 86 && y >= -18 && y < 57 && (x + y) % 2) d[i] = WHITE; } } });
 
 /* straight from under his fringe, where it was dark and dry. It still flies */
 ITEMS.rug = (d, x, y) => { part(d, l => { rect(l, x - 5, y - 4, 11, 5); }, VELVET, { tidy: false }); ell(d, x + 4, y - 1.5, 1, 1, GOLD[1]); rect(d, x - 3, y - 4, 1, 5, GOLD[1]); };
@@ -1018,21 +1260,25 @@ const rugAt = (d, x, y, w, f, k) => { const C = VELVET, q = (i, o) => Math.round
 E('carpet', 'It still flies', 184, { item: 'rug', at: [9, 55], pose: f => { const u = go(f, 38, 66) * (1 - go(f, 134, 160)), h = bump(f, 16, 22, 24, 30), t = f > 60 && f < 140; return { dy: -20 * u - 5 * arc(ramp(f, 22, 30)) + (t ? Math.round(1.6 * Math.sin(f / 6)) : 0) - (f > 26 && f < 172 ? 2 : 0) - 0 * h, hy: f < 14 ? 14 * bump(f, 0, 5, 8, 14) : 0, hx: f < 14 ? -6 * bump(f, 0, 5, 8, 14) : t ? -2 : 0, lift: t && f > 76 && f < 118 ? 2 : t && f > 72 && f < 122 ? 1 : 0, eye: f < 96 ? 'wide' : 'happy', wx: t ? 1 : 0, wy: t && f % 6 < 3 ? -1 : 0, beak: f > 98 && f < 114 ? .5 : 0, by: f > 34 && f < 44 ? 1 : 0, l1x: -2 * u, l3x: 2 * u, tail: u > .5 && f % 8 < 4 ? 1 : 0, face: f > 98 && f < 112 ? 0 : 1, noshadow: f > 40 && f < 158 ? 1 : 0 }; }, bg: (d, f, P) => { if (f > 56 && f < 144) for (const [x, y, v] of [[80, -10, 1.1], [120, 10, .8], [150, -4, 1]]) { const u = ((x - (f - 56) * v * 1.4 + 200) % 130) - 26, k = Math.min(1, (f - 56) / 10, (144 - f) / 10, (u + 14) / 8, (84 - u) / 8); if (k > .2) grow(d, k, u, y, l => { rect(l, u - 6, y, 13, 3, '#dfe6fb'); rect(l, u - 3, y - 2, 7, 2, '#dfe6fb'); }); } }, fx: (d, f, P) => { if (f < 10) return ITEMS.rug(d, 9, 55); if (f > 175) return ITEMS.rug(d, 9, 55); const w = Math.round(lerp(4, 24, go(f, 10, 20) * (1 - go(f, 166, 175)))), on = f > 28 && f < 162; rugAt(d, Math.round(lerp(9, 36, go(f, 10, 20) * (1 - go(f, 166, 175)))), on ? 55 + P.dy + 1 : 54, w, f, go(f, 30, 44) * (1 - go(f, 150, 164))); } });
 
 /* somebody had to, and he was standing there */
-const tub = l => { boxed(l, -15, 46, 20, 10, BLUE); rect(l, -14, 46, 18, 2, '#bfe6ff'); };
+const tub = (d, back) => { if (back === 1) return; const l = layer(); part(l, m => poly(m, [[-15, 45], [6, 45], [3, 56.9], [-12, 56.9]]), SILVER, { tidy: false }); part(l, m => rect(m, -16, 44, 23, 2), SILVER, { tidy: false }); rect(l, -15, 45, 21, 1, '#3f8fd6'); for (const [x, w] of [[-13, 4], [-5, 6], [3, 2]]) rect(l, x, 45, w, 1, '#a9dcf8'); for (const y of [49, 53]) { rect(l, y > 50 ? -12 : -13, y, y > 50 ? 15 : 17, 1, SILVER[0]); } rect(l, -9, 47, 2, 9, WHITE); for (const x of [-16, 6]) rect(l, x, 46, 1, 2, SILVER[0]); for (let i = 0; i < l.length; i++) if (l[i] && i % W < W - 2) d[i + 2] = l[i]; };
 E('mop', 'Somebody had to', 184, { pose: f => {
   const in1 = bump(f, 26, 34, 46, 52), dn = bump(f, 60, 68, 118, 126), k = Math.max(in1, dn), s = Math.sin((f - 68) * .4), w = bump(f, 138, 142, 152, 158), dx = keys(f, [12, 0], [26, -12], [50, -12], [62, 5], [68, 5], [116, 17], [122, 17], [138, 0]);
   const walks = f > 12 && f < 26 ? step(f, .9, 14, 3) : f > 50 && f < 62 || f > 68 && f < 116 ? step(-f, .8, 14, 2) : f > 122 && f < 138 ? step(f, .9, 14, 3) : {};
   return { ...walks, dx, bow: k > .5 ? 1 : 0, hx: -17 * in1 + (-13 + 4 * s) * dn, hy: (19 + (f > 36 && f < 45 && f % 6 < 3 ? -3 : 0)) * in1 + 23 * dn, lean: -5 * k, wx: dn > .5 ? Math.round(-2 * Math.cos((f - 68) * .4)) : w > .3 ? (f % 4 < 2 ? 3 : -3) : 0, bulge: Math.max(dn, .6 * in1) + (f > 45 && f < 68 ? .5 : 0), ha: w > .3 ? (f % 4 < 2 ? 9 : -9) : 0, tail: dn > .5 ? (s > 0 ? 1 : -1) : 0, face: f > 160 && f < 176 ? 0 : 1 }; },
 bg: (d, f) => sunk(d, go(f, 0, 12) * (1 - go(f, 170, 183)), 14, tub), fx: (d, f, P) => {
-  if (f > 27 && f < 50) { const l = layer(); tub(l); const e = (49 + OY) * W; for (let i = e; i < l.length; i++) if (l[i]) d[i] = l[i]; }
+  if (f > 27 && f < 50) { const l = layer(); tub(l); const e = (47 + OY) * W; for (let i = e; i < l.length; i++) if (l[i]) d[i] = l[i]; }
   if (f > 35 && f < 50) for (let i = 0; i < 6; i++) { const q = (f - 35 + i * 3) % 9; drop(d, -5 + (i - 2.5) * (2 + q * .5), 44 - 5 * arc(q / 9) + q * .4); }
   if (f > 50 && f < 68) for (let i = 0; i < 3; i++) drop(d, CX + P.hx + P.dx + (i - 1) * 5, Math.min(54, 38 + ((f * 2 + i * 5) % 14)));
   const n = 26 * ramp(f, 66, 116) * (1 - go(f, 168, 180)); if (n > 1) rect(d, 6, 56, Math.round(n), 1, '#8be0da');
   if (f > 120 && f < 168) twinkle(d, f, [[10, 50, 0], [20, 53, 20], [30, 50, 34]], '#d8f3ff'); if (f > 138 && f < 162) for (let i = 0; i < 9; i++) { const q = (f - 138 + i * 3) % 14; drop(d, 26 + (i - 4) * (1.4 + q * .5), 24 + q * 1.8 - 4 * arc(q / 14)); } says2(d, f, 158, 178, 40, 6, 'NEXT', -1); } });
 
 /* there is no stair, and there is no ladder. There is a fringe */
+const TOWER = l => { boxed(l, 6, 34, 54, 24, STONE); for (let r = 0; r < 6; r++) for (let i = -1; i < 8; i++) { const a = Math.max(6, 6 + i * 8 + (r % 2) * 4), b = Math.min(60, 13 + i * 8 + (r % 2) * 4), y = 35 + r * 4; if (b - a < 1) continue; const n = (i * 5 + r * 3) % 7; rect(l, a, y, b - a, 3, n === 1 ? '#aeabc2' : n === 4 ? '#8d8aa4' : STONE[1]); rect(l, a, y, b - a, 1, n === 1 ? STONE[2] : '#b4b1c8'); rect(l, a, y + 3, b - a, 1, STONE[0]); if (b < 60) rect(l, b, y, 1, 4, STONE[0]); }
+  part(l, m => { ell(m, 41, 45, 4, 4); rect(m, 37, 45, 8, 8); }, NIGHT, { tidy: false }); rect(l, 41, 42, 1, 11, STONE[0]); rect(l, 38, 47, 7, 1, STONE[0]); boxed(l, 36, 53, 11, 2, STONE); for (const [x, y] of [[35, 52], [38, 51], [43, 52], [46, 51]]) { rect(l, x, y, 2, 2, GREEN[1]); rect(l, x, y - 1, 1, 1, ROSE[1]); }
+  crown2(l, [[55, 53, 4], [58, 47, 3], [57, 42, 2]]);
+  for (let i = 0; i < 7; i++) { boxed(l, 5 + i * 8, 29, 6, 6, STONE); rect(l, 5 + i * 8, 29, 6, 1, STONE[2]); rect(l, 6 + i * 8, 33, 4, 1, STONE[0]); } };
 E('rapunzel', 'Let it down', 184, { pose: f => { const p = f > 60 && f < 124; return { hy: -4 * bump(f, 24, 32, 150, 162) + (p && f % 12 < 6 ? 1 : 0), dy: -14 * go(f, 0, 14) * (1 - go(f, 166, 182)), e2: p && f % 24 < 6 ? .4 : 0, wy: 0, face: f > 134 && f < 156 ? 0 : 1, beak: f > 26 && f < 34 ? .4 : 0, noshadow: 1 }; }, fx: (d, f, P, o) => {
-  scene(d, f, 184, l => { boxed(l, 6, 34, 54, 24, STONE); for (let r = 0; r < 6; r++) for (let i = 0; i < 7; i++) rect(l, 7 + i * 8 + (r % 2) * 4, 38 + r * 4, 5, 1, STONE[0]); for (let i = 0; i < 7; i++) boxed(l, 5 + i * 8, 29, 6, 6, STONE); }, 34);
+  scene(d, f, 184, l => { TOWER(l); }, 34);
   const k = go(f, 34, 56) * (1 - go(f, 132, 148)), C = coat(o), top = 26 + P.dy + P.hy, n = Math.round((55 - top) * k); if (n > 2) { part(d, l => { for (let j = 0; j < n; j++) rect(l, 14 + (j % 6 < 3 ? 0 : 1), top + j, 6, 1); }, [C[1], C[2], C[3]], { tidy: false }); for (let j = 3; j < n; j += 6) { line(d, 15, top + j, 19, top + 2 + j, C[1]); line(d, 19, top + 3 + j, 16, top + 5 + j, C[1]); } rect(d, 14, top + n - 3, 6, 1, ROSE[1]); }
   if (f > 14 && f < 136) { const c = go(f, 62, 122), x = f < 60 ? lerp(-13, 2, go(f, 26, 58)) : 3; if (c > 0 && c < 1) inFrame(0, 0, 0, 0, 0, () => cria(d, x + 4 * c, 55 - 32 * c - (f % 12 < 6 ? 1 : 0), f, { kind: 1, walk: 1, up: 2 })); else if (f < 63) sunk(d, go(f, 14, 26), 24, l => cria(l, x, 55, f, { kind: 1, walk: f > 26 && f < 58, up: f > 56 ? 2 : 0 })); }
   if (f > 121 && f < 184) { const t = go(f, 122, 134), l = layer(); cria(l, lerp(7, 47, t), 31 - 14 * arc(t), f, { kind: 1, wag: 1, open: f % 16 < 6 }); lower(d, l, 27 * go(f, 160, 180)); } hearts(d, f, 40, 18, 3, 136); } });
@@ -1043,7 +1289,11 @@ E('barber', 'Only the ends, please', 176, { dress: f => (f > 60 && f < 134 ? { o
 SUITS.trimmed = { nomop: 1, bare: 1, hat: (d, P, S, side, X) => form(d, l => puffs(l, (side ? [[X(24), 21, 2.4], [X(28), 20.6, 2.8]] : [[23, 21, 2.4], [27, 20, 2.8], [30.6, 21, 2.2]])), S.C[0], { k: 1.2 }) };
 
 /* as long as he doesn't know, nothing happens */
-E('coyote', 'Nobody told him', 168, { post: CUT, pose: f => { const up = go(f, 2, 18) * (1 - go(f, 150, 164)), w = f > 20 && f < 66, fall = f > 118, y = 20 * up; return { ...(w ? step(f, .8, 16, 3) : {}), dx: 19 * go(f, 0, 14) - 39 * ramp(f, 20, 66) + 20 * go(f, 146, 166), dy: fall ? -20 + 20 * ramp(f, 118, 127) ** 2 - (f > 127 && f < 133 ? 3 * arc((f - 127) / 6) : 0) : -y, ...(f > 82 && f < 132 ? { lift: f < 85 ? 1 : 2, eye: f > 94 ? 'wide' : 'calm', ly: f > 92 && f < 102 ? 1 : 0, wy: f % 6 < 3 ? -1 : 0 } : {}), hy: f > 90 && f < 102 ? 4 : f > 126 && f < 134 ? 6 : 0, face: f > 103 && f < 118 ? 0 : 1, beak: f > 118 && f < 130 ? 1 : 0, e1: f > 94 && f < 130 ? .4 : 0, e2: f > 94 && f < 130 ? -.4 : 0, ...(fall && f < 128 ? { l1x: -4, l2x: -2, l3x: 3, l4x: 4 } : {}), by: f > 126 && f < 132 ? 3 : 0, chew: f > 64 && f < 82 ? chew(f) : 0, ...(f > 146 && f < 166 ? step(-f, .8, 16, 3) : {}), noshadow: f > 40 && f < 124 ? 1 : 0 }; }, bg: (d, f) => rises(d, go(f, 2, 18) * (1 - go(f, 134, 148)), 58, l => { part(l, m => blob(m, [[34, 37], [60, 36], [79, 36], [79, 60], [42, 60], [38, 52], [42, 46]]), ['#8a4a2a', '#c77a45', '#e8a870'], { tidy: false }); rect(l, 34, 36, 45, 2, GREEN[1]); for (const [x, y, w] of [[48, 44, 12], [60, 50, 16], [52, 54, 8]]) rect(l, x, y, w, 1, '#8a4a2a'); }), fx: (d, f, P) => { dust(d, f - 127, 38 + P.dx, 16); if (f > 104 && f < 118) says2(d, f, 103, 119, 26, -4, 'OH', -1); if (f > 78 && f < 100) for (let i = 0; i < 4; i++) { const x = 70 - ((f * 3 + i * 19) % 80); rect(d, x, -2 + i * 9, 6, 1, '#cfe3ff'); } } });
+const CLIFF = l => { const C = ['#7d3f26', '#b9683a', '#dd9258', '#f3b983'];
+  part(l, m => poly(m, [[33, 37], [80, 37], [80, 57.9], [46, 57.9], [44, 54], [40, 53], [42, 48], [39, 46], [40, 42], [35, 41]]), [C[0], C[1], C[2]], { tidy: false });
+  for (const [x, y, w] of [[37, 40, 42], [41, 44, 38], [42, 50, 37]]) { rect(l, x, y, w, 1, C[2]); rect(l, x + 1, y + 1, w - 1, 1, C[0]); } for (const [x, y, h] of [[52, 46, 3], [68, 42, 4], [60, 53, 4]]) { rect(l, x, y, 1, h, C[0]); rect(l, x - 1, y + h - 1, 1, 2, C[0]); } for (const [x, y] of [[44, 46], [56, 42], [64, 48], [50, 55], [73, 54]]) rect(l, x, y, 3, 1, C[3]);
+  part(l, m => rect(m, 32, 35, 48, 3), ['#2c7a4b', '#46b06a', '#8fe0a0'], { tidy: false }); for (let x = 33; x < 80; x += 3) { rect(l, x, 38, 1, 1 + (x % 4 > 1 ? 1 : 0), '#46b06a'); } for (const x of [37, 52, 71]) { rect(l, x, 33, 1, 2, '#46b06a'); rect(l, x + 2, 34, 1, 1, '#8fe0a0'); } };
+E('coyote', 'Nobody told him', 168, { post: CUT, pose: f => { const up = go(f, 2, 18) * (1 - go(f, 150, 164)), w = f > 20 && f < 66, fall = f > 118, y = 20 * up; return { ...(w ? step(f, .8, 16, 3) : {}), dx: 19 * go(f, 0, 14) - 39 * ramp(f, 20, 66) + 20 * go(f, 146, 166), dy: fall ? -20 + 20 * ramp(f, 118, 127) ** 2 - (f > 127 && f < 133 ? 3 * arc((f - 127) / 6) : 0) : -y, ...(f > 82 && f < 132 ? { lift: f < 85 ? 1 : 2, eye: f > 94 ? 'wide' : 'calm', ly: f > 92 && f < 102 ? 1 : 0, wy: f % 6 < 3 ? -1 : 0 } : {}), hy: f > 90 && f < 102 ? 4 : f > 126 && f < 134 ? 6 : 0, face: f > 103 && f < 118 ? 0 : 1, beak: f > 118 && f < 130 ? 1 : 0, e1: f > 94 && f < 130 ? .4 : 0, e2: f > 94 && f < 130 ? -.4 : 0, ...(fall && f < 128 ? { l1x: -4, l2x: -2, l3x: 3, l4x: 4 } : {}), by: f > 126 && f < 132 ? 3 : 0, chew: f > 64 && f < 82 ? chew(f) : 0, ...(f > 146 && f < 166 ? step(-f, .8, 16, 3) : {}), noshadow: f > 40 && f < 124 ? 1 : 0 }; }, bg: (d, f) => rises(d, go(f, 2, 18) * (1 - go(f, 134, 148)), 58, l => { CLIFF(l); }), fx: (d, f, P) => { dust(d, f - 127, 38 + P.dx, 16); if (f > 104 && f < 118) says2(d, f, 103, 119, 26, -4, 'OH', -1); if (f > 78 && f < 100) for (let i = 0; i < 4; i++) { const x = 70 - ((f * 3 + i * 19) % 80); rect(d, x, -2 + i * 9, 6, 1, '#cfe3ff'); } } });
 
 /* he had a nice quiet walk */
 E('luck', 'A nice quiet walk', 184, { pose: f => { const w = f > 14 && f < 118, p = f > 74 && f < 88; return { ...(w && !p ? step(f, .5, 16, 3) : {}), dx: f < 14 ? 18 * go(f, 0, 13) : f < 118 ? 18 - 30 * (ramp(f, 14, 74) * .55 + ramp(f, 88, 118) * .45) : -12 * (1 - go(f, 160, 180)), hy: p ? 6 * bump(f, 74, 78, 82, 88) : w && f % 8 < 3 ? 1 : 0, chew: chew(f), e2: f > 48 && f < 54 || f > 106 && f < 112 ? .5 : 0, face: f > 126 && f < 156 ? 0 : 1, tail: wag(f, 130, 156), ...(f > 160 && f < 180 ? step(-f, .5, 10, 2) : {}) }; }, fx: (d, f) => {
@@ -1066,10 +1316,31 @@ E('thread', 'One loose end', 192, { pose: f => { const p = f > 34 && f < 92; ret
   const c = go(f, 6, 22) * (1 - go(f, 166, 184)), x = f < 34 ? 72 : lerp(72, 76, u); if (c < .02) return; const r = 2 + 5 * u, C = coat(o), y = 40; if (f > 22 && f < 166) { const a = [edge - (u < .02 ? 4 : 0), y], b = [68, 48]; for (let i = 0; i <= 20; i++) { const t = i / 20; raw(d, lerp(a[0], b[0], t), lerp(a[1], b[1], t) + 4 * arc(t) * (f % 8 < 4 ? 1 : .6), C[2]); } } sunk(d, c, 26, l => cria(l, x + 4, 55, f, { kind: 3, walk: f > 34 && f < 92, wag: f > 94 })); if (u > .05) part(d, l => ell(l, 64, 55 - r, r, r), [C[1], C[2], C[3]], { tidy: false }); if (u > .3) for (let i = -1; i < 2; i++) line(d, 64 - r * .6, 55 - r + i * 2 + 1, 64 + r * .5, 55 - r + i * 2 - 1, C[1]); } });
 
 /* the town was not big enough for the two of them */
-E('noon', 'High noon', 184, { pose: f => { const w = f > 20 && f < 84, p = bump(f, 84, 98, 102, 104), s = bump(f, 102, 104, 108, 116); return { ...breathe(f), dx: Math.round(8 * go(f, 0, 14) * (1 - go(f, 164, 182))), puff: 1.7 * p, ha: 12 * p - 7 * s, hx: 2 * p - 4 * s, beak: .6 * s, chew: w && f < 70 ? chew(f) : 0, l1x: -2 * bump(f, 30, 34, 90, 120), l3x: 2 * bump(f, 30, 34, 90, 120), e2: f > 50 && f < 56 ? .4 : 0, hy: f > 146 && f < 160 ? 5 * bump(f, 146, 151, 154, 160) : 0, tail: wag(f, 128, 146) }; }, bg: (d, f) => scene(d, f, 184, l => { part(l, m => ell(m, 58, -6, 7, 7), ['#e08a2a', '#ffc94d', '#ffe9a0'], { tidy: false }); part(l, m => blob(m, [[48, 57], [55, 40], [66, 38], [76, 42], [84, 57]]), ['#a8512c', '#d8794a', '#efa678'], { tidy: false }); part(l, m => { ell(m, -8, 38, 3.4, 19); rect(m, -14, 34, 3, 10); rect(m, -13, 42, 5, 3); rect(m, -1, 30, 3, 9); rect(m, -6, 36, 6, 3); }, ['#2c7a4b', '#46b06a', '#8fe0a0'], { tidy: false }); for (const [x, y] of [[-9, 26], [-7, 32], [-9, 40], [-7, 47]]) rect(l, x, y, 1, 2, '#e8ffd9'); }, 20), fx: (d, f) => { const hx = f - 118, STET = [['...dd.dd...', '..dffdffd..', '..dfffffd..', '..rrrrrrr..', 'fffffffffff', '.ddddddddd.'], 5, HP, 0], k = go(f, 2, 14) * (1 - go(f, 170, 180)); if (hx < 0) { const l = layer(); hatArt(l, STET, -8, 21, 0); lower(d, l, 44 * (1 - k)); } else if (hx < 60) { const t = Math.min(1, hx / 16), l = layer(); if (t < 1) inFrame(-8 - 0 * t, lerp(18, 52, t * t) - 18 * arc(t), -TAU * t, 0, 0, () => hatArt(l, STET, 0, 3, 0)); else hatArt(l, STET, -8, 56, 0); lower(d, l, 10 * go(f, 168, 178)); } if (f > 26 && f < 82) { const x = 92 - (f - 26) * 2, y = 51 - 6 * Math.abs(Math.sin(f / 5)); climb(d, x, 5, (l, a) => { ell(l, a, y, 4.4, 4.4, '#a87a45'); for (let i = 0; i < 6; i++) { const b = i * 1.05 - f / 4; line(l, a, y, a + 4 * Math.cos(b), y + 4 * Math.sin(b), i % 2 ? '#6d4a28' : '#d9ab72'); } }); } const q = f - 103; if (q >= 0 && q < 15) spitball(d, lerp(20, -8, q / 15), lerp(34, 18, q / 15) - 5 * arc(q / 15)); hits(d, f, 118, -8, 18); } });
+const DESERT = d => view(d, 'desert', -14, -18, 100, 75, l => {
+  rect(l, -14, -18, 100, 75, '#f2a65e'); rect(l, -14, -6, 100, 60, '#f7bd74'); rect(l, -14, 8, 100, 50, '#fbd594'); rect(l, -14, 20, 100, 30, '#fde6b4');
+  ell(l, 62, -6, 9.5, 9.5, '#fbd594'); ell(l, 62, -6, 7, 7, '#fff0c4'); ell(l, 62, -6, 5, 5, '#fffaf0');
+  /* table mountains, the far ones pale */
+  const mesa = (x, w, y, b, C) => { poly(l, [[x - w - 6, b], [x - w, y + 8], [x - w + 1, y], [x + w, y], [x + w + 1, y + 8], [x + w + 7, b]], C[0]); poly(l, [[x + w * .3, y], [x + w, y], [x + w + 1, y + 8], [x + w + 7, b], [x + w * .5, b]], C[1]); rect(l, x - w + 1, y, w * 2 - 1, 1, C[2]); for (let i = -w + 3; i < w; i += 4) rect(l, x + i, y + 3, 1, 5 + (i & 3), C[1]); };
+  mesa(28, 5, 14, 36, ['#e8a06a', '#d98a5a', '#f6bc86']); mesa(50, 12, 18, 36, ['#e2935c', '#cf7a4c', '#f2b07a']); mesa(76, 9, 6, 38, ['#c9683e', '#a94e30', '#e88f5c']); mesa(-4, 7, 12, 38, ['#c9683e', '#a94e30', '#e88f5c']);
+  /* the town: one street, two fronts */
+  rect(l, -14, 36, 100, 21, '#e0a264'); rect(l, -14, 36, 100, 1, '#c98a50'); poly(l, [[-14, 57], [20, 37], [56, 37], [86, 50], [86, 57]], '#eebb7c');
+  const front = (x, w, y, C, t) => { rect(l, x, y, w, 42 - y, C[1]); for (let j = y + 2; j < 42; j += 3) rect(l, x, j, w, 1, C[0]); rect(l, x - 1, y, w + 2, 2, C[2]); rect(l, x, y - 1, w, 1, C[0]); if (t) { rect(l, x + 2, y + 4, w - 4, 7, '#f7e6bd'); word(l, x + 3, y + 5, t, '#7a3a22'); } rect(l, x - 2, y + 13, w + 4, 2, C[0]); rect(l, x - 2, y + 12, w + 4, 1, C[2]); rect(l, x - 1, y + 15, 1, 42 - y - 15, C[0]); rect(l, x + w, y + 15, 1, 42 - y - 15, C[0]); };
+  front(63, 22, 19, ['#6b4230', '#9a6244', '#c48a5e'], 'BANK'); rect(l, 71, 35, 6, 7, '#3c2620'); rect(l, 65, 36, 4, 3, '#f7dc8e'); rect(l, 79, 36, 4, 3, '#f7dc8e');
+  for (const [x, y] of [[-10, 45], [4, 50], [22, 42], [40, 53], [58, 46], [74, 52], [30, 48], [82, 47]]) { rect(l, x, y, 3, 1, '#c98a50'); rect(l, x + 1, y - 1, 1, 1, '#c98a50'); }
+}), SAGUARO = l => { part(l, m => { ell(m, -8, 38, 3.4, 19); rect(m, -14, 32, 3, 11); rect(m, -13, 41, 5, 3); rect(m, -2, 28, 3, 11); rect(m, -6, 36, 6, 3); }, ['#23684a', '#3f9e62', '#86d48c'], { tidy: false }); for (const [x, y, h] of [[-8, 23, 32], [-10, 28, 24], [-6, 28, 24], [-13, 34, 6], [-1, 30, 6]]) for (let j = 0; j < h; j++) if (j % 5 < 3) rect(l, x, y + j, 1, 1, '#2c7a4f'); for (const [x, y] of [[-9, 26], [-7, 32], [-9, 40], [-7, 47], [-14, 36], [0, 32]]) rect(l, x, y, 1, 1, '#f1ffe0'); };
+E('noon', 'High noon', 184, { pose: f => { const w = f > 20 && f < 84, p = bump(f, 84, 98, 102, 104), s = bump(f, 102, 104, 108, 116); return { ...breathe(f), dx: Math.round(8 * go(f, 0, 14) * (1 - go(f, 164, 182))), puff: 1.7 * p, ha: 12 * p - 7 * s, hx: 2 * p - 4 * s, beak: .6 * s, chew: w && f < 70 ? chew(f) : 0, l1x: -2 * bump(f, 30, 34, 90, 120), l3x: 2 * bump(f, 30, 34, 90, 120), e2: f > 50 && f < 56 ? .4 : 0, hy: f > 146 && f < 160 ? 5 * bump(f, 146, 151, 154, 160) : 0, tail: wag(f, 128, 146) }; }, bg: (d, f) => scene(d, f, 184, DESERT, 36), fx: (d, f) => { scene(d, f, 184, SAGUARO, 36); const hx = f - 118, STET = [['...dd.dd...', '..dffdffd..', '..dfffffd..', '..rrrrrrr..', 'fffffffffff', '.ddddddddd.'], 5, HP, 0], k = go(f, 2, 14) * (1 - go(f, 170, 180)); if (hx < 0) { const l = layer(); hatArt(l, STET, -8, 21, 0); lower(d, l, 44 * (1 - k)); } else if (hx < 60) { const t = Math.min(1, hx / 16), l = layer(); if (t < 1) inFrame(-8 - 0 * t, lerp(18, 52, t * t) - 18 * arc(t), -TAU * t, 0, 0, () => hatArt(l, STET, 0, 3, 0)); else hatArt(l, STET, -8, 56, 0); lower(d, l, 10 * go(f, 168, 178)); } if (f > 26 && f < 82) { const x = 92 - (f - 26) * 2, y = 51 - 6 * Math.abs(Math.sin(f / 5)), T = layer(); [[T, x]].forEach(([l, a]) => { ell(l, a, y, 4.4, 4.4, '#a87a45'); for (let i = 0; i < 6; i++) { const b = i * 1.05 - f / 4; line(l, a, y, a + 4 * Math.cos(b), y + 4 * Math.sin(b), i % 2 ? '#6d4a28' : '#d9ab72'); } }); window2(d, T, -14, -18, 100, 75); } const q = f - 103; if (q >= 0 && q < 15) spitball(d, lerp(20, -8, q / 15), lerp(34, 18, q / 15) - 5 * arc(q / 15)); hits(d, f, 118, -8, 18); } });
 
 /* everything the light touches. He will take your word for it */
-E('circle', 'Everything the light touches', 184, { pose: f => { const u = go(f, 10, 28) * (1 - go(f, 158, 174)), n = bump(f, 32, 42, 46, 60), h = bump(f, 60, 74, 118, 132); return { dy: -18 * u, dx: 4 * u, hy: 14 * n - 5 * h, hx: -6 * n, ha: -6 * n + 20 * h, lean: 4 * h - 4 * n, l1y: -3 * h, l1x: -2 * h, e1: 0, wy: h > .7 && f % 8 < 4 ? -1 : 0, tail: wag(f, 80, 110), noshadow: 1 }; }, bg: (d, f) => { const s = go(f, 24, 70) * (1 - go(f, 140, 160)); if (s > .05) rises(d, s, 8, l => { part(l, m => ell(m, 12, 26, 17, 17), ['#ef7a2a', '#ffb545', '#ffe08a'], { tidy: false }); }); scene(d, f, 184, l => part(l, m => blob(m, [[12, 40], [30, 38], [56, 38], [66, 44], [72, 58], [18, 58], [20, 48]]), STONE, { tidy: false }), 40); }, fx: (d, f, P) => { const [x, y] = tip(P), on = f > 44 && f < 134, up = go(f, 10, 28) * (1 - go(f, 158, 174)); if (f > 8 && f < 174) { if (on) cria(d, Math.round(x) - 2, Math.round(y) + 13, 0, { kind: 1, up: 1, open: f > 84 && f < 96 }); else { const l = layer(); cria(l, f < 44 ? lerp(-24, 11, go(f, 8, 26)) : lerp(13, -24, go(f, 156, 174)), 55 - 18 * up + 1, f, { kind: 1, wag: 1 }); d.forEach((c, i) => { if (l[i]) d[i] = l[i]; }); } } for (const [a, k, b] of [[-9, 0, 0], [80, 3, 5]]) { const t = go(f, 40 + b, 56 + b) * (1 - go(f, 150 + b, 164 + b)); if (t > .02) sunk(d, t, 26, l => cria(l, a, 55, f, { kind: k, up: f > 80 && f < 116 ? -2 : 2 })); } } });
+const EVENING = d => view(d, 'evening', -14, -18, 100, 75, l => {
+  for (const [y, h, c] of [[-18, 12, '#c4486a'], [-6, 11, '#dd6358'], [5, 11, '#ee8450'], [16, 10, '#f8a853'], [26, 12, '#fdca6a']]) rect(l, -14, y, 100, h, c);
+  ell(l, 10, 20, 21, 21, '#f8a853'); ell(l, 10, 20, 18, 18, '#ffd36e'); ell(l, 10, 20, 15, 15, '#fff0b0');
+  for (const [x, y, w] of [[44, -10, 26], [58, -7, 20], [-14, -4, 14], [60, 8, 22], [-12, 14, 12]]) { rect(l, x, y, w, 2, y < 0 ? '#e88a80' : '#ffc27a'); rect(l, x + 3, y - 1, w - 8, 1, y < 0 ? '#f0a596' : '#ffd99a'); }
+  poly(l, [[-14, 35], [8, 34], [30, 36], [58, 33], [86, 36], [86, 57], [-14, 57]], '#a4513f'); poly(l, [[-14, 40], [20, 38], [50, 41], [86, 39], [86, 57], [-14, 57]], '#7d3b3c'); rect(l, -14, 50, 100, 7, '#5f2c36');
+  /* flat trees, as they grow there */
+  for (const [x, y, k] of [[-6, 38, 1], [77, 38, 1.3], [58, 35, .6]]) { const c = k < 1 ? '#8a4140' : '#4a2333'; rect(l, x, y - 9 * k, Math.ceil(k), 9 * k + 1, c); line(l, x, y - 6 * k, x + 4 * k, y - 10 * k, c); line(l, x, y - 5 * k, x - 4 * k, y - 10 * k, c); ell(l, x - 1, y - 11 * k, 8 * k, 1.8 * k, c); ell(l, x + 2, y - 13 * k, 5 * k, 1.4 * k, c); }
+  for (let x = -13; x < 86; x += 4) { rect(l, x, 49 - (x & 1), 1, 2, '#5f2c36'); rect(l, x + 1, 53, 1, 2, '#7d3b3c'); }
+}), ROCK = l => { part(l, m => poly(m, [[8, 40], [14, 38], [60, 38], [68, 43], [70, 50], [76, 57.9], [22, 57.9], [24, 51], [18, 45]]), ['#5a4a5e', '#8a7686', '#b9a2a6'], { tidy: false }); poly(l, [[8, 39], [14, 38], [60, 38], [64, 41], [14, 41]], '#dcc3b8'); for (const [x, y, u, v] of [[24, 42, 30, 49], [30, 49, 28, 57], [46, 43, 50, 52], [50, 52, 58, 56], [60, 42, 64, 50]]) { line(l, x, y, u, v, '#5a4a5e'); line(l, x + 1, y, u + 1, v, '#b9a2a6'); } for (const [x, y] of [[36, 46], [40, 53], [55, 46], [66, 54], [20, 43]]) rect(l, x, y, 3, 1, '#b9a2a6'); };
+E('circle', 'Everything the light touches', 184, { pose: f => { const u = go(f, 10, 28) * (1 - go(f, 158, 174)), n = bump(f, 32, 42, 46, 60) + bump(f, 118, 131, 135, 147), h = bump(f, 60, 74, 108, 121); return { dy: -18 * u, dx: 4 * u, hy: 9 * n - 5 * h, hx: -6 * n, ha: -6 * n + 20 * h, lean: 4 * h - 4 * n, l1y: -3 * h, l1x: -2 * h, e1: 0, wy: h > .7 && f % 8 < 4 ? -1 : 0, tail: wag(f, 80, 110), noshadow: 1 }; }, bg: (d, f) => { scene(d, f, 184, EVENING, 36); scene(d, f, 184, ROCK, 40); }, fx: (d, f, P) => { const [x, y] = tip(P), on = f > 44 && f < 134, up = go(f, 10, 28) * (1 - go(f, 158, 174)); if (f > 8 && f < 174) { if (on) cria(d, Math.round(x) - 2, Math.round(y) + 13, 0, { kind: 1, up: 1, open: f > 84 && f < 96 }); else { const l = layer(), v = layer(); criaAt(v, f < 44 ? lerp(-24, 11, go(f, 8, 26)) : lerp(13, -24, go(f, 156, 174)), 55 - 18 * up + 1, f, { kind: 1, wag: 1 }); window2(l, v, -14, -18, 100, 75); d.forEach((c, i) => { if (l[i]) d[i] = l[i]; }); } } for (const [a, k, b, m] of [[-7, 0, 0, 1], [78, 3, 5, -1]]) { const t = ramp(f, 34 + b, 56 + b) * (1 - ramp(f, 146 + b, 166 + b)), l = layer(); if (t > 0) { mirrored(l, a - m * 22 * (1 - t), m > 0, n => criaAt(n, a - m * 22 * (1 - t), 55, f, { kind: k, walk: t < 1, up: f > 80 && f < 116 ? -2 : 2 })); window2(d, l, -14, -18, 100, 75); } } } });
 
 /* both sides played without looking. Only one of them noticed */
 const MEN = { king: ['.#.', '###', '.#.', '###', '.#.', '###', '###'], pawn: ['.#.', '###', '.#.', '###'], rook: ['#.#', '###', '.#.', '.#.', '###'] };
@@ -1077,7 +1348,7 @@ const man = (l, x, y, k, c) => flat(l, c, m => art(m, x - 1, y - MEN[k].length +
 E('chess', 'Without looking', 184, { pose: f => { const m = bump(f, 28, 38, 46, 56), n = bump(f, 96, 106, 114, 124); return { ...breathe(f), ...(f > 27 && f < 57 ? glide(f, [28, {}], [38, reach(10, 38, -6)], [46, reach(5, 38, -6)], [56, {}]) : f > 95 && f < 125 ? glide(f, [96, {}], [106, reach(5, 38, -6)], [114, reach(-1, 38, -6)], [124, {}]) : {}), lean: -3 * Math.max(m, n), chew: f > 56 && f < 92 ? chew(f) : 0, face: f > 128 && f < 156 ? 0 : 1, tail: wag(f, 130, 154), e2: f > 72 && f < 78 ? .3 : 0 }; }, bg: (d, f) => { scene(d, f, 184, l => { boxed(l, -13, 43, 27, 3, WOOD); boxed(l, -2, 46, 4, 9, WOOD); boxed(l, -7, 54, 14, 3, WOOD); for (let i = 0; i < 13; i++) rect(l, -12 + i * 2, 42, 2, 1, i % 2 ? WHITE : INK); const a = f < 90 ? lerp(7, 2, go(f, 38, 46)) : lerp(2, -4, go(f, 106, 114)), fall = go(f, 118, 128); man(l, 12, 41, 'king', CREAM); man(l, a, 41, 'pawn', CREAM); if (fall < .05) man(l, -10, 41, 'king', NAVY); else inFrame(-10, 41, -1.5 * fall, 0, 0, () => man(l, 0, 0, 'king', NAVY)); }, 0); }, fx: (d, f) => { says2(d, f, 126, 156, 38, 2, 'MATE', -1); if (f > 62 && f < 82 && f % 10 < 5) word(d, -9, 26, '?', '#fff3d6'); } });
 
 /* the first line is an E. He was close */
-E('optician', 'The first line, please', 184, { pose: f => ({ ...breathe(f), hx: -4 * bump(f, 40, 48, 54, 62) - 6 * bump(f, 84, 92, 100, 108), hy: bump(f, 84, 92, 100, 108), beak: [[26, 34], [66, 74], [112, 120]].some(([a, b]) => f > a && f < b) ? .5 : 0, face: f > 138 && f < 160 ? 0 : 1, wy: f > 98 && f < 102 ? -1 : 0, e1: f > 140 && f < 160 ? -.2 : 0, tail: wag(f, 138, 162), chew: 0 }), bg: (d, f) => scene(d, f, 184, l => { boxed(l, -14, -6, 22, 46, CREAM); boxed(l, -4, 40, 2, 17, GREY); rect(l, -8, 55, 10, 2, GREY[1]); const c = INK; rect(l, -7, -2, 9, 2, c); rect(l, -7, 2, 7, 2, c); rect(l, -7, 6, 9, 2, c); rect(l, -7, -2, 2, 10, c); word(l, -10, 13, 'LAMA', c); rect(l, -10, 22, 14, 1, '#8f8bb8'); rect(l, -10, 22, 1, 3, '#8f8bb8'); for (let i = 0; i < 5; i++) { rect(l, -10 + i * 3, 23, 2, 3, '#5b55a0'); rect(l, -9 + i * 3, 29, 1, 2, '#5b55a0'); } rect(l, -10, 22, 14, 1, CREAM[1]); const p = f < 62 ? 9 : f < 106 ? 18 : 27; rect(l, -13, p + (p === 9 ? 1 : p === 18 ? 1 : -1), 19, 1, REDS[1]); }, -4), fx: (d, f) => { says2(d, f, 24, 46, 22, 2, 'A HOUSE', -1); says2(d, f, 64, 82, 22, 2, 'A DOG', -1); says2(d, f, 110, 134, 22, 2, 'A LAMP', -1); says2(d, f, 138, 164, 36, 2, 'ALL OF IT', -1); } });
+E('optician', 'The first line, please', 184, { pose: f => ({ ...breathe(f), hx: -4 * bump(f, 40, 48, 54, 62) - 6 * bump(f, 84, 92, 100, 108), hy: bump(f, 84, 92, 100, 108), beak: [[26, 34], [66, 74], [112, 120]].some(([a, b]) => f > a && f < b) ? .5 : 0, face: f > 138 && f < 160 ? 0 : 1, wy: f > 98 && f < 102 ? -1 : 0, e1: f > 140 && f < 160 ? -.2 : 0, tail: wag(f, 138, 162), chew: 0 }), bg: (d, f) => scene(d, f, 184, l => { boxed(l, -4, 40, 2, 17, GREY); boxed(l, -14, -6, 24, 46, CREAM); boxed(l, -15, -7, 26, 2, NAVY); boxed(l, -15, 39, 26, 2, NAVY); rect(l, -8, 55, 10, 2, GREY[1]); const c = INK; rect(l, -7, -2, 9, 2, c); rect(l, -7, 2, 7, 2, c); rect(l, -7, 6, 9, 2, c); rect(l, -7, -2, 2, 10, c); word(l, -11, 13, 'LAMA', c); rect(l, -10, 22, 14, 1, '#8f8bb8'); rect(l, -10, 22, 1, 3, '#8f8bb8'); for (let i = 0; i < 5; i++) { rect(l, -10 + i * 3, 23, 2, 3, '#5b55a0'); rect(l, -9 + i * 3, 29, 1, 2, '#5b55a0'); } rect(l, -10, 22, 14, 1, CREAM[1]); const p = f < 62 ? 9 : f < 106 ? 18 : 27; rect(l, -13, p + (p === 9 ? 1 : p === 18 ? 1 : -1), 19, 1, REDS[1]); }, -4), fx: (d, f) => { says2(d, f, 24, 46, 22, 2, 'A HOUSE', -1); says2(d, f, 64, 82, 22, 2, 'A DOG', -1); says2(d, f, 110, 134, 22, 2, 'A LAMP', -1); says2(d, f, 138, 164, 36, 2, 'ALL OF IT', -1); } });
 
 /* ---- in winter clothes ---- */
 const CRYSTAL = (d, x, y, a = 0, r = 5) => { for (let i = 0; i < 6; i++) { const b = a + i * TAU / 6, c = Math.cos(b), s = Math.sin(b); line(d, x, y, x + r * c, y + r * s, '#e8f6ff'); for (const m of [-.6, .6]) line(d, x + r * .6 * c, y + r * .6 * s, x + r * .6 * c + r * .4 * Math.cos(b + m), y + r * .6 * s + r * .4 * Math.sin(b + m), '#a9dcf8'); } put(d, x, y, WHITE); };
@@ -1089,10 +1360,17 @@ add('pole', 'In winter', 'They told him not to', { len: 184, once: 1, keep: 1, p
 
 /* ---- he has watched the others, in a way ---- */
 /* the shield is down. He can't see a thing. He never could */
-E('steal-saber', 'With the shield down', 160, { item: 'saber', at: [9, 55], pose: f => { if (f < 18 || f > 142) return pose(DOWN(10, 49), f < 18 ? bump(f, -1, 6, 8, 17) : go(f, 143, 151)); const h = [40, 58, 72, 90, 104].map((a, i) => (i % 2 ? -1 : 1) * bump(f, a - 4, a, a + 3, a + 9)).reduce((a, b) => a + b, 0); return { ha: 26 * h, hx: -Math.abs(h) * 2, hy: h, face: f > 116 && f < 134 ? 0 : 1, wy: Math.abs(h) > .6 ? -1 : 0, tail: h > 0 ? 1 : 0, l1x: -2, l3x: 2 }; }, held: (d, f, P) => { if (f < 8 || f > 151) return; const [x, y] = tip(P), k = go(f, 22, 28) * (1 - go(f, 134, 140)); inFrame(x, y + 1, P.ha * DEG, 0, 0, () => { flat(d, SILVER, l => rect(l, -5, -1, 9, 2)); if (k > .1) { flat(d, ['#2f9a63', '#8dffb0', WHITE], l => rect(l, -5 - Math.round(20 * k), -1, Math.round(20 * k), 2)); } }); }, fx: (d, f) => { if (f < 8 || f > 151) return ITEMS.saber(d, 9, 55); const k = go(f, 20, 32) * (1 - go(f, 118, 134)); if (k < .05) return; const x = -4 + 6 * Math.sin(f / 9), y = lerp(-26, 6, k) + 5 * Math.sin(f / 5); part(d, l => ell(l, x, y, 4, 4), SILVER, { tidy: false }); for (const [i, j] of [[-2, 0], [1, -2], [1, 2]]) rect(d, Math.round(x) + i, Math.round(y) + j, 1, 1, INK); [40, 58, 72, 90, 104].forEach((a, i) => { const q = f - a; if (q > -6 && q <= 0) line(d, lerp(x, 0, (q + 6) / 6), lerp(y, 30 + (i % 2) * 8, (q + 6) / 6), lerp(x, 0, (q + 6) / 6) + 2, lerp(y, 30 + (i % 2) * 8, (q + 6) / 6) + 3, '#ff5a5a'); if (q > 0 && q < 7) line(d, -q * 3, 30 + (i % 2) * 8 + (i % 2 ? q : -q) * 3, -q * 3 - 3, 30 + (i % 2) * 8 + (i % 2 ? q : -q) * 3 + (i % 2 ? 3 : -3), '#ff5a5a'); hits(d, f, a, 0, 32 + (i % 2) * 8); }); } });
+E('steal-saber', 'With the shield down', 160, { item: 'saber', at: [9, 55], pose: f => { if (f < 18 || f > 142) return pose(DOWN(10, 49), f < 18 ? bump(f, -1, 6, 8, 17) : go(f, 143, 151)); const h = [40, 58, 72, 90, 104].map((a, i) => (i % 2 ? -1 : 1) * bump(f, a - 4, a, a + 3, a + 9)).reduce((a, b) => a + b, 0); return { ha: 26 * h, hx: -Math.abs(h) * 2, hy: h, face: f > 116 && f < 134 ? 0 : 1, wy: Math.abs(h) > .6 ? -1 : 0, tail: h > 0 ? 1 : 0, l1x: -2, l3x: 2 }; }, held: (d, f, P) => { if (f < 8 || f > 151) return; const [x, y] = tip(P), k = go(f, 22, 28) * (1 - go(f, 134, 140)); inFrame(x, y + 1, P.ha * DEG, 0, 0, () => { flat(d, SILVER, l => rect(l, -5, -1, 9, 2)); if (k > .1) { flat(d, ['#2f9a63', '#8dffb0', WHITE], l => rect(l, -5 - Math.round(20 * k), -1, Math.round(20 * k), 2)); } }); }, fx: (d, f) => { if (f < 8 || f > 151) return ITEMS.saber(d, 9, 55); const k = go(f, 20, 32) * (1 - go(f, 118, 134)); if (k < .05) return; const x = Math.round(-4 + 6 * Math.sin(f / 9)), y = Math.round(lerp(-28, 6, k) + 5 * Math.sin(f / 5)); part(d, l => ell(l, x, y, 5.4, 5.4), SILVER, { tidy: false }); rect(d, x - 5, y, 11, 1, SILVER[0]); rect(d, x - 1, y - 4, 1, 3, SILVER[0]); rect(d, x + 2, y + 2, 1, 3, SILVER[0]); rect(d, x + 1, y - 1, 3, 3, INK); rect(d, x + 2, y, 1, 1, '#ff5a5a'); [40, 58, 72, 90, 104].forEach((a, i) => { const q = f - a; if (q > -6 && q <= 0) line(d, lerp(x, 0, (q + 6) / 6), lerp(y, 30 + (i % 2) * 8, (q + 6) / 6), lerp(x, 0, (q + 6) / 6) + 2, lerp(y, 30 + (i % 2) * 8, (q + 6) / 6) + 3, '#ff5a5a'); if (q > 0 && q < 7) line(d, -q * 3, 30 + (i % 2) * 8 + (i % 2 ? q : -q) * 3, -q * 3 - 3, 30 + (i % 2) * 8 + (i % 2 ? q : -q) * 3 + (i % 2 ? 3 : -3), '#ff5a5a'); hits(d, f, a, 0, 32 + (i % 2) * 8); }); } });
 ITEMS.saber = (d, x, y) => { flat(d, SILVER, l => rect(l, x - 5, y - 2, 11, 3)); rect(d, x + 1, y - 2, 1, 1, REDS[1]); rect(d, x - 4, y - 1, 3, 1, INK); };
 /* click on every picture with a traffic light in it */
-E('steal-captcha', 'All of them, to be safe', 160, { pose: f => { const n = f > 20 && f < 110 ? Math.floor((f - 20) / 10) : -1, c = n % 3, r = Math.floor(n / 3), g = f % 10; if (n < 0) return { ...breathe(f), face: f > 124 && f < 146 ? 0 : 1, tail: wag(f, 126, 148) }; return { ...reach(15 - (g > 3 && g < 9 ? 1 : 0), [28, 32, 38][r], 6 - r * 6), beak: g > 3 ? .5 : 0 }; }, held: (d, f, P) => { const n = f > 20 && f < 110 ? Math.floor((f - 20) / 10) : -1, g = (f - 20) % 10, k = n < 0 ? 0 : [0, 0, 0, .3, .6, .9, 1, 1, 1, .5][g]; if (!k) return; const [x, y] = tip(P), u = -8 + (n % 3) * 8 + 1, v = 22 + Math.floor(n / 3) * 8; flat(d, ROSE, l => line(l, x + 1, y + 1, lerp(x + 1, u, k), lerp(y + 1, v, k), 1, 2)); }, bg: (d, f) => scene(d, f, 160, l => { boxed(l, -15, 10, 27, 36, CREAM); boxed(l, -3, 46, 3, 11, GREY); rect(l, -14, 11, 25, 5, BLUE[0]); word(l, -13, 11, 'LAMP?', WHITE); for (let i = 0; i < 9; i++) { const x = -13 + (i % 3) * 8, y = 18 + Math.floor(i / 3) * 8, on = f > 28 + i * 10; rect(l, x, y, 7, 7, i % 2 ? '#a9dcf8' : '#c0e8c8'); if (i % 4 === 1) { rect(l, x + 2, y + 1, 3, 5, INK); rect(l, x + 3, y + 1, 1, 1, REDS[1]); rect(l, x + 3, y + 3, 1, 1, GOLD[1]); rect(l, x + 3, y + 5, 1, 1, '#4dff6a'); } else if (i % 4 === 2) { rect(l, x + 1, y + 4, 5, 2, REDS[1]); } else if (i % 4 === 3) { ell(l, x + 3, y + 3, 2, 2, GREEN[1]); } else rect(l, x + 1, y + 2, 4, 4, '#b98154'); if (on) { rect(l, x, y, 7, 1, BLUE[1]); rect(l, x, y + 6, 7, 1, BLUE[1]); rect(l, x, y, 1, 7, BLUE[1]); rect(l, x + 6, y, 1, 7, BLUE[1]); rect(l, x + 5, y, 2, 2, BLUE[1]); } } if (f > 118) { rect(l, -14, 17, 25, 28, '#dff7e4'); line(l, -8, 31, -4, 36, GREEN[1], 2); line(l, -4, 36, 5, 24, GREEN[1], 2); } }, -2), fx: (d, f) => says2(d, f, 124, 148, 34, 2, 'I AM HUMAN', -1) });
+/* a lamp, a car, a tree, and somebody he has never seen */
+const CAPTCHA = [
+  ['...........', '...kkkk....', '..kyyyyk...', '..kwyyyk...', '...kkkk....', '....kk.....', '....kk.....', '....kk.....', '....kk.....', '....kk.....', '...kkkk....', '...........'],
+  ['...........', '...........', '...........', '...kkkk....', '..kwwkwk...', '.kwwwkwwk..', 'krrrrrrrrk.', 'krrrrrrrrk.', 'kRkkRRkkRk.', '.kssk.kssk.', '..kk...kk..', '...........'],
+  ['...........', '....kkk....', '...kgggk...', '..kgggggk..', '..kggggGk..', '..kgggGGk..', '...kgGGk...', '....kdk....', '....kdk....', '....kdk....', '...kkkkk...', '...........'],
+  ['...........', '..k..k.....', '..koook....', '..koOOk....', '.kwwook....', '..kkook..k.', '...kooookok', '...kooooook', '...kOoooOk.', '...kOkkkOk.', '...kwk.kwk.', '...........'],
+].map(p => p.map(r => r.padEnd(11, '.').slice(0, 11)));
+E('steal-captcha', 'All of them, to be safe', 160, { pose: f => { const n = f > 20 && f < 108 ? Math.floor((f - 20) / 22) : -1, r = n >> 1, g = ((f - 20) % 22) / 2; if (n < 0) return { ...breathe(f), face: f > 124 && f < 146 ? 0 : 1, tail: wag(f, 126, 148) }; return { ...reach(15 - (g > 3 && g < 9 ? 1 : 0), [29, 38][r], 6 - r * 10), beak: g > 3 ? .5 : 0 }; }, held: (d, f, P) => { const n = f > 20 && f < 108 ? Math.floor((f - 20) / 22) : -1, g = ((f - 20) % 22) >> 1, k = n < 0 ? 0 : [0, 0, 0, .3, .6, .9, 1, 1, 1, .5, 0][g]; if (!k) return; const [x, y] = tip(P), u = -6 + (n % 2) * 13, v = 24 + (n >> 1) * 14; flat(d, ROSE, l => line(l, x + 1, y + 1, lerp(x + 1, u, k), lerp(y + 1, v, k), 1, 2)); }, bg: (d, f) => scene(d, f, 160, l => { boxed(l, -15, 7, 27, 39, CREAM); boxed(l, -3, 46, 3, 11, GREY); rect(l, -15, 7, 27, 9, BLUE[0]); word(l, -12, 9, 'LAMP?', WHITE); CAPTCHA.forEach((p, i) => { const x = -13 + (i % 2) * 12, y = 18 + (i >> 1) * 14; rect(l, x, y, 11, 12, i % 3 ? '#a9dcf8' : '#c0e8c8'); art(l, x, y, p, { k: INK, y: GOLD[1], r: REDS[1], R: REDS[0], w: WHITE, g: GREEN[1], G: GREEN[0], d: '#8a5a34', o: RUST[1], O: RUST[0], s: STONE[1] }); if (f > 28 + i * 22) { for (const [q, z, w, h] of [[0, 0, 11, 1], [0, 11, 11, 1], [0, 0, 1, 12], [10, 0, 1, 12], [7, 0, 4, 4]]) rect(l, x + q, y + z, w, h, BLUE[1]); for (const [q, z] of [[7, 1], [8, 2], [9, 1], [10, 0]]) rect(l, x + q, y + z, 1, 1, WHITE); } }); if (f > 118) { rect(l, -14, 17, 25, 28, '#dff7e4'); line(l, -8, 31, -4, 36, GREEN[1], 2); line(l, -4, 36, 5, 24, GREEN[1], 2); } }, -2), fx: (d, f) => says2(d, f, 124, 148, 34, 2, 'I AM HUMAN', -1) });
 /* they all missed. He bent down for a carrot */
 E('steal-matrix', 'He dropped his carrot', 152, { item: 'carrot', at: [9, 55], pose: f => { const n = bump(f, 26, 34, 92, 104); return { hx: -7 * n + (n > .9 ? Math.sin(f) * .4 : 0), hy: 13 * n, ha: -8 * n, lean: -4 * n, chew: f > 44 && f < 92 || f > 112 && f < 140 ? chew(f) : 0, tail: wag(f, 50, 90), beak: f > 34 && f < 42 ? .5 : 0, wy: f > 60 && f < 64 ? -1 : 0, face: f > 108 && f < 126 ? 0 : 1 }; }, fx: (d, f) => { bitten(d, 'carrot', 9, 55, f < 42 ? 1 : 1 - ramp(f, 42, 92)); for (const [i, y] of [16, 26, 21, 30, 12].entries()) { const x = 86 - (f - 34 - i * 7) * 2.2; if (f < 34 + i * 7 || x < -14) continue; climb(d, x, 3, (l, a) => { rect(l, a, y, 4, 2, GOLD[1]); rect(l, a - 1, y, 1, 2, GOLD[2]); for (let j = 1; j < 5; j++) { const r = 1 + j * .7; if (a + 3 + j * 4 < 86) for (const m of [-1, 1]) rect(l, a + 3 + j * 4, Math.round(y + m * r), 2, 1, '#cfe3ff'); } }); } }, back: 'gone' });
 /* he throws them up. What happens then is none of his business */

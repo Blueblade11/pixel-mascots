@@ -1177,7 +1177,7 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
       [
         heading(t('sCredits')),
         dim(
-          'Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT and Nook on the OpenCode logo. Not affiliated with any of them.',
+          'Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT, Nook on the OpenCode logo and Mop on Llama and Ollama. Not affiliated with any of them.',
         ),
       ],
       { key: 'credits', gap: 6 },

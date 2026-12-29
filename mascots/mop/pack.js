@@ -2,7 +2,7 @@
 const own = PIXEL_MASCOTS.mop, { kit, COLOURS: WOOLS, FLOOR: GROUND, OX: LEFT, OY: TOP, FPS: RATE, A: ANIM } = own;
 const WARM = ['beanie', 'chullo', 'scarf', 'pompoms', 'santa', 'tree', 'snowman'], LOOKS = own.SLOTS, KIDS = ['rust', 'cream', 'grey', 'choc', 'pink'];
 Object.assign(own, {
-  about: 'A llama who sees nothing, and knows the way', feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 40, h: 40, over: 6, reach: 27, back: 21 }, turn: 'flip', faces: -1,
+  about: 'Our take on Llama and Ollama: a llama who sees nothing, and knows the way', basedOn: { what: 'Llama and Ollama', owner: 'Meta or Ollama' }, feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 40, h: 40, over: 6, reach: 27, back: 21 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => kit.frame(id, f, o), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 3, patience: 10 }, // he turns to where he hears the pointer, see player/gaze.js
   peeks: .2, // how far his feet stay behind the edge of the page when he looks round the corner, in body widths

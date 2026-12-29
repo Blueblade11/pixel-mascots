@@ -521,16 +521,16 @@ f8a3d","#fff3d6"],blades:["#4fd0e8","#e2495b"]}),cobble:()=>propeller({w:25,h:10
 gus:()=>propeller({w:11,h:5,blade:6,peak:3,deep:1}),moby:()=>propeller({w:21,h:9,blade:9,panels:["#ffb02e","#fff3d6"],blades:["#e2495b","#35c26a"],band:"#e2495b",deep:3}),brick:()=>propeller(
 {w:27,h:10,blade:11,panels:["#2f9a9a","#eef3f6"],blades:["#ffd45e","#5b8cff"],band:"#20757a",deep:3}),nimbo:()=>propeller({w:27,h:10,blade:11,panels:["#2fb457","#2fb457","#ffd45e"],
 blades:["#ffffff","#e2495b"],band:"#1f8a40",deep:6}),nook:()=>propeller({w:23,h:9,blade:10,band:"#1f8a40",deep:2}),dunk:()=>propeller({w:13,h:6,blade:7,panels:["#e2495b","#fff3d6"],
-blades:["#5b8cff","#ffd45e"],deep:1}),mop:()=>propeller({w:17,h:8,blade:8,panels:["#2f9a9a","#fff3d6"],blades:["#e2495b","#ffd45e"],band:"#20757a",deep:4})},"comfy-chat:beret":{rollo:()=>own(
+blades:["#5b8cff","#ffd45e"],deep:1}),mop:()=>propeller({w:19,h:10,blade:9,panels:["#2f9a9a","#fff3d6"],blades:["#e2495b","#ffd45e"],band:"#20757a",deep:6})},"comfy-chat:beret":{rollo:()=>own(
 [".......dm...........","....mmmmmmmm........","..mlllmmmmmmmmm.....",".mllmmmmmmmmmmmmm...",".mmmmmmmmmmmmmmmmmd.","..dmmmmmmmmmmmmmmddd","...bbbbbbbbbmmmddddd","...........dddddd\
 dd.",".............dddd..."],[9,6],{flat:!0,front:own([".........d.........","........mm.........",".....mmmmmmmmmm....","..mmmllmmmmmmmmmm..","mmmllmmmmmmmmmmmmm.","mmmmmmmmmmmmmm\
 mmmd.","mmmmmmmmmmmmmmdddd.",".ddddmmmmmdddddd...","....bbbbbbbbbb....."],[8,6])}),cobble:()=>beret({w:25,h:10,hang:1.5,deep:3}),bruno:()=>beret({w:18,h:8,deep:1}),gus:()=>own(["..\
 ....dm.....","..mmmmmmmmm..",".mllmmmmmmmm.","mllmmmmmmmmmd","mmmmmmmmmmmdd",".bbbbbbbbdddd","..........dd."],[6,2]),moby:()=>beret({w:21,h:9,aside:2,badge:"#ffd45e",deep:3}),brick:()=>beret(
 {w:27,h:10,hang:1.5,c:{light:"#7f9bff",mid:"#3f5fd0",dark:"#2a3f96",band:"#1d2c6b"},deep:3}),nimbo:()=>beret({w:27,h:11,hang:1.5,deep:6}),nook:()=>beret({w:23,h:9,deep:2}),dunk:()=>beret(
-{w:14,h:6,deep:1}),mop:()=>beret({w:18,h:7,hang:.5,deep:3})},"clean-paste:hat":{rollo:()=>paper({w:14,h:8,out:1}),cobble:()=>paper({w:26,h:13,brim:5,news:"#e2495b",deep:3}),bruno:()=>paper(
+{w:14,h:6,deep:1}),mop:()=>beret({w:21,h:9,hang:1.5,deep:5})},"clean-paste:hat":{rollo:()=>paper({w:14,h:8,out:1}),cobble:()=>paper({w:26,h:13,brim:5,news:"#e2495b",deep:3}),bruno:()=>paper(
 {w:19,h:10,brim:4,news:"#6b7690",deep:1}),gus:()=>paper({w:11,h:7,out:1,deep:1}),moby:()=>paper({w:20,h:8,out:4,brim:5,boat:"#e2495b",deep:3}),brick:()=>paper({w:28,h:13,brim:5,news:"\
 #6b7690",deep:3}),nimbo:()=>paper({w:27,h:12,brim:5,news:"#e2495b",deep:6}),nook:()=>paper({w:26,h:11,out:1,brim:4,news:"#6b7690",deep:2}),dunk:()=>paper({w:13,h:7,out:1,deep:1}),mop:()=>paper(
-{w:17,h:9,out:1,brim:4,news:"#6b7690",deep:4})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(14,3,
+{w:19,h:12,out:1,brim:4,news:"#6b7690",deep:6})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(14,3,
 7,1),pin:[0,1]}),bruno:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),gus:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),moby:()=>({...camera(
 {w:13,h:8,c:{light:"#ffe58a",mid:"#ffc62e",dark:"#c98a12",metal:"#fff1b8",shade:"#e0a52a"},pin:[0,4]}),back:{x:48,y:40,strap:"#ff8a3d"}}),brick:()=>({...camera({w:13,h:9}),cord:{at:[
 5,4.4],colours:["#ffd45e","#d99526"]}}),nimbo:()=>camera({w:15,h:8,strap:V(16,2,7,1),pin:[0,3]}),nook:()=>camera({w:11,h:7,lens:2,pin:[0,-1]}),dunk:()=>({...camera({w:13,h:8}),cord:{
@@ -2163,126 +2163,132 @@ WOOD[x%9<4?1:2]}),BUSH=pic(46,25,(x,y)=>{let blobs=[[10,16,10],[23,12,12],[36,16
 let top=3+5*Math.abs(Math.sin(x/7.2))*(x/44)+Math.max(0,7-x)*1.6+Math.max(0,x-36)*1.6;return y<top?null:y<top+1?"#7d9cc4":y<top+4?"#ffffff":(x+y)%9===0?"#c9dcf0":y>18?"#b9cfe8":"#e\
 8f1fb"}),CAMERA=sketch({k:INK8,a:"#4a4560",b:"#6b6588",l:"#9fdcff",w:"#ffffff",r:"#ff5f6d",o:WOOD[1]},"....kkkkk......","..kkkaaakkkkkk.",".kaabbbbbbbbark",".kabbkkkkbbbbak",".kabk\
 llwkkbbbak",".kabklllkkbbbak",".kabbkkkkbbbbak",".kaaaaaaaaaaaak","..kkkkkkkkkkkk.","......kok......","......kok......",".....kookk.....",".....kokok.....","....kok.kok....","....k\
-ok.kok....","...kok...kok...","...kok...kok...","..kok.....kok..","..kok.....kok..",".kok.......kok.",".kkk.......kkk."),LIGHT=sketch({w:"#ffffff",y:"#fff2ad"},".....w.....",".w...\
-w...w.","..w..y..w..","...yywyy...","...ywwwy...","wwywwwwwyww","...ywwwy...","...yywyy...","..w..y..w..",".w...w...w.",".....w....."),flash=(s,x,y)=>{let e2=s.prop(LIGHT,x,y+LIGHT.
-h/2*s.u,"pxm-front pxm-snap");setTimeout(()=>e2.away(140),120)},GOAL=pic(26,48,(x,y)=>y<3||x<3?y===0||x===0||y===2&&x>2||x===2&&y>2?"#8e93b5":"#ffffff":x>24-(47-y)*.12?x<26-(47-y)*
-.12?"#c9cde4":null:(x+y)%5===0||(x-y+60)%5===0?"#c9cde488":null),put=async(s,l,up=!0)=>{if(await s.carry(380,t=>{let k=up?1-ease(t):ease(t);for(let p of l)p.at(p.x,p.y,k*p.h)}),!up)
-for(let p of l)p.away(0)},STANDS="pxm-stands",stand=(s,picture5,x,cls)=>{let y=s.ground.y+(cls?.startsWith(STANDS)?s.u:0),p=s.prop(picture5,x,y,cls);return Object.assign(p,{x,y}),p.
-at(x,p.y,p.h),p},vault=async(s,x,to,thing,under3,high2=thing.h+6*s.u)=>{let base=x.y,top=x.y,there=!1;s.tick(()=>there?!1:(top=Math.min(top,x.y),x.y<=top||base-top<high2*.7?!0:(x.under=
-under3,!1))),await x.jump(s.ground,to,{high:high2}),there=!0,x.under=under3},WHOLE=["water","mug","soup","noodles","jar","drop","battery","cable"],held=(s,picture5,first,lift=.38)=>{
-let p=s.prop(picture5,-999,-999),it={by:first,away:()=>(it.by=null,p.away(0)),el:p.el,at:p.at,h:p.h,tilt:0};return s.tick(()=>{let q=it.by;if(!q)return!1;carried(p.el,q);let{x0,x1}=s.
-ground,w=picture5.w*s.u,a2=q.x+(it.dx?it.dx(q):q.dir*q.reach*.75)-w/2,b=q.y-(it.dy?it.dy(q):q.pack.body.h*q.cell*lift+p.h/2);return p.el.style.visibility=q.gone?"hidden":"",p.el.style.
-transformOrigin="50% 100%",p.el.style.transform=`translate(${crisp(a2)}px,${crisp(b)}px) rotate(${it.tilt}rad) scaleX(${it.flip?-1:1})`,p.el.style.clipPath=`inset(-40px ${Math.max(
-0,a2+w-x1)}px -40px ${Math.max(0,x0-a2)}px)`,!0}),it},toss=(s,it,from,to,ms=520,high2=60)=>(it.by=null,s.carry(ms,t=>{it.at(lerp(from[0],to[0],t),lerp(from[1],to[1],t)-high2*s.u*hill(
-t))})),splash=(s,x,y,n=14,far=40)=>s.burst(x,y,["#6cc4ec","#c8ecff","#4a8fe0"],n,far*s.u,2*s.u),steam=(s,x,y)=>s.bit(x,y,{color:one(["#ffffffcc","#dfe6f0cc"]),size:rnd3(3,6)*s.u,ms:rnd3(
-900,1500),to:[[rnd3(-6,6)*s.u,-18*s.u,.8],[rnd3(-12,12)*s.u,-38*s.u,0]]}),NOTES2=["#ffd45e","#6cc4ec","#ff7f8f","#8fe07a","#c39bff"],note2=(s,p)=>s.bit(p.x+rnd3(-.6,.6)*p.half,p.y-
-p.high-4*s.u,{text:one(["♪","♫"]),color:one(NOTES2),size:12+4*s.u,ms:1300,to:[[rnd3(-8,8)*s.u,-14*s.u,1],[rnd3(-18,18)*s.u,-34*s.u,0]]}),headOf=p=>pieces(p.wears).find(x=>p.pack.
-slots?.head?.includes(x))||(p.pack.bald?p.pack.wear[0].id:null),hatsOf=p=>(p.pack.slots?.head||[]).filter(x=>!x.includes(":")&&x!==p.pack.bald&&x!==p.pack.wear[0].id),single=p=>!p.
-pack.slots?.full?.includes(p.wears)||p.wears===p.pack.wear[0].id,without=(p,wears)=>{let hat=headOf({pack:p.pack,wears}),off2=putOn(p.pack,wears,p.pack.bald||hat),hand=p.pack.brings?.[hat];
-return hand&&!pieces(wears).some(x=>p.pack.slots.hand?.includes(x))?putOn(p.pack,off2,hand):off2},biggest=(W5,on2)=>{let best=[],seen3=new Set;return on2.forEach((x,i)=>{if(!x||seen3.
-has(i))return;let l=[i];seen3.add(i);for(let k of l)for(let d of[-W5-1,-W5,1-W5,-1,1,W5-1,W5,W5+1])on2[k+d]&&!seen3.has(k+d)&&(seen3.add(k+d),l.push(k+d));l.length>best.length&&(best=
-l)}),best},hatPic=(p,on2,off2)=>{let P=p.pack,id3=P.states.idle[0],a2=P.draw(id3,0,{...P.dress(on2,p.colour),shadow:!1}),b=P.draw(id3,0,{...P.dress(off2,p.colour),shadow:!1}),hits=biggest(
-P.W,a2.map((c,i)=>!!c&&c!==b[i])).map(i=>[i%P.W,Math.floor(i/P.W)]);if(!hits.length)return null;let all2=new Set(hits.map(([x,y])=>y*P.W+x)),xs=hits.map(q=>q[0]),ys=hits.map(q=>q[1]),
-[x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],w=x1-x0+1;return{...pic(w,y1-y0+1,(x,y)=>{let i=(y0+y)*P.W+x0+x;return all2.has(i)?a2[i]:null}),dx:x0+
-w/2-P.feet.x,dy:P.feet.y-y1-1}},facing=p=>p.pack.turn==="flip"?p.dir*p.pack.faces:1,crown2=p=>{let id3=hatsOf(p)[0],bare=p.pack.bald||p.pack.wear[0].id,h=id3&&hatPic(p,id3,bare);return h?
-{x:h.dx,y:h.dy}:{x:0,y:p.pack.body.h}},FULL3=1.35,WATER={edge:"#2a63b8",dark:"#4aa8f0",mid:"#8fd6ff",light:"#ffffff"},jet=(s,p)=>{let u=s.u,own3=p.pack.fountain,flow={sp:0,at:null},
-t0=now(),it={level:0},high2=()=>Math.max(0,it.level*(FULL3+.11*Math.sin((now()-t0)/230)+.05*Math.sin((now()-t0)/97))),side=()=>(p.mirrored?-1:1)*p.cell,back_=back(p)*.92;return it.
-middle=()=>p.x+(flow.at?flow.at[0]*side():0),it.foot=()=>p.y-(flow.at?flow.at[1]*p.cell:back_),it.top=()=>p.y-(flow.at?flow.at[2]*p.cell:back_+(22*high2()+3)*u),it.blow=()=>own3?p.
-loop(own3,{flow}):p.loop(p.pick("party")),it.away=()=>it.level=0,s.tick(()=>(flow.sp=high2(),!0)),own3||spray(s,p,it,high2,()=>p.y-back_),it},spray=(s,p,it,high2,foot)=>{let f=0,draw3=k=>{
-let on2=new Uint8Array(2132),h=Math.round(22*k),top=42-h,q=Math.min(1,h/9),get2=(x,y)=>x>=0&&y>=0&&x<41&&y<52&&on2[y*41+x],set=(x,y)=>{x>=0&&y>=0&&x<41&&y<52&&(on2[y*41+x]=1)};for(let j=0;j<=
-h;j++){let r2=1.5+(j<3?.6:0)+.5*Math.sin((j+f*1.6)*.8),wide3=Math.max(2,Math.round(r2*2));for(let i=0;i<wide3;i++)set(Math.round(20-r2)+i,42-j)}let P=[[-7,3.5],[-5,-1.4],[0,-3.4],[
-5,-1.4],[7,3.5],[3,1.6],[0,2.8],[-3,1.6]].map(([x,y],i)=>[20+x*q,top+y*q+(i===2?Math.sin(f/2)*.7:0)]),line3=P.flatMap((_,i)=>{let[a2,b,c,d]=[7,0,1,2].map(n=>P[(i+n)%8]);return Array.
-from({length:10},(_2,n)=>[0,1].map(z=>.5*(2*b[z]+(c[z]-a2[z])*(n/10)+(2*a2[z]-5*b[z]+4*c[z]-d[z])*(n/10)**2+(3*b[z]-a2[z]-3*c[z]+d[z])*(n/10)**3)))});for(let y=0;y<52;y++)for(let x=0;x<
-41;x++){let inside3=!1;line3.forEach(([x1,y1],i)=>{let[x2,y2]=line3[(i+1)%line3.length];y1>y!=y2>y&&x<(x2-x1)*(y-y1)/(y2-y1)+x1&&(inside3=!inside3)}),inside3&&set(x,y)}let px=new Array(
-2132).fill(null),dot=(x,y,c)=>{x>=0&&y>=0&&x<41&&y<52&&(px[Math.round(y)*41+Math.round(x)]=c)};for(let y=0;y<52;y++)for(let x=0;x<41;x++)get2(x,y)?dot(x,y,!get2(x,y+1)||!get2(x+1,y)||
-!get2(x+1,y+1)?WATER.dark:!get2(x,y-1)||!get2(x-1,y-1)?WATER.light:WATER.mid):(get2(x-1,y)||get2(x+1,y)||get2(x,y-1)||get2(x,y+1))&&dot(x,y,WATER.edge);for(let j=1;j<h-1;j++)(j+f*2)%
-7<3&&dot(20,42-j,WATER.light);if(h>6)for(let i=0;i<6;i++){let t=(f+i*4)%24/24,x=Math.round(20+(i%2?1:-1)*(6+5*t+i*.5)),y=Math.round(top+2+(h+8)*t*t),c=i%3?WATER.mid:WATER.light;if(y<
-52)for(let[a2,b]of[[0,-1],[0,0],[-1,0]])dot(x+a2,y+b,c)}return px},col2=s.prop({w:41,h:52,px:draw3(0)},p.x,p.y,"",{of:p,behind:!0});s.every(1e3/16,()=>f++),s.tick(()=>{let k=high2();
-return col2.el.style.visibility=k<.05?"hidden":"",k>=.05&&paint(col2.el,41,52,draw3(k)),col2.at(it.middle(),foot()+9*s.u),!0})},PLAYS2={fountain:{lead:p=>!!p.pack.pranks?.fountain,
-several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.u,big=l.find(g=>tough(g.pet)),riders=[...mix3(l.filter(g=>g!==big)).slice(0,big?2:3),...big?[big]:[]],[a2,b]=p.range(),room2=Math.
-min(110*u,(b-a2)/2);await s.walk(clamp(p.x,a2+room2,b-room2),"run"),await s.gather(l);let water2=jet(s,p),{top,foot}=water2;for(let g of riders){if(!g.here)continue;let q=g.pet,cheer=state=>{
-for(let o of l)o!==g&&o.do(x=>(face3(x,p.x),x.loop(x.pick(state))))};cheer("quiet"),water2.blow();let up=!1,off2=!1,ride=g.do(async x=>{await hop(x,water2.middle(),()=>top()+4*u,46*
-u),up=!0,tough(x)&&splash(s,p.x,foot(),10),x.loop(x.pick("scared"),{shadow:!1}),await x.every(()=>(x.x=water2.middle()+Math.sin(now()/260)*3*u*water2.level,x.y=top()+4*u,off2)),await x.
-fall(one([-1,1])*rnd3(170,260),-240),tough(x)||await x.walk(x.room()),face3(x,p.x),await x.act(tough(x)?"failed":"tap",{rate:1.3}),tough(x)&&await x.walk(x.room()),x.loop(x.pick("q\
-uiet"))},2e4);await until2(p,()=>up||!g.here,2500),g.here&&(tough(q)?(await s.carry(900,t=>water2.level=.14*Math.abs(Math.sin(t*9))),p.loop(p.pick("scared")),s.every(110,()=>water2.
-level&&steam(s,p.x+rnd3(-1,1)*q.half,top())),await s.carry(1500,t=>water2.level=.1+.05*Math.sin(t*40)),s.burst(p.x,foot(),["#ffffff","#c8ecff","#6cc4ec"],26,90*u,3*u),off2=!0,water2.
-level=0,p.loop(p.pick("tickle"))):(await s.carry(900,t=>water2.level=ease(t)),q.loop(q.pick("party"),{shadow:!1}),cheer("party"),await s.wait(1900),off2=!0,await s.carry(420,t=>water2.
-level=1-ease(t))),await s._(ride))}water2.away(),s.each(l,x=>x.act("tickle",{rate:1.2})),await s._(p.act("done"));for(let x of everyone(s,l))s.world.count(x,"fountain")}},bath:{lead:p=>!!p.
-pack.pranks?.bath,several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.u,tell=teller(s,l),{x0,x1,y}=s.ground,gap=.72,in_=[p],wide3=p.half*2,queue=l.map(g=>g.pet).sort((a2,b)=>(a2.pack.
-hot?1:0)-(b.pack.hot?1:0)||size(b)-size(a2));for(let q of queue)(wide3+q.half*2*gap<x1-x0-30*u||q.pack.hot)&&(in_.push(q),wide3+=q.half*2*gap);wide3=Math.min(wide3,x1-x0-16*u);let mid=clamp(
-p.x,x0+wide3/2+8*u,x1-wide3/2-8*u),seats=new Map,at3=mid-wide3/2,row3=[...in_].sort((a2,b)=>a2.x-b.x),k=wide3/row3.reduce((n,q)=>n+q.half*2,0);for(let q of row3)seats.set(q,at3+q.half*
-k),at3+=q.half*2*k;let edge4=q=>q.x<mid?mid-wide3/2-q.half*1.1:mid+wide3/2+q.half*1.1;await s.all(row3.map(q=>tell(q,x=>come(x,s,clamp(edge4(x),...x.range())).then(()=>face3(x,mid)))));
-let box=stand(s,tub2(Math.round(wide3/u)+16),mid,STANDS);await put(s,[box]);let hot2=0,brim=y-TUB*u;s.every(260,()=>steam(s,mid+rnd3(-.45,.45)*wide3,brim)),s.every(70,()=>{hot2&&s.
-bit(mid+rnd3(-.47,.47)*wide3,brim+u,{color:one(["#ffb35c","#ff7a33","#ffffff"]),size:rnd3(2,4)*u,ms:420,to:[[rnd3(-3,3)*u,-rnd3(6,16)*u,0]]})});let enter=async x=>{let to=seats.get(
-x);await vault(s,x,to,box,!0,44*u),splash(s,x.x,brim,12,26),face3(x,mid),x.loop(x.pick(has3(x,"bathing")?"bathing":"quiet"))},warm=in_.filter(q=>q.pack.hot);for(let q of in_.filter(
-x=>!x.pack.hot))await tell(q,enter),await s.wait(350);await s.wait(warm.length?1200:3e3);for(let q of warm){await tell(q,enter),await s.wait(900),hot2=1,box.el.animate([0,1,-1,1,0].
-map(n=>({marginLeft:n*u+"px"})),{duration:160,iterations:16});for(let x of in_)x!==q&&!has3(x,"unmoved")&&(x===p?p.loop(p.pick("scared")):tell(x,z=>z.loop(z.pick("scared"))));await s.
-wait(1300);let jump=x=>async z=>{splash(s,z.x,brim,10,34);let d=z.x<mid?-1:1,to=z.room(clamp(mid+d*(wide3/2+rnd3(.9,1.6)*z.half),...z.range()));await vault(s,z,to,box,!1,90*u),await z.
-act("scared",{rate:1.3}),face3(z,mid),z.loop(z.idle())};await s.all(in_.filter(x=>x!==q&&!has3(x,"unmoved")).map(x=>tell(x,jump(x)))),await tell(q,x=>x.act("done")),hot2=0}await s.
-wait(warm.length?700:1500),await put(s,[box],!1);for(let x of in_)x.under=!1,s.world.count(x,"bath");await s.all(in_.map(x=>tell(x,z=>z.act("tap"),6e3)))}},ride:{lead:p=>!!p.pack.pranks?.
-ride,with:p=>!tough(p),mood:3,play:async(s,q)=>{let p=s.pet,[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.range(),far=p.x-a2>b-p.x?a2:b,near3=far===a2?b:a2;await s.walk(Math.abs(far-
-p.x)<200*s.u?near3:p.x,"run"),await s._(g.do(x=>come(x,s,clamp(p.x-Math.sign(far-p.x)*(p.half+x.half),...x.range())))),p.dir=Math.sign(far-p.x)||1,p.loop(p.idle());let up=!1,off2=!1,
-sudden=Math.random()<.5,ride=g.do(async x=>{await hop(x,p.x,p.y-back(p),34*s.u),x.dir=p.dir,x.loop(x.pick("party")),up=!0,await x.every(()=>(x.x=p.x,x.y=p.y-back(p)+Math.abs(Math.sin(
-now()/150))*1.5*s.u,off2)),await x.fall(p.dir*(sudden?-420:-190),sudden?-420:-200),face3(x,p.x),await x.act(sudden?"failed":"meet",{rate:1.2}),await x.walk(x.room())},3e4);if(await until2(
-p,()=>up||!g.here,2500),!g.here)return;await s.wait(500);let m={...p.pack.moves.walk,rate:1.8};await s._(p.stride(p.x+(far-p.x)*.55,m)),sudden?(off2=!0,await s._(p.stride(far,p.pack.
-moves.run||m)),await s._(p.act("thinking"))):(await s._(p.stride(far,m)),off2=!0),await s._(ride),face3(p,q.x),await s._(p.act("tap")),s.world.count(p,"rides"),s.world.count(q,"rid\
-es")}},hat:{lead:p=>!!p.pack.pranks?.hat,with:p=>!!hatsOf(p).length,mood:-2,play:async(s,q)=>{let p=s.pet,u=s.u,[g]=s.invite(!0,q);if(!g)return;let on2=q.wears;(!single(q)||!headOf(
-q))&&(on2=one(hatsOf(q)));let bare=without(q,on2),hat=hatPic(q,on2,bare);if(!hat)return;let[a2,b]=p.range(),side=q.x-a2>b-q.x?1:-1,gone=!1,fled=!1,there=!1,again=!1,owner=g.do(async x=>{
-x.key!==p.key&&await x.jump(p.ground,x.x),x.dir=-side,on2!==x.wears&&x.costume(on2),await x.act("done"),x.loop(x.idle()),await until2(x,()=>gone,15e3),x.costume(bare),await x.act("\
-scared",{rate:1.4}),x.loop(x.pick("thinking")),await until2(x,()=>fled,5e3),face3(x,p.x);let m={...runs(x),rate:(runs(x).rate||1)*1.1};x.loop(m.id,{rate:m.rate}),await x.each(n=>{let d=p.
-x-x.x,gap=(x.half+p.half)*.95;if(x.dir=Math.sign(d)||1,Math.abs(d)<=gap+1)return there;x.x=clamp(x.x+x.dir*Math.min(Math.abs(d)-gap,m.speed*x.cell*Math.min(n,4)),...x.range())}),x.
-loop(x.idle()),await until2(x,()=>again,9e3),x.costume(on2===x.wears?void 0:on2),await x.act("tap")},4e4),spot2=clamp(q.x+side*(q.half+p.half)*.95,a2,b);await s.walk(clamp(spot2+side*
-60*u,a2,b)),await s.wait(700),await s._(p.stride(spot2,p.pack.moves.sneak||p.pack.moves.walk)),face3(p,q.x);let grab=p.pick(has3(p,"snatch")?"snatch":"take"),got=s.play(grab,{item:null});
-if(await s.wait(p.pack.total(grab)/p.pack.fps(grab)*1e3*(p.pack.grabs??.45)),!g.here)return;q.costume(bare),gone=!0;let it=held(s,hat,p,.6);it.flip=facing(q)<0,await s._(got);let end=side>
-0?a2:b;await s.jump(s.ground,clamp(q.x-side*(q.half+p.half)*1.3,a2,b),{high:q.high+12*u}),fled=!0,await s._(p.stride(end,p.pack.moves.run||p.pack.moves.walk)),there=!0,p.dir=side;let seat=crown2(
-p);if(it.dx=z=>facing(z)*seat.x*z.cell,it.dy=z=>seat.y*z.cell+it.h,p.loop(p.pick("quiet")),s.burst(p.x,p.y-p.high,["#ffd45e","#ffffff"],10,30*u,2*u),await until2(p,()=>Math.abs(q.x-
-p.x)<(q.half+p.half)*1.1||!g.here,9e3),!g.here)return;await s.wait(900),p.loop(p.pick("scared"));let own3=[q.x+facing(q)*hat.dx*q.cell,q.y-hat.dy*q.cell];it.flip=!1,it.el.style.clipPath=
-"",await toss(s,it,[p.x+facing(p)*seat.x*p.cell,p.y-seat.y*p.cell],own3,520,30),again=!0,it.el.remove(),await s._(p.act(has3(p,"snubbed")?"snubbed":"failed")),await s._(owner),s.world.
-count(p,"hats")}},tongue:{lead:p=>!!p.pack.pranks?.tongue&&!!p.pack.tongue,mood:-1,play:async(s,q)=>{let p=s.pet,u=s.u,T3=p.pack.tongue,[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.
-range(),side=q.x-a2>b-q.x?-1:1,food=one(q.pack.foods.filter(f=>onShow("foods",f,q.own))),picture5=q.pack.thing(food.id),own3=!!q.pack.hands?.items[food.id]&&!!q.pack.states.take;q.
-key!==p.key&&await s._(g.do(x=>x.jump(p.ground,x.x)));let x0=own3?q.x+side*q.apart(food.id):clamp(q.x+side*(q.half+(picture5.w/2+4)*u),a2,b),y0=s.ground.y,free2=p.room(clamp(x0+side*
-rnd3(120,190)*u,a2,b)),from=(free2-x0)*side>80*u?free2:clamp(x0+side*150*u,a2,b);g.do(x=>{x.dir=side,x.loop(x.idle())}),await s.walk(from,"run"),p.dir=-side;let it=s.prop(picture5,
-x0,y0,"pxm-front");await it.up(380);let enjoys=g.do(async x=>{if(!own3){await x.act("tap",{rate:1.3}),x.loop(x.pick("quiet"));return}it.el.style.visibility="hidden",await x.act("ta\
-ke",{item:food.id,dir:side}),x.item=food.id,x.loop(x.pack.moves.carry.id,{item:food.id,rate:.5}),s.says(x,"Yum!",1300);let y=x.y;for(let i=0;i<2;i++)await x.over(300,t=>x.y=y-9*u*hill(
-t));x.y=y,await x.wait(700)});p.loop(p.pick("quiet")),await s._(enjoys),p.loop(T3.open),await s.wait(420);let mouth2=()=>[p.x+p.dir*T3.at[0]*p.cell,p.y-T3.at[1]*p.cell],goal=own3?holds(
-q):[x0,y0-picture5.h/2*u],out=0,full2=!1;s.line(T3.colour,3*u,()=>{if(out<0)return null;let[mx,my]=mouth2();return[mx,my,lerp(mx,goal[0],out),lerp(my,goal[1],out)]},p),await s.carry(
-170,t=>out=t),full2=!0,it.el.style.visibility="",q.item=null,own3&&g.do(x=>x.loop(x.pick("scared"))),await s.carry(300,t=>{out=1-t;let[mx,my]=mouth2();it.at(lerp(mx,goal[0],out),lerp(
-my,goal[1],out)+picture5.h/2*u)}),out=-1,it.away(0);let wonders=g.do(async x=>{own3||await x.act("scared",{rate:1.4}),s.says(x,"…?",1300);for(let d of[-side,side,-side])x.dir=d,x.
-loop(x.pick("thinking")),await x.wait(700);x.dir=side,x.loop(x.idle()),await x.wait(900)},12e3);await s._(p.act("tap",{rate:1.2})),full2&&has3(p,"hide")?await s._(p.act("hide")):await s.
-_(p.act("tickle")),await s._(wonders),await s._(g.do(x=>x.act("failed",{rate:1.2}))),s.world.count(p,"tongue")}},revenge:{lead:p=>!p.world||p!==p.world.together.culprit(),with:p=>!p.
-world||p===p.world.together.culprit(),several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,T3=s.world.together,bad3=l.find(g=>g.pet===T3.culprit());if(!bad3)return;let q=bad3.pet,
-rest=l.filter(g=>g!==bad3),[a2,b]=p.range(),side=p.x<q.x?-1:1,x0=clamp(q.x,a2+70*u,Math.max(a2+70*u,b-70*u)),hand=dir=>Math.sign(holds({pack:p.pack,dir,x:0,y:0,cell:1})[0]),near3=p.
-pack.turn==="dir"&&hand(1)===hand(-1)?-hand(1):p.nearer<0?-1:1,sits=row([q,...rest.map(g=>g.pet)],x0,-near3,near3<0?b-x0:x0-a2),wet=!1,lies2=!1,done2=!1,victim=bad3.do(async x=>{if(await come(
-x,s,x0,"walk"),lies2=!0,x.dir=-side,x.loop(x.pick("asleep")),await until2(x,()=>wet,4e4),await x.fall(0,-620),x.pack.loves?.includes("rain")&&!x.pack.pranks?.chase){await x.act("do\
-ne"),await x.act("party",{rate:1.1}),face3(x,p.x),await x.act("thanks"),done2=!0;return}if(tough(x)){s.sound("fire",{x:x.x});for(let i=0;i<26;i++)s.wait(i*60).then(()=>steam(s,x.x+
-rnd3(-1,1)*x.half,x.y-rnd3(.3,1)*x.high));done2=!0,x.loop(x.pick("scared")),await x.wait(1600),face3(x,p.x),await x.act("failed");return}for(let i=0,d2=-side;i<2;i++,d2=-d2){let[c,
-e2]=x.range();await x.stride(d2>0?Math.min(e2,x.x+190*u):Math.max(c,x.x-190*u),runs(x))}await x.walk(x.room()),face3(x,p.x),await x.act("snubbed"in x.pack.states?"snubbed":"failed"),
-done2=!0},6e4);rest.forEach(g=>g.do(async x=>{await come(x,s,clamp(sits.get(x),...x.range()),"run"),face3(x,x0),x.loop(x.idle())})),await s.walk(near3<0?a2:b,"run"),await s.duck(),
-await s.wait(600);let own3=pail(p),it=own3?null:held(s,PAIL,p,.5),tip2=(a3,full2)=>p.loop(p.pack.moves.carry.id,{item:p.item=pail(p,a3,full2),rate:.01});p.item=own3||null,await s._(
-until2(p,()=>lies2||!bad3.here,8e3)),await s.rise();let at3=clamp(x0+(p.x<x0?-1:1)*(own3?wide(q)+Math.abs(holds(p)[0]-p.x)+10*u:q.half+p.half+8*u),a2,b),d=Math.sign(x0-at3)||1,close=clamp(
-at3-d*40*u,a2,b);if(await(own3?s._(p.stride(close,p.pack.moves.carry)):s.walk(close)),await s._(p.stride(at3,own3?{...p.pack.moves.carry,rate:.5}:p.pack.moves.sneak||{...p.pack.moves.
-walk,rate:.6})),p.dir=d,own3?tip2(0,!0):p.loop(p.idle()),await s.wait(900),own3){s.sound("creak",{x:p.x,loud:.5});for(let a3 of[-.3,-.6,-.8])tip2(a3,!0),await s.wait(110);await s.wait(
-260),s.sound("whoosh",{x:p.x});for(let a3 of[-.2,.5])tip2(a3,!0),await s.wait(50);tip2(1.2,!0)}else it.dy=z=>z.high*.9+it.h*.4,await s.carry(260,t=>{it.tilt=d*1.9*ease(t)});let[hx,
-hy]=own3?holds(p):[p.x+d*p.reach*.9,p.y-p.high],[bx,by]=own3?[hx+d*7*p.cell,hy+6*p.cell]:[hx,hy],over4=own3?Math.min(-10*u,s.ground.y-q.high-14*u-by):0;for(let i=0;i<60;i++)s.bit(bx+
-rnd3(-3,3)*u,by,{color:one(["#6cc4ec","#c8ecff","#4a8fe0"]),size:rnd3(2,4)*u,delay:i*5,ms:460,to:[...own3?[[(q.x-bx)*rnd3(.45,.6),over4+rnd3(-4,9)*u,1]]:[],[q.x-bx+rnd3(-16,16)*u,s.
-ground.y-by-rnd3(0,24)*u,.8]]});own3&&s.wait(130).then(()=>tip2(1.9,!1)),await s.wait(330),wet=!0,s.sound("splash",{x:q.x,loud:1}),splash(s,q.x,s.ground.y-q.high*.5,44,60),s.every(
-140,()=>{!done2&&!q.gone&&s.bit(q.x+rnd3(-1,1)*q.half,q.y-rnd3(.2,.9)*q.high,{color:"#8fd4f5",size:2*u,ms:480,to:[[0,26*u,0]]})});for(let g of rest)g.do(x=>x.act("tickle").then(()=>x.
-loop(x.pick("party"))));await s.wait(500);let left=null;if(own3){for(let a3 of[1.2,.5,0])tip2(a3,!1),await s.wait(70);let empty2=p.item;p.item=null,await s.play(p.pick("give"),{item:empty2,
-dir:d,had:!0,steady:!0}),left=s.prop(PAIL,p.x+d*p.lays,s.ground.y)}else await s.carry(240,t=>it.tilt=d*1.9*(1-ease(t))),it.dy=null;p.loop(p.pick("party")),await s.wait(own3?1500:2600),
-own3?await left.down(260):it.away(),s.burst(p.x+d*(own3?p.lays:p.reach*.75),own3?s.ground.y-6*u:p.y-p.high*.4,["#ffffff","#cfc8d4"],8,24*u,3*u),await s._(victim),T3.even(q);for(let x of[
-p,...rest.map(g=>g.pet)])s.world.count(x,"revenge")}},hide:{lead:anybody,several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,{x0,x1}=s.ground,[a2,b]=p.range(),left=p.x-a2<b-p.x,d=left?
-1:-1,need=Math.max(...l.map(g=>g.pet.half*2))+26*u,n=Math.min(l.length,Math.max(1,Math.floor((x1-x0-p.half*4)/need))),hiders=mix3(l).slice(0,n),step3=(x1-x0-p.half*3)/n,winter=s.world.
-settings.season&&[11,0,1].includes(new Date().getMonth()),spots3=hiders.map((g,i)=>(left?x0+p.half*3:x1-p.half*3)+d*step3*(i+.5));await s.walk(left?a2:b,"run"),p.dir=-d,p.loop(p.pick(
-"quiet"));let kinds=mix3([BUSH,CRATE,winter?SNOWY:BUSH,BUSH,CRATE]),bare=g=>has3(g.pet,"hide"),props=hiders.map((g,i)=>bare(g)?null:stand(s,kinds[i%kinds.length],spots3[i],STANDS));
-await put(s,props.filter(Boolean));let found=new Set,hidden=new Set;hiders.forEach((g,i)=>g.do(async x=>{await x.wait(i*200),await come(x,s,spots3[i],"run"),x.dir=-d;let bush=props[i];
-if(bare(g)){for(hidden.add(g),await until2(x,()=>p.dir===d,6e4);!found.has(g);)await Promise.race([x.act("hide",{rate:.6}),until2(x,()=>found.has(g),2e4)]);return}await vault(s,x,spots3[i],
-bush,!0),x.dir=-d,x.loop(x.pick("quiet")),await x.over(260,t=>x.sink=.85*t),hidden.add(g),await until2(x,()=>found.has(g),6e4),await x.over(160,t=>x.sink=.85*(1-t)),x.sink=0,await vault(
-s,x,spots3[i],bush,!1),await x.act("tickle",{rate:1.2}),x.loop(x.idle())},7e4)),s.each(l.filter(g=>!hiders.includes(g)),x=>(face3(x,p.x),x.loop(x.pick("quiet"))));for(let i=1;i<=10||
-i<=30&&hiders.some(g=>g.here&&!hidden.has(g));i++)p.say(String(i),null,690),s.world.sounds.effect("tick",{x:p.x,pitch:.8+Math.min(i,10)*.06}),await s.wait(700);p.dir=d,l.length<3&&
-await s._(p.act("meet",{rate:1.3}));let best=null;for(let[i,g]of hiders.entries()){if(!g.here)continue;let beside5=clamp(spots3[i]-d*(g.pet.half+p.half*.7),a2,b);if(await s.walk(beside5,
-n>2&&!i?"run":"walk"),p.dir=d,p.loop(p.pick("thinking")),s.sound("giggle",{by:g.pet,loud:.5}),await s.wait(n>2?700:1100),bare(g)){best?.here||(best=g),await s.jump(s.ground,clamp(spots3[i]+
-d*(g.pet.half+p.half),a2,b),{high:g.pet.high+14*u});continue}found.add(g),s.sound("tada"),props[i].el.animate([0,2,-2,2,0].map(k=>({marginLeft:k*u+"px"})),{duration:200}),await s._(
-p.act(has3(p,"shout")?"shout":"meet",{rate:1.5})),s.world.count(p,"found")}if(await put(s,props.filter(Boolean),!1),!best?.here)for(let g of hiders)found.add(g);if(best?.here){for(let k of[
+ok.kok....","...kok...kok...","...kok...kok...","..kok.....kok..","..kok.....kok..",".kok.......kok.",".kkk.......kkk."),BRIGHT={w:"#ffffff",y:"#fff2ad",o:"#ffd76a",h:"#fff6c866"},
+LIGHTS=[sketch(BRIGHT,"...............","...............","...............","...............",".......y.......","......ywy......",".....ywwwy.....","....ywwwwwy....",".....ywwwy...\
+..","......ywy......",".......y.......","...............","...............","...............","..............."),sketch(BRIGHT,".......y.......",".......w.......","..o....w....o..",
+"...y.hhwhh.y...","....whywyhw....","...hhwwwwwhh...","...hywwwwwyh...","ywwwwwwwwwwwwwy","...hywwwwwyh...","...hhwwwwwhh...","....whywyhw....","...y.hhwhh.y...","..o....w....o..",
+".......w.......",".......y......."),sketch(BRIGHT,".......o.......","...............",".o.....y.....o.","...............","...............","......yyy......",".....yhwhy.....","o.\
+y..ywwwy..y.o",".....yhwhy.....","......yyy......","...............","...............",".o.....y.....o.","...............",".......o.......")],LASTS=[40,110,80],shine=(e2,show2,gone)=>{
+if(typeof matchMedia=="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches){e2.style.opacity=.4,setTimeout(gone,160);return}LASTS.reduce((at3,ms,i)=>(setTimeout(()=>LIGHTS[i+
+1]?show2(LIGHTS[i+1].px):gone(),at3+ms),at3+ms),0)},flash=(s,x,y)=>{let[first]=LIGHTS,e2=s.prop(first,x,y+first.h/2*s.u,"pxm-front pxm-snap");shine(e2.el,e2.show,()=>e2.away(0))},GOAL=pic(
+26,48,(x,y)=>y<3||x<3?y===0||x===0||y===2&&x>2||x===2&&y>2?"#8e93b5":"#ffffff":x>24-(47-y)*.12?x<26-(47-y)*.12?"#c9cde4":null:(x+y)%5===0||(x-y+60)%5===0?"#c9cde488":null),put=async(s,l,up=!0)=>{
+if(await s.carry(380,t=>{let k=up?1-ease(t):ease(t);for(let p of l)p.at(p.x,p.y,k*p.h)}),!up)for(let p of l)p.away(0)},STANDS="pxm-stands",stand=(s,picture5,x,cls)=>{let y=s.ground.
+y+(cls?.startsWith(STANDS)?s.u:0),p=s.prop(picture5,x,y,cls);return Object.assign(p,{x,y}),p.at(x,p.y,p.h),p},vault=async(s,x,to,thing,under3,high2=thing.h+6*s.u)=>{let base=x.y,top=x.
+y,there=!1;s.tick(()=>there?!1:(top=Math.min(top,x.y),x.y<=top||base-top<high2*.7?!0:(x.under=under3,!1))),await x.jump(s.ground,to,{high:high2}),there=!0,x.under=under3},WHOLE=["w\
+ater","mug","soup","noodles","jar","drop","battery","cable"],held=(s,picture5,first,lift=.38)=>{let p=s.prop(picture5,-999,-999),it={by:first,away:()=>(it.by=null,p.away(0)),el:p.el,
+at:p.at,h:p.h,tilt:0};return s.tick(()=>{let q=it.by;if(!q)return!1;carried(p.el,q);let{x0,x1}=s.ground,w=picture5.w*s.u,a2=q.x+(it.dx?it.dx(q):q.dir*q.reach*.75)-w/2,b=q.y-(it.dy?
+it.dy(q):q.pack.body.h*q.cell*lift+p.h/2);return p.el.style.visibility=q.gone?"hidden":"",p.el.style.transformOrigin="50% 100%",p.el.style.transform=`translate(${crisp(a2)}px,${crisp(
+b)}px) rotate(${it.tilt}rad) scaleX(${it.flip?-1:1})`,p.el.style.clipPath=`inset(-40px ${Math.max(0,a2+w-x1)}px -40px ${Math.max(0,x0-a2)}px)`,!0}),it},toss=(s,it,from,to,ms=520,high2=60)=>(it.
+by=null,s.carry(ms,t=>{it.at(lerp(from[0],to[0],t),lerp(from[1],to[1],t)-high2*s.u*hill(t))})),splash=(s,x,y,n=14,far=40)=>s.burst(x,y,["#6cc4ec","#c8ecff","#4a8fe0"],n,far*s.u,2*s.
+u),steam=(s,x,y)=>s.bit(x,y,{color:one(["#ffffffcc","#dfe6f0cc"]),size:rnd3(3,6)*s.u,ms:rnd3(900,1500),to:[[rnd3(-6,6)*s.u,-18*s.u,.8],[rnd3(-12,12)*s.u,-38*s.u,0]]}),NOTES2=["#ffd\
+45e","#6cc4ec","#ff7f8f","#8fe07a","#c39bff"],note2=(s,p)=>s.bit(p.x+rnd3(-.6,.6)*p.half,p.y-p.high-4*s.u,{text:one(["♪","♫"]),color:one(NOTES2),size:12+4*s.u,ms:1300,to:[[rnd3(
+-8,8)*s.u,-14*s.u,1],[rnd3(-18,18)*s.u,-34*s.u,0]]}),headOf=p=>pieces(p.wears).find(x=>p.pack.slots?.head?.includes(x))||(p.pack.bald?p.pack.wear[0].id:null),hatsOf=p=>(p.pack.slots?.
+head||[]).filter(x=>!x.includes(":")&&x!==p.pack.bald&&x!==p.pack.wear[0].id),single=p=>!p.pack.slots?.full?.includes(p.wears)||p.wears===p.pack.wear[0].id,without=(p,wears)=>{let hat=headOf(
+{pack:p.pack,wears}),off2=putOn(p.pack,wears,p.pack.bald||hat),hand=p.pack.brings?.[hat];return hand&&!pieces(wears).some(x=>p.pack.slots.hand?.includes(x))?putOn(p.pack,off2,hand):
+off2},biggest=(W5,on2)=>{let best=[],seen3=new Set;return on2.forEach((x,i)=>{if(!x||seen3.has(i))return;let l=[i];seen3.add(i);for(let k of l)for(let d of[-W5-1,-W5,1-W5,-1,1,W5-1,
+W5,W5+1])on2[k+d]&&!seen3.has(k+d)&&(seen3.add(k+d),l.push(k+d));l.length>best.length&&(best=l)}),best},hatPic=(p,on2,off2)=>{let P=p.pack,id3=P.states.idle[0],a2=P.draw(id3,0,{...P.
+dress(on2,p.colour),shadow:!1}),b=P.draw(id3,0,{...P.dress(off2,p.colour),shadow:!1}),hits=biggest(P.W,a2.map((c,i)=>!!c&&c!==b[i])).map(i=>[i%P.W,Math.floor(i/P.W)]);if(!hits.length)
+return null;let all2=new Set(hits.map(([x,y])=>y*P.W+x)),xs=hits.map(q=>q[0]),ys=hits.map(q=>q[1]),[x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],w=x1-
+x0+1;return{...pic(w,y1-y0+1,(x,y)=>{let i=(y0+y)*P.W+x0+x;return all2.has(i)?a2[i]:null}),dx:x0+w/2-P.feet.x,dy:P.feet.y-y1-1}},facing=p=>p.pack.turn==="flip"?p.dir*p.pack.faces:1,
+crown2=p=>{let id3=hatsOf(p)[0],bare=p.pack.bald||p.pack.wear[0].id,h=id3&&hatPic(p,id3,bare);return h?{x:h.dx,y:h.dy}:{x:0,y:p.pack.body.h}},FULL3=1.35,WATER={edge:"#2a63b8",dark:"\
+#4aa8f0",mid:"#8fd6ff",light:"#ffffff"},jet=(s,p)=>{let u=s.u,own3=p.pack.fountain,flow={sp:0,at:null},t0=now(),it={level:0},high2=()=>Math.max(0,it.level*(FULL3+.11*Math.sin((now()-
+t0)/230)+.05*Math.sin((now()-t0)/97))),side=()=>(p.mirrored?-1:1)*p.cell,back_=back(p)*.92;return it.middle=()=>p.x+(flow.at?flow.at[0]*side():0),it.foot=()=>p.y-(flow.at?flow.at[1]*
+p.cell:back_),it.top=()=>p.y-(flow.at?flow.at[2]*p.cell:back_+(22*high2()+3)*u),it.blow=()=>own3?p.loop(own3,{flow}):p.loop(p.pick("party")),it.away=()=>it.level=0,s.tick(()=>(flow.
+sp=high2(),!0)),own3||spray(s,p,it,high2,()=>p.y-back_),it},spray=(s,p,it,high2,foot)=>{let f=0,draw3=k=>{let on2=new Uint8Array(2132),h=Math.round(22*k),top=42-h,q=Math.min(1,h/9),
+get2=(x,y)=>x>=0&&y>=0&&x<41&&y<52&&on2[y*41+x],set=(x,y)=>{x>=0&&y>=0&&x<41&&y<52&&(on2[y*41+x]=1)};for(let j=0;j<=h;j++){let r2=1.5+(j<3?.6:0)+.5*Math.sin((j+f*1.6)*.8),wide3=Math.
+max(2,Math.round(r2*2));for(let i=0;i<wide3;i++)set(Math.round(20-r2)+i,42-j)}let P=[[-7,3.5],[-5,-1.4],[0,-3.4],[5,-1.4],[7,3.5],[3,1.6],[0,2.8],[-3,1.6]].map(([x,y],i)=>[20+x*q,top+
+y*q+(i===2?Math.sin(f/2)*.7:0)]),line3=P.flatMap((_,i)=>{let[a2,b,c,d]=[7,0,1,2].map(n=>P[(i+n)%8]);return Array.from({length:10},(_2,n)=>[0,1].map(z=>.5*(2*b[z]+(c[z]-a2[z])*(n/10)+
+(2*a2[z]-5*b[z]+4*c[z]-d[z])*(n/10)**2+(3*b[z]-a2[z]-3*c[z]+d[z])*(n/10)**3)))});for(let y=0;y<52;y++)for(let x=0;x<41;x++){let inside3=!1;line3.forEach(([x1,y1],i)=>{let[x2,y2]=line3[(i+
+1)%line3.length];y1>y!=y2>y&&x<(x2-x1)*(y-y1)/(y2-y1)+x1&&(inside3=!inside3)}),inside3&&set(x,y)}let px=new Array(2132).fill(null),dot=(x,y,c)=>{x>=0&&y>=0&&x<41&&y<52&&(px[Math.round(
+y)*41+Math.round(x)]=c)};for(let y=0;y<52;y++)for(let x=0;x<41;x++)get2(x,y)?dot(x,y,!get2(x,y+1)||!get2(x+1,y)||!get2(x+1,y+1)?WATER.dark:!get2(x,y-1)||!get2(x-1,y-1)?WATER.light:
+WATER.mid):(get2(x-1,y)||get2(x+1,y)||get2(x,y-1)||get2(x,y+1))&&dot(x,y,WATER.edge);for(let j=1;j<h-1;j++)(j+f*2)%7<3&&dot(20,42-j,WATER.light);if(h>6)for(let i=0;i<6;i++){let t=(f+
+i*4)%24/24,x=Math.round(20+(i%2?1:-1)*(6+5*t+i*.5)),y=Math.round(top+2+(h+8)*t*t),c=i%3?WATER.mid:WATER.light;if(y<52)for(let[a2,b]of[[0,-1],[0,0],[-1,0]])dot(x+a2,y+b,c)}return px},
+col2=s.prop({w:41,h:52,px:draw3(0)},p.x,p.y,"",{of:p,behind:!0});s.every(1e3/16,()=>f++),s.tick(()=>{let k=high2();return col2.el.style.visibility=k<.05?"hidden":"",k>=.05&&paint(col2.
+el,41,52,draw3(k)),col2.at(it.middle(),foot()+9*s.u),!0})},PLAYS2={fountain:{lead:p=>!!p.pack.pranks?.fountain,several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.u,big=l.find(g=>tough(
+g.pet)),riders=[...mix3(l.filter(g=>g!==big)).slice(0,big?2:3),...big?[big]:[]],[a2,b]=p.range(),room2=Math.min(110*u,(b-a2)/2);await s.walk(clamp(p.x,a2+room2,b-room2),"run"),await s.
+gather(l);let water2=jet(s,p),{top,foot}=water2;for(let g of riders){if(!g.here)continue;let q=g.pet,cheer=state=>{for(let o of l)o!==g&&o.do(x=>(face3(x,p.x),x.loop(x.pick(state))))};
+cheer("quiet"),water2.blow();let up=!1,off2=!1,ride=g.do(async x=>{await hop(x,water2.middle(),()=>top()+4*u,46*u),up=!0,tough(x)&&splash(s,p.x,foot(),10),x.loop(x.pick("scared"),{
+shadow:!1}),await x.every(()=>(x.x=water2.middle()+Math.sin(now()/260)*3*u*water2.level,x.y=top()+4*u,off2)),await x.fall(one([-1,1])*rnd3(170,260),-240),tough(x)||await x.walk(x.room()),
+face3(x,p.x),await x.act(tough(x)?"failed":"tap",{rate:1.3}),tough(x)&&await x.walk(x.room()),x.loop(x.pick("quiet"))},2e4);await until2(p,()=>up||!g.here,2500),g.here&&(tough(q)?(await s.
+carry(900,t=>water2.level=.14*Math.abs(Math.sin(t*9))),p.loop(p.pick("scared")),s.every(110,()=>water2.level&&steam(s,p.x+rnd3(-1,1)*q.half,top())),await s.carry(1500,t=>water2.level=
+.1+.05*Math.sin(t*40)),s.burst(p.x,foot(),["#ffffff","#c8ecff","#6cc4ec"],26,90*u,3*u),off2=!0,water2.level=0,p.loop(p.pick("tickle"))):(await s.carry(900,t=>water2.level=ease(t)),
+q.loop(q.pick("party"),{shadow:!1}),cheer("party"),await s.wait(1900),off2=!0,await s.carry(420,t=>water2.level=1-ease(t))),await s._(ride))}water2.away(),s.each(l,x=>x.act("tickle",
+{rate:1.2})),await s._(p.act("done"));for(let x of everyone(s,l))s.world.count(x,"fountain")}},bath:{lead:p=>!!p.pack.pranks?.bath,several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.
+u,tell=teller(s,l),{x0,x1,y}=s.ground,gap=.72,in_=[p],wide3=p.half*2,queue=l.map(g=>g.pet).sort((a2,b)=>(a2.pack.hot?1:0)-(b.pack.hot?1:0)||size(b)-size(a2));for(let q of queue)(wide3+
+q.half*2*gap<x1-x0-30*u||q.pack.hot)&&(in_.push(q),wide3+=q.half*2*gap);wide3=Math.min(wide3,x1-x0-16*u);let mid=clamp(p.x,x0+wide3/2+8*u,x1-wide3/2-8*u),seats=new Map,at3=mid-wide3/
+2,row3=[...in_].sort((a2,b)=>a2.x-b.x),k=wide3/row3.reduce((n,q)=>n+q.half*2,0);for(let q of row3)seats.set(q,at3+q.half*k),at3+=q.half*2*k;let edge4=q=>q.x<mid?mid-wide3/2-q.half*
+1.1:mid+wide3/2+q.half*1.1;await s.all(row3.map(q=>tell(q,x=>come(x,s,clamp(edge4(x),...x.range())).then(()=>face3(x,mid)))));let box=stand(s,tub2(Math.round(wide3/u)+16),mid,STANDS);
+await put(s,[box]);let hot2=0,brim=y-TUB*u;s.every(260,()=>steam(s,mid+rnd3(-.45,.45)*wide3,brim)),s.every(70,()=>{hot2&&s.bit(mid+rnd3(-.47,.47)*wide3,brim+u,{color:one(["#ffb35c",
+"#ff7a33","#ffffff"]),size:rnd3(2,4)*u,ms:420,to:[[rnd3(-3,3)*u,-rnd3(6,16)*u,0]]})});let enter=async x=>{let to=seats.get(x);await vault(s,x,to,box,!0,44*u),splash(s,x.x,brim,12,26),
+face3(x,mid),x.loop(x.pick(has3(x,"bathing")?"bathing":"quiet"))},warm=in_.filter(q=>q.pack.hot);for(let q of in_.filter(x=>!x.pack.hot))await tell(q,enter),await s.wait(350);await s.
+wait(warm.length?1200:3e3);for(let q of warm){await tell(q,enter),await s.wait(900),hot2=1,box.el.animate([0,1,-1,1,0].map(n=>({marginLeft:n*u+"px"})),{duration:160,iterations:16});
+for(let x of in_)x!==q&&!has3(x,"unmoved")&&(x===p?p.loop(p.pick("scared")):tell(x,z=>z.loop(z.pick("scared"))));await s.wait(1300);let jump=x=>async z=>{splash(s,z.x,brim,10,34);let d=z.
+x<mid?-1:1,to=z.room(clamp(mid+d*(wide3/2+rnd3(.9,1.6)*z.half),...z.range()));await vault(s,z,to,box,!1,90*u),await z.act("scared",{rate:1.3}),face3(z,mid),z.loop(z.idle())};await s.
+all(in_.filter(x=>x!==q&&!has3(x,"unmoved")).map(x=>tell(x,jump(x)))),await tell(q,x=>x.act("done")),hot2=0}await s.wait(warm.length?700:1500),await put(s,[box],!1);for(let x of in_)
+x.under=!1,s.world.count(x,"bath");await s.all(in_.map(x=>tell(x,z=>z.act("tap"),6e3)))}},ride:{lead:p=>!!p.pack.pranks?.ride,with:p=>!tough(p),mood:3,play:async(s,q)=>{let p=s.pet,
+[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.range(),far=p.x-a2>b-p.x?a2:b,near3=far===a2?b:a2;await s.walk(Math.abs(far-p.x)<200*s.u?near3:p.x,"run"),await s._(g.do(x=>come(x,s,clamp(
+p.x-Math.sign(far-p.x)*(p.half+x.half),...x.range())))),p.dir=Math.sign(far-p.x)||1,p.loop(p.idle());let up=!1,off2=!1,sudden=Math.random()<.5,ride=g.do(async x=>{await hop(x,p.x,p.
+y-back(p),34*s.u),x.dir=p.dir,x.loop(x.pick("party")),up=!0,await x.every(()=>(x.x=p.x,x.y=p.y-back(p)+Math.abs(Math.sin(now()/150))*1.5*s.u,off2)),await x.fall(p.dir*(sudden?-420:
+-190),sudden?-420:-200),face3(x,p.x),await x.act(sudden?"failed":"meet",{rate:1.2}),await x.walk(x.room())},3e4);if(await until2(p,()=>up||!g.here,2500),!g.here)return;await s.wait(
+500);let m={...p.pack.moves.walk,rate:1.8};await s._(p.stride(p.x+(far-p.x)*.55,m)),sudden?(off2=!0,await s._(p.stride(far,p.pack.moves.run||m)),await s._(p.act("thinking"))):(await s.
+_(p.stride(far,m)),off2=!0),await s._(ride),face3(p,q.x),await s._(p.act("tap")),s.world.count(p,"rides"),s.world.count(q,"rides")}},hat:{lead:p=>!!p.pack.pranks?.hat,with:p=>!!hatsOf(
+p).length,mood:-2,play:async(s,q)=>{let p=s.pet,u=s.u,[g]=s.invite(!0,q);if(!g)return;let on2=q.wears;(!single(q)||!headOf(q))&&(on2=one(hatsOf(q)));let bare=without(q,on2),hat=hatPic(
+q,on2,bare);if(!hat)return;let[a2,b]=p.range(),side=q.x-a2>b-q.x?1:-1,gone=!1,fled=!1,there=!1,again=!1,owner=g.do(async x=>{x.key!==p.key&&await x.jump(p.ground,x.x),x.dir=-side,on2!==
+x.wears&&x.costume(on2),await x.act("done"),x.loop(x.idle()),await until2(x,()=>gone,15e3),x.costume(bare),await x.act("scared",{rate:1.4}),x.loop(x.pick("thinking")),await until2(
+x,()=>fled,5e3),face3(x,p.x);let m={...runs(x),rate:(runs(x).rate||1)*1.1};x.loop(m.id,{rate:m.rate}),await x.each(n=>{let d=p.x-x.x,gap=(x.half+p.half)*.95;if(x.dir=Math.sign(d)||
+1,Math.abs(d)<=gap+1)return there;x.x=clamp(x.x+x.dir*Math.min(Math.abs(d)-gap,m.speed*x.cell*Math.min(n,4)),...x.range())}),x.loop(x.idle()),await until2(x,()=>again,9e3),x.costume(
+on2===x.wears?void 0:on2),await x.act("tap")},4e4),spot2=clamp(q.x+side*(q.half+p.half)*.95,a2,b);await s.walk(clamp(spot2+side*60*u,a2,b)),await s.wait(700),await s._(p.stride(spot2,
+p.pack.moves.sneak||p.pack.moves.walk)),face3(p,q.x);let grab=p.pick(has3(p,"snatch")?"snatch":"take"),got=s.play(grab,{item:null});if(await s.wait(p.pack.total(grab)/p.pack.fps(grab)*
+1e3*(p.pack.grabs??.45)),!g.here)return;q.costume(bare),gone=!0;let it=held(s,hat,p,.6);it.flip=facing(q)<0,await s._(got);let end=side>0?a2:b;await s.jump(s.ground,clamp(q.x-side*
+(q.half+p.half)*1.3,a2,b),{high:q.high+12*u}),fled=!0,await s._(p.stride(end,p.pack.moves.run||p.pack.moves.walk)),there=!0,p.dir=side;let seat=crown2(p);if(it.dx=z=>facing(z)*seat.
+x*z.cell,it.dy=z=>seat.y*z.cell+it.h,p.loop(p.pick("quiet")),s.burst(p.x,p.y-p.high,["#ffd45e","#ffffff"],10,30*u,2*u),await until2(p,()=>Math.abs(q.x-p.x)<(q.half+p.half)*1.1||!g.
+here,9e3),!g.here)return;await s.wait(900),p.loop(p.pick("scared"));let own3=[q.x+facing(q)*hat.dx*q.cell,q.y-hat.dy*q.cell];it.flip=!1,it.el.style.clipPath="",await toss(s,it,[p.x+
+facing(p)*seat.x*p.cell,p.y-seat.y*p.cell],own3,520,30),again=!0,it.el.remove(),await s._(p.act(has3(p,"snubbed")?"snubbed":"failed")),await s._(owner),s.world.count(p,"hats")}},tongue:{
+lead:p=>!!p.pack.pranks?.tongue&&!!p.pack.tongue,mood:-1,play:async(s,q)=>{let p=s.pet,u=s.u,T3=p.pack.tongue,[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.range(),side=q.x-a2>b-q.x?
+-1:1,food=one(q.pack.foods.filter(f=>onShow("foods",f,q.own))),picture5=q.pack.thing(food.id),own3=!!q.pack.hands?.items[food.id]&&!!q.pack.states.take;q.key!==p.key&&await s._(g.do(
+x=>x.jump(p.ground,x.x)));let x0=own3?q.x+side*q.apart(food.id):clamp(q.x+side*(q.half+(picture5.w/2+4)*u),a2,b),y0=s.ground.y,free2=p.room(clamp(x0+side*rnd3(120,190)*u,a2,b)),from=(free2-
+x0)*side>80*u?free2:clamp(x0+side*150*u,a2,b);g.do(x=>{x.dir=side,x.loop(x.idle())}),await s.walk(from,"run"),p.dir=-side;let it=s.prop(picture5,x0,y0,"pxm-front");await it.up(380);
+let enjoys=g.do(async x=>{if(!own3){await x.act("tap",{rate:1.3}),x.loop(x.pick("quiet"));return}it.el.style.visibility="hidden",await x.act("take",{item:food.id,dir:side}),x.item=
+food.id,x.loop(x.pack.moves.carry.id,{item:food.id,rate:.5}),s.says(x,"Yum!",1300);let y=x.y;for(let i=0;i<2;i++)await x.over(300,t=>x.y=y-9*u*hill(t));x.y=y,await x.wait(700)});p.
+loop(p.pick("quiet")),await s._(enjoys),p.loop(T3.open),await s.wait(420);let mouth2=()=>[p.x+p.dir*T3.at[0]*p.cell,p.y-T3.at[1]*p.cell],goal=own3?holds(q):[x0,y0-picture5.h/2*u],out=0,
+full2=!1;s.line(T3.colour,3*u,()=>{if(out<0)return null;let[mx,my]=mouth2();return[mx,my,lerp(mx,goal[0],out),lerp(my,goal[1],out)]},p),await s.carry(170,t=>out=t),full2=!0,it.el.style.
+visibility="",q.item=null,own3&&g.do(x=>x.loop(x.pick("scared"))),await s.carry(300,t=>{out=1-t;let[mx,my]=mouth2();it.at(lerp(mx,goal[0],out),lerp(my,goal[1],out)+picture5.h/2*u)}),
+out=-1,it.away(0);let wonders=g.do(async x=>{own3||await x.act("scared",{rate:1.4}),s.says(x,"…?",1300);for(let d of[-side,side,-side])x.dir=d,x.loop(x.pick("thinking")),await x.
+wait(700);x.dir=side,x.loop(x.idle()),await x.wait(900)},12e3);await s._(p.act("tap",{rate:1.2})),full2&&has3(p,"hide")?await s._(p.act("hide")):await s._(p.act("tickle")),await s.
+_(wonders),await s._(g.do(x=>x.act("failed",{rate:1.2}))),s.world.count(p,"tongue")}},revenge:{lead:p=>!p.world||p!==p.world.together.culprit(),with:p=>!p.world||p===p.world.together.
+culprit(),several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,T3=s.world.together,bad3=l.find(g=>g.pet===T3.culprit());if(!bad3)return;let q=bad3.pet,rest=l.filter(g=>g!==bad3),[
+a2,b]=p.range(),side=p.x<q.x?-1:1,x0=clamp(q.x,a2+70*u,Math.max(a2+70*u,b-70*u)),hand=dir=>Math.sign(holds({pack:p.pack,dir,x:0,y:0,cell:1})[0]),near3=p.pack.turn==="dir"&&hand(1)===
+hand(-1)?-hand(1):p.nearer<0?-1:1,sits=row([q,...rest.map(g=>g.pet)],x0,-near3,near3<0?b-x0:x0-a2),wet=!1,lies2=!1,done2=!1,victim=bad3.do(async x=>{if(await come(x,s,x0,"walk"),lies2=
+!0,x.dir=-side,x.loop(x.pick("asleep")),await until2(x,()=>wet,4e4),await x.fall(0,-620),x.pack.loves?.includes("rain")&&!x.pack.pranks?.chase){await x.act("done"),await x.act("par\
+ty",{rate:1.1}),face3(x,p.x),await x.act("thanks"),done2=!0;return}if(tough(x)){s.sound("fire",{x:x.x});for(let i=0;i<26;i++)s.wait(i*60).then(()=>steam(s,x.x+rnd3(-1,1)*x.half,x.y-
+rnd3(.3,1)*x.high));done2=!0,x.loop(x.pick("scared")),await x.wait(1600),face3(x,p.x),await x.act("failed");return}for(let i=0,d2=-side;i<2;i++,d2=-d2){let[c,e2]=x.range();await x.
+stride(d2>0?Math.min(e2,x.x+190*u):Math.max(c,x.x-190*u),runs(x))}await x.walk(x.room()),face3(x,p.x),await x.act("snubbed"in x.pack.states?"snubbed":"failed"),done2=!0},6e4);rest.
+forEach(g=>g.do(async x=>{await come(x,s,clamp(sits.get(x),...x.range()),"run"),face3(x,x0),x.loop(x.idle())})),await s.walk(near3<0?a2:b,"run"),await s.duck(),await s.wait(600);let own3=pail(
+p),it=own3?null:held(s,PAIL,p,.5),tip2=(a3,full2)=>p.loop(p.pack.moves.carry.id,{item:p.item=pail(p,a3,full2),rate:.01});p.item=own3||null,await s._(until2(p,()=>lies2||!bad3.here,
+8e3)),await s.rise();let at3=clamp(x0+(p.x<x0?-1:1)*(own3?wide(q)+Math.abs(holds(p)[0]-p.x)+10*u:q.half+p.half+8*u),a2,b),d=Math.sign(x0-at3)||1,close=clamp(at3-d*40*u,a2,b);if(await(own3?
+s._(p.stride(close,p.pack.moves.carry)):s.walk(close)),await s._(p.stride(at3,own3?{...p.pack.moves.carry,rate:.5}:p.pack.moves.sneak||{...p.pack.moves.walk,rate:.6})),p.dir=d,own3?
+tip2(0,!0):p.loop(p.idle()),await s.wait(900),own3){s.sound("creak",{x:p.x,loud:.5});for(let a3 of[-.3,-.6,-.8])tip2(a3,!0),await s.wait(110);await s.wait(260),s.sound("whoosh",{x:p.
+x});for(let a3 of[-.2,.5])tip2(a3,!0),await s.wait(50);tip2(1.2,!0)}else it.dy=z=>z.high*.9+it.h*.4,await s.carry(260,t=>{it.tilt=d*1.9*ease(t)});let[hx,hy]=own3?holds(p):[p.x+d*p.
+reach*.9,p.y-p.high],[bx,by]=own3?[hx+d*7*p.cell,hy+6*p.cell]:[hx,hy],over4=own3?Math.min(-10*u,s.ground.y-q.high-14*u-by):0;for(let i=0;i<60;i++)s.bit(bx+rnd3(-3,3)*u,by,{color:one(
+["#6cc4ec","#c8ecff","#4a8fe0"]),size:rnd3(2,4)*u,delay:i*5,ms:460,to:[...own3?[[(q.x-bx)*rnd3(.45,.6),over4+rnd3(-4,9)*u,1]]:[],[q.x-bx+rnd3(-16,16)*u,s.ground.y-by-rnd3(0,24)*u,.8]]});
+own3&&s.wait(130).then(()=>tip2(1.9,!1)),await s.wait(330),wet=!0,s.sound("splash",{x:q.x,loud:1}),splash(s,q.x,s.ground.y-q.high*.5,44,60),s.every(140,()=>{!done2&&!q.gone&&s.bit(
+q.x+rnd3(-1,1)*q.half,q.y-rnd3(.2,.9)*q.high,{color:"#8fd4f5",size:2*u,ms:480,to:[[0,26*u,0]]})});for(let g of rest)g.do(x=>x.act("tickle").then(()=>x.loop(x.pick("party"))));await s.
+wait(500);let left=null;if(own3){for(let a3 of[1.2,.5,0])tip2(a3,!1),await s.wait(70);let empty2=p.item;p.item=null,await s.play(p.pick("give"),{item:empty2,dir:d,had:!0,steady:!0}),
+left=s.prop(PAIL,p.x+d*p.lays,s.ground.y)}else await s.carry(240,t=>it.tilt=d*1.9*(1-ease(t))),it.dy=null;p.loop(p.pick("party")),await s.wait(own3?1500:2600),own3?await left.down(
+260):it.away(),s.burst(p.x+d*(own3?p.lays:p.reach*.75),own3?s.ground.y-6*u:p.y-p.high*.4,["#ffffff","#cfc8d4"],8,24*u,3*u),await s._(victim),T3.even(q);for(let x of[p,...rest.map(g=>g.
+pet)])s.world.count(x,"revenge")}},hide:{lead:anybody,several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,{x0,x1}=s.ground,[a2,b]=p.range(),left=p.x-a2<b-p.x,d=left?1:-1,need=Math.
+max(...l.map(g=>g.pet.half*2))+26*u,n=Math.min(l.length,Math.max(1,Math.floor((x1-x0-p.half*4)/need))),hiders=mix3(l).slice(0,n),step3=(x1-x0-p.half*3)/n,winter=s.world.settings.season&&
+[11,0,1].includes(new Date().getMonth()),spots3=hiders.map((g,i)=>(left?x0+p.half*3:x1-p.half*3)+d*step3*(i+.5));await s.walk(left?a2:b,"run"),p.dir=-d,p.loop(p.pick("quiet"));let kinds=mix3(
+[BUSH,CRATE,winter?SNOWY:BUSH,BUSH,CRATE]),bare=g=>has3(g.pet,"hide"),props=hiders.map((g,i)=>bare(g)?null:stand(s,kinds[i%kinds.length],spots3[i],STANDS));await put(s,props.filter(
+Boolean));let found=new Set,hidden=new Set;hiders.forEach((g,i)=>g.do(async x=>{await x.wait(i*200),await come(x,s,spots3[i],"run"),x.dir=-d;let bush=props[i];if(bare(g)){for(hidden.
+add(g),await until2(x,()=>p.dir===d,6e4);!found.has(g);)await Promise.race([x.act("hide",{rate:.6}),until2(x,()=>found.has(g),2e4)]);return}await vault(s,x,spots3[i],bush,!0),x.dir=
+-d,x.loop(x.pick("quiet")),await x.over(260,t=>x.sink=.85*t),hidden.add(g),await until2(x,()=>found.has(g),6e4),await x.over(160,t=>x.sink=.85*(1-t)),x.sink=0,await vault(s,x,spots3[i],
+bush,!1),await x.act("tickle",{rate:1.2}),x.loop(x.idle())},7e4)),s.each(l.filter(g=>!hiders.includes(g)),x=>(face3(x,p.x),x.loop(x.pick("quiet"))));for(let i=1;i<=10||i<=30&&hiders.
+some(g=>g.here&&!hidden.has(g));i++)p.say(String(i),null,690),s.world.sounds.effect("tick",{x:p.x,pitch:.8+Math.min(i,10)*.06}),await s.wait(700);p.dir=d,l.length<3&&await s._(p.act(
+"meet",{rate:1.3}));let best=null;for(let[i,g]of hiders.entries()){if(!g.here)continue;let beside5=clamp(spots3[i]-d*(g.pet.half+p.half*.7),a2,b);if(await s.walk(beside5,n>2&&!i?"r\
+un":"walk"),p.dir=d,p.loop(p.pick("thinking")),s.sound("giggle",{by:g.pet,loud:.5}),await s.wait(n>2?700:1100),bare(g)){best?.here||(best=g),await s.jump(s.ground,clamp(spots3[i]+d*
+(g.pet.half+p.half),a2,b),{high:g.pet.high+14*u});continue}found.add(g),s.sound("tada"),props[i].el.animate([0,2,-2,2,0].map(k=>({marginLeft:k*u+"px"})),{duration:200}),await s._(p.
+act(has3(p,"shout")?"shout":"meet",{rate:1.5})),s.world.count(p,"found")}if(await put(s,props.filter(Boolean),!1),!best?.here)for(let g of hiders)found.add(g);if(best?.here){for(let k of[
 -d,d,-d])p.dir=k,p.loop(p.pick("thinking")),await s.wait(700);for(let g of hiders)found.add(g);await s.wait(900),s.burst(best.pet.x,best.pet.y-best.pet.high,NOTES2,20,70*u,2*u),s.sound(
 "tada",{x:best.pet.x}),s.each(l,(x,g)=>x.act(g===best?"party":"tickle")),s.world.count(best.pet,"hidden"),await s._(p.act("failed",{rate:1.2}))}else s.each(l,x=>x.act("party")),await s.
 _(p.act("done"))}},goal:{lead:anybody,several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,tell=teller(s,l),all2=everyone(s,l),{x0,x1,y}=s.ground,mid=(x0+x1)/2,right=p.x<mid,d=right?
@@ -4020,7 +4026,7 @@ y<y0-2?C.a:C.b,C.k);let drop2=Math.min(rim,8);for(let s of[-1,1])shape((x,y)=>{l
 (.9+open3)<=5.5},(x,y)=>y>y0-rim+drop2*.6?C.c:s<0?C.a:C.b,C.k);rim>4&&shape((x,y)=>{let v=y-(y0-rim+deep-1);return v>=0&&v<=rim*.62&&Math.abs(x-X2)<=(rim*.62-v)*1.1+.4},(x,y)=>dots(
 x-X2,y-y0)?C.w:x<X2?C.a:C.b,C.d)}),STRING=make(19,4,r2=>{for(let[x,y,n]of[[0,2,8],[6,1,5],[9,0,4],[11,1,3],[8,2,10]])r2(x,y,n,2,ROPE[2]),r2(x,y,n,1,ROPE[1])}),PULL2=make(6,4,r2=>{r2(
 0,0,6,4,ROPE[2]),r2(1,1,4,2,ROPE[1]),r2(1,1,3,1,ROPE[0])});var STEP4=8,CRAWL=500,WAY=100,FAR3=150,FALL=2600,STAYS2=1500,HANGS=500,FIRST3=5e3,THROW2=62,ON_BACK=23,SEEN=8e3,ITEM="snail post",TIERS3=Object.keys(RARITY),SHOW=[{rays:0,sparks:6,
-ms:620},{rays:0,sparks:10,ms:700},{rays:24,sparks:14,ms:850},{rays:32,sparks:20,ms:1150},{rays:38,sparks:34,ms:1600}],LIGHT2=["#ffffff","#8fe8a8","#86c5ff","#d3a4ff","#ffd34d"],back2=t=>1+
+ms:620},{rays:0,sparks:10,ms:700},{rays:24,sparks:14,ms:850},{rays:32,sparks:20,ms:1150},{rays:38,sparks:34,ms:1600}],LIGHT=["#ffffff","#8fe8a8","#86c5ff","#d3a4ff","#ffd34d"],back2=t=>1+
 2.7*(t-1)**3+1.7*(t-1)**2,beams=(reach3,turn2,colour3)=>{let n=2*reach3+1,px=Array(n*n).fill(null),arc=Math.PI/6;for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-reach3,dy=y-reach3,
 d=Math.hypot(dx,dy)/reach3,a2=((Math.atan2(dy,dx)+turn2)%arc+arc)%arc;d>1||a2>arc*.5||(d>.72?(x+y)%2||d>.88&&x%2:d>.5&&(x+2*y)%5===0)||(px[y*n+x]=d<.36?"#fff6dc":colour3)}return{w:n,
 h:n,px}},TURNS=[9,7,3,1,3,7].map(w=>({w,h:COIN.h,px:Array.from({length:w*COIN.h},(_,i)=>COIN.px[Math.floor(i/w)*COIN.w+Math.floor((i%w+.5)/w*COIN.w)])})),Lying=class{constructor(world,{
@@ -4105,7 +4111,7 @@ q=>q.pack===pack)||w.pets[0]));if(this.opener=p,this.opens={loot,pet:loot.pet,ru
 let s=p.scene=new Scene(p);await s._(this.unpack(s,loot));let rank=loot.find?TIERS3.indexOf(rarityOf(loot.find.thing)):-1;s.close(),p.scene===s&&(p.scene=null),this.opens=null,this.
 run(()=>this.home()),await p.act(rank>0?"party":"thanks")},"secret"),p.asked=asked,this.opens.run=p.run}async meet(p){let b=this.bundle,{way}=this,x=b.x+way*STRING_END*this.world.unit;
 return p.approach({surface:b.surface,x,live:!0},this.far(p),way)}async unpack(s,loot){let w=this.world,p=s.pet,b=this.bundle,q=this.snail,{u}=s,{find:find2}=loot,rank=find2?TIERS3.
-indexOf(rarityOf(find2.thing)):-1,glow=rank>1?LIGHT2[rank]:"",way=Math.sign(p.x-b.x),base=s.ground.y+u,take2=p.pack.states.take[0],tie=o=>b.look={flat:0,sway:0,ears:0,string:0,...o},
+indexOf(rarityOf(find2.thing)):-1,glow=rank>1?LIGHT[rank]:"",way=Math.sign(p.x-b.x),base=s.ground.y+u,take2=p.pack.states.take[0],tie=o=>b.look={flat:0,sway:0,ears:0,string:0,...o},
 eyes=o=>q&&(q.look={...q.look,load:"",...o});eyes({eyes:"open",look:1}),p.hush(),p.dir=-way;let held2=!0,grip=()=>{let{id:id3,f}=p.player,n=p.pack.total(id3),at4=wayOf(p.pack,id3,id3===
 take2?clamp(f,0,n-1):f%n,ITEM,p.dir);return at4&&[p.x+(p.mirrored?-1:1)*at4[0]*p.cell,p.y-(at4[1]+1)*p.cell]};s.line("#f2b84a",u,()=>{if(!held2)return null;let g=grip(),up2=g&&base-
 g[1]>5*u;return up2&&b.look.string&&tie({...b.look,string:0}),up2?[b.x+(b.look.sway+way*4)*u,base-(13-b.look.flat)*u,...g]:[0,-90,1,-90]},null,"#8a4a1c"),await s.play(take2,{item:ITEM,
@@ -4134,7 +4140,7 @@ pick(t,s.pet.asked),520+i*130)}audience(p,x){let l=this.world.pets.filter(q=>q!=
 dir,q.loop(q.pick("quiet")),await q.wait(9e3)},"moment");return l}shine(s,x,y,colour3,rank){let on2=!0,n=0;return(async()=>{for(;on2;)this.spark(s,x,y,one([colour3,"#fff6dc","#ffff\
 ff"]),14),await s.wait(Math.max(45,150-12*++n-10*rank))})(),()=>on2=!1}spark(s,x,y,color,far){let{u}=s,a2=Math.random()*Math.PI,v=far*(.6+Math.random()*.8)*u;s.bit(x,y,{color,size:one(
 [u,2*u]),to:[[Math.cos(a2)*v,-Math.sin(a2)*v-4*u],[Math.cos(a2)*v*1.3,-Math.sin(a2)*v-2*u,0]],ms:420+Math.random()*380,easing:"ease-out"})}async reveal(s,find2,rank,{base,wide:wide3,
-lip,watch:watch2,eyes}){let w=this.world,p=s.pet,{u}=s,{x}=this.bundle,colour3=LIGHT2[rank],pic2=findOf(find2.pack,find2.kind,find2.thing),h=pic2.h*u,show2=SHOW[rank],up=Math.round(
+lip,watch:watch2,eyes}){let w=this.world,p=s.pet,{u}=s,{x}=this.bundle,colour3=LIGHT[rank],pic2=findOf(find2.pack,find2.kind,find2.thing),h=pic2.h*u,show2=SHOW[rank],up=Math.round(
 Math.max(12,pic2.h*.55)),c=s.prop(pic2,x,lip(.55));this.inside.el.after(c.el),c.el.style.zIndex=3,c.at(x,lip(.55),h),await s.wait(rank>2?200:90),show2.rays&&this.rays(s,x,up,show2.
 rays,colour3,show2.ms+500),w.sounds.effect(`find${rank+1}`,{x,loud:.65+rank*.05,asked:p.asked});let flat=!1;await s.carry(rank>2?520:400,k=>{let e2=back2(k),open3=lerp(.55,1,clamp(
 k*1.4-.2,0,1));wide3(open3),c.at(x,lip(open3)-(5+rank)*u*hill(k),h*Math.max(0,1-Math.min(1,e2*1.05))),k>.55&&!flat&&(flat=!0,w.sounds.effect("unfold",{x,loud:.45}),c.el.style.zIndex=
@@ -4154,7 +4160,7 @@ ease(k))-30*u*hill(k)),flip&&k>.5&&(c.el.style.transform+=" scaleX(-1)")});let[a
 PI*.8*ease(k))),w.sounds.effect("splash",{x:a2,loud:.6});for(let i=0;i<22;i++){let d=(Math.random()-.5)*q.half*1.6;s.bit(a2+d*.4,b,{color:ink2,size:one([2,3])*u,delay:i*14,to:[[d,q.
 pack.body.h*q.cell*.6],[d*1.1,b===void 0?0:q.y-b,1],[d*1.1,q.y-b,0]],ms:480,easing:"ease-in"})}await s.wait(230),on2(),s.carry(260,k=>c.at(a2,b,0,Math.PI*.8*(1-ease(k)))).then(()=>(c.
 el.style.zIndex=0,s.carry(300,k=>c.at(a2,lerp(b,q.y-q.pack.body.h*q.cell*.3,k*k))).then(()=>c.away(0))));return}w.sounds.effect("dressed",{x:a2,loud:.6}),pic2.how==="costume"&&s.burst(
-a2,q.y-q.pack.body.h*q.cell*.5,["#ffffff","#e9edf5",LIGHT2[TIERS3.indexOf(rarityOf(find2.thing))]],26,34*u,3*u),on2(),c.away(0),q.wobble(.1)}hurry(){let{loot,pet,run,given:given2}=this.
+a2,q.y-q.pack.body.h*q.cell*.5,["#ffffff","#e9edf5",LIGHT[TIERS3.indexOf(rarityOf(find2.thing))]],26,34*u,3*u),on2(),c.away(0),q.wobble(.1)}hurry(){let{loot,pet,run,given:given2}=this.
 opens,w=this.world,{find:find2}=loot;if(this.opens=null,find2&&!given2){let q=w.pets.find(p=>p.pack===find2.pack),look2=q&&!q.gone&&this.box.look(find2);look2&&this.tries(q,find2,look2)}
 pet?.run===run&&run&&!pet.dead&&pet.go(()=>pet.act(find2?"party":"thanks"),"moment");let l=[find2&&find2.thing.name,loot.coins&&w.t("coins",{n:loot.coins}),...loot.snacks.map(f=>f.
 name)].filter(Boolean);if(pet&&!pet.dead&&w.news(pet,w.t("snailBrought",{what:l.map(x=>w.line(x)).join(", ")}),"looks"),!!this.bundle){if(this.bundle.look={open:1},w.sounds.effect(
@@ -16085,10 +16091,11 @@ let a2=Math.round(P.wx),h=Math.round(P.wx/2),y=Math.round(P.wy);for(let[u,v,n,k]
 5,1],[32,23,3,0]])rect(d,(s>0||!side?u:53-u)+(k?a2:h),v+y,1,n,c)},lipsOn=(d,P,o)=>level(26,32,(x,y)=>{let b=clamp2(Math.max(P.beak,o.talk||0)),r2=(u,v,w,h,c=INK13)=>rect(d,x+u,y+v,
 w,h,c),ch=Math.round(P.chew),g=P.grin;if(r2(-1,-1,1,1),r2(2,-1,1,1),r2(0,0,2,1),b<.15){r2(0,1,2,1),r2(-3+ch,2,8,1),g==="smile"&&(r2(-4,1,1,1),r2(5,1,1,1)),g==="down"&&(r2(-4,3,1,1),
 r2(5,3,1,1));return}let n=Math.max(1,Math.round(b*4));r2(-2,1,6,1),r2(-3,2,8,n),r2(-2,2+n,6,1),n>1&&r2(-2,1+n,6,1,"#b8455a")}),TOPY=18.6,wear=(d,P,o,S,side,s,X2)=>{let hat2=wears(o).
-find(k=>HATS[k]),y=TOPY+Math.round(P.lift>=.7?-2:P.wy)-(P.bow>.5?-1.4:0);if(hat2){let[u,v]=at3(CX+(s>0||!side?0:1),y),f=!side&&HATS[hat2].front||HATS[hat2];M[0]<.85?hatArt(d,f,CX,y+
-(Math.abs(P.rot)>2?clamp2(f[0].length-(f[3]||0)-3,0,8):0),s<0):still2(()=>hatArt(d,f,Math.round(u+(P.hatx||0)),Math.round(v+(P.haty||0)),s<0))}S.suit?.hat?.(d,P,S,side,X2);for(let k of wears(
-o))onTop[k]?.(d,P,S,side,X2)},hatArt=(d,h,x,y,flip2)=>{let[rows2,c,pal,deep=0]=h,w=rows2[0].length;inked(d,flip2?Math.round(x)-(w-1-c):Math.round(x)-c,Math.round(y)-rows2.length+deep,
-rows2,pal,flip2)},onTop={},ontop=(P,n=4)=>Math.abs(P.rot)>2?n:(P.lift>=1.5?-1:P.lift>=.7?-2:Math.round(P.wy))+(P.bow>.5?2:0),GLASS=27,TILT=0,pressed=(P,fn2)=>{if(!P.thin&&!P.long)return fn2();
+find(k=>HATS[k]),y=TOPY+Math.round(P.lift>=.7?-2:P.wy)-(P.bow>.5?-1.4:0);if(hat2){let[u,v]=at3(CX+(s>0||!side?0:1),y),g=!side&&HATS[hat2].front||HATS[hat2],f=Math.abs(P.rot)>2&&!LENT[hat2]?
+crumpled(g):g;M[0]<.85?hatArt(d,f,CX,y+(Math.abs(P.rot)>2?clamp2(f[0].length-(f[3]||0)-3,0,8):0),s<0):still2(()=>hatArt(d,f,Math.round(u+(P.hatx||0)),Math.round(v+(P.haty||0)),s<0))}
+S.suit?.hat?.(d,P,S,side,X2);for(let k of wears(o))onTop[k]?.(d,P,S,side,X2)},crumpled=(h,room2=10)=>{let n=h[0].length-(h[3]||0)-room2;return n>0?[h[0].filter((r2,i)=>i<7||i>=7+n),
+...h.slice(1)]:h},hatArt=(d,h,x,y,flip2)=>{let[rows2,c,pal,deep=0]=h,w=rows2[0].length;inked(d,flip2?Math.round(x)-(w-1-c):Math.round(x)-c,Math.round(y)-rows2.length+deep,rows2,pal,
+flip2)},onTop={},ontop=(P,n=4)=>Math.abs(P.rot)>2?n:(P.lift>=1.5?-1:P.lift>=.7?-2:Math.round(P.wy))+(P.bow>.5?2:0),GLASS=27,TILT=0,pressed=(P,fn2)=>{if(!P.thin&&!P.long)return fn2();
 let o=M,a2=1-P.thin,b=1+P.long;M=[o[0]*a2,o[1]*b,o[2]*a2,o[3]*b,GLASS+(o[4]-GLASS)*a2,43+(o[5]-43)*b],TILT=P.rot;try{fn2()}finally{M=o}},LENT={},four=c=>[mix6(c[0],INK13,.3),c[0],c[1],
 c[2]],tailor={bite:["eat","apple"],head:(id3,p)=>{p?HATS[id3]=Object.assign([p.rows,p.x,p.pal,p.h-1-p.y],{out:1}):delete HATS[id3]},neck:(id3,p)=>{p?LENT[id3]=p:delete LENT[id3]},colour:(id3,c)=>{
 c?COLOURS4[id3]=[four(c),SKIN3,SNOUT,four(c)]:delete COLOURS4[id3]}},hung=(d,x,y,p,flip2)=>{let[u,v]=at3(x,y);still2(()=>inked(d,Math.round(u)-(flip2?p.w-1-p.x:p.x),Math.round(v)-p.
@@ -16150,41 +16157,57 @@ x,y,[".##",".#.",".#.","##.","##."],{"#":c}),notes=(d,f,L2,l)=>{for(let[x,y,o,c]
 #f0616a",w:"#ffffff",l:"#c9cbe6",b:"#2d3557",B:"#1c2036",n:"#4d5a8c",y:"#ffc94d",Y:"#c98a1b",h:"#ffe9a0",g:"#46b06a",G:"#2c7a4b",i:"#8fe0a0",o:"#f58a35",O:"#c9601a",q:"#ffb668",t:"\
 #2aa3ad",T:"#176a78",u:"#8be0da",k:"#17131f",s:"#b9bccf",S:"#7d7f97",a:"#f0c659",A:"#c9962e",e:"#ffeaa6",m:"#ff8fb0",c:"#d2557f",C:"#ffd0dc",v:"#8b62e0",V:"#5a3fa8",x:"#b496f5",d:"\
 #8a5a34",D:"#5f3b20",f:"#b98154",z:"#fbf5ea"},mid=(...rows2)=>{let w=Math.max(...rows2.map(r2=>r2.length));return rows2.map(r2=>".".repeat(w-r2.length>>1)+r2+".".repeat(w-r2.length+
-1>>1))},hat=(rows2,middle2,deep,more={})=>Object.assign([rows2,middle2,HP,deep],more),OUT={out:1},DOME=["tuuttttttTT","tuuuttttttttTTT","tuuttttttttttttTT"];Object.assign(HATS,{santa:hat(
-["........rrrrr........","......rrrrrrrrr......",".....rprrrrrrrrrr....","....rpprrrrrrrRrrR...","...rpprrrrrrrrR.rrR..","..rpprrrrrrrrrRR.RR..","..rprrrrrrrrrrrR.www.",".rpprrrrrr\
-rrrrrR.wwwl",".rrrrrrrrrrrrrRR.wwll","wwwwwwwwwwwwwwwwww.l.","wwwwwwwwwwwwwwwwwl...","lwllwllwllwllwllwl..."],9,5,OUT),beanie:hat(mid("wwl","wwwwl","lwwll",...DOME,"tuttttttttttttt\
-tT","utTutTutTutTutTutTT","utTutTutTutTutTutTT","tTTtTTtTTtTTtTTtTTT"),9,5,OUT),chullo:hat(["........yhy........","........yyY........","......rprrrrR......","....rpprrrrrrRR....",
-"...rprrrrrrrrrRR...","..ywyywyywyywyywy..","..tuttuttuttuttuT..",".wtwtwtwtwtwtwtwtw.",".rrrrrrrrrrrrrrrRR.","yYyYyYyYyYyYyYyYyYy","...........rprrrRR.","...........rywyrRR.","...\
-.........rrrRR..",".............yY....",".............yY...."],9,10,{out:1,front:hat(["........yhy........","........yyY........","......rprrrrR......","....rpprrrrrrRR....","...rp\
-rrrrrrrrrRR...","..ywyywyywyywyywy..","..tuttuttuttuttuT..",".wtwtwtwtwtwtwtwtw.",".rrrrrrrrrrrrrrrRR.","yYyYyYyYyYyYyYyYyYy","rprrR.........rrrRR","rywyR.........rywyR",".rrR.....\
-......rrR.",".yY.............yY.",".yY.............yY."],9,10)}),lampshade:hat(mid("yhhyyyyyyyy","qhqqqoooooO","qhqqqqoooooOO","qhhqqqoooooOO","qhhqqqqoooooOOO","qhhqqqqooooooOO","\
-qhhqqqqqooooooOOO","qhhqqqqqoooooooOO","yhyyhyyhyyhyyhyyhyy","yhyyhyyhyyhyyhyyhyy","y.Y.y.Y.y.Y.y.Y.y.Y"),9,5,OUT),cone:hat(mid("qoO","qoO","qooOO","whwlS".replace("h","w").replace(
-"S","l"),"wwwwwll","wwwwwll","qqoooOO","qqooooOOO","wwwwwwwll","wwwwwwwwwll","qqooooooOOO","qqqooooooOOOO","qqqoooooooooooooOOOOO","OOOOOOOOOOOOOOOOOOOOO"),10,4,{out:2}),tophat:hat(
-mid("bnnbbbbbbbbbBBB","bnnbbbbbbbbbBBB","bnnbbbbbbbbBB","bnnbbbbbbbbBB","bnnbbbbbbbbBB","bnnbbbbbbbbBB","rpprrrrrrrrRR","rpprrrrrrrrRR","nnnbbbbbbbbbbbbbbbBBB","BBBBBBBBBBBBBBBBBBB"),
-10,4,OUT),cap:hat([".............rrR.......",".........rrrrrrrrR.....",".......rwwwrrrrrrrRR...","......wwwwwrprrrrrrRR..",".....wwwwwwrprrrrrrrR..",".....wwwwwwrprrrrrrrRR.","....\
-.wwwwwwrrrrrrrrrRR.",".....wwwwwwrrrrrrrrrRR.","..rrrrrrrrrrRRRRRRRRRR.","rpprrrrrrrrR...........","RRRRRRRRR.............."],13,5,{out:1,front:hat(mid("rrR","rrwwwwwrR","rrwwwwwww\
-wwrR","rrwwwwwwwwwwwrR","rrwwwwwwwwwwwRR","rrrwwwwwwwwwwwrRR","rrrwwwwwwwwwwwrRR","RRRRRRRRRRRRRRRRR","rrppprrrrrrrrrrrRR".slice(1),"rppprrrrrrrrrrrrrRR","RRRRRRRRRRRRRRRRR"),9,5)}),
-crown:hat(mid("y...y...y...y...y","yy.yhy.yhy.yhy.yY","yyyyhyyyhyyyhyyyY","yhyyyyyyyyyyyyyyY","yhyrryyytyyyrryYY","yhyrryyytyyyrryYY","YYYYYYYYYYYYYYYYY"),8,4,OUT),headlamp:hat([".\
-.......nbbB.......","........nbbB.......",".ssss...nbbB.......","sssssS..nbbB.......","hhysssnbnbbBbbbbbBB","hhyssSnbnbbBbbbbbBB","hhysssBBBBBBBBBBBBB","sssssS.............",".sSSS\
-.............."],10,8,{front:hat(mid("nbbbB","nbbbB","ssssS","sshhysS","nnbbbbsshhhysSbbbbB","nnbbbbshhhyysSbbbbB","BBBBBBsshyysSSBBBBB","ssyysSS","sSSSS"),9,8)}),bow:hat([".mmm...\
-......mmm.","mCCmm.......mCCmm","mCmmmm.ccc.mCmmmm","mmmmmmcmCmcmmmmmc","mmmmcmcmmmcmcmmmc","mmmmmmcmmmcmmmmmc","mmmmmc.ccc.mmmmcc","cmmcc.......cmmcc",".ccc.........ccc."],8,5,OUT),
-party:hat(mid("y.h.y",".yhy.","yhyyY","vxV","vxvvV","yhyyY","vxvvvvV","vxvvvvV","yhyyyyyyY","vxvvvvvVV","vxxvvvvvvVV","yhyyyyyyyyyYY","uwuwuwuwuwuwuwuwu","wuwuwuwuwuwuwuwuw"),8,4,OUT),
-bunny:hat(["..www.........www..",".wwwww.......wwwwl.",".wmmwl.......wmmwl.",".wmmwl.......wmmwl.",".wmmwl.......wmmwl.",".wmmwl.......wmmwl.",".wmmwl.......wmmwl.","..wmwl.......w\
-mwl..","...wwl.......wwl...","..wwwwwwwwwwwwwwl..",".wwwwwwwwwwwwwwwll.",".lllllllllllllllll."],9,4,OUT),witch:hat(["..............vvV......","............vxvvVV.....","...........\
-vxvvV.VV....","..........vxvvvV.......","..........vxvvvV.......",".........vxvvvvVV......",".........vxvvvvvV......","........vxvvvvvvVV.....",".......vxxvvvvvvvVV....",".......oq\
-ooyyyoooOO....",".......oqooyoyoooOO....","....xxvvvvvyyyvvvvVVV..","xxxxvvvvvvvvvvvvvvvvVVV","..VVVVVVVVVVVVVVVVVVV.."],12,4,{out:2}),wreath:hat(["..m.....w.....x.....y..",".mym..\
-.wyw...xyx...yoy.","..mg.g..wg.g..xg.g..yg.","igGgigGgigGgigGgigGgigG",".GgiGgGgiGgGgiGgGgiGgG."],11,5),straw:hat(mid("aeeaaaaaaAA","aeeaeaaaaaaAA","aeeaaaeaaaaAA","aeeaaaaaaeaAA",
-"rpprrrrrrrrRR","rpprrrrrrrrRR","eeaeaaeaaeaaeaaeaaeaaAAA","eaaaeaaaeaaaeaaaeaaaeaaAA".slice(0,24),"AAAAAAAAAAAAAAAAAAAA"),12,4,{out:2}),acorn:hat(mid("fd","fdD","dD","iiggGgggG","\
-iigGgggGgggGG","iggggGgggGgggGG","iigGgggGgggGgggGG","iggggGgggGgggGggG","iigGgggGgggGgggGgGG","iggggGgggGgggGgggGG","GGGGGGGGGGGGGGGGG"),9,5,OUT),nest:hat(["........uuuu.........",
-".......uuuuuu........","......ouukuuut.......",".....oouuuuuut....tT.","......zzuuutttttttT..","......zzzuutTTTTtT...",".......zzzuuuttT.....","f.a.......zz......f.a","aaffaaaffaa\
-affaaaffad","faaddfaaddfaaddfaaddf",".dfaafdfaafdfaafdfad.","..DdffDddffDddffDdD.."],10,4,OUT)});for(let h of Object.values(HATS))for(let r2 of h[0])if(r2.length!==h[0][0].length)throw Error(
-"hat "+h[0].join("/"));let wool2=(P,side,X2,x)=>side?X2(x):x;Object.assign(onTop,{curlers:(d,P,S,side,X2)=>{let up=P.lift>=.7,y=Math.round(up?-3:P.wy)+(P.bow>.5?3:0),a2=Math.round(
-P.wx/2);for(let[x,v]of[[22.4,23],[30.6,23],[22.4,19],[30.6,19],[26.5,15]]){let c=side?X2(x-.5):x;inked(d,Math.round(c+a2-3.5),Math.round(v+y-1),[".mmmmm.","mCCCCCc","mcmcmcc",".ccc\
-cc."],HP)}},shades:(d,P,S,side,X2)=>{if(P.bow>.5)return;let y=P.lift>=.7?24:24+Math.round(P.wy);if(!side){flat(d,["#17131f","#17131f","#4d5a8c"],l=>{rect(l,19,y,6,4),rect(l,28,y,6,
-4),rect(l,25,y,3,1)});for(let x of[20,29])rect(d,x,y+1,2,1,"#8be0da");return}for(let[x,w]of[[18,4],[23,6]])flat(d,["#17131f","#17131f","#4d5a8c"],l=>rect(l,Math.min(X2(x),X2(x+w-1)),
-y,w,4)),rect(d,X2(x+1),y+1,1,1,"#8be0da");flat(d,["#17131f"],l=>rect(l,Math.min(X2(29),X2(32)),y,4,1))},hearts:(d,P,S,side,X2)=>{if(P.bow>.5)return;let y=P.lift>=.7?23:23+Math.round(
-P.wy),h=x=>inked(d,x,y,["mm.mm","mCmmm","mmmmm",".mmm.","..m.."],HP);if(!side){h(18),h(29),rect(d,24,y+1,5,1,ROSE[0]);return}h(Math.min(X2(17),X2(21))),h(Math.min(X2(24),X2(28))),rect(
-d,Math.min(X2(30),X2(32)),y+1,3,1,ROSE[0])}}),NECKS.bell={draw:(d,P,X2)=>{ribbon(d,P,REDS2);let r2=ringAt(P),[x,y]=r2.q(r2.front?0:-4*clamp2(P.face*1.4,-1,1),1.4);inked(d,Math.round(
+1>>1))},hat=(rows2,middle2,deep,more={})=>Object.assign([rows2,middle2,HP,deep],more),OUT={out:1};Object.assign(HATS,{santa:hat([".......rrrrrrr...........",".....rpprrrrrrrrr.....\
+...","....rpprrrrrrrrrrRR......","...rpprrrrrrrrrrrrRR.....","..rpprrrrrrrrrrrRRrRR....","..rpprrrrrrrrrrrRR.RRR...",".rpprrrrrrrrrrrrRRR.RR...",".rpprrrrrrrrrrrrrRR.RRR..",".rprrr\
+rrrrrrrrrrrRR.wwww.","wwwwwwwwwwwwwwwwwwwwwwwwl","wwwwwwwwwwwwwwwwwwwwwwwll","wwwwwwwwwwwwwwwwwwwlwwwll","lwlllwlllwlllwlllwl..lll."],9,6,OUT),beanie:hat(["........wwww.........","\
+.......wwwwwl........","......wwwwwwll.......","......wwwwwwll.......",".......lwwwlll.......","........llll.........","......ttttttTTT......","....TuuTttTtTTTTT....","...tTutTttTt\
+tTTTTT...","..tuTttTttTttTTTTTT..","..tuTttTttTtTTTTTTT..",".TuuTttTttTtTTTTTTTT.",".TttTttTttTtTTTTTTTT.",".uutuutuutuutuutuutu.","uutuutuutuutuutuutttt","uutuutuutuutuuttttttT","\
+ttTttTttTttTttTttTttT",".TtTTtTTtTTtTTtTTtTT."],10,6,OUT),chullo:hat([".........yhy.........","........yhhY.........",".........yY..........","........rrrRR........","......rprrrrR\
+RR......",".....rpprrrrRRRR.....","....yyyyyyyyyyyyy....","...twwttwwttwwttww...","..wwttwwttwwttwwttw..","..yyyyyyyyyyyyyyyyy..",".rpprrrrrrrrRRRRRRRR.",".phprrhrrrhrRRhRRRhR.",".\
+RyRhRyRhRyRhRyRhRyR.","rrhrrrhrrrhrRRhRRRhRR","rrrrrrrrrrrrRRRRRRRRR",".............rprrrR..",".............rywyrR..",".............rwtwrR..","..............ryrR...",".............\
+..rR....","...............yY....","...............Yy....","...............yY....","...............yy...."],10,14,{out:1,front:hat([".........yhy.........","........yhhY.........","\
+.........yY..........","........rrrRR........","......rprrrrRRR......",".....rpprrrrRRRR.....","....yyyyyyyyyyyyy....","...twwttwwttwwttww...","..wwttwwttwwttwwttw..","..yyyyyyyyyy\
+yyyyyyy..",".rpprrrrrrrrRRRRRRRR.",".phprrhrrrhrRRhRRRhR.",".RyRhRyRhRyRhRyRhRyR.","rrhrrrhrrrhrRRhRRRhRR","rrrrrrrrrrrrRRRRRRRRR","rprrrR.........rprrrR","rywyrR.........rywyrR","\
+rwtwrR.........rwtwrR",".ryrR...........ryrR.","..rR.............rR..","..yY.............yY..","..Yy.............Yy..","..yY.............yY..","..yy.............yy.."],10,14)}),lampshade:hat(
+[".....yhhyyyyyyyY.....",".....qhqqqoooooO.....","....qhhqqqoooooOO....","....qhhqqqoooooOO....","...qhhqqqoooooooOO...","...qhhqqqqooooooOO...","..qhhqqqqoooooooOOO..","..qhhqqqqq\
+ooooooOOO..",".qhhqqqqqoooooooOOOO.",".qhhhqqqqqooooooOOOO.","yyhhyyyyyyyyyyyyYYYYY","YyyyyyyyyyyyyyyyyYYYY","y.y.y.y.y.y.y.y.y.Y.Y","Y.Y.Y.Y.Y.Y.Y.Y.Y.Y.Y"],10,6,OUT),cone:hat(mid(
+"qoO","qoO","qooOO","whwlS".replace("h","w").replace("S","l"),"wwwwwll","wwwwwll","qqoooOO","qqooooOOO","wwwwwwwll","wwwwwwwwwll","qqooooooOOO","qqqooooooOOOO","qqqoooooooooooooOOO\
+OO","OOOOOOOOOOOOOOOOOOOOO"),10,4,{out:2}),tophat:hat(["......nbbbbbbbbbbbB......",".....nnnnnnbbbbbbbbB.....",".....bnnbbbbbbbbbBBB.....",".....bnnbbbbbbbbbBBB.....","......bnnbbb\
+bbbbbBB......","......bnnbbbbbbbbBB......","......bnnbbbbbbbbBB......","......bnnbbbbbbbbBB......","......bnnbbbbbbbbBB......","......bnnbbbbbbbbBB......","......rpprrrrrrrrRR.....\
+.","......rpprrrrrrrrRR......","......rpprrrrrrrrRR......","nb....rpprrrrrrrrRR....BB","nnbbbbbbbbbbbbbbbbbbbbbBB",".nnnnbbbbbbbbbbbbbbbbBBB.","...BBBBBBBBBBBBBBBBBBB..."],12,5,{out:2}),
+cap:hat(["...............rR.........",".............rrrRR........","..........rpprrrrRRRR.....","........wwwwwlrrrrRRRRR...",".......wwwyywlrrrrRRRRRR..",".......wwyywwlrrrrRRRRRRR\
+.","......wwyyyywlrrrrRRRRRRR.","......wwwyywwlrrrRRRRRRRR.","......wwyywwwlrrrrRRRRRRRR","......wwwwwwwlrrrrRRRRRRRR","......rrrrrrrrrrrRRRRRRRRR","..rrrrrrrrrrrRRRRRRRRRRRRR","pp\
+prrrrrrrrrrR............","rrrrrrrrrrRR..............",".RRRRRRRR................."],15,7,{out:1,front:hat([".........rR..........",".......rrrrrRR.......",".....rpprrrrRRRR.....",
+"...rpprwwwwwwlRRRR...","..rppwwwwwyywwwlRRR..",".rppwwwwwyywwwwwlRRR.",".rppwwwwyyyywwwwlRRR.","ppppwwwwwyywwwwwlRRRR","rrrrwwwwyywwwwwwlRRRR","rrrrwwwwwwwwwwwwlRRRR","RRRRRRRRRRR\
+RRRRRRRRRR",".ppprrrrrrrrrrrrrrR..","rpprrrrrrrrrrrrrrrrRR","RRRRRRRRRRRRRRRRRRRRR"],10,7)}),crown:hat([".........y.........","........yhY........",".........y.........",".....rrrr\
+rrRRR.....",".y.rpprrrrrRRRRR.y.","yhypprrrryrRRRRRyhY",".yppyrrrryrRRRyRRY.","yyryhyrryhYRRyhYRyY","yyyyyyyyyyyyyyyyyYY","hhyyyyyyyyyyyyyyYYY","yhyrryyyttyyyrryyYY","yhyRryyyTtyyy\
+RryYYY","yyyyyyyyyyyyyyyyYYY","wwwwwwwwwwwwwwwwwwl","wkwwwkwwwkwwwkwwwkl","lllllllllllllllllll"],9,6,OUT),headlamp:hat(["........nbbB.......","........nbbB.......","........nooB...\
+....","..ssss..nbbB.......",".sSSSSs.nbbB.......","sSyhhySsnbbBbbbbbBB","sShwwhSSoooooooooOO","sShwwhSSoooooooooOO","sSyhhySsBBBBBBBBBBB",".sSSSSs............","..SSSS............."],
+10,9,{front:hat([".......nbbbB.......",".......nbbbB.......",".......nooOB.......",".......ssssS.......","......sSSSSSS......",".....sSyhhhySS.....","..nnbsShwwwhSSbbB..","nnboosSh\
+wwwhSSoobbB","nnboosSyhhhySSoobbB",".BBBBBsSSSSSSBBBBB.",".......SSSSS......."],9,9)}),bow:hat([".mmm.........mmm.","mCCmm.......mCCmm","mCmmmm.ccc.mCmmmm","mmmmmmcmCmcmmmmmc","mmm\
+mcmcmmmcmcmmmc","mmmmmmcmmmcmmmmmc","mmmmmc.ccc.mmmmcc","cmmcc.......cmmcc",".ccc.........ccc."],8,5,OUT),party:hat([".....y.y.y.....","......yhy......",".....yhhhy.....","......yh\
+y......","......vvV......",".....xvvV......",".....xvvvV.....",".....yhyyY.....","....xvvvvV.....","....xvmvvvV....","...xvvvvvvV....","...xvvvvmvV....","...yhyyyyyyY...","..xvvvvv\
+vvvV...","..xvvmvvvvvvV..",".xvvvvvvvmvVV..",".yhhyyyyyyyyyY."],7,3),bunny:hat(["..www..............",".wwwwl.......www...",".wmmwl......wwwwl..",".wmmwl.....wwmmwwl.",".wmmwl.....\
+wmmllwwl",".wmmwl.....wmmwlwwl",".wmmwl.....wmmwl.wl",".wmmwl.....wmmwl...",".wmmwl.....wmmwl...",".wmmwl.....wmmwl...",".wwmwl.cc.cwwmwl...","..wwwlcmmcmmcwwl...",".wwwwwcmmCmmcww\
+wwl.","wwwwwwwcc.ccwwwwwll","wwllllll...lllllwwl","ll...............ll"],8,7,OUT),witch:hat(["...............vvvV.......",".............vxvvvVV......","............vxvvvV.VV.....",
+"...........vxvvvvV..V.....","...........vxvvvvV........","..........vxvvvvvVV.......","..........vxvvvvvvV.......",".........vxxvvvvvvVV......",".........vxvvvvvvvvV......",".....\
+...vxxvvvvvvvvVV.....","........oqqoohhyoooOO.....","........oqqoohoyoooOO.....","........oqqoohhyoooOO.....","xx....vvvvvvvvvvvvvvvVV...","xxxxvvvvvvvvvvvvvvvvvvvVVV",".xvvvvvvvvv\
+vvvvvvvvvvvVVVV","...VVVVVVVVVVVVVVVVVV..VV."],13,5,{out:2}),wreath:hat(["...mm.......ww.......xx...","..mmmm.....wwww.....xxxx..",".mmyymm.i.wwyyww.i.xxyyxx.",".mmyymmiigwwyywwiig\
+xxyyxx.","iimmmmiigGgwwwwiigGgxxxxig","igGmmGgigGgiwwGgigGgixxGgG","GgGgGiGgGgGiGgGgGiGgGgGiGG",".GG.GgGG.GGgG.GgGG.GGgG.G."],12,6),straw:hat(["..........eaaAaAA..........","......\
+..eeeAaeaAAAA........",".......aeeaeaaAAAAAA.......","......aeeeaaAaeAAAAAA......","......eeeaAaeaaAAwwAww.....","......aaAaeaaAaAwwwwwww....","......rpprrrrrrrrwyyyw.....","......\
+rpprrrrrrrwwyyyww....","......RRRRRRRRRRRwwwww.....","...eeaeaaeaaeaaeawwawwaA...",".eeaeaaeaaeaaeaaeaaeaaeaAA.","eeaaAAAAAAAAAAAAAAAAAAAaaAA",".AAA...................AAA."],13,5,{
+out:2}),acorn:hat(["..............ii.....",".........Dd..iggGG...",".........DddiggGggG..",".........dDD.GGggG...",".......ddddddd.GG....",".....DDfdDDddDDd.....","...dffdddddddddd\
+dd...","..dDDfdDDddDDddDDdd..",".dfffddddddddddddddd.",".DDfdDDddDDddDDddDDd.","ffffddddddddddddddddd","DddDDddDDddDDddDDddDD","ddddddddddddddddddddd","DDDDDDDDDDDDDDDDDDDDD",".dfd\
+fdfdfdfdfdfdfddD."],10,6,OUT),nest:hat(["........uuuu...........",".......uuuuuu..........","......ouukuuut.........",".....oouuuuuut....tT...","......zzuuutttttttT....","......zzz\
+uutTTTTtT.....",".......zzzuuuttT.......","f.a.......zz......f.a..",".a.f.a..f.a.f.a..f.a.fa","ffaaffaafffaaffaaffaafd","aafddaafddaaffdaafddaad","dfaadffaadfdaadffaaddfd",".ddaafd\
+daafddaafddaafd.","..DdffdDdffdDdffdDdfD..","....DDDDDDDDDDDDDDD...."],11,6,OUT)});for(let h of Object.values(HATS))for(let r2 of h[0])if(r2.length!==h[0][0].length)throw Error("ha\
+t "+h[0].join("/"));let wool2=(P,side,X2,x)=>side?X2(x):x;Object.assign(onTop,{curlers:(d,P,S,side,X2)=>{let up=P.lift>=.7,y=Math.round(up?-3:P.wy)+(P.bow>.5?3:0),a2=Math.round(P.wx/
+2);for(let[x,v]of[[22.4,23],[30.6,23],[22.4,19],[30.6,19],[26.5,15]]){let c=side?X2(x-.5):x;inked(d,Math.round(c+a2-3.5),Math.round(v+y-1),[".mmmmm.","mCCCCCc","mcmcmcc",".ccccc."],
+HP)}},shades:(d,P,S,side,X2)=>{if(P.bow>.5)return;let y=P.lift>=.7?24:24+Math.round(P.wy);if(!side){flat(d,["#17131f","#17131f","#4d5a8c"],l=>{rect(l,19,y,6,4),rect(l,28,y,6,4),rect(
+l,25,y,3,1)});for(let x of[20,29])rect(d,x,y+1,2,1,"#8be0da");return}for(let[x,w]of[[18,4],[23,6]])flat(d,["#17131f","#17131f","#4d5a8c"],l=>rect(l,Math.min(X2(x),X2(x+w-1)),y,w,4)),
+rect(d,X2(x+1),y+1,1,1,"#8be0da");flat(d,["#17131f"],l=>rect(l,Math.min(X2(29),X2(32)),y,4,1))},hearts:(d,P,S,side,X2)=>{if(P.bow>.5)return;let y=P.lift>=.7?23:23+Math.round(P.wy),
+h=x=>inked(d,x,y,["mm.mm","mCmmm","mmmmm",".mmm.","..m.."],HP);if(!side){h(18),h(29),rect(d,24,y+1,5,1,ROSE[0]);return}h(Math.min(X2(17),X2(21))),h(Math.min(X2(24),X2(28))),rect(d,
+Math.min(X2(30),X2(32)),y+1,3,1,ROSE[0])}}),NECKS.bell={draw:(d,P,X2)=>{ribbon(d,P,REDS2);let r2=ringAt(P),[x,y]=r2.q(r2.front?0:-4*clamp2(P.face*1.4,-1,1),1.4);inked(d,Math.round(
 x)-4,Math.min(Math.round(y),X2.low(54)-8),["...hh....","...yy....","..hyyyY..",".hyyyyyY.",".hyyyyyY.",".hyyyyyY.","hhyyyyyYY","...OO...."],HP)}};let still22=(d,x,y)=>planted(x,y,(x2,y2)=>ITEMS.
 bell(d,x2,y2,0));NECKS.scarf={draw:(d,P,X2)=>{let{q,front}=ringAt(P);part3(d,l=>poly(l,[q(-6,-2.4),q(6,-2.4),q(6.6,2.4),q(-6.6,2.4)]),TEAL,{tidy:!1});for(let i of[-4,0,4]){let[x2,y2]=q(
 i,0);rect(d,Math.round(x2),Math.round(y2)-1,1,3,WHITE2)}let[x,y]=q(3,2),n=Math.max(2,Math.min(10,(front?49:X2.low(52))-y)),sw=Math.round(clamp2(P.vx||0,-2,2));flat(d,TEAL,l=>poly(l,
@@ -16246,11 +16269,11 @@ c:[["#c4668a","#e892b2","#ffc2d8","#fff0f6"],["#a8692c","#cf9147","#f0bd72","#ff
 38],[42,45],[46,40],[31,46],[39,42],[49,44]].forEach(([x,y],i)=>rect(d,x,y,i%2?1:3,i%2?2:1,["#45cbd0","#ffd14d","#8b62e0","#ffffff"][i%4]))}),boots:0,hat:(d,P,S,side,X2)=>{let y=ontop(
 P,4);if(part3(d,l=>ell(l,X2(26),15.4+y,2.8,2.8),REDS2,{tidy:!1}),rect(d,X2(26)-1,14+y,1,1,WHITE2),line3(d,X2(26),12+y,X2(26)+2,9+y,GREEN[0]),P.lift<.7)for(let[x,v,i]of[[20,23,0],[25,
 21,1],[30,24,2]])rect(d,X2(x),v+y,2,1,["#45cbd0","#ffd14d","#8b62e0"][i])}},SUITS.toadstool={smooth:1,noears:1,c:[["#b99e7a","#dcc7a2","#fbf0d9","#ffffff"],null,null,null],on:(d,P,X2)=>X2.
-body(()=>{for(let i=0;i<12;i++)rect(d,26+i*2.2,47-i%3,1,2,"#7ccf58")}),hat:(d,P,S,side,X2)=>{let y=(P.lift>=.7?-3:Math.round(P.wy))+(P.bow>.5?3:0),c=X2(26);part3(d,l=>{for(let i=-12;i<=
-12;i++){let h=Math.round(10*Math.sqrt(1-(i/13)**2));rect(l,c+i,21+y-h,1,h+1)}},REDS2,{tidy:!1}),rect(d,c-11,21+y,23,1,"#dcc7a2");for(let[x,v,r2]of[[-7,17,1.8],[0,14,2.2],[6,17,1.8],
-[-2,19,1],[10,19,1]])ell(d,c+x,v+y,r2,r2,WHITE2)}},SUITS.astro={smooth:1,noears:1,c:[["#8d93ad","#c3c8da","#f0f2fa","#ffffff"],["#8d93ad","#c3c8da","#f0f2fa","#ffffff"],SNOUT,null],
-boots:["#8d93ad","#c3c8da","#f0f2fa"],notail:0,on:(d,P,X2)=>{X2.body(()=>{flat(d,GREY,l=>rect(l,38,30,11,8)),rect(d,40,32,3,2,REDS2[1]),rect(d,44,32,3,2,BLUE2[1]),flat(d,["#33479c",
-"#5b7be0","#a9bdf5"],l=>rect(l,30,40,5,4)),rect(d,31,41,1,1,"#8dffb0"),rect(d,33,41,1,1,REDS2[1]),rect(d,40,42,6,1,REDS2[1])}),ribbon(d,P,SILVER)},mop:()=>RUST,hat:(d,P,S,side,X2)=>{
+body(()=>{for(let i=0;i<12;i++)rect(d,26+i*2.2,47-i%3,1,2,"#7ccf58")}),hat:(d,P,S,side,X2)=>{let y=Math.abs(P.rot)>2?7:(P.lift>=.7?-3:Math.round(P.wy))+(P.bow>.5?3:0),c=X2(26);part3(
+d,l=>{for(let i=-12;i<=12;i++){let h=Math.round(12*Math.sqrt(1-(i/13)**2)),e2=Math.abs(i)>9?1:0;rect(l,c+i,23+y-h-e2,1,h+1)}},REDS2,{tidy:!1}),rect(d,c-9,23+y,19,1,"#dcc7a2");for(let[
+x,v,r2]of[[-7,18,2.2],[0,14,2.2],[6,18,2.2]])ell(d,c+x,v+y,r2,r2,WHITE2)}},SUITS.astro={smooth:1,noears:1,c:[["#8d93ad","#c3c8da","#f0f2fa","#ffffff"],["#8d93ad","#c3c8da","#f0f2fa",
+"#ffffff"],SNOUT,null],boots:["#8d93ad","#c3c8da","#f0f2fa"],notail:0,on:(d,P,X2)=>{X2.body(()=>{flat(d,GREY,l=>rect(l,38,30,11,8)),rect(d,40,32,3,2,REDS2[1]),rect(d,44,32,3,2,BLUE2[1]),
+flat(d,["#33479c","#5b7be0","#a9bdf5"],l=>rect(l,30,40,5,4)),rect(d,31,41,1,1,"#8dffb0"),rect(d,33,41,1,1,REDS2[1]),rect(d,40,42,6,1,REDS2[1])}),ribbon(d,P,SILVER)},mop:()=>RUST,hat:(d,P,S,side,X2)=>{
 let b=P.bow>.5,c=side&&!b?X2(23):26,y=b?25:27,r2=b?11:13;for(let j=-r2;j<=r2;j++)for(let i=-r2;i<=r2;i++){let q=Math.hypot(i,j);q<=r2&&q>r2-1.4&&rect(d,c+i,y+j,1,1,"#dff0ff"),q<=r2+
 1&&q>r2&&rect(d,c+i,y+j,1,1,INK13)}curve(d,[[c-9,y-4],[c-8,y-8],[c-6,y-9],[c-3,y-10]],1.6,1.6,WHITE2)}};let CORN=["#b8791a","#ffc83a","#ffeb9c"],NIGHT4=["#14203f","#21407c","#3566b\
 d","#7ea6ee"];SUITS.super={smooth:1,mop:()=>RUST,c:[NIGHT4,null,null,null],boots:CORN,legs:NIGHT4,tailc:RUST,on:(d,P,X2)=>{X2.body(()=>{dye(d,X2.shape,X2.C[0],(x,y)=>{let v=(y-33)/
@@ -16608,32 +16631,37 @@ go(f,40,55)},beak:f>26&&f<38?.7:0,puff:0}},fx:(d,f)=>{f>58&&snore(d,f+150,37,24)
 12+i-(f>>1),31+j*(1+f*.15),1,1,WHITE2)}});let CUT=d=>d.map((c,i)=>i>=8008?0:c),scene=(d,f,L2,fn2,x=4)=>rises(d,go(f,0,12)*(1-go(f,L2-13,L2-1)),x,fn2),E=(id3,name,len,def)=>add(id3,
 EGG,name,{len,once:1,keep:1,...def}),NIGHT2=["#1c2036","#2d3557","#4d5a8c"],STONE2=["#6d6a80","#9d9ab2","#cfcde0"],VELVET=["#6d1226","#a81b2c","#d62f3f"],nods=(f,...l)=>l.reduce((n,a2)=>n+
 bump3(f,a2,a2+4,a2+5,a2+10),0),boxed=(l,x,y,w,h,C2)=>part3(l,m=>rect(m,x,y,w,h),C2,{tidy:!1}),hits=(d,f,at4,x,y)=>{let k=f-at4;if(k>=0&&k<7)for(let[i,j]of[[-4,-4],[4,-4],[-5,2],[5,
-2],[0,-6]])rect(d,Math.round(x+i*(1+k*.25)),Math.round(y+j*(1+k*.25)),1,1,WHITE2)},BILLOW=[[0,0,12],[-13,4,9],[12,5,9],[-9,-11,9],[6,-8,9],[-20,-6,6],[18,-3,6],[-8,-20,7],[-3,9,8],
-[7,4,10],[9,10,7],[-18,9,6]],puffed=(d,q,c=["#8f8bab","#c9c5dd","#f1eefb"])=>{if(q<0||q>22)return;let k=Math.min(1,(q+2)/4),t=Math.max(0,(q-8)/14);t<.2?part3(d,l=>BILLOW.forEach(([
-x,y,r2])=>ell(l,35+x*k,38+y*k,r2*k,r2*.9*k)),c):BILLOW.forEach(([x,y,r2],i)=>{let z=r2*(.85-t*.85);z>1&&part3(d,l=>ell(l,35+x*(1+t*.7),38+y*(1+t*.5)-8*t,z,z*.9),c,{tidy:!1})})},again=(P,o,outfit)=>{
-let l=layer();return figure(l,{...P},{colour:o.colour,outfit}),l};E("cousin","A relative of somebody",152,{pose:f=>{let s=f>58&&f<116;return{...breathe(f),dx:s?Math.round(5*Math.sin(
-TAU4*(f-58)/58)):0,dy:s&&f%8<4?-1:0,e1:0,hy:0}},fx:(d,f,P,o)=>{let k=go(f,10,48)*(1-go(f,126,146));if(k<=.02)return;let C2=coat(o),x=P.dx,y=P.dy,b=Math.round(lerp2(27,56,k)),sw=f>58&&
-f<116?Math.round(1.6*Math.sin(f/3)):0,w=lerp2(8,21,k),c=lerp2(26,33,k)+x,top=17+y-Math.round(2*k),q=form(d,l=>{ell(l,c,top+w*.62,w*.86,w*.7),poly(l,[[c-w*.84,top+w*.5],[c+w*.84,top+
-w*.5],[c+w+sw,b],[c-w+sw,b]])},C2,{k:2});for(let i=-5;i<=5;i++){let u=c+i*w/5.6,n=b-top;for(let[p,r2]of[[.24+.07*(i&1),.5],[.62+.06*(i%3),.9]])for(let j=Math.round(n*p);j<n*r2;j++){
-let X2=Math.round(u+sw*j/n),z=(top+j+20)*104+X2+16;q[z]&&(d[z]=C2[1])}}if(k>.7){let up=go(f,40,50)*(1-go(f,122,130)),h=layer();part3(h,l=>{rect(l,c-9,top+1,19,2)},NAVY,{tidy:!1}),part3(
-h,l=>{ell(l,c,top-2,6,5),rect(l,c-6,top-2,13,3)},NAVY,{tidy:!1}),rect(h,c-6,top,13,1,REDS2[1]);let lim=top+3;for(let i=0;i<h.length;i++){let j=i+Math.round(9*(1-up))*104;h[i]&&(j/104|
-0)-20<lim&&(d[j]=h[i])}up>.9&&(flat(d,["#17131f"],l=>{rect(l,c-8,top+8,6,5),rect(l,c+3,top+8,6,5),rect(l,c-2,top+9,5,1)}),rect(d,c-7,top+9,2,1,"#8be0da"),rect(d,c+4,top+9,2,1,"#8be\
-0da"))}says22(d,f,58,84,58,2,"BIBBLE",-1),says22(d,f,90,114,58,2,"GIBBER",-1)}}),ITEMS.flask=(d,x,y)=>{part3(d,l=>{rect(l,x-1,y-9,3,4),ell(l,x+.5,y-3,4,3.6)},["#7a4aa8","#b07be0","\
-#e2c4ff"],{tidy:!1}),rect(d,x-1,y-10,3,1,WOOD3[1]),rect(d,x-1,y-4,1,2,WHITE2)},E("emperor","He used to be somebody",184,{item:"flask",at:[9,55],back:"gone",dress:f=>f>47&&f<152?{outfit:"\
-rug"}:null,pose:f=>{let g=glide(f,[0,{}],[7,DOWN4(10,48)],[20,{ha:20,hy:-2,hx:2}],[38,{ha:20,hy:-2,hx:2}],[44,{}],[184,{}]),E2=f>62&&f<146;return{...g,puff:f>38&&f<46?1.6:0,by:f>40&&
-f<48?1:0,...E2?{hy:-3,ha:8,face:f>92&&f<118?0:1,l1x:-4*bump3(f,66,72,84,90),l1y:-4*bump3(f,66,72,84,90),tail:1}:{},beak:f>98&&f<112?.6:f>21&&f<36&&f%8<4?.3:0,chew:f>168?chew(f):0}},
-held:(d,f,P)=>{if(f<7||f>41)return;let[x,y]=tip2(P),k=1-ramp(f,36,41);k>.1&&grow(d,k,x,y,l=>f<18?ITEMS.flask(l,x,y+9):inFrame(x,y,-1.9,0,0,()=>ITEMS.flask(l,0,9)))},onHead:(d,X2,f)=>{
-f>47&&f<152&&hatArt(d,HATS.crown,26,17,!1)},fx:(d,f)=>{f<7&&ITEMS.flask(d,9,55),puffed(d,f-45,["#7a4aa8","#b07be0","#e2c4ff"]),puffed(d,f-148,["#7a4aa8","#b07be0","#e2c4ff"]),says22(
-d,f,92,122,40,2,"BOOM BABY",-1)}}),E("player","The best player of 1997",160,{pose:f=>{let on2=f>26&&f<138,b=on2&&f%8<3;return{hy:b?3:0,hx:b?-2:0,wy:on2&&!b?-1:0,by:b?1:0,tail:on2?f%
-16<8?2:-2:0,l1y:on2&&f%16<4?-2:0,...f>98&&f<118?{face:0,beak:.7,hy:-2,hx:1}:{}}},bg:(d,f)=>scene(d,f,160,l=>{boxed(l,-15,16,27,41,["#23263a","#3a3f5c","#6b7298"]),rect(l,-13,18,23,
-2,GOLD4[0]),word3(l,-12,24,"MP3","#4dff6a"),rect(l,-14,22,24,1,INK13);for(let i=0;i<8;i++){let on2=f>26&&f<138,h=on2?2+Math.round(9*Math.abs(Math.sin(f*(.21+i*.043)+i*2.1))):1;for(let j=0;j<
-h;j++)rect(l,-13+i*3,44-j,2,1,j>8?REDS2[1]:j>5?GOLD4[1]:"#4dff6a")}rect(l,-13,47,23,1,INK13),f>20&&rect(l,-13+Math.round(21*ramp(f,26,138)),46,2,3,WHITE2);for(let i=0;i<4;i++)rect(
-l,-13+i*6,51,4,3,i===1&&f>22&&f<30?GOLD4[1]:"#9aa1c4")},-2),fx:(d,f)=>{f>30&&f<136&&notes(d,f,64,[[10,16,0,"#4dff6a"],[14,10,24,GOLD4[1]]]),says22(d,f,98,122,42,4,"YEEHAA",-1)}}),E(
-"credits","Those responsible",184,{pose:f=>({...breathe(f),face:f>118&&f<150?0:1,chew:f<60||f>124?chew(f):0,hx:f>124&&f<146?3:0,tail:wag(f,60,80),e2:f>92&&f<98?.4:0}),bg:(d,f)=>{scene(
-d,f,184,l=>{boxed(l,-14,-16,84,74,["#0d0b12","#17131f","#2b2637"]);let t=[[16,60,["DIRECTED BY","40 LLAMAS"]],[66,110,["AND ONE WHO","CAN NOT SEE"]],[116,164,["WE ARE SORRY"]]].find(
-([a2,b])=>f>a2&&f<b);t&&t[2].forEach((s,i)=>{let x=28-([...s].reduce((n,k)=>n+(k===" "?3:LETTERS[k][0].length+1),0)>>1);for(let p of MIRROR?s.split(" ").reverse():s.split(" "))word3(
-l,x,-10+i*9,p,GOLD4[1]),x+=[...p].reduce((n,k)=>n+LETTERS[k][0].length+1,3)})},28),[[64,1],[2,4]].forEach(([x,k],i)=>{let t=go(f,70+i*20,90+i*20)*(1-go(f,160,172));t>0&&sunk(d,t,26,
-l=>cria(l,x,55,f,{kind:k,wag:1,open:f%24<6}))})}}),E("drama","Such a drama",176,{pose:f=>{let a2=bump3(f,18,26,50,58),b=bump3(f,60,68,78,82),k=go(f,82,94)*(1-go(f,134,146));return{
+2],[0,-6]])rect(d,Math.round(x+i*(1+k*.25)),Math.round(y+j*(1+k*.25)),1,1,WHITE2)},VIEWS={},view3=(d,id3,x,y,w,h,fn2)=>{VIEWS[id3]||still2(()=>{let t=layer(),o=VIEWS[id3]=layer();fn2(
+t),rect(o,x-1,y-1,w+2,h+2,INK13),window2(o,t,x,y,w,h)});let l=VIEWS[id3];for(let i=0;i<l.length;i++)l[i]&&(d[i]=l[i])},window2=(d,t,x,y,w,h)=>{for(let v=y;v<y+h;v++)for(let u=x;u<x+
+w;u++){let i=(v+20)*104+u+16,c=t[i];c&&(d[i]=c)}},LEAVES=["#1f5a3c","#2f7d4c","#4ea35c","#86c66e"],crown22=(l,bs,C2=LEAVES)=>{let on2=(k,dx,dy,c)=>bs.forEach(([x,y,r2])=>ell(l,x+dx*
+r2,y+dy*r2,r2*k,r2*k*.86,c));on2(1,0,0,C2[0]),on2(.86,-.1,-.14,C2[1]),on2(.56,-.26,-.34,C2[2]),bs.forEach(([x,y,r2],n)=>{for(let i=0;i<r2*2.2;i++){let a2=i*2.4+n,q=r2*(.3+.62*((i*7+
+n*3)%10)/10),u=x+q*Math.cos(a2),v=y+q*.84*Math.sin(a2);rect(l,Math.round(u),Math.round(v),2,1,v-y<-r2*.2&&u<x+r2*.3?C2[3]:v<y+r2*.3?C2[2]:C2[1])}})},BILLOW=[[0,0,12],[-13,4,9],[12,
+5,9],[-9,-11,9],[6,-8,9],[-20,-6,6],[18,-3,6],[-8,-20,7],[-3,9,8],[7,4,10],[9,10,7],[-18,9,6]],puffed=(d,q,c=["#8f8bab","#c9c5dd","#f1eefb"])=>{if(q<0||q>22)return;let k=Math.min(1,
+(q+2)/4),t=Math.max(0,(q-8)/14);t<.2?part3(d,l=>BILLOW.forEach(([x,y,r2])=>ell(l,35+x*k,38+y*k,r2*k,r2*.9*k)),c):BILLOW.forEach(([x,y,r2],i)=>{let z=r2*(.85-t*.85);z>1&&part3(d,l=>ell(
+l,35+x*(1+t*.7),38+y*(1+t*.5)-8*t,z,z*.9),c,{tidy:!1})})},again=(P,o,outfit)=>{let l=layer();return figure(l,{...P},{colour:o.colour,outfit}),l};E("cousin","A relative of somebody",
+152,{pose:f=>{let s=f>58&&f<116;return{...breathe(f),dx:s?Math.round(5*Math.sin(TAU4*(f-58)/58)):0,dy:s&&f%8<4?-1:0,e1:0,hy:0}},fx:(d,f,P,o)=>{let k=go(f,10,48)*(1-go(f,126,146));if(k<=
+.02)return;let C2=coat(o),x=P.dx,y=P.dy,b=Math.round(lerp2(27,56,k)),sw=f>58&&f<116?Math.round(1.6*Math.sin(f/3)):0,w=lerp2(8,21,k),c=lerp2(26,33,k)+x,top=17+y-Math.round(2*k),q=form(
+d,l=>{ell(l,c,top+w*.62,w*.86,w*.7),poly(l,[[c-w*.84,top+w*.5],[c+w*.84,top+w*.5],[c+w+sw,b],[c-w+sw,b]])},C2,{k:2});for(let i=-5;i<=5;i++){let u=c+i*w/5.6,n=b-top;for(let[p,r2]of[
+[.24+.07*(i&1),.5],[.62+.06*(i%3),.9]])for(let j=Math.round(n*p);j<n*r2;j++){let X2=Math.round(u+sw*j/n),z=(top+j+20)*104+X2+16;q[z]&&(d[z]=C2[1])}}if(k>.7){let up=go(f,40,50)*(1-go(
+f,122,130)),h=layer();part3(h,l=>{rect(l,c-9,top+1,19,2)},NAVY,{tidy:!1}),part3(h,l=>{ell(l,c,top-2,6,5),rect(l,c-6,top-2,13,3)},NAVY,{tidy:!1}),rect(h,c-6,top,13,1,REDS2[1]);let lim=top+
+3;for(let i=0;i<h.length;i++){let j=i+Math.round(9*(1-up))*104;h[i]&&(j/104|0)-20<lim&&(d[j]=h[i])}up>.9&&(flat(d,["#17131f"],l=>{rect(l,c-8,top+8,6,5),rect(l,c+3,top+8,6,5),rect(l,
+c-2,top+9,5,1)}),rect(d,c-7,top+9,2,1,"#8be0da"),rect(d,c+4,top+9,2,1,"#8be0da"))}says22(d,f,58,84,58,2,"BIBBLE",-1),says22(d,f,90,114,58,2,"GIBBER",-1)}}),ITEMS.flask=(d,x,y)=>{part3(
+d,l=>{rect(l,x-1,y-9,3,4),ell(l,x+.5,y-3,4,3.6)},["#7a4aa8","#b07be0","#e2c4ff"],{tidy:!1}),rect(d,x-1,y-10,3,1,WOOD3[1]),rect(d,x-1,y-4,1,2,WHITE2)},E("emperor","He used to be som\
+ebody",184,{item:"flask",at:[9,55],back:"gone",dress:f=>f>47&&f<152?{outfit:"rug"}:null,pose:f=>{let g=glide(f,[0,{}],[7,DOWN4(10,48)],[20,{ha:20,hy:-2,hx:2}],[38,{ha:20,hy:-2,hx:2}],
+[44,{}],[184,{}]),E2=f>62&&f<146;return{...g,puff:f>38&&f<46?1.6:0,by:f>40&&f<48?1:0,...E2?{hy:-3,ha:8,face:f>92&&f<118?0:1,l1x:-4*bump3(f,66,72,84,90),l1y:-4*bump3(f,66,72,84,90),
+tail:1}:{},beak:f>98&&f<112?.6:f>21&&f<36&&f%8<4?.3:0,chew:f>168?chew(f):0}},held:(d,f,P)=>{if(f<7||f>41)return;let[x,y]=tip2(P),k=1-ramp(f,36,41);k>.1&&grow(d,k,x,y,l=>f<18?ITEMS.
+flask(l,x,y+9):inFrame(x,y,-1.9,0,0,()=>ITEMS.flask(l,0,9)))},onHead:(d,X2,f)=>{f>47&&f<152&&hatArt(d,HATS.crown,26,17,!1)},fx:(d,f)=>{f<7&&ITEMS.flask(d,9,55),puffed(d,f-45,["#7a4\
+aa8","#b07be0","#e2c4ff"]),puffed(d,f-148,["#7a4aa8","#b07be0","#e2c4ff"]),says22(d,f,92,122,40,2,"BOOM BABY",-1)}}),E("player","The best player of 1997",160,{pose:f=>{let on2=f>26&&
+f<138,b=on2&&f%8<3;return{hy:b?3:0,hx:b?-2:0,wy:on2&&!b?-1:0,by:b?1:0,tail:on2?f%16<8?2:-2:0,l1y:on2&&f%16<4?-2:0,...f>98&&f<118?{face:0,beak:.7,hy:-2,hx:1}:{}}},bg:(d,f)=>scene(d,
+f,160,l=>{boxed(l,-15,16,27,41,["#23263a","#3a3f5c","#6b7298"]),rect(l,-13,18,23,2,GOLD4[0]),word3(l,-12,24,"MP3","#4dff6a"),rect(l,-14,22,24,1,INK13);for(let i=0;i<8;i++){let on2=f>
+26&&f<138,h=on2?2+Math.round(9*Math.abs(Math.sin(f*(.21+i*.043)+i*2.1))):1;for(let j=0;j<h;j++)rect(l,-13+i*3,44-j,2,1,j>8?REDS2[1]:j>5?GOLD4[1]:"#4dff6a")}rect(l,-13,47,23,1,INK13),
+f>20&&rect(l,-13+Math.round(21*ramp(f,26,138)),46,2,3,WHITE2);for(let i=0;i<4;i++)rect(l,-13+i*6,51,4,3,i===1&&f>22&&f<30?GOLD4[1]:"#9aa1c4")},-2),fx:(d,f)=>{f>30&&f<136&&notes(d,f,
+64,[[10,16,0,"#4dff6a"],[14,10,24,GOLD4[1]]]),says22(d,f,98,122,42,4,"YEEHAA",-1)}}),E("credits","Those responsible",184,{pose:f=>({...breathe(f),face:f>118&&f<150?0:1,chew:f<60||f>
+124?chew(f):0,hx:f>124&&f<146?3:0,tail:wag(f,60,80),e2:f>92&&f<98?.4:0}),bg:(d,f)=>{scene(d,f,184,l=>{boxed(l,-14,-16,84,74,["#0d0b12","#17131f","#2b2637"]);let t=[[16,60,["DIRECTE\
+D BY","40 LLAMAS"]],[66,110,["AND ONE WHO","CAN NOT SEE"]],[116,164,["WE ARE SORRY"]]].find(([a2,b])=>f>a2&&f<b);t&&t[2].forEach((s,i)=>{let x=28-([...s].reduce((n,k)=>n+(k===" "?3:
+LETTERS[k][0].length+1),0)>>1);for(let p of MIRROR?s.split(" ").reverse():s.split(" "))word3(l,x,-10+i*9,p,GOLD4[1]),x+=[...p].reduce((n,k)=>n+LETTERS[k][0].length+1,3)})},28),[[60,
+1,1],[0,4,-1]].forEach(([x,k,m],i)=>{let t=ramp(f,66+i*20,90+i*20)*(1-ramp(f,148,172)),u=x+m*24*(1-t),l=layer();t>0&&(mirrored2(l,u,m<0,n=>criaAt(n,u,55,f,{kind:k,walk:t<1,wag:t>=1,
+open:t>=1&&f%24<6})),window2(d,l,-13,-15,82,72))})}}),E("drama","Such a drama",176,{pose:f=>{let a2=bump3(f,18,26,50,58),b=bump3(f,60,68,78,82),k=go(f,82,94)*(1-go(f,134,146));return{
 face:f>62&&f<80?0:1,hy:-3*a2-2*b+18*k,hx:2*a2-8*k,ha:16*a2,l1x:-5*a2,l1y:-9*a2,beak:a2>.5&&f%10<6?.8:b>.6?.9:.3*k,rot:180*DEG*k,dy:-10*arc(k)+2*k,lift:k>.92?2:0,eye:f>112&&f<122?"o\
 pen":"shut",wy:f>145&&f<149?2:0,...f>152&&f<168?{face:0,hy:6*bump3(f,152,157,161,167),ha:0}:{},l3y:-3*bump3(f,100,103,104,108)}},bg:(d,f)=>scene(d,f,176,l=>{boxed(l,-14,14,13,43,VELVET),
 boxed(l,58,14,13,43,VELVET);for(let x of[-11,-7,61,65])rect(l,x,18,1,38,VELVET[0]);boxed(l,-15,0,88,15,VELVET);for(let i=0;i<11;i++)ell(l,-11+i*8,14,3.4,3,VELVET[2]),rect(l,-15+i*8,
@@ -16651,33 +16679,56 @@ l,x-9,y-4,19,1),rect(l,x,y-6,1,3),rect(l,x-9,y-1,7,2),rect(l,x+3,y-1,7,2)}),E("j
 bg:(d,f)=>rises(d,go(f,18,28)*(1-go(f,152,162)),38,l=>{boxed(l,18,42,40,3,STONE2),boxed(l,21,45,34,12,STONE2),word3(l,26,48,"JUSTICE",STONE2[0])}),fx:(d,f,P)=>{for(let[m,at4,x2,y2]of[
 [-1,120,-5,38],[1,138,22,39]]){let g=f-at4,h=y2-2.4*g+.26*g*g;if(g<0||g>20)continue;let b=layer();(m<0?ITEMS.apple:ITEMS.yuzu)(b,Math.round(x2+(m<0?-.4:-.9)*g),Math.round(Math.min(
 h,55))),lower(d,b,Math.max(0,h-55))}if(f<8||f>170)return ITEMS.scales(d,6,55);if(f<30||f>148){let[x2,y2]=tip2(P);return ITEMS.scales(d,Math.round(x2)-1,Math.round(y2)+6)}let[x,y]=tip2(
-P),a2=f<110?.34*Math.sin(TAU4*f/36)*(1-ramp(f,84,104))+.3*go(f,88,104):.3-.6*go(f,120,128)+.3*go(f,138,146),u=Math.round(x)-1,v=Math.round(y)+3;grow(d,1,u,v-3,l=>{flat(l,GOLD4,m=>{
-rect(m,u,v-3,1,4),line3(m,u-11*Math.cos(a2),v+11*Math.sin(a2),u+11*Math.cos(a2),v-11*Math.sin(a2),1,2)});for(let m of[-1,1]){let p=Math.round(u+m*11*Math.cos(a2)),q=Math.round(v-m*
-11*Math.sin(a2));line3(l,p,q,p-3,q+7,GOLD4[0]),line3(l,p,q,p+3,q+7,GOLD4[0]),part3(l,t=>rect(t,p-4,q+8,9,2),GOLD4,{tidy:!1});{let t=ramp(f,m<0?32:38,m<0?42:48);t>0&&f<(m<0?120:138)&&
-(m<0?ITEMS.apple:ITEMS.yuzu)(l,p,lerp2(-24,q+7,t*t))}}})}});let CANDY=[REDS2[1],GOLD4[1],BLUE2[1],ROSE[1],GREEN[1],"#8b62e0"];ITEMS.bat=(d,x,y)=>{flat(d,WOOD3,m=>rect(m,x-10,y-1,21,
-2));for(let i=-8;i<10;i+=4)rect(d,x+i,y-1,2,2,REDS2[1])},E("swing","Three goes",184,{item:"bat",at:[6,55],pose:f=>{if(f<24)return pose(DOWN4(14,50),bump3(f,0,8,11,22));if(f>122&&f<
-138)return pose(DOWN4(14,50),bump3(f,122,129,131,138));let s=[30,58,86].map(a3=>bump3(f,a3,a3+6,a3+7,a3+9)),w=[30,58,86].map(a3=>bump3(f,a3+7,a3+9,a3+11,a3+18)),a2=s[0]+s[1]+s[2],b=w[0]+
-w[1]+w[2];return{ha:18*a2-26*b,hx:3*a2-4*b,hy:-2*a2+3*b,lean:-3*b,face:f>106&&f<124?0:1,by:f>139&&f<144?3:0,wy:f>139&&f<146?2:0,chew:f>154?chew(f):0,...f>154&&f<172?{hy:8*bump3(f,154,
-160,166,172),hx:-4*bump3(f,154,160,166,172)}:{},tail:wag(f,150,170,2)}},bg:(d,f)=>{let dn=go(f,4,22),y0=lerp2(-30,-5,dn),a2=.16*Math.sin(f/7)+(f>95&&f<125?.5*Math.sin((f-95)/5)*(1-
-ramp(f,95,125)):0);if(f<138){let k=f<130?0:(f-130)**2*.4;inFrame(22,y0-24,a2*(f<130?1:0),0,0,()=>{{let r2=f<130?0:(f-129)*5;22-r2>-8&&line3(d,0,-8,0,22-r2,WOOD3[1])}let l=layer();inFrame(
-0,24+k,0,0,0,()=>{part3(l,m=>{ell(m,0,4,7,4),poly(m,[[-7,4],[-5,-5],[-2,-5],[-2,4]]);for(let x of[-5,3])rect(m,x,7,3,4);rect(m,5,-1,3,3)},ROSE,{tidy:!1});for(let[y,c]of[[1,GOLD4[1]],
-[4,TEAL[1]],[6,"#8b62e0"]])rect(l,-5,y,11,1,c)}),l.forEach((c,i)=>{c&&(d[i]=c)})})}},held:(d,f,P)=>{if(f<9||f>129)return;let[x,y]=tip2(P);inFrame(x,y,P.ha*DEG*1.4*(f>24&&f<122?1:0),
-0,0,()=>ITEMS.bat(d,-7,0))},fx:(d,f)=>{(f<9||f>129)&&ITEMS.bat(d,6,55),hits(d,f,139,24,14);for(let i=0;i<16;i++){let k=f-139;if(k<0)break;let t=clamp2(k/(12+i%5)),x=23+(i-7.5)*3.6*
-t,y=lerp2(14,54-i%3,t*t)-10*arc(t)*hash2(i+3);(f<160?1:1-ramp(f,160+i,166+i))>.3&&!(t>=1&&x>24&&x<52&&!1)&&(rect(d,Math.round(x),Math.round(y),3,2,CANDY[i%6]),rect(d,Math.round(x)-
-1,Math.round(y),1,1,WHITE2))}for(let a2 of[40,68,96]){let k=f-a2;if(k>=0&&k<5)for(let i=0;i<5;i++)raw(d,-2+i*2,38-i*5+k,WHITE2)}}}),E("abbey","Across the road",168,{pose:f=>{let w=f>
-18&&f<136,x=lerp2(15,-14,ramp(f,18,136));return{...w&&!(f>74&&f<96)?step3(f,.5,16,3):f>74&&f<96?feet([-4,0],[-1,0],[3,0],[5,0]):{},dx:f<18?15*go(f,4,17):f>136?-14*(1-go(f,140,156)):
-f>74&&f<96?lerp2(15,-14,ramp(74,18,136)):f>95?lerp2(lerp2(15,-14,ramp(74,18,136)),-14,ramp(f,95,136)):x,hx:0,hy:f%16<4&&w?1:0,tail:w&&f%16<8?1:0}},bg:(d,f)=>{scene(d,f,168,l=>{for(let x of[
--4,73])boxed(l,x,30,3,27,WOOD3),part3(l,m=>{ell(m,x+1,18,9,11),ell(m,x+(x<0?5:-4),24,6,6)},GREEN);boxed(l,8,24,46,6,GREEN),boxed(l,26,12,14,12,CREAM),poly(l,[[24,12],[42,12],[33,5]],
-"#8a4a3a");for(let[x,y]of[[28,15],[34,15],[28,20],[34,20]])rect(l,x,y,3,3,BLUE2[0])},32);let k=go(f,2,12)*(1-go(f,155,167));for(let i=0;i<9;i++)k>i/9&&rect(d,-13+i*11,55,7,2,WHITE2)},
-fx:(d,f)=>{let w=!(f>74&&f<96),t=f<75?f:f<96?74:f;[[59,1],[75,2],[91,0]].forEach(([x,k],i)=>cria(d,x+lerp2(15,-14,ramp(t<75?t:lerp2(74,136,ramp(t,95,136)),18,136))+26*(1-go(f,4,17))+
-26*go(f,142,160),55,f+i*5,{kind:k,walk:w})),f>78&&f<84&&star(d,60,-4,3,WHITE2)}}),E("selfie","They came for the ruins",160,{pose:f=>{let k=bump3(f,24,50,110,128);return{face:f>40&&
-f<118?0:1,hx:6*k,hy:0*k,chew:f>44&&f<116?chew(f):0,ha:f>84&&f<104?6:0,dx:Math.round(-2*k),...f>24&&f<44?step3(f,.3,10,2):{},tail:wag(f,60,100)}},bg:(d,f)=>scene(d,f,160,l=>{boxed(l,
--13,-8,80,66,["#6cb6e8","#a9dcf8","#d8f3ff"]),part3(l,m=>blob(m,[[14,58],[22,22],[30,2],[36,-4],[42,4],[48,24],[60,58]]),["#2c6a4b","#46926a","#7ac08f"]),part3(l,m=>blob(m,[[44,58],
-[52,26],[58,20],[67,36],[67,58]]),["#24573e","#3a7a58","#5fa87c"]);for(let[x,y,w]of[[-12,40,26],[-12,46,34],[-12,52,78]]){part3(l,m=>rect(m,x,y,w,6),GREEN,{tidy:!1}),rect(l,x,y+3,w,
-3,STONE2[1]);for(let i=0;i<w;i+=5)rect(l,x+i,y+3,1,3,STONE2[0])}boxed(l,-8,28,12,12,STONE2),poly(l,[[-8,28],[4,28],[-2,21]],STONE2[1]),rect(l,-4,33,3,7,INK13);for(let[x,y]of[[46,-4],
-[-6,2]])rect(l,x,y,14,2,WHITE2),rect(l,x+3,y-2,8,2,WHITE2)},26),fx:(d,f)=>{if(bump3(f,56,62,100,108)>.1)for(let[x,y,i,j]of[[-10,-5,1,1],[63,-5,-1,1],[-10,54,1,-1],[63,54,-1,-1]])rect(
-d,i>0?x:x-7,y,8,2,WHITE2),rect(d,x,j>0?y:y-6,2,8,WHITE2);if(f>60&&f<100&&f%12<6&&ell(d,58,-1,1.6,1.6,REDS2[1]),f>78&&f<82)for(let i=0;i<d.length;i++){let x=i%104-16,y=(i/104|0)-20;
-x>-13&&x<67&&y>-8&&y<56&&(x+y)%2&&(d[i]=WHITE2)}}}),ITEMS.rug=(d,x,y)=>{part3(d,l=>{rect(l,x-5,y-4,11,5)},VELVET,{tidy:!1}),ell(d,x+4,y-1.5,1,1,GOLD4[1]),rect(d,x-3,y-4,1,5,GOLD4[1])};
+P),a2=f<110?.34*Math.sin(TAU4*f/36)*(1-ramp(f,84,104))+.3*go(f,88,104):.3-.6*go(f,120,128)+.3*go(f,138,146),u=Math.round(x)-1,v=Math.round(y)+3;grow(d,1,u,v-3,l=>{part3(l,m=>{rect(
+m,u-1,v-4,3,4),line3(m,u-12*Math.cos(a2),v+12*Math.sin(a2),u+12*Math.cos(a2),v-12*Math.sin(a2),1,3)},GOLD4,{tidy:!1});for(let m of[-1,1]){let p=Math.round(u+m*12*Math.cos(a2)),q=Math.
+round(v-m*12*Math.sin(a2))+1;line3(l,p,q,p-5,q+7,GOLD4[0]),line3(l,p,q,p+5,q+7,GOLD4[0]);{let t=ramp(f,m<0?32:38,m<0?42:48);t>0&&f<(m<0?120:138)&&(m<0?ITEMS.apple:ITEMS.yuzu)(l,p,lerp2(
+-24,q+8,t*t))}part3(l,t=>{rect(t,p-6,q+8,13,2),rect(t,p-4,q+10,9,1)},GOLD4,{tidy:!1})}})}});let CANDY=[REDS2[1],GOLD4[1],BLUE2[1],ROSE[1],GREEN[1],"#8b62e0"];ITEMS.bat=(d,x,y)=>{flat(
+d,WOOD3,m=>rect(m,x-10,y-1,21,2));for(let i=-8;i<10;i+=4)rect(d,x+i,y-1,2,2,REDS2[1])},E("swing","Three goes",184,{item:"bat",at:[6,55],pose:f=>{if(f<24)return pose(DOWN4(14,50),bump3(
+f,0,8,11,22));if(f>122&&f<138)return pose(DOWN4(14,50),bump3(f,122,129,131,138));let s=[30,58,86].map(a3=>bump3(f,a3,a3+6,a3+7,a3+9)),w=[30,58,86].map(a3=>bump3(f,a3+7,a3+9,a3+11,a3+
+18)),a2=s[0]+s[1]+s[2],b=w[0]+w[1]+w[2];return{ha:18*a2-26*b,hx:3*a2-4*b,hy:-2*a2+3*b,lean:-3*b,face:f>106&&f<124?0:1,by:f>139&&f<144?3:0,wy:f>139&&f<146?2:0,chew:f>154?chew(f):0,...f>
+154&&f<172?{hy:8*bump3(f,154,160,166,172),hx:-4*bump3(f,154,160,166,172)}:{},tail:wag(f,150,170,2)}},bg:(d,f)=>{let dn=go(f,4,22),y0=lerp2(-30,-5,dn),a2=.16*Math.sin(f/7)+(f>95&&f<
+125?.5*Math.sin((f-95)/5)*(1-ramp(f,95,125)):0);if(f<138){let k=f<130?0:(f-130)**2*.4;inFrame(22,y0-24,a2*(f<130?1:0),0,0,()=>{{let r2=f<130?0:(f-129)*5;22-r2>-8&&line3(d,0,-8,0,22-
+r2,WOOD3[1])}let l=layer();inFrame(0,24+k,0,0,0,()=>{part3(l,m=>{ell(m,0,4,7,4),poly(m,[[-7,4],[-5,-5],[-2,-5],[-2,4]]);for(let x of[-5,3])rect(m,x,7,3,4);rect(m,5,-1,3,3)},ROSE,{tidy:!1});
+for(let[y,c]of[[1,GOLD4[1]],[4,TEAL[1]],[6,"#8b62e0"]])rect(l,-5,y,11,1,c)}),l.forEach((c,i)=>{c&&(d[i]=c)})})}},held:(d,f,P)=>{if(f<9||f>129)return;let[x,y]=tip2(P);inFrame(x,y,P.
+ha*DEG*1.4*(f>24&&f<122?1:0),0,0,()=>ITEMS.bat(d,-7,0))},fx:(d,f)=>{(f<9||f>129)&&ITEMS.bat(d,6,55),hits(d,f,139,24,14);for(let i=0;i<16;i++){let k=f-139;if(k<0)break;let t=clamp2(
+k/(12+i%5)),x=23+(i-7.5)*3.6*t,y=lerp2(14,54-i%3,t*t)-10*arc(t)*hash2(i+3);(f<160?1:1-ramp(f,160+i,166+i))>.3&&!(t>=1&&x>24&&x<52&&!1)&&(rect(d,Math.round(x),Math.round(y),3,2,CANDY[i%
+6]),rect(d,Math.round(x)-1,Math.round(y),1,1,WHITE2))}for(let a2 of[40,68,96]){let k=f-a2;if(k>=0&&k<5)for(let i=0;i<5;i++)raw(d,-2+i*2,38-i*5+k,WHITE2)}}});let STREET=d=>view3(d,"\
+street",-14,-18,100,75,l=>{rect(l,-14,-18,100,44,"#8fcdef"),rect(l,-14,2,100,24,"#b4def4"),rect(l,-14,14,100,12,"#d6eef9");for(let[x,y,w]of[[27,-11,11],[44,-4,8]])rect(l,x,y,w,2,WHITE2),
+rect(l,x+2,y-2,w-5,2,WHITE2),rect(l,x+1,y+2,w-3,1,"#d6eef9");crown22(l,[[30,16,5],[35,18,4],[40,18,4],[45,15,5]],["#4f8f78","#6aa98a","#86c09a","#a5d4ac"]),rect(l,-14,26,100,31,"#c\
+9bfae"),poly(l,[[-60,57],[34,22],[42,22],[136,57]],"#c9bfae"),poly(l,[[-44,57],[35,22],[41,22],[120,57]],"#e6dfd0"),poly(l,[[-41,57],[35.6,22],[40.4,22],[117,57]],"#74748c"),poly(l,
+[[-20,57],[37,22],[39,22],[96,57]],"#7e7e97");for(let[y,h]of[[25,1],[28,1],[32,2]])rect(l,38,y,1,h,"#efeee8");rect(l,53,2,20,24,"#f4efe2"),rect(l,53,2,3,24,WHITE2),rect(l,52,0,22,2,
+"#cfc6b4"),rect(l,52,0,22,1,WHITE2),rect(l,53,13,20,1,"#cfc6b4"),rect(l,66,-5,4,5,"#a8523c"),rect(l,66,-5,1,5,"#cc7658"),rect(l,65,-6,6,1,"#7d3a2c");for(let x of[57,63,69])rect(l,x,
+4,3,6,"#5b7fa8"),rect(l,x,4,1,6,"#9cc3e2"),rect(l,x,7,3,1,WHITE2),rect(l,x,16,3,5,"#5b7fa8"),rect(l,x,16,1,5,"#9cc3e2");for(let[x,y,h]of[[23,14,14],[50,14,13]])rect(l,x,y,2,h,"#5f4\
+434"),rect(l,x,y,1,h,"#8a6549");crown22(l,[[25,10,6],[21,6,6],[27,5,5]]),crown22(l,[[50,10,5],[53,6,5]]);for(let[x,y,h]of[[7,8,26],[77,8,26]])rect(l,x,y,4,h,"#5f4434"),rect(l,x,y,2,
+h,"#8a6549"),rect(l,x+1,y+6,1,5,"#5f4434"),rect(l,x-1,y+h-2,6,2,"#5f4434");crown22(l,[[-9,8,11],[14,6,9],[3,10,10],[-6,-8,11],[8,-9,11],[17,-4,7]]),crown22(l,[[88,8,11],[71,6,8],[80,
+10,9],[86,-8,11],[76,-8,9]]),rect(l,-14,25,33,9,"#2f7d4c"),rect(l,56,25,30,9,"#2f7d4c");for(let x=-14;x<86;x+=3)(x<17||x>56)&&(rect(l,x,25+(x&1),2,1,"#4ea35c"),rect(l,x+1,28+(x&1),
+2,1,"#1f5a3c"));for(let x of[7,77])rect(l,x,24,4,9,"#5f4434"),rect(l,x,24,2,9,"#8a6549");poly(l,[[-14,30],[19,25],[19,29],[-14,38]],"#ded6c6"),poly(l,[[-14,29],[19,24.4],[19,25.4],
+[-14,31]],WHITE2),poly(l,[[86,32],[56,25],[56,29],[86,39]],"#ded6c6"),poly(l,[[86,31],[56,24.4],[56,25.4],[86,33]],WHITE2);let car=(x,y,C2,k)=>{part3(l,m=>{ell(m,x,y-8*k,5.4*k,4.6*
+k),rect(m,x-8*k,y-7*k,16*k,5*k)},C2),rect(l,x-4*k,y-10.4*k,8*k,3*k,"#5b7fa8"),rect(l,x-4*k,y-10.4*k,3*k,1,"#c4e2f4");for(let m of[-1,1])rect(l,x+m*6*k-(m>0?1:0),y-5*k,2,2,GOLD4[2]),
+rect(l,x+(m>0?4*k:-8*k),y-2*k,4*k,2.4*k,INK13);rect(l,x-3*k,y-3*k,6*k,1,C2[0])};car(48,34,["#2a2738","#46425c","#77729a"],.8),car(15,40,["#c9c3b6","#f1ede2",WHITE2],1.15),rect(l,-14,
+43,100,1,"#8d8da6");for(let i=-4;i<=4;i++){let a2=38+i*14,b=38+i*17;poly(l,[[a2-3.6,45],[a2+3.6,45],[b+4.6,57],[b-4.6,57]],"#f2efe6"),poly(l,[[b-4.2,54],[b+4.4,54],[b+4.6,57],[b-4.6,
+57]],WHITE2)}}),ABBEY={at:f=>-14*ramp(f,24,64)+14*ramp(f,100,140),still:f=>f>63&&f<101,legs:f=>{let go2=f<64?step3(f-24,.35,16,3):step3(-(f-100),.35,16,2),P=feet([-5,-3],[4,0],[-4,
+0],[5,0]),k=bump3(f,58,64,100,106);return Object.fromEntries(Object.keys(P).map(n=>[n,lerp2(go2[n],P[n],k)]))}};E("abbey","Across the road",168,{pose:f=>{let w=f>23&&f<141,moves=w&&
+!ABBEY.still(f);return{...w?ABBEY.legs(f):{},dx:ABBEY.at(f),hy:moves&&f%16<4?1:0,tail:moves&&f%16<8?1:0,face:f>78&&f<94?0:1,wy:f>70&&f<73?-1:0,e2:f>78&&f<94?.3:0,chew:f>144&&f<158?
+chew(f):0}},bg:(d,f)=>scene(d,f,168,STREET,36),fx:(d,f)=>{if(f>12&&f<155){let t=layer(),far2=30*(1-ramp(f,16,62))+30*ramp(f,102,144);[[60,1],[74,2],[88,0]].forEach(([x,k],i)=>criaAt(
+t,x+ABBEY.at(f)+6+far2*(1+i*.1),55,f+i*5,{kind:k,walk:!ABBEY.still(f),up:f>72&&f<98?1:0})),window2(d,t,-14,-18,100,75)}if(f>66&&f<72)for(let i=0;i<d.length;i++){let x=i%104-16,y=(i/
+104|0)-20;x>=-14&&x<86&&y>=-18&&y<57&&(f<69?(x+y)%2:(x+2*y)%5===0)&&(d[i]=WHITE2)}says22(d,f,78,98,34,2,"AGAIN?",-1)}});let RUINS=d=>view3(d,"ruins",-14,-18,100,75,l=>{rect(l,-14,-18,
+100,75,"#8cc9ea"),rect(l,-14,-4,100,60,"#b5dff2"),rect(l,-14,10,100,46,"#dcf0f6"),poly(l,[[-14,14],[-4,4],[4,10],[12,2],[22,12],[58,12],[66,4],[74,9],[86,0],[86,50],[-14,50]],"#a3c\
+bd6"),poly(l,[[-14,22],[-8,14],[2,20],[10,15],[22,24],[56,22],[70,13],[78,18],[86,12],[86,50],[-14,50]],"#7fb2b8");let PEAK=[[12,44],[19,33],[23,24],[25,13],[29,3],[31,-5],[36,-10],
+[42,-11],[47,-8],[49,-1],[54,5],[56,14],[62,22],[66,32],[76,44]],CREST=[[6,44],[10,34],[15,25],[18,23],[21,26],[24,34],[28,44]];poly(l,PEAK,"#3f8155"),poly(l,[[42,-11],[47,-8],[49,
+-1],[54,5],[56,14],[62,22],[66,32],[76,44],[50,44],[54,32],[48,24],[50,14],[44,7],[46,-2]],"#2a5f4a"),poly(l,[[19,33],[23,24],[25,13],[29,3],[31,-5],[36,-10],[39,-10],[34,-2],[35,6],
+[29,14],[30,24],[24,33],[20,44],[12,44]],"#5da067");for(let[x,y,h]of[[38,-6,6],[41,1,9],[36,12,9],[43,14,10],[53,13,8],[49,3,7],[57,24,8],[33,24,7],[40,26,9],[28,8,6],[31,0,5]])rect(
+l,x,y,1,h,x>44?"#6f7f88":"#93a79a"),rect(l,x+1,y+2,2,h-3,x>44?"#57686f":"#7a9186");poly(l,CREST,"#3f8155"),poly(l,[[18,23],[21,26],[24,34],[28,44],[19,44],[20,33]],"#2a5f4a"),poly(
+l,[[10,34],[15,25],[17,23.6],[14,34],[10,44],[6,44]],"#5da067");for(let[x,y,w]of[[-14,27,22],[2,30,18],[58,28,28],[50,32,20]])rect(l,x,y,w,3,"#f4fafc"),rect(l,x+3,y-1,w-7,1,"#f4faf\
+c"),rect(l,x+2,y+3,w-3,1,"#dcecf2");for(let[y,a2,b]of[[34,-14,8],[39,-14,16],[44,-14,86],[50,-14,86]]){rect(l,a2,y,b-a2,7,"#8a8794"),rect(l,a2,y,b-a2,2,"#7ac25f"),rect(l,a2,y+2,b-a2,
+1,"#4b8a48");for(let r2=0;r2<2;r2++)for(let x=a2+(r2?0:3);x<b;x+=6)rect(l,x,y+3+r2*2,5,1,"#b4b1bd"),rect(l,x+5,y+3+r2*2,1,2,"#6b6877")}rect(l,78,37,8,7,"#8a8794"),rect(l,74,41,12,3,
+"#8a8794"),rect(l,78,37,8,2,"#7ac25f"),rect(l,74,41,4,2,"#7ac25f"),rect(l,-14,53,100,4,"#69ae55");for(let x=-13;x<86;x+=5)rect(l,x,54+(x&1),2,1,"#8fd070");let ruin=(x,y,w,h)=>{poly(
+l,[[x,y],[x,y-h],[x+w/2,y-h-w*.42],[x+w,y-h],[x+w,y]],"#a5a2b0"),rect(l,x,y-h,1,h,"#c9c7d2"),rect(l,x+w-1,y-h,1,h,"#7a7787");for(let j=1;j<h;j+=2)for(let i=1+j%4;i<w-2;i+=4)rect(l,
+x+i,y-j,2,1,"#c1becb");rect(l,x+(w>>1)-1,y-6,3,6,"#38364a"),rect(l,x+(w>>1)-2,y-7,5,1,"#d8d6de")};ruin(-11,34,12,8),ruin(1,39,11,7),ruin(76,41,9,6)});E("selfie","They came for the \
+ruins",160,{pose:f=>{let k=bump3(f,24,50,110,128);return{face:f>40&&f<118?0:1,hx:6*k,hy:0*k,chew:f>44&&f<116?chew(f):0,ha:f>84&&f<104?6:0,dx:Math.round(-2*k),...f>24&&f<44?step3(f,
+.3,10,2):{},tail:wag(f,60,100)}},bg:(d,f)=>scene(d,f,160,RUINS,36),fx:(d,f)=>{if(bump3(f,56,62,100,108)>.1)for(let[x,y,i,j]of[[-10,-14,1,1],[81,-14,-1,1],[-10,53,1,-1],[81,53,-1,-1]])
+rect(d,i>0?x:x-7,y,8,2,WHITE2),rect(d,x,j>0?y:y-6,2,8,WHITE2);if(f>60&&f<100&&f%12<6&&ell(d,76,-9,1.6,1.6,REDS2[1]),f>78&&f<82)for(let i=0;i<d.length;i++){let x=i%104-16,y=(i/104|0)-
+20;x>=-14&&x<86&&y>=-18&&y<57&&(x+y)%2&&(d[i]=WHITE2)}}}),ITEMS.rug=(d,x,y)=>{part3(d,l=>{rect(l,x-5,y-4,11,5)},VELVET,{tidy:!1}),ell(d,x+4,y-1.5,1,1,GOLD4[1]),rect(d,x-3,y-4,1,5,GOLD4[1])};
 let rugAt=(d,x,y,w,f,k)=>{let C2=VELVET,q=(i,o)=>Math.round(y+k*1.8*Math.sin((i-f*1.4)/7)+o);flat(d,C2,l=>{for(let i=-w;i<=w;i++)rect(l,x+i,q(i,0),1,3)});for(let i=-w;i<=w;i++)(i+99)%
 5<2&&rect(d,x+i,q(i,1),1,1,GOLD4[1]),(i===-w+2||i===w-2)&&rect(d,x+i,q(i,0),1,3,GOLD4[1]);for(let m of[-1,1])for(let j=0;j<3;j++)rect(d,x+m*(w+1),q(m*w,j)+(j%2?1:0),2,1,GOLD4[2])};
 E("carpet","It still flies",184,{item:"rug",at:[9,55],pose:f=>{let u=go(f,38,66)*(1-go(f,134,160)),h=bump3(f,16,22,24,30),t=f>60&&f<140;return{dy:-20*u-5*arc(ramp(f,22,30))+(t?Math.
@@ -16685,41 +16736,49 @@ round(1.6*Math.sin(f/6)):0)-(f>26&&f<172?2:0)-0*h,hy:f<14?14*bump3(f,0,5,8,14):0
 wx:t?1:0,wy:t&&f%6<3?-1:0,beak:f>98&&f<114?.5:0,by:f>34&&f<44?1:0,l1x:-2*u,l3x:2*u,tail:u>.5&&f%8<4?1:0,face:f>98&&f<112?0:1,noshadow:f>40&&f<158?1:0}},bg:(d,f,P)=>{if(f>56&&f<144)
 for(let[x,y,v]of[[80,-10,1.1],[120,10,.8],[150,-4,1]]){let u=(x-(f-56)*v*1.4+200)%130-26,k=Math.min(1,(f-56)/10,(144-f)/10,(u+14)/8,(84-u)/8);k>.2&&grow(d,k,u,y,l=>{rect(l,u-6,y,13,
 3,"#dfe6fb"),rect(l,u-3,y-2,7,2,"#dfe6fb")})}},fx:(d,f,P)=>{if(f<10||f>175)return ITEMS.rug(d,9,55);let w=Math.round(lerp2(4,24,go(f,10,20)*(1-go(f,166,175)))),on2=f>28&&f<162;rugAt(
-d,Math.round(lerp2(9,36,go(f,10,20)*(1-go(f,166,175)))),on2?55+P.dy+1:54,w,f,go(f,30,44)*(1-go(f,150,164)))}});let tub3=l=>{boxed(l,-15,46,20,10,BLUE2),rect(l,-14,46,18,2,"#bfe6ff")};
-E("mop","Somebody had to",184,{pose:f=>{let in1=bump3(f,26,34,46,52),dn=bump3(f,60,68,118,126),k=Math.max(in1,dn),s=Math.sin((f-68)*.4),w=bump3(f,138,142,152,158),dx=keys2(f,[12,0],
-[26,-12],[50,-12],[62,5],[68,5],[116,17],[122,17],[138,0]);return{...f>12&&f<26?step3(f,.9,14,3):f>50&&f<62||f>68&&f<116?step3(-f,.8,14,2):f>122&&f<138?step3(f,.9,14,3):{},dx,bow:k>
-.5?1:0,hx:-17*in1+(-13+4*s)*dn,hy:(19+(f>36&&f<45&&f%6<3?-3:0))*in1+23*dn,lean:-5*k,wx:dn>.5?Math.round(-2*Math.cos((f-68)*.4)):w>.3?f%4<2?3:-3:0,bulge:Math.max(dn,.6*in1)+(f>45&&f<
-68?.5:0),ha:w>.3?f%4<2?9:-9:0,tail:dn>.5?s>0?1:-1:0,face:f>160&&f<176?0:1}},bg:(d,f)=>sunk(d,go(f,0,12)*(1-go(f,170,183)),14,tub3),fx:(d,f,P)=>{if(f>27&&f<50){let l=layer();tub3(l);
-let e2=7176;for(let i=e2;i<l.length;i++)l[i]&&(d[i]=l[i])}if(f>35&&f<50)for(let i=0;i<6;i++){let q=(f-35+i*3)%9;drop2(d,-5+(i-2.5)*(2+q*.5),44-5*arc(q/9)+q*.4)}if(f>50&&f<68)for(let i=0;i<
-3;i++)drop2(d,CX+P.hx+P.dx+(i-1)*5,Math.min(54,38+(f*2+i*5)%14));let n=26*ramp(f,66,116)*(1-go(f,168,180));if(n>1&&rect(d,6,56,Math.round(n),1,"#8be0da"),f>120&&f<168&&twinkle2(d,f,
-[[10,50,0],[20,53,20],[30,50,34]],"#d8f3ff"),f>138&&f<162)for(let i=0;i<9;i++){let q=(f-138+i*3)%14;drop2(d,26+(i-4)*(1.4+q*.5),24+q*1.8-4*arc(q/14))}says22(d,f,158,178,40,6,"NEXT",
--1)}}),E("rapunzel","Let it down",184,{pose:f=>{let p=f>60&&f<124;return{hy:-4*bump3(f,24,32,150,162)+(p&&f%12<6?1:0),dy:-14*go(f,0,14)*(1-go(f,166,182)),e2:p&&f%24<6?.4:0,wy:0,face:f>
-134&&f<156?0:1,beak:f>26&&f<34?.4:0,noshadow:1}},fx:(d,f,P,o)=>{scene(d,f,184,l=>{boxed(l,6,34,54,24,STONE2);for(let r2=0;r2<6;r2++)for(let i=0;i<7;i++)rect(l,7+i*8+r2%2*4,38+r2*4,
-5,1,STONE2[0]);for(let i=0;i<7;i++)boxed(l,5+i*8,29,6,6,STONE2)},34);let k=go(f,34,56)*(1-go(f,132,148)),C2=coat(o),top=26+P.dy+P.hy,n=Math.round((55-top)*k);if(n>2){part3(d,l=>{for(let j=0;j<
-n;j++)rect(l,14+(j%6<3?0:1),top+j,6,1)},[C2[1],C2[2],C2[3]],{tidy:!1});for(let j=3;j<n;j+=6)line3(d,15,top+j,19,top+2+j,C2[1]),line3(d,19,top+3+j,16,top+5+j,C2[1]);rect(d,14,top+n-
-3,6,1,ROSE[1])}if(f>14&&f<136){let c=go(f,62,122),x=f<60?lerp2(-13,2,go(f,26,58)):3;c>0&&c<1?inFrame(0,0,0,0,0,()=>cria(d,x+4*c,55-32*c-(f%12<6?1:0),f,{kind:1,walk:1,up:2})):f<63&&
-sunk(d,go(f,14,26),24,l=>cria(l,x,55,f,{kind:1,walk:f>26&&f<58,up:f>56?2:0}))}if(f>121&&f<184){let t=go(f,122,134),l=layer();cria(l,lerp2(7,47,t),31-14*arc(t),f,{kind:1,wag:1,open:f%
-16<6}),lower(d,l,27*go(f,160,180))}hearts(d,f,40,18,3,136)}}),ITEMS.scissors=(d,x,y,o=0)=>{flat(d,SILVER,l=>{line3(l,x,y,x-8,y-4*o,1,2),line3(l,x,y+1,x-8,y+1+4*o,1,2)}),ell(d,x+2,y-
-1.6,1.4,1.4,REDS2[1]),ell(d,x+2,y+1.6,1.4,1.4,REDS2[1])},E("barber","Only the ends, please",176,{dress:f=>f>60&&f<134?{outfit:"trimmed"}:null,pose:f=>{let g=f-130;return{...breathe(
-f),hy:g>0&&g<6?2:0,eye:f<82?"shut":f<94?"open":f<116?"wide":"sad",e1:f>90&&f<128?.4:0,e2:f>90&&f<128?-.4:0,face:f>94&&f<126?0:1,beak:f>98&&f<112?.8:0,wy:g>2&&g<6?3:g>5&&g<9?-2:g>8&&
-g<12?1:0,lx:0,chew:f>150?chew(f):0,tail:wag(f,148,166)}},bg:(d,f)=>scene(d,f,176,l=>{boxed(l,60,8,5,49,FUR);for(let j=0;j<44;j++)for(let i=0;i<5;i++){let q=(i+j+(f>>2))%12;q<3?rect(
-l,60+i,11+j,1,1,REDS2[1]):q>5&&q<9&&rect(l,60+i,11+j,1,1,BLUE2[0])}boxed(l,59,5,7,5,GOLD4),boxed(l,59,54,7,3,GOLD4)},62),fx:(d,f,P,o)=>{let k=go(f,10,24)*(1-go(f,84,100));if(k>.02&&
-sunk(d,k,44,l=>{boxed(l,-7,40,13,3,WOOD3),boxed(l,-5,43,2,14,WOOD3),boxed(l,2,43,2,14,WOOD3),cria(l,-1,39,f,{kind:2,up:1,wag:1});let c=f>28&&f<64;ITEMS.scissors(l,12+(c?Math.round(
-2*Math.sin(f)):0),24+(c?Math.round(2*Math.sin(f/5)):4),c&&f%4<2?1:0)}),f>32&&f<74)for(let i=0;i<12;i++){let q=f-32-i*2.4;if(q>0&&q<20){let x=24+(hash2(i)-.5)*14+Math.sin(q/3)*2;as(
-o,()=>tuft(d,x,26+q*1.5))}}f>30&&f<60&&f%8<3&&hits(d,f-f%8+f%8,f-f%8,20,26),f>129&&f<134&&star(d,26,16,3,WHITE2)}}),SUITS.trimmed={nomop:1,bare:1,hat:(d,P,S,side,X2)=>form(d,l=>puffs(
-l,side?[[X2(24),21,2.4],[X2(28),20.6,2.8]]:[[23,21,2.4],[27,20,2.8],[30.6,21,2.2]]),S.C[0],{k:1.2})},E("coyote","Nobody told him",168,{post:CUT,pose:f=>{let up=go(f,2,18)*(1-go(f,150,
-164)),w=f>20&&f<66,fall=f>118,y=20*up;return{...w?step3(f,.8,16,3):{},dx:19*go(f,0,14)-39*ramp(f,20,66)+20*go(f,146,166),dy:fall?-20+20*ramp(f,118,127)**2-(f>127&&f<133?3*arc((f-127)/
-6):0):-y,...f>82&&f<132?{lift:f<85?1:2,eye:f>94?"wide":"calm",ly:f>92&&f<102?1:0,wy:f%6<3?-1:0}:{},hy:f>90&&f<102?4:f>126&&f<134?6:0,face:f>103&&f<118?0:1,beak:f>118&&f<130?1:0,e1:f>
-94&&f<130?.4:0,e2:f>94&&f<130?-.4:0,...fall&&f<128?{l1x:-4,l2x:-2,l3x:3,l4x:4}:{},by:f>126&&f<132?3:0,chew:f>64&&f<82?chew(f):0,...f>146&&f<166?step3(-f,.8,16,3):{},noshadow:f>40&&
-f<124?1:0}},bg:(d,f)=>rises(d,go(f,2,18)*(1-go(f,134,148)),58,l=>{part3(l,m=>blob(m,[[34,37],[60,36],[79,36],[79,60],[42,60],[38,52],[42,46]]),["#8a4a2a","#c77a45","#e8a870"],{tidy:!1}),
-rect(l,34,36,45,2,GREEN[1]);for(let[x,y,w]of[[48,44,12],[60,50,16],[52,54,8]])rect(l,x,y,w,1,"#8a4a2a")}),fx:(d,f,P)=>{if(dust(d,f-127,38+P.dx,16),f>104&&f<118&&says22(d,f,103,119,
-26,-4,"OH",-1),f>78&&f<100)for(let i=0;i<4;i++){let x=70-(f*3+i*19)%80;rect(d,x,-2+i*9,6,1,"#cfe3ff")}}}),E("luck","A nice quiet walk",184,{pose:f=>{let w=f>14&&f<118,p=f>74&&f<88;
-return{...w&&!p?step3(f,.5,16,3):{},dx:f<14?18*go(f,0,13):f<118?18-30*(ramp(f,14,74)*.55+ramp(f,88,118)*.45):-12*(1-go(f,160,180)),hy:p?6*bump3(f,74,78,82,88):w&&f%8<3?1:0,chew:chew(
-f),e2:f>48&&f<54||f>106&&f<112?.5:0,face:f>126&&f<156?0:1,tail:wag(f,130,156),...f>160&&f<180?step3(-f,.5,10,2):{}}},fx:(d,f)=>{let pf=(a2,x,land,fn2,r2)=>{let k=f-a2;if(k<0||k>60)
-return;let t=Math.min(1,k/9),l=layer();fn2(l,x,lerp2(-24,land,t*t),k>=9),lower(d,l,k>44?24*go(k,44,60):0),k>8&&(hits(d,k,9,x,land-4),dust(d,k-9,x,r2))};pf(36,68,55,(l,x,y,b)=>{part3(
-l,m=>{rect(m,x-10,y-20,21,b?12:20),b&&(poly(m,[[x-12,y],[x-8,y-9],[x+2,y-7],[x+3,y]]),poly(m,[[x+4,y],[x+6,y-8],[x+13,y-3],[x+12,y]]))},["#17131f","#2b2637","#5b5470"],{tidy:!1}),rect(
-l,x-9,y-(b?13:9),19,3,WHITE2);for(let i=0;i<6;i++)rect(l,x-8+i*3,y-(b?13:9),1,2,INK13)},12),pf(74,-8,55,(l,x,y,b)=>{b?(part3(l,m=>{poly(m,[[x-8,y],[x-5,y-5],[x-1,y]]),poly(m,[[x+1,
-y],[x+4,y-6],[x+7,y]])},["#7a3a22","#b8623a","#e08b5c"],{tidy:!1}),flat(l,GREEN,m=>{line3(m,x,y-2,x-3,y-9),line3(m,x,y-2,x+3,y-10)})):ITEMS.plant(l,x,y)},8),pf(100,64,55,(l,x,y)=>{
+d,Math.round(lerp2(9,36,go(f,10,20)*(1-go(f,166,175)))),on2?55+P.dy+1:54,w,f,go(f,30,44)*(1-go(f,150,164)))}});let tub3=(d,back4)=>{if(back4===1)return;let l=layer();part3(l,m=>poly(
+m,[[-15,45],[6,45],[3,56.9],[-12,56.9]]),SILVER,{tidy:!1}),part3(l,m=>rect(m,-16,44,23,2),SILVER,{tidy:!1}),rect(l,-15,45,21,1,"#3f8fd6");for(let[x,w]of[[-13,4],[-5,6],[3,2]])rect(
+l,x,45,w,1,"#a9dcf8");for(let y of[49,53])rect(l,y>50?-12:-13,y,y>50?15:17,1,SILVER[0]);rect(l,-9,47,2,9,WHITE2);for(let x of[-16,6])rect(l,x,46,1,2,SILVER[0]);for(let i=0;i<l.length;i++)
+l[i]&&i%104<102&&(d[i+2]=l[i])};E("mop","Somebody had to",184,{pose:f=>{let in1=bump3(f,26,34,46,52),dn=bump3(f,60,68,118,126),k=Math.max(in1,dn),s=Math.sin((f-68)*.4),w=bump3(f,138,
+142,152,158),dx=keys2(f,[12,0],[26,-12],[50,-12],[62,5],[68,5],[116,17],[122,17],[138,0]);return{...f>12&&f<26?step3(f,.9,14,3):f>50&&f<62||f>68&&f<116?step3(-f,.8,14,2):f>122&&f<138?
+step3(f,.9,14,3):{},dx,bow:k>.5?1:0,hx:-17*in1+(-13+4*s)*dn,hy:(19+(f>36&&f<45&&f%6<3?-3:0))*in1+23*dn,lean:-5*k,wx:dn>.5?Math.round(-2*Math.cos((f-68)*.4)):w>.3?f%4<2?3:-3:0,bulge:Math.
+max(dn,.6*in1)+(f>45&&f<68?.5:0),ha:w>.3?f%4<2?9:-9:0,tail:dn>.5?s>0?1:-1:0,face:f>160&&f<176?0:1}},bg:(d,f)=>sunk(d,go(f,0,12)*(1-go(f,170,183)),14,tub3),fx:(d,f,P)=>{if(f>27&&f<50){
+let l=layer();tub3(l);let e2=6968;for(let i=e2;i<l.length;i++)l[i]&&(d[i]=l[i])}if(f>35&&f<50)for(let i=0;i<6;i++){let q=(f-35+i*3)%9;drop2(d,-5+(i-2.5)*(2+q*.5),44-5*arc(q/9)+q*.4)}
+if(f>50&&f<68)for(let i=0;i<3;i++)drop2(d,CX+P.hx+P.dx+(i-1)*5,Math.min(54,38+(f*2+i*5)%14));let n=26*ramp(f,66,116)*(1-go(f,168,180));if(n>1&&rect(d,6,56,Math.round(n),1,"#8be0da"),
+f>120&&f<168&&twinkle2(d,f,[[10,50,0],[20,53,20],[30,50,34]],"#d8f3ff"),f>138&&f<162)for(let i=0;i<9;i++){let q=(f-138+i*3)%14;drop2(d,26+(i-4)*(1.4+q*.5),24+q*1.8-4*arc(q/14))}says22(
+d,f,158,178,40,6,"NEXT",-1)}});let TOWER=l=>{boxed(l,6,34,54,24,STONE2);for(let r2=0;r2<6;r2++)for(let i=-1;i<8;i++){let a2=Math.max(6,6+i*8+r2%2*4),b=Math.min(60,13+i*8+r2%2*4),y=35+
+r2*4;if(b-a2<1)continue;let n=(i*5+r2*3)%7;rect(l,a2,y,b-a2,3,n===1?"#aeabc2":n===4?"#8d8aa4":STONE2[1]),rect(l,a2,y,b-a2,1,n===1?STONE2[2]:"#b4b1c8"),rect(l,a2,y+3,b-a2,1,STONE2[0]),
+b<60&&rect(l,b,y,1,4,STONE2[0])}part3(l,m=>{ell(m,41,45,4,4),rect(m,37,45,8,8)},NIGHT2,{tidy:!1}),rect(l,41,42,1,11,STONE2[0]),rect(l,38,47,7,1,STONE2[0]),boxed(l,36,53,11,2,STONE2);
+for(let[x,y]of[[35,52],[38,51],[43,52],[46,51]])rect(l,x,y,2,2,GREEN[1]),rect(l,x,y-1,1,1,ROSE[1]);crown22(l,[[55,53,4],[58,47,3],[57,42,2]]);for(let i=0;i<7;i++)boxed(l,5+i*8,29,6,
+6,STONE2),rect(l,5+i*8,29,6,1,STONE2[2]),rect(l,6+i*8,33,4,1,STONE2[0])};E("rapunzel","Let it down",184,{pose:f=>{let p=f>60&&f<124;return{hy:-4*bump3(f,24,32,150,162)+(p&&f%12<6?1:
+0),dy:-14*go(f,0,14)*(1-go(f,166,182)),e2:p&&f%24<6?.4:0,wy:0,face:f>134&&f<156?0:1,beak:f>26&&f<34?.4:0,noshadow:1}},fx:(d,f,P,o)=>{scene(d,f,184,l=>{TOWER(l)},34);let k=go(f,34,56)*
+(1-go(f,132,148)),C2=coat(o),top=26+P.dy+P.hy,n=Math.round((55-top)*k);if(n>2){part3(d,l=>{for(let j=0;j<n;j++)rect(l,14+(j%6<3?0:1),top+j,6,1)},[C2[1],C2[2],C2[3]],{tidy:!1});for(let j=3;j<
+n;j+=6)line3(d,15,top+j,19,top+2+j,C2[1]),line3(d,19,top+3+j,16,top+5+j,C2[1]);rect(d,14,top+n-3,6,1,ROSE[1])}if(f>14&&f<136){let c=go(f,62,122),x=f<60?lerp2(-13,2,go(f,26,58)):3;c>
+0&&c<1?inFrame(0,0,0,0,0,()=>cria(d,x+4*c,55-32*c-(f%12<6?1:0),f,{kind:1,walk:1,up:2})):f<63&&sunk(d,go(f,14,26),24,l=>cria(l,x,55,f,{kind:1,walk:f>26&&f<58,up:f>56?2:0}))}if(f>121&&
+f<184){let t=go(f,122,134),l=layer();cria(l,lerp2(7,47,t),31-14*arc(t),f,{kind:1,wag:1,open:f%16<6}),lower(d,l,27*go(f,160,180))}hearts(d,f,40,18,3,136)}}),ITEMS.scissors=(d,x,y,o=0)=>{
+flat(d,SILVER,l=>{line3(l,x,y,x-8,y-4*o,1,2),line3(l,x,y+1,x-8,y+1+4*o,1,2)}),ell(d,x+2,y-1.6,1.4,1.4,REDS2[1]),ell(d,x+2,y+1.6,1.4,1.4,REDS2[1])},E("barber","Only the ends, please",
+176,{dress:f=>f>60&&f<134?{outfit:"trimmed"}:null,pose:f=>{let g=f-130;return{...breathe(f),hy:g>0&&g<6?2:0,eye:f<82?"shut":f<94?"open":f<116?"wide":"sad",e1:f>90&&f<128?.4:0,e2:f>
+90&&f<128?-.4:0,face:f>94&&f<126?0:1,beak:f>98&&f<112?.8:0,wy:g>2&&g<6?3:g>5&&g<9?-2:g>8&&g<12?1:0,lx:0,chew:f>150?chew(f):0,tail:wag(f,148,166)}},bg:(d,f)=>scene(d,f,176,l=>{boxed(
+l,60,8,5,49,FUR);for(let j=0;j<44;j++)for(let i=0;i<5;i++){let q=(i+j+(f>>2))%12;q<3?rect(l,60+i,11+j,1,1,REDS2[1]):q>5&&q<9&&rect(l,60+i,11+j,1,1,BLUE2[0])}boxed(l,59,5,7,5,GOLD4),
+boxed(l,59,54,7,3,GOLD4)},62),fx:(d,f,P,o)=>{let k=go(f,10,24)*(1-go(f,84,100));if(k>.02&&sunk(d,k,44,l=>{boxed(l,-7,40,13,3,WOOD3),boxed(l,-5,43,2,14,WOOD3),boxed(l,2,43,2,14,WOOD3),
+cria(l,-1,39,f,{kind:2,up:1,wag:1});let c=f>28&&f<64;ITEMS.scissors(l,12+(c?Math.round(2*Math.sin(f)):0),24+(c?Math.round(2*Math.sin(f/5)):4),c&&f%4<2?1:0)}),f>32&&f<74)for(let i=0;i<
+12;i++){let q=f-32-i*2.4;if(q>0&&q<20){let x=24+(hash2(i)-.5)*14+Math.sin(q/3)*2;as(o,()=>tuft(d,x,26+q*1.5))}}f>30&&f<60&&f%8<3&&hits(d,f-f%8+f%8,f-f%8,20,26),f>129&&f<134&&star(d,
+26,16,3,WHITE2)}}),SUITS.trimmed={nomop:1,bare:1,hat:(d,P,S,side,X2)=>form(d,l=>puffs(l,side?[[X2(24),21,2.4],[X2(28),20.6,2.8]]:[[23,21,2.4],[27,20,2.8],[30.6,21,2.2]]),S.C[0],{k:1.2})};
+let CLIFF=l=>{let C2=["#7d3f26","#b9683a","#dd9258","#f3b983"];part3(l,m=>poly(m,[[33,37],[80,37],[80,57.9],[46,57.9],[44,54],[40,53],[42,48],[39,46],[40,42],[35,41]]),[C2[0],C2[1],
+C2[2]],{tidy:!1});for(let[x,y,w]of[[37,40,42],[41,44,38],[42,50,37]])rect(l,x,y,w,1,C2[2]),rect(l,x+1,y+1,w-1,1,C2[0]);for(let[x,y,h]of[[52,46,3],[68,42,4],[60,53,4]])rect(l,x,y,1,
+h,C2[0]),rect(l,x-1,y+h-1,1,2,C2[0]);for(let[x,y]of[[44,46],[56,42],[64,48],[50,55],[73,54]])rect(l,x,y,3,1,C2[3]);part3(l,m=>rect(m,32,35,48,3),["#2c7a4b","#46b06a","#8fe0a0"],{tidy:!1});
+for(let x=33;x<80;x+=3)rect(l,x,38,1,1+(x%4>1?1:0),"#46b06a");for(let x of[37,52,71])rect(l,x,33,1,2,"#46b06a"),rect(l,x+2,34,1,1,"#8fe0a0")};E("coyote","Nobody told him",168,{post:CUT,
+pose:f=>{let up=go(f,2,18)*(1-go(f,150,164)),w=f>20&&f<66,fall=f>118,y=20*up;return{...w?step3(f,.8,16,3):{},dx:19*go(f,0,14)-39*ramp(f,20,66)+20*go(f,146,166),dy:fall?-20+20*ramp(
+f,118,127)**2-(f>127&&f<133?3*arc((f-127)/6):0):-y,...f>82&&f<132?{lift:f<85?1:2,eye:f>94?"wide":"calm",ly:f>92&&f<102?1:0,wy:f%6<3?-1:0}:{},hy:f>90&&f<102?4:f>126&&f<134?6:0,face:f>
+103&&f<118?0:1,beak:f>118&&f<130?1:0,e1:f>94&&f<130?.4:0,e2:f>94&&f<130?-.4:0,...fall&&f<128?{l1x:-4,l2x:-2,l3x:3,l4x:4}:{},by:f>126&&f<132?3:0,chew:f>64&&f<82?chew(f):0,...f>146&&
+f<166?step3(-f,.8,16,3):{},noshadow:f>40&&f<124?1:0}},bg:(d,f)=>rises(d,go(f,2,18)*(1-go(f,134,148)),58,l=>{CLIFF(l)}),fx:(d,f,P)=>{if(dust(d,f-127,38+P.dx,16),f>104&&f<118&&says22(
+d,f,103,119,26,-4,"OH",-1),f>78&&f<100)for(let i=0;i<4;i++){let x=70-(f*3+i*19)%80;rect(d,x,-2+i*9,6,1,"#cfe3ff")}}}),E("luck","A nice quiet walk",184,{pose:f=>{let w=f>14&&f<118,p=f>
+74&&f<88;return{...w&&!p?step3(f,.5,16,3):{},dx:f<14?18*go(f,0,13):f<118?18-30*(ramp(f,14,74)*.55+ramp(f,88,118)*.45):-12*(1-go(f,160,180)),hy:p?6*bump3(f,74,78,82,88):w&&f%8<3?1:0,
+chew:chew(f),e2:f>48&&f<54||f>106&&f<112?.5:0,face:f>126&&f<156?0:1,tail:wag(f,130,156),...f>160&&f<180?step3(-f,.5,10,2):{}}},fx:(d,f)=>{let pf=(a2,x,land,fn2,r2)=>{let k=f-a2;if(k<
+0||k>60)return;let t=Math.min(1,k/9),l=layer();fn2(l,x,lerp2(-24,land,t*t),k>=9),lower(d,l,k>44?24*go(k,44,60):0),k>8&&(hits(d,k,9,x,land-4),dust(d,k-9,x,r2))};pf(36,68,55,(l,x,y,b)=>{
+part3(l,m=>{rect(m,x-10,y-20,21,b?12:20),b&&(poly(m,[[x-12,y],[x-8,y-9],[x+2,y-7],[x+3,y]]),poly(m,[[x+4,y],[x+6,y-8],[x+13,y-3],[x+12,y]]))},["#17131f","#2b2637","#5b5470"],{tidy:!1}),
+rect(l,x-9,y-(b?13:9),19,3,WHITE2);for(let i=0;i<6;i++)rect(l,x-8+i*3,y-(b?13:9),1,2,INK13)},12),pf(74,-8,55,(l,x,y,b)=>{b?(part3(l,m=>{poly(m,[[x-8,y],[x-5,y-5],[x-1,y]]),poly(m,[
+[x+1,y],[x+4,y-6],[x+7,y]])},["#7a3a22","#b8623a","#e08b5c"],{tidy:!1}),flat(l,GREEN,m=>{line3(m,x,y-2,x-3,y-9),line3(m,x,y-2,x+3,y-10)})):ITEMS.plant(l,x,y)},8),pf(100,64,55,(l,x,y)=>{
 part3(l,m=>{rect(m,x-9,y-3,19,4),poly(m,[[x-5,y-3],[x+6,y-3],[x+4,y-8],[x-3,y-8]]),rect(m,x-12,y-12,24,4)},NAVY,{tidy:!1})},12),says22(d,f,126,158,26,2,"SO QUIET",-1)}}),E("cowbell",
 "More of it",176,{item:"cowbell",at:[9,55],pose:f=>{let m=f>86,on2=f>22&&f<152,n=m?8:16,k=f%n;return f<16||f>156?pose(DOWN4(10,48),f<16?bump3(f,-1,6,8,16):go(f,158,166)):{hx:on2?k<
 n/2?-2:2:0,ha:on2?(k<n/2?-9:9)*(m?1.3:1):0,wx:on2?k<n/2?2:-2:0,by:on2&&k<3?1:0,l1y:m&&k<4?-2:0,tail:on2?k<n/2?1:-1:0,dy:m&&on2&&k>4?-1:0}},bg:(d,f)=>sunk(d,go(f,4,18)*(1-go(f,160,174)),
@@ -16739,43 +16798,59 @@ d,x,y,"#ffe9a033");sunk(d,go(f,6,18)*(1-go(f,162,176)),34,l=>{boxed(l,3,29,2,26,
 l[i]||null)}let w=coat(o);for(let y2=34;y2<50;y2++){let z=(y2+20)*104+Math.round(edge4)+16;d[z]&&d[z]!==INK13&&(d[z]=w[1])}}let c=go(f,6,22)*(1-go(f,166,184)),x=f<34?72:lerp2(72,76,
 u);if(c<.02)return;let r2=2+5*u,C2=coat(o),y=40;if(f>22&&f<166){let a2=[edge4-(u<.02?4:0),y],b=[68,48];for(let i=0;i<=20;i++){let t=i/20;raw(d,lerp2(a2[0],b[0],t),lerp2(a2[1],b[1],
 t)+4*arc(t)*(f%8<4?1:.6),C2[2])}}if(sunk(d,c,26,l=>cria(l,x+4,55,f,{kind:3,walk:f>34&&f<92,wag:f>94})),u>.05&&part3(d,l=>ell(l,64,55-r2,r2,r2),[C2[1],C2[2],C2[3]],{tidy:!1}),u>.3)for(let i=-1;i<
-2;i++)line3(d,64-r2*.6,55-r2+i*2+1,64+r2*.5,55-r2+i*2-1,C2[1])}}),E("noon","High noon",184,{pose:f=>{let w=f>20&&f<84,p=bump3(f,84,98,102,104),s=bump3(f,102,104,108,116);return{...breathe(
-f),dx:Math.round(8*go(f,0,14)*(1-go(f,164,182))),puff:1.7*p,ha:12*p-7*s,hx:2*p-4*s,beak:.6*s,chew:w&&f<70?chew(f):0,l1x:-2*bump3(f,30,34,90,120),l3x:2*bump3(f,30,34,90,120),e2:f>50&&
-f<56?.4:0,hy:f>146&&f<160?5*bump3(f,146,151,154,160):0,tail:wag(f,128,146)}},bg:(d,f)=>scene(d,f,184,l=>{part3(l,m=>ell(m,58,-6,7,7),["#e08a2a","#ffc94d","#ffe9a0"],{tidy:!1}),part3(
-l,m=>blob(m,[[48,57],[55,40],[66,38],[76,42],[84,57]]),["#a8512c","#d8794a","#efa678"],{tidy:!1}),part3(l,m=>{ell(m,-8,38,3.4,19),rect(m,-14,34,3,10),rect(m,-13,42,5,3),rect(m,-1,30,
-3,9),rect(m,-6,36,6,3)},["#2c7a4b","#46b06a","#8fe0a0"],{tidy:!1});for(let[x,y]of[[-9,26],[-7,32],[-9,40],[-7,47]])rect(l,x,y,1,2,"#e8ffd9")},20),fx:(d,f)=>{let hx=f-118,STET=[["..\
-.dd.dd...","..dffdffd..","..dfffffd..","..rrrrrrr..","fffffffffff",".ddddddddd."],5,HP,0],k=go(f,2,14)*(1-go(f,170,180));if(hx<0){let l=layer();hatArt(l,STET,-8,21,0),lower(d,l,44*
-(1-k))}else if(hx<60){let t=Math.min(1,hx/16),l=layer();t<1?inFrame(-8-0*t,lerp2(18,52,t*t)-18*arc(t),-TAU4*t,0,0,()=>hatArt(l,STET,0,3,0)):hatArt(l,STET,-8,56,0),lower(d,l,10*go(f,
-168,178))}if(f>26&&f<82){let x=92-(f-26)*2,y=51-6*Math.abs(Math.sin(f/5));climb(d,x,5,(l,a2)=>{ell(l,a2,y,4.4,4.4,"#a87a45");for(let i=0;i<6;i++){let b=i*1.05-f/4;line3(l,a2,y,a2+4*
-Math.cos(b),y+4*Math.sin(b),i%2?"#6d4a28":"#d9ab72")}})}let q=f-103;q>=0&&q<15&&spitball(d,lerp2(20,-8,q/15),lerp2(34,18,q/15)-5*arc(q/15)),hits(d,f,118,-8,18)}}),E("circle","Every\
-thing the light touches",184,{pose:f=>{let u=go(f,10,28)*(1-go(f,158,174)),n=bump3(f,32,42,46,60),h=bump3(f,60,74,118,132);return{dy:-18*u,dx:4*u,hy:14*n-5*h,hx:-6*n,ha:-6*n+20*h,lean:4*
-h-4*n,l1y:-3*h,l1x:-2*h,e1:0,wy:h>.7&&f%8<4?-1:0,tail:wag(f,80,110),noshadow:1}},bg:(d,f)=>{let s=go(f,24,70)*(1-go(f,140,160));s>.05&&rises(d,s,8,l=>{part3(l,m=>ell(m,12,26,17,17),
-["#ef7a2a","#ffb545","#ffe08a"],{tidy:!1})}),scene(d,f,184,l=>part3(l,m=>blob(m,[[12,40],[30,38],[56,38],[66,44],[72,58],[18,58],[20,48]]),STONE2,{tidy:!1}),40)},fx:(d,f,P)=>{let[x,
-y]=tip2(P),on2=f>44&&f<134,up=go(f,10,28)*(1-go(f,158,174));if(f>8&&f<174)if(on2)cria(d,Math.round(x)-2,Math.round(y)+13,0,{kind:1,up:1,open:f>84&&f<96});else{let l=layer();cria(l,
-f<44?lerp2(-24,11,go(f,8,26)):lerp2(13,-24,go(f,156,174)),55-18*up+1,f,{kind:1,wag:1}),d.forEach((c,i)=>{l[i]&&(d[i]=l[i])})}for(let[a2,k,b]of[[-9,0,0],[80,3,5]]){let t=go(f,40+b,56+
-b)*(1-go(f,150+b,164+b));t>.02&&sunk(d,t,26,l=>cria(l,a2,55,f,{kind:k,up:f>80&&f<116?-2:2}))}}});let MEN={king:[".#.","###",".#.","###",".#.","###","###"],pawn:[".#.","###",".#.","\
-###"],rook:["#.#","###",".#.",".#.","###"]},man=(l,x,y,k,c)=>flat(l,c,m=>art(m,x-1,y-MEN[k].length+1,MEN[k],{"#":1}));E("chess","Without looking",184,{pose:f=>{let m=bump3(f,28,38,
-46,56),n=bump3(f,96,106,114,124);return{...breathe(f),...f>27&&f<57?glide(f,[28,{}],[38,reach3(10,38,-6)],[46,reach3(5,38,-6)],[56,{}]):f>95&&f<125?glide(f,[96,{}],[106,reach3(5,38,
--6)],[114,reach3(-1,38,-6)],[124,{}]):{},lean:-3*Math.max(m,n),chew:f>56&&f<92?chew(f):0,face:f>128&&f<156?0:1,tail:wag(f,130,154),e2:f>72&&f<78?.3:0}},bg:(d,f)=>{scene(d,f,184,l=>{
-boxed(l,-13,43,27,3,WOOD3),boxed(l,-2,46,4,9,WOOD3),boxed(l,-7,54,14,3,WOOD3);for(let i=0;i<13;i++)rect(l,-12+i*2,42,2,1,i%2?WHITE2:INK13);let a2=f<90?lerp2(7,2,go(f,38,46)):lerp2(
-2,-4,go(f,106,114)),fall=go(f,118,128);man(l,12,41,"king",CREAM),man(l,a2,41,"pawn",CREAM),fall<.05?man(l,-10,41,"king",NAVY):inFrame(-10,41,-1.5*fall,0,0,()=>man(l,0,0,"king",NAVY))},
-0)},fx:(d,f)=>{says22(d,f,126,156,38,2,"MATE",-1),f>62&&f<82&&f%10<5&&word3(d,-9,26,"?","#fff3d6")}}),E("optician","The first line, please",184,{pose:f=>({...breathe(f),hx:-4*bump3(
-f,40,48,54,62)-6*bump3(f,84,92,100,108),hy:bump3(f,84,92,100,108),beak:[[26,34],[66,74],[112,120]].some(([a2,b])=>f>a2&&f<b)?.5:0,face:f>138&&f<160?0:1,wy:f>98&&f<102?-1:0,e1:f>140&&
-f<160?-.2:0,tail:wag(f,138,162),chew:0}),bg:(d,f)=>scene(d,f,184,l=>{boxed(l,-14,-6,22,46,CREAM),boxed(l,-4,40,2,17,GREY),rect(l,-8,55,10,2,GREY[1]);let c=INK13;rect(l,-7,-2,9,2,c),
-rect(l,-7,2,7,2,c),rect(l,-7,6,9,2,c),rect(l,-7,-2,2,10,c),word3(l,-10,13,"LAMA",c),rect(l,-10,22,14,1,"#8f8bb8"),rect(l,-10,22,1,3,"#8f8bb8");for(let i=0;i<5;i++)rect(l,-10+i*3,23,
-2,3,"#5b55a0"),rect(l,-9+i*3,29,1,2,"#5b55a0");rect(l,-10,22,14,1,CREAM[1]);let p=f<62?9:f<106?18:27;rect(l,-13,p+(p===9||p===18?1:-1),19,1,REDS2[1])},-4),fx:(d,f)=>{says22(d,f,24,
-46,22,2,"A HOUSE",-1),says22(d,f,64,82,22,2,"A DOG",-1),says22(d,f,110,134,22,2,"A LAMP",-1),says22(d,f,138,164,36,2,"ALL OF IT",-1)}});let CRYSTAL=(d,x,y,a2=0,r2=5)=>{for(let i=0;i<
-6;i++){let b=a2+i*TAU4/6,c=Math.cos(b),s=Math.sin(b);line3(d,x,y,x+r2*c,y+r2*s,"#e8f6ff");for(let m of[-.6,.6])line3(d,x+r2*.6*c,y+r2*.6*s,x+r2*.6*c+r2*.4*Math.cos(b+m),y+r2*.6*s+r2*
-.4*Math.sin(b+m),"#a9dcf8")}put2(d,x,y,WHITE2)};add("flake","In winter","One landed on him",{len:144,once:1,keep:1,pose:f=>{let n=f>46&&f<100;return{...breathe(f),hy:n?-1:0,wy:f>45&&
-f<49?1:0,face:f>54&&f<118?0:1,beak:f>60&&f<76||f>104&&f<114?.5:0,e1:f>46&&f<60?.3:0,e2:f>46&&f<60?-.3:0,puff:f>92&&f<99?1.3:0,tail:wag(f,60,90)}},fx:(d,f,P)=>{if(f<46){let t=f/46;CRYSTAL(
-d,lerp2(12,26,t)+7*Math.sin(t*8)*(1-t),lerp2(-18,14,t),f/14)}else if(f<100)CRYSTAL(d,P.face<.5?27:26,14+P.hy,0);else if(f<134){let k=f-100;CRYSTAL(d,27-k*.9,14-k*.5+k*k*.06,k/8,Math.
-max(2,5-k*.1))}f>126&&f<142&&says22(d,f,116,142,38,2,"BYE",-1),says22(d,f,58,82,38,0,"WHO IS IT",-1)}});let PLANKS=(d,P)=>{for(let[x,y,c]of[[33+P.l2x,P.l2y,0],[27+P.l1x,P.l1y,1]])flat(
-d,c?REDS2:[REDS2[0],REDS2[0],REDS2[1]],l=>{rect(l,x-12,56+y+P.dy,34,1),rect(l,x-14,55+y+P.dy,3,1)})};add("slalom","In winter","Every single gate",{len:176,once:1,keep:1,pose:f=>{let r2=f>
-18&&f<136,h=[44,68,92,116].reduce((n,a2)=>n+bump3(f,a2,a2+2,a2+4,a2+12),0);return{by:r2?3:0,lean:r2?-3:0,hx:r2?-2+2*h:0,hy:r2?2-2*h:0,wx:r2?2:0,wy:r2&&f%6<3?-1:0,dy:(r2&&f%12<2?-1:
-0)-1*go(f,8,16)*(1-go(f,150,160)),lift:h>.3?1:0,eye:"shut",e1:r2?-.4:0,e2:r2?.5:0,tail:r2?f%8<4?-1:-2:wag(f,144,164),beak:h>.5?.5:0,face:f>142&&f<164?0:1}},bg:(d,f,P)=>{let s=go(f,
-6,18)*(1-go(f,150,164));if(s>.05){let l=layer();PLANKS(l,{l1x:0,l1y:0,l2x:0,l2y:0,dy:0}),lower(d,l,6*(1-s))}if(f>18&&f<136)for(let i=0;i<6;i++){let x=(i*16+f*3)%92-14;rect(d,x,56+i%
-2-1,7,1,"#e8f2ff")}},fx:(d,f)=>{for(let[i,a2]of[44,68,92,116].entries()){let k=f-a2;if(k<-14||k>22)continue;let x=14+Math.max(k,-14)*2.6,t=k>0?Math.min(1.5,k*.22):0,C2=i%2?BLUE2:REDS2;
-climb(d,x,3+25*Math.min(1,t),(l,u)=>inFrame(u,55,t,0,0,()=>{line3(l,0,0,0,-26,C2[1],1),part3(l,m=>rect(m,0,-26,8,6),C2,{tidy:!1})})),k>=0&&k<6&&hits(d,f,a2,14,34)}if(f>18&&f<136)for(let o of[
+2;i++)line3(d,64-r2*.6,55-r2+i*2+1,64+r2*.5,55-r2+i*2-1,C2[1])}});let DESERT=d=>view3(d,"desert",-14,-18,100,75,l=>{rect(l,-14,-18,100,75,"#f2a65e"),rect(l,-14,-6,100,60,"#f7bd74"),
+rect(l,-14,8,100,50,"#fbd594"),rect(l,-14,20,100,30,"#fde6b4"),ell(l,62,-6,9.5,9.5,"#fbd594"),ell(l,62,-6,7,7,"#fff0c4"),ell(l,62,-6,5,5,"#fffaf0");let mesa=(x,w,y,b,C2)=>{poly(l,[
+[x-w-6,b],[x-w,y+8],[x-w+1,y],[x+w,y],[x+w+1,y+8],[x+w+7,b]],C2[0]),poly(l,[[x+w*.3,y],[x+w,y],[x+w+1,y+8],[x+w+7,b],[x+w*.5,b]],C2[1]),rect(l,x-w+1,y,w*2-1,1,C2[2]);for(let i=-w+3;i<
+w;i+=4)rect(l,x+i,y+3,1,5+(i&3),C2[1])};mesa(28,5,14,36,["#e8a06a","#d98a5a","#f6bc86"]),mesa(50,12,18,36,["#e2935c","#cf7a4c","#f2b07a"]),mesa(76,9,6,38,["#c9683e","#a94e30","#e88\
+f5c"]),mesa(-4,7,12,38,["#c9683e","#a94e30","#e88f5c"]),rect(l,-14,36,100,21,"#e0a264"),rect(l,-14,36,100,1,"#c98a50"),poly(l,[[-14,57],[20,37],[56,37],[86,50],[86,57]],"#eebb7c"),
+((x,w,y,C2,t)=>{rect(l,x,y,w,42-y,C2[1]);for(let j=y+2;j<42;j+=3)rect(l,x,j,w,1,C2[0]);rect(l,x-1,y,w+2,2,C2[2]),rect(l,x,y-1,w,1,C2[0]),t&&(rect(l,x+2,y+4,w-4,7,"#f7e6bd"),word3(l,
+x+3,y+5,t,"#7a3a22")),rect(l,x-2,y+13,w+4,2,C2[0]),rect(l,x-2,y+12,w+4,1,C2[2]),rect(l,x-1,y+15,1,42-y-15,C2[0]),rect(l,x+w,y+15,1,42-y-15,C2[0])})(63,22,19,["#6b4230","#9a6244","#\
+c48a5e"],"BANK"),rect(l,71,35,6,7,"#3c2620"),rect(l,65,36,4,3,"#f7dc8e"),rect(l,79,36,4,3,"#f7dc8e");for(let[x,y]of[[-10,45],[4,50],[22,42],[40,53],[58,46],[74,52],[30,48],[82,47]])
+rect(l,x,y,3,1,"#c98a50"),rect(l,x+1,y-1,1,1,"#c98a50")}),SAGUARO=l=>{part3(l,m=>{ell(m,-8,38,3.4,19),rect(m,-14,32,3,11),rect(m,-13,41,5,3),rect(m,-2,28,3,11),rect(m,-6,36,6,3)},[
+"#23684a","#3f9e62","#86d48c"],{tidy:!1});for(let[x,y,h]of[[-8,23,32],[-10,28,24],[-6,28,24],[-13,34,6],[-1,30,6]])for(let j=0;j<h;j++)j%5<3&&rect(l,x,y+j,1,1,"#2c7a4f");for(let[x,
+y]of[[-9,26],[-7,32],[-9,40],[-7,47],[-14,36],[0,32]])rect(l,x,y,1,1,"#f1ffe0")};E("noon","High noon",184,{pose:f=>{let w=f>20&&f<84,p=bump3(f,84,98,102,104),s=bump3(f,102,104,108,
+116);return{...breathe(f),dx:Math.round(8*go(f,0,14)*(1-go(f,164,182))),puff:1.7*p,ha:12*p-7*s,hx:2*p-4*s,beak:.6*s,chew:w&&f<70?chew(f):0,l1x:-2*bump3(f,30,34,90,120),l3x:2*bump3(
+f,30,34,90,120),e2:f>50&&f<56?.4:0,hy:f>146&&f<160?5*bump3(f,146,151,154,160):0,tail:wag(f,128,146)}},bg:(d,f)=>scene(d,f,184,DESERT,36),fx:(d,f)=>{scene(d,f,184,SAGUARO,36);let hx=f-
+118,STET=[["...dd.dd...","..dffdffd..","..dfffffd..","..rrrrrrr..","fffffffffff",".ddddddddd."],5,HP,0],k=go(f,2,14)*(1-go(f,170,180));if(hx<0){let l=layer();hatArt(l,STET,-8,21,0),
+lower(d,l,44*(1-k))}else if(hx<60){let t=Math.min(1,hx/16),l=layer();t<1?inFrame(-8-0*t,lerp2(18,52,t*t)-18*arc(t),-TAU4*t,0,0,()=>hatArt(l,STET,0,3,0)):hatArt(l,STET,-8,56,0),lower(
+d,l,10*go(f,168,178))}if(f>26&&f<82){let x=92-(f-26)*2,y=51-6*Math.abs(Math.sin(f/5)),T3=layer();[[T3,x]].forEach(([l,a2])=>{ell(l,a2,y,4.4,4.4,"#a87a45");for(let i=0;i<6;i++){let b=i*
+1.05-f/4;line3(l,a2,y,a2+4*Math.cos(b),y+4*Math.sin(b),i%2?"#6d4a28":"#d9ab72")}}),window2(d,T3,-14,-18,100,75)}let q=f-103;q>=0&&q<15&&spitball(d,lerp2(20,-8,q/15),lerp2(34,18,q/15)-
+5*arc(q/15)),hits(d,f,118,-8,18)}});let EVENING=d=>view3(d,"evening",-14,-18,100,75,l=>{for(let[y,h,c]of[[-18,12,"#c4486a"],[-6,11,"#dd6358"],[5,11,"#ee8450"],[16,10,"#f8a853"],[26,
+12,"#fdca6a"]])rect(l,-14,y,100,h,c);ell(l,10,20,21,21,"#f8a853"),ell(l,10,20,18,18,"#ffd36e"),ell(l,10,20,15,15,"#fff0b0");for(let[x,y,w]of[[44,-10,26],[58,-7,20],[-14,-4,14],[60,
+8,22],[-12,14,12]])rect(l,x,y,w,2,y<0?"#e88a80":"#ffc27a"),rect(l,x+3,y-1,w-8,1,y<0?"#f0a596":"#ffd99a");poly(l,[[-14,35],[8,34],[30,36],[58,33],[86,36],[86,57],[-14,57]],"#a4513f"),
+poly(l,[[-14,40],[20,38],[50,41],[86,39],[86,57],[-14,57]],"#7d3b3c"),rect(l,-14,50,100,7,"#5f2c36");for(let[x,y,k]of[[-6,38,1],[77,38,1.3],[58,35,.6]]){let c=k<1?"#8a4140":"#4a233\
+3";rect(l,x,y-9*k,Math.ceil(k),9*k+1,c),line3(l,x,y-6*k,x+4*k,y-10*k,c),line3(l,x,y-5*k,x-4*k,y-10*k,c),ell(l,x-1,y-11*k,8*k,1.8*k,c),ell(l,x+2,y-13*k,5*k,1.4*k,c)}for(let x=-13;x<
+86;x+=4)rect(l,x,49-(x&1),1,2,"#5f2c36"),rect(l,x+1,53,1,2,"#7d3b3c")}),ROCK=l=>{part3(l,m=>poly(m,[[8,40],[14,38],[60,38],[68,43],[70,50],[76,57.9],[22,57.9],[24,51],[18,45]]),["#\
+5a4a5e","#8a7686","#b9a2a6"],{tidy:!1}),poly(l,[[8,39],[14,38],[60,38],[64,41],[14,41]],"#dcc3b8");for(let[x,y,u,v]of[[24,42,30,49],[30,49,28,57],[46,43,50,52],[50,52,58,56],[60,42,
+64,50]])line3(l,x,y,u,v,"#5a4a5e"),line3(l,x+1,y,u+1,v,"#b9a2a6");for(let[x,y]of[[36,46],[40,53],[55,46],[66,54],[20,43]])rect(l,x,y,3,1,"#b9a2a6")};E("circle","Everything the ligh\
+t touches",184,{pose:f=>{let u=go(f,10,28)*(1-go(f,158,174)),n=bump3(f,32,42,46,60)+bump3(f,118,131,135,147),h=bump3(f,60,74,108,121);return{dy:-18*u,dx:4*u,hy:9*n-5*h,hx:-6*n,ha:-6*
+n+20*h,lean:4*h-4*n,l1y:-3*h,l1x:-2*h,e1:0,wy:h>.7&&f%8<4?-1:0,tail:wag(f,80,110),noshadow:1}},bg:(d,f)=>{scene(d,f,184,EVENING,36),scene(d,f,184,ROCK,40)},fx:(d,f,P)=>{let[x,y]=tip2(
+P),on2=f>44&&f<134,up=go(f,10,28)*(1-go(f,158,174));if(f>8&&f<174)if(on2)cria(d,Math.round(x)-2,Math.round(y)+13,0,{kind:1,up:1,open:f>84&&f<96});else{let l=layer(),v=layer();criaAt(
+v,f<44?lerp2(-24,11,go(f,8,26)):lerp2(13,-24,go(f,156,174)),55-18*up+1,f,{kind:1,wag:1}),window2(l,v,-14,-18,100,75),d.forEach((c,i)=>{l[i]&&(d[i]=l[i])})}for(let[a2,k,b,m]of[[-7,0,
+0,1],[78,3,5,-1]]){let t=ramp(f,34+b,56+b)*(1-ramp(f,146+b,166+b)),l=layer();t>0&&(mirrored2(l,a2-m*22*(1-t),m>0,n=>criaAt(n,a2-m*22*(1-t),55,f,{kind:k,walk:t<1,up:f>80&&f<116?-2:2})),
+window2(d,l,-14,-18,100,75))}}});let MEN={king:[".#.","###",".#.","###",".#.","###","###"],pawn:[".#.","###",".#.","###"],rook:["#.#","###",".#.",".#.","###"]},man=(l,x,y,k,c)=>flat(
+l,c,m=>art(m,x-1,y-MEN[k].length+1,MEN[k],{"#":1}));E("chess","Without looking",184,{pose:f=>{let m=bump3(f,28,38,46,56),n=bump3(f,96,106,114,124);return{...breathe(f),...f>27&&f<57?
+glide(f,[28,{}],[38,reach3(10,38,-6)],[46,reach3(5,38,-6)],[56,{}]):f>95&&f<125?glide(f,[96,{}],[106,reach3(5,38,-6)],[114,reach3(-1,38,-6)],[124,{}]):{},lean:-3*Math.max(m,n),chew:f>
+56&&f<92?chew(f):0,face:f>128&&f<156?0:1,tail:wag(f,130,154),e2:f>72&&f<78?.3:0}},bg:(d,f)=>{scene(d,f,184,l=>{boxed(l,-13,43,27,3,WOOD3),boxed(l,-2,46,4,9,WOOD3),boxed(l,-7,54,14,
+3,WOOD3);for(let i=0;i<13;i++)rect(l,-12+i*2,42,2,1,i%2?WHITE2:INK13);let a2=f<90?lerp2(7,2,go(f,38,46)):lerp2(2,-4,go(f,106,114)),fall=go(f,118,128);man(l,12,41,"king",CREAM),man(
+l,a2,41,"pawn",CREAM),fall<.05?man(l,-10,41,"king",NAVY):inFrame(-10,41,-1.5*fall,0,0,()=>man(l,0,0,"king",NAVY))},0)},fx:(d,f)=>{says22(d,f,126,156,38,2,"MATE",-1),f>62&&f<82&&f%10<
+5&&word3(d,-9,26,"?","#fff3d6")}}),E("optician","The first line, please",184,{pose:f=>({...breathe(f),hx:-4*bump3(f,40,48,54,62)-6*bump3(f,84,92,100,108),hy:bump3(f,84,92,100,108),
+beak:[[26,34],[66,74],[112,120]].some(([a2,b])=>f>a2&&f<b)?.5:0,face:f>138&&f<160?0:1,wy:f>98&&f<102?-1:0,e1:f>140&&f<160?-.2:0,tail:wag(f,138,162),chew:0}),bg:(d,f)=>scene(d,f,184,
+l=>{boxed(l,-4,40,2,17,GREY),boxed(l,-14,-6,24,46,CREAM),boxed(l,-15,-7,26,2,NAVY),boxed(l,-15,39,26,2,NAVY),rect(l,-8,55,10,2,GREY[1]);let c=INK13;rect(l,-7,-2,9,2,c),rect(l,-7,2,
+7,2,c),rect(l,-7,6,9,2,c),rect(l,-7,-2,2,10,c),word3(l,-11,13,"LAMA",c),rect(l,-10,22,14,1,"#8f8bb8"),rect(l,-10,22,1,3,"#8f8bb8");for(let i=0;i<5;i++)rect(l,-10+i*3,23,2,3,"#5b55a\
+0"),rect(l,-9+i*3,29,1,2,"#5b55a0");rect(l,-10,22,14,1,CREAM[1]);let p=f<62?9:f<106?18:27;rect(l,-13,p+(p===9||p===18?1:-1),19,1,REDS2[1])},-4),fx:(d,f)=>{says22(d,f,24,46,22,2,"A \
+HOUSE",-1),says22(d,f,64,82,22,2,"A DOG",-1),says22(d,f,110,134,22,2,"A LAMP",-1),says22(d,f,138,164,36,2,"ALL OF IT",-1)}});let CRYSTAL=(d,x,y,a2=0,r2=5)=>{for(let i=0;i<6;i++){let b=a2+
+i*TAU4/6,c=Math.cos(b),s=Math.sin(b);line3(d,x,y,x+r2*c,y+r2*s,"#e8f6ff");for(let m of[-.6,.6])line3(d,x+r2*.6*c,y+r2*.6*s,x+r2*.6*c+r2*.4*Math.cos(b+m),y+r2*.6*s+r2*.4*Math.sin(b+
+m),"#a9dcf8")}put2(d,x,y,WHITE2)};add("flake","In winter","One landed on him",{len:144,once:1,keep:1,pose:f=>{let n=f>46&&f<100;return{...breathe(f),hy:n?-1:0,wy:f>45&&f<49?1:0,face:f>
+54&&f<118?0:1,beak:f>60&&f<76||f>104&&f<114?.5:0,e1:f>46&&f<60?.3:0,e2:f>46&&f<60?-.3:0,puff:f>92&&f<99?1.3:0,tail:wag(f,60,90)}},fx:(d,f,P)=>{if(f<46){let t=f/46;CRYSTAL(d,lerp2(12,
+26,t)+7*Math.sin(t*8)*(1-t),lerp2(-18,14,t),f/14)}else if(f<100)CRYSTAL(d,P.face<.5?27:26,14+P.hy,0);else if(f<134){let k=f-100;CRYSTAL(d,27-k*.9,14-k*.5+k*k*.06,k/8,Math.max(2,5-k*
+.1))}f>126&&f<142&&says22(d,f,116,142,38,2,"BYE",-1),says22(d,f,58,82,38,0,"WHO IS IT",-1)}});let PLANKS=(d,P)=>{for(let[x,y,c]of[[33+P.l2x,P.l2y,0],[27+P.l1x,P.l1y,1]])flat(d,c?REDS2:
+[REDS2[0],REDS2[0],REDS2[1]],l=>{rect(l,x-12,56+y+P.dy,34,1),rect(l,x-14,55+y+P.dy,3,1)})};add("slalom","In winter","Every single gate",{len:176,once:1,keep:1,pose:f=>{let r2=f>18&&
+f<136,h=[44,68,92,116].reduce((n,a2)=>n+bump3(f,a2,a2+2,a2+4,a2+12),0);return{by:r2?3:0,lean:r2?-3:0,hx:r2?-2+2*h:0,hy:r2?2-2*h:0,wx:r2?2:0,wy:r2&&f%6<3?-1:0,dy:(r2&&f%12<2?-1:0)-1*
+go(f,8,16)*(1-go(f,150,160)),lift:h>.3?1:0,eye:"shut",e1:r2?-.4:0,e2:r2?.5:0,tail:r2?f%8<4?-1:-2:wag(f,144,164),beak:h>.5?.5:0,face:f>142&&f<164?0:1}},bg:(d,f,P)=>{let s=go(f,6,18)*
+(1-go(f,150,164));if(s>.05){let l=layer();PLANKS(l,{l1x:0,l1y:0,l2x:0,l2y:0,dy:0}),lower(d,l,6*(1-s))}if(f>18&&f<136)for(let i=0;i<6;i++){let x=(i*16+f*3)%92-14;rect(d,x,56+i%2-1,7,
+1,"#e8f2ff")}},fx:(d,f)=>{for(let[i,a2]of[44,68,92,116].entries()){let k=f-a2;if(k<-14||k>22)continue;let x=14+Math.max(k,-14)*2.6,t=k>0?Math.min(1.5,k*.22):0,C2=i%2?BLUE2:REDS2;climb(
+d,x,3+25*Math.min(1,t),(l,u)=>inFrame(u,55,t,0,0,()=>{line3(l,0,0,0,-26,C2[1],1),part3(l,m=>rect(m,0,-26,8,6),C2,{tidy:!1})})),k>=0&&k<6&&hits(d,f,a2,14,34)}if(f>18&&f<136)for(let o of[
 0,5]){let q=(f+o)%10;q<7&&rect(d,54+q*2,54-q,2,2,WHITE2)}says22(d,f,140,166,34,2,"NO GATES",-1)}}),add("pole","In winter","They told him not to",{len:184,once:1,keep:1,pose:f=>{let s=f>
 48&&f<132,p=s?Math.max(0,Math.sin((f-48)*TAU4/28)):0,z=f>131&&f<142;return{...breathe(f),hx:-3*bump3(f,26,40,46,52)+5*p+(z?5:0),dx:2*p+(z?3:0),lean:3*p,beak:f>24&&f<136?.6:0,e1:s?.4:
 0,e2:s?-.4:0,l1x:-4*p,l2x:-3*p,wy:z?2:p>.8&&f%4<2?1:0,tail:s&&f%8<4?1:-1,face:f>148&&f<170?0:1,by:z?1:0}},bg:(d,f)=>scene(d,f,184,l=>{boxed(l,-1,2,4,55,SILVER),boxed(l,-3,-2,8,5,GREY);
@@ -16785,24 +16860,28 @@ d,f-f%28+f%28,60,128,24,2,"MMMF",-1),says22(d,f,150,172,36,2,"WORTH IT",-1)}}),E
 DOWN4(10,49),f<18?bump3(f,-1,6,8,17):go(f,143,151));let h=[40,58,72,90,104].map((a2,i)=>(i%2?-1:1)*bump3(f,a2-4,a2,a2+3,a2+9)).reduce((a2,b)=>a2+b,0);return{ha:26*h,hx:-Math.abs(h)*
 2,hy:h,face:f>116&&f<134?0:1,wy:Math.abs(h)>.6?-1:0,tail:h>0?1:0,l1x:-2,l3x:2}},held:(d,f,P)=>{if(f<8||f>151)return;let[x,y]=tip2(P),k=go(f,22,28)*(1-go(f,134,140));inFrame(x,y+1,P.
 ha*DEG,0,0,()=>{flat(d,SILVER,l=>rect(l,-5,-1,9,2)),k>.1&&flat(d,["#2f9a63","#8dffb0",WHITE2],l=>rect(l,-5-Math.round(20*k),-1,Math.round(20*k),2))})},fx:(d,f)=>{if(f<8||f>151)return ITEMS.
-saber(d,9,55);let k=go(f,20,32)*(1-go(f,118,134));if(k<.05)return;let x=-4+6*Math.sin(f/9),y=lerp2(-26,6,k)+5*Math.sin(f/5);part3(d,l=>ell(l,x,y,4,4),SILVER,{tidy:!1});for(let[i,j]of[
-[-2,0],[1,-2],[1,2]])rect(d,Math.round(x)+i,Math.round(y)+j,1,1,INK13);[40,58,72,90,104].forEach((a2,i)=>{let q=f-a2;q>-6&&q<=0&&line3(d,lerp2(x,0,(q+6)/6),lerp2(y,30+i%2*8,(q+6)/6),
-lerp2(x,0,(q+6)/6)+2,lerp2(y,30+i%2*8,(q+6)/6)+3,"#ff5a5a"),q>0&&q<7&&line3(d,-q*3,30+i%2*8+(i%2?q:-q)*3,-q*3-3,30+i%2*8+(i%2?q:-q)*3+(i%2?3:-3),"#ff5a5a"),hits(d,f,a2,0,32+i%2*8)})}}),
-ITEMS.saber=(d,x,y)=>{flat(d,SILVER,l=>rect(l,x-5,y-2,11,3)),rect(d,x+1,y-2,1,1,REDS2[1]),rect(d,x-4,y-1,3,1,INK13)},E("steal-captcha","All of them, to be safe",160,{pose:f=>{let n=f>
-20&&f<110?Math.floor((f-20)/10):-1,c=n%3,r2=Math.floor(n/3),g=f%10;return n<0?{...breathe(f),face:f>124&&f<146?0:1,tail:wag(f,126,148)}:{...reach3(15-(g>3&&g<9?1:0),[28,32,38][r2],
-6-r2*6),beak:g>3?.5:0}},held:(d,f,P)=>{let n=f>20&&f<110?Math.floor((f-20)/10):-1,g=(f-20)%10,k=n<0?0:[0,0,0,.3,.6,.9,1,1,1,.5][g];if(!k)return;let[x,y]=tip2(P),u=-8+n%3*8+1,v=22+Math.
-floor(n/3)*8;flat(d,ROSE,l=>line3(l,x+1,y+1,lerp2(x+1,u,k),lerp2(y+1,v,k),1,2))},bg:(d,f)=>scene(d,f,160,l=>{boxed(l,-15,10,27,36,CREAM),boxed(l,-3,46,3,11,GREY),rect(l,-14,11,25,5,
-BLUE2[0]),word3(l,-13,11,"LAMP?",WHITE2);for(let i=0;i<9;i++){let x=-13+i%3*8,y=18+Math.floor(i/3)*8,on2=f>28+i*10;rect(l,x,y,7,7,i%2?"#a9dcf8":"#c0e8c8"),i%4===1?(rect(l,x+2,y+1,3,
-5,INK13),rect(l,x+3,y+1,1,1,REDS2[1]),rect(l,x+3,y+3,1,1,GOLD4[1]),rect(l,x+3,y+5,1,1,"#4dff6a")):i%4===2?rect(l,x+1,y+4,5,2,REDS2[1]):i%4===3?ell(l,x+3,y+3,2,2,GREEN[1]):rect(l,x+
-1,y+2,4,4,"#b98154"),on2&&(rect(l,x,y,7,1,BLUE2[1]),rect(l,x,y+6,7,1,BLUE2[1]),rect(l,x,y,1,7,BLUE2[1]),rect(l,x+6,y,1,7,BLUE2[1]),rect(l,x+5,y,2,2,BLUE2[1]))}f>118&&(rect(l,-14,17,
-25,28,"#dff7e4"),line3(l,-8,31,-4,36,GREEN[1],2),line3(l,-4,36,5,24,GREEN[1],2))},-2),fx:(d,f)=>says22(d,f,124,148,34,2,"I AM HUMAN",-1)}),E("steal-matrix","He dropped his carrot",
-152,{item:"carrot",at:[9,55],pose:f=>{let n=bump3(f,26,34,92,104);return{hx:-7*n+(n>.9?Math.sin(f)*.4:0),hy:13*n,ha:-8*n,lean:-4*n,chew:f>44&&f<92||f>112&&f<140?chew(f):0,tail:wag(
-f,50,90),beak:f>34&&f<42?.5:0,wy:f>60&&f<64?-1:0,face:f>108&&f<126?0:1}},fx:(d,f)=>{bitten(d,"carrot",9,55,f<42?1:1-ramp(f,42,92));for(let[i,y]of[16,26,21,30,12].entries()){let x=86-
-(f-34-i*7)*2.2;f<34+i*7||x<-14||climb(d,x,3,(l,a2)=>{rect(l,a2,y,4,2,GOLD4[1]),rect(l,a2-1,y,1,2,GOLD4[2]);for(let j=1;j<5;j++){let r2=1+j*.7;if(a2+3+j*4<86)for(let m of[-1,1])rect(
-l,a2+3+j*4,Math.round(y+m*r2),2,1,"#cfe3ff")}})}},back:"gone"}),E("steal-juggle","Up they go",160,{pose:f=>{let t=[18,34,50].reduce((n,a2)=>n+bump3(f,a2-4,a2-1,a2+1,a2+5),0),i=[18,
-34,50].findIndex(a2=>f>a2-13&&f<a2+5),a0=18+16*i,h=[92,102,112].reduce((n,a2)=>n+bump3(f,a2,a2+1,a2+3,a2+8),0);return{...i<0?{hy:4*h,ha:0}:glide(f,[a0-13,{}],[a0-7,DOWN4(7+i*3,48)],
-[a0-5,DOWN4(7+i*3,48)],[a0-1,{hy:-4,ha:10}],[a0+5,{}]),beak:t>.3?.6:0,wy:h>.4?2:0,chew:f>62&&f<90||f>124?chew(f):0,by:h>.5?1:0,face:f>118&&f<142?0:1,e2:f>70&&f<76?.4:0,tail:wag(f,60,
-88)}},bg:(d,f)=>sunk(d,go(f,0,10)*(1-go(f,146,158)),12,l=>ITEMS.bowl(l,4,55)),fx:(d,f,P)=>{[18,34,50].forEach((a2,i)=>{let q=f-a2,C2=[ITEMS.apple,ITEMS.yuzu,ITEMS.egg][i],back22=92+
+saber(d,9,55);let k=go(f,20,32)*(1-go(f,118,134));if(k<.05)return;let x=Math.round(-4+6*Math.sin(f/9)),y=Math.round(lerp2(-28,6,k)+5*Math.sin(f/5));part3(d,l=>ell(l,x,y,5.4,5.4),SILVER,
+{tidy:!1}),rect(d,x-5,y,11,1,SILVER[0]),rect(d,x-1,y-4,1,3,SILVER[0]),rect(d,x+2,y+2,1,3,SILVER[0]),rect(d,x+1,y-1,3,3,INK13),rect(d,x+2,y,1,1,"#ff5a5a"),[40,58,72,90,104].forEach(
+(a2,i)=>{let q=f-a2;q>-6&&q<=0&&line3(d,lerp2(x,0,(q+6)/6),lerp2(y,30+i%2*8,(q+6)/6),lerp2(x,0,(q+6)/6)+2,lerp2(y,30+i%2*8,(q+6)/6)+3,"#ff5a5a"),q>0&&q<7&&line3(d,-q*3,30+i%2*8+(i%
+2?q:-q)*3,-q*3-3,30+i%2*8+(i%2?q:-q)*3+(i%2?3:-3),"#ff5a5a"),hits(d,f,a2,0,32+i%2*8)})}}),ITEMS.saber=(d,x,y)=>{flat(d,SILVER,l=>rect(l,x-5,y-2,11,3)),rect(d,x+1,y-2,1,1,REDS2[1]),
+rect(d,x-4,y-1,3,1,INK13)};let CAPTCHA=[["...........","...kkkk....","..kyyyyk...","..kwyyyk...","...kkkk....","....kk.....","....kk.....","....kk.....","....kk.....","....kk.....",
+"...kkkk....","..........."],["...........","...........","...........","...kkkk....","..kwwkwk...",".kwwwkwwk..","krrrrrrrrk.","krrrrrrrrk.","kRkkRRkkRk.",".kssk.kssk.","..kk...kk\
+..","..........."],["...........","....kkk....","...kgggk...","..kgggggk..","..kggggGk..","..kgggGGk..","...kgGGk...","....kdk....","....kdk....","....kdk....","...kkkkk...",".....\
+......"],["...........","..k..k.....","..koook....","..koOOk....",".kwwook....","..kkook..k.","...kooookok","...kooooook","...kOoooOk.","...kOkkkOk.","...kwk.kwk.","..........."]].
+map(p=>p.map(r2=>r2.padEnd(11,".").slice(0,11)));E("steal-captcha","All of them, to be safe",160,{pose:f=>{let n=f>20&&f<108?Math.floor((f-20)/22):-1,r2=n>>1,g=(f-20)%22/2;return n<
+0?{...breathe(f),face:f>124&&f<146?0:1,tail:wag(f,126,148)}:{...reach3(15-(g>3&&g<9?1:0),[29,38][r2],6-r2*10),beak:g>3?.5:0}},held:(d,f,P)=>{let n=f>20&&f<108?Math.floor((f-20)/22):
+-1,g=(f-20)%22>>1,k=n<0?0:[0,0,0,.3,.6,.9,1,1,1,.5,0][g];if(!k)return;let[x,y]=tip2(P),u=-6+n%2*13,v=24+(n>>1)*14;flat(d,ROSE,l=>line3(l,x+1,y+1,lerp2(x+1,u,k),lerp2(y+1,v,k),1,2))},
+bg:(d,f)=>scene(d,f,160,l=>{boxed(l,-15,7,27,39,CREAM),boxed(l,-3,46,3,11,GREY),rect(l,-15,7,27,9,BLUE2[0]),word3(l,-12,9,"LAMP?",WHITE2),CAPTCHA.forEach((p,i)=>{let x=-13+i%2*12,y=18+
+(i>>1)*14;if(rect(l,x,y,11,12,i%3?"#a9dcf8":"#c0e8c8"),art(l,x,y,p,{k:INK13,y:GOLD4[1],r:REDS2[1],R:REDS2[0],w:WHITE2,g:GREEN[1],G:GREEN[0],d:"#8a5a34",o:RUST[1],O:RUST[0],s:STONE2[1]}),
+f>28+i*22){for(let[q,z,w,h]of[[0,0,11,1],[0,11,11,1],[0,0,1,12],[10,0,1,12],[7,0,4,4]])rect(l,x+q,y+z,w,h,BLUE2[1]);for(let[q,z]of[[7,1],[8,2],[9,1],[10,0]])rect(l,x+q,y+z,1,1,WHITE2)}}),
+f>118&&(rect(l,-14,17,25,28,"#dff7e4"),line3(l,-8,31,-4,36,GREEN[1],2),line3(l,-4,36,5,24,GREEN[1],2))},-2),fx:(d,f)=>says22(d,f,124,148,34,2,"I AM HUMAN",-1)}),E("steal-matrix","H\
+e dropped his carrot",152,{item:"carrot",at:[9,55],pose:f=>{let n=bump3(f,26,34,92,104);return{hx:-7*n+(n>.9?Math.sin(f)*.4:0),hy:13*n,ha:-8*n,lean:-4*n,chew:f>44&&f<92||f>112&&f<140?
+chew(f):0,tail:wag(f,50,90),beak:f>34&&f<42?.5:0,wy:f>60&&f<64?-1:0,face:f>108&&f<126?0:1}},fx:(d,f)=>{bitten(d,"carrot",9,55,f<42?1:1-ramp(f,42,92));for(let[i,y]of[16,26,21,30,12].
+entries()){let x=86-(f-34-i*7)*2.2;f<34+i*7||x<-14||climb(d,x,3,(l,a2)=>{rect(l,a2,y,4,2,GOLD4[1]),rect(l,a2-1,y,1,2,GOLD4[2]);for(let j=1;j<5;j++){let r2=1+j*.7;if(a2+3+j*4<86)for(let m of[
+-1,1])rect(l,a2+3+j*4,Math.round(y+m*r2),2,1,"#cfe3ff")}})}},back:"gone"}),E("steal-juggle","Up they go",160,{pose:f=>{let t=[18,34,50].reduce((n,a2)=>n+bump3(f,a2-4,a2-1,a2+1,a2+5),
+0),i=[18,34,50].findIndex(a2=>f>a2-13&&f<a2+5),a0=18+16*i,h=[92,102,112].reduce((n,a2)=>n+bump3(f,a2,a2+1,a2+3,a2+8),0);return{...i<0?{hy:4*h,ha:0}:glide(f,[a0-13,{}],[a0-7,DOWN4(7+
+i*3,48)],[a0-5,DOWN4(7+i*3,48)],[a0-1,{hy:-4,ha:10}],[a0+5,{}]),beak:t>.3?.6:0,wy:h>.4?2:0,chew:f>62&&f<90||f>124?chew(f):0,by:h>.5?1:0,face:f>118&&f<142?0:1,e2:f>70&&f<76?.4:0,tail:wag(
+f,60,88)}},bg:(d,f)=>sunk(d,go(f,0,10)*(1-go(f,146,158)),12,l=>ITEMS.bowl(l,4,55)),fx:(d,f,P)=>{[18,34,50].forEach((a2,i)=>{let q=f-a2,C2=[ITEMS.apple,ITEMS.yuzu,ITEMS.egg][i],back22=92+
 i*10;if(f>6&&q<-5)C2(d,2+i*3,52);else if(f>6&&q<0){let[x,y]=tip2(P);C2(d,x-3,y+4)}else if(q>=0&&f<back22){let t=q/(back22-a2),y=30-(q<12?q*4.4:f>back22-10?(back22-f)*3.4+12:60);y>-24&&
 C2(d,lerp2(12,26,t),y)}else if(f>=back22){let k=f-back22,t=Math.min(1,k/9),z=f<146?0:12*go(f,146,158),l=layer();C2(l,26-(14+i*5)*t,lerp2(16,55,t*t)-8*arc(t)),lower(d,l,z)}});for(let a2 of[
 92,102,112])hits(d,f,a2,26,12)}}),E("steal-wire","A bit dry",88,{pose:f=>{let b=[24,40,56].reduce((n,a2)=>n+bump3(f,a2-5,a2-1,a2+1,a2+5),0),k=bump3(f,4,14,62,72);return{...breathe(
@@ -16874,133 +16953,134 @@ to=Math.max(a2,Math.min(b,p.free(p.x+d*90*u))),k=s.little({look:1,x:p.x-d*30*u})
 ould put a lamp up.",3200),await s.play("lamp")}},MISHAP=async s=>{let p=s.pet,u=s.u;await s.play("sneeze"),s.set("leap"),s.sound("wind"),await s.soar("fall",{up:80,along:40,ms:1500}),
 s.say("I can see my house from here!",1700),await s.wait(1100),await s.descend(null,{fast:160}),s.sound("thump"),s.shake(3),s.burst(p.x,p.y,["#a09ab0","#7d788f"],12,34,2*u),await s.
 play("land"),s.say("It was a very nice house.",3200),await s.play("ruffle")},own3=PIXEL_MASCOTS.mop,{kit:kit2,COLOURS:WOOLS,FLOOR:GROUND2,OX:LEFT2,OY:TOP4,FPS:RATE2,A:ANIM}=own3,WARM2=[
-"beanie","chullo","scarf","pompoms","santa","tree","snowman"],LOOKS3=own3.SLOTS,KIDS=["rust","cream","grey","choc","pink"];Object.assign(own3,{about:"A llama who sees nothing, and \
-knows the way",feet:{x:38+LEFT2,y:GROUND2+1+TOP4},body:{seat:5,w:40,h:40,over:6,reach:27,back:21},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>kit2.frame(id3,f,o),intro:kit2.
-introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:3,patience:10},peeks:.2,states:{idle:["idle","idle","swa\
-y","stare","lamp"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["jump","drink","shake","yawn","sneeze","bump","moth","spit","flute","lost","paint","st\
-ars"],snowy:["flakes","snowllama","icicle"],thinking:["think","pace","ponder"],writing:["work","rush","scribe"],tool:["read","dig","mend"],subagents:["pace","rush","mend"],calling:[
-"ring"],thanks:["proud"],compacting:["load","pack"],waiting:["wave","ask","knock","ring","lift"],done:["party","dance","proud"],failed:["saw","sorry","dizzy","faint","rain"],asleep:[
-"sleep","loaf"],waking:["wake","stretch"],tap:["hearts","nuzzle"],tickle:["ruffle","hum"],hungry:["hungry","tummy","plate","beg"],full:["full"],kick:["shake"],growing:["grow"],hello:[
-"greet","wave"],coin:["coin"],meet:["greet","who"],give:["give"],take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["flute"],listen:["t\
-unes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["flute-wait"],scared:["scared"],slip:["slip"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:[
-"getup"],unmoved:["barrier"],block:["barrier"],snubbed:["spat"],leap:["leap"],party:["cheer"],hero:["hero"]},glide:[18,50],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries(
-[["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak"],["pronk",{level:2}],["skate",{wear:WARM2,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,
-level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[27,21],word:"MUNCH",tell:"hum",eats:!0},pranks:{lead:5,mistaken:5,buff:4,stray:3,block:2},insulated:!0,foods:[{id:"\
-hay",name:"Hay",eat:"eat-hay"},{id:"apple",name:"Apple",eat:"eat"},{id:"carrot",name:"Carrot",eat:"eat-carrot"},{id:"cactus",name:"Cactus",eat:"eat-cactus"},{id:"popcorn",name:"Pop\
-corn",eat:"eat-popcorn",rarity:"common"},{id:"bunch",name:"Bunch of flowers",eat:"eat-bunch"},{id:"floss",name:"Candy floss",eat:"eat-floss",rarity:"uncommon"}],things:[{id:"comb",
-name:"Comb",use:"comb",quick:!0},{id:"clip",name:"Hair clip",use:"clip",quick:!0},{id:"specs",name:"Glasses",use:"specs",quick:!0},{id:"torch",name:"Torch",use:"torch",quick:!0},{id:"\
-tome",name:"Thick book",use:"story",quick:!0,says:!0},{id:"dart",name:"Dart",use:"darts",quick:!0},{id:"pipes",name:"Pan pipes",use:"flute",quick:!0},{id:"ball",name:"Ball",use:"ba\
-ll",quick:!0},{id:"map",name:"Old map",use:"read",quick:!0},{id:"gift",name:"Present",use:"party",gives:"snack"},{id:"egg",name:"An egg",gives:"friend"}],thing:id3=>kit2.crop(l=>kit2.
-ITEMS[id3](l,30,50)),copies:{"cobble:saber":"steal-saber","nimbo:captcha":"steal-captcha","nook:matrix":"steal-matrix","rollo:juggle":"steal-juggle"},costume:"super",wear:[{id:"pla\
-in",name:"Just wool"},{id:"bell",name:"Bell",rarity:"common"},{id:"bandana",name:"Bandana",rarity:"common"},{id:"tie",name:"Tie",rarity:"common"},{id:"scarf",name:"Scarf",rarity:"c\
-ommon",season:"winter"},{id:"pompoms",name:"Pompoms",rarity:"uncommon"},{id:"cap",name:"Cap",rarity:"common"},{id:"tophat",name:"Top hat",rarity:"common"},{id:"shades",name:"Sungla\
-sses, to be safe",rarity:"common"},{id:"bow",name:"Bow",rarity:"common"},{id:"lampshade",name:"Lampshade",rarity:"uncommon"},{id:"cone",name:"Traffic cone",rarity:"uncommon"},{id:"\
-curlers",name:"Curlers",rarity:"uncommon"},{id:"headlamp",name:"Headlamp",rarity:"uncommon"},{id:"chullo",name:"Hat from the Andes",rarity:"uncommon"},{id:"crown",name:"Crown",rarity:"\
-rare"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter"},{id:"santa",name:"Santa hat",rarity:"uncommon",season:"christmas",auto:!1},{id:"party",name:"Party hat",rarity:"\
-common",season:"newyear"},{id:"hearts",name:"Heart glasses",rarity:"uncommon",season:"valentine"},{id:"wreath",name:"Flowers",rarity:"uncommon",season:"spring"},{id:"nest",name:"A \
-bird who lives there now",rarity:"rare",season:"spring"},{id:"bunny",name:"More ears",rarity:"uncommon",season:"easter"},{id:"straw",name:"Straw hat",rarity:"uncommon",season:"summ\
-er"},{id:"acorn",name:"Acorn cap",rarity:"uncommon",season:"autumn"},{id:"witch",name:"Witch hat",rarity:"uncommon",season:"halloween"},{id:"disco",name:"Mirror ball",rarity:"epic",
-season:"newyear"},{id:"cupid",name:"Cupid",rarity:"epic",season:"valentine"},{id:"bee",name:"Bee",rarity:"epic",season:"spring"},{id:"egg",name:"Easter egg",rarity:"epic",season:"e\
-aster"},{id:"icecream",name:"Ice cream",rarity:"epic",season:"summer"},{id:"toadstool",name:"Toadstool",rarity:"epic",season:"autumn"},{id:"ghost",name:"Ghost, holes in the wrong p\
-lace",rarity:"epic",season:"halloween"},{id:"tree",name:"Christmas tree",rarity:"legendary",season:"christmas"},{id:"snowman",name:"Snowman",rarity:"epic",season:"winter"},{id:"rug",
-name:"Rug from the old palace",rarity:"epic"},{id:"shorn",name:"Fresh from the barber",rarity:"epic"},{id:"sheep",name:"In disguise",rarity:"epic"},{id:"pinata",name:"Piñata",rarity:"\
-legendary"},{id:"astro",name:"Astronaut",rarity:"legendary"},{id:"super",name:"If looks could grill",rarity:"legendary"},{id:"postie",name:"Star postie",rarity:"legendary",reward:"\
-shared"},{id:"court",name:"Hat with legs",rarity:"legendary",reward:"tip"}],colours:[{id:"rust",name:"Rust"},{id:"cream",name:"Cream",rarity:"common"},{id:"choc",name:"Milk and cho\
-colate",rarity:"common"},{id:"grey",name:"Grey",rarity:"common"},{id:"coal",name:"Coal",rarity:"uncommon"},{id:"blossom",name:"Blossom",rarity:"rare"},{id:"gold",name:"Gold",rarity:"\
-epic"}].map(c=>({swatch:WOOLS[c.id][0][2],...c})),hands:{items:kit2.ITEMS,rect:kit2.rect,at:[-1,-4]},mouth:[23,22],swim:{id:"walk",deep:14,say:"Is it raining?"},watches:{notice:["l\
-ost","Is something on?"],warn:["bump","Behind you! Or in front!"],ouch:["wave","What was that?"],blame:["spat","That was the lamp."],gotcha:["well","I saw that coming."],laugh:["ch\
-eer"]},onlooker:{wakes:1.6,nosy:.7,shy:.1,own:["moth","lost","yawn"]},crowd:{cousin:"laugh",emperor:"scared",player:"dance",drama:"laugh",cowbell:"dance",quiff:"dance",luck:"scared",
-coyote:"laugh",barber:"laugh",carpet:"laugh"},shake:{bits:dress=>{let c=WOOLS[dress?.colour]||WOOLS.rust;return[c[0][2],c[0][3],"#fff2c4"]},after:"shake"},slots:LOOKS3,dress:(outfit,colour3)=>({
-outfit,colour:colour3}),secrets:[{id:"cousin",name:"A relative of somebody",hint:"Some families have one like this, and nobody can follow a word"},{id:"emperor",name:"He used to be\
- somebody",hint:"He was important once, until he drank from the wrong bottle"},{id:"player",name:"The best player of 1997",hint:"It really was good at one thing, and it was not kin\
-d to him"},{id:"credits",name:"Those responsible",hint:"They have been replaced at great expense"},{id:"drama",name:"Such a drama",hint:"Every group chat has one of these"},{id:"tw\
-o",name:"Which way?",hint:"A doctor who talked to animals knew one with two heads"},{id:"justice",name:"Blind, as it should be",hint:"She stands on the courthouse, and she can't se\
-e either"},{id:"swing",name:"Three goes",hint:"There is a party, and something colourful hangs over it"},{id:"abbey",name:"Across the road",hint:"Four of them, a zebra crossing, an\
-d a street in London"},{id:"selfie",name:"They came for the ruins",hint:"A famous old city in the mountains. Somebody is in the way"},{id:"carpet",name:"It still flies",hint:"It is\
- somewhere under his fringe, rolled up"},{id:"mop",name:"Somebody had to",hint:"Has the floor always been so clean?"},{id:"rapunzel",name:"Let it down",hint:"There is a tower witho\
-ut stairs"},{id:"barber",name:"Only the ends, please",hint:"It would take somebody small, and very quick"},{id:"coyote",name:"Nobody told him",hint:"You only fall once you look dow\
-n"},{id:"luck",name:"A nice quiet walk",hint:"He has never had an accident, he says"},{id:"cowbell",name:"More of it",hint:"There is a fever, and only one thing helps"},{id:"quiff",
-name:"He has left the building",hint:"That fringe goes the other way, too"},{id:"thread",name:"One loose end",hint:"It should have been left alone"},{id:"noon",name:"High noon",hint:"\
-This town is not big enough for him and a cactus"},{id:"circle",name:"Everything the light touches",hint:"Somebody was born, and everybody has to see it"},{id:"chess",name:"Without\
- looking",hint:"Grandmasters do it with a blindfold"},{id:"optician",name:"The first line, please",hint:"He has an appointment about his eyes"},{id:"tail",name:"Pin it on",hint:"A \
-game for birthdays, and he is good at the first half",play:SCENES3.tail},{id:"wall",name:"Who put that there?",hint:"Throw him at the side of the window, hard",on:"wall",play:SCENES3.
-wall},{id:"space",name:"It was dark up there",hint:"Throw him straight up, out of sight",on:"space",play:SCENES3.space},{id:"flake",name:"One landed on him",hint:"He needs somethin\
-g warm to wear, and a moment",wear:WARM2},{id:"slalom",name:"Every single gate",hint:"Dress him for the snow, and keep out of the way",wear:WARM2},{id:"pole",name:"They told him no\
-t to",hint:"Something warm to wear, a lamp post, and hard frost",wear:WARM2},{id:"guard",name:"On duty",hint:"They are not allowed to laugh",wear:["court"],reward:"tip"}],achievements:[
-{id:"combs-5",name:"It is in there somewhere",how:"Give him a comb 5 times",when:{count:"item:comb",of:5}},{id:"cactus-10",name:"It tickles",how:"Feed him 10 cactuses",when:{count:"\
-feed:cactus",of:10}},{id:"clips-5",name:"So that is what it looks like",how:"Give him a hair clip 5 times",when:{count:"item:clip",of:5}},{id:"pipes-10",name:"From the high mountai\
-ns",how:"Have him play the pan pipes 10 times",when:{count:"anim:flute",of:10}},{id:"thrown",name:"What was that?",how:"Throw him into the wall and into space",when:{secretsOf:["wa\
-ll","space"]}},{id:"blind",name:"With his eyes shut",how:"See him play chess, judge and swing a stick",when:{secretsOf:["chess","justice","swing"]}},{id:"hats",name:"He says they a\
-ll look the same",how:"Try on every hat",when:{each:LOOKS3.head.map(c=>"wear:"+c)}},{id:"wools",name:"The whole herd",how:"Try on all of his colours",when:{each:Object.keys(WOOLS).
-map(c=>"colour:"+c)}}],post:["Here. I think it is a letter. Or a cat.","This was in front of my nose. It is yours, probably."],sayings:["It smells like a sad ending.","Chapter one:\
- paper. Chapter two: more paper.","I read it twice. It was a menu.","Very moving. I may have held it upside down.","It is about a llama. They all are.","A good book. A little dry."],
-little:{names:KIDS,w:28,h:26,feet:{x:14,y:25},gap:22,scale:1,speed:24,fps:RATE2,total:(i,state)=>state==="happy"?24:48,draw:(i,state,f,{dir}={})=>({...kit2.picture(28,26,l=>{let air=state===
-"jumping",glad=state==="happy"||state==="done";kit2.cria(l,1,0-(state==="happy"?Math.round(3*Math.abs(Math.sin(f/3))):0),f,{kind:i%5,walk:state==="walking"||air,open:glad&&f%12<7,up:glad?
-2:0,wag:glad}),state==="working"&&kit2.task(l,i,-9,0,f)}),flip:dir>0})}}),PIXEL_MASCOTS.mop.acts=[{id:"flute",name:"Play the pan pipes",play:async s=>{let p=s.pet,l=s.invite();for(let g of l)
-g.do(async x=>{x.dir=x.x<p.x?1:-1,x.loop(x.pick("listen")),await x.wait(7e3),await x.act("party")},14e3);s.set("flute"),await s.wait(7600),await s.play("proud")}},{id:"carpet",name:"\
-Get the carpet out",play:"carpet"},{id:"quiff",name:"Sing the king's songs",play:"quiff"},{id:"spit",name:"Spit",play:"spit"},{id:"clip",name:"Show us your eyes",play:"clip"},{id:"\
-back",name:"Walk backwards",play:async s=>{let p=s.pet,[a2,b]=p.range(),d=p.x<(a2+b)/2?1:-1,x0=p.x,x1=p.x+d*Math.min(110*s.u,(d>0?b:a2)*d-p.x*d);p.dir=-d,s.set("back"),await s.carry(
-Math.max(900,Math.abs(x1-x0)/(.7*p.cell*16)*1e3),t=>{p.x=x0+(x1-x0)*t}),await s.play("skid"),s.say("Nobody noticed.",2200),await s.play("well")}},{id:"lead",name:"Lead the way",play:async s=>{
-await s.prank("lead")||await s.play("bump")}},{id:"mistaken",name:"Say hello to somebody",play:async s=>{await s.prank("mistaken")||await s.play("lamp")}},{id:"buff",name:"Play bli\
-nd man's buff",play:async s=>{await s.prank("buff")||await s.play("who")}},{id:"stray",name:"Aim at nobody",play:async s=>{await s.prank("stray")||await s.play("spat")}}];{let again=(l,what2)=>Object.
-fromEntries(l.map(f=>[f,what2])),NOSE2=[[270,150,1],[980,260,.22],[2250,400,.08]],OPEN2=[[760,240,1],[1250,300,.75],[2600,500,.25]],mm=(k,at3,d,lo,hi=lo,end=hi)=>k.chip(at3,d,[[0,lo],
-[.45,hi],[1,end]],{w:k.throat(hi,NOSE2,.25),vib:d>.3?[5.5,.3]:[0,0],env:[[0,.2],[.2,1],[.75,.8],[1,0]],g:1.2}),ah=(k,at3,d,lo,hi,end=lo)=>[k.chip(at3,d,[[0,lo],[.3,hi],[1,end]],{w:k.
-throat(hi,OPEN2,.45),env:[[0,.4],[.15,1],[.7,.8],[1,0]]}),k.chip(at3,d,2300,{w:"noise",env:k.FADE,g:.07})],hums=(k,l,loud=.6)=>k.mix(l.map(([at3,d,...f])=>mm(k,at3,d,...f)),{loud,echo:[
-.09,.14]}),air=(k,at3,d,a2,b,g=1)=>k.chip(at3,d,[[0,a2],[1,b]],{w:"noise",env:k.SWELL,g}),wool={5:"rustle",11:"rustle"},meal={8:"munch",16:"chew",36:"munch",44:"chew",64:"munch",72:"\
-chew",90:"glad"};PIXEL_MASCOTS.mop.sounds={hello:"hello",calls:["oh","alarm"],little:"meep",mouth:{oh:[[0,.26,.7]],alarm:[[0,.12,.8],[.17,.12,.8],[.34,.12,.8],[.51,.16,.8]],yawn:[[
-0,.95,.9]],thankyou:[[0,.9,.6]]},tone:53,sing:(k,n,d)=>k.chip(0,d,[[0,k.note(n)*.97],[Math.min(.4,.07/d),k.note(n)],[1,k.note(n)]],{w:k.throat(k.note(n),NOSE2,.4),vib:[4.8,.22],env:k.
-sung(d)}),make:{hello:k=>hums(k,[[0,.13,175,185],[.17,.3,208,262,294]],.7),hm:k=>hums(k,[[0,.28,165,185,175]],.5),what:k=>hums(k,[[0,.34,175,208,311]],.55),glad:k=>hums(k,[[0,.12,196,
-220],[.15,.12,220,262],[.3,.3,262,330,294]],.6),sorry:k=>hums(k,[[0,.24,233,220,185],[.3,.42,185,175,131]],.5),chuckle:k=>hums(k,[[0,.07,196],[.1,.07,185],[.2,.07,196],[.3,.12,175,
-165]],.5),grumble:k=>k.mix([mm(k,0,1.3,110,131,147),k.chip(0,1.3,[[0,55],[1,73]],{w:k.TRI,vib:[9,.6],env:k.SWELL,g:.7})],{loud:.6}),tune:k=>hums(k,[[0,.3,175],[.34,.14,208],[.5,.3,
-233],[.84,.5,208,208,175]],.5),oh:k=>k.mix(ah(k,0,.26,220,370,262),{loud:.65,echo:[.08,.15]}),alarm:k=>k.mix([0,.17,.34,.51].map((t,i)=>ah(k,t,i>2?.16:.12,392+i*14,587+i*10,440)),{
-loud:.65,echo:[.08,.2]}),yawn:k=>k.mix(ah(k,0,.95,165,277,117),{loud:.5,echo:[.1,.15]}),puff:k=>k.mix([air(k,0,.26,900,3400),air(k,.1,.2,5200,2600,.4)],{loud:.45}),sneeze:k=>k.mix(
-[ah(k,0,.2,220,330),k.chip(.27,.24,[[0,6200],[1,1300]],{w:"noise",env:k.DOWN,g:1.1}),ah(k,.27,.16,494,311)],{loud:.65}),spit:k=>k.mix([k.chip(0,.05,[[0,2600],[1,900]],{w:"noise",env:k.
-DOWN,g:1.1}),k.chip(.02,.12,[[0,720],[1,190]],{w:k.TRI,env:k.DOWN})],{loud:.55}),chew:k=>k.mix([0,.19].map((t,i)=>[k.chip(t,.07,1300-i*260,{w:"noise",env:k.SWELL,g:.7}),k.chip(t,.06,
-150,{w:k.TRI,env:k.DOWN,g:.6})]),{loud:.35}),munch:k=>k.mix([k.chip(0,.05,3e3,{w:"noise",env:k.DOWN,g:1}),k.chip(.06,.07,1700,{w:"noise",env:k.DOWN,g:.7}),k.chip(0,.07,210,{w:k.TRI,
-env:k.DOWN})],{loud:.45}),meep:k=>k.mix([k.chip(0,.13,[[0,494],[.5,622],[1,587]],{w:k.throat(622,NOSE2,.3),env:k.FADE,g:1.2}),k.chip(0,.13,[[0,988],[.5,1245],[1,1175]],{w:k.TRI,env:k.
-FADE,g:.35})],{loud:.45}),plate:k=>k.mix([[0,1320],[0,2090],[.02,3310]].map(([t,f],i)=>k.chip(t,.5-i*.12,f,{w:k.TRI,env:k.FADE,g:1-i*.3})),{loud:.45}),cowbell:k=>k.mix([k.chip(0,.16,
-562,{duty:.5,env:k.DOWN}),k.chip(0,.13,845,{duty:.5,env:k.DOWN,g:.8}),k.chip(0,.02,5200,{w:"noise",env:k.DOWN,g:.4})],{loud:.5}),thankyou:k=>k.mix([[0,.12,165,196],[.15,.1,196,185],
-[.3,.6,220,247,131]].map(([t,d,...f])=>ah(k,t,d,...f)),{loud:.6,echo:[.13,.35]}),jabber:k=>k.mix([0,.13,.24,.4,.5,.63,.8].map((t,i)=>ah(k,t,.09,[330,415,294,466,370,311,440][i],[415,
-330,392,370,494,392,294][i])),{loud:.55}),burp:k=>k.mix([k.chip(0,.34,[[0,98],[.4,131],[1,73]],{w:k.throat(110,OPEN2,.5),vib:[11,.35],env:k.SWELL}),k.chip(0,.3,900,{w:"noise",env:k.
-SWELL,g:.2})],{loud:.55}),unravel:k=>k.mix(Array.from({length:11},(_,i)=>k.chip(i*.055,.035,700+i*70,{w:k.TRI,env:k.DOWN,g:.7})),{loud:.45})},cues:{shake:{8:"rustle",16:"rustle",24:"\
-rustle",45:"puff"},yawn:{10:"yawn"},sneeze:{14:"sneeze",30:"oh",72:"hm"},bump:{34:"knock",49:"sorry",60:"hm"},moth:{13:"puff",52:"hm",101:"rustle"},spit:{6:"hm",22:"spit",38:"splat",
-50:"chew"},flute:{0:"part"},lost:{20:"what",41:"hello",57:"glad"},comb:{14:"rustle",24:"rustle",34:"rustle",44:"rustle",62:"what",96:"gulp"},clip:{26:"snap",45:"alarm",102:"snap",106:"\
-hm"},torch:{24:"snap",40:"what",98:"what",105:"snap"},darts:{32:"whoosh",52:"oh",62:"glad"},specs:{18:"rustle",32:"glad",70:"glad",104:"rustle"},tunes:{0:"bossa"},well:{6:"hm"},call:{
-5:"hello",18:"hello",36:"meep",44:"meep",52:"meep"},thanks:{26:"whoosh",42:"rustle",52:"meep",60:"meep"},wave:{4:"hello"},ask:{8:"what",56:"what"},knock:again([8,18,28],"knock"),ring:{
-0:"bell",14:"bell",28:"bell",46:"what"},lift:{16:"puff",26:"hello"},party:{6:"hop",20:"thump",36:"thump",52:"thump",60:"glad"},dance:{2:"groove"},cheer:{4:"glad"},proud:{8:"glad",48:"\
-what"},saw:{4:"whoosh",20:"alarm",60:"hm"},sorry:{14:"sorry",52:"sorry"},dizzy:{0:"what"},faint:{10:"creak",19:"thump",62:"what",84:"hm"},rain:{10:"drip",24:"drip",38:"drip",52:"dr\
-ip",66:"sorry",83:"rustle"},wake:{4:"hop",15:"thump",24:"hm"},stretch:{16:"creak",44:"creak",50:"yawn"},hearts:{6:"glad"},nuzzle:{12:"rustle",24:"hm"},ruffle:{2:"rustle",12:"rustle",
-47:"puff",58:"what"},hum:{6:"grumble",53:"spit"},drag:{10:"what"},fall:{0:"alarm"},land:{1:"thump",30:"hm"},shaken:again([0,12],"rustle"),woozy:{6:"sorry",54:"hm"},run:{2:"alarm"},
-flee:{2:"alarm"},jump:{6:"hop",15:"oh",24:"thump",42:"hm"},leap:{8:"hm",20:"oh"},pronk:{4:"boing",20:"thump"},skid:{0:"slide",22:"hm",42:"hm"},give:{16:"thump",30:"hello"},take:{15:"\
-rustle",34:"what"},coin:{8:"rustle",30:"coin",38:"what",58:"glad"},...Object.fromEntries(["eat","eat-hay","eat-carrot","eat-popcorn"].map(a2=>[a2,meal])),"eat-cactus":{...meal,12:"\
-what"},"eat-bunch":{12:"sniff",20:"sniff",36:"glad",61:"munch",78:"chew",90:"chew",102:"chew",114:"munch",126:"glad"},"eat-floss":{8:"munch",16:"chew",34:"munch",42:"chew",60:"munc\
-h",68:"chew",88:"snap",106:"chew",116:"munch",134:"gulp",138:"glad"},drink:{12:"slurp",28:"slurp",44:"slurp",68:"drip",77:"rustle"},tummy:{8:"tummy",42:"hello"},hungry:{8:"sniff",26:"\
-sniff",44:"sniff",68:"sorry"},plate:{10:"plate",26:"plate",42:"plate",64:"sorry"},beg:{6:"what",44:"chew"},full:{20:"tummy",34:"burp",52:"glad"},ball:{22:"knock",46:"knock",64:"wha\
-t",70:"glad"},grow:{6:"levelup",20:"rustle",40:"glad"},sing:again([2,34],"tune"),scared:{1:"alarm"},ko:{0:"oh",11:"thump"},getup:{20:"thump",34:"hm"},hero:{4:"fanfare",24:"heroic"},
-slip:{0:"oh",4:"slide",17:"thump",58:"hm"},homage:{12:"hello"},dine:{6:"munch",22:"chew",38:"munch",54:"chew"},greet:{8:"hello",38:"hello"},who:{10:"sniff",26:"sniff",44:"what",60:"\
-glad"},spat:{6:"hm",20:"spit",40:"what"},bonk:{2:"knock",14:"what"},flakes:{10:"snow",60:"snow",118:"what",128:"rustle"},snowllama:{12:"snow",34:"snow",56:"snow",78:"snow",110:"gla\
-d"},skate:{1:"waltz",2:"ice",32:"ice"},icicle:{14:"puff",32:"puff",50:"puff",60:"ice",78:"crack",86:"chew"},off:{18:"tick",27:"yawn"},cousin:{12:"squeak",58:"jabber",90:"jabber",128:"\
-whoosh"},emperor:{7:"clink",22:"gulp",45:"boom",58:"royal",92:"glad",148:"boom",164:"what"},player:{14:"tick",26:"disco",98:"alarm",140:"powerdown"},credits:{14:"savanna",74:"meep",
-94:"meep",120:"sorry"},drama:{14:"opera",62:"oh",93:"thump",116:"splat",152:"glad"},two:{36:"what",58:"hello",64:"hello",78:"creak",96:"creak",128:"hm",140:"hm"},justice:{20:"opera",
-116:"clink",134:"clink",150:"hm"},swing:{37:"whoosh",65:"whoosh",93:"crack",98:"glad",130:"thump",142:"thump",160:"chew"},abbey:{14:"riff",78:"camera",100:"riff"},selfie:{20:"islan\
-d",78:"camera",100:"chew"},carpet:{6:"rustle",14:"whoosh",40:"magic",60:"desert",98:"oh",160:"thump"},mop:{22:"splash",40:"squeak",58:"squeak",76:"squeak",94:"squeak",106:"twinkle",
-122:"rustle",146:"what"},rapunzel:{26:"hello",36:"rustle",62:"creak",84:"creak",106:"creak",134:"meep",142:"glad"},barber:{...again([28,36,44,52,60],"snap"),72:"meep",98:"alarm",133:"\
-whoosh",150:"hm"},coyote:{18:"west",68:"chew",94:"twang",104:"oh",118:"whistle",127:"thump",150:"hm"},luck:{14:"tiptoe",45:"boom",83:"clatter",109:"thump",126:"glad"},cowbell:{...again(
-[22,38,54,70],"cowbell"),60:"meep",86:"funk",...again([88,104,120,136],"cowbell")},quiff:{16:"rustle",24:"pop",40:"surfrock",118:"thankyou",158:"rustle"},thread:{24:"meep",36:"unra\
-vel",56:"unravel",76:"unravel",98:"what",132:"unravel",168:"hm"},noon:{14:"west",86:"hm",103:"spit",118:"whoosh",128:"glad",150:"hello"},circle:{12:"savanna",84:"meep",100:"hm"},chess:{
-44:"knock",72:"what",112:"knock",126:"clatter",134:"glad"},optician:{24:"what",64:"what",110:"what",134:"bell",142:"glad"},flake:{4:"snow",46:"twinkle",60:"what",94:"puff",106:"sor\
-ry"},slalom:{18:"snowtune",46:"knock",70:"knock",94:"knock",118:"knock",146:"glad"},pole:{30:"ice",50:"what",78:"creak",106:"creak",132:"pop",152:"sorry"},guard:{4:"march",62:"meep",
-94:"hop",122:"puff",134:"chuckle"},"steal-saber":{22:"saber",40:"clang",58:"saber",72:"clang",90:"saber",104:"clang",120:"glad"},"steal-captcha":{...again([26,36,46,56,66,76,86,96,
-106],"key"),114:"tada",128:"glad"},"steal-matrix":{34:"whoosh",46:"munch",60:"chew",74:"whoosh",112:"what"},"steal-juggle":{18:"whoosh",34:"whoosh",50:"whoosh",72:"what",92:"knock",
-102:"knock",112:"splat",122:"hm"},"steal-wire":{...again([24,40,56],"munch"),68:"chew"}},bag:{first:wool,last:{11:"rustle",5:"rustle"}},soft:{idle:{4:"chew",28:"chew",91:"puff"},sway:{
-50:"hm"},stare:{42:"hm"},lamp:{12:"hm",40:"hm",76:"what",102:"hm"},story:{6:"sniff",30:"sniff",54:"page",96:"glad"},paint:{6:"scribble",24:"scribble",44:"scribble",64:"scribble",110:"\
-glad"},stars:{12:"cricket",58:"oh"},nod:{8:"tune"},mind:{100:"chew"},types:{2:"key",10:"key",18:"key",26:"key",34:"key",48:"hm"},load:{2:"engine",40:"whirr",74:"glad"},pack:again([
-15,49,83],"rustle"),think:{8:"hm",40:"chew",64:"hm"},pace:{20:"hm",68:"hm"},ponder:{10:"what",68:"hm",80:"glad"},read:{6:"sniff",34:"sniff",60:"sniff",84:"what"},dig:{9:"rustle",30:"\
-thump",53:"rustle",74:"thump",97:"rustle",118:"glad"},mend:{11:"knock",27:"knock",43:"knock",59:"knock",75:"knock",84:"what"},work:again([0,8,16,24,32,40,48,56,64,72],"key"),rush:again(
-[0,12,24,36],"keys"),scribe:{6:"scribble",36:"scribble",66:"scribble",96:"hm"},crew:{6:"hm",20:"meep",36:"meep"},teach:{8:"meep",28:"meep",48:"meep",74:"glad"},sleep:{11:"snore",60:"\
-snore",110:"snore"},loaf:{11:"snore",60:"snore",154:"chew"},sneak:{0:"step",12:"step",24:"step",36:"step"},back:{30:"what"},roof:{10:"chew",74:"hm",116:"chew"},peek:{24:"chew",74:"\
-hm"},barrier:{20:"chew",60:"hm"}}}}})(HOME);var packs=["cobble","rollo","bruno","gus","moby","brick","nimbo","nook","dunk","mop"].map(id3=>{let p=PIXEL_MASCOTS[id3];return p.colours||=
-[],p.achievements=achievementsFor(p),p.badge=(a2,got)=>badge(id3,a2,got),p});var style_default2=`/* DSH's own colours, handed to the player and used by the panel */
+"beanie","chullo","scarf","pompoms","santa","tree","snowman"],LOOKS3=own3.SLOTS,KIDS=["rust","cream","grey","choc","pink"];Object.assign(own3,{about:"Our take on Llama and Ollama: \
+a llama who sees nothing, and knows the way",basedOn:{what:"Llama and Ollama",owner:"Meta or Ollama"},feet:{x:38+LEFT2,y:GROUND2+1+TOP4},body:{seat:5,w:40,h:40,over:6,reach:27,back:21},
+turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].at[0],fps:id3=>ANIM[id3]?.
+fps||RATE2,gaze:{speed:3,patience:10},peeks:.2,states:{idle:["idle","idle","sway","stare","lamp"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["jump",
+"drink","shake","yawn","sneeze","bump","moth","spit","flute","lost","paint","stars"],snowy:["flakes","snowllama","icicle"],thinking:["think","pace","ponder"],writing:["work","rush",
+"scribe"],tool:["read","dig","mend"],subagents:["pace","rush","mend"],calling:["ring"],thanks:["proud"],compacting:["load","pack"],waiting:["wave","ask","knock","ring","lift"],done:[
+"party","dance","proud"],failed:["saw","sorry","dizzy","faint","rain"],asleep:["sleep","loaf"],waking:["wake","stretch"],tap:["hearts","nuzzle"],tickle:["ruffle","hum"],hungry:["hu\
+ngry","tummy","plate","beg"],full:["full"],kick:["shake"],growing:["grow"],hello:["greet","wave"],coin:["coin"],meet:["greet","who"],give:["give"],take:["take"],drag:["drag"],shaken:[
+"shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["flute"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["flute-wait"],scared:["scared"],
+slip:["slip"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],unmoved:["barrier"],block:["barrier"],snubbed:["spat"],leap:["leap"],party:["cheer"],hero:[
+"hero"]},glide:[18,50],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak"],["pronk",{level:2}],["skate",{wear:WARM2,
+ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[27,21],word:"MUNCH",tell:"hum",
+eats:!0},pranks:{lead:5,mistaken:5,buff:4,stray:3,block:2},insulated:!0,foods:[{id:"hay",name:"Hay",eat:"eat-hay"},{id:"apple",name:"Apple",eat:"eat"},{id:"carrot",name:"Carrot",eat:"\
+eat-carrot"},{id:"cactus",name:"Cactus",eat:"eat-cactus"},{id:"popcorn",name:"Popcorn",eat:"eat-popcorn",rarity:"common"},{id:"bunch",name:"Bunch of flowers",eat:"eat-bunch"},{id:"\
+floss",name:"Candy floss",eat:"eat-floss",rarity:"uncommon"}],things:[{id:"comb",name:"Comb",use:"comb",quick:!0},{id:"clip",name:"Hair clip",use:"clip",quick:!0},{id:"specs",name:"\
+Glasses",use:"specs",quick:!0},{id:"torch",name:"Torch",use:"torch",quick:!0},{id:"tome",name:"Thick book",use:"story",quick:!0,says:!0},{id:"dart",name:"Dart",use:"darts",quick:!0},
+{id:"pipes",name:"Pan pipes",use:"flute",quick:!0},{id:"ball",name:"Ball",use:"ball",quick:!0},{id:"map",name:"Old map",use:"read",quick:!0},{id:"gift",name:"Present",use:"party",gives:"\
+snack"},{id:"egg",name:"An egg",gives:"friend"}],thing:id3=>kit2.crop(l=>kit2.ITEMS[id3](l,30,50)),copies:{"cobble:saber":"steal-saber","nimbo:captcha":"steal-captcha","nook:matrix":"\
+steal-matrix","rollo:juggle":"steal-juggle"},costume:"super",wear:[{id:"plain",name:"Just wool"},{id:"bell",name:"Bell",rarity:"common"},{id:"bandana",name:"Bandana",rarity:"common"},
+{id:"tie",name:"Tie",rarity:"common"},{id:"scarf",name:"Scarf",rarity:"common",season:"winter"},{id:"pompoms",name:"Pompoms",rarity:"uncommon"},{id:"cap",name:"Cap",rarity:"common"},
+{id:"tophat",name:"Top hat",rarity:"common"},{id:"shades",name:"Sunglasses, to be safe",rarity:"common"},{id:"bow",name:"Bow",rarity:"common"},{id:"lampshade",name:"Lampshade",rarity:"\
+uncommon"},{id:"cone",name:"Traffic cone",rarity:"uncommon"},{id:"curlers",name:"Curlers",rarity:"uncommon"},{id:"headlamp",name:"Headlamp",rarity:"uncommon"},{id:"chullo",name:"Ha\
+t from the Andes",rarity:"uncommon"},{id:"crown",name:"Crown",rarity:"rare"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter"},{id:"santa",name:"Santa hat",rarity:"un\
+common",season:"christmas",auto:!1},{id:"party",name:"Party hat",rarity:"common",season:"newyear"},{id:"hearts",name:"Heart glasses",rarity:"uncommon",season:"valentine"},{id:"wrea\
+th",name:"Flowers",rarity:"uncommon",season:"spring"},{id:"nest",name:"A bird who lives there now",rarity:"rare",season:"spring"},{id:"bunny",name:"More ears",rarity:"uncommon",season:"\
+easter"},{id:"straw",name:"Straw hat",rarity:"uncommon",season:"summer"},{id:"acorn",name:"Acorn cap",rarity:"uncommon",season:"autumn"},{id:"witch",name:"Witch hat",rarity:"uncomm\
+on",season:"halloween"},{id:"disco",name:"Mirror ball",rarity:"epic",season:"newyear"},{id:"cupid",name:"Cupid",rarity:"epic",season:"valentine"},{id:"bee",name:"Bee",rarity:"epic",
+season:"spring"},{id:"egg",name:"Easter egg",rarity:"epic",season:"easter"},{id:"icecream",name:"Ice cream",rarity:"epic",season:"summer"},{id:"toadstool",name:"Toadstool",rarity:"\
+epic",season:"autumn"},{id:"ghost",name:"Ghost, holes in the wrong place",rarity:"epic",season:"halloween"},{id:"tree",name:"Christmas tree",rarity:"legendary",season:"christmas"},
+{id:"snowman",name:"Snowman",rarity:"epic",season:"winter"},{id:"rug",name:"Rug from the old palace",rarity:"epic"},{id:"shorn",name:"Fresh from the barber",rarity:"epic"},{id:"she\
+ep",name:"In disguise",rarity:"epic"},{id:"pinata",name:"Piñata",rarity:"legendary"},{id:"astro",name:"Astronaut",rarity:"legendary"},{id:"super",name:"If looks could grill",rarity:"\
+legendary"},{id:"postie",name:"Star postie",rarity:"legendary",reward:"shared"},{id:"court",name:"Hat with legs",rarity:"legendary",reward:"tip"}],colours:[{id:"rust",name:"Rust"},
+{id:"cream",name:"Cream",rarity:"common"},{id:"choc",name:"Milk and chocolate",rarity:"common"},{id:"grey",name:"Grey",rarity:"common"},{id:"coal",name:"Coal",rarity:"uncommon"},{id:"\
+blossom",name:"Blossom",rarity:"rare"},{id:"gold",name:"Gold",rarity:"epic"}].map(c=>({swatch:WOOLS[c.id][0][2],...c})),hands:{items:kit2.ITEMS,rect:kit2.rect,at:[-1,-4]},mouth:[23,
+22],swim:{id:"walk",deep:14,say:"Is it raining?"},watches:{notice:["lost","Is something on?"],warn:["bump","Behind you! Or in front!"],ouch:["wave","What was that?"],blame:["spat",
+"That was the lamp."],gotcha:["well","I saw that coming."],laugh:["cheer"]},onlooker:{wakes:1.6,nosy:.7,shy:.1,own:["moth","lost","yawn"]},crowd:{cousin:"laugh",emperor:"scared",player:"\
+dance",drama:"laugh",cowbell:"dance",quiff:"dance",luck:"scared",coyote:"laugh",barber:"laugh",carpet:"laugh"},shake:{bits:dress=>{let c=WOOLS[dress?.colour]||WOOLS.rust;return[c[0][2],
+c[0][3],"#fff2c4"]},after:"shake"},slots:LOOKS3,dress:(outfit,colour3)=>({outfit,colour:colour3}),secrets:[{id:"cousin",name:"A relative of somebody",hint:"Some families have one l\
+ike this, and nobody can follow a word"},{id:"emperor",name:"He used to be somebody",hint:"He was important once, until he drank from the wrong bottle"},{id:"player",name:"The best\
+ player of 1997",hint:"It really was good at one thing, and it was not kind to him"},{id:"credits",name:"Those responsible",hint:"They have been replaced at great expense"},{id:"dr\
+ama",name:"Such a drama",hint:"Every group chat has one of these"},{id:"two",name:"Which way?",hint:"A doctor who talked to animals knew one with two heads"},{id:"justice",name:"Bl\
+ind, as it should be",hint:"She stands on the courthouse, and she can't see either"},{id:"swing",name:"Three goes",hint:"There is a party, and something colourful hangs over it"},{
+id:"abbey",name:"Across the road",hint:"Four of them, a zebra crossing, and a street in London"},{id:"selfie",name:"They came for the ruins",hint:"A famous old city in the mountain\
+s. Somebody is in the way"},{id:"carpet",name:"It still flies",hint:"It is somewhere under his fringe, rolled up"},{id:"mop",name:"Somebody had to",hint:"Has the floor always been \
+so clean?"},{id:"rapunzel",name:"Let it down",hint:"There is a tower without stairs"},{id:"barber",name:"Only the ends, please",hint:"It would take somebody small, and very quick"},
+{id:"coyote",name:"Nobody told him",hint:"You only fall once you look down"},{id:"luck",name:"A nice quiet walk",hint:"He has never had an accident, he says"},{id:"cowbell",name:"M\
+ore of it",hint:"There is a fever, and only one thing helps"},{id:"quiff",name:"He has left the building",hint:"That fringe goes the other way, too"},{id:"thread",name:"One loose e\
+nd",hint:"It should have been left alone"},{id:"noon",name:"High noon",hint:"This town is not big enough for him and a cactus"},{id:"circle",name:"Everything the light touches",hint:"\
+Somebody was born, and everybody has to see it"},{id:"chess",name:"Without looking",hint:"Grandmasters do it with a blindfold"},{id:"optician",name:"The first line, please",hint:"H\
+e has an appointment about his eyes"},{id:"tail",name:"Pin it on",hint:"A game for birthdays, and he is good at the first half",play:SCENES3.tail},{id:"wall",name:"Who put that the\
+re?",hint:"Throw him at the side of the window, hard",on:"wall",play:SCENES3.wall},{id:"space",name:"It was dark up there",hint:"Throw him straight up, out of sight",on:"space",play:SCENES3.
+space},{id:"flake",name:"One landed on him",hint:"He needs something warm to wear, and a moment",wear:WARM2},{id:"slalom",name:"Every single gate",hint:"Dress him for the snow, and\
+ keep out of the way",wear:WARM2},{id:"pole",name:"They told him not to",hint:"Something warm to wear, a lamp post, and hard frost",wear:WARM2},{id:"guard",name:"On duty",hint:"The\
+y are not allowed to laugh",wear:["court"],reward:"tip"}],achievements:[{id:"combs-5",name:"It is in there somewhere",how:"Give him a comb 5 times",when:{count:"item:comb",of:5}},{
+id:"cactus-10",name:"It tickles",how:"Feed him 10 cactuses",when:{count:"feed:cactus",of:10}},{id:"clips-5",name:"So that is what it looks like",how:"Give him a hair clip 5 times",
+when:{count:"item:clip",of:5}},{id:"pipes-10",name:"From the high mountains",how:"Have him play the pan pipes 10 times",when:{count:"anim:flute",of:10}},{id:"thrown",name:"What was\
+ that?",how:"Throw him into the wall and into space",when:{secretsOf:["wall","space"]}},{id:"blind",name:"With his eyes shut",how:"See him play chess, judge and swing a stick",when:{
+secretsOf:["chess","justice","swing"]}},{id:"hats",name:"He says they all look the same",how:"Try on every hat",when:{each:LOOKS3.head.map(c=>"wear:"+c)}},{id:"wools",name:"The who\
+le herd",how:"Try on all of his colours",when:{each:Object.keys(WOOLS).map(c=>"colour:"+c)}}],post:["Here. I think it is a letter. Or a cat.","This was in front of my nose. It is y\
+ours, probably."],sayings:["It smells like a sad ending.","Chapter one: paper. Chapter two: more paper.","I read it twice. It was a menu.","Very moving. I may have held it upside d\
+own.","It is about a llama. They all are.","A good book. A little dry."],little:{names:KIDS,w:28,h:26,feet:{x:14,y:25},gap:22,scale:1,speed:24,fps:RATE2,total:(i,state)=>state==="h\
+appy"?24:48,draw:(i,state,f,{dir}={})=>({...kit2.picture(28,26,l=>{let air=state==="jumping",glad=state==="happy"||state==="done";kit2.cria(l,1,0-(state==="happy"?Math.round(3*Math.
+abs(Math.sin(f/3))):0),f,{kind:i%5,walk:state==="walking"||air,open:glad&&f%12<7,up:glad?2:0,wag:glad}),state==="working"&&kit2.task(l,i,-9,0,f)}),flip:dir>0})}}),PIXEL_MASCOTS.mop.
+acts=[{id:"flute",name:"Play the pan pipes",play:async s=>{let p=s.pet,l=s.invite();for(let g of l)g.do(async x=>{x.dir=x.x<p.x?1:-1,x.loop(x.pick("listen")),await x.wait(7e3),await x.
+act("party")},14e3);s.set("flute"),await s.wait(7600),await s.play("proud")}},{id:"carpet",name:"Get the carpet out",play:"carpet"},{id:"quiff",name:"Sing the king's songs",play:"q\
+uiff"},{id:"spit",name:"Spit",play:"spit"},{id:"clip",name:"Show us your eyes",play:"clip"},{id:"back",name:"Walk backwards",play:async s=>{let p=s.pet,[a2,b]=p.range(),d=p.x<(a2+b)/
+2?1:-1,x0=p.x,x1=p.x+d*Math.min(110*s.u,(d>0?b:a2)*d-p.x*d);p.dir=-d,s.set("back"),await s.carry(Math.max(900,Math.abs(x1-x0)/(.7*p.cell*16)*1e3),t=>{p.x=x0+(x1-x0)*t}),await s.play(
+"skid"),s.say("Nobody noticed.",2200),await s.play("well")}},{id:"lead",name:"Lead the way",play:async s=>{await s.prank("lead")||await s.play("bump")}},{id:"mistaken",name:"Say he\
+llo to somebody",play:async s=>{await s.prank("mistaken")||await s.play("lamp")}},{id:"buff",name:"Play blind man's buff",play:async s=>{await s.prank("buff")||await s.play("who")}},
+{id:"stray",name:"Aim at nobody",play:async s=>{await s.prank("stray")||await s.play("spat")}}];{let again=(l,what2)=>Object.fromEntries(l.map(f=>[f,what2])),NOSE2=[[270,150,1],[980,
+260,.22],[2250,400,.08]],OPEN2=[[760,240,1],[1250,300,.75],[2600,500,.25]],mm=(k,at3,d,lo,hi=lo,end=hi)=>k.chip(at3,d,[[0,lo],[.45,hi],[1,end]],{w:k.throat(hi,NOSE2,.25),vib:d>.3?[
+5.5,.3]:[0,0],env:[[0,.2],[.2,1],[.75,.8],[1,0]],g:1.2}),ah=(k,at3,d,lo,hi,end=lo)=>[k.chip(at3,d,[[0,lo],[.3,hi],[1,end]],{w:k.throat(hi,OPEN2,.45),env:[[0,.4],[.15,1],[.7,.8],[1,
+0]]}),k.chip(at3,d,2300,{w:"noise",env:k.FADE,g:.07})],hums=(k,l,loud=.6)=>k.mix(l.map(([at3,d,...f])=>mm(k,at3,d,...f)),{loud,echo:[.09,.14]}),air=(k,at3,d,a2,b,g=1)=>k.chip(at3,d,
+[[0,a2],[1,b]],{w:"noise",env:k.SWELL,g}),wool={5:"rustle",11:"rustle"},meal={8:"munch",16:"chew",36:"munch",44:"chew",64:"munch",72:"chew",90:"glad"};PIXEL_MASCOTS.mop.sounds={hello:"\
+hello",calls:["oh","alarm"],little:"meep",mouth:{oh:[[0,.26,.7]],alarm:[[0,.12,.8],[.17,.12,.8],[.34,.12,.8],[.51,.16,.8]],yawn:[[0,.95,.9]],thankyou:[[0,.9,.6]]},tone:53,sing:(k,n,d)=>k.
+chip(0,d,[[0,k.note(n)*.97],[Math.min(.4,.07/d),k.note(n)],[1,k.note(n)]],{w:k.throat(k.note(n),NOSE2,.4),vib:[4.8,.22],env:k.sung(d)}),make:{hello:k=>hums(k,[[0,.13,175,185],[.17,
+.3,208,262,294]],.7),hm:k=>hums(k,[[0,.28,165,185,175]],.5),what:k=>hums(k,[[0,.34,175,208,311]],.55),glad:k=>hums(k,[[0,.12,196,220],[.15,.12,220,262],[.3,.3,262,330,294]],.6),sorry:k=>hums(
+k,[[0,.24,233,220,185],[.3,.42,185,175,131]],.5),chuckle:k=>hums(k,[[0,.07,196],[.1,.07,185],[.2,.07,196],[.3,.12,175,165]],.5),grumble:k=>k.mix([mm(k,0,1.3,110,131,147),k.chip(0,1.3,
+[[0,55],[1,73]],{w:k.TRI,vib:[9,.6],env:k.SWELL,g:.7})],{loud:.6}),tune:k=>hums(k,[[0,.3,175],[.34,.14,208],[.5,.3,233],[.84,.5,208,208,175]],.5),oh:k=>k.mix(ah(k,0,.26,220,370,262),
+{loud:.65,echo:[.08,.15]}),alarm:k=>k.mix([0,.17,.34,.51].map((t,i)=>ah(k,t,i>2?.16:.12,392+i*14,587+i*10,440)),{loud:.65,echo:[.08,.2]}),yawn:k=>k.mix(ah(k,0,.95,165,277,117),{loud:.5,
+echo:[.1,.15]}),puff:k=>k.mix([air(k,0,.26,900,3400),air(k,.1,.2,5200,2600,.4)],{loud:.45}),sneeze:k=>k.mix([ah(k,0,.2,220,330),k.chip(.27,.24,[[0,6200],[1,1300]],{w:"noise",env:k.
+DOWN,g:1.1}),ah(k,.27,.16,494,311)],{loud:.65}),spit:k=>k.mix([k.chip(0,.05,[[0,2600],[1,900]],{w:"noise",env:k.DOWN,g:1.1}),k.chip(.02,.12,[[0,720],[1,190]],{w:k.TRI,env:k.DOWN})],
+{loud:.55}),chew:k=>k.mix([0,.19].map((t,i)=>[k.chip(t,.07,1300-i*260,{w:"noise",env:k.SWELL,g:.7}),k.chip(t,.06,150,{w:k.TRI,env:k.DOWN,g:.6})]),{loud:.35}),munch:k=>k.mix([k.chip(
+0,.05,3e3,{w:"noise",env:k.DOWN,g:1}),k.chip(.06,.07,1700,{w:"noise",env:k.DOWN,g:.7}),k.chip(0,.07,210,{w:k.TRI,env:k.DOWN})],{loud:.45}),meep:k=>k.mix([k.chip(0,.13,[[0,494],[.5,
+622],[1,587]],{w:k.throat(622,NOSE2,.3),env:k.FADE,g:1.2}),k.chip(0,.13,[[0,988],[.5,1245],[1,1175]],{w:k.TRI,env:k.FADE,g:.35})],{loud:.45}),plate:k=>k.mix([[0,1320],[0,2090],[.02,
+3310]].map(([t,f],i)=>k.chip(t,.5-i*.12,f,{w:k.TRI,env:k.FADE,g:1-i*.3})),{loud:.45}),cowbell:k=>k.mix([k.chip(0,.16,562,{duty:.5,env:k.DOWN}),k.chip(0,.13,845,{duty:.5,env:k.DOWN,
+g:.8}),k.chip(0,.02,5200,{w:"noise",env:k.DOWN,g:.4})],{loud:.5}),thankyou:k=>k.mix([[0,.12,165,196],[.15,.1,196,185],[.3,.6,220,247,131]].map(([t,d,...f])=>ah(k,t,d,...f)),{loud:.6,
+echo:[.13,.35]}),jabber:k=>k.mix([0,.13,.24,.4,.5,.63,.8].map((t,i)=>ah(k,t,.09,[330,415,294,466,370,311,440][i],[415,330,392,370,494,392,294][i])),{loud:.55}),burp:k=>k.mix([k.chip(
+0,.34,[[0,98],[.4,131],[1,73]],{w:k.throat(110,OPEN2,.5),vib:[11,.35],env:k.SWELL}),k.chip(0,.3,900,{w:"noise",env:k.SWELL,g:.2})],{loud:.55}),unravel:k=>k.mix(Array.from({length:11},
+(_,i)=>k.chip(i*.055,.035,700+i*70,{w:k.TRI,env:k.DOWN,g:.7})),{loud:.45})},cues:{shake:{8:"rustle",16:"rustle",24:"rustle",45:"puff"},yawn:{10:"yawn"},sneeze:{14:"sneeze",30:"oh",
+72:"hm"},bump:{34:"knock",49:"sorry",60:"hm"},moth:{13:"puff",52:"hm",101:"rustle"},spit:{6:"hm",22:"spit",38:"splat",50:"chew"},flute:{0:"part"},lost:{20:"what",41:"hello",57:"gla\
+d"},comb:{14:"rustle",24:"rustle",34:"rustle",44:"rustle",62:"what",96:"gulp"},clip:{26:"snap",45:"alarm",102:"snap",106:"hm"},torch:{24:"snap",40:"what",98:"what",105:"snap"},darts:{
+32:"whoosh",52:"oh",62:"glad"},specs:{18:"rustle",32:"glad",70:"glad",104:"rustle"},tunes:{0:"bossa"},well:{6:"hm"},call:{5:"hello",18:"hello",36:"meep",44:"meep",52:"meep"},thanks:{
+26:"whoosh",42:"rustle",52:"meep",60:"meep"},wave:{4:"hello"},ask:{8:"what",56:"what"},knock:again([8,18,28],"knock"),ring:{0:"bell",14:"bell",28:"bell",46:"what"},lift:{16:"puff",
+26:"hello"},party:{6:"hop",20:"thump",36:"thump",52:"thump",60:"glad"},dance:{2:"groove"},cheer:{4:"glad"},proud:{8:"glad",48:"what"},saw:{4:"whoosh",20:"alarm",60:"hm"},sorry:{14:"\
+sorry",52:"sorry"},dizzy:{0:"what"},faint:{10:"creak",19:"thump",62:"what",84:"hm"},rain:{10:"drip",24:"drip",38:"drip",52:"drip",66:"sorry",83:"rustle"},wake:{4:"hop",15:"thump",24:"\
+hm"},stretch:{16:"creak",44:"creak",50:"yawn"},hearts:{6:"glad"},nuzzle:{12:"rustle",24:"hm"},ruffle:{2:"rustle",12:"rustle",47:"puff",58:"what"},hum:{6:"grumble",53:"spit"},drag:{
+10:"what"},fall:{0:"alarm"},land:{1:"thump",30:"hm"},shaken:again([0,12],"rustle"),woozy:{6:"sorry",54:"hm"},run:{2:"alarm"},flee:{2:"alarm"},jump:{6:"hop",15:"oh",24:"thump",42:"h\
+m"},leap:{8:"hm",20:"oh"},pronk:{4:"boing",20:"thump"},skid:{0:"slide",22:"hm",42:"hm"},give:{16:"thump",30:"hello"},take:{15:"rustle",34:"what"},coin:{8:"rustle",30:"coin",38:"wha\
+t",58:"glad"},...Object.fromEntries(["eat","eat-hay","eat-carrot","eat-popcorn"].map(a2=>[a2,meal])),"eat-cactus":{...meal,12:"what"},"eat-bunch":{12:"sniff",20:"sniff",36:"glad",61:"\
+munch",78:"chew",90:"chew",102:"chew",114:"munch",126:"glad"},"eat-floss":{8:"munch",16:"chew",34:"munch",42:"chew",60:"munch",68:"chew",88:"snap",106:"chew",116:"munch",134:"gulp",
+138:"glad"},drink:{12:"slurp",28:"slurp",44:"slurp",68:"drip",77:"rustle"},tummy:{8:"tummy",42:"hello"},hungry:{8:"sniff",26:"sniff",44:"sniff",68:"sorry"},plate:{10:"plate",26:"pl\
+ate",42:"plate",64:"sorry"},beg:{6:"what",44:"chew"},full:{20:"tummy",34:"burp",52:"glad"},ball:{22:"knock",46:"knock",64:"what",70:"glad"},grow:{6:"levelup",20:"rustle",40:"glad"},
+sing:again([2,34],"tune"),scared:{1:"alarm"},ko:{0:"oh",11:"thump"},getup:{20:"thump",34:"hm"},hero:{4:"fanfare",24:"heroic"},slip:{0:"oh",4:"slide",17:"thump",58:"hm"},homage:{12:"\
+hello"},dine:{6:"munch",22:"chew",38:"munch",54:"chew"},greet:{8:"hello",38:"hello"},who:{10:"sniff",26:"sniff",44:"what",60:"glad"},spat:{6:"hm",20:"spit",40:"what"},bonk:{2:"knoc\
+k",14:"what"},flakes:{10:"snow",60:"snow",118:"what",128:"rustle"},snowllama:{12:"snow",34:"snow",56:"snow",78:"snow",110:"glad"},skate:{1:"waltz",2:"ice",32:"ice"},icicle:{14:"puf\
+f",32:"puff",50:"puff",60:"ice",78:"crack",86:"chew"},off:{18:"tick",27:"yawn"},cousin:{12:"squeak",58:"jabber",90:"jabber",128:"whoosh"},emperor:{7:"clink",22:"gulp",45:"boom",58:"\
+royal",92:"glad",148:"boom",164:"what"},player:{14:"tick",26:"disco",98:"alarm",140:"powerdown"},credits:{14:"savanna",74:"meep",94:"meep",120:"sorry"},drama:{14:"opera",62:"oh",93:"\
+thump",116:"splat",152:"glad"},two:{36:"what",58:"hello",64:"hello",78:"creak",96:"creak",128:"hm",140:"hm"},justice:{20:"opera",116:"clink",134:"clink",150:"hm"},swing:{37:"whoosh",
+65:"whoosh",93:"crack",98:"glad",130:"thump",142:"thump",160:"chew"},abbey:{14:"riff",78:"camera",100:"riff"},selfie:{20:"island",78:"camera",100:"chew"},carpet:{6:"rustle",14:"who\
+osh",40:"magic",60:"desert",98:"oh",160:"thump"},mop:{22:"splash",40:"squeak",58:"squeak",76:"squeak",94:"squeak",106:"twinkle",122:"rustle",146:"what"},rapunzel:{26:"hello",36:"ru\
+stle",62:"creak",84:"creak",106:"creak",134:"meep",142:"glad"},barber:{...again([28,36,44,52,60],"snap"),72:"meep",98:"alarm",133:"whoosh",150:"hm"},coyote:{18:"west",68:"chew",94:"\
+twang",104:"oh",118:"whistle",127:"thump",150:"hm"},luck:{14:"tiptoe",45:"boom",83:"clatter",109:"thump",126:"glad"},cowbell:{...again([22,38,54,70],"cowbell"),60:"meep",86:"funk",
+...again([88,104,120,136],"cowbell")},quiff:{16:"rustle",24:"pop",40:"surfrock",118:"thankyou",158:"rustle"},thread:{24:"meep",36:"unravel",56:"unravel",76:"unravel",98:"what",132:"\
+unravel",168:"hm"},noon:{14:"west",86:"hm",103:"spit",118:"whoosh",128:"glad",150:"hello"},circle:{12:"savanna",84:"meep",100:"hm"},chess:{44:"knock",72:"what",112:"knock",126:"cla\
+tter",134:"glad"},optician:{24:"what",64:"what",110:"what",134:"bell",142:"glad"},flake:{4:"snow",46:"twinkle",60:"what",94:"puff",106:"sorry"},slalom:{18:"snowtune",46:"knock",70:"\
+knock",94:"knock",118:"knock",146:"glad"},pole:{30:"ice",50:"what",78:"creak",106:"creak",132:"pop",152:"sorry"},guard:{4:"march",62:"meep",94:"hop",122:"puff",134:"chuckle"},"stea\
+l-saber":{22:"saber",40:"clang",58:"saber",72:"clang",90:"saber",104:"clang",120:"glad"},"steal-captcha":{...again([26,36,46,56,66,76,86,96,106],"key"),114:"tada",128:"glad"},"stea\
+l-matrix":{34:"whoosh",46:"munch",60:"chew",74:"whoosh",112:"what"},"steal-juggle":{18:"whoosh",34:"whoosh",50:"whoosh",72:"what",92:"knock",102:"knock",112:"splat",122:"hm"},"stea\
+l-wire":{...again([24,40,56],"munch"),68:"chew"}},bag:{first:wool,last:{11:"rustle",5:"rustle"}},soft:{idle:{4:"chew",28:"chew",91:"puff"},sway:{50:"hm"},stare:{42:"hm"},lamp:{12:"\
+hm",40:"hm",76:"what",102:"hm"},story:{6:"sniff",30:"sniff",54:"page",96:"glad"},paint:{6:"scribble",24:"scribble",44:"scribble",64:"scribble",110:"glad"},stars:{12:"cricket",58:"o\
+h"},nod:{8:"tune"},mind:{100:"chew"},types:{2:"key",10:"key",18:"key",26:"key",34:"key",48:"hm"},load:{2:"engine",40:"whirr",74:"glad"},pack:again([15,49,83],"rustle"),think:{8:"hm",
+40:"chew",64:"hm"},pace:{20:"hm",68:"hm"},ponder:{10:"what",68:"hm",80:"glad"},read:{6:"sniff",34:"sniff",60:"sniff",84:"what"},dig:{9:"rustle",30:"thump",53:"rustle",74:"thump",97:"\
+rustle",118:"glad"},mend:{11:"knock",27:"knock",43:"knock",59:"knock",75:"knock",84:"what"},work:again([0,8,16,24,32,40,48,56,64,72],"key"),rush:again([0,12,24,36],"keys"),scribe:{
+6:"scribble",36:"scribble",66:"scribble",96:"hm"},crew:{6:"hm",20:"meep",36:"meep"},teach:{8:"meep",28:"meep",48:"meep",74:"glad"},sleep:{11:"snore",60:"snore",110:"snore"},loaf:{11:"\
+snore",60:"snore",154:"chew"},sneak:{0:"step",12:"step",24:"step",36:"step"},back:{30:"what"},roof:{10:"chew",74:"hm",116:"chew"},peek:{24:"chew",74:"hm"},barrier:{20:"chew",60:"hm"}}}}})(
+HOME);var packs=["cobble","rollo","bruno","gus","moby","brick","nimbo","nook","dunk","mop"].map(id3=>{let p=PIXEL_MASCOTS[id3];return p.colours||=[],p.achievements=achievementsFor(
+p),p.badge=(a2,got)=>badge(id3,a2,got),p});var style_default2=`/* DSH's own colours, handed to the player and used by the panel */
 .pxm-layer,
 .pxm-ui {
   --pxm-font: var(--dsw-alias-font-family, system-ui, sans-serif);
@@ -19373,53 +19453,54 @@ e bread?":"Möchtest du etwas Brot?","Please, have mine as well.":"Bitte, nimm m
 Gus","I believe this is yours.":"Ich glaube, das gehört dir.","Same time tomorrow.":"Morgen um dieselbe Zeit.","Good heavens.":"Du meine Güte.","Lovely chap. Hardly said a word.":"\
 Netter Kerl. Hat kaum ein Wort gesagt.","Somebody said duck. I said: yes?":"Jemand hat Ente gesagt. Ich sagte: ja, bitte?","One does feel rather small up there.":"Man fühlt sich re\
 cht klein dort oben.","I waved. Nobody was in.":"Ich habe gewinkt. Es war niemand da.","Oh, a pond!":"Oh, ein Teich!","It was three centimetres deep.":"Er war drei Zentimeter tief.",
-"A llama who sees nothing, and knows the way":"Ein Lama, das nichts sieht und den Weg kennt","Is it raining?":"Regnet es?",Hay:"Heu",Popcorn:"Popcorn","Bunch of flowers":"Blumen­st\
-rauß",Comb:"Kamm","Hair clip":"Haarspange",Torch:"Taschenlampe","Thick book":"Dickes Buch",Dart:"Dartpfeil","Pan pipes":"Panflöte","Old map":"Alte Landkarte","Just wool":"Nur Wol\
-le",Bell:"Glocke",Tie:"Krawatte",Pompoms:"Bommeln","Sunglasses, to be safe":"Sonnenbrille, zur Sicherheit",Bow:"Schleife",Lampshade:"Lampenschirm",Curlers:"Lockenwickler",Headlamp:"\
-Stirnlampe","Hat from the Andes":"Mütze aus den Anden","A bird who lives there now":"Ein Vogel, der jetzt dort wohnt","More ears":"Noch mehr Ohren","Acorn cap":"Eichelhut","Mirror\
- ball":"Discokugel",Bee:"Biene","Easter egg":"Osterei","Ghost, holes in the wrong place":"Gespenst, Löcher an der falschen Stelle","Rug from the old palace":"Teppich aus dem alten\
- Palast","Fresh from the barber":"Frisch vom Friseur","In disguise":"Verkleidet",Piñata:"Piñata",Astronaut:"Astronaut","If looks could grill":"Wenn Blicke grillen könnten","Hat \
-with legs":"Mütze mit Beinen",Rust:"Rost",Cream:"Creme","Milk and chocolate":"Milch und Schokolade",Grey:"Grau",Coal:"Kohle","Play the pan pipes":"Panflöte spielen","Get the carp\
-et out":"Den Teppich holen","Sing the king's songs":"Die Lieder des Königs singen",Spit:"Spucken","Show us your eyes":"Zeig uns deine Augen","Walk backwards":"Rückwärts gehen","\
-Lead the way":"Vorangehen","Say hello to somebody":"Jemanden begrüßen","Play blind man's buff":"Blinde Kuh spielen","Aim at nobody":"Auf niemanden zielen","A relative of somebody":"\
-Irgendwessen Verwandter","Some families have one like this, and nobody can follow a word":"In manchen Familien gibt es so einen, und niemand versteht ein Wort","He used to be someb\
-ody":"Er war einmal jemand","He was important once, until he drank from the wrong bottle":"Früher war er wichtig, bis er aus der falschen Flasche trank","The best player of 1997":"\
-Der beste Spieler von 1997","It really was good at one thing, and it was not kind to him":"Eins konnte es wirklich gut, und nett zu ihm war es nicht","Those responsible":"Die Veran\
-twortlichen","They have been replaced at great expense":"Sie wurden unter großem Aufwand ersetzt","Such a drama":"So ein Drama","Every group chat has one of these":"In jeder Chatg\
-ruppe gibt es so einen","Which way?":"Wo geht es lang?","A doctor who talked to animals knew one with two heads":"Ein Doktor, der mit Tieren sprach, kannte eins mit zwei Köpfen","\
-Blind, as it should be":"Blind, wie es sich gehört","She stands on the courthouse, and she can't see either":"Sie steht auf dem Gericht und kann auch nichts sehen","Three goes":"D\
-rei Versuche","There is a party, and something colourful hangs over it":"Es ist ein Fest, und etwas Buntes hängt darüber","Across the road":"Über die Straße","Four of them, a z\
-ebra crossing, and a street in London":"Vier von ihnen, ein Zebrastreifen und eine Straße in London","They came for the ruins":"Sie kamen wegen der Ruinen","A famous old city in t\
-he mountains. Somebody is in the way":"Eine berühmte alte Stadt in den Bergen. Jemand steht im Bild","It still flies":"Er fliegt noch","It is somewhere under his fringe, rolled up":"\
-Er liegt irgendwo unter seinen Fransen, aufgerollt","Somebody had to":"Einer musste es tun","Has the floor always been so clean?":"War der Boden schon immer so sauber?","Let it dow\
-n":"Lass es herunter","There is a tower without stairs":"Es gibt einen Turm ohne Treppe","Only the ends, please":"Nur die Spitzen, bitte","It would take somebody small, and very qu\
-ick":"Dafür müsste jemand klein sein, und sehr schnell","Nobody told him":"Niemand hat es ihm gesagt","You only fall once you look down":"Man fällt erst, wenn man nach unten scha\
-ut","A nice quiet walk":"Ein schöner ruhiger Spaziergang","He has never had an accident, he says":"Er hatte noch nie einen Unfall, sagt er","More of it":"Mehr davon","There is a f\
-ever, and only one thing helps":"Es gibt ein Fieber, und nur eins hilft dagegen","He has left the building":"Er hat das Haus verlassen","That fringe goes the other way, too":"Die F\
-ransen gehen auch andersherum","One loose end":"Ein loser Faden","It should have been left alone":"Man hätte ihn in Ruhe lassen sollen","This town is not big enough for him and a \
-cactus":"Diese Stadt ist zu klein für ihn und einen Kaktus","Somebody was born, and everybody has to see it":"Jemand wurde geboren, und alle müssen es sehen","Without looking":"O\
-hne hinzusehen","Grandmasters do it with a blindfold":"Großmeister machen es mit verbundenen Augen","The first line, please":"Die erste Zeile, bitte","He has an appointment about \
-his eyes":"Er hat einen Termin wegen seiner Augen","Pin it on":"Steck ihn an","A game for birthdays, and he is good at the first half":"Ein Spiel für Geburtstage, und in der ersten\
- Hälfte ist er gut","It was dark up there":"Es war dunkel da oben","One landed on him":"Eins ist auf ihm gelandet","Every single gate":"Jedes einzelne Tor","Dress him for the snow\
-, and keep out of the way":"Zieh ihn für den Schnee an und geh aus dem Weg","They told him not to":"Sie haben ihn gewarnt","Something warm to wear, a lamp post, and hard frost":"E\
-twas Warmes zum Anziehen, eine Laterne und strenger Frost","On duty":"Im Dienst","They are not allowed to laugh":"Sie dürfen nicht lachen","It is in there somewhere":"Er steckt da\
- irgendwo drin","Give him a comb 5 times":"Gib ihm 5-mal einen Kamm","It tickles":"Es kitzelt","Feed him 10 cactuses":"Füttere ihn mit 10 Kakteen","So that is what it looks like":"\
-So sieht das also aus","Give him a hair clip 5 times":"Gib ihm 5-mal eine Haarspange","From the high mountains":"Vom hohen Gebirge","Have him play the pan pipes 10 times":"Lass ihn\
- 10-mal Panflöte spielen","What was that?":"Was war das?","With his eyes shut":"Mit geschlossenen Augen","See him play chess, judge and swing a stick":"Sieh ihn Schach spielen, ri\
-chten und einen Stock schwingen","He says they all look the same":"Er sagt, sie sehen alle gleich aus","The whole herd":"Die ganze Herde","It smells like a sad ending.":"Es riecht \
-nach einem traurigen Ende.","Chapter one: paper. Chapter two: more paper.":"Kapitel eins: Papier. Kapitel zwei: mehr Papier.","I read it twice. It was a menu.":"Ich habe es zweimal\
- gelesen. Es war eine Speisekarte.","Very moving. I may have held it upside down.":"Sehr ergreifend. Vielleicht hielt ich es verkehrt herum.","It is about a llama. They all are.":"\
-Es geht um ein Lama. Das tun sie alle.","A good book. A little dry.":"Ein gutes Buch. Ein bisschen trocken.","Here. I think it is a letter. Or a cat.":"Hier. Ich glaube, es ist ein\
- Brief. Oder eine Katze.","This was in front of my nose. It is yours, probably.":"Das lag vor meiner Nase. Es gehört dir, vermutlich.","Is something on?":"Läuft gerade etwas?","B\
-ehind you! Or in front!":"Hinter dir! Oder vor dir!","That was the lamp.":"Das war die Lampe.","I saw that coming.":"Das habe ich kommen sehen.","Everybody behind me. I know the wa\
-y.":"Alle hinter mich. Ich kenne den Weg.","So. Here we are.":"So. Da sind wir.","This is a wall.":"Das ist eine Wand.","And what a wall!":"Und was für eine Wand!","Good day, $!":"\
-Guten Tag, $!","I am $.":"Ich bin $.","Yes. $. You have changed.":"Ja. $. Du hast dich verändert.","I give up.":"Ich gebe auf.","And if you see $, say hello.":"Und wenn du $ siehs\
-t, sag schöne Grüße.","$! There you are.":"$! Da bist du ja.","You there! I have had enough.":"Du da! Mir reicht es.","Let that be a lesson to you.":"Lass dir das eine Lehre sei\
-n.","I am it. No peeking!":"Ich bin dran. Nicht gucken!","Ready or not!":"Ich komme!","Hm. A cushion.":"Hm. Ein Kissen.","Somebody left a coat here.":"Da hat jemand einen Mantel li\
-egen lassen.","Got you, $!":"Hab dich, $!","You are very quiet today.":"Du bist heute sehr still.","Pin the tail on it, they said.":"Steck den Schwanz dran, haben sie gesagt.","The\
-re. A perfect fit.":"So. Passt genau.","What did I pin it on?":"Woran habe ich ihn gesteckt?","Ah. That is where I left it.":"Ah. Da habe ich ihn also gelassen.","Still there.":"No\
-ch da.","Very dark up there. As usual.":"Sehr dunkel da oben. Wie immer.","Somebody should put a lamp up.":"Jemand sollte da oben eine Lampe aufhängen.","I can see my house from h\
-ere!":"Ich kann mein Haus von hier sehen!","It was a very nice house.":"Es war ein sehr schönes Haus.","Nobody noticed.":"Niemand hat es gemerkt."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+"Our take on Llama and Ollama: a llama who sees nothing, and knows the way":"Unsere Version von Llama und Ollama: ein Lama, das nichts sieht und den Weg kennt","Llama and Ollama":"\
+Llama und Ollama","Meta or Ollama":"Meta oder Ollama","Is it raining?":"Regnet es?",Hay:"Heu",Popcorn:"Popcorn","Bunch of flowers":"Blumen­strauß",Comb:"Kamm","Hair clip":"Haarsp\
+ange",Torch:"Taschenlampe","Thick book":"Dickes Buch",Dart:"Dartpfeil","Pan pipes":"Panflöte","Old map":"Alte Landkarte","Just wool":"Nur Wolle",Bell:"Glocke",Tie:"Krawatte",Pompoms:"\
+Bommeln","Sunglasses, to be safe":"Sonnenbrille, zur Sicherheit",Bow:"Schleife",Lampshade:"Lampenschirm",Curlers:"Lockenwickler",Headlamp:"Stirnlampe","Hat from the Andes":"Mütze a\
+us den Anden","A bird who lives there now":"Ein Vogel, der jetzt dort wohnt","More ears":"Noch mehr Ohren","Acorn cap":"Eichelhut","Mirror ball":"Discokugel",Bee:"Biene","Easter eg\
+g":"Osterei","Ghost, holes in the wrong place":"Gespenst, Löcher an der falschen Stelle","Rug from the old palace":"Teppich aus dem alten Palast","Fresh from the barber":"Frisch v\
+om Friseur","In disguise":"Verkleidet",Piñata:"Piñata",Astronaut:"Astronaut","If looks could grill":"Wenn Blicke grillen könnten","Hat with legs":"Mütze mit Beinen",Rust:"Rost",
+Cream:"Creme","Milk and chocolate":"Milch und Schokolade",Grey:"Grau",Coal:"Kohle","Play the pan pipes":"Panflöte spielen","Get the carpet out":"Den Teppich holen","Sing the king'\
+s songs":"Die Lieder des Königs singen",Spit:"Spucken","Show us your eyes":"Zeig uns deine Augen","Walk backwards":"Rückwärts gehen","Lead the way":"Vorangehen","Say hello to so\
+mebody":"Jemanden begrüßen","Play blind man's buff":"Blinde Kuh spielen","Aim at nobody":"Auf niemanden zielen","A relative of somebody":"Irgendwessen Verwandter","Some families \
+have one like this, and nobody can follow a word":"In manchen Familien gibt es so einen, und niemand versteht ein Wort","He used to be somebody":"Er war einmal jemand","He was impo\
+rtant once, until he drank from the wrong bottle":"Früher war er wichtig, bis er aus der falschen Flasche trank","The best player of 1997":"Der beste Spieler von 1997","It really \
+was good at one thing, and it was not kind to him":"Eins konnte es wirklich gut, und nett zu ihm war es nicht","Those responsible":"Die Verantwortlichen","They have been replaced a\
+t great expense":"Sie wurden unter großem Aufwand ersetzt","Such a drama":"So ein Drama","Every group chat has one of these":"In jeder Chatgruppe gibt es so einen","Which way?":"W\
+o geht es lang?","A doctor who talked to animals knew one with two heads":"Ein Doktor, der mit Tieren sprach, kannte eins mit zwei Köpfen","Blind, as it should be":"Blind, wie es \
+sich gehört","She stands on the courthouse, and she can't see either":"Sie steht auf dem Gericht und kann auch nichts sehen","Three goes":"Drei Versuche","There is a party, and so\
+mething colourful hangs over it":"Es ist ein Fest, und etwas Buntes hängt darüber","Across the road":"Über die Straße","Four of them, a zebra crossing, and a street in London":"\
+Vier von ihnen, ein Zebrastreifen und eine Straße in London","They came for the ruins":"Sie kamen wegen der Ruinen","A famous old city in the mountains. Somebody is in the way":"E\
+ine berühmte alte Stadt in den Bergen. Jemand steht im Bild","It still flies":"Er fliegt noch","It is somewhere under his fringe, rolled up":"Er liegt irgendwo unter seinen Franse\
+n, aufgerollt","Somebody had to":"Einer musste es tun","Has the floor always been so clean?":"War der Boden schon immer so sauber?","Let it down":"Lass es herunter","There is a tow\
+er without stairs":"Es gibt einen Turm ohne Treppe","Only the ends, please":"Nur die Spitzen, bitte","It would take somebody small, and very quick":"Dafür müsste jemand klein sein,\
+ und sehr schnell","Nobody told him":"Niemand hat es ihm gesagt","You only fall once you look down":"Man fällt erst, wenn man nach unten schaut","A nice quiet walk":"Ein schöner r\
+uhiger Spaziergang","He has never had an accident, he says":"Er hatte noch nie einen Unfall, sagt er","More of it":"Mehr davon","There is a fever, and only one thing helps":"Es gib\
+t ein Fieber, und nur eins hilft dagegen","He has left the building":"Er hat das Haus verlassen","That fringe goes the other way, too":"Die Fransen gehen auch andersherum","One loo\
+se end":"Ein loser Faden","It should have been left alone":"Man hätte ihn in Ruhe lassen sollen","This town is not big enough for him and a cactus":"Diese Stadt ist zu klein für i\
+hn und einen Kaktus","Somebody was born, and everybody has to see it":"Jemand wurde geboren, und alle müssen es sehen","Without looking":"Ohne hinzusehen","Grandmasters do it with\
+ a blindfold":"Großmeister machen es mit verbundenen Augen","The first line, please":"Die erste Zeile, bitte","He has an appointment about his eyes":"Er hat einen Termin wegen sei\
+ner Augen","Pin it on":"Steck ihn an","A game for birthdays, and he is good at the first half":"Ein Spiel für Geburtstage, und in der ersten Hälfte ist er gut","It was dark up th\
+ere":"Es war dunkel da oben","One landed on him":"Eins ist auf ihm gelandet","Every single gate":"Jedes einzelne Tor","Dress him for the snow, and keep out of the way":"Zieh ihn fü\
+r den Schnee an und geh aus dem Weg","They told him not to":"Sie haben ihn gewarnt","Something warm to wear, a lamp post, and hard frost":"Etwas Warmes zum Anziehen, eine Laterne u\
+nd strenger Frost","On duty":"Im Dienst","They are not allowed to laugh":"Sie dürfen nicht lachen","It is in there somewhere":"Er steckt da irgendwo drin","Give him a comb 5 times":"\
+Gib ihm 5-mal einen Kamm","It tickles":"Es kitzelt","Feed him 10 cactuses":"Füttere ihn mit 10 Kakteen","So that is what it looks like":"So sieht das also aus","Give him a hair cl\
+ip 5 times":"Gib ihm 5-mal eine Haarspange","From the high mountains":"Vom hohen Gebirge","Have him play the pan pipes 10 times":"Lass ihn 10-mal Panflöte spielen","What was that?":"\
+Was war das?","With his eyes shut":"Mit geschlossenen Augen","See him play chess, judge and swing a stick":"Sieh ihn Schach spielen, richten und einen Stock schwingen","He says the\
+y all look the same":"Er sagt, sie sehen alle gleich aus","The whole herd":"Die ganze Herde","It smells like a sad ending.":"Es riecht nach einem traurigen Ende.","Chapter one: pap\
+er. Chapter two: more paper.":"Kapitel eins: Papier. Kapitel zwei: mehr Papier.","I read it twice. It was a menu.":"Ich habe es zweimal gelesen. Es war eine Speisekarte.","Very mov\
+ing. I may have held it upside down.":"Sehr ergreifend. Vielleicht hielt ich es verkehrt herum.","It is about a llama. They all are.":"Es geht um ein Lama. Das tun sie alle.","A go\
+od book. A little dry.":"Ein gutes Buch. Ein bisschen trocken.","Here. I think it is a letter. Or a cat.":"Hier. Ich glaube, es ist ein Brief. Oder eine Katze.","This was in front \
+of my nose. It is yours, probably.":"Das lag vor meiner Nase. Es gehört dir, vermutlich.","Is something on?":"Läuft gerade etwas?","Behind you! Or in front!":"Hinter dir! Oder vo\
+r dir!","That was the lamp.":"Das war die Lampe.","I saw that coming.":"Das habe ich kommen sehen.","Everybody behind me. I know the way.":"Alle hinter mich. Ich kenne den Weg.","S\
+o. Here we are.":"So. Da sind wir.","This is a wall.":"Das ist eine Wand.","And what a wall!":"Und was für eine Wand!","Good day, $!":"Guten Tag, $!","I am $.":"Ich bin $.","Yes. \
+$. You have changed.":"Ja. $. Du hast dich verändert.","I give up.":"Ich gebe auf.","And if you see $, say hello.":"Und wenn du $ siehst, sag schöne Grüße.","$! There you are.":"\
+$! Da bist du ja.","You there! I have had enough.":"Du da! Mir reicht es.","Let that be a lesson to you.":"Lass dir das eine Lehre sein.","I am it. No peeking!":"Ich bin dran. Nich\
+t gucken!","Ready or not!":"Ich komme!","Hm. A cushion.":"Hm. Ein Kissen.","Somebody left a coat here.":"Da hat jemand einen Mantel liegen lassen.","Got you, $!":"Hab dich, $!","Yo\
+u are very quiet today.":"Du bist heute sehr still.","Pin the tail on it, they said.":"Steck den Schwanz dran, haben sie gesagt.","There. A perfect fit.":"So. Passt genau.","What d\
+id I pin it on?":"Woran habe ich ihn gesteckt?","Ah. That is where I left it.":"Ah. Da habe ich ihn also gelassen.","Still there.":"Noch da.","Very dark up there. As usual.":"Sehr \
+dunkel da oben. Wie immer.","Somebody should put a lamp up.":"Jemand sollte da oben eine Lampe aufhängen.","I can see my house from here!":"Ich kann mein Haus von hier sehen!","It\
+ was a very nice house.":"Es war ein sehr schönes Haus.","Nobody noticed.":"Niemand hat es gemerkt."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",snailParcel:"Un hatillo del correo caracol: áb\
 relo",snailHere:"¡El correo caracol!",snailBrought:"Del correo caracol: {what}",snailKept:"Nuevo entre los atuendos: {what}. Haz clic aquí para ponérselo.",seasonNew:"Nuevo para\
  la temporada: {what}",rewardNew:"Un regalo para ti: {what}",coins:"Monedas: {n}",coinsHelp:"Cada nivel nuevo trae una moneda, y el primer hatillo del correo caracol de cada día, t\
@@ -19884,52 +19965,53 @@ Lo tomaré como una disculpa.","Would you care for some bread?":"¿Te apetece un
 "I have time.":"Tengo tiempo.","Thank you, Gus.":"Gracias, Gus.",Gus:"Gus","I believe this is yours.":"Creo que esto es tuyo.","Same time tomorrow.":"Mañana a la misma hora.","Goo\
 d heavens.":"Cielo santo.","Lovely chap. Hardly said a word.":"Un tipo encantador. Apenas dijo una palabra.","Somebody said duck. I said: yes?":"Alguien dijo pato. Yo dije: ¿sí?",
 "One does feel rather small up there.":"Uno se siente bastante pequeño ahí arriba.","I waved. Nobody was in.":"Saludé. No había nadie.","Oh, a pond!":"¡Oh, un estanque!","It w\
-as three centimetres deep.":"Tenía tres centímetros de profundidad.","A llama who sees nothing, and knows the way":"Una llama que no ve nada y conoce el camino","Is it raining?":"\
-¿Está lloviendo?",Hay:"Heno",Popcorn:"Palomitas","Bunch of flowers":"Ramo de flores",Comb:"Peine","Hair clip":"Horquilla",Torch:"Linterna","Thick book":"Libro gordo",Dart:"Dardo",
-"Pan pipes":"Flauta de Pan","Old map":"Mapa viejo","Just wool":"Solo lana",Bell:"Cencerro",Tie:"Corbata",Pompoms:"Pompones","Sunglasses, to be safe":"Gafas de sol, por si acaso",Bow:"\
-Lazo",Lampshade:"Pantalla de lámpara",Curlers:"Rulos",Headlamp:"Linterna frontal","Hat from the Andes":"Gorro de los Andes","A bird who lives there now":"Un pájaro que ahora vive \
-ahí","More ears":"Más orejas","Acorn cap":"Gorro de bellota","Mirror ball":"Bola de espejos",Bee:"Abeja","Easter egg":"Huevo de Pascua","Ghost, holes in the wrong place":"Fantasm\
-a, con los agujeros donde no tocan","Rug from the old palace":"Alfombra del viejo palacio","Fresh from the barber":"Recién salido de la peluquería","In disguise":"Disfrazado",Piñata:"\
-Piñata",Astronaut:"Astronauta","If looks could grill":"Si las miradas asaran","Hat with legs":"Gorro con patas",Rust:"Óxido",Cream:"Crema","Milk and chocolate":"Leche y chocolate",
-Grey:"Gris",Coal:"Carbón","Play the pan pipes":"Tocar la flauta de Pan","Get the carpet out":"Sacar la alfombra","Sing the king's songs":"Cantar las canciones del rey",Spit:"Escup\
-ir","Show us your eyes":"Enséñanos los ojos","Walk backwards":"Andar hacia atrás","Lead the way":"Ir delante","Say hello to somebody":"Saludar a alguien","Play blind man's buff":"\
-Jugar a la gallinita ciega","Aim at nobody":"Apuntar a nadie","A relative of somebody":"Pariente de alguien","Some families have one like this, and nobody can follow a word":"En al\
-gunas familias hay uno así, y nadie entiende ni una palabra","He used to be somebody":"Antes era alguien","He was important once, until he drank from the wrong bottle":"Fue import\
-ante, hasta que bebió de la botella equivocada","The best player of 1997":"El mejor jugador de 1997","It really was good at one thing, and it was not kind to him":"Se le daba muy \
-bien una cosa, y no fue amable con él","Those responsible":"Los responsables","They have been replaced at great expense":"Han sido sustituidos con gran gasto","Such a drama":"Qué \
-drama","Every group chat has one of these":"En todos los chats de grupo hay uno así","Which way?":"¿Por dónde?","A doctor who talked to animals knew one with two heads":"Un doct\
-or que hablaba con los animales conocía uno con dos cabezas","Blind, as it should be":"Ciega, como debe ser","She stands on the courthouse, and she can't see either":"Está en lo a\
-lto del juzgado y tampoco ve nada","Three goes":"Tres intentos","There is a party, and something colourful hangs over it":"Hay una fiesta y algo de colores cuelga encima","Across t\
-he road":"Al otro lado de la calle","Four of them, a zebra crossing, and a street in London":"Cuatro de ellos, un paso de cebra y una calle de Londres","They came for the ruins":"V\
-inieron por las ruinas","A famous old city in the mountains. Somebody is in the way":"Una famosa ciudad antigua en las montañas. Alguien estorba","It still flies":"Todavía vuela",
-"It is somewhere under his fringe, rolled up":"Está por ahí debajo del flequillo, enrollada","Somebody had to":"Alguien tenía que hacerlo","Has the floor always been so clean?":"\
-¿El suelo siempre ha estado tan limpio?","Let it down":"Suéltalo","There is a tower without stairs":"Hay una torre sin escaleras","Only the ends, please":"Solo las puntas, por fa\
-vor","It would take somebody small, and very quick":"Haría falta alguien pequeño y muy rápido","Nobody told him":"Nadie se lo dijo","You only fall once you look down":"Solo te c\
-aes cuando miras abajo","A nice quiet walk":"Un paseo tranquilo","He has never had an accident, he says":"Nunca ha tenido un accidente, dice","More of it":"Más de eso","There is a\
- fever, and only one thing helps":"Hay una fiebre, y solo una cosa ayuda","He has left the building":"Ha abandonado el edificio","That fringe goes the other way, too":"Ese flequill\
-o también va hacia el otro lado","One loose end":"Un hilo suelto","It should have been left alone":"Había que dejarlo en paz","This town is not big enough for him and a cactus":"\
-Este pueblo es pequeño para él y un cactus","Somebody was born, and everybody has to see it":"Ha nacido alguien y todos tienen que verlo","Without looking":"Sin mirar","Grandmast\
-ers do it with a blindfold":"Los grandes maestros lo hacen con los ojos vendados","The first line, please":"La primera línea, por favor","He has an appointment about his eyes":"Ti\
-ene cita por lo de los ojos","Pin it on":"Pónsela","A game for birthdays, and he is good at the first half":"Un juego de cumpleaños, y la primera mitad se le da bien","It was dar\
-k up there":"Estaba oscuro allí arriba","One landed on him":"Uno aterrizó encima de él","Every single gate":"Todas y cada una de las puertas","Dress him for the snow, and keep o\
-ut of the way":"Vístelo para la nieve y quítate de en medio","They told him not to":"Le dijeron que no lo hiciera","Something warm to wear, a lamp post, and hard frost":"Algo de \
-abrigo, una farola y mucho frío","On duty":"De servicio","They are not allowed to laugh":"No pueden reírse","It is in there somewhere":"Está ahí dentro, en alguna parte","Give \
-him a comb 5 times":"Dale un peine 5 veces","It tickles":"Hace cosquillas","Feed him 10 cactuses":"Dale de comer 10 cactus","So that is what it looks like":"Así que esto es lo que \
-se ve","Give him a hair clip 5 times":"Dale una horquilla 5 veces","From the high mountains":"Desde las altas montañas","Have him play the pan pipes 10 times":"Haz que toque la fl\
-auta de Pan 10 veces","What was that?":"¿Qué ha sido eso?","With his eyes shut":"Con los ojos cerrados","See him play chess, judge and swing a stick":"Míralo jugar al ajedrez, ju\
-zgar y dar palos","He says they all look the same":"Dice que todos le parecen iguales","The whole herd":"Todo el rebaño","It smells like a sad ending.":"Huele a final triste.","Ch\
-apter one: paper. Chapter two: more paper.":"Capítulo uno: papel. Capítulo dos: más papel.","I read it twice. It was a menu.":"Lo leí dos veces. Era una carta de restaurante.",
-"Very moving. I may have held it upside down.":"Muy conmovedor. Puede que lo tuviera al revés.","It is about a llama. They all are.":"Va de una llama. Todos van de eso.","A good b\
-ook. A little dry.":"Un buen libro. Un poco seco.","Here. I think it is a letter. Or a cat.":"Toma. Creo que es una carta. O un gato.","This was in front of my nose. It is yours, p\
-robably.":"Estaba delante de mi nariz. Será tuyo, supongo.","Is something on?":"¿Ponen algo?","Behind you! Or in front!":"¡Detrás de ti! ¡O delante!","That was the lamp.":"Eso\
- era la lámpara.","I saw that coming.":"Lo vi venir.","Everybody behind me. I know the way.":"Todos detrás de mí. Conozco el camino.","So. Here we are.":"Bueno. Ya estamos.","Th\
-is is a wall.":"Esto es una pared.","And what a wall!":"¡Y qué pared!","Good day, $!":"¡Buenos días, $!","I am $.":"Soy $.","Yes. $. You have changed.":"Sí. $. Has cambiado.",
-"I give up.":"Me rindo.","And if you see $, say hello.":"Y si ves a $, dale recuerdos.","$! There you are.":"¡$! Ahí estás.","You there! I have had enough.":"¡Tú! Ya estoy harto\
-.","Let that be a lesson to you.":"Que te sirva de lección.","I am it. No peeking!":"Me toca. ¡Sin mirar!","Ready or not!":"¡Allá voy!","Hm. A cushion.":"Hum. Un cojín.","Some\
-body left a coat here.":"Alguien se ha dejado aquí un abrigo.","Got you, $!":"¡Te pillé, $!","You are very quiet today.":"Hoy estás muy callado.","Pin the tail on it, they said\
-.":"Ponle la cola, dijeron.","There. A perfect fit.":"Ya está. Perfecta.","What did I pin it on?":"¿A qué se la he puesto?","Ah. That is where I left it.":"Ah. Ahí la había deja\
-do.","Still there.":"Sigue ahí.","Very dark up there. As usual.":"Muy oscuro allí arriba. Como siempre.","Somebody should put a lamp up.":"Alguien debería poner una lámpara.","\
-I can see my house from here!":"¡Desde aquí veo mi casa!","It was a very nice house.":"Era una casa muy bonita.","Nobody noticed.":"Nadie se dio cuenta."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
+as three centimetres deep.":"Tenía tres centímetros de profundidad.","Our take on Llama and Ollama: a llama who sees nothing, and knows the way":"Nuestra versión de Llama y Ollam\
+a: una llama que no ve nada y conoce el camino","Llama and Ollama":"Llama y Ollama","Meta or Ollama":"Meta ni Ollama","Is it raining?":"¿Está lloviendo?",Hay:"Heno",Popcorn:"Palo\
+mitas","Bunch of flowers":"Ramo de flores",Comb:"Peine","Hair clip":"Horquilla",Torch:"Linterna","Thick book":"Libro gordo",Dart:"Dardo","Pan pipes":"Flauta de Pan","Old map":"Mapa\
+ viejo","Just wool":"Solo lana",Bell:"Cencerro",Tie:"Corbata",Pompoms:"Pompones","Sunglasses, to be safe":"Gafas de sol, por si acaso",Bow:"Lazo",Lampshade:"Pantalla de lámpara",Curlers:"\
+Rulos",Headlamp:"Linterna frontal","Hat from the Andes":"Gorro de los Andes","A bird who lives there now":"Un pájaro que ahora vive ahí","More ears":"Más orejas","Acorn cap":"Go\
+rro de bellota","Mirror ball":"Bola de espejos",Bee:"Abeja","Easter egg":"Huevo de Pascua","Ghost, holes in the wrong place":"Fantasma, con los agujeros donde no tocan","Rug from t\
+he old palace":"Alfombra del viejo palacio","Fresh from the barber":"Recién salido de la peluquería","In disguise":"Disfrazado",Piñata:"Piñata",Astronaut:"Astronauta","If looks\
+ could grill":"Si las miradas asaran","Hat with legs":"Gorro con patas",Rust:"Óxido",Cream:"Crema","Milk and chocolate":"Leche y chocolate",Grey:"Gris",Coal:"Carbón","Play the pa\
+n pipes":"Tocar la flauta de Pan","Get the carpet out":"Sacar la alfombra","Sing the king's songs":"Cantar las canciones del rey",Spit:"Escupir","Show us your eyes":"Enséñanos los \
+ojos","Walk backwards":"Andar hacia atrás","Lead the way":"Ir delante","Say hello to somebody":"Saludar a alguien","Play blind man's buff":"Jugar a la gallinita ciega","Aim at nob\
+ody":"Apuntar a nadie","A relative of somebody":"Pariente de alguien","Some families have one like this, and nobody can follow a word":"En algunas familias hay uno así, y nadie ent\
+iende ni una palabra","He used to be somebody":"Antes era alguien","He was important once, until he drank from the wrong bottle":"Fue importante, hasta que bebió de la botella equi\
+vocada","The best player of 1997":"El mejor jugador de 1997","It really was good at one thing, and it was not kind to him":"Se le daba muy bien una cosa, y no fue amable con él","\
+Those responsible":"Los responsables","They have been replaced at great expense":"Han sido sustituidos con gran gasto","Such a drama":"Qué drama","Every group chat has one of thes\
+e":"En todos los chats de grupo hay uno así","Which way?":"¿Por dónde?","A doctor who talked to animals knew one with two heads":"Un doctor que hablaba con los animales conocía \
+uno con dos cabezas","Blind, as it should be":"Ciega, como debe ser","She stands on the courthouse, and she can't see either":"Está en lo alto del juzgado y tampoco ve nada","Thre\
+e goes":"Tres intentos","There is a party, and something colourful hangs over it":"Hay una fiesta y algo de colores cuelga encima","Across the road":"Al otro lado de la calle","Fou\
+r of them, a zebra crossing, and a street in London":"Cuatro de ellos, un paso de cebra y una calle de Londres","They came for the ruins":"Vinieron por las ruinas","A famous old ci\
+ty in the mountains. Somebody is in the way":"Una famosa ciudad antigua en las montañas. Alguien estorba","It still flies":"Todavía vuela","It is somewhere under his fringe, roll\
+ed up":"Está por ahí debajo del flequillo, enrollada","Somebody had to":"Alguien tenía que hacerlo","Has the floor always been so clean?":"¿El suelo siempre ha estado tan limpio\
+?","Let it down":"Suéltalo","There is a tower without stairs":"Hay una torre sin escaleras","Only the ends, please":"Solo las puntas, por favor","It would take somebody small, and\
+ very quick":"Haría falta alguien pequeño y muy rápido","Nobody told him":"Nadie se lo dijo","You only fall once you look down":"Solo te caes cuando miras abajo","A nice quiet w\
+alk":"Un paseo tranquilo","He has never had an accident, he says":"Nunca ha tenido un accidente, dice","More of it":"Más de eso","There is a fever, and only one thing helps":"Hay \
+una fiebre, y solo una cosa ayuda","He has left the building":"Ha abandonado el edificio","That fringe goes the other way, too":"Ese flequillo también va hacia el otro lado","One \
+loose end":"Un hilo suelto","It should have been left alone":"Había que dejarlo en paz","This town is not big enough for him and a cactus":"Este pueblo es pequeño para él y un cac\
+tus","Somebody was born, and everybody has to see it":"Ha nacido alguien y todos tienen que verlo","Without looking":"Sin mirar","Grandmasters do it with a blindfold":"Los grandes \
+maestros lo hacen con los ojos vendados","The first line, please":"La primera línea, por favor","He has an appointment about his eyes":"Tiene cita por lo de los ojos","Pin it on":"\
+Pónsela","A game for birthdays, and he is good at the first half":"Un juego de cumpleaños, y la primera mitad se le da bien","It was dark up there":"Estaba oscuro allí arriba","\
+One landed on him":"Uno aterrizó encima de él","Every single gate":"Todas y cada una de las puertas","Dress him for the snow, and keep out of the way":"Vístelo para la nieve y qu\
+ítate de en medio","They told him not to":"Le dijeron que no lo hiciera","Something warm to wear, a lamp post, and hard frost":"Algo de abrigo, una farola y mucho frío","On duty":"\
+De servicio","They are not allowed to laugh":"No pueden reírse","It is in there somewhere":"Está ahí dentro, en alguna parte","Give him a comb 5 times":"Dale un peine 5 veces","\
+It tickles":"Hace cosquillas","Feed him 10 cactuses":"Dale de comer 10 cactus","So that is what it looks like":"Así que esto es lo que se ve","Give him a hair clip 5 times":"Dale \
+una horquilla 5 veces","From the high mountains":"Desde las altas montañas","Have him play the pan pipes 10 times":"Haz que toque la flauta de Pan 10 veces","What was that?":"¿Qué\
+ ha sido eso?","With his eyes shut":"Con los ojos cerrados","See him play chess, judge and swing a stick":"Míralo jugar al ajedrez, juzgar y dar palos","He says they all look the \
+same":"Dice que todos le parecen iguales","The whole herd":"Todo el rebaño","It smells like a sad ending.":"Huele a final triste.","Chapter one: paper. Chapter two: more paper.":"\
+Capítulo uno: papel. Capítulo dos: más papel.","I read it twice. It was a menu.":"Lo leí dos veces. Era una carta de restaurante.","Very moving. I may have held it upside down.":"\
+Muy conmovedor. Puede que lo tuviera al revés.","It is about a llama. They all are.":"Va de una llama. Todos van de eso.","A good book. A little dry.":"Un buen libro. Un poco seco\
+.","Here. I think it is a letter. Or a cat.":"Toma. Creo que es una carta. O un gato.","This was in front of my nose. It is yours, probably.":"Estaba delante de mi nariz. Será tuyo\
+, supongo.","Is something on?":"¿Ponen algo?","Behind you! Or in front!":"¡Detrás de ti! ¡O delante!","That was the lamp.":"Eso era la lámpara.","I saw that coming.":"Lo vi ve\
+nir.","Everybody behind me. I know the way.":"Todos detrás de mí. Conozco el camino.","So. Here we are.":"Bueno. Ya estamos.","This is a wall.":"Esto es una pared.","And what a w\
+all!":"¡Y qué pared!","Good day, $!":"¡Buenos días, $!","I am $.":"Soy $.","Yes. $. You have changed.":"Sí. $. Has cambiado.","I give up.":"Me rindo.","And if you see $, say h\
+ello.":"Y si ves a $, dale recuerdos.","$! There you are.":"¡$! Ahí estás.","You there! I have had enough.":"¡Tú! Ya estoy harto.","Let that be a lesson to you.":"Que te sirva\
+ de lección.","I am it. No peeking!":"Me toca. ¡Sin mirar!","Ready or not!":"¡Allá voy!","Hm. A cushion.":"Hum. Un cojín.","Somebody left a coat here.":"Alguien se ha dejado a\
+quí un abrigo.","Got you, $!":"¡Te pillé, $!","You are very quiet today.":"Hoy estás muy callado.","Pin the tail on it, they said.":"Ponle la cola, dijeron.","There. A perfect \
+fit.":"Ya está. Perfecta.","What did I pin it on?":"¿A qué se la he puesto?","Ah. That is where I left it.":"Ah. Ahí la había dejado.","Still there.":"Sigue ahí.","Very dark \
+up there. As usual.":"Muy oscuro allí arriba. Como siempre.","Somebody should put a lamp up.":"Alguien debería poner una lámpara.","I can see my house from here!":"¡Desde aquí v\
+eo mi casa!","It was a very nice house.":"Era una casa muy bonita.","Nobody noticed.":"Nadie se dio cuenta."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
 ces pour toi : {coins}",coin:"Une pièce",coinTip:"Clique pour la ramasser",coinToday:"Ta pièce du jour",coinFound:"Regarde ce que j’ai trouvé !",snailParcel:"Un baluchon de la\
  poste escargot : ouvre-le",snailHere:"La poste escargot !",snailBrought:"De la poste escargot : {what}",snailKept:"Nouveau parmi les tenues : {what}. Clique ici pour le mettre.",seasonNew:"\
 Nouveau pour la saison : {what}",rewardNew:"Un cadeau pour toi : {what}",coins:"Pièces : {n}",coinsHelp:"Chaque nouveau niveau rapporte une pièce, et le premier baluchon de la pos\
@@ -20413,55 +20495,56 @@ for some bread?":"Veux-tu un peu de pain ?","Please, have mine as well.":"Je t'e
 Merci, Gus.",Gus:"Gus","I believe this is yours.":"Je crois que c'est à toi.","Same time tomorrow.":"Demain, même heure.","Good heavens.":"Bonté divine.","Lovely chap. Hardly sa\
 id a word.":"Charmant garçon. Il a à peine dit un mot.","Somebody said duck. I said: yes?":"Quelqu'un a dit canard. J'ai dit : oui ?","One does feel rather small up there.":"On s\
 e sent plutôt petit, là-haut.","I waved. Nobody was in.":"J'ai fait signe. Il n'y avait personne.","Oh, a pond!":"Oh, un étang !","It was three centimetres deep.":"Il avait troi\
-s centimètres de profondeur.","A llama who sees nothing, and knows the way":"Un lama qui ne voit rien et connaît le chemin","Is it raining?":"Il pleut ?",Hay:"Foin",Popcorn:"Pop-\
-corn","Bunch of flowers":"Bouquet de fleurs",Comb:"Peigne","Hair clip":"Barrette",Torch:"Lampe de poche","Thick book":"Gros livre",Dart:"Fléchette","Pan pipes":"Flûte de Pan","Ol\
-d map":"Vieille carte","Just wool":"Rien que sa laine",Bell:"Clochette",Tie:"Cravate",Pompoms:"Pompons","Sunglasses, to be safe":"Lunettes de soleil, par précaution",Bow:"Nœud",Lampshade:"\
-Abat-jour",Curlers:"Bigoudis",Headlamp:"Lampe frontale","Hat from the Andes":"Bonnet des Andes","A bird who lives there now":"Un oiseau qui habite là, maintenant","More ears":"Enc\
-ore des oreilles","Acorn cap":"Chapeau de gland","Mirror ball":"Boule à facettes",Bee:"Abeille","Easter egg":"Œuf de Pâques","Ghost, holes in the wrong place":"Fantôme, les trou\
-s au mauvais endroit","Rug from the old palace":"Tapis du vieux palais","Fresh from the barber":"Tout juste sorti de chez le coiffeur","In disguise":"Déguisé",Piñata:"Piñata",Astronaut:"\
-Astronaute","If looks could grill":"Un regard à griller","Hat with legs":"Bonnet à pattes",Rust:"Rouille",Cream:"Crème","Milk and chocolate":"Lait et chocolat",Grey:"Gris",Coal:"\
-Charbon","Play the pan pipes":"Jouer de la flûte de Pan","Get the carpet out":"Sortir le tapis","Sing the king's songs":"Chanter les chansons du roi",Spit:"Cracher","Show us your \
-eyes":"Montre-nous tes yeux","Walk backwards":"Marcher à reculons","Lead the way":"Ouvrir la marche","Say hello to somebody":"Dire bonjour à quelqu’un","Play blind man's buff":"\
-Jouer à colin-maillard","Aim at nobody":"Ne viser personne","A relative of somebody":"Un parent de quelqu’un","Some families have one like this, and nobody can follow a word":"C\
-ertaines familles en ont un comme ça, et personne n’y comprend rien","He used to be somebody":"Il était quelqu’un, autrefois","He was important once, until he drank from the \
-wrong bottle":"Il était important, jusqu’à ce qu’il boive à la mauvaise bouteille","The best player of 1997":"Le meilleur joueur de 1997","It really was good at one thing, a\
-nd it was not kind to him":"C’était vraiment doué pour une chose, et pas gentil avec lui","Those responsible":"Les responsables","They have been replaced at great expense":"Ils\
- ont été remplacés à grands frais","Such a drama":"Quel drame","Every group chat has one of these":"Il y en a un dans chaque discussion de groupe","Which way?":"C’est par où ?",
-"A doctor who talked to animals knew one with two heads":"Un docteur qui parlait aux animaux en connaissait un à deux têtes","Blind, as it should be":"Aveugle, comme il se doit",
-"She stands on the courthouse, and she can't see either":"Elle est en haut du tribunal, et elle n’y voit rien non plus","Three goes":"Trois essais","There is a party, and somethi\
-ng colourful hangs over it":"C’est la fête, et quelque chose de coloré pend au-dessus","Across the road":"De l’autre côté de la rue","Four of them, a zebra crossing, and a \
-street in London":"Quatre d’entre eux, un passage piéton et une rue de Londres","They came for the ruins":"Ils étaient venus pour les ruines","A famous old city in the mountain\
-s. Somebody is in the way":"Une célèbre cité ancienne dans les montagnes. Quelqu’un gêne","It still flies":"Il vole encore","It is somewhere under his fringe, rolled up":"Il \
-est quelque part sous sa frange, enroulé","Somebody had to":"Il fallait bien que quelqu’un le fasse","Has the floor always been so clean?":"Le sol a toujours été aussi propre ?",
-"Let it down":"Laisse-les descendre","There is a tower without stairs":"Il y a une tour sans escalier","Only the ends, please":"Juste les pointes, s’il vous plaît","It would tak\
-e somebody small, and very quick":"Il faudrait quelqu’un de petit, et de très rapide","Nobody told him":"Personne ne lui a dit","You only fall once you look down":"On ne tombe q\
-ue quand on regarde en bas","A nice quiet walk":"Une petite promenade tranquille","He has never had an accident, he says":"Il n’a jamais eu d’accident, dit-il","More of it":"En\
-core plus","There is a fever, and only one thing helps":"Il y a une fièvre, et une seule chose y fait","He has left the building":"Il a quitté le bâtiment","That fringe goes the\
- other way, too":"Cette frange va aussi dans l’autre sens","One loose end":"Un fil qui dépasse","It should have been left alone":"Il fallait le laisser tranquille","This town is\
- not big enough for him and a cactus":"Cette ville est trop petite pour lui et un cactus","Somebody was born, and everybody has to see it":"Quelqu’un est né, et tout le monde doit \
-le voir","Without looking":"Sans regarder","Grandmasters do it with a blindfold":"Les grands maîtres le font les yeux bandés","The first line, please":"La première ligne, s’il vo\
-us plaît","He has an appointment about his eyes":"Il a rendez-vous pour ses yeux","Pin it on":"Épingle-la","A game for birthdays, and he is good at the first half":"Un jeu d’anni\
-versaire, et la première moitié lui va bien","It was dark up there":"Il faisait noir là-haut","One landed on him":"L’un d’eux a atterri sur lui","Every single gate":"Toutes \
-les portes sans exception","Dress him for the snow, and keep out of the way":"Habille-le pour la neige, et écarte-toi","They told him not to":"On le lui avait bien dit","Something\
- warm to wear, a lamp post, and hard frost":"Un vêtement chaud, un réverbère et un grand froid","On duty":"En service","They are not allowed to laugh":"Ils n’ont pas le droit de\
- rire","It is in there somewhere":"Il est quelque part là-dedans","Give him a comb 5 times":"Donne-lui un peigne 5 fois","It tickles":"Ça chatouille","Feed him 10 cactuses":"Donn\
-e-lui 10 cactus à manger","So that is what it looks like":"C’est donc à ça que ça ressemble","Give him a hair clip 5 times":"Donne-lui une barrette 5 fois","From the high mou\
-ntains":"Du haut des montagnes","Have him play the pan pipes 10 times":"Fais-le jouer de la flûte de Pan 10 fois","What was that?":"C’était quoi ?","With his eyes shut":"Les ye\
-ux fermés","See him play chess, judge and swing a stick":"Vois-le jouer aux échecs, juger et manier un bâton","He says they all look the same":"Il dit qu’ils se ressemblent tous",
-"The whole herd":"Tout le troupeau","It smells like a sad ending.":"Ça sent la fin triste.","Chapter one: paper. Chapter two: more paper.":"Chapitre un : du papier. Chapitre deux \
-: encore du papier.","I read it twice. It was a menu.":"Je l’ai lu deux fois. C’était un menu.","Very moving. I may have held it upside down.":"Très émouvant. Je le tenais peu\
-t-être à l’envers.","It is about a llama. They all are.":"Ça parle d’un lama. Comme tous les autres.","A good book. A little dry.":"Un bon livre. Un peu sec.","Here. I think\
- it is a letter. Or a cat.":"Tiens. Je crois que c’est une lettre. Ou un chat.","This was in front of my nose. It is yours, probably.":"C’était devant mon nez. C’est à toi, sans \
-doute.","Is something on?":"Il y a quelque chose à voir ?","Behind you! Or in front!":"Derrière toi ! Ou devant !","That was the lamp.":"C’était la lampe.","I saw that coming.":"\
-Je l’avais vu venir.","Everybody behind me. I know the way.":"Tous derrière moi. Je connais le chemin.","So. Here we are.":"Voilà. Nous y sommes.","This is a wall.":"C’est un m\
-ur.","And what a wall!":"Et quel mur !","Good day, $!":"Bonjour, $ !","I am $.":"Je suis $.","Yes. $. You have changed.":"Oui. $. Tu as changé.","I give up.":"J’abandonne.","And\
- if you see $, say hello.":"Et si tu vois $, dis-lui bonjour.","$! There you are.":"$ ! Te voilà.","You there! I have had enough.":"Toi, là ! J’en ai assez.","Let that be a les\
-son to you.":"Que ça te serve de leçon.","I am it. No peeking!":"C’est moi qui m’y colle. On ne regarde pas !","Ready or not!":"J’arrive !","Hm. A cushion.":"Hum. Un coussi\
-n.","Somebody left a coat here.":"Quelqu’un a oublié un manteau.","Got you, $!":"Je t’ai eu, $ !","You are very quiet today.":"Tu es bien silencieux aujourd’hui.","Pin the t\
-ail on it, they said.":"Accroche-lui la queue, qu’ils disaient.","There. A perfect fit.":"Voilà. Pile au bon endroit.","What did I pin it on?":"Je l’ai accrochée à quoi ?","\
-Ah. That is where I left it.":"Ah. C’est donc là que je l’avais laissé.","Still there.":"Toujours là.","Very dark up there. As usual.":"Très sombre, là-haut. Comme d’habitud\
-e.","Somebody should put a lamp up.":"Il faudrait y mettre une lampe.","I can see my house from here!":"Je vois ma maison d’ici !","It was a very nice house.":"C’était une très j\
-olie maison.","Nobody noticed.":"Personne n’a rien remarqué."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+s centimètres de profondeur.","Our take on Llama and Ollama: a llama who sees nothing, and knows the way":"Notre version de Llama et Ollama : un lama qui ne voit rien et connaît l\
+e chemin","Llama and Ollama":"Llama et Ollama","Meta or Ollama":"Meta ou Ollama","Is it raining?":"Il pleut ?",Hay:"Foin",Popcorn:"Pop-corn","Bunch of flowers":"Bouquet de fleurs",
+Comb:"Peigne","Hair clip":"Barrette",Torch:"Lampe de poche","Thick book":"Gros livre",Dart:"Fléchette","Pan pipes":"Flûte de Pan","Old map":"Vieille carte","Just wool":"Rien que \
+sa laine",Bell:"Clochette",Tie:"Cravate",Pompoms:"Pompons","Sunglasses, to be safe":"Lunettes de soleil, par précaution",Bow:"Nœud",Lampshade:"Abat-jour",Curlers:"Bigoudis",Headlamp:"\
+Lampe frontale","Hat from the Andes":"Bonnet des Andes","A bird who lives there now":"Un oiseau qui habite là, maintenant","More ears":"Encore des oreilles","Acorn cap":"Chapeau d\
+e gland","Mirror ball":"Boule à facettes",Bee:"Abeille","Easter egg":"Œuf de Pâques","Ghost, holes in the wrong place":"Fantôme, les trous au mauvais endroit","Rug from the old\
+ palace":"Tapis du vieux palais","Fresh from the barber":"Tout juste sorti de chez le coiffeur","In disguise":"Déguisé",Piñata:"Piñata",Astronaut:"Astronaute","If looks could g\
+rill":"Un regard à griller","Hat with legs":"Bonnet à pattes",Rust:"Rouille",Cream:"Crème","Milk and chocolate":"Lait et chocolat",Grey:"Gris",Coal:"Charbon","Play the pan pipes":"\
+Jouer de la flûte de Pan","Get the carpet out":"Sortir le tapis","Sing the king's songs":"Chanter les chansons du roi",Spit:"Cracher","Show us your eyes":"Montre-nous tes yeux","W\
+alk backwards":"Marcher à reculons","Lead the way":"Ouvrir la marche","Say hello to somebody":"Dire bonjour à quelqu’un","Play blind man's buff":"Jouer à colin-maillard","Aim \
+at nobody":"Ne viser personne","A relative of somebody":"Un parent de quelqu’un","Some families have one like this, and nobody can follow a word":"Certaines familles en ont un co\
+mme ça, et personne n’y comprend rien","He used to be somebody":"Il était quelqu’un, autrefois","He was important once, until he drank from the wrong bottle":"Il était import\
+ant, jusqu’à ce qu’il boive à la mauvaise bouteille","The best player of 1997":"Le meilleur joueur de 1997","It really was good at one thing, and it was not kind to him":"C’é\
+tait vraiment doué pour une chose, et pas gentil avec lui","Those responsible":"Les responsables","They have been replaced at great expense":"Ils ont été remplacés à grands frais",
+"Such a drama":"Quel drame","Every group chat has one of these":"Il y en a un dans chaque discussion de groupe","Which way?":"C’est par où ?","A doctor who talked to animals kne\
+w one with two heads":"Un docteur qui parlait aux animaux en connaissait un à deux têtes","Blind, as it should be":"Aveugle, comme il se doit","She stands on the courthouse, and \
+she can't see either":"Elle est en haut du tribunal, et elle n’y voit rien non plus","Three goes":"Trois essais","There is a party, and something colourful hangs over it":"C’est \
+la fête, et quelque chose de coloré pend au-dessus","Across the road":"De l’autre côté de la rue","Four of them, a zebra crossing, and a street in London":"Quatre d’entre eux\
+, un passage piéton et une rue de Londres","They came for the ruins":"Ils étaient venus pour les ruines","A famous old city in the mountains. Somebody is in the way":"Une célèbre\
+ cité ancienne dans les montagnes. Quelqu’un gêne","It still flies":"Il vole encore","It is somewhere under his fringe, rolled up":"Il est quelque part sous sa frange, enroulé",
+"Somebody had to":"Il fallait bien que quelqu’un le fasse","Has the floor always been so clean?":"Le sol a toujours été aussi propre ?","Let it down":"Laisse-les descendre","Th\
+ere is a tower without stairs":"Il y a une tour sans escalier","Only the ends, please":"Juste les pointes, s’il vous plaît","It would take somebody small, and very quick":"Il fa\
+udrait quelqu’un de petit, et de très rapide","Nobody told him":"Personne ne lui a dit","You only fall once you look down":"On ne tombe que quand on regarde en bas","A nice quie\
+t walk":"Une petite promenade tranquille","He has never had an accident, he says":"Il n’a jamais eu d’accident, dit-il","More of it":"Encore plus","There is a fever, and only o\
+ne thing helps":"Il y a une fièvre, et une seule chose y fait","He has left the building":"Il a quitté le bâtiment","That fringe goes the other way, too":"Cette frange va aussi \
+dans l’autre sens","One loose end":"Un fil qui dépasse","It should have been left alone":"Il fallait le laisser tranquille","This town is not big enough for him and a cactus":"C\
+ette ville est trop petite pour lui et un cactus","Somebody was born, and everybody has to see it":"Quelqu’un est né, et tout le monde doit le voir","Without looking":"Sans rega\
+rder","Grandmasters do it with a blindfold":"Les grands maîtres le font les yeux bandés","The first line, please":"La première ligne, s’il vous plaît","He has an appointment \
+about his eyes":"Il a rendez-vous pour ses yeux","Pin it on":"Épingle-la","A game for birthdays, and he is good at the first half":"Un jeu d’anniversaire, et la première moitié lu\
+i va bien","It was dark up there":"Il faisait noir là-haut","One landed on him":"L’un d’eux a atterri sur lui","Every single gate":"Toutes les portes sans exception","Dress hi\
+m for the snow, and keep out of the way":"Habille-le pour la neige, et écarte-toi","They told him not to":"On le lui avait bien dit","Something warm to wear, a lamp post, and hard\
+ frost":"Un vêtement chaud, un réverbère et un grand froid","On duty":"En service","They are not allowed to laugh":"Ils n’ont pas le droit de rire","It is in there somewhere":"\
+Il est quelque part là-dedans","Give him a comb 5 times":"Donne-lui un peigne 5 fois","It tickles":"Ça chatouille","Feed him 10 cactuses":"Donne-lui 10 cactus à manger","So that\
+ is what it looks like":"C’est donc à ça que ça ressemble","Give him a hair clip 5 times":"Donne-lui une barrette 5 fois","From the high mountains":"Du haut des montagnes","Ha\
+ve him play the pan pipes 10 times":"Fais-le jouer de la flûte de Pan 10 fois","What was that?":"C’était quoi ?","With his eyes shut":"Les yeux fermés","See him play chess, ju\
+dge and swing a stick":"Vois-le jouer aux échecs, juger et manier un bâton","He says they all look the same":"Il dit qu’ils se ressemblent tous","The whole herd":"Tout le troup\
+eau","It smells like a sad ending.":"Ça sent la fin triste.","Chapter one: paper. Chapter two: more paper.":"Chapitre un : du papier. Chapitre deux : encore du papier.","I read it\
+ twice. It was a menu.":"Je l’ai lu deux fois. C’était un menu.","Very moving. I may have held it upside down.":"Très émouvant. Je le tenais peut-être à l’envers.","It i\
+s about a llama. They all are.":"Ça parle d’un lama. Comme tous les autres.","A good book. A little dry.":"Un bon livre. Un peu sec.","Here. I think it is a letter. Or a cat.":"\
+Tiens. Je crois que c’est une lettre. Ou un chat.","This was in front of my nose. It is yours, probably.":"C’était devant mon nez. C’est à toi, sans doute.","Is something o\
+n?":"Il y a quelque chose à voir ?","Behind you! Or in front!":"Derrière toi ! Ou devant !","That was the lamp.":"C’était la lampe.","I saw that coming.":"Je l’avais vu venir.",
+"Everybody behind me. I know the way.":"Tous derrière moi. Je connais le chemin.","So. Here we are.":"Voilà. Nous y sommes.","This is a wall.":"C’est un mur.","And what a wall!":"\
+Et quel mur !","Good day, $!":"Bonjour, $ !","I am $.":"Je suis $.","Yes. $. You have changed.":"Oui. $. Tu as changé.","I give up.":"J’abandonne.","And if you see $, say hello.":"\
+Et si tu vois $, dis-lui bonjour.","$! There you are.":"$ ! Te voilà.","You there! I have had enough.":"Toi, là ! J’en ai assez.","Let that be a lesson to you.":"Que ça te serv\
+e de leçon.","I am it. No peeking!":"C’est moi qui m’y colle. On ne regarde pas !","Ready or not!":"J’arrive !","Hm. A cushion.":"Hum. Un coussin.","Somebody left a coat her\
+e.":"Quelqu’un a oublié un manteau.","Got you, $!":"Je t’ai eu, $ !","You are very quiet today.":"Tu es bien silencieux aujourd’hui.","Pin the tail on it, they said.":"Accro\
+che-lui la queue, qu’ils disaient.","There. A perfect fit.":"Voilà. Pile au bon endroit.","What did I pin it on?":"Je l’ai accrochée à quoi ?","Ah. That is where I left it.":"\
+Ah. C’est donc là que je l’avais laissé.","Still there.":"Toujours là.","Very dark up there. As usual.":"Très sombre, là-haut. Comme d’habitude.","Somebody should put a \
+lamp up.":"Il faudrait y mettre une lampe.","I can see my house from here!":"Je vois ma maison d’ici !","It was a very nice house.":"C’était une très jolie maison.","Nobody n\
+oticed.":"Personne n’a rien remarqué."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",snailParcel:"かたつむり便の包み：開ける",snailHere:"\
 かたつむり便だ！",snailBrought:"かたつむり便から：{what}",snailKept:"新しい衣装：{what}。ここをクリックすると着せられます。",seasonNew:"季節の\
 新作：{what}",rewardNew:"プレゼントです：{what}",coins:"コイン：{n}",coinsHelp:"レベルが上がるたびに、そして毎日最初のかたつむり便の包みから、コインが1枚もらえます。珍しいものほど高くなります。季節の衣装は、その季節になると無料です。",
@@ -20942,32 +21025,33 @@ he has been to a lake.":"おばからの手紙です。湖に行ってきたそ�
 "Thank you, Gus.":"ありがとう、Gus。",Gus:"Gus","I believe this is yours.":"こちら、あなたのですね。","Same time tomorrow.":"また明日、同じ時間に。","\
 Good heavens.":"なんとまあ。","Lovely chap. Hardly said a word.":"すてきな方でした。ほとんど話しませんでしたが。","Somebody said duck. I said: yes?":"誰\
 かが「ダック」と。私は「はい？」と答えました。","One does feel rather small up there.":"上にいると、自分がずいぶん小さく感じます。","I w\
-aved. Nobody was in.":"手を振りました。お留守でした。","Oh, a pond!":"おや、池だ！","It was three centimetres deep.":"深さは3センチでした。","A llama\
- who sees nothing, and knows the way":"何も見えないのに道を知っているラマ","Is it raining?":"雨かな？",Hay:"干し草",Popcorn:"ポップコーン","Bunch of f\
-lowers":"花束",Comb:"くし","Hair clip":"ヘアクリップ",Torch:"懐中電灯","Thick book":"分厚い本",Dart:"ダーツの矢","Pan pipes":"パンフルート","Old map":"\
-古い地図","Just wool":"毛だけ",Bell:"ベル",Tie:"ネクタイ",Pompoms:"ポンポン","Sunglasses, to be safe":"サングラス、念のため",Bow:"リボン",Lampshade:"ラ\
-ンプシェード",Curlers:"ヘアカーラー",Headlamp:"ヘッドランプ","Hat from the Andes":"アンデスの帽子","A bird who lives there now":"いまそこに住んでいる鳥",
-"More ears":"もっと耳","Acorn cap":"どんぐりの帽子","Mirror ball":"ミラーボール",Bee:"ミツバチ","Easter egg":"イースターエッグ","Ghost, holes in the wr\
-ong place":"おばけ、穴の場所がちがう","Rug from the old palace":"古い宮殿のじゅうたん","Fresh from the barber":"床屋さん帰り","In disguise":"変装中",
-Piñata:"ピニャータ",Astronaut:"宇宙飛行士","If looks could grill":"焼けつく視線","Hat with legs":"歩く帽子",Rust:"さび色",Cream:"クリーム","Milk and cho\
-colate":"ミルクとチョコレート",Grey:"グレー",Coal:"石炭","Play the pan pipes":"パンフルートを吹く","Get the carpet out":"じゅうたんを出す","Sing the\
- king's songs":"キングの歌を歌う",Spit:"つばを吐く","Show us your eyes":"目を見せて","Walk backwards":"後ろ向きに歩く","Lead the way":"先頭を歩く","Sa\
-y hello to somebody":"だれかにあいさつする","Play blind man's buff":"目隠し鬼をする","Aim at nobody":"だれもいないほうをねらう","A relative of somebody":"\
-だれかの親戚","Some families have one like this, and nobody can follow a word":"こういう人がいる家族もあって、何を言っているのかだれにもわからない",
-"He used to be somebody":"かつてはえらかった","He was important once, until he drank from the wrong bottle":"昔は大物だった。まちがったびんから飲むまでは",
-"The best player of 1997":"1997年の最高のプレーヤー","It really was good at one thing, and it was not kind to him":"ひとつのことは本当に得意で、彼にはやさしくなかった",
-"Those responsible":"責任者","They have been replaced at great expense":"大金をかけて交代させられた","Such a drama":"大げさだなあ","Every group chat has one o\
-f these":"どのグループチャットにもひとりはいる","Which way?":"どっち？","A doctor who talked to animals knew one with two heads":"動物と話せる先生は、頭がふたつあるのを知っていた",
-"Blind, as it should be":"目隠し、それが正しい","She stands on the courthouse, and she can't see either":"裁判所の上に立っていて、やっぱり何も見えない",
-"Three goes":"チャンスは三回","There is a party, and something colourful hangs over it":"パーティーがあって、カラフルなものがぶら下がっている","Acr\
-oss the road":"道の向こうへ","Four of them, a zebra crossing, and a street in London":"四人と、横断歩道と、ロンドンの通り","They came for the ruins":"遺跡を見に来た\
-のに","A famous old city in the mountains. Somebody is in the way":"山の中の有名な古い都市。だれかがじゃまをしている","It still flies":"まだ飛べる","\
-It is somewhere under his fringe, rolled up":"前髪の下のどこかに、丸めてある","Somebody had to":"だれかがやらなくちゃ","Has the floor always been so clean?":"\
-床って前からこんなにきれいだった？","Let it down":"下ろしておくれ","There is a tower without stairs":"階段のない塔がある","Only the ends, please":"\
-毛先だけお願いします","It would take somebody small, and very quick":"小さくて、とてもすばやい人が必要","Nobody told him":"だれも教えなかった","Y\
-ou only fall once you look down":"下を見たときに初めて落ちる","A nice quiet walk":"のどかな散歩","He has never had an accident, he says":"事故にあったことは一度もない、と本人は言う",
-"More of it":"もっとちょうだい","There is a fever, and only one thing helps":"ある熱病があって、効くものはひとつだけ","He has left the building":"彼はもう建物を\
-出ました","That fringe goes the other way, too":"前髪は反対側にも流せる","One loose end":"ほつれた糸が一本","It should have been left alone":"そっとしておけばよかった",
+aved. Nobody was in.":"手を振りました。お留守でした。","Oh, a pond!":"おや、池だ！","It was three centimetres deep.":"深さは3センチでした。","Our tak\
+e on Llama and Ollama: a llama who sees nothing, and knows the way":"私たち版のLlamaとOllama：何も見えないのに道を知っているラマ","Llama and Ollama":"Llamaと\
+Ollama","Meta or Ollama":"MetaおよびOllama","Is it raining?":"雨かな？",Hay:"干し草",Popcorn:"ポップコーン","Bunch of flowers":"花束",Comb:"くし","Hair clip":"ヘ\
+アクリップ",Torch:"懐中電灯","Thick book":"分厚い本",Dart:"ダーツの矢","Pan pipes":"パンフルート","Old map":"古い地図","Just wool":"毛だけ",Bell:"ベル",
+Tie:"ネクタイ",Pompoms:"ポンポン","Sunglasses, to be safe":"サングラス、念のため",Bow:"リボン",Lampshade:"ランプシェード",Curlers:"ヘアカーラー",Headlamp:"\
+ヘッドランプ","Hat from the Andes":"アンデスの帽子","A bird who lives there now":"いまそこに住んでいる鳥","More ears":"もっと耳","Acorn cap":"どんぐりの帽子",
+"Mirror ball":"ミラーボール",Bee:"ミツバチ","Easter egg":"イースターエッグ","Ghost, holes in the wrong place":"おばけ、穴の場所がちがう","Rug from the\
+ old palace":"古い宮殿のじゅうたん","Fresh from the barber":"床屋さん帰り","In disguise":"変装中",Piñata:"ピニャータ",Astronaut:"宇宙飛行士","If looks\
+ could grill":"焼けつく視線","Hat with legs":"歩く帽子",Rust:"さび色",Cream:"クリーム","Milk and chocolate":"ミルクとチョコレート",Grey:"グレー",Coal:"\
+石炭","Play the pan pipes":"パンフルートを吹く","Get the carpet out":"じゅうたんを出す","Sing the king's songs":"キングの歌を歌う",Spit:"つばを吐く",
+"Show us your eyes":"目を見せて","Walk backwards":"後ろ向きに歩く","Lead the way":"先頭を歩く","Say hello to somebody":"だれかにあいさつする","Play blind\
+ man's buff":"目隠し鬼をする","Aim at nobody":"だれもいないほうをねらう","A relative of somebody":"だれかの親戚","Some families have one like this, and nob\
+ody can follow a word":"こういう人がいる家族もあって、何を言っているのかだれにもわからない","He used to be somebody":"かつてはえらかった",
+"He was important once, until he drank from the wrong bottle":"昔は大物だった。まちがったびんから飲むまでは","The best player of 1997":"1997年の最高のプレーヤー",
+"It really was good at one thing, and it was not kind to him":"ひとつのことは本当に得意で、彼にはやさしくなかった","Those responsible":"責任者","They ha\
+ve been replaced at great expense":"大金をかけて交代させられた","Such a drama":"大げさだなあ","Every group chat has one of these":"どのグループチャットにもひとりはいる",
+"Which way?":"どっち？","A doctor who talked to animals knew one with two heads":"動物と話せる先生は、頭がふたつあるのを知っていた","Blind, as it should\
+ be":"目隠し、それが正しい","She stands on the courthouse, and she can't see either":"裁判所の上に立っていて、やっぱり何も見えない","Three goes":"チャ\
+ンスは三回","There is a party, and something colourful hangs over it":"パーティーがあって、カラフルなものがぶら下がっている","Across the road":"道の向こう\
+へ","Four of them, a zebra crossing, and a street in London":"四人と、横断歩道と、ロンドンの通り","They came for the ruins":"遺跡を見に来たのに","A famou\
+s old city in the mountains. Somebody is in the way":"山の中の有名な古い都市。だれかがじゃまをしている","It still flies":"まだ飛べる","It is somewhere \
+under his fringe, rolled up":"前髪の下のどこかに、丸めてある","Somebody had to":"だれかがやらなくちゃ","Has the floor always been so clean?":"床って前からこんなにきれい\
+だった？","Let it down":"下ろしておくれ","There is a tower without stairs":"階段のない塔がある","Only the ends, please":"毛先だけお願いします","It wou\
+ld take somebody small, and very quick":"小さくて、とてもすばやい人が必要","Nobody told him":"だれも教えなかった","You only fall once you look down":"下を見たと\
+きに初めて落ちる","A nice quiet walk":"のどかな散歩","He has never had an accident, he says":"事故にあったことは一度もない、と本人は言う","More o\
+f it":"もっとちょうだい","There is a fever, and only one thing helps":"ある熱病があって、効くものはひとつだけ","He has left the building":"彼はもう建物を出ました",
+"That fringe goes the other way, too":"前髪は反対側にも流せる","One loose end":"ほつれた糸が一本","It should have been left alone":"そっとしておけばよかった",
 "This town is not big enough for him and a cactus":"この町は彼とサボテンには狭すぎる","Somebody was born, and everybody has to see it":"だれかが生まれて、みんなが見なくちゃいけない",
 "Without looking":"見ないで","Grandmasters do it with a blindfold":"グランドマスターは目隠しでやる","The first line, please":"一番上の行をどうぞ","He ha\
 s an appointment about his eyes":"目のことで予約がある","Pin it on":"ピンでとめて","A game for birthdays, and he is good at the first half":"誕生日の遊びで、前半は得意",
@@ -21452,52 +21536,53 @@ ceita um pouco de pão?","Please, have mine as well.":"Por favor, fique com o me
 Gus","I believe this is yours.":"Acho que isto é seu.","Same time tomorrow.":"Amanhã, no mesmo horário.","Good heavens.":"Santo Deus.","Lovely chap. Hardly said a word.":"Sujeit\
 o adorável. Mal disse uma palavra.","Somebody said duck. I said: yes?":"Alguém disse pato. Eu disse: pois não?","One does feel rather small up there.":"A gente se sente bem pequ\
 eno lá em cima.","I waved. Nobody was in.":"Eu acenei. Não tinha ninguém em casa.","Oh, a pond!":"Oh, um lago!","It was three centimetres deep.":"Tinha três centímetros de profu\
-ndidade.","A llama who sees nothing, and knows the way":"Uma lhama que não vê nada e sabe o caminho","Is it raining?":"Está chovendo?",Hay:"Feno",Popcorn:"Pipoca","Bunch of flow\
-ers":"Buquê de flores",Comb:"Pente","Hair clip":"Presilha",Torch:"Lanterna","Thick book":"Livro grosso",Dart:"Dardo","Pan pipes":"Flauta de Pã","Old map":"Mapa velho","Just wool":"\
-Só lã",Bell:"Sininho",Tie:"Gravata",Pompoms:"Pompons","Sunglasses, to be safe":"Óculos escuros, por precaução",Bow:"Laço",Lampshade:"Cúpula de abajur",Curlers:"Bobes",Headlamp:"\
-Lanterna de cabeça","Hat from the Andes":"Gorro dos Andes","A bird who lives there now":"Um pássaro que agora mora ali","More ears":"Mais orelhas","Acorn cap":"Chapéu de bolota",
-"Mirror ball":"Globo espelhado",Bee:"Abelha","Easter egg":"Ovo de Páscoa","Ghost, holes in the wrong place":"Fantasma, com os furos no lugar errado","Rug from the old palace":"Tap\
-ete do velho palácio","Fresh from the barber":"Recém-saído do barbeiro","In disguise":"Disfarçado",Piñata:"Pinhata",Astronaut:"Astronauta","If looks could grill":"Se o olhar g\
-relhasse","Hat with legs":"Gorro com patas",Rust:"Ferrugem",Cream:"Creme","Milk and chocolate":"Leite e chocolate",Grey:"Cinza",Coal:"Carvão","Play the pan pipes":"Tocar a flauta \
-de Pã","Get the carpet out":"Pegar o tapete","Sing the king's songs":"Cantar as músicas do rei",Spit:"Cuspir","Show us your eyes":"Mostre os olhos","Walk backwards":"Andar de cos\
-tas","Lead the way":"Ir na frente","Say hello to somebody":"Cumprimentar alguém","Play blind man's buff":"Brincar de cabra-cega","Aim at nobody":"Mirar em ninguém","A relative of\
- somebody":"Parente de alguém","Some families have one like this, and nobody can follow a word":"Algumas famílias têm um assim, e ninguém entende uma palavra","He used to be so\
-mebody":"Ele já foi alguém","He was important once, until he drank from the wrong bottle":"Já foi importante, até beber da garrafa errada","The best player of 1997":"O melhor j\
-ogador de 1997","It really was good at one thing, and it was not kind to him":"Era muito bom em uma coisa, e não foi gentil com ele","Those responsible":"Os responsáveis","They h\
-ave been replaced at great expense":"Foram substituídos a um custo enorme","Such a drama":"Que drama","Every group chat has one of these":"Todo grupo de conversa tem um desses","W\
-hich way?":"Para que lado?","A doctor who talked to animals knew one with two heads":"Um doutor que falava com os animais conhecia um de duas cabeças","Blind, as it should be":"Ce\
-ga, como deve ser","She stands on the courthouse, and she can't see either":"Ela fica no alto do tribunal e também não enxerga","Three goes":"Três tentativas","There is a party,\
- and something colourful hangs over it":"Tem uma festa, e algo colorido pendurado em cima dela","Across the road":"Do outro lado da rua","Four of them, a zebra crossing, and a stre\
-et in London":"Quatro deles, uma faixa de pedestres e uma rua em Londres","They came for the ruins":"Vieram pelas ruínas","A famous old city in the mountains. Somebody is in the w\
-ay":"Uma famosa cidade antiga nas montanhas. Alguém está na frente","It still flies":"Ainda voa","It is somewhere under his fringe, rolled up":"Está em algum lugar embaixo da fra\
-nja, enrolado","Somebody had to":"Alguém tinha que fazer","Has the floor always been so clean?":"O chão sempre foi tão limpo?","Let it down":"Jogue as tranças","There is a towe\
-r without stairs":"Existe uma torre sem escada","Only the ends, please":"Só as pontas, por favor","It would take somebody small, and very quick":"Precisaria de alguém pequeno e mu\
-ito rápido","Nobody told him":"Ninguém avisou","You only fall once you look down":"Você só cai quando olha para baixo","A nice quiet walk":"Um passeio tranquilo","He has never \
-had an accident, he says":"Ele nunca sofreu um acidente, diz ele","More of it":"Mais disso","There is a fever, and only one thing helps":"Existe uma febre, e só uma coisa ajuda","\
-He has left the building":"Ele deixou o prédio","That fringe goes the other way, too":"Essa franja também vai para o outro lado","One loose end":"Um fio solto","It should have be\
-en left alone":"Era melhor não ter mexido","This town is not big enough for him and a cactus":"Esta cidade é pequena demais para ele e um cacto","Somebody was born, and everybody\
- has to see it":"Alguém nasceu, e todo mundo tem que ver","Without looking":"Sem olhar","Grandmasters do it with a blindfold":"Grandes mestres fazem isso de olhos vendados","The f\
-irst line, please":"A primeira linha, por favor","He has an appointment about his eyes":"Ele tem consulta por causa dos olhos","Pin it on":"Prenda o rabo","A game for birthdays, an\
-d he is good at the first half":"Uma brincadeira de aniversário, e na primeira metade ele vai bem","It was dark up there":"Estava escuro lá em cima","One landed on him":"Um deles\
- pousou nele","Every single gate":"Cada uma das portas","Dress him for the snow, and keep out of the way":"Vista-o para a neve e saia da frente","They told him not to":"Disseram pa\
-ra ele não fazer isso","Something warm to wear, a lamp post, and hard frost":"Uma roupa quente, um poste e muito frio","On duty":"De serviço","They are not allowed to laugh":"Ele\
-s não podem rir","It is in there somewhere":"Está ali dentro, em algum lugar","Give him a comb 5 times":"Dê um pente a ele 5 vezes","It tickles":"Faz cócegas","Feed him 10 cact\
-uses":"Dê 10 cactos para ele comer","So that is what it looks like":"Então é assim que é","Give him a hair clip 5 times":"Dê uma presilha a ele 5 vezes","From the high mountai\
-ns":"Das altas montanhas","Have him play the pan pipes 10 times":"Faça-o tocar a flauta de Pã 10 vezes","What was that?":"O que foi isso?","With his eyes shut":"De olhos fechados",
-"See him play chess, judge and swing a stick":"Veja-o jogar xadrez, julgar e brandir um pau","He says they all look the same":"Ele diz que são todos iguais","The whole herd":"O re\
-banho inteiro","It smells like a sad ending.":"Tem cheiro de final triste.","Chapter one: paper. Chapter two: more paper.":"Capítulo um: papel. Capítulo dois: mais papel.","I rea\
-d it twice. It was a menu.":"Li duas vezes. Era um cardápio.","Very moving. I may have held it upside down.":"Muito comovente. Talvez eu estivesse segurando de cabeça para baixo.",
-"It is about a llama. They all are.":"É sobre uma lhama. Todos são.","A good book. A little dry.":"Um bom livro. Um pouco seco.","Here. I think it is a letter. Or a cat.":"Tome. \
-Acho que é uma carta. Ou um gato.","This was in front of my nose. It is yours, probably.":"Isto estava na frente do meu nariz. Deve ser seu.","Is something on?":"Está passando alg\
-uma coisa?","Behind you! Or in front!":"Atrás de você! Ou na frente!","That was the lamp.":"Era a lâmpada.","I saw that coming.":"Eu vi que isso ia acontecer.","Everybody behind\
- me. I know the way.":"Todos atrás de mim. Eu sei o caminho.","So. Here we are.":"Pronto. Chegamos.","This is a wall.":"Isto é uma parede.","And what a wall!":"E que parede!","Go\
-od day, $!":"Bom dia, $!","I am $.":"Eu sou $.","Yes. $. You have changed.":"Sim. $. Você mudou.","I give up.":"Desisto.","And if you see $, say hello.":"E se você vir $, mande le\
-mbranças.","$! There you are.":"$! Aí está você.","You there! I have had enough.":"Você aí! Já chega.","Let that be a lesson to you.":"Que isso sirva de lição.","I am it. \
-No peeking!":"Está comigo. Sem espiar!","Ready or not!":"Lá vou eu!","Hm. A cushion.":"Hum. Uma almofada.","Somebody left a coat here.":"Alguém esqueceu um casaco aqui.","Got yo\
-u, $!":"Peguei você, $!","You are very quiet today.":"Você está muito quieto hoje.","Pin the tail on it, they said.":"Prenda o rabo, disseram.","There. A perfect fit.":"Pronto. \
-Encaixou direitinho.","What did I pin it on?":"Onde foi que eu prendi?","Ah. That is where I left it.":"Ah. Foi aí que eu deixei.","Still there.":"Ainda está aí.","Very dark up \
-there. As usual.":"Muito escuro lá em cima. Como sempre.","Somebody should put a lamp up.":"Alguém devia colocar uma lâmpada lá.","I can see my house from here!":"Dá para ver m\
-inha casa daqui!","It was a very nice house.":"Era uma casa muito bonita.","Nobody noticed.":"Ninguém percebeu."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
+ndidade.","Our take on Llama and Ollama: a llama who sees nothing, and knows the way":"Nossa versão do Llama e do Ollama: uma lhama que não vê nada e sabe o caminho","Llama and \
+Ollama":"Llama e Ollama","Meta or Ollama":"Meta ou Ollama","Is it raining?":"Está chovendo?",Hay:"Feno",Popcorn:"Pipoca","Bunch of flowers":"Buquê de flores",Comb:"Pente","Hair c\
+lip":"Presilha",Torch:"Lanterna","Thick book":"Livro grosso",Dart:"Dardo","Pan pipes":"Flauta de Pã","Old map":"Mapa velho","Just wool":"Só lã",Bell:"Sininho",Tie:"Gravata",Pompoms:"\
+Pompons","Sunglasses, to be safe":"Óculos escuros, por precaução",Bow:"Laço",Lampshade:"Cúpula de abajur",Curlers:"Bobes",Headlamp:"Lanterna de cabeça","Hat from the Andes":"\
+Gorro dos Andes","A bird who lives there now":"Um pássaro que agora mora ali","More ears":"Mais orelhas","Acorn cap":"Chapéu de bolota","Mirror ball":"Globo espelhado",Bee:"Abelh\
+a","Easter egg":"Ovo de Páscoa","Ghost, holes in the wrong place":"Fantasma, com os furos no lugar errado","Rug from the old palace":"Tapete do velho palácio","Fresh from the bar\
+ber":"Recém-saído do barbeiro","In disguise":"Disfarçado",Piñata:"Pinhata",Astronaut:"Astronauta","If looks could grill":"Se o olhar grelhasse","Hat with legs":"Gorro com patas",
+Rust:"Ferrugem",Cream:"Creme","Milk and chocolate":"Leite e chocolate",Grey:"Cinza",Coal:"Carvão","Play the pan pipes":"Tocar a flauta de Pã","Get the carpet out":"Pegar o tapete",
+"Sing the king's songs":"Cantar as músicas do rei",Spit:"Cuspir","Show us your eyes":"Mostre os olhos","Walk backwards":"Andar de costas","Lead the way":"Ir na frente","Say hello \
+to somebody":"Cumprimentar alguém","Play blind man's buff":"Brincar de cabra-cega","Aim at nobody":"Mirar em ninguém","A relative of somebody":"Parente de alguém","Some families\
+ have one like this, and nobody can follow a word":"Algumas famílias têm um assim, e ninguém entende uma palavra","He used to be somebody":"Ele já foi alguém","He was importan\
+t once, until he drank from the wrong bottle":"Já foi importante, até beber da garrafa errada","The best player of 1997":"O melhor jogador de 1997","It really was good at one thi\
+ng, and it was not kind to him":"Era muito bom em uma coisa, e não foi gentil com ele","Those responsible":"Os responsáveis","They have been replaced at great expense":"Foram sub\
+stituídos a um custo enorme","Such a drama":"Que drama","Every group chat has one of these":"Todo grupo de conversa tem um desses","Which way?":"Para que lado?","A doctor who talk\
+ed to animals knew one with two heads":"Um doutor que falava com os animais conhecia um de duas cabeças","Blind, as it should be":"Cega, como deve ser","She stands on the courthou\
+se, and she can't see either":"Ela fica no alto do tribunal e também não enxerga","Three goes":"Três tentativas","There is a party, and something colourful hangs over it":"Tem u\
+ma festa, e algo colorido pendurado em cima dela","Across the road":"Do outro lado da rua","Four of them, a zebra crossing, and a street in London":"Quatro deles, uma faixa de pede\
+stres e uma rua em Londres","They came for the ruins":"Vieram pelas ruínas","A famous old city in the mountains. Somebody is in the way":"Uma famosa cidade antiga nas montanhas. A\
+lguém está na frente","It still flies":"Ainda voa","It is somewhere under his fringe, rolled up":"Está em algum lugar embaixo da franja, enrolado","Somebody had to":"Alguém tinh\
+a que fazer","Has the floor always been so clean?":"O chão sempre foi tão limpo?","Let it down":"Jogue as tranças","There is a tower without stairs":"Existe uma torre sem escada",
+"Only the ends, please":"Só as pontas, por favor","It would take somebody small, and very quick":"Precisaria de alguém pequeno e muito rápido","Nobody told him":"Ninguém avisou",
+"You only fall once you look down":"Você só cai quando olha para baixo","A nice quiet walk":"Um passeio tranquilo","He has never had an accident, he says":"Ele nunca sofreu um ac\
+idente, diz ele","More of it":"Mais disso","There is a fever, and only one thing helps":"Existe uma febre, e só uma coisa ajuda","He has left the building":"Ele deixou o prédio",
+"That fringe goes the other way, too":"Essa franja também vai para o outro lado","One loose end":"Um fio solto","It should have been left alone":"Era melhor não ter mexido","This\
+ town is not big enough for him and a cactus":"Esta cidade é pequena demais para ele e um cacto","Somebody was born, and everybody has to see it":"Alguém nasceu, e todo mundo tem \
+que ver","Without looking":"Sem olhar","Grandmasters do it with a blindfold":"Grandes mestres fazem isso de olhos vendados","The first line, please":"A primeira linha, por favor","\
+He has an appointment about his eyes":"Ele tem consulta por causa dos olhos","Pin it on":"Prenda o rabo","A game for birthdays, and he is good at the first half":"Uma brincadeira d\
+e aniversário, e na primeira metade ele vai bem","It was dark up there":"Estava escuro lá em cima","One landed on him":"Um deles pousou nele","Every single gate":"Cada uma das po\
+rtas","Dress him for the snow, and keep out of the way":"Vista-o para a neve e saia da frente","They told him not to":"Disseram para ele não fazer isso","Something warm to wear, a\
+ lamp post, and hard frost":"Uma roupa quente, um poste e muito frio","On duty":"De serviço","They are not allowed to laugh":"Eles não podem rir","It is in there somewhere":"Está\
+ ali dentro, em algum lugar","Give him a comb 5 times":"Dê um pente a ele 5 vezes","It tickles":"Faz cócegas","Feed him 10 cactuses":"Dê 10 cactos para ele comer","So that is wh\
+at it looks like":"Então é assim que é","Give him a hair clip 5 times":"Dê uma presilha a ele 5 vezes","From the high mountains":"Das altas montanhas","Have him play the pan pi\
+pes 10 times":"Faça-o tocar a flauta de Pã 10 vezes","What was that?":"O que foi isso?","With his eyes shut":"De olhos fechados","See him play chess, judge and swing a stick":"Ve\
+ja-o jogar xadrez, julgar e brandir um pau","He says they all look the same":"Ele diz que são todos iguais","The whole herd":"O rebanho inteiro","It smells like a sad ending.":"Te\
+m cheiro de final triste.","Chapter one: paper. Chapter two: more paper.":"Capítulo um: papel. Capítulo dois: mais papel.","I read it twice. It was a menu.":"Li duas vezes. Era u\
+m cardápio.","Very moving. I may have held it upside down.":"Muito comovente. Talvez eu estivesse segurando de cabeça para baixo.","It is about a llama. They all are.":"É sobre u\
+ma lhama. Todos são.","A good book. A little dry.":"Um bom livro. Um pouco seco.","Here. I think it is a letter. Or a cat.":"Tome. Acho que é uma carta. Ou um gato.","This was in\
+ front of my nose. It is yours, probably.":"Isto estava na frente do meu nariz. Deve ser seu.","Is something on?":"Está passando alguma coisa?","Behind you! Or in front!":"Atrás d\
+e você! Ou na frente!","That was the lamp.":"Era a lâmpada.","I saw that coming.":"Eu vi que isso ia acontecer.","Everybody behind me. I know the way.":"Todos atrás de mim. Eu se\
+i o caminho.","So. Here we are.":"Pronto. Chegamos.","This is a wall.":"Isto é uma parede.","And what a wall!":"E que parede!","Good day, $!":"Bom dia, $!","I am $.":"Eu sou $.","\
+Yes. $. You have changed.":"Sim. $. Você mudou.","I give up.":"Desisto.","And if you see $, say hello.":"E se você vir $, mande lembranças.","$! There you are.":"$! Aí está você\
+.","You there! I have had enough.":"Você aí! Já chega.","Let that be a lesson to you.":"Que isso sirva de lição.","I am it. No peeking!":"Está comigo. Sem espiar!","Ready or \
+not!":"Lá vou eu!","Hm. A cushion.":"Hum. Uma almofada.","Somebody left a coat here.":"Alguém esqueceu um casaco aqui.","Got you, $!":"Peguei você, $!","You are very quiet today\
+.":"Você está muito quieto hoje.","Pin the tail on it, they said.":"Prenda o rabo, disseram.","There. A perfect fit.":"Pronto. Encaixou direitinho.","What did I pin it on?":"Onde\
+ foi que eu prendi?","Ah. That is where I left it.":"Ah. Foi aí que eu deixei.","Still there.":"Ainda está aí.","Very dark up there. As usual.":"Muito escuro lá em cima. Como se\
+mpre.","Somebody should put a lamp up.":"Alguém devia colocar uma lâmpada lá.","I can see my house from here!":"Dá para ver minha casa daqui!","It was a very nice house.":"Era \
+uma casa muito bonita.","Nobody noticed.":"Ninguém percebeu."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
 levelCoins:"Уровень {n}! Монеты для тебя: {coins}",coin:"Монета",coinTip:"Нажми, чтобы поднять",coinToday:"Твоя монета за сегодня",
 coinFound:"Смотри, что я нашёл!",snailParcel:"Узелок от улиточной почты: открыть",snailHere:"Улиточная почта!",snailBrought:"\
 От улиточной почты: {what}",snailKept:"Новое среди нарядов: {what}. Нажми сюда, чтобы надеть.",seasonNew:"Новое к сезону: {what\
@@ -22084,64 +22169,65 @@ g your pardon!":"Прошу прощения!","No harm done.":"Ничего с�
 "Same time tomorrow.":"Завтра в то же время.","Good heavens.":"Боже правый.","Lovely chap. Hardly said a word.":"Милейший парень. Почти ни слова не сказал\
 .","Somebody said duck. I said: yes?":"Кто-то сказал «утка». Я сказал: да?","One does feel rather small up there.":"Там, наверху, чувствуешь себя довольно\
  маленьким.","I waved. Nobody was in.":"Я помахал. Никого не было дома.","Oh, a pond!":"О, пруд!","It was three centimetres deep.":"Он был три\
- сантиметра глубиной.","A llama who sees nothing, and knows the way":"Лама, который ничего не видит и знает дорогу","Is it rai\
-ning?":"Дождь идёт?",Hay:"Сено",Popcorn:"Попкорн","Bunch of flowers":"Букет цветов",Comb:"Расчёска","Hair clip":"Заколка",Torch:"Фонар\
-ик","Thick book":"Толстая книга",Dart:"Дротик","Pan pipes":"Флейта Пана","Old map":"Старая карта","Just wool":"Только шерсть",Bell:"\
-Колокольчик",Tie:"Галстук",Pompoms:"Помпоны","Sunglasses, to be safe":"Тёмные очки, на всякий случай",Bow:"Бант",Lampshade:"Аба\
-жур",Curlers:"Бигуди",Headlamp:"Налобный фонарь","Hat from the Andes":"Шапка из Анд","A bird who lives there now":"Птица, которая теперь там живёт",
-"More ears":"Ещё уши","Acorn cap":"Шапочка жёлудя","Mirror ball":"Зеркальный шар",Bee:"Пчела","Easter egg":"Пасхальное яйцо","Gho\
-st, holes in the wrong place":"Призрак, дырки не там","Rug from the old palace":"Ковёр из старого дворца","Fresh from the barber":"Только что о\
-т парикмахера","In disguise":"Замаскирован",Piñata:"Пиньята",Astronaut:"Астронавт","If looks could grill":"Поджаривает взглядом",
-"Hat with legs":"Шапка на ножках",Rust:"Ржавый",Cream:"Кремовый","Milk and chocolate":"Молоко и шоколад",Grey:"Серый",Coal:"Угольный",
-"Play the pan pipes":"Сыграть на флейте Пана","Get the carpet out":"Достать ковёр","Sing the king's songs":"Спеть песни короля",Spit:"\
-Плюнуть","Show us your eyes":"Покажи глаза","Walk backwards":"Идти задом наперёд","Lead the way":"Идти впереди","Say hello to somebody":"\
-С кем-нибудь поздороваться","Play blind man's buff":"Играть в жмурки","Aim at nobody":"Целиться ни в кого","A relative of somebod\
-y":"Чей-то родственник","Some families have one like this, and nobody can follow a word":"В некоторых семьях есть такой, и никто не понимает ни слова",
-"He used to be somebody":"Когда-то он был кем-то","He was important once, until he drank from the wrong bottle":"Он был важной особой, пока не выпил не из той буты\
-лки","The best player of 1997":"Лучший игрок 1997 года","It really was good at one thing, and it was not kind to him":"Одно у него получалось отлично, и добрым к \
-нему оно не было","Those responsible":"Виновные","They have been replaced at great expense":"Их заменили, и это стоило больших денег",
-"Such a drama":"Какая драма","Every group chat has one of these":"Такой есть в каждом чате","Which way?":"Куда идти?","A doctor who talked to \
-animals knew one with two heads":"Доктор, говоривший со зверями, знал одного с двумя головами","Blind, as it should be":"Слепа, как\
- и положено","She stands on the courthouse, and she can't see either":"Она стоит на здании суда и тоже ничего не видит","Three goes":"\
-Три попытки","There is a party, and something colourful hangs over it":"Там праздник, и над ним висит что-то пёстрое","Across the road":"\
-Через дорогу","Four of them, a zebra crossing, and a street in London":"Их четверо, пешеходный переход и улица в Лондоне","They c\
-ame for the ruins":"Они приехали ради руин","A famous old city in the mountains. Somebody is in the way":"Знаменитый древний город в горах. Кто-то загораживает в\
-ид","It still flies":"Он ещё летает","It is somewhere under his fringe, rolled up":"Он где-то под чёлкой, свёрнутый","Somebody had to":"Кто-то\
- должен был","Has the floor always been so clean?":"Пол всегда был таким чистым?","Let it down":"Спусти их вниз","There is a tower witho\
-ut stairs":"Есть башня без лестницы","Only the ends, please":"Только кончики, пожалуйста","It would take somebody small, and very quick":"\
-Нужен кто-то маленький и очень быстрый","Nobody told him":"Никто ему не сказал","You only fall once you look down":"Падаешь, только \
-когда посмотришь вниз","A nice quiet walk":"Приятная тихая прогулка","He has never had an accident, he says":"С ним никогда ничего не случал\
-ось, говорит он","More of it":"Ещё больше","There is a fever, and only one thing helps":"Есть такая лихорадка, и помогает только одно",
-"He has left the building":"Он покинул здание","That fringe goes the other way, too":"Эта чёлка ложится и в другую сторону","One loose \
-end":"Одна торчащая нитка","It should have been left alone":"Не надо было её трогать","This town is not big enough for him and a cactus":"Этот г\
-ород слишком мал для него и кактуса","Somebody was born, and everybody has to see it":"Кто-то родился, и все должны это увидеть",
-"Without looking":"Не глядя","Grandmasters do it with a blindfold":"Гроссмейстеры делают это с завязанными глазами","The first line,\
- please":"Первую строчку, пожалуйста","He has an appointment about his eyes":"Он записан на приём насчёт глаз","Pin it on":"Приколи\
- его","A game for birthdays, and he is good at the first half":"Игра для дня рождения, и первая половина у него получается хорошо",
-"It was dark up there":"Там наверху было темно","One landed on him":"Одна села прямо на него","Every single gate":"Все ворота до единых",
-"Dress him for the snow, and keep out of the way":"Одень его для снега и отойди в сторону","They told him not to":"Его предупреждали",
-"Something warm to wear, a lamp post, and hard frost":"Что-нибудь тёплое, фонарный столб и сильный мороз","On duty":"На посту","They\
- are not allowed to laugh":"Им нельзя смеяться","It is in there somewhere":"Она где-то там внутри","Give him a comb 5 times":"Дай ему расчёску 5 ра\
-з","It tickles":"Щекотно","Feed him 10 cactuses":"Скорми ему 10 кактусов","So that is what it looks like":"Так вот как это выглядит","G\
-ive him a hair clip 5 times":"Дай ему заколку 5 раз","From the high mountains":"С высоких гор","Have him play the pan pipes 10 times":"Пусть он сыграет н\
-а флейте Пана 10 раз","What was that?":"Что это было?","With his eyes shut":"С закрытыми глазами","See him play chess, judge and swing a st\
-ick":"Посмотри, как он играет в шахматы, судит и машет палкой","He says they all look the same":"Он говорит, что они все одинаковые",
-"The whole herd":"Всё стадо","It smells like a sad ending.":"Пахнет грустным концом.","Chapter one: paper. Chapter two: more paper.":"Глава первая: бума\
-га. Глава вторая: ещё бумага.","I read it twice. It was a menu.":"Я прочёл дважды. Это было меню.","Very moving. I may have held it up\
-side down.":"Очень трогательно. Возможно, я держал её вверх ногами.","It is about a llama. They all are.":"Она про ламу. Они все про лам\
-у.","A good book. A little dry.":"Хорошая книга. Немного суховата.","Here. I think it is a letter. Or a cat.":"Вот. Кажется, это письмо. Или кошка.",
-"This was in front of my nose. It is yours, probably.":"Это было у меня под носом. Наверное, твоё.","Is something on?":"Там что-то идёт?",
-"Behind you! Or in front!":"Сзади! Или спереди!","That was the lamp.":"Это была лампа.","I saw that coming.":"Я так и видел, что этим кончится.",
-"Everybody behind me. I know the way.":"Все за мной. Я знаю дорогу.","So. Here we are.":"Ну вот. Пришли.","This is a wall.":"Это стена.","And\
- what a wall!":"И какая стена!","Good day, $!":"Добрый день, $!","I am $.":"Я $.","Yes. $. You have changed.":"Да. $. А ты изменился.","I give u\
-p.":"Сдаюсь.","And if you see $, say hello.":"И если увидишь, что рядом $, передай привет.","$! There you are.":"$! Вот ты где.","You\
- there! I have had enough.":"Эй, ты! С меня хватит.","Let that be a lesson to you.":"Пусть это будет тебе уроком.","I am it. No peeking!":"Я в\
-ожу. Не подглядывать!","Ready or not!":"Я иду искать!","Hm. A cushion.":"Хм. Подушка.","Somebody left a coat here.":"Кто-то забыл здесь пальто.",
-"Got you, $!":"Поймал, $!","You are very quiet today.":"Ты сегодня очень тихий.","Pin the tail on it, they said.":"Приколи хвост, сказали они.",
-"There. A perfect fit.":"Вот. Сидит идеально.","What did I pin it on?":"К чему я его приколол?","Ah. That is where I left it.":"А. Вот где я его ос\
-тавил.","Still there.":"Всё ещё там.","Very dark up there. As usual.":"Очень темно там наверху. Как обычно.","Somebody should put a lamp \
-up.":"Надо бы повесить там лампу.","I can see my house from here!":"Отсюда виден мой дом!","It was a very nice house.":"Это был очень хороший\
- дом.","Nobody noticed.":"Никто не заметил."}};var zh_default={words:{found:"你发现了一个秘密：{name}",badge:"成就：{name}",snack:"我有零食：{name}",level:"{n} 级！",levelCoins:"{n} 级！送你金币：{coins}",
+ сантиметра глубиной.","Our take on Llama and Ollama: a llama who sees nothing, and knows the way":"Наша версия Llama и Ollama: лама, который ничего не видит и зн\
+ает дорогу","Llama and Ollama":"Llama и Ollama","Meta or Ollama":"Meta или Ollama","Is it raining?":"Дождь идёт?",Hay:"Сено",Popcorn:"Попкорн","Bun\
+ch of flowers":"Букет цветов",Comb:"Расчёска","Hair clip":"Заколка",Torch:"Фонарик","Thick book":"Толстая книга",Dart:"Дротик","P\
+an pipes":"Флейта Пана","Old map":"Старая карта","Just wool":"Только шерсть",Bell:"Колокольчик",Tie:"Галстук",Pompoms:"Помпоны",
+"Sunglasses, to be safe":"Тёмные очки, на всякий случай",Bow:"Бант",Lampshade:"Абажур",Curlers:"Бигуди",Headlamp:"Налобный фонарь",
+"Hat from the Andes":"Шапка из Анд","A bird who lives there now":"Птица, которая теперь там живёт","More ears":"Ещё уши","Acorn cap":"Шапо\
+чка жёлудя","Mirror ball":"Зеркальный шар",Bee:"Пчела","Easter egg":"Пасхальное яйцо","Ghost, holes in the wrong place":"Призрак, дырки не \
+там","Rug from the old palace":"Ковёр из старого дворца","Fresh from the barber":"Только что от парикмахера","In disguise":"Замаскирова\
+н",Piñata:"Пиньята",Astronaut:"Астронавт","If looks could grill":"Поджаривает взглядом","Hat with legs":"Шапка на ножках",Rust:"Рж\
+авый",Cream:"Кремовый","Milk and chocolate":"Молоко и шоколад",Grey:"Серый",Coal:"Угольный","Play the pan pipes":"Сыграть на флейте Пана",
+"Get the carpet out":"Достать ковёр","Sing the king's songs":"Спеть песни короля",Spit:"Плюнуть","Show us your eyes":"Покажи глаза","W\
+alk backwards":"Идти задом наперёд","Lead the way":"Идти впереди","Say hello to somebody":"С кем-нибудь поздороваться","Play blind\
+ man's buff":"Играть в жмурки","Aim at nobody":"Целиться ни в кого","A relative of somebody":"Чей-то родственник","Some families have on\
+e like this, and nobody can follow a word":"В некоторых семьях есть такой, и никто не понимает ни слова","He used to be somebody":"К\
+огда-то он был кем-то","He was important once, until he drank from the wrong bottle":"Он был важной особой, пока не выпил не из той бутылки",
+"The best player of 1997":"Лучший игрок 1997 года","It really was good at one thing, and it was not kind to him":"Одно у него получалось отлично, и добрым к нему оно\
+ не было","Those responsible":"Виновные","They have been replaced at great expense":"Их заменили, и это стоило больших денег","Such a \
+drama":"Какая драма","Every group chat has one of these":"Такой есть в каждом чате","Which way?":"Куда идти?","A doctor who talked to animals \
+knew one with two heads":"Доктор, говоривший со зверями, знал одного с двумя головами","Blind, as it should be":"Слепа, как и полож\
+ено","She stands on the courthouse, and she can't see either":"Она стоит на здании суда и тоже ничего не видит","Three goes":"Три попытки",
+"There is a party, and something colourful hangs over it":"Там праздник, и над ним висит что-то пёстрое","Across the road":"Через дорогу",
+"Four of them, a zebra crossing, and a street in London":"Их четверо, пешеходный переход и улица в Лондоне","They came for the ruins":"Они п\
+риехали ради руин","A famous old city in the mountains. Somebody is in the way":"Знаменитый древний город в горах. Кто-то загораживает вид",
+"It still flies":"Он ещё летает","It is somewhere under his fringe, rolled up":"Он где-то под чёлкой, свёрнутый","Somebody had to":"Кто-то долже\
+н был","Has the floor always been so clean?":"Пол всегда был таким чистым?","Let it down":"Спусти их вниз","There is a tower without stairs":"\
+Есть башня без лестницы","Only the ends, please":"Только кончики, пожалуйста","It would take somebody small, and very quick":"Нужен кто-т\
+о маленький и очень быстрый","Nobody told him":"Никто ему не сказал","You only fall once you look down":"Падаешь, только когда посмотришь вни\
+з","A nice quiet walk":"Приятная тихая прогулка","He has never had an accident, he says":"С ним никогда ничего не случалось, говорит он",
+"More of it":"Ещё больше","There is a fever, and only one thing helps":"Есть такая лихорадка, и помогает только одно","He has left the\
+ building":"Он покинул здание","That fringe goes the other way, too":"Эта чёлка ложится и в другую сторону","One loose end":"Одна торча\
+щая нитка","It should have been left alone":"Не надо было её трогать","This town is not big enough for him and a cactus":"Этот город слишком мал для него\
+ и кактуса","Somebody was born, and everybody has to see it":"Кто-то родился, и все должны это увидеть","Without looking":"Не глядя",
+"Grandmasters do it with a blindfold":"Гроссмейстеры делают это с завязанными глазами","The first line, please":"Первую строчку, пожалуйста",
+"He has an appointment about his eyes":"Он записан на приём насчёт глаз","Pin it on":"Приколи его","A game for birthdays, and he is good at the \
+first half":"Игра для дня рождения, и первая половина у него получается хорошо","It was dark up there":"Там наверху было темно",
+"One landed on him":"Одна села прямо на него","Every single gate":"Все ворота до единых","Dress him for the snow, and keep out of the way":"Оден\
+ь его для снега и отойди в сторону","They told him not to":"Его предупреждали","Something warm to wear, a lamp post, and hard frost":"Что\
+-нибудь тёплое, фонарный столб и сильный мороз","On duty":"На посту","They are not allowed to laugh":"Им нельзя смеяться",
+"It is in there somewhere":"Она где-то там внутри","Give him a comb 5 times":"Дай ему расчёску 5 раз","It tickles":"Щекотно","Feed him 10 c\
+actuses":"Скорми ему 10 кактусов","So that is what it looks like":"Так вот как это выглядит","Give him a hair clip 5 times":"Дай ему заколку 5 \
+раз","From the high mountains":"С высоких гор","Have him play the pan pipes 10 times":"Пусть он сыграет на флейте Пана 10 раз","What was \
+that?":"Что это было?","With his eyes shut":"С закрытыми глазами","See him play chess, judge and swing a stick":"Посмотри, как он играет в шахматы, судит\
+ и машет палкой","He says they all look the same":"Он говорит, что они все одинаковые","The whole herd":"Всё стадо","It smells like \
+a sad ending.":"Пахнет грустным концом.","Chapter one: paper. Chapter two: more paper.":"Глава первая: бумага. Глава вторая: ещё бумага.",
+"I read it twice. It was a menu.":"Я прочёл дважды. Это было меню.","Very moving. I may have held it upside down.":"Очень трогательно. Возможно, я держал её\
+ вверх ногами.","It is about a llama. They all are.":"Она про ламу. Они все про ламу.","A good book. A little dry.":"Хорошая книга. Немного сухова\
+та.","Here. I think it is a letter. Or a cat.":"Вот. Кажется, это письмо. Или кошка.","This was in front of my nose. It is yours, probably.":"Это было \
+у меня под носом. Наверное, твоё.","Is something on?":"Там что-то идёт?","Behind you! Or in front!":"Сзади! Или спереди!","That \
+was the lamp.":"Это была лампа.","I saw that coming.":"Я так и видел, что этим кончится.","Everybody behind me. I know the way.":"Все за мной. \
+Я знаю дорогу.","So. Here we are.":"Ну вот. Пришли.","This is a wall.":"Это стена.","And what a wall!":"И какая стена!","Good day, $!":"Доб\
+рый день, $!","I am $.":"Я $.","Yes. $. You have changed.":"Да. $. А ты изменился.","I give up.":"Сдаюсь.","And if you see $, say hello.":"И если увидиш\
+ь, что рядом $, передай привет.","$! There you are.":"$! Вот ты где.","You there! I have had enough.":"Эй, ты! С меня хватит.","Let tha\
+t be a lesson to you.":"Пусть это будет тебе уроком.","I am it. No peeking!":"Я вожу. Не подглядывать!","Ready or not!":"Я иду искать!",
+"Hm. A cushion.":"Хм. Подушка.","Somebody left a coat here.":"Кто-то забыл здесь пальто.","Got you, $!":"Поймал, $!","You are very quiet today.":"\
+Ты сегодня очень тихий.","Pin the tail on it, they said.":"Приколи хвост, сказали они.","There. A perfect fit.":"Вот. Сидит идеально.",
+"What did I pin it on?":"К чему я его приколол?","Ah. That is where I left it.":"А. Вот где я его оставил.","Still there.":"Всё ещё там.",
+"Very dark up there. As usual.":"Очень темно там наверху. Как обычно.","Somebody should put a lamp up.":"Надо бы повесить там лампу.",
+"I can see my house from here!":"Отсюда виден мой дом!","It was a very nice house.":"Это был очень хороший дом.","Nobody noticed.":"Никто не з\
+аметил."}};var zh_default={words:{found:"你发现了一个秘密：{name}",badge:"成就：{name}",snack:"我有零食：{name}",level:"{n} 级！",levelCoins:"{n} 级！送你金币：{coins}",
 coin:"金币",coinTip:"点击捡起",coinToday:"今天的金币",coinFound:"看我找到了什么！",snailParcel:"蜗牛邮递的包袱：打开",snailHere:"蜗牛邮递来啦！",
 snailBrought:"蜗牛邮递送来：{what}",snailKept:"新服装：{what}。点这里穿上。",seasonNew:"本季新品：{what}",rewardNew:"送你的礼物：{what}",coins:"金币：{n}",
 coinsHelp:"每升一级得一枚金币，每天第一个蜗牛邮递包袱里也有一枚。越稀有的东西越贵。季节服装在当季免费。",buyFor:"用 {n} 枚金币购买{name}",
@@ -22559,49 +22645,50 @@ peas":"给他吃 10 份豌豆","Yours sincerely":"此致敬礼","Give him his po
 为什么？","I have time.":"我有的是时间。","Thank you, Gus.":"谢谢你，Gus。",Gus:"Gus","I believe this is yours.":"我想这是你的。","Same time tomorrow.":"明天同一\
 时间。","Good heavens.":"我的天。","Lovely chap. Hardly said a word.":"很不错的家伙。几乎没说话。","Somebody said duck. I said: yes?":"有人喊鸭。我说：在，什么事？",
 "One does feel rather small up there.":"在那上面真觉得自己很渺小。","I waved. Nobody was in.":"我挥了挥手。没人在家。","Oh, a pond!":"哦，是个池塘！",
-"It was three centimetres deep.":"只有三厘米深。","A llama who sees nothing, and knows the way":"一只什么都看不见却认得路的羊驼","Is it raining?":"下雨了吗？",
-Hay:"干草",Popcorn:"爆米花","Bunch of flowers":"一束花",Comb:"梳子","Hair clip":"发夹",Torch:"手电筒","Thick book":"厚厚的书",Dart:"飞镖","Pan pipes":"排箫",
-"Old map":"旧地图","Just wool":"只有羊毛",Bell:"铃铛",Tie:"领带",Pompoms:"绒球","Sunglasses, to be safe":"墨镜，以防万一",Bow:"蝴蝶结",Lampshade:"灯罩",Curlers:"\
-卷发筒",Headlamp:"头灯","Hat from the Andes":"安第斯帽","A bird who lives there now":"一只现在住在那儿的鸟","More ears":"更多的耳朵","Acorn cap":"橡果帽",
-"Mirror ball":"镜面球",Bee:"蜜蜂","Easter egg":"复活节彩蛋","Ghost, holes in the wrong place":"幽灵，洞开错了地方","Rug from the old palace":"旧宫殿的地毯",
-"Fresh from the barber":"刚从理发店出来","In disguise":"伪装",Piñata:"皮纳塔",Astronaut:"宇航员","If looks could grill":"目光能烤肉","Hat with legs":"长腿的帽子",
-Rust:"铁锈色",Cream:"奶油色","Milk and chocolate":"牛奶巧克力",Grey:"灰色",Coal:"煤黑色","Play the pan pipes":"吹排箫","Get the carpet out":"拿出地毯","Sing \
-the king's songs":"唱猫王的歌",Spit:"吐口水","Show us your eyes":"让我们看看你的眼睛","Walk backwards":"倒着走","Lead the way":"带路","Say hello to somebody":"\
-跟人打招呼","Play blind man's buff":"玩捉迷藏瞎子摸人","Aim at nobody":"瞄准空气","A relative of somebody":"某人的亲戚","Some families have one like this, and\
- nobody can follow a word":"有些家庭里就有这么一位，谁也听不懂他说什么","He used to be somebody":"他曾经是个人物","He was important once, until he drank\
- from the wrong bottle":"他以前很了不起，直到喝错了瓶子","The best player of 1997":"1997年最佳播放器","It really was good at one thing, and it was not kind to \
-him":"它确实擅长一件事，而且对他并不友好","Those responsible":"负责人","They have been replaced at great expense":"他们已被换掉，花了大价钱","Such a\
- drama":"真是一出好戏","Every group chat has one of these":"每个群聊里都有一个","Which way?":"往哪边走？","A doctor who talked to animals knew one with two head\
-s":"有位会和动物说话的医生，认识一只两个头的","Blind, as it should be":"盲目，本该如此","She stands on the courthouse, and she can't see either":"她站在法院上，\
-也什么都看不见","Three goes":"三次机会","There is a party, and something colourful hangs over it":"有一场派对，上面挂着五颜六色的东西","Across the road":"\
-过马路","Four of them, a zebra crossing, and a street in London":"四个人，一条斑马线，伦敦的一条街","They came for the ruins":"他们是来看遗迹的","A famou\
-s old city in the mountains. Somebody is in the way":"山里一座著名的古城。有人挡住了","It still flies":"它还能飞","It is somewhere under his fringe, rolled up":"\
-它就在他的刘海下面某处，卷着","Somebody had to":"总得有人来做","Has the floor always been so clean?":"地板一直这么干净吗？","Let it down":"放下来吧",
-"There is a tower without stairs":"有一座没有楼梯的塔","Only the ends, please":"只剪发梢，谢谢","It would take somebody small, and very quick":"得有个很小又很快的人才行",
-"Nobody told him":"没人告诉他","You only fall once you look down":"往下看了才会掉下去","A nice quiet walk":"一次安静的散步","He has never had an accident, he s\
-ays":"他说他从没出过意外","More of it":"再多一点","There is a fever, and only one thing helps":"有一种热病，只有一样东西管用","He has left the building":"\
-他已离开大楼","That fringe goes the other way, too":"那刘海也能往另一边梳","One loose end":"一根松掉的线","It should have been left alone":"本来不该去动它",
-"This town is not big enough for him and a cactus":"这个小镇容不下他和一棵仙人掌","Somebody was born, and everybody has to see it":"有人出生了，大家都得看看",
-"Without looking":"不用看","Grandmasters do it with a blindfold":"特级大师蒙着眼睛也能下","The first line, please":"请读第一行","He has an appointment about his \
-eyes":"他约了看眼睛","Pin it on":"把它别上","A game for birthdays, and he is good at the first half":"一个生日游戏，前半段他很拿手","It was dark up there":"\
-上面很黑","One landed on him":"有一个落在了他身上","Every single gate":"每一个旗门都没放过","Dress him for the snow, and keep out of the way":"给他穿上雪天的衣服，然后让开",
-"They told him not to":"别人告诉过他别这样","Something warm to wear, a lamp post, and hard frost":"暖和的衣服、一根路灯柱和严寒","On duty":"值勤中","They \
-are not allowed to laugh":"他们不许笑","It is in there somewhere":"它就在里面某个地方","Give him a comb 5 times":"给他5次梳子","It tickles":"好痒","Feed him 10\
- cactuses":"喂他10棵仙人掌","So that is what it looks like":"原来长这样","Give him a hair clip 5 times":"给他5次发夹","From the high mountains":"来自高山","Have\
- him play the pan pipes 10 times":"让他吹10次排箫","What was that?":"刚才那是什么？","With his eyes shut":"闭着眼睛","See him play chess, judge and swing a stick":"\
-看他下棋、审判和挥棍子","He says they all look the same":"他说它们看起来都一样","The whole herd":"整群羊驼","It smells like a sad ending.":"闻起来是个悲伤的结局。",
-"Chapter one: paper. Chapter two: more paper.":"第一章：纸。第二章：更多的纸。","I read it twice. It was a menu.":"我读了两遍。是一份菜单。","Very moving\
-. I may have held it upside down.":"非常感人。我可能拿倒了。","It is about a llama. They all are.":"讲的是一只羊驼。都是这样。","A good book. A little dry.":"\
-好书。有点干。","Here. I think it is a letter. Or a cat.":"给。我想是一封信。或者一只猫。","This was in front of my nose. It is yours, probably.":"这个就在我鼻子前面。大\
-概是你的。","Is something on?":"在放什么吗？","Behind you! Or in front!":"在你后面！或者前面！","That was the lamp.":"那是灯。","I saw that coming.":"我早就看出\
-来了。","Everybody behind me. I know the way.":"都跟在我后面。我认得路。","So. Here we are.":"好了。我们到了。","This is a wall.":"这是一堵墙。","And w\
-hat a wall!":"多好的一堵墙！","Good day, $!":"你好，$！","I am $.":"我是$。","Yes. $. You have changed.":"对。$。你变了。","I give up.":"我放弃了。","And \
-if you see $, say hello.":"如果你见到$，替我问好。","$! There you are.":"$！原来你在这儿。","You there! I have had enough.":"你！我受够了。","Let that be \
-a lesson to you.":"这就当给你个教训。","I am it. No peeking!":"我来抓。不许偷看！","Ready or not!":"我来啦！","Hm. A cushion.":"嗯。一个靠垫。","Somebo\
-dy left a coat here.":"有人把外套忘在这儿了。","Got you, $!":"抓到你了，$！","You are very quiet today.":"你今天很安静。","Pin the tail on it, they said.":"\
-把尾巴别上去，他们说。","There. A perfect fit.":"好了。正合适。","What did I pin it on?":"我把它别在什么上面了？","Ah. That is where I left it.":"啊。原来我\
-放在那儿了。","Still there.":"还在。","Very dark up there. As usual.":"上面很黑。跟平常一样。","Somebody should put a lamp up.":"应该有人在上面装盏灯。",
-"I can see my house from here!":"从这里能看到我家！","It was a very nice house.":"那是一座很漂亮的房子。","Nobody noticed.":"没人注意到。"}};var LANGS={zh:zh_default,ja:ja_default,es:es_default,fr:fr_default,de:de_default,ru:ru_default,pt:pt_default};function*readable(p){yield*[[p,"about"],[p,"inspiredBy"],[p.basedOn,"w\
+"It was three centimetres deep.":"只有三厘米深。","Our take on Llama and Ollama: a llama who sees nothing, and knows the way":"我们版本的 Llama 和 Ollama：一只什么都看不见却认得路的羊驼",
+"Llama and Ollama":"Llama 和 Ollama","Meta or Ollama":"Meta 或 Ollama","Is it raining?":"下雨了吗？",Hay:"干草",Popcorn:"爆米花","Bunch of flowers":"一束花",Comb:"梳子",
+"Hair clip":"发夹",Torch:"手电筒","Thick book":"厚厚的书",Dart:"飞镖","Pan pipes":"排箫","Old map":"旧地图","Just wool":"只有羊毛",Bell:"铃铛",Tie:"领带",Pompoms:"\
+绒球","Sunglasses, to be safe":"墨镜，以防万一",Bow:"蝴蝶结",Lampshade:"灯罩",Curlers:"卷发筒",Headlamp:"头灯","Hat from the Andes":"安第斯帽","A bird who li\
+ves there now":"一只现在住在那儿的鸟","More ears":"更多的耳朵","Acorn cap":"橡果帽","Mirror ball":"镜面球",Bee:"蜜蜂","Easter egg":"复活节彩蛋","Ghost, \
+holes in the wrong place":"幽灵，洞开错了地方","Rug from the old palace":"旧宫殿的地毯","Fresh from the barber":"刚从理发店出来","In disguise":"伪装",Piñata:"\
+皮纳塔",Astronaut:"宇航员","If looks could grill":"目光能烤肉","Hat with legs":"长腿的帽子",Rust:"铁锈色",Cream:"奶油色","Milk and chocolate":"牛奶巧克力",
+Grey:"灰色",Coal:"煤黑色","Play the pan pipes":"吹排箫","Get the carpet out":"拿出地毯","Sing the king's songs":"唱猫王的歌",Spit:"吐口水","Show us your eyes":"\
+让我们看看你的眼睛","Walk backwards":"倒着走","Lead the way":"带路","Say hello to somebody":"跟人打招呼","Play blind man's buff":"玩捉迷藏瞎子摸人","Aim \
+at nobody":"瞄准空气","A relative of somebody":"某人的亲戚","Some families have one like this, and nobody can follow a word":"有些家庭里就有这么一位，谁也听不懂他说什么",
+"He used to be somebody":"他曾经是个人物","He was important once, until he drank from the wrong bottle":"他以前很了不起，直到喝错了瓶子","The best player of 1\
+997":"1997年最佳播放器","It really was good at one thing, and it was not kind to him":"它确实擅长一件事，而且对他并不友好","Those responsible":"负责人","T\
+hey have been replaced at great expense":"他们已被换掉，花了大价钱","Such a drama":"真是一出好戏","Every group chat has one of these":"每个群聊里都有一个",
+"Which way?":"往哪边走？","A doctor who talked to animals knew one with two heads":"有位会和动物说话的医生，认识一只两个头的","Blind, as it should be":"盲目，\
+本该如此","She stands on the courthouse, and she can't see either":"她站在法院上，也什么都看不见","Three goes":"三次机会","There is a party, and something col\
+ourful hangs over it":"有一场派对，上面挂着五颜六色的东西","Across the road":"过马路","Four of them, a zebra crossing, and a street in London":"四个人，一条斑马线，伦敦的一条街",
+"They came for the ruins":"他们是来看遗迹的","A famous old city in the mountains. Somebody is in the way":"山里一座著名的古城。有人挡住了","It still flies":"\
+它还能飞","It is somewhere under his fringe, rolled up":"它就在他的刘海下面某处，卷着","Somebody had to":"总得有人来做","Has the floor always been so clean?":"\
+地板一直这么干净吗？","Let it down":"放下来吧","There is a tower without stairs":"有一座没有楼梯的塔","Only the ends, please":"只剪发梢，谢谢","It wou\
+ld take somebody small, and very quick":"得有个很小又很快的人才行","Nobody told him":"没人告诉他","You only fall once you look down":"往下看了才会掉下去",
+"A nice quiet walk":"一次安静的散步","He has never had an accident, he says":"他说他从没出过意外","More of it":"再多一点","There is a fever, and only one thing \
+helps":"有一种热病，只有一样东西管用","He has left the building":"他已离开大楼","That fringe goes the other way, too":"那刘海也能往另一边梳","One loos\
+e end":"一根松掉的线","It should have been left alone":"本来不该去动它","This town is not big enough for him and a cactus":"这个小镇容不下他和一棵仙人掌",
+"Somebody was born, and everybody has to see it":"有人出生了，大家都得看看","Without looking":"不用看","Grandmasters do it with a blindfold":"特级大师蒙着眼睛也能下",
+"The first line, please":"请读第一行","He has an appointment about his eyes":"他约了看眼睛","Pin it on":"把它别上","A game for birthdays, and he is good at the first\
+ half":"一个生日游戏，前半段他很拿手","It was dark up there":"上面很黑","One landed on him":"有一个落在了他身上","Every single gate":"每一个旗门都没放过",
+"Dress him for the snow, and keep out of the way":"给他穿上雪天的衣服，然后让开","They told him not to":"别人告诉过他别这样","Something warm to wear, a lamp \
+post, and hard frost":"暖和的衣服、一根路灯柱和严寒","On duty":"值勤中","They are not allowed to laugh":"他们不许笑","It is in there somewhere":"它就在里面某个地方",
+"Give him a comb 5 times":"给他5次梳子","It tickles":"好痒","Feed him 10 cactuses":"喂他10棵仙人掌","So that is what it looks like":"原来长这样","Give him a hair \
+clip 5 times":"给他5次发夹","From the high mountains":"来自高山","Have him play the pan pipes 10 times":"让他吹10次排箫","What was that?":"刚才那是什么？","Wi\
+th his eyes shut":"闭着眼睛","See him play chess, judge and swing a stick":"看他下棋、审判和挥棍子","He says they all look the same":"他说它们看起来都一样",
+"The whole herd":"整群羊驼","It smells like a sad ending.":"闻起来是个悲伤的结局。","Chapter one: paper. Chapter two: more paper.":"第一章：纸。第二章：更多的纸。",
+"I read it twice. It was a menu.":"我读了两遍。是一份菜单。","Very moving. I may have held it upside down.":"非常感人。我可能拿倒了。","It is about a llama.\
+ They all are.":"讲的是一只羊驼。都是这样。","A good book. A little dry.":"好书。有点干。","Here. I think it is a letter. Or a cat.":"给。我想是一封信。或者一只猫。",
+"This was in front of my nose. It is yours, probably.":"这个就在我鼻子前面。大概是你的。","Is something on?":"在放什么吗？","Behind you! Or in front!":"在你后面！或\
+者前面！","That was the lamp.":"那是灯。","I saw that coming.":"我早就看出来了。","Everybody behind me. I know the way.":"都跟在我后面。我认得路。","So.\
+ Here we are.":"好了。我们到了。","This is a wall.":"这是一堵墙。","And what a wall!":"多好的一堵墙！","Good day, $!":"你好，$！","I am $.":"我是$。","Y\
+es. $. You have changed.":"对。$。你变了。","I give up.":"我放弃了。","And if you see $, say hello.":"如果你见到$，替我问好。","$! There you are.":"$！原来你在这儿。",
+"You there! I have had enough.":"你！我受够了。","Let that be a lesson to you.":"这就当给你个教训。","I am it. No peeking!":"我来抓。不许偷看！","Ready or \
+not!":"我来啦！","Hm. A cushion.":"嗯。一个靠垫。","Somebody left a coat here.":"有人把外套忘在这儿了。","Got you, $!":"抓到你了，$！","You are very qui\
+et today.":"你今天很安静。","Pin the tail on it, they said.":"把尾巴别上去，他们说。","There. A perfect fit.":"好了。正合适。","What did I pin it on?":"我把它\
+别在什么上面了？","Ah. That is where I left it.":"啊。原来我放在那儿了。","Still there.":"还在。","Very dark up there. As usual.":"上面很黑。跟平常一样。",
+"Somebody should put a lamp up.":"应该有人在上面装盏灯。","I can see my house from here!":"从这里能看到我家！","It was a very nice house.":"那是一座很漂亮的房子。",
+"Nobody noticed.":"没人注意到。"}};var LANGS={zh:zh_default,ja:ja_default,es:es_default,fr:fr_default,de:de_default,ru:ru_default,pt:pt_default};function*readable(p){yield*[[p,"about"],[p,"inspiredBy"],[p.basedOn,"w\
 hat"],[p.basedOn,"owner"],[p.swim,"say"]];for(let k of["foods","things","wear","colours","acts"])for(let x of p[k]||[])yield[x,"name"];for(let x of p.secrets||[])yield*["name","hin\
 t"].map(k=>[x,k]);for(let x of p.achievements||[])yield*["name","how"].map(k=>[x,k]);p.nest&&(yield[p.nest,"name"]);for(let l of[p.slotNames,p.sayings,p.post,p.recalls?.lines,p.pane?.
 lines,...["mine","back","spite","top","moved"].map(k=>p.nest?.[k])])if(l)for(let k of Object.keys(l))yield[l,k]}function createTongue(langs=LANGS){let id3="en",texts={},english=new WeakMap,

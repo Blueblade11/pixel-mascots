@@ -230,7 +230,7 @@ const WHO = {
     nimbo: ['nimbo.html', 'Our take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
     nook: ['nook.html', 'Our take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
     dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
-    mop: ['mop.html', 'A llama with his wool in his eyes. He knows everybody here, only not which one is which.'],
+    mop: ['mop.html', 'Our take on Llama and Ollama: a llama with his wool in his eyes. He knows everybody here, only not which one is which.'],
   },
   TIES = [
     ['Gus chases people', 'Rollo turns invisible, Salty stomps, and Bruno does not move at all.', 'chase'],
