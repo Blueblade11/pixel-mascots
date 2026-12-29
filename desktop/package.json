@@ -37,24 +37,6 @@
       "icons/**",
       "package.json"
     ],
-    "extraFiles": [
-      {
-        "from": "../LICENSE",
-        "to": "LICENSE.txt"
-      },
-      {
-        "from": "../NOTICE.md",
-        "to": "NOTICE.md"
-      },
-      {
-        "from": "../plugin/FONT-LICENSE.txt",
-        "to": "FONT-LICENSE.txt"
-      },
-      {
-        "from": "fonts/NUNITO-LICENSE.txt",
-        "to": "NUNITO-LICENSE.txt"
-      }
-    ],
     "asarUnpack": [
       "**/*.node"
     ],
@@ -77,7 +59,25 @@
           ]
         }
       ],
-      "artifactName": "Pixel-Mascots-${version}-${arch}.${ext}"
+      "artifactName": "Pixel-Mascots-${version}-${arch}.${ext}",
+      "extraFiles": [
+        {
+          "from": "../LICENSE",
+          "to": "LICENSE.txt"
+        },
+        {
+          "from": "../NOTICE.md",
+          "to": "NOTICE.md"
+        },
+        {
+          "from": "../plugin/FONT-LICENSE.txt",
+          "to": "FONT-LICENSE.txt"
+        },
+        {
+          "from": "fonts/NUNITO-LICENSE.txt",
+          "to": "NUNITO-LICENSE.txt"
+        }
+      ]
     },
     "nsis": {
       "artifactName": "Pixel-Mascots-Setup-${version}.${ext}",
@@ -118,7 +118,25 @@
       "executableArgs": [
         "--ozone-platform=x11"
       ],
-      "artifactName": "Pixel-Mascots-${version}-${arch}.${ext}"
+      "artifactName": "Pixel-Mascots-${version}-${arch}.${ext}",
+      "extraFiles": [
+        {
+          "from": "../LICENSE",
+          "to": "LICENSE.txt"
+        },
+        {
+          "from": "../NOTICE.md",
+          "to": "NOTICE.md"
+        },
+        {
+          "from": "../plugin/FONT-LICENSE.txt",
+          "to": "FONT-LICENSE.txt"
+        },
+        {
+          "from": "fonts/NUNITO-LICENSE.txt",
+          "to": "NUNITO-LICENSE.txt"
+        }
+      ]
     },
     "deb": {
       "packageName": "pixel-mascots"
@@ -138,7 +156,25 @@
         "!node_modules/dbus-native/**",
         "!node_modules/@coooookies/**"
       ],
-      "artifactName": "Pixel-Mascots-${version}-mac-${arch}.${ext}"
+      "artifactName": "Pixel-Mascots-${version}-mac-${arch}.${ext}",
+      "extraResources": [
+        {
+          "from": "../LICENSE",
+          "to": "LICENSE.txt"
+        },
+        {
+          "from": "../NOTICE.md",
+          "to": "NOTICE.md"
+        },
+        {
+          "from": "../plugin/FONT-LICENSE.txt",
+          "to": "FONT-LICENSE.txt"
+        },
+        {
+          "from": "fonts/NUNITO-LICENSE.txt",
+          "to": "NUNITO-LICENSE.txt"
+        }
+      ]
     },
     "dmg": {
       "title": "Pixel Mascots",
