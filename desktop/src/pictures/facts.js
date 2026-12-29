@@ -76,6 +76,8 @@ export const SCENES = {
   repairs: 'Fixing the house',
   hotel: 'A room for the night',
   weathercock: 'Where the wind blows',
+  staff: 'A word of thanks',
+  bed: 'The best bed',
   fence: 'A wall between them',
   tornmap: 'The torn map',
 };

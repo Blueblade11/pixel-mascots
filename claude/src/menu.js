@@ -41,6 +41,7 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'yawn',
     'setfree',
     'court',
+    'kings',
     'dragon',
     'sorry',
     'rub',
@@ -55,6 +56,8 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'repairs',
     'hotel',
     'weathercock',
+    'staff',
+    'bed',
   ];
 
 /* the words of the settings, the same as everywhere else (docs/panel.md). The hooks have no words of their own */

@@ -12,7 +12,7 @@ Windows、Mac、または Linux（まだプレビュー版）用の [ChatGPT ア
 
 ## 迎える
 
-1. コンピューターで、ほしいマスコットのページを開きます: [Salty](https://mascots.dumiflex.dev/salty.html)、[Rollo](https://mascots.dumiflex.dev/rollo.html)、[Bruno](https://mascots.dumiflex.dev/bruno.html)、[Gus](https://mascots.dumiflex.dev/gus.html)、[Moby](https://mascots.dumiflex.dev/moby.html)、[Brick](https://mascots.dumiflex.dev/brick.html)、[Nimbo](https://mascots.dumiflex.dev/nimbo.html)、[Nook](https://mascots.dumiflex.dev/nook.html)、[Dunk](https://mascots.dumiflex.dev/dunk.html)、[Mop](https://mascots.dumiflex.dev/mop.html)、[Noodle](https://mascots.dumiflex.dev/noodle.html)。
+1. コンピューターで、ほしいマスコットのページを開きます: [Salty](https://mascots.dumiflex.dev/salty.html)、[Rollo](https://mascots.dumiflex.dev/rollo.html)、[Bruno](https://mascots.dumiflex.dev/bruno.html)、[Gus](https://mascots.dumiflex.dev/gus.html)、[Moby](https://mascots.dumiflex.dev/moby.html)、[Brick](https://mascots.dumiflex.dev/brick.html)、[Nimbo](https://mascots.dumiflex.dev/nimbo.html)、[Nook](https://mascots.dumiflex.dev/nook.html)、[Dunk](https://mascots.dumiflex.dev/dunk.html)、[Mop](https://mascots.dumiflex.dev/mop.html)、[Lump](https://mascots.dumiflex.dev/lump.html)、[Noodle](https://mascots.dumiflex.dev/noodle.html)。
 2. よければ **Outfits** で服を選び、**For ChatGPT** を開きます。チャットが動いているとき、あなたが必要なとき、完了や失敗のときに何をするかも選べます。
 3. **Download for ChatGPT** を押します。
 4. **Copy the command** を押し、PowerShell（Windows）またはターミナル（Mac、Linux）に貼り付けて Enter を押します。ダウンロードしたものを ChatGPT のペット用フォルダーに展開するだけで、ほかは何も変えません。

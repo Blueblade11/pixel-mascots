@@ -73,6 +73,7 @@ const GAPS = {
     brick: 34,
     dunk: 44,
     mop: 44,
+    lump: 46,
     noodle: 44,
   },
   SIDES = { cobble: -1 },

@@ -11,6 +11,7 @@ export const OWN = {
   nook: 'street',
   dunk: 'river',
   mop: 'pasture',
+  lump: 'sill',
   noodle: 'dunes',
 };
 /* what they are called, by what is drawn; `room:<id>` is a room */
@@ -25,6 +26,7 @@ export const NAMES = {
   street: 'Evening street',
   river: 'Morning by the river',
   pasture: 'Mountain pasture',
+  sill: 'Sunny windowsill',
   dunes: 'Dunes at night',
   room: 'Room',
   meadow: 'Meadow',

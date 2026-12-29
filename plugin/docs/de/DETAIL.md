@@ -12,6 +12,7 @@ Kleine Pixel-Maskottchen, die in deinem Fenster leben. Sie stehen auf dem Nachri
 - **Nook**, unsere Version von OpenCode: ein kleines Haus auf zwei Beinen und der Kerl, der darin wohnt
 - **Dunk**, eine Stockente mit sehr guten Manieren, die zurückbringt, was Gus genommen hat
 - **Mop**, ein Lama mit Wolle in den Augen, das den Kleiderständer grüßt und alle beim falschen Namen nennt
+- **Lump**, eine Katze, die noch nie einen Schritt gegangen ist und von drei Mäusen getragen wird
 - **Noodle**, ein Fennek mit Ohren so groß wie er selbst, der alles hört und lieber liegen würde
 
 Fang mit einem an, am Ende sind alle auf einmal da.

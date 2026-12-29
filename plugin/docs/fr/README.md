@@ -1,10 +1,10 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="Les onze mascottes en rang, elles préparent un mauvais coup"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="Les douze mascottes en rang, elles préparent un mauvais coup"></a>
 
 # Mascottes en pixels pour DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · **Français** · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Onze petites mascottes qui vivent sur ta zone de message. Elles montrent ce que font tes chats, te préviennent quand l'un d'eux a besoin de toi, et entre-temps elles mangent, grandissent, jouent et font des bêtises.
+Douze petites mascottes qui vivent sur ta zone de message. Elles montrent ce que font tes chats, te préviennent quand l'un d'eux a besoin de toi, et entre-temps elles mangent, grandissent, jouent et font des bêtises.
 
 ## Installation
 
@@ -39,6 +39,7 @@ Il te faut DSH 0.2.2 ou plus récent. Quand il y a une nouvelle version, une mas
 | <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)     | notre version d'OpenCode : une petite maison, et il y a quelqu'un                          |
 | <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)     | un colvert bien élevé, qui rapporte ce que Gus a pris                                      |
 | <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)       | un lama avec la laine dans les yeux, qui connaît tout le monde par le mauvais nom          |
+| <img src="https://mascots.dumiflex.dev/site/lump.svg" width="40" alt="">   | [**Lump**](https://mascots.dumiflex.dev/lump.html)     | un chat qui n'a jamais fait un pas, et les trois souris qui portent le coussin             |
 | <img src="https://mascots.dumiflex.dev/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://mascots.dumiflex.dev/noodle.html) | notre version de ComfyUI : un fennec, surtout des oreilles, prêt à s'allonger              |
 
 Tu choisis la première. Les autres suivent quand elle gagne des niveaux, ou toutes d'un coup avec un réglage.

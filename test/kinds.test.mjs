@@ -22,4 +22,11 @@ for (const pack of packs) {
     const all = [...byKind(pack).flatMap(x => x.ids), ...pieces(pack)];
     assert.deepEqual(all.sort(), Object.keys(pack.anims).sort());
   });
+  test(`${pack.name}: every animation in the list shows the mascot`, () => {
+    /* a prop with the name of an animation is drawn instead of it, and then the mascot is gone while it plays */
+    for (const id of byKind(pack).flatMap(x => x.ids)) {
+      const seen = [0, 20, 40].map(f => pack.draw(id, Math.min(f, pack.total(id) - 1), {}).filter(Boolean).length);
+      assert.ok(Math.max(...seen) > 30, `${id} is empty`);
+    }
+  });
 }

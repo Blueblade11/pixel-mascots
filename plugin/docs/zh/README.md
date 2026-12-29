@@ -1,10 +1,10 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="十一只吉祥物排成一排，正打着坏主意"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="十二只吉祥物排成一排，正打着坏主意"></a>
 
 # DeepSeek Harness 的像素吉祥物
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · **中文** · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-十一只住在消息框上的小吉祥物。它们会显示你的对话在做什么，有对话需要你时告诉你，其余时间就吃东西、成长、玩耍、捣蛋。
+十二只住在消息框上的小吉祥物。它们会显示你的对话在做什么，有对话需要你时告诉你，其余时间就吃东西、成长、玩耍、捣蛋。
 
 ## 安装
 
@@ -39,6 +39,7 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # 桌面应用版
 | <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)     | 我们版本的 OpenCode：一座小房子，而且有人在家             |
 | <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)     | 一只彬彬有礼的绿头鸭，会归还 Gus 拿走的东西               |
 | <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)       | 毛遮住眼睛的羊驼，谁都认识，就是名字全叫错                |
+| <img src="https://mascots.dumiflex.dev/site/lump.svg" width="40" alt="">   | [**Lump**](https://mascots.dumiflex.dev/lump.html)     | 一只从没走过一步路的猫，和抬着垫子的三只老鼠              |
 | <img src="https://mascots.dumiflex.dev/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://mascots.dumiflex.dev/noodle.html) | 我们版本的 ComfyUI：一只耳廓狐，大半是耳朵，正要躺下      |
 
 第一只由你来选。它升级后，其他伙伴会陆续搬来，也可以在设置里让大家一次到齐。

@@ -26,7 +26,7 @@ import {
   walls,
   wide,
 } from './furniture.js';
-import { further } from './bays.js';
+import { further, catHead } from './bays.js';
 
 /* first the walls, then what stands to the left and right, and what is high up */
 const shell = (p, id, o) => {
@@ -1495,7 +1495,146 @@ function noodle(p) {
 }
 
 /* ---- what stands to the left and right of it all ---- */
+/* ---- Lump: a palace, as far as Lump is concerned ---- */
+function lump(p) {
+  shell(p, 'lump', {
+    tile: 24,
+    wall: [
+      '#7a2f42',
+      q => {
+        for (let x = 0; x < W; x += 16) {
+          q.rect(x, 0, 8, 90, '#823548');
+          q.rect(x, 0, 1, 90, '#6a2638');
+        }
+        /* small gold fish, wherever you look */
+        for (let r = 0; r < 4; r++)
+          for (let i = 0; i < W / 16; i++)
+            q.art(i * 16 + 2, 4 + r * 24 + (i % 2) * 12, ['.gg.g', 'gggg.', '.gg.g'], { g: '#b98a4a' });
+      },
+    ],
+    skirt: '#5a2a30',
+    floor: '#8a5a44',
+  });
+  beam(p, '#5a2f2c');
+  rug(p, 67, 74, '#3f5f86', '#e8c05a');
+  /* the owner of all this */
+  frame(p, 47, 13, 40, 34, '#d8a540', t => {
+    view(t, ['#46624e', '#3f5a48', '#385040']);
+    t.poly(
+      [
+        [0, 0],
+        [9, 0],
+        [4, 14],
+        [0, 20],
+      ],
+      '#a83248',
+    );
+    t.rect(5, 23, 26, 6, '#b8344c');
+    t.rect(5, 23, 26, 1, '#e8707c');
+    t.part(q => (q.ell(20, 18, 11, 6, '#ecc27e'), q.rect(14, 21, 14, 3, '#d9a55e')), '#3a2430');
+    catHead(t, 8, 12);
+    t.part(q => q.art(9, 8, ['y.y.y.y', 'yyryryy', 'yyyyyyy'], { y: '#ffd45e', r: '#e2495b' }), '#3a2430');
+  });
+  p.rect(60, 48, 14, 3, INK);
+  p.rect(61, 49, 12, 1, '#e8c05a');
+  /* the scratching post. As good as new, it has never been used */
+  under(p, 4, 84, 30);
+  p.wood(4, 78, 30, 5, '#8a5a3a');
+  p.block(13, 34, 10, 44, '#d8b888');
+  for (let y = 36; y < 78; y += 2) p.rect(14, y, 8, 1, '#b8945f');
+  p.part(t => (t.rect(5, 29, 27, 5, '#6a8fb0'), t.rect(5, 29, 27, 1, '#a8c8dc')));
+  p.line(
+    [
+      [30, 34],
+      [31, 42],
+    ],
+    '#f0e8d8',
+  );
+  p.part(t => (t.rect(28, 42, 7, 5, '#fff6dc'), t.rect(29, 44, 4, 1, '#d6453d')));
+  /* a goldfish on a small table: company */
+  under(p, 36, 84, 18);
+  p.wood(43, 70, 4, 13, '#7a4a32');
+  p.wood(37, 67, 17, 3, '#9a6242');
+  p.part(t => {
+    t.ell(45, 59, 7.5, 7, '#8fd0e6');
+    t.rect(40, 51, 11, 2, '#d8f2fa');
+  });
+  p.rect(39, 56, 13, 1, '#d8f2fa');
+  p.rect(41, 64, 9, 2, '#e0c08a');
+  p.put(40, 60, '#ffffff');
+  /* where the staff lives */
+  p.part(t => {
+    t.ell(66, 75, 5, 5, '#ffcf74');
+    t.rect(61, 76, 11, 4, '#ffcf74');
+  });
+  p.rect(61, 80, 11, 1, '#5a2a30');
+  p.part(t => t.rect(73, 72, 4, 8, '#8a5a3a'));
+  p.put(74, 76, '#ffe27a');
+  p.glow(66, 79, 18, 14, '#ffb85a', 0.5);
+  /* the armchair. This one has been used */
+  under(p, 88, 84, 40);
+  p.part(t => {
+    const [a, b, c] = tones('#c89a3e');
+    t.rect(94, 48, 28, 32, b);
+    t.ell(108, 49, 14, 6, b);
+    t.rect(95, 47, 3, 22, c);
+    t.rect(119, 49, 3, 26, a);
+    for (const [x, y] of [
+      [102, 52],
+      [108, 55],
+      [114, 52],
+    ])
+      t.put(x, y, a);
+  });
+  p.part(
+    t => (
+      t.rect(88, 64, 8, 18, '#d8ac50'),
+      t.rect(88, 64, 8, 2, '#f4d080'),
+      t.rect(120, 64, 8, 18, '#a87c30'),
+      t.rect(120, 64, 8, 2, '#d8ac50')
+    ),
+  );
+  p.part(t => (t.rect(96, 69, 24, 6, '#e0b458'), t.rect(96, 69, 24, 1, '#fbe0a0'), t.rect(96, 75, 24, 6, '#94702c')));
+  /* claws, and what comes out of it */
+  for (const x of [89, 91, 93]) p.rect(x, 67, 1, 11 - (x % 4), '#fff3dc');
+  p.part(t => (t.ell(90, 82, 3, 2, '#fff3dc'), t.ell(86, 83, 2, 1.4, '#ffffff')), '#8f7a50');
+  lamp(p, 108, 5, '#8a3a4c', '#ffd08a');
+  dim(p, 0.4);
+}
+
 const EXTRA = {
+  lump(p) {
+    /* boxes: whatever came in them is somewhere else */
+    under(p, -28, 85, 28);
+    p.block(-26, 64, 24, 20, '#c89a68');
+    p.rect(-16, 65, 4, 18, '#e8c898');
+    p.block(-22, 50, 17, 13, '#d8aa78');
+    p.rect(-15, 51, 3, 11, '#f0d4a8');
+    p.part(t => (t.rect(-27, 48, 6, 2, '#b88858'), t.rect(-6, 48, 6, 2, '#e0b888')));
+    /* the bell for the staff */
+    p.rect(142, T + 5, 2, 50 - T, '#e8c05a');
+    for (let y = T + 6; y < 54; y += 4) p.rect(142, y, 2, 1, '#a87c30');
+    p.part(t => (t.ell(142.5, 57, 3, 3, '#b8344c'), t.rect(140, 59, 6, 6, '#d8606a')));
+    under(p, 146, 85, 18);
+    p.part(t => {
+      const [a, b, d] = tones('#4f7a98');
+      for (let j = 0; j < 26; j++) {
+        const half = 3 + 5 * Math.sin((j / 26) * 3) + (j < 3 ? 1 : 0);
+        t.rect(155 - half, 58 + j, half * 2, 1, b);
+        t.rect(155 - half, 58 + j, 2, 1, d);
+        t.rect(155 + half - 2, 58 + j, 2, 1, a);
+      }
+    });
+    p.line(
+      [
+        [153, 62],
+        [156, 68],
+        [154, 73],
+        [158, 80],
+      ],
+      '#e8c05a',
+    );
+  },
   cobble(p) {
     /* a cauldron */
     under(p, -27, 88, 26);
@@ -1834,7 +1973,7 @@ const EXTRA = {
     });
   },
 };
-const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, noodle };
+const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump, noodle };
 export const rooms = Object.fromEntries(
   Object.entries(ROOMS).map(([id, draw]) => [
     id,

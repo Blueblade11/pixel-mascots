@@ -15,6 +15,7 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'band',
     'listen',
     'housecall',
+    'lapcat',
     'bath',
     'story',
     'photo',
@@ -24,6 +25,7 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'yawn',
     'setfree',
     'court',
+    'kings',
     'dragon',
     'sorry',
     'rub',
@@ -38,6 +40,8 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'repairs',
     'hotel',
     'weathercock',
+    'staff',
+    'bed',
   ];
 
 export function createPages(kit) {

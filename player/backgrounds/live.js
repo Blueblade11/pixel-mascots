@@ -6,6 +6,7 @@ import { HIGH, INK, L, R, T, WIDE, across, along, hash, mix, mod, within } from 
 import { lavafall } from './cave.js';
 import { brink, floors, lantern, steam, waterfall } from './places.js';
 import { CHIMNEY, FLAGS, flags } from './pasture.js';
+import { POLE, bird } from './sill.js';
 import { bricks, drum, jib } from './site.js';
 import { FANS } from './rooms.js';
 import { NOODLES } from './rooms.js';
@@ -385,6 +386,20 @@ export const live = {
     for (let i = 0; i < 3; i++)
       p.put(148 + Math.sin(f / 3 + i * 2) * (5 + i * 2), 45 + Math.cos(f / 2.3 + i * 4) * (5 + i), '#fff6d8');
   },
+  /* somebody else's birds: one eats, one comes and goes. Dust in the sun */
+  sill(p, f) {
+    const [x, y] = POLE,
+      u = mod(f, 150),
+      off = (u < 30 ? 1 - u / 30 : u > 110 ? (u - 110) / 40 : 0) ** 1.5;
+    bird(p, x - 7, y - 5 + (mod(f, 11) < 3 ? 1 : 0), '#5b8cd0', '#ffd45e');
+    if (off < 0.98)
+      bird(p, x + 3 + off * 60, y - 5 - off * 46 + (off ? Math.sin(f) * 1.4 : mod(f, 17) < 2 ? 1 : 0), '#c8503c', '#f4d8c0');
+    for (let i = 0; i < across(12); i++) {
+      const at = mod(f / (70 + hash(i) * 60) + hash(i + 4), 1);
+      if (at > 0.12 && at < 0.88)
+        p.put(along(hash(i + 9)) + Math.sin(f / 11 + i) * 5 + at * 12, 50 + hash(i + 2) * 34 + at * 10, '#fff6c8b0');
+    }
+  },
   meadow(p, f, below, { season = 'summer', dark = false } = {}) {
     if (dark) within(p, below, night, () => twinkle(p, f, 16, 34, '#ffffff', 61));
     if (season === 'winter')
@@ -716,6 +731,19 @@ const inside = {
       const u = mod(f + k * 2, 14);
       if (u < 9) p.rect(x + (mod(f + k, 6) < 3 ? 0 : 1), 48 - u, 1, 2, '#ffffff70');
     }
+  },
+  lump(p, f) {
+    /* the goldfish goes round. It has seen things */
+    const u = Math.sin(f / 10),
+      left = Math.cos(f / 10) < 0;
+    p.art(41 + u * 3, 58 + Math.round(Math.sin(f / 6)), left ? ['.ff.f', 'fkfff', '.ff.f'] : ['f.ff.', 'fffkf', 'f.ff.'], {
+      f: '#ff9a3c',
+      k: INK,
+    });
+    p.put(46, 62 - mod(f / 3, 8), '#d8f6ff');
+    /* somebody looks out of the small door now and then */
+    const n = mod(f, 90);
+    if (n > 50 && n < 74) p.art(64, 73, ['g.g', 'ggg', 'kgk'], { g: '#b9aec6', k: INK });
   },
   noodle(p, f) {
     /* something runs through his plan, box by box */

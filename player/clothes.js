@@ -16,6 +16,7 @@ export const SIZES = { head: [44, 32], neck: [44, 32] };
    One that isn't here is asked how wide its body is */
 export const HEADS = {
   gus: 11,
+
   noodle: 12,
   rollo: 13,
   dunk: 13,
@@ -23,6 +24,7 @@ export const HEADS = {
   mop: 18,
   moby: 21,
   nook: 23,
+  lump: 23,
   cobble: 25,
   nimbo: 25,
   brick: 27,

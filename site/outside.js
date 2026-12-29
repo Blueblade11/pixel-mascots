@@ -1,6 +1,6 @@
 /* The house from outside, and what is round it: roof, walls, seven shops, sky, garden and the ground below. */
-import { INK, Picture, hash, mix, tones } from './pixels.mjs?v=134';
-import { ROOM } from './rooms.js?v=134';
+import { INK, Picture, hash, mix, tones } from './pixels.mjs?v=135';
+import { ROOM } from './rooms.js?v=135';
 
 const BRICK = ['#a8503c', '#b85c44', '#9c4635', '#c26a4e'],
   MORTAR = '#6e3a34';
@@ -19,8 +19,12 @@ function bricks(p, x0, y0, w, h, at = 0) {
 }
 
 /* ---- the house, seen like a doll's house: rooms open, a frame of bricks round them. On the roof the ninth
-   has a tower, the tenth a hut and the eleventh a dune. On a narrow page only the first two of them fit up there ---- */
-const UPSTAIRS = [1, 3, 2, 0];
+   has a tower, the tenth a hut and the eleventh a dune. On a narrow page only the first two of them fit up there, and the
+   dune is a floor of its own at the bottom ---- */
+const UPSTAIRS = [
+  [1, 3, 2],
+  [0, 1],
+];
 export const plan = cols => {
   const side = cols > 2 ? 10 : 5,
     gap = cols > 2 ? 8 : 6,
@@ -35,9 +39,11 @@ export const plan = cols => {
     slab,
     h: 6 + rows * (ROOM.h + slab),
     at: i =>
-      i < 8 || (i > 9 && !wide)
-        ? { x: side + (i % cols) * (ROOM.w + gap), y: 6 + Math.floor((i < 8 ? i : i - 2) / cols) * (ROOM.h + slab) }
-        : { x: side + (wide ? UPSTAIRS[i - 8] : i - 8) * (ROOM.w + gap), y: -ROOM.h - slab },
+      i < 8
+        ? { x: side + (i % cols) * (ROOM.w + gap), y: 6 + Math.floor(i / cols) * (ROOM.h + slab) }
+        : i === 10 && !wide
+          ? { x: side + (ROOM.w + gap) / 2, y: 6 + 4 * (ROOM.h + slab) }
+          : { x: side + UPSTAIRS[wide ? 0 : 1][i - 8] * (ROOM.w + gap), y: -ROOM.h - slab },
   };
 };
 export function walls(cols) {
@@ -66,8 +72,8 @@ export function walls(cols) {
     for (let i = 0; i < f.w / 3; i++)
       p.rect(hash(i + r * 90) * f.w, y + 4 + hash(i + 9 + r) * (f.slab - 9), 2, 1, i % 2 ? mix(b, a, 0.35) : c);
   }
-  for (let k = 0; k < f.rows * cols; k++) {
-    const { x, y } = f.at(k < 8 ? k : k + 2);
+  for (const i of [0, 1, 2, 3, 4, 5, 6, 7, ...(cols > 2 ? [] : [10])]) {
+    const { x, y } = f.at(i);
     p.rect(x - 1, y - 1, ROOM.w + 2, ROOM.h + 1, INK);
   }
   return p;

@@ -1,10 +1,10 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="Las once mascotas en fila, tramando algo"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="Las doce mascotas en fila, tramando algo"></a>
 
 # Mascotas de píxeles para DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · **Español** · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Once pequeñas mascotas que viven sobre tu cuadro de mensaje. Muestran lo que hacen tus chats, te avisan cuando uno te necesita, y entre tanto comen, crecen, juegan y se meten en líos.
+Doce pequeñas mascotas que viven sobre tu cuadro de mensaje. Muestran lo que hacen tus chats, te avisan cuando uno te necesita, y entre tanto comen, crecen, juegan y se meten en líos.
 
 ## Instalación
 
@@ -39,6 +39,7 @@ Necesitas DSH 0.2.2 o más reciente. Cuando hay una versión nueva, una mascota 
 | <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)     | nuestra versión de OpenCode: una casita, y hay alguien en casa                          |
 | <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)     | un ánade real con modales, que devuelve lo que se llevó Gus                             |
 | <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)       | una llama con la lana en los ojos, que conoce a todos por el nombre equivocado          |
+| <img src="https://mascots.dumiflex.dev/site/lump.svg" width="40" alt="">   | [**Lump**](https://mascots.dumiflex.dev/lump.html)     | un gato que nunca ha dado un paso, y los tres ratones que llevan el cojín               |
 | <img src="https://mascots.dumiflex.dev/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://mascots.dumiflex.dev/noodle.html) | nuestra versión de ComfyUI: un fénec, casi todo orejas, a punto de tumbarse             |
 
 Tú eliges la primera. Las demás llegan cuando sube de nivel, o todas a la vez con un ajuste.

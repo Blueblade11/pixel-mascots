@@ -42,8 +42,7 @@ main { position: relative; overflow: hidden; }
 [data-cols='2'] .room.room:nth-of-type(9) { --col: 0; }
 [data-cols='2'] .room.room:nth-of-type(10) { --col: 1; }
 /* on a narrow page there is only room for two up there */
-[data-cols='2'] .room.room:nth-of-type(n + 11) { z-index: auto; --row: 4; top: calc(var(--u) * 494); }
-[data-cols='2'] .room.room:nth-of-type(11) { --col: 0; }
+[data-cols='2'] .room.room:nth-of-type(11) { z-index: auto; --col: 0.5; top: calc(var(--u) * 494); }
 [data-cols='2'] #roof { margin-top: calc(var(--u) * 2); }
 /* before they are drawn */
 #roof:not([width]) { background: #5a4a72; clip-path: polygon(6% 73%, 94% 73%, 100% 100%, 0 100%); }
@@ -100,6 +99,11 @@ main { position: relative; overflow: hidden; }
 .wall { display: grid; grid-template-columns: repeat(5, minmax(0, 96px)); justify-content: space-evenly; gap: 14px; padding: 18px; background: #4c3640; box-shadow: 0 0 0 4px #17131c; }
 .wall img { width: 100%; height: auto; }
 .cave { justify-self: end; box-shadow: 0 0 0 var(--u) #17131c, 0 0 0 calc(var(--u) * 4) #6e3a34, 0 0 0 calc(var(--u) * 5) #17131c; position: relative; }
+/* Lump has the cellar */
+.cave .room.room { position: relative; left: 0; top: 0; }
+.cellar { padding-top: calc(var(--u) * 12); }
+.cellar .plate { top: calc(100% + var(--u) * 6); }
+.cellar .cave { margin: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 18); }
 #workshop { width: calc(var(--u) * 134); height: calc(var(--u) * 104); background: #3a2c38; }
 .shed { grid-template-columns: auto 1fr; }
 .shed .cave { order: -1; justify-self: start; margin: calc(var(--u) * 5); }
@@ -120,5 +124,6 @@ main { position: relative; overflow: hidden; }
 [data-cols='2'] #street h2 { padding-left: calc(var(--u) * 8); font-size: 40px; }
 [data-cols='2'] .part { grid-template-columns: minmax(0, 1fr); }
 [data-cols='2'] .shed .cave { order: 0; justify-self: center; }
+[data-cols='2'] .cellar .cave { justify-self: center; }
 [data-cols='2'] .cloud { display: none; }
 @media (prefers-reduced-motion: reduce) { .cloud, #smoke i, #bell.rings canvas { animation: none; } }

@@ -487,6 +487,122 @@ export const PAIRS = {
     await sits;
     await tell(h, x => (face(x, r.x), brief(x, 'tap', 2200)));
   }),
+  /* He thanks whoever does the work. Lump takes it personally, and is put down for it */
+  staff: two('dunk', 'lump', async (s, d, l, tell, g) => {
+    await pairUp(s, g, 52, { room: 8 });
+    tell(l, x => (face(x, d.x), x.loop('idle')));
+    await tell(d, x => (face(x, l.x), x.play('cough', { rate: 1.3 })));
+    s.says(d, 'Thank you, all three.', 2300);
+    await tell(d, x => x.play('bow', { rate: 1.2 }));
+    tell(d, x => x.loop(x.idle()));
+    s.says(l, 'You are welcome.', 1900);
+    await tell(l, x => brief(x, 'moment', 1700));
+    s.says(d, 'I meant the staff.', 2000);
+    await tell(l, x => x.play('stare', { rate: 1.5 }));
+    /* nobody has ever thanked them before. They put down what they are carrying */
+    const bows = tell(l, x => x.play('thanked'), 12000);
+    await s.wait(2100);
+    s.best?.([d, l]);
+    await s.wait(1700);
+    tell(d, async x => {
+      await x.play('bow', { rate: 1.4 });
+      x.loop(x.idle());
+    });
+    await s.wait(900);
+    s.says(l, s.pickOne('staff', ['And who is holding me?', 'Hello? Down here.', 'This comes off your cheese.']), 2300);
+    await bows;
+    tell(l, x => x.loop('idle'));
+    s.says(d, 'After you, gentlemen.', 2000);
+    await tell(d, x => brief(x, 'thanks', 2200));
+    await tell(l, x => x.play('sigh', { rate: 1.2 }));
+  }),
+  /* The best bed is somebody else. Mop can't see who is on him and takes it for the weather, and the staff has the cushion to itself */
+  bed: two('mop', 'lump', async (s, m, l, tell, g) => {
+    const u = s.u;
+    s.star = l; // on Mop's back
+    await pairUp(s, g, 20, { room: 20 });
+    const d = Math.sign(m.x - l.x) || 1;
+    tell(m, x => ((x.dir = d), x.loop('loaf')));
+    await tell(l, x => (face(x, m.x), brief(x, 'stare', 2000)));
+    s.says(l, 'That one. Up.', 1900);
+    await tell(l, x => x.play('boost'));
+    const crew = l.pack.kit.offduty,
+      at = l.x,
+      wear = l.dress,
+      seat = [m.x - d * 4 * u, m.y - 12 * u];
+    const look = (t, f) => {
+      const c = crew(t, f, wear);
+      return d * (l.pack.faces || 1) > 0 ? c : pic(c.w, c.h, (x, y) => c.px[y * c.w + c.w - 1 - x]);
+    };
+    let up = true,
+      t = 0;
+    const cushion = s.prop(look(0, 0), at, l.y + u, '', { of: l, behind: true }),
+      began = now(),
+      shows = () => cushion.show(look(t, ((now() - began) / 1000) * l.pack.fps('bedded')).px);
+    const throws = async (x, to, y, high) => {
+      const [a, b] = [x.x, x.y];
+      x.air = true;
+      x.on = '';
+      x.loop('tossed', { shadow: false });
+      s.sound('boing', { x: a, loud: 0.4 });
+      await x.over(720, k => {
+        x.x = lerp(a, to, k);
+        x.y = lerp(b, y, k) - high * hill(k);
+      });
+    };
+    const nap = tell(
+      l,
+      async x => {
+        x.y -= 10 * u; // in the air Lump is drawn without the cushion, so that much lower
+        await throws(x, ...seat, 34 * u);
+        s.sound('thump', { x: m.x, loud: 0.3 });
+        x.loop('bedded', { shadow: false });
+        await x.every(() => {
+          [x.x, x.y] = seat;
+          return !up;
+        });
+        await throws(x, at, s.ground.y - 10 * u, 24 * u);
+        cushion.away(0);
+        x.land(s.ground, at);
+        x.loop('idle');
+      },
+      40000,
+    );
+    /* they put the cushion down, look at it for a moment, and climb on */
+    await s.carry(3600, k => {
+      t = k;
+      shows();
+    });
+    s.every(90, () => t === 1 && shows());
+    s.says(m, 'Humid today.', 2300);
+    const box = s.music('musicbox', { loop: true, loud: 0.35 });
+    await s.wait(2400);
+    s.best?.([m, l]);
+    await s.wait(1500);
+    s.says(
+      m,
+      s.pickOne('bed', ['Is that thunder, or is it purring?', 'A low cloud. Very low.', 'It has claws today, the weather.']),
+      2600,
+    );
+    await s.wait(4200);
+    box.stop();
+    s.sound('peeps', { x: at });
+    await s.carry(2200, k => {
+      t = 1 - k;
+      shows();
+    });
+    /* he gets up, and that is how you get out of this bed */
+    up = false;
+    const wakes = tell(m, async x => {
+      await x.play('wake', { rate: 1.3 });
+      x.loop(x.idle());
+    });
+    await nap;
+    s.says(m, 'Ah. It has cleared up.', 2200);
+    await wakes;
+    s.says(l, 'Adequate.', 1600);
+    await tell(l, x => brief(x, 'proud', 1900));
+  }),
   /* One of them builds it, and the other one has something against it */
   fence: two(
     'brick',

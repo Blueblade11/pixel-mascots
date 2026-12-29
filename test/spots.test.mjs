@@ -197,6 +197,24 @@ test('Gus drinks from the pond, and it is full again when Dunk comes up out of i
   assert.ok(await n.enter(g));
   assert.deepEqual(n.inside, [o, g], 'there is room for one more in the water');
 });
+test('every dive of his fills the pond up again, whoever asked for it', async () => {
+  const w = world(),
+    o = somebody(w, 'dunk', 300),
+    n = lies(w, o, 500),
+    { plays, at } = n.def.tends,
+    round = o.pack.total(plays, 2) - o.pack.total(plays, 1);
+  await n.enter(o);
+  o.player = { id: plays, f: 0 };
+  for (const cycle of [0, 1, 2]) {
+    n.mood = 'low';
+    o.player.f = o.pack.intro(plays) + round * (cycle + at - 0.1);
+    n.tended();
+    assert.equal(n.mood, 'low', 'he is not under yet');
+    o.player.f = o.pack.intro(plays) + round * (cycle + at + 0.02);
+    n.tended();
+    assert.equal(n.mood, '');
+  }
+});
 test('the water in the pond goes down and comes up again bit by bit', () => {
   const w = world(),
     n = lies(w, somebody(w, 'dunk', 700), 500),

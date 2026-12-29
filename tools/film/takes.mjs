@@ -1,6 +1,6 @@
 /* What is filmed: real scenes, started the way the buttons on the pages start them.
    cast: who is there, from left to right. before: how long they just stand there first. */
-const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'dunk', 'mop', 'noodle', 'moby', 'gus'],
+const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'lump', 'dunk', 'mop', 'noodle', 'moby', 'gus'],
   together = id => `film.world.together.play('${id}', null, true)`;
 const since = '2026-03-01',
   /* two of them who are friends, or have fallen out */
@@ -67,7 +67,7 @@ export const TAKES = {
     start: `film.world.together.kept.set('bruno', { id: 'nook', picture: film.pet('bruno').pack.thing('melon') }); ${bonds([['bruno', 'nook', 8]])} film.world.together.play('door', film.pet('bruno'), false, film.pet('nook'))`,
   },
   standup: { cast: ['rollo', 'gus', 'brick'], before: 1, seconds: 42, start: scene('standup', 'gus', [['brick', 'rollo', 8]]) },
-  line: { cast: ['brick', 'nimbo', 'bruno'], before: 1, seconds: 46, start: scene('line', 'brick') },
+  line: { cast: ['brick', 'nimbo', 'bruno'], before: 1, seconds: 34, start: scene('line', 'brick') },
   tellhim: { cast: ['brick', 'bruno', 'nimbo'], before: 1, seconds: 19, start: scene('tellhim', 'brick') },
   rub: { cast: ['brick', 'nimbo'], before: 1, seconds: 26, start: scene('rub', 'brick') },
   sauna: { cast: ['cobble', 'moby', 'nook'], before: 1, seconds: 24, start: scene('sauna', 'cobble', [['cobble', 'moby', 8]]) },
@@ -75,6 +75,8 @@ export const TAKES = {
   cycle: { cast: ['moby', 'nimbo', 'cobble'], before: 1, seconds: 22, start: scene('cycle', 'moby', [['moby', 'nimbo', 8]]) },
   repairs: { cast: ['brick', 'nook'], before: 1, seconds: 28, start: scene('repairs', 'brick', [['brick', 'nook', 8]]) },
   weathercock: { cast: ['rollo', 'nook'], before: 1, seconds: 30, start: scene('weathercock', 'rollo', [['nook', 'rollo', 8]]) },
+  staff: { cast: ['dunk', 'lump'], before: 1, seconds: 26, start: scene('staff', 'dunk', [['dunk', 'lump', 8]]) },
+  bed: { cast: ['mop', 'lump'], before: 1, seconds: 30, start: scene('bed', 'lump', [['lump', 'mop', 8]]) },
   fence: { cast: ['brick', 'nimbo', 'gus'], before: 1, seconds: 46, start: scene('fence', 'brick') },
   hotel: { cast: ['mop', 'nook'], before: 1, seconds: 46, start: scene('hotel', 'mop') },
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
@@ -86,13 +88,13 @@ export const TAKES = {
   },
   /* Salty's easter egg: the boulder is loose */
   boulder: {
-    cast: ['moby', 'rollo', 'brick', 'nimbo', 'cobble', 'gus', 'dunk', 'mop', 'noodle', 'nook', 'bruno'],
+    cast: ['moby', 'rollo', 'brick', 'nimbo', 'cobble', 'gus', 'dunk', 'mop', 'lump', 'noodle', 'nook', 'bruno'],
     seconds: 10,
     start: `film.pet('cobble').secret('boulder')`,
   },
   /* everybody close together, with Brick on the outside: he sets up the camera, and they gather beside it */
   photo: {
-    cast: ['rollo', 'cobble', 'nimbo', 'nook', 'moby', 'bruno', 'mop', 'dunk', 'noodle', 'gus', 'brick'],
+    cast: ['rollo', 'cobble', 'nimbo', 'nook', 'moby', 'bruno', 'mop', 'lump', 'dunk', 'noodle', 'gus', 'brick'],
     seconds: 13,
     start: `film.world.together.play('photo', film.pet('brick'), true)`,
   },
@@ -163,9 +165,26 @@ export const TAKES = {
       o.go(async () => { await n.flicks(o); o.sleep(); }, 'nest');
       await wait(5000);
       n.teases(g);
-      await wait(24000);
+      await wait(14000);
       o.stay();
       await wait(1000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Lump has a box brought and lies down in it, Rollo comes to look, and it goes again */
+  box: {
+    cast: ['lump', 'rollo'],
+    at: { lump: 0.62, rollo: 0.93 },
+    before: 1,
+    seconds: 44,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), l = film.pet('lump'), n = w.spots.of(l), r = film.pet('rollo');
+      l.go(() => l.play('knead'), 'act');
+      await wait(17000);
+      r.go(() => n.enter(r), 'nest');
+      await wait(7000);
+      n.press();
+      await wait(4500);
       n.call(q => n.takeApart(q), true);
     })()`,
   },
@@ -174,7 +193,7 @@ export const TAKES = {
     cast: ['moby', 'rollo'],
     at: { moby: 0.3, rollo: 0.85 },
     before: 1,
-    seconds: 46,
+    seconds: 34,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('moby'), n = w.spots.of(o);
       o.go(() => o.play('shower'), 'act');
@@ -190,7 +209,7 @@ export const TAKES = {
     cast: ['brick', 'rollo'],
     at: { brick: 0.3, rollo: 0.85 },
     before: 1,
-    seconds: 46,
+    seconds: 34,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('brick'), n = w.spots.of(o);
       o.go(() => o.play('bricks'), 'act');
@@ -213,7 +232,7 @@ export const TAKES = {
       await wait(12000);
       const g = film.pet('gus');
       g.go(() => n.enter(g), 'nest');
-      await wait(24000);
+      await wait(14000);
       n.call(q => n.takeApart(q), true);
     })()`,
   },
@@ -386,8 +405,8 @@ export const TAKES = {
     seconds: 12,
     start: `void film.pet('gus').go(() => film.pet('gus').walk(720))`,
   },
-  listen: { cast: LINE, seconds: 46, start: together('listen') },
-  band: { cast: LINE, seconds: 46, start: together('band') },
+  listen: { cast: LINE, seconds: 34, start: together('listen') },
+  band: { cast: LINE, seconds: 34, start: together('band') },
   /* little wishes: a cloud, the pointer on it, a click, and the coin at the end: --height 320. Before it there is the coin of the day */
   ...Object.fromEntries(
     [

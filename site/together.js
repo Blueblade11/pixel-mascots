@@ -1,8 +1,8 @@
 /* The page where all of them are at once: the scenes they play with each other, on a button each. */
 import { createMascots, css, packs, paint, putOn } from '../dist/pixel-mascots.mjs';
-import { portrait } from './wardrobe.js?v=134';
-import { tabs } from './tabs.js?v=134';
-import { sameLevel, sounds } from './sounds.js?v=134';
+import { portrait } from './wardrobe.js?v=135';
+import { tabs } from './tabs.js?v=135';
+import { sameLevel, sounds } from './sounds.js?v=135';
 
 const $ = id => document.getElementById(id),
   stage = $('stage'),
@@ -95,6 +95,8 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Fix the house', 'repairs'],
         ['Stay at the hotel', 'hotel'],
         ['Turn with the wind', 'weathercock'],
+        ['Thank the staff', 'staff'],
+        ['Try out the best bed', 'bed'],
         ['Bring something', () => here().forEach((p, i) => setTimeout(() => p.fetch(), i * 400))],
       ],
     ],
@@ -200,6 +202,8 @@ const LEADS = {
   repairs: 'brick',
   hotel: 'mop',
   weathercock: 'rollo',
+  staff: 'dunk',
+  bed: 'lump',
   fence: 'brick',
 };
 /* and with whom it happens, when only one will do */
@@ -212,6 +216,8 @@ const WITH = {
   repairs: 'nook',
   hotel: 'nook',
   weathercock: 'nook',
+  staff: 'lump',
+  bed: 'mop',
   fence: 'nimbo',
 };
 async function start(id, secret) {
@@ -275,6 +281,7 @@ const WHO = {
     dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
     mop: ['mop.html', 'Our take on Llama and Ollama: a llama with wool in his eyes, who knows everybody.'],
     noodle: ['noodle.html', 'Our take on ComfyUI: a fennec, and mostly ears. He hears everything, preferably lying down.'],
+    lump: ['lump.html', 'A cat who has never walked a step. Three mice do the carrying, and most of the thinking.'],
   },
   TIES = [
     ['Gus chases people', 'Rollo turns invisible, Salty stomps, and Bruno does not move at all.', 'chase'],
@@ -339,7 +346,7 @@ $('faces').append(
   make(
     'a',
     { href: 'make.html' },
-    make('img', { src: 'site/morel.svg?v=134', alt: '' }),
+    make('img', { src: 'site/morel.svg?v=135', alt: '' }),
     make('h3', { textContent: 'Yours' }),
     make('p', { textContent: 'Draw a few pictures, and it lives here with the others.' }),
   ),
