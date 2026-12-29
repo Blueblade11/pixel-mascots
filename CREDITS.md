@@ -11,7 +11,7 @@ The mascots love films, games, old stories and memes, and it shows. Every drawin
 - Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic.
 - Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI.
 - Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project.
-- Noodle is a fan-made mascot based on the fennec that people who use ComfyUI are fond of. Not affiliated with Comfy Org.
+- Noodle is a fan-made mascot based on ComfyUI, and on the fennec its users are fond of. Not affiliated with Comfy Org.
 
 ## Tricks inspired by others
 

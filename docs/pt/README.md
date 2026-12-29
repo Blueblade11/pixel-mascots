@@ -100,7 +100,7 @@ São 139 animações, cada uma também em GIF em [`mascots/nook/gifs/`](../../ma
 
 ## Noodle
 
-Nossa versão de algo de que gosta quem usa o ComfyUI: um feneco, e principalmente orelhas. Ele ouve tudo, nada o deixa dormir, e preferia fazer isso deitado. De vez em quando, come um fio.
+Nossa versão do ComfyUI: um feneco, e principalmente orelhas. Ele ouve tudo, nada o deixa dormir, e preferia fazer isso deitado. De vez em quando, come um fio.
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Comendo um fio"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Tocando harpa"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Fazendo um castelo de areia"></p>
 
@@ -180,7 +180,7 @@ Como trabalhar neste repositório, e como sai uma versão nova: [CONTRIBUTING.md
 
 ## Créditos
 
-Salty é um mascote feito por fãs e baseado no mascote do [Basalt](https://github.com/jesdga95/basalt). Sem ligação com o projeto Basalt. Moby é um mascote feito por fãs e baseado na baleia do DeepSeek. Sem ligação com a DeepSeek. Brick é um mascote feito por fãs e baseado no Claude, e no Clawd, o mascote do Claude Code. Sem ligação com a Anthropic. Nimbo é um mascote feito por fãs e baseado no ChatGPT, e no companheiro do app Codex. Sem ligação com a OpenAI. Nook é um mascote feito por fãs e baseado no logotipo do OpenCode. Sem ligação com o projeto OpenCode. Noodle é um mascote feito por fãs e baseado no feneco de que gosta quem usa o ComfyUI. Sem ligação com a Comfy Org.
+Salty é um mascote feito por fãs e baseado no mascote do [Basalt](https://github.com/jesdga95/basalt). Sem ligação com o projeto Basalt. Moby é um mascote feito por fãs e baseado na baleia do DeepSeek. Sem ligação com a DeepSeek. Brick é um mascote feito por fãs e baseado no Claude, e no Clawd, o mascote do Claude Code. Sem ligação com a Anthropic. Nimbo é um mascote feito por fãs e baseado no ChatGPT, e no companheiro do app Codex. Sem ligação com a OpenAI. Nook é um mascote feito por fãs e baseado no logotipo do OpenCode. Sem ligação com o projeto OpenCode. Noodle é um mascote feito por fãs e baseado no ComfyUI, e no feneco de que gosta quem o usa. Sem ligação com a Comfy Org.
 
 Alguns truques do Gus são inspirados em Desktop Goose e Untitled Goose Game. Sem ligação com eles. Alguns truques do Moby são inspirados na baleia do Docker. Sem ligação com eles. Muitos easter eggs e fantasias são uma homenagem a filmes, jogos e memes, todos com desenhos nossos: veja os [créditos](../../CREDITS.md) (em inglês).
 

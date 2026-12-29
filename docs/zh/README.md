@@ -100,7 +100,7 @@
 
 ## Noodle
 
-我们心目中 ComfyUI 用户喜爱的那只动物：一只耳廓狐，大半是耳朵。他什么都听得见，所以什么都吵得到他，而且他更愿意躺着做事。他时不时会吃掉一根电线。
+我们版本的 ComfyUI：一只耳廓狐，大半是耳朵。他什么都听得见，所以什么都吵得到他，而且他更愿意躺着做事。他时不时会吃掉一根电线。
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="吃电线"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="弹竖琴"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="堆沙堡"></p>
 
@@ -180,7 +180,7 @@ node tools/film/edit.mjs takes out              # 并剪辑: banner.gif（放进
 
 ## 致谢
 
-Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。Noodle 是以 ComfyUI 用户喜爱的耳廓狐为原型的粉丝作品，与 Comfy Org 无关。
+Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。Noodle 是以 ComfyUI 以及它的用户喜爱的耳廓狐为原型的粉丝作品，与 Comfy Org 无关。
 
 Gus 的一些把戏受 Desktop Goose 和 Untitled Goose Game 启发，与它们无关。Moby 的一些把戏受 Docker 的鲸鱼启发，与 Docker 无关。许多彩蛋和服装是在向电影、游戏和梗致敬，全部由我们自己绘制：见 [致谢](../../CREDITS.md)（英文）。
 

@@ -2139,126 +2139,132 @@ WOOD[x%9<4?1:2]}),BUSH=pic(46,25,(x,y)=>{let blobs=[[10,16,10],[23,12,12],[36,16
 let top=3+5*Math.abs(Math.sin(x/7.2))*(x/44)+Math.max(0,7-x)*1.6+Math.max(0,x-36)*1.6;return y<top?null:y<top+1?"#7d9cc4":y<top+4?"#ffffff":(x+y)%9===0?"#c9dcf0":y>18?"#b9cfe8":"#e\
 8f1fb"}),CAMERA=sketch({k:INK8,a:"#4a4560",b:"#6b6588",l:"#9fdcff",w:"#ffffff",r:"#ff5f6d",o:WOOD[1]},"....kkkkk......","..kkkaaakkkkkk.",".kaabbbbbbbbark",".kabbkkkkbbbbak",".kabk\
 llwkkbbbak",".kabklllkkbbbak",".kabbkkkkbbbbak",".kaaaaaaaaaaaak","..kkkkkkkkkkkk.","......kok......","......kok......",".....kookk.....",".....kokok.....","....kok.kok....","....k\
-ok.kok....","...kok...kok...","...kok...kok...","..kok.....kok..","..kok.....kok..",".kok.......kok.",".kkk.......kkk."),LIGHT=sketch({w:"#ffffff",y:"#fff2ad"},".....w.....",".w...\
-w...w.","..w..y..w..","...yywyy...","...ywwwy...","wwywwwwwyww","...ywwwy...","...yywyy...","..w..y..w..",".w...w...w.",".....w....."),flash=(s,x,y)=>{let e2=s.prop(LIGHT,x,y+LIGHT.
-h/2*s.u,"pxm-front pxm-snap");setTimeout(()=>e2.away(140),120)},GOAL=pic(26,48,(x,y)=>y<3||x<3?y===0||x===0||y===2&&x>2||x===2&&y>2?"#8e93b5":"#ffffff":x>24-(47-y)*.12?x<26-(47-y)*
-.12?"#c9cde4":null:(x+y)%5===0||(x-y+60)%5===0?"#c9cde488":null),put=async(s,l,up=!0)=>{if(await s.carry(380,t=>{let k=up?1-ease(t):ease(t);for(let p of l)p.at(p.x,p.y,k*p.h)}),!up)
-for(let p of l)p.away(0)},STANDS="pxm-stands",stand=(s,picture5,x,cls)=>{let y=s.ground.y+(cls?.startsWith(STANDS)?s.u:0),p=s.prop(picture5,x,y,cls);return Object.assign(p,{x,y}),p.
-at(x,p.y,p.h),p},vault=async(s,x,to,thing,under3,high2=thing.h+6*s.u)=>{let base=x.y,top=x.y,there=!1;s.tick(()=>there?!1:(top=Math.min(top,x.y),x.y<=top||base-top<high2*.7?!0:(x.under=
-under3,!1))),await x.jump(s.ground,to,{high:high2}),there=!0,x.under=under3},WHOLE=["water","mug","soup","noodles","jar","drop","battery","cable"],held=(s,picture5,first,lift=.38)=>{
-let p=s.prop(picture5,-999,-999),it={by:first,away:()=>(it.by=null,p.away(0)),el:p.el,at:p.at,h:p.h,tilt:0};return s.tick(()=>{let q=it.by;if(!q)return!1;carried(p.el,q);let{x0,x1}=s.
-ground,w=picture5.w*s.u,a2=q.x+(it.dx?it.dx(q):q.dir*q.reach*.75)-w/2,b=q.y-(it.dy?it.dy(q):q.pack.body.h*q.cell*lift+p.h/2);return p.el.style.visibility=q.gone?"hidden":"",p.el.style.
-transformOrigin="50% 100%",p.el.style.transform=`translate(${crisp(a2)}px,${crisp(b)}px) rotate(${it.tilt}rad) scaleX(${it.flip?-1:1})`,p.el.style.clipPath=`inset(-40px ${Math.max(
-0,a2+w-x1)}px -40px ${Math.max(0,x0-a2)}px)`,!0}),it},toss=(s,it,from,to,ms=520,high2=60)=>(it.by=null,s.carry(ms,t=>{it.at(lerp(from[0],to[0],t),lerp(from[1],to[1],t)-high2*s.u*hill(
-t))})),splash=(s,x,y,n=14,far=40)=>s.burst(x,y,["#6cc4ec","#c8ecff","#4a8fe0"],n,far*s.u,2*s.u),steam=(s,x,y)=>s.bit(x,y,{color:one(["#ffffffcc","#dfe6f0cc"]),size:rnd3(3,6)*s.u,ms:rnd3(
-900,1500),to:[[rnd3(-6,6)*s.u,-18*s.u,.8],[rnd3(-12,12)*s.u,-38*s.u,0]]}),NOTES2=["#ffd45e","#6cc4ec","#ff7f8f","#8fe07a","#c39bff"],note2=(s,p)=>s.bit(p.x+rnd3(-.6,.6)*p.half,p.y-
-p.high-4*s.u,{text:one(["♪","♫"]),color:one(NOTES2),size:12+4*s.u,ms:1300,to:[[rnd3(-8,8)*s.u,-14*s.u,1],[rnd3(-18,18)*s.u,-34*s.u,0]]}),headOf=p=>pieces(p.wears).find(x=>p.pack.
-slots?.head?.includes(x))||(p.pack.bald?p.pack.wear[0].id:null),hatsOf=p=>(p.pack.slots?.head||[]).filter(x=>!x.includes(":")&&x!==p.pack.bald&&x!==p.pack.wear[0].id),single=p=>!p.
-pack.slots?.full?.includes(p.wears)||p.wears===p.pack.wear[0].id,without=(p,wears)=>{let hat=headOf({pack:p.pack,wears}),off2=putOn(p.pack,wears,p.pack.bald||hat),hand=p.pack.brings?.[hat];
-return hand&&!pieces(wears).some(x=>p.pack.slots.hand?.includes(x))?putOn(p.pack,off2,hand):off2},biggest=(W5,on2)=>{let best=[],seen3=new Set;return on2.forEach((x,i)=>{if(!x||seen3.
-has(i))return;let l=[i];seen3.add(i);for(let k of l)for(let d of[-W5-1,-W5,1-W5,-1,1,W5-1,W5,W5+1])on2[k+d]&&!seen3.has(k+d)&&(seen3.add(k+d),l.push(k+d));l.length>best.length&&(best=
-l)}),best},hatPic=(p,on2,off2)=>{let P=p.pack,id3=P.states.idle[0],a2=P.draw(id3,0,{...P.dress(on2,p.colour),shadow:!1}),b=P.draw(id3,0,{...P.dress(off2,p.colour),shadow:!1}),hits=biggest(
-P.W,a2.map((c,i)=>!!c&&c!==b[i])).map(i=>[i%P.W,Math.floor(i/P.W)]);if(!hits.length)return null;let all2=new Set(hits.map(([x,y])=>y*P.W+x)),xs=hits.map(q=>q[0]),ys=hits.map(q=>q[1]),
-[x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],w=x1-x0+1;return{...pic(w,y1-y0+1,(x,y)=>{let i=(y0+y)*P.W+x0+x;return all2.has(i)?a2[i]:null}),dx:x0+
-w/2-P.feet.x,dy:P.feet.y-y1-1}},facing=p=>p.pack.turn==="flip"?p.dir*p.pack.faces:1,crown2=p=>{let id3=hatsOf(p)[0],bare=p.pack.bald||p.pack.wear[0].id,h=id3&&hatPic(p,id3,bare);return h?
-{x:h.dx,y:h.dy}:{x:0,y:p.pack.body.h}},FULL3=1.35,WATER={edge:"#2a63b8",dark:"#4aa8f0",mid:"#8fd6ff",light:"#ffffff"},jet=(s,p)=>{let u=s.u,own3=p.pack.fountain,flow={sp:0,at:null},
-t0=now(),it={level:0},high2=()=>Math.max(0,it.level*(FULL3+.11*Math.sin((now()-t0)/230)+.05*Math.sin((now()-t0)/97))),side=()=>(p.mirrored?-1:1)*p.cell,back_=back(p)*.92;return it.
-middle=()=>p.x+(flow.at?flow.at[0]*side():0),it.foot=()=>p.y-(flow.at?flow.at[1]*p.cell:back_),it.top=()=>p.y-(flow.at?flow.at[2]*p.cell:back_+(22*high2()+3)*u),it.blow=()=>own3?p.
-loop(own3,{flow}):p.loop(p.pick("party")),it.away=()=>it.level=0,s.tick(()=>(flow.sp=high2(),!0)),own3||spray(s,p,it,high2,()=>p.y-back_),it},spray=(s,p,it,high2,foot)=>{let f=0,draw3=k=>{
-let on2=new Uint8Array(2132),h=Math.round(22*k),top=42-h,q=Math.min(1,h/9),get2=(x,y)=>x>=0&&y>=0&&x<41&&y<52&&on2[y*41+x],set=(x,y)=>{x>=0&&y>=0&&x<41&&y<52&&(on2[y*41+x]=1)};for(let j=0;j<=
-h;j++){let r2=1.5+(j<3?.6:0)+.5*Math.sin((j+f*1.6)*.8),wide3=Math.max(2,Math.round(r2*2));for(let i=0;i<wide3;i++)set(Math.round(20-r2)+i,42-j)}let P=[[-7,3.5],[-5,-1.4],[0,-3.4],[
-5,-1.4],[7,3.5],[3,1.6],[0,2.8],[-3,1.6]].map(([x,y],i)=>[20+x*q,top+y*q+(i===2?Math.sin(f/2)*.7:0)]),line3=P.flatMap((_,i)=>{let[a2,b,c,d]=[7,0,1,2].map(n=>P[(i+n)%8]);return Array.
-from({length:10},(_2,n)=>[0,1].map(z=>.5*(2*b[z]+(c[z]-a2[z])*(n/10)+(2*a2[z]-5*b[z]+4*c[z]-d[z])*(n/10)**2+(3*b[z]-a2[z]-3*c[z]+d[z])*(n/10)**3)))});for(let y=0;y<52;y++)for(let x=0;x<
-41;x++){let inside3=!1;line3.forEach(([x1,y1],i)=>{let[x2,y2]=line3[(i+1)%line3.length];y1>y!=y2>y&&x<(x2-x1)*(y-y1)/(y2-y1)+x1&&(inside3=!inside3)}),inside3&&set(x,y)}let px=new Array(
-2132).fill(null),dot=(x,y,c)=>{x>=0&&y>=0&&x<41&&y<52&&(px[Math.round(y)*41+Math.round(x)]=c)};for(let y=0;y<52;y++)for(let x=0;x<41;x++)get2(x,y)?dot(x,y,!get2(x,y+1)||!get2(x+1,y)||
-!get2(x+1,y+1)?WATER.dark:!get2(x,y-1)||!get2(x-1,y-1)?WATER.light:WATER.mid):(get2(x-1,y)||get2(x+1,y)||get2(x,y-1)||get2(x,y+1))&&dot(x,y,WATER.edge);for(let j=1;j<h-1;j++)(j+f*2)%
-7<3&&dot(20,42-j,WATER.light);if(h>6)for(let i=0;i<6;i++){let t=(f+i*4)%24/24,x=Math.round(20+(i%2?1:-1)*(6+5*t+i*.5)),y=Math.round(top+2+(h+8)*t*t),c=i%3?WATER.mid:WATER.light;if(y<
-52)for(let[a2,b]of[[0,-1],[0,0],[-1,0]])dot(x+a2,y+b,c)}return px},col2=s.prop({w:41,h:52,px:draw3(0)},p.x,p.y,"",{of:p,behind:!0});s.every(1e3/16,()=>f++),s.tick(()=>{let k=high2();
-return col2.el.style.visibility=k<.05?"hidden":"",k>=.05&&paint(col2.el,41,52,draw3(k)),col2.at(it.middle(),foot()+9*s.u),!0})},PLAYS2={fountain:{lead:p=>!!p.pack.pranks?.fountain,
-several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.u,big=l.find(g=>tough(g.pet)),riders=[...mix3(l.filter(g=>g!==big)).slice(0,big?2:3),...big?[big]:[]],[a2,b]=p.range(),room2=Math.
-min(110*u,(b-a2)/2);await s.walk(clamp(p.x,a2+room2,b-room2),"run"),await s.gather(l);let water2=jet(s,p),{top,foot}=water2;for(let g of riders){if(!g.here)continue;let q=g.pet,cheer=state=>{
-for(let o of l)o!==g&&o.do(x=>(face3(x,p.x),x.loop(x.pick(state))))};cheer("quiet"),water2.blow();let up=!1,off2=!1,ride=g.do(async x=>{await hop(x,water2.middle(),()=>top()+4*u,46*
-u),up=!0,tough(x)&&splash(s,p.x,foot(),10),x.loop(x.pick("scared"),{shadow:!1}),await x.every(()=>(x.x=water2.middle()+Math.sin(now()/260)*3*u*water2.level,x.y=top()+4*u,off2)),await x.
-fall(one([-1,1])*rnd3(170,260),-240),tough(x)||await x.walk(x.room()),face3(x,p.x),await x.act(tough(x)?"failed":"tap",{rate:1.3}),tough(x)&&await x.walk(x.room()),x.loop(x.pick("q\
-uiet"))},2e4);await until2(p,()=>up||!g.here,2500),g.here&&(tough(q)?(await s.carry(900,t=>water2.level=.14*Math.abs(Math.sin(t*9))),p.loop(p.pick("scared")),s.every(110,()=>water2.
-level&&steam(s,p.x+rnd3(-1,1)*q.half,top())),await s.carry(1500,t=>water2.level=.1+.05*Math.sin(t*40)),s.burst(p.x,foot(),["#ffffff","#c8ecff","#6cc4ec"],26,90*u,3*u),off2=!0,water2.
-level=0,p.loop(p.pick("tickle"))):(await s.carry(900,t=>water2.level=ease(t)),q.loop(q.pick("party"),{shadow:!1}),cheer("party"),await s.wait(1900),off2=!0,await s.carry(420,t=>water2.
-level=1-ease(t))),await s._(ride))}water2.away(),s.each(l,x=>x.act("tickle",{rate:1.2})),await s._(p.act("done"));for(let x of everyone(s,l))s.world.count(x,"fountain")}},bath:{lead:p=>!!p.
-pack.pranks?.bath,several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.u,tell=teller(s,l),{x0,x1,y}=s.ground,gap=.72,in_=[p],wide3=p.half*2,queue=l.map(g=>g.pet).sort((a2,b)=>(a2.pack.
-hot?1:0)-(b.pack.hot?1:0)||size(b)-size(a2));for(let q of queue)(wide3+q.half*2*gap<x1-x0-30*u||q.pack.hot)&&(in_.push(q),wide3+=q.half*2*gap);wide3=Math.min(wide3,x1-x0-16*u);let mid=clamp(
-p.x,x0+wide3/2+8*u,x1-wide3/2-8*u),seats=new Map,at3=mid-wide3/2,row3=[...in_].sort((a2,b)=>a2.x-b.x),k=wide3/row3.reduce((n,q)=>n+q.half*2,0);for(let q of row3)seats.set(q,at3+q.half*
-k),at3+=q.half*2*k;let edge3=q=>q.x<mid?mid-wide3/2-q.half*1.1:mid+wide3/2+q.half*1.1;await s.all(row3.map(q=>tell(q,x=>come(x,s,clamp(edge3(x),...x.range())).then(()=>face3(x,mid)))));
-let box=stand(s,tub2(Math.round(wide3/u)+16),mid,STANDS);await put(s,[box]);let hot2=0,brim=y-TUB*u;s.every(260,()=>steam(s,mid+rnd3(-.45,.45)*wide3,brim)),s.every(70,()=>{hot2&&s.
-bit(mid+rnd3(-.47,.47)*wide3,brim+u,{color:one(["#ffb35c","#ff7a33","#ffffff"]),size:rnd3(2,4)*u,ms:420,to:[[rnd3(-3,3)*u,-rnd3(6,16)*u,0]]})});let enter=async x=>{let to=seats.get(
-x);await vault(s,x,to,box,!0,44*u),splash(s,x.x,brim,12,26),face3(x,mid),x.loop(x.pick(has3(x,"bathing")?"bathing":"quiet"))},warm=in_.filter(q=>q.pack.hot);for(let q of in_.filter(
-x=>!x.pack.hot))await tell(q,enter),await s.wait(350);await s.wait(warm.length?1200:3e3);for(let q of warm){await tell(q,enter),await s.wait(900),hot2=1,box.el.animate([0,1,-1,1,0].
-map(n=>({marginLeft:n*u+"px"})),{duration:160,iterations:16});for(let x of in_)x!==q&&!has3(x,"unmoved")&&(x===p?p.loop(p.pick("scared")):tell(x,z=>z.loop(z.pick("scared"))));await s.
-wait(1300);let jump=x=>async z=>{splash(s,z.x,brim,10,34);let d=z.x<mid?-1:1,to=z.room(clamp(mid+d*(wide3/2+rnd3(.9,1.6)*z.half),...z.range()));await vault(s,z,to,box,!1,90*u),await z.
-act("scared",{rate:1.3}),face3(z,mid),z.loop(z.idle())};await s.all(in_.filter(x=>x!==q&&!has3(x,"unmoved")).map(x=>tell(x,jump(x)))),await tell(q,x=>x.act("done")),hot2=0}await s.
-wait(warm.length?700:1500),await put(s,[box],!1);for(let x of in_)x.under=!1,s.world.count(x,"bath");await s.all(in_.map(x=>tell(x,z=>z.act("tap"),6e3)))}},ride:{lead:p=>!!p.pack.pranks?.
-ride,with:p=>!tough(p),mood:3,play:async(s,q)=>{let p=s.pet,[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.range(),far=p.x-a2>b-p.x?a2:b,near3=far===a2?b:a2;await s.walk(Math.abs(far-
-p.x)<200*s.u?near3:p.x,"run"),await s._(g.do(x=>come(x,s,clamp(p.x-Math.sign(far-p.x)*(p.half+x.half),...x.range())))),p.dir=Math.sign(far-p.x)||1,p.loop(p.idle());let up=!1,off2=!1,
-sudden=Math.random()<.5,ride=g.do(async x=>{await hop(x,p.x,p.y-back(p),34*s.u),x.dir=p.dir,x.loop(x.pick("party")),up=!0,await x.every(()=>(x.x=p.x,x.y=p.y-back(p)+Math.abs(Math.sin(
-now()/150))*1.5*s.u,off2)),await x.fall(p.dir*(sudden?-420:-190),sudden?-420:-200),face3(x,p.x),await x.act(sudden?"failed":"meet",{rate:1.2}),await x.walk(x.room())},3e4);if(await until2(
-p,()=>up||!g.here,2500),!g.here)return;await s.wait(500);let m={...p.pack.moves.walk,rate:1.8};await s._(p.stride(p.x+(far-p.x)*.55,m)),sudden?(off2=!0,await s._(p.stride(far,p.pack.
-moves.run||m)),await s._(p.act("thinking"))):(await s._(p.stride(far,m)),off2=!0),await s._(ride),face3(p,q.x),await s._(p.act("tap")),s.world.count(p,"rides"),s.world.count(q,"rid\
-es")}},hat:{lead:p=>!!p.pack.pranks?.hat,with:p=>!!hatsOf(p).length,mood:-2,play:async(s,q)=>{let p=s.pet,u=s.u,[g]=s.invite(!0,q);if(!g)return;let on2=q.wears;(!single(q)||!headOf(
-q))&&(on2=one(hatsOf(q)));let bare=without(q,on2),hat=hatPic(q,on2,bare);if(!hat)return;let[a2,b]=p.range(),side=q.x-a2>b-q.x?1:-1,gone=!1,fled=!1,there=!1,again=!1,owner=g.do(async x=>{
-x.key!==p.key&&await x.jump(p.ground,x.x),x.dir=-side,on2!==x.wears&&x.costume(on2),await x.act("done"),x.loop(x.idle()),await until2(x,()=>gone,15e3),x.costume(bare),await x.act("\
-scared",{rate:1.4}),x.loop(x.pick("thinking")),await until2(x,()=>fled,5e3),face3(x,p.x);let m={...runs(x),rate:(runs(x).rate||1)*1.1};x.loop(m.id,{rate:m.rate}),await x.each(n=>{let d=p.
-x-x.x,gap=(x.half+p.half)*.95;if(x.dir=Math.sign(d)||1,Math.abs(d)<=gap+1)return there;x.x=clamp(x.x+x.dir*Math.min(Math.abs(d)-gap,m.speed*x.cell*Math.min(n,4)),...x.range())}),x.
-loop(x.idle()),await until2(x,()=>again,9e3),x.costume(on2===x.wears?void 0:on2),await x.act("tap")},4e4),spot2=clamp(q.x+side*(q.half+p.half)*.95,a2,b);await s.walk(clamp(spot2+side*
-60*u,a2,b)),await s.wait(700),await s._(p.stride(spot2,p.pack.moves.sneak||p.pack.moves.walk)),face3(p,q.x);let grab=p.pick(has3(p,"snatch")?"snatch":"take"),got=s.play(grab,{item:null});
-if(await s.wait(p.pack.total(grab)/p.pack.fps(grab)*1e3*(p.pack.grabs??.45)),!g.here)return;q.costume(bare),gone=!0;let it=held(s,hat,p,.6);it.flip=facing(q)<0,await s._(got);let end=side>
-0?a2:b;await s.jump(s.ground,clamp(q.x-side*(q.half+p.half)*1.3,a2,b),{high:q.high+12*u}),fled=!0,await s._(p.stride(end,p.pack.moves.run||p.pack.moves.walk)),there=!0,p.dir=side;let seat=crown2(
-p);if(it.dx=z=>facing(z)*seat.x*z.cell,it.dy=z=>seat.y*z.cell+it.h,p.loop(p.pick("quiet")),s.burst(p.x,p.y-p.high,["#ffd45e","#ffffff"],10,30*u,2*u),await until2(p,()=>Math.abs(q.x-
-p.x)<(q.half+p.half)*1.1||!g.here,9e3),!g.here)return;await s.wait(900),p.loop(p.pick("scared"));let own3=[q.x+facing(q)*hat.dx*q.cell,q.y-hat.dy*q.cell];it.flip=!1,it.el.style.clipPath=
-"",await toss(s,it,[p.x+facing(p)*seat.x*p.cell,p.y-seat.y*p.cell],own3,520,30),again=!0,it.el.remove(),await s._(p.act(has3(p,"snubbed")?"snubbed":"failed")),await s._(owner),s.world.
-count(p,"hats")}},tongue:{lead:p=>!!p.pack.pranks?.tongue&&!!p.pack.tongue,mood:-1,play:async(s,q)=>{let p=s.pet,u=s.u,T2=p.pack.tongue,[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.
-range(),side=q.x-a2>b-q.x?-1:1,food=one(q.pack.foods.filter(f=>onShow("foods",f,q.own))),picture5=q.pack.thing(food.id),own3=!!q.pack.hands?.items[food.id]&&!!q.pack.states.take;q.
-key!==p.key&&await s._(g.do(x=>x.jump(p.ground,x.x)));let x0=own3?q.x+side*q.apart(food.id):clamp(q.x+side*(q.half+(picture5.w/2+4)*u),a2,b),y0=s.ground.y,free2=p.room(clamp(x0+side*
-rnd3(120,190)*u,a2,b)),from=(free2-x0)*side>80*u?free2:clamp(x0+side*150*u,a2,b);g.do(x=>{x.dir=side,x.loop(x.idle())}),await s.walk(from,"run"),p.dir=-side;let it=s.prop(picture5,
-x0,y0,"pxm-front");await it.up(380);let enjoys=g.do(async x=>{if(!own3){await x.act("tap",{rate:1.3}),x.loop(x.pick("quiet"));return}it.el.style.visibility="hidden",await x.act("ta\
-ke",{item:food.id,dir:side}),x.item=food.id,x.loop(x.pack.moves.carry.id,{item:food.id,rate:.5}),s.says(x,"Yum!",1300);let y=x.y;for(let i=0;i<2;i++)await x.over(300,t=>x.y=y-9*u*hill(
-t));x.y=y,await x.wait(700)});p.loop(p.pick("quiet")),await s._(enjoys),p.loop(T2.open),await s.wait(420);let mouth2=()=>[p.x+p.dir*T2.at[0]*p.cell,p.y-T2.at[1]*p.cell],goal=own3?holds(
-q):[x0,y0-picture5.h/2*u],out=0,full2=!1;s.line(T2.colour,3*u,()=>{if(out<0)return null;let[mx,my]=mouth2();return[mx,my,lerp(mx,goal[0],out),lerp(my,goal[1],out)]},p),await s.carry(
-170,t=>out=t),full2=!0,it.el.style.visibility="",q.item=null,own3&&g.do(x=>x.loop(x.pick("scared"))),await s.carry(300,t=>{out=1-t;let[mx,my]=mouth2();it.at(lerp(mx,goal[0],out),lerp(
-my,goal[1],out)+picture5.h/2*u)}),out=-1,it.away(0);let wonders=g.do(async x=>{own3||await x.act("scared",{rate:1.4}),s.says(x,"…?",1300);for(let d of[-side,side,-side])x.dir=d,x.
-loop(x.pick("thinking")),await x.wait(700);x.dir=side,x.loop(x.idle()),await x.wait(900)},12e3);await s._(p.act("tap",{rate:1.2})),full2&&has3(p,"hide")?await s._(p.act("hide")):await s.
-_(p.act("tickle")),await s._(wonders),await s._(g.do(x=>x.act("failed",{rate:1.2}))),s.world.count(p,"tongue")}},revenge:{lead:p=>!p.world||p!==p.world.together.culprit(),with:p=>!p.
-world||p===p.world.together.culprit(),several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,T2=s.world.together,bad3=l.find(g=>g.pet===T2.culprit());if(!bad3)return;let q=bad3.pet,
-rest=l.filter(g=>g!==bad3),[a2,b]=p.range(),side=p.x<q.x?-1:1,x0=clamp(q.x,a2+70*u,Math.max(a2+70*u,b-70*u)),hand=dir=>Math.sign(holds({pack:p.pack,dir,x:0,y:0,cell:1})[0]),near3=p.
-pack.turn==="dir"&&hand(1)===hand(-1)?-hand(1):p.nearer<0?-1:1,sits=row([q,...rest.map(g=>g.pet)],x0,-near3,near3<0?b-x0:x0-a2),wet=!1,lies2=!1,done2=!1,victim=bad3.do(async x=>{if(await come(
-x,s,x0,"walk"),lies2=!0,x.dir=-side,x.loop(x.pick("asleep")),await until2(x,()=>wet,4e4),await x.fall(0,-620),x.pack.loves?.includes("rain")&&!x.pack.pranks?.chase){await x.act("do\
-ne"),await x.act("party",{rate:1.1}),face3(x,p.x),await x.act("thanks"),done2=!0;return}if(tough(x)){s.sound("fire",{x:x.x});for(let i=0;i<26;i++)s.wait(i*60).then(()=>steam(s,x.x+
-rnd3(-1,1)*x.half,x.y-rnd3(.3,1)*x.high));done2=!0,x.loop(x.pick("scared")),await x.wait(1600),face3(x,p.x),await x.act("failed");return}for(let i=0,d2=-side;i<2;i++,d2=-d2){let[c,
-e2]=x.range();await x.stride(d2>0?Math.min(e2,x.x+190*u):Math.max(c,x.x-190*u),runs(x))}await x.walk(x.room()),face3(x,p.x),await x.act("snubbed"in x.pack.states?"snubbed":"failed"),
-done2=!0},6e4);rest.forEach(g=>g.do(async x=>{await come(x,s,clamp(sits.get(x),...x.range()),"run"),face3(x,x0),x.loop(x.idle())})),await s.walk(near3<0?a2:b,"run"),await s.duck(),
-await s.wait(600);let own3=pail(p),it=own3?null:held(s,PAIL,p,.5),tip2=(a3,full2)=>p.loop(p.pack.moves.carry.id,{item:p.item=pail(p,a3,full2),rate:.01});p.item=own3||null,await s._(
-until2(p,()=>lies2||!bad3.here,8e3)),await s.rise();let at3=clamp(x0+(p.x<x0?-1:1)*(own3?wide(q)+Math.abs(holds(p)[0]-p.x)+10*u:q.half+p.half+8*u),a2,b),d=Math.sign(x0-at3)||1,close=clamp(
-at3-d*40*u,a2,b);if(await(own3?s._(p.stride(close,p.pack.moves.carry)):s.walk(close)),await s._(p.stride(at3,own3?{...p.pack.moves.carry,rate:.5}:p.pack.moves.sneak||{...p.pack.moves.
-walk,rate:.6})),p.dir=d,own3?tip2(0,!0):p.loop(p.idle()),await s.wait(900),own3){s.sound("creak",{x:p.x,loud:.5});for(let a3 of[-.3,-.6,-.8])tip2(a3,!0),await s.wait(110);await s.wait(
-260),s.sound("whoosh",{x:p.x});for(let a3 of[-.2,.5])tip2(a3,!0),await s.wait(50);tip2(1.2,!0)}else it.dy=z=>z.high*.9+it.h*.4,await s.carry(260,t=>{it.tilt=d*1.9*ease(t)});let[hx,
-hy]=own3?holds(p):[p.x+d*p.reach*.9,p.y-p.high],[bx,by]=own3?[hx+d*7*p.cell,hy+6*p.cell]:[hx,hy],over4=own3?Math.min(-10*u,s.ground.y-q.high-14*u-by):0;for(let i=0;i<60;i++)s.bit(bx+
-rnd3(-3,3)*u,by,{color:one(["#6cc4ec","#c8ecff","#4a8fe0"]),size:rnd3(2,4)*u,delay:i*5,ms:460,to:[...own3?[[(q.x-bx)*rnd3(.45,.6),over4+rnd3(-4,9)*u,1]]:[],[q.x-bx+rnd3(-16,16)*u,s.
-ground.y-by-rnd3(0,24)*u,.8]]});own3&&s.wait(130).then(()=>tip2(1.9,!1)),await s.wait(330),wet=!0,s.sound("splash",{x:q.x,loud:1}),splash(s,q.x,s.ground.y-q.high*.5,44,60),s.every(
-140,()=>{!done2&&!q.gone&&s.bit(q.x+rnd3(-1,1)*q.half,q.y-rnd3(.2,.9)*q.high,{color:"#8fd4f5",size:2*u,ms:480,to:[[0,26*u,0]]})});for(let g of rest)g.do(x=>x.act("tickle").then(()=>x.
-loop(x.pick("party"))));await s.wait(500);let left=null;if(own3){for(let a3 of[1.2,.5,0])tip2(a3,!1),await s.wait(70);let empty2=p.item;p.item=null,await s.play(p.pick("give"),{item:empty2,
-dir:d,had:!0,steady:!0}),left=s.prop(PAIL,p.x+d*p.lays,s.ground.y)}else await s.carry(240,t=>it.tilt=d*1.9*(1-ease(t))),it.dy=null;p.loop(p.pick("party")),await s.wait(own3?1500:2600),
-own3?await left.down(260):it.away(),s.burst(p.x+d*(own3?p.lays:p.reach*.75),own3?s.ground.y-6*u:p.y-p.high*.4,["#ffffff","#cfc8d4"],8,24*u,3*u),await s._(victim),T2.even(q);for(let x of[
-p,...rest.map(g=>g.pet)])s.world.count(x,"revenge")}},hide:{lead:anybody,several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,{x0,x1}=s.ground,[a2,b]=p.range(),left=p.x-a2<b-p.x,d=left?
-1:-1,need=Math.max(...l.map(g=>g.pet.half*2))+26*u,n=Math.min(l.length,Math.max(1,Math.floor((x1-x0-p.half*4)/need))),hiders=mix3(l).slice(0,n),step3=(x1-x0-p.half*3)/n,winter=s.world.
-settings.season&&[11,0,1].includes(new Date().getMonth()),spots3=hiders.map((g,i)=>(left?x0+p.half*3:x1-p.half*3)+d*step3*(i+.5));await s.walk(left?a2:b,"run"),p.dir=-d,p.loop(p.pick(
-"quiet"));let kinds=mix3([BUSH,CRATE,winter?SNOWY:BUSH,BUSH,CRATE]),bare=g=>has3(g.pet,"hide"),props=hiders.map((g,i)=>bare(g)?null:stand(s,kinds[i%kinds.length],spots3[i],STANDS));
-await put(s,props.filter(Boolean));let found=new Set,hidden=new Set;hiders.forEach((g,i)=>g.do(async x=>{await x.wait(i*200),await come(x,s,spots3[i],"run"),x.dir=-d;let bush=props[i];
-if(bare(g)){for(hidden.add(g),await until2(x,()=>p.dir===d,6e4);!found.has(g);)await Promise.race([x.act("hide",{rate:.6}),until2(x,()=>found.has(g),2e4)]);return}await vault(s,x,spots3[i],
-bush,!0),x.dir=-d,x.loop(x.pick("quiet")),await x.over(260,t=>x.sink=.85*t),hidden.add(g),await until2(x,()=>found.has(g),6e4),await x.over(160,t=>x.sink=.85*(1-t)),x.sink=0,await vault(
-s,x,spots3[i],bush,!1),await x.act("tickle",{rate:1.2}),x.loop(x.idle())},7e4)),s.each(l.filter(g=>!hiders.includes(g)),x=>(face3(x,p.x),x.loop(x.pick("quiet"))));for(let i=1;i<=10||
-i<=30&&hiders.some(g=>g.here&&!hidden.has(g));i++)p.say(String(i),null,690),s.world.sounds.effect("tick",{x:p.x,pitch:.8+Math.min(i,10)*.06}),await s.wait(700);p.dir=d,l.length<3&&
-await s._(p.act("meet",{rate:1.3}));let best=null;for(let[i,g]of hiders.entries()){if(!g.here)continue;let beside5=clamp(spots3[i]-d*(g.pet.half+p.half*.7),a2,b);if(await s.walk(beside5,
-n>2&&!i?"run":"walk"),p.dir=d,p.loop(p.pick("thinking")),s.sound("giggle",{by:g.pet,loud:.5}),await s.wait(n>2?700:1100),bare(g)){best?.here||(best=g),await s.jump(s.ground,clamp(spots3[i]+
-d*(g.pet.half+p.half),a2,b),{high:g.pet.high+14*u});continue}found.add(g),s.sound("tada"),props[i].el.animate([0,2,-2,2,0].map(k=>({marginLeft:k*u+"px"})),{duration:200}),await s._(
-p.act(has3(p,"shout")?"shout":"meet",{rate:1.5})),s.world.count(p,"found")}if(await put(s,props.filter(Boolean),!1),!best?.here)for(let g of hiders)found.add(g);if(best?.here){for(let k of[
+ok.kok....","...kok...kok...","...kok...kok...","..kok.....kok..","..kok.....kok..",".kok.......kok.",".kkk.......kkk."),BRIGHT={w:"#ffffff",y:"#fff2ad",o:"#ffd76a",h:"#fff6c866"},
+LIGHTS=[sketch(BRIGHT,"...............","...............","...............","...............",".......y.......","......ywy......",".....ywwwy.....","....ywwwwwy....",".....ywwwy...\
+..","......ywy......",".......y.......","...............","...............","...............","..............."),sketch(BRIGHT,".......y.......",".......w.......","..o....w....o..",
+"...y.hhwhh.y...","....whywyhw....","...hhwwwwwhh...","...hywwwwwyh...","ywwwwwwwwwwwwwy","...hywwwwwyh...","...hhwwwwwhh...","....whywyhw....","...y.hhwhh.y...","..o....w....o..",
+".......w.......",".......y......."),sketch(BRIGHT,".......o.......","...............",".o.....y.....o.","...............","...............","......yyy......",".....yhwhy.....","o.\
+y..ywwwy..y.o",".....yhwhy.....","......yyy......","...............","...............",".o.....y.....o.","...............",".......o.......")],LASTS=[40,110,80],shine=(e2,show2,gone)=>{
+if(typeof matchMedia=="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches){e2.style.opacity=.4,setTimeout(gone,160);return}LASTS.reduce((at3,ms,i)=>(setTimeout(()=>LIGHTS[i+
+1]?show2(LIGHTS[i+1].px):gone(),at3+ms),at3+ms),0)},flash=(s,x,y)=>{let[first]=LIGHTS,e2=s.prop(first,x,y+first.h/2*s.u,"pxm-front pxm-snap");shine(e2.el,e2.show,()=>e2.away(0))},GOAL=pic(
+26,48,(x,y)=>y<3||x<3?y===0||x===0||y===2&&x>2||x===2&&y>2?"#8e93b5":"#ffffff":x>24-(47-y)*.12?x<26-(47-y)*.12?"#c9cde4":null:(x+y)%5===0||(x-y+60)%5===0?"#c9cde488":null),put=async(s,l,up=!0)=>{
+if(await s.carry(380,t=>{let k=up?1-ease(t):ease(t);for(let p of l)p.at(p.x,p.y,k*p.h)}),!up)for(let p of l)p.away(0)},STANDS="pxm-stands",stand=(s,picture5,x,cls)=>{let y=s.ground.
+y+(cls?.startsWith(STANDS)?s.u:0),p=s.prop(picture5,x,y,cls);return Object.assign(p,{x,y}),p.at(x,p.y,p.h),p},vault=async(s,x,to,thing,under3,high2=thing.h+6*s.u)=>{let base=x.y,top=x.
+y,there=!1;s.tick(()=>there?!1:(top=Math.min(top,x.y),x.y<=top||base-top<high2*.7?!0:(x.under=under3,!1))),await x.jump(s.ground,to,{high:high2}),there=!0,x.under=under3},WHOLE=["w\
+ater","mug","soup","noodles","jar","drop","battery","cable"],held=(s,picture5,first,lift=.38)=>{let p=s.prop(picture5,-999,-999),it={by:first,away:()=>(it.by=null,p.away(0)),el:p.el,
+at:p.at,h:p.h,tilt:0};return s.tick(()=>{let q=it.by;if(!q)return!1;carried(p.el,q);let{x0,x1}=s.ground,w=picture5.w*s.u,a2=q.x+(it.dx?it.dx(q):q.dir*q.reach*.75)-w/2,b=q.y-(it.dy?
+it.dy(q):q.pack.body.h*q.cell*lift+p.h/2);return p.el.style.visibility=q.gone?"hidden":"",p.el.style.transformOrigin="50% 100%",p.el.style.transform=`translate(${crisp(a2)}px,${crisp(
+b)}px) rotate(${it.tilt}rad) scaleX(${it.flip?-1:1})`,p.el.style.clipPath=`inset(-40px ${Math.max(0,a2+w-x1)}px -40px ${Math.max(0,x0-a2)}px)`,!0}),it},toss=(s,it,from,to,ms=520,high2=60)=>(it.
+by=null,s.carry(ms,t=>{it.at(lerp(from[0],to[0],t),lerp(from[1],to[1],t)-high2*s.u*hill(t))})),splash=(s,x,y,n=14,far=40)=>s.burst(x,y,["#6cc4ec","#c8ecff","#4a8fe0"],n,far*s.u,2*s.
+u),steam=(s,x,y)=>s.bit(x,y,{color:one(["#ffffffcc","#dfe6f0cc"]),size:rnd3(3,6)*s.u,ms:rnd3(900,1500),to:[[rnd3(-6,6)*s.u,-18*s.u,.8],[rnd3(-12,12)*s.u,-38*s.u,0]]}),NOTES2=["#ffd\
+45e","#6cc4ec","#ff7f8f","#8fe07a","#c39bff"],note2=(s,p)=>s.bit(p.x+rnd3(-.6,.6)*p.half,p.y-p.high-4*s.u,{text:one(["♪","♫"]),color:one(NOTES2),size:12+4*s.u,ms:1300,to:[[rnd3(
+-8,8)*s.u,-14*s.u,1],[rnd3(-18,18)*s.u,-34*s.u,0]]}),headOf=p=>pieces(p.wears).find(x=>p.pack.slots?.head?.includes(x))||(p.pack.bald?p.pack.wear[0].id:null),hatsOf=p=>(p.pack.slots?.
+head||[]).filter(x=>!x.includes(":")&&x!==p.pack.bald&&x!==p.pack.wear[0].id),single=p=>!p.pack.slots?.full?.includes(p.wears)||p.wears===p.pack.wear[0].id,without=(p,wears)=>{let hat=headOf(
+{pack:p.pack,wears}),off2=putOn(p.pack,wears,p.pack.bald||hat),hand=p.pack.brings?.[hat];return hand&&!pieces(wears).some(x=>p.pack.slots.hand?.includes(x))?putOn(p.pack,off2,hand):
+off2},biggest=(W5,on2)=>{let best=[],seen3=new Set;return on2.forEach((x,i)=>{if(!x||seen3.has(i))return;let l=[i];seen3.add(i);for(let k of l)for(let d of[-W5-1,-W5,1-W5,-1,1,W5-1,
+W5,W5+1])on2[k+d]&&!seen3.has(k+d)&&(seen3.add(k+d),l.push(k+d));l.length>best.length&&(best=l)}),best},hatPic=(p,on2,off2)=>{let P=p.pack,id3=P.states.idle[0],a2=P.draw(id3,0,{...P.
+dress(on2,p.colour),shadow:!1}),b=P.draw(id3,0,{...P.dress(off2,p.colour),shadow:!1}),hits=biggest(P.W,a2.map((c,i)=>!!c&&c!==b[i])).map(i=>[i%P.W,Math.floor(i/P.W)]);if(!hits.length)
+return null;let all2=new Set(hits.map(([x,y])=>y*P.W+x)),xs=hits.map(q=>q[0]),ys=hits.map(q=>q[1]),[x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],w=x1-
+x0+1;return{...pic(w,y1-y0+1,(x,y)=>{let i=(y0+y)*P.W+x0+x;return all2.has(i)?a2[i]:null}),dx:x0+w/2-P.feet.x,dy:P.feet.y-y1-1}},facing=p=>p.pack.turn==="flip"?p.dir*p.pack.faces:1,
+crown2=p=>{let id3=hatsOf(p)[0],bare=p.pack.bald||p.pack.wear[0].id,h=id3&&hatPic(p,id3,bare);return h?{x:h.dx,y:h.dy}:{x:0,y:p.pack.body.h}},FULL3=1.35,WATER={edge:"#2a63b8",dark:"\
+#4aa8f0",mid:"#8fd6ff",light:"#ffffff"},jet=(s,p)=>{let u=s.u,own3=p.pack.fountain,flow={sp:0,at:null},t0=now(),it={level:0},high2=()=>Math.max(0,it.level*(FULL3+.11*Math.sin((now()-
+t0)/230)+.05*Math.sin((now()-t0)/97))),side=()=>(p.mirrored?-1:1)*p.cell,back_=back(p)*.92;return it.middle=()=>p.x+(flow.at?flow.at[0]*side():0),it.foot=()=>p.y-(flow.at?flow.at[1]*
+p.cell:back_),it.top=()=>p.y-(flow.at?flow.at[2]*p.cell:back_+(22*high2()+3)*u),it.blow=()=>own3?p.loop(own3,{flow}):p.loop(p.pick("party")),it.away=()=>it.level=0,s.tick(()=>(flow.
+sp=high2(),!0)),own3||spray(s,p,it,high2,()=>p.y-back_),it},spray=(s,p,it,high2,foot)=>{let f=0,draw3=k=>{let on2=new Uint8Array(2132),h=Math.round(22*k),top=42-h,q=Math.min(1,h/9),
+get2=(x,y)=>x>=0&&y>=0&&x<41&&y<52&&on2[y*41+x],set=(x,y)=>{x>=0&&y>=0&&x<41&&y<52&&(on2[y*41+x]=1)};for(let j=0;j<=h;j++){let r2=1.5+(j<3?.6:0)+.5*Math.sin((j+f*1.6)*.8),wide3=Math.
+max(2,Math.round(r2*2));for(let i=0;i<wide3;i++)set(Math.round(20-r2)+i,42-j)}let P=[[-7,3.5],[-5,-1.4],[0,-3.4],[5,-1.4],[7,3.5],[3,1.6],[0,2.8],[-3,1.6]].map(([x,y],i)=>[20+x*q,top+
+y*q+(i===2?Math.sin(f/2)*.7:0)]),line3=P.flatMap((_,i)=>{let[a2,b,c,d]=[7,0,1,2].map(n=>P[(i+n)%8]);return Array.from({length:10},(_2,n)=>[0,1].map(z=>.5*(2*b[z]+(c[z]-a2[z])*(n/10)+
+(2*a2[z]-5*b[z]+4*c[z]-d[z])*(n/10)**2+(3*b[z]-a2[z]-3*c[z]+d[z])*(n/10)**3)))});for(let y=0;y<52;y++)for(let x=0;x<41;x++){let inside3=!1;line3.forEach(([x1,y1],i)=>{let[x2,y2]=line3[(i+
+1)%line3.length];y1>y!=y2>y&&x<(x2-x1)*(y-y1)/(y2-y1)+x1&&(inside3=!inside3)}),inside3&&set(x,y)}let px=new Array(2132).fill(null),dot=(x,y,c)=>{x>=0&&y>=0&&x<41&&y<52&&(px[Math.round(
+y)*41+Math.round(x)]=c)};for(let y=0;y<52;y++)for(let x=0;x<41;x++)get2(x,y)?dot(x,y,!get2(x,y+1)||!get2(x+1,y)||!get2(x+1,y+1)?WATER.dark:!get2(x,y-1)||!get2(x-1,y-1)?WATER.light:
+WATER.mid):(get2(x-1,y)||get2(x+1,y)||get2(x,y-1)||get2(x,y+1))&&dot(x,y,WATER.edge);for(let j=1;j<h-1;j++)(j+f*2)%7<3&&dot(20,42-j,WATER.light);if(h>6)for(let i=0;i<6;i++){let t=(f+
+i*4)%24/24,x=Math.round(20+(i%2?1:-1)*(6+5*t+i*.5)),y=Math.round(top+2+(h+8)*t*t),c=i%3?WATER.mid:WATER.light;if(y<52)for(let[a2,b]of[[0,-1],[0,0],[-1,0]])dot(x+a2,y+b,c)}return px},
+col2=s.prop({w:41,h:52,px:draw3(0)},p.x,p.y,"",{of:p,behind:!0});s.every(1e3/16,()=>f++),s.tick(()=>{let k=high2();return col2.el.style.visibility=k<.05?"hidden":"",k>=.05&&paint(col2.
+el,41,52,draw3(k)),col2.at(it.middle(),foot()+9*s.u),!0})},PLAYS2={fountain:{lead:p=>!!p.pack.pranks?.fountain,several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.u,big=l.find(g=>tough(
+g.pet)),riders=[...mix3(l.filter(g=>g!==big)).slice(0,big?2:3),...big?[big]:[]],[a2,b]=p.range(),room2=Math.min(110*u,(b-a2)/2);await s.walk(clamp(p.x,a2+room2,b-room2),"run"),await s.
+gather(l);let water2=jet(s,p),{top,foot}=water2;for(let g of riders){if(!g.here)continue;let q=g.pet,cheer=state=>{for(let o of l)o!==g&&o.do(x=>(face3(x,p.x),x.loop(x.pick(state))))};
+cheer("quiet"),water2.blow();let up=!1,off2=!1,ride=g.do(async x=>{await hop(x,water2.middle(),()=>top()+4*u,46*u),up=!0,tough(x)&&splash(s,p.x,foot(),10),x.loop(x.pick("scared"),{
+shadow:!1}),await x.every(()=>(x.x=water2.middle()+Math.sin(now()/260)*3*u*water2.level,x.y=top()+4*u,off2)),await x.fall(one([-1,1])*rnd3(170,260),-240),tough(x)||await x.walk(x.room()),
+face3(x,p.x),await x.act(tough(x)?"failed":"tap",{rate:1.3}),tough(x)&&await x.walk(x.room()),x.loop(x.pick("quiet"))},2e4);await until2(p,()=>up||!g.here,2500),g.here&&(tough(q)?(await s.
+carry(900,t=>water2.level=.14*Math.abs(Math.sin(t*9))),p.loop(p.pick("scared")),s.every(110,()=>water2.level&&steam(s,p.x+rnd3(-1,1)*q.half,top())),await s.carry(1500,t=>water2.level=
+.1+.05*Math.sin(t*40)),s.burst(p.x,foot(),["#ffffff","#c8ecff","#6cc4ec"],26,90*u,3*u),off2=!0,water2.level=0,p.loop(p.pick("tickle"))):(await s.carry(900,t=>water2.level=ease(t)),
+q.loop(q.pick("party"),{shadow:!1}),cheer("party"),await s.wait(1900),off2=!0,await s.carry(420,t=>water2.level=1-ease(t))),await s._(ride))}water2.away(),s.each(l,x=>x.act("tickle",
+{rate:1.2})),await s._(p.act("done"));for(let x of everyone(s,l))s.world.count(x,"fountain")}},bath:{lead:p=>!!p.pack.pranks?.bath,several:!0,mood:2,play:async(s,l)=>{let p=s.pet,u=s.
+u,tell=teller(s,l),{x0,x1,y}=s.ground,gap=.72,in_=[p],wide3=p.half*2,queue=l.map(g=>g.pet).sort((a2,b)=>(a2.pack.hot?1:0)-(b.pack.hot?1:0)||size(b)-size(a2));for(let q of queue)(wide3+
+q.half*2*gap<x1-x0-30*u||q.pack.hot)&&(in_.push(q),wide3+=q.half*2*gap);wide3=Math.min(wide3,x1-x0-16*u);let mid=clamp(p.x,x0+wide3/2+8*u,x1-wide3/2-8*u),seats=new Map,at3=mid-wide3/
+2,row3=[...in_].sort((a2,b)=>a2.x-b.x),k=wide3/row3.reduce((n,q)=>n+q.half*2,0);for(let q of row3)seats.set(q,at3+q.half*k),at3+=q.half*2*k;let edge3=q=>q.x<mid?mid-wide3/2-q.half*
+1.1:mid+wide3/2+q.half*1.1;await s.all(row3.map(q=>tell(q,x=>come(x,s,clamp(edge3(x),...x.range())).then(()=>face3(x,mid)))));let box=stand(s,tub2(Math.round(wide3/u)+16),mid,STANDS);
+await put(s,[box]);let hot2=0,brim=y-TUB*u;s.every(260,()=>steam(s,mid+rnd3(-.45,.45)*wide3,brim)),s.every(70,()=>{hot2&&s.bit(mid+rnd3(-.47,.47)*wide3,brim+u,{color:one(["#ffb35c",
+"#ff7a33","#ffffff"]),size:rnd3(2,4)*u,ms:420,to:[[rnd3(-3,3)*u,-rnd3(6,16)*u,0]]})});let enter=async x=>{let to=seats.get(x);await vault(s,x,to,box,!0,44*u),splash(s,x.x,brim,12,26),
+face3(x,mid),x.loop(x.pick(has3(x,"bathing")?"bathing":"quiet"))},warm=in_.filter(q=>q.pack.hot);for(let q of in_.filter(x=>!x.pack.hot))await tell(q,enter),await s.wait(350);await s.
+wait(warm.length?1200:3e3);for(let q of warm){await tell(q,enter),await s.wait(900),hot2=1,box.el.animate([0,1,-1,1,0].map(n=>({marginLeft:n*u+"px"})),{duration:160,iterations:16});
+for(let x of in_)x!==q&&!has3(x,"unmoved")&&(x===p?p.loop(p.pick("scared")):tell(x,z=>z.loop(z.pick("scared"))));await s.wait(1300);let jump=x=>async z=>{splash(s,z.x,brim,10,34);let d=z.
+x<mid?-1:1,to=z.room(clamp(mid+d*(wide3/2+rnd3(.9,1.6)*z.half),...z.range()));await vault(s,z,to,box,!1,90*u),await z.act("scared",{rate:1.3}),face3(z,mid),z.loop(z.idle())};await s.
+all(in_.filter(x=>x!==q&&!has3(x,"unmoved")).map(x=>tell(x,jump(x)))),await tell(q,x=>x.act("done")),hot2=0}await s.wait(warm.length?700:1500),await put(s,[box],!1);for(let x of in_)
+x.under=!1,s.world.count(x,"bath");await s.all(in_.map(x=>tell(x,z=>z.act("tap"),6e3)))}},ride:{lead:p=>!!p.pack.pranks?.ride,with:p=>!tough(p),mood:3,play:async(s,q)=>{let p=s.pet,
+[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.range(),far=p.x-a2>b-p.x?a2:b,near3=far===a2?b:a2;await s.walk(Math.abs(far-p.x)<200*s.u?near3:p.x,"run"),await s._(g.do(x=>come(x,s,clamp(
+p.x-Math.sign(far-p.x)*(p.half+x.half),...x.range())))),p.dir=Math.sign(far-p.x)||1,p.loop(p.idle());let up=!1,off2=!1,sudden=Math.random()<.5,ride=g.do(async x=>{await hop(x,p.x,p.
+y-back(p),34*s.u),x.dir=p.dir,x.loop(x.pick("party")),up=!0,await x.every(()=>(x.x=p.x,x.y=p.y-back(p)+Math.abs(Math.sin(now()/150))*1.5*s.u,off2)),await x.fall(p.dir*(sudden?-420:
+-190),sudden?-420:-200),face3(x,p.x),await x.act(sudden?"failed":"meet",{rate:1.2}),await x.walk(x.room())},3e4);if(await until2(p,()=>up||!g.here,2500),!g.here)return;await s.wait(
+500);let m={...p.pack.moves.walk,rate:1.8};await s._(p.stride(p.x+(far-p.x)*.55,m)),sudden?(off2=!0,await s._(p.stride(far,p.pack.moves.run||m)),await s._(p.act("thinking"))):(await s.
+_(p.stride(far,m)),off2=!0),await s._(ride),face3(p,q.x),await s._(p.act("tap")),s.world.count(p,"rides"),s.world.count(q,"rides")}},hat:{lead:p=>!!p.pack.pranks?.hat,with:p=>!!hatsOf(
+p).length,mood:-2,play:async(s,q)=>{let p=s.pet,u=s.u,[g]=s.invite(!0,q);if(!g)return;let on2=q.wears;(!single(q)||!headOf(q))&&(on2=one(hatsOf(q)));let bare=without(q,on2),hat=hatPic(
+q,on2,bare);if(!hat)return;let[a2,b]=p.range(),side=q.x-a2>b-q.x?1:-1,gone=!1,fled=!1,there=!1,again=!1,owner=g.do(async x=>{x.key!==p.key&&await x.jump(p.ground,x.x),x.dir=-side,on2!==
+x.wears&&x.costume(on2),await x.act("done"),x.loop(x.idle()),await until2(x,()=>gone,15e3),x.costume(bare),await x.act("scared",{rate:1.4}),x.loop(x.pick("thinking")),await until2(
+x,()=>fled,5e3),face3(x,p.x);let m={...runs(x),rate:(runs(x).rate||1)*1.1};x.loop(m.id,{rate:m.rate}),await x.each(n=>{let d=p.x-x.x,gap=(x.half+p.half)*.95;if(x.dir=Math.sign(d)||
+1,Math.abs(d)<=gap+1)return there;x.x=clamp(x.x+x.dir*Math.min(Math.abs(d)-gap,m.speed*x.cell*Math.min(n,4)),...x.range())}),x.loop(x.idle()),await until2(x,()=>again,9e3),x.costume(
+on2===x.wears?void 0:on2),await x.act("tap")},4e4),spot2=clamp(q.x+side*(q.half+p.half)*.95,a2,b);await s.walk(clamp(spot2+side*60*u,a2,b)),await s.wait(700),await s._(p.stride(spot2,
+p.pack.moves.sneak||p.pack.moves.walk)),face3(p,q.x);let grab=p.pick(has3(p,"snatch")?"snatch":"take"),got=s.play(grab,{item:null});if(await s.wait(p.pack.total(grab)/p.pack.fps(grab)*
+1e3*(p.pack.grabs??.45)),!g.here)return;q.costume(bare),gone=!0;let it=held(s,hat,p,.6);it.flip=facing(q)<0,await s._(got);let end=side>0?a2:b;await s.jump(s.ground,clamp(q.x-side*
+(q.half+p.half)*1.3,a2,b),{high:q.high+12*u}),fled=!0,await s._(p.stride(end,p.pack.moves.run||p.pack.moves.walk)),there=!0,p.dir=side;let seat=crown2(p);if(it.dx=z=>facing(z)*seat.
+x*z.cell,it.dy=z=>seat.y*z.cell+it.h,p.loop(p.pick("quiet")),s.burst(p.x,p.y-p.high,["#ffd45e","#ffffff"],10,30*u,2*u),await until2(p,()=>Math.abs(q.x-p.x)<(q.half+p.half)*1.1||!g.
+here,9e3),!g.here)return;await s.wait(900),p.loop(p.pick("scared"));let own3=[q.x+facing(q)*hat.dx*q.cell,q.y-hat.dy*q.cell];it.flip=!1,it.el.style.clipPath="",await toss(s,it,[p.x+
+facing(p)*seat.x*p.cell,p.y-seat.y*p.cell],own3,520,30),again=!0,it.el.remove(),await s._(p.act(has3(p,"snubbed")?"snubbed":"failed")),await s._(owner),s.world.count(p,"hats")}},tongue:{
+lead:p=>!!p.pack.pranks?.tongue&&!!p.pack.tongue,mood:-1,play:async(s,q)=>{let p=s.pet,u=s.u,T2=p.pack.tongue,[g]=s.invite(!0,q);if(!g)return;let[a2,b]=p.range(),side=q.x-a2>b-q.x?
+-1:1,food=one(q.pack.foods.filter(f=>onShow("foods",f,q.own))),picture5=q.pack.thing(food.id),own3=!!q.pack.hands?.items[food.id]&&!!q.pack.states.take;q.key!==p.key&&await s._(g.do(
+x=>x.jump(p.ground,x.x)));let x0=own3?q.x+side*q.apart(food.id):clamp(q.x+side*(q.half+(picture5.w/2+4)*u),a2,b),y0=s.ground.y,free2=p.room(clamp(x0+side*rnd3(120,190)*u,a2,b)),from=(free2-
+x0)*side>80*u?free2:clamp(x0+side*150*u,a2,b);g.do(x=>{x.dir=side,x.loop(x.idle())}),await s.walk(from,"run"),p.dir=-side;let it=s.prop(picture5,x0,y0,"pxm-front");await it.up(380);
+let enjoys=g.do(async x=>{if(!own3){await x.act("tap",{rate:1.3}),x.loop(x.pick("quiet"));return}it.el.style.visibility="hidden",await x.act("take",{item:food.id,dir:side}),x.item=
+food.id,x.loop(x.pack.moves.carry.id,{item:food.id,rate:.5}),s.says(x,"Yum!",1300);let y=x.y;for(let i=0;i<2;i++)await x.over(300,t=>x.y=y-9*u*hill(t));x.y=y,await x.wait(700)});p.
+loop(p.pick("quiet")),await s._(enjoys),p.loop(T2.open),await s.wait(420);let mouth2=()=>[p.x+p.dir*T2.at[0]*p.cell,p.y-T2.at[1]*p.cell],goal=own3?holds(q):[x0,y0-picture5.h/2*u],out=0,
+full2=!1;s.line(T2.colour,3*u,()=>{if(out<0)return null;let[mx,my]=mouth2();return[mx,my,lerp(mx,goal[0],out),lerp(my,goal[1],out)]},p),await s.carry(170,t=>out=t),full2=!0,it.el.style.
+visibility="",q.item=null,own3&&g.do(x=>x.loop(x.pick("scared"))),await s.carry(300,t=>{out=1-t;let[mx,my]=mouth2();it.at(lerp(mx,goal[0],out),lerp(my,goal[1],out)+picture5.h/2*u)}),
+out=-1,it.away(0);let wonders=g.do(async x=>{own3||await x.act("scared",{rate:1.4}),s.says(x,"…?",1300);for(let d of[-side,side,-side])x.dir=d,x.loop(x.pick("thinking")),await x.
+wait(700);x.dir=side,x.loop(x.idle()),await x.wait(900)},12e3);await s._(p.act("tap",{rate:1.2})),full2&&has3(p,"hide")?await s._(p.act("hide")):await s._(p.act("tickle")),await s.
+_(wonders),await s._(g.do(x=>x.act("failed",{rate:1.2}))),s.world.count(p,"tongue")}},revenge:{lead:p=>!p.world||p!==p.world.together.culprit(),with:p=>!p.world||p===p.world.together.
+culprit(),several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,T2=s.world.together,bad3=l.find(g=>g.pet===T2.culprit());if(!bad3)return;let q=bad3.pet,rest=l.filter(g=>g!==bad3),[
+a2,b]=p.range(),side=p.x<q.x?-1:1,x0=clamp(q.x,a2+70*u,Math.max(a2+70*u,b-70*u)),hand=dir=>Math.sign(holds({pack:p.pack,dir,x:0,y:0,cell:1})[0]),near3=p.pack.turn==="dir"&&hand(1)===
+hand(-1)?-hand(1):p.nearer<0?-1:1,sits=row([q,...rest.map(g=>g.pet)],x0,-near3,near3<0?b-x0:x0-a2),wet=!1,lies2=!1,done2=!1,victim=bad3.do(async x=>{if(await come(x,s,x0,"walk"),lies2=
+!0,x.dir=-side,x.loop(x.pick("asleep")),await until2(x,()=>wet,4e4),await x.fall(0,-620),x.pack.loves?.includes("rain")&&!x.pack.pranks?.chase){await x.act("done"),await x.act("par\
+ty",{rate:1.1}),face3(x,p.x),await x.act("thanks"),done2=!0;return}if(tough(x)){s.sound("fire",{x:x.x});for(let i=0;i<26;i++)s.wait(i*60).then(()=>steam(s,x.x+rnd3(-1,1)*x.half,x.y-
+rnd3(.3,1)*x.high));done2=!0,x.loop(x.pick("scared")),await x.wait(1600),face3(x,p.x),await x.act("failed");return}for(let i=0,d2=-side;i<2;i++,d2=-d2){let[c,e2]=x.range();await x.
+stride(d2>0?Math.min(e2,x.x+190*u):Math.max(c,x.x-190*u),runs(x))}await x.walk(x.room()),face3(x,p.x),await x.act("snubbed"in x.pack.states?"snubbed":"failed"),done2=!0},6e4);rest.
+forEach(g=>g.do(async x=>{await come(x,s,clamp(sits.get(x),...x.range()),"run"),face3(x,x0),x.loop(x.idle())})),await s.walk(near3<0?a2:b,"run"),await s.duck(),await s.wait(600);let own3=pail(
+p),it=own3?null:held(s,PAIL,p,.5),tip2=(a3,full2)=>p.loop(p.pack.moves.carry.id,{item:p.item=pail(p,a3,full2),rate:.01});p.item=own3||null,await s._(until2(p,()=>lies2||!bad3.here,
+8e3)),await s.rise();let at3=clamp(x0+(p.x<x0?-1:1)*(own3?wide(q)+Math.abs(holds(p)[0]-p.x)+10*u:q.half+p.half+8*u),a2,b),d=Math.sign(x0-at3)||1,close=clamp(at3-d*40*u,a2,b);if(await(own3?
+s._(p.stride(close,p.pack.moves.carry)):s.walk(close)),await s._(p.stride(at3,own3?{...p.pack.moves.carry,rate:.5}:p.pack.moves.sneak||{...p.pack.moves.walk,rate:.6})),p.dir=d,own3?
+tip2(0,!0):p.loop(p.idle()),await s.wait(900),own3){s.sound("creak",{x:p.x,loud:.5});for(let a3 of[-.3,-.6,-.8])tip2(a3,!0),await s.wait(110);await s.wait(260),s.sound("whoosh",{x:p.
+x});for(let a3 of[-.2,.5])tip2(a3,!0),await s.wait(50);tip2(1.2,!0)}else it.dy=z=>z.high*.9+it.h*.4,await s.carry(260,t=>{it.tilt=d*1.9*ease(t)});let[hx,hy]=own3?holds(p):[p.x+d*p.
+reach*.9,p.y-p.high],[bx,by]=own3?[hx+d*7*p.cell,hy+6*p.cell]:[hx,hy],over4=own3?Math.min(-10*u,s.ground.y-q.high-14*u-by):0;for(let i=0;i<60;i++)s.bit(bx+rnd3(-3,3)*u,by,{color:one(
+["#6cc4ec","#c8ecff","#4a8fe0"]),size:rnd3(2,4)*u,delay:i*5,ms:460,to:[...own3?[[(q.x-bx)*rnd3(.45,.6),over4+rnd3(-4,9)*u,1]]:[],[q.x-bx+rnd3(-16,16)*u,s.ground.y-by-rnd3(0,24)*u,.8]]});
+own3&&s.wait(130).then(()=>tip2(1.9,!1)),await s.wait(330),wet=!0,s.sound("splash",{x:q.x,loud:1}),splash(s,q.x,s.ground.y-q.high*.5,44,60),s.every(140,()=>{!done2&&!q.gone&&s.bit(
+q.x+rnd3(-1,1)*q.half,q.y-rnd3(.2,.9)*q.high,{color:"#8fd4f5",size:2*u,ms:480,to:[[0,26*u,0]]})});for(let g of rest)g.do(x=>x.act("tickle").then(()=>x.loop(x.pick("party"))));await s.
+wait(500);let left=null;if(own3){for(let a3 of[1.2,.5,0])tip2(a3,!1),await s.wait(70);let empty2=p.item;p.item=null,await s.play(p.pick("give"),{item:empty2,dir:d,had:!0,steady:!0}),
+left=s.prop(PAIL,p.x+d*p.lays,s.ground.y)}else await s.carry(240,t=>it.tilt=d*1.9*(1-ease(t))),it.dy=null;p.loop(p.pick("party")),await s.wait(own3?1500:2600),own3?await left.down(
+260):it.away(),s.burst(p.x+d*(own3?p.lays:p.reach*.75),own3?s.ground.y-6*u:p.y-p.high*.4,["#ffffff","#cfc8d4"],8,24*u,3*u),await s._(victim),T2.even(q);for(let x of[p,...rest.map(g=>g.
+pet)])s.world.count(x,"revenge")}},hide:{lead:anybody,several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,{x0,x1}=s.ground,[a2,b]=p.range(),left=p.x-a2<b-p.x,d=left?1:-1,need=Math.
+max(...l.map(g=>g.pet.half*2))+26*u,n=Math.min(l.length,Math.max(1,Math.floor((x1-x0-p.half*4)/need))),hiders=mix3(l).slice(0,n),step3=(x1-x0-p.half*3)/n,winter=s.world.settings.season&&
+[11,0,1].includes(new Date().getMonth()),spots3=hiders.map((g,i)=>(left?x0+p.half*3:x1-p.half*3)+d*step3*(i+.5));await s.walk(left?a2:b,"run"),p.dir=-d,p.loop(p.pick("quiet"));let kinds=mix3(
+[BUSH,CRATE,winter?SNOWY:BUSH,BUSH,CRATE]),bare=g=>has3(g.pet,"hide"),props=hiders.map((g,i)=>bare(g)?null:stand(s,kinds[i%kinds.length],spots3[i],STANDS));await put(s,props.filter(
+Boolean));let found=new Set,hidden=new Set;hiders.forEach((g,i)=>g.do(async x=>{await x.wait(i*200),await come(x,s,spots3[i],"run"),x.dir=-d;let bush=props[i];if(bare(g)){for(hidden.
+add(g),await until2(x,()=>p.dir===d,6e4);!found.has(g);)await Promise.race([x.act("hide",{rate:.6}),until2(x,()=>found.has(g),2e4)]);return}await vault(s,x,spots3[i],bush,!0),x.dir=
+-d,x.loop(x.pick("quiet")),await x.over(260,t=>x.sink=.85*t),hidden.add(g),await until2(x,()=>found.has(g),6e4),await x.over(160,t=>x.sink=.85*(1-t)),x.sink=0,await vault(s,x,spots3[i],
+bush,!1),await x.act("tickle",{rate:1.2}),x.loop(x.idle())},7e4)),s.each(l.filter(g=>!hiders.includes(g)),x=>(face3(x,p.x),x.loop(x.pick("quiet"))));for(let i=1;i<=10||i<=30&&hiders.
+some(g=>g.here&&!hidden.has(g));i++)p.say(String(i),null,690),s.world.sounds.effect("tick",{x:p.x,pitch:.8+Math.min(i,10)*.06}),await s.wait(700);p.dir=d,l.length<3&&await s._(p.act(
+"meet",{rate:1.3}));let best=null;for(let[i,g]of hiders.entries()){if(!g.here)continue;let beside5=clamp(spots3[i]-d*(g.pet.half+p.half*.7),a2,b);if(await s.walk(beside5,n>2&&!i?"r\
+un":"walk"),p.dir=d,p.loop(p.pick("thinking")),s.sound("giggle",{by:g.pet,loud:.5}),await s.wait(n>2?700:1100),bare(g)){best?.here||(best=g),await s.jump(s.ground,clamp(spots3[i]+d*
+(g.pet.half+p.half),a2,b),{high:g.pet.high+14*u});continue}found.add(g),s.sound("tada"),props[i].el.animate([0,2,-2,2,0].map(k=>({marginLeft:k*u+"px"})),{duration:200}),await s._(p.
+act(has3(p,"shout")?"shout":"meet",{rate:1.5})),s.world.count(p,"found")}if(await put(s,props.filter(Boolean),!1),!best?.here)for(let g of hiders)found.add(g);if(best?.here){for(let k of[
 -d,d,-d])p.dir=k,p.loop(p.pick("thinking")),await s.wait(700);for(let g of hiders)found.add(g);await s.wait(900),s.burst(best.pet.x,best.pet.y-best.pet.high,NOTES2,20,70*u,2*u),s.sound(
 "tada",{x:best.pet.x}),s.each(l,(x,g)=>x.act(g===best?"party":"tickle")),s.world.count(best.pet,"hidden"),await s._(p.act("failed",{rate:1.2}))}else s.each(l,x=>x.act("party")),await s.
 _(p.act("done"))}},goal:{lead:anybody,several:!0,mood:1,play:async(s,l)=>{let p=s.pet,u=s.u,tell=teller(s,l),all2=everyone(s,l),{x0,x1,y}=s.ground,mid=(x0+x1)/2,right=p.x<mid,d=right?
@@ -3959,7 +3965,7 @@ y<y0-2?C.a:C.b,C.k);let drop2=Math.min(rim,8);for(let s of[-1,1])shape((x,y)=>{l
 (.9+open3)<=5.5},(x,y)=>y>y0-rim+drop2*.6?C.c:s<0?C.a:C.b,C.k);rim>4&&shape((x,y)=>{let v=y-(y0-rim+deep-1);return v>=0&&v<=rim*.62&&Math.abs(x-X2)<=(rim*.62-v)*1.1+.4},(x,y)=>dots(
 x-X2,y-y0)?C.w:x<X2?C.a:C.b,C.d)}),STRING=make(19,4,r2=>{for(let[x,y,n]of[[0,2,8],[6,1,5],[9,0,4],[11,1,3],[8,2,10]])r2(x,y,n,2,ROPE[2]),r2(x,y,n,1,ROPE[1])}),PULL=make(6,4,r2=>{r2(
 0,0,6,4,ROPE[2]),r2(1,1,4,2,ROPE[1]),r2(1,1,3,1,ROPE[0])});var STEP4=8,CRAWL=500,WAY=100,FAR3=150,FALL=2600,STAYS2=1500,HANGS=500,FIRST3=5e3,THROW2=62,ON_BACK=23,SEEN=8e3,ITEM="snail post",TIERS3=Object.keys(RARITY),SHOW=[{rays:0,sparks:6,
-ms:620},{rays:0,sparks:10,ms:700},{rays:24,sparks:14,ms:850},{rays:32,sparks:20,ms:1150},{rays:38,sparks:34,ms:1600}],LIGHT2=["#ffffff","#8fe8a8","#86c5ff","#d3a4ff","#ffd34d"],back2=t=>1+
+ms:620},{rays:0,sparks:10,ms:700},{rays:24,sparks:14,ms:850},{rays:32,sparks:20,ms:1150},{rays:38,sparks:34,ms:1600}],LIGHT=["#ffffff","#8fe8a8","#86c5ff","#d3a4ff","#ffd34d"],back2=t=>1+
 2.7*(t-1)**3+1.7*(t-1)**2,beams=(reach3,turn2,colour3)=>{let n=2*reach3+1,px=Array(n*n).fill(null),arc=Math.PI/6;for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-reach3,dy=y-reach3,
 d=Math.hypot(dx,dy)/reach3,a2=((Math.atan2(dy,dx)+turn2)%arc+arc)%arc;d>1||a2>arc*.5||(d>.72?(x+y)%2||d>.88&&x%2:d>.5&&(x+2*y)%5===0)||(px[y*n+x]=d<.36?"#fff6dc":colour3)}return{w:n,
 h:n,px}},TURNS=[9,7,3,1,3,7].map(w=>({w,h:COIN.h,px:Array.from({length:w*COIN.h},(_,i)=>COIN.px[Math.floor(i/w)*COIN.w+Math.floor((i%w+.5)/w*COIN.w)])})),Lying=class{constructor(world,{
@@ -4044,7 +4050,7 @@ q=>q.pack===pack)||w.pets[0]));if(this.opener=p,this.opens={loot,pet:loot.pet,ru
 let s=p.scene=new Scene(p);await s._(this.unpack(s,loot));let rank=loot.find?TIERS3.indexOf(rarityOf(loot.find.thing)):-1;s.close(),p.scene===s&&(p.scene=null),this.opens=null,this.
 run(()=>this.home()),await p.act(rank>0?"party":"happy")},"secret"),p.asked=asked,this.opens.run=p.run}async meet(p){let b=this.bundle,{way}=this,x=b.x+way*STRING_END*this.world.unit;
 return p.approach({surface:b.surface,x,live:!0},this.far(p),way)}async unpack(s,loot){let w=this.world,p=s.pet,b=this.bundle,q=this.snail,{u}=s,{find:find2}=loot,rank=find2?TIERS3.
-indexOf(rarityOf(find2.thing)):-1,glow=rank>1?LIGHT2[rank]:"",way=Math.sign(p.x-b.x),base=s.ground.y+u,take2=p.pack.states.take[0],tie=o=>b.look={flat:0,sway:0,ears:0,string:0,...o},
+indexOf(rarityOf(find2.thing)):-1,glow=rank>1?LIGHT[rank]:"",way=Math.sign(p.x-b.x),base=s.ground.y+u,take2=p.pack.states.take[0],tie=o=>b.look={flat:0,sway:0,ears:0,string:0,...o},
 eyes=o=>q&&(q.look={...q.look,load:"",...o});eyes({eyes:"open",look:1}),p.hush(),p.dir=-way;let held2=!0,grip=()=>{let{id:id3,f}=p.player,n=p.pack.total(id3),at4=wayOf(p.pack,id3,id3===
 take2?clamp(f,0,n-1):f%n,ITEM,p.dir);return at4&&[p.x+(p.mirrored?-1:1)*at4[0]*p.cell,p.y-(at4[1]+1)*p.cell]};s.line("#f2b84a",u,()=>{if(!held2)return null;let g=grip(),up2=g&&base-
 g[1]>5*u;return up2&&b.look.string&&tie({...b.look,string:0}),up2?[b.x+(b.look.sway+way*4)*u,base-(13-b.look.flat)*u,...g]:[0,-90,1,-90]},null,"#8a4a1c"),await s.play(take2,{item:ITEM,
@@ -4073,7 +4079,7 @@ pick(t,s.pet.asked),520+i*130)}audience(p,x){let l=this.world.pets.filter(q=>q!=
 dir,q.loop(q.pick("quiet")),await q.wait(9e3)},"moment");return l}shine(s,x,y,colour3,rank){let on2=!0,n=0;return(async()=>{for(;on2;)this.spark(s,x,y,one([colour3,"#fff6dc","#ffff\
 ff"]),14),await s.wait(Math.max(45,150-12*++n-10*rank))})(),()=>on2=!1}spark(s,x,y,color,far){let{u}=s,a2=Math.random()*Math.PI,v=far*(.6+Math.random()*.8)*u;s.bit(x,y,{color,size:one(
 [u,2*u]),to:[[Math.cos(a2)*v,-Math.sin(a2)*v-4*u],[Math.cos(a2)*v*1.3,-Math.sin(a2)*v-2*u,0]],ms:420+Math.random()*380,easing:"ease-out"})}async reveal(s,find2,rank,{base,wide:wide3,
-lip,watch:watch2,eyes}){let w=this.world,p=s.pet,{u}=s,{x}=this.bundle,colour3=LIGHT2[rank],pic2=findOf(find2.pack,find2.kind,find2.thing),h=pic2.h*u,show2=SHOW[rank],up=Math.round(
+lip,watch:watch2,eyes}){let w=this.world,p=s.pet,{u}=s,{x}=this.bundle,colour3=LIGHT[rank],pic2=findOf(find2.pack,find2.kind,find2.thing),h=pic2.h*u,show2=SHOW[rank],up=Math.round(
 Math.max(12,pic2.h*.55)),c=s.prop(pic2,x,lip(.55));this.inside.el.after(c.el),c.el.style.zIndex=3,c.at(x,lip(.55),h),await s.wait(rank>2?200:90),show2.rays&&this.rays(s,x,up,show2.
 rays,colour3,show2.ms+500),w.sounds.effect(`find${rank+1}`,{x,loud:.65+rank*.05,asked:p.asked});let flat=!1;await s.carry(rank>2?520:400,k=>{let e2=back2(k),open3=lerp(.55,1,clamp(
 k*1.4-.2,0,1));wide3(open3),c.at(x,lip(open3)-(5+rank)*u*hill(k),h*Math.max(0,1-Math.min(1,e2*1.05))),k>.55&&!flat&&(flat=!0,w.sounds.effect("unfold",{x,loud:.45}),c.el.style.zIndex=
@@ -4093,7 +4099,7 @@ ease(k))-30*u*hill(k)),flip&&k>.5&&(c.el.style.transform+=" scaleX(-1)")});let[a
 PI*.8*ease(k))),w.sounds.effect("splash",{x:a2,loud:.6});for(let i=0;i<22;i++){let d=(Math.random()-.5)*q.half*1.6;s.bit(a2+d*.4,b,{color:ink2,size:one([2,3])*u,delay:i*14,to:[[d,q.
 pack.body.h*q.cell*.6],[d*1.1,b===void 0?0:q.y-b,1],[d*1.1,q.y-b,0]],ms:480,easing:"ease-in"})}await s.wait(230),on2(),s.carry(260,k=>c.at(a2,b,0,Math.PI*.8*(1-ease(k)))).then(()=>(c.
 el.style.zIndex=0,s.carry(300,k=>c.at(a2,lerp(b,q.y-q.pack.body.h*q.cell*.3,k*k))).then(()=>c.away(0))));return}w.sounds.effect("dressed",{x:a2,loud:.6}),pic2.how==="costume"&&s.burst(
-a2,q.y-q.pack.body.h*q.cell*.5,["#ffffff","#e9edf5",LIGHT2[TIERS3.indexOf(rarityOf(find2.thing))]],26,34*u,3*u),on2(),c.away(0),q.wobble(.1)}hurry(){let{loot,pet,run,given:given2}=this.
+a2,q.y-q.pack.body.h*q.cell*.5,["#ffffff","#e9edf5",LIGHT[TIERS3.indexOf(rarityOf(find2.thing))]],26,34*u,3*u),on2(),c.away(0),q.wobble(.1)}hurry(){let{loot,pet,run,given:given2}=this.
 opens,w=this.world,{find:find2}=loot;if(this.opens=null,find2&&!given2){let q=w.pets.find(p=>p.pack===find2.pack),look2=q&&!q.gone&&this.box.look(find2);look2&&this.tries(q,find2,look2)}
 pet?.run===run&&run&&!pet.dead&&pet.go(()=>pet.act(find2?"party":"happy"),"moment");let l=[find2&&find2.thing.name,loot.coins&&w.t("coins",{n:loot.coins}),...loot.snacks.map(f=>f.name)].
 filter(Boolean);if(pet&&!pet.dead&&w.news(pet,w.t("snailBrought",{what:l.map(x=>w.line(x)).join(", ")}),"looks"),!!this.bundle){if(this.bundle.look={open:1},w.sounds.effect("unfold",
@@ -15882,7 +15888,7 @@ play("ears"),s.set("leap"),s.say("Oh. Not again.",1500),await s.soar("glide",{up
 x=x0+9*u*Math.sin(t*9),p.y=y0+5*u*Math.sin(t*12)*smooth2(Math.min(1,t*3))}),s.sound("sneeze"),s.set("fall"),await s.descend(null,{fast:190}),s.sound("thump"),s.burst(p.x,p.y,["#f3c\
 f86","#ffe9b8","#d9a85a"],12,34,2*u),await s.play("land"),s.say("I fold them up now.",2600),await s.play("gaveup")},own3=PIXEL_MASCOTS.noodle,{kit:kit2,COLOURS:FURS,FLOOR:GROUND2,OX:LEFT2,
 OY:TOP3,FPS:RATE2,A:ANIM}=own3,WARM2=["beanie","scarf","earmuffs","santa","duvet","reindeer"],LOOKS3=own3.SLOTS,KIDS=["sand","snow","red","ash","coal"];Object.assign(own3,{about:"A\
- fennec who is about to lie down",basedOn:{what:"the fennec that people who use ComfyUI are fond of",owner:"Comfy Org"},feet:{x:38+LEFT2,y:GROUND2+1+TOP3},body:{seat:5,w:46,h:40,over:8,
+ fennec who is about to lie down",basedOn:{what:"ComfyUI, and on the fennec its users are fond of",owner:"Comfy Org"},feet:{x:38+LEFT2,y:GROUND2+1+TOP3},body:{seat:5,w:46,h:40,over:8,
 reach:30,back:18},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].
 at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:4,patience:14},peeks:.2,states:{idle:["idle","idle","doze","ears","tailrest","queue"],quiet:["quiet","roof"],bedtime:["off"],peek:[
 "peek"],over:["over"],moment:["jump","drink","shake","yawn","unfinished","wire","gaveup","chase","scratch","fly","plump","listen","sneeze","dig","develop","stack","sunbath","shadow\
@@ -18342,57 +18348,57 @@ st":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort
 ins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, m\
 eine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","Careful. I live there.":"Vorsicht. Ich wohne da.","Put it down gentl\
 y.":"Schön sanft absetzen.","Moving day. Fine.":"Umzug. Na gut.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","A fennec who is about to lie dow\
-n":"Ein Fennek, der sich gleich hinlegen wird","the fennec that people who use ComfyUI are fond of":"der Fennek, den Leute mit ComfyUI gern haben","Comfy Org":"Comfy Org","I fell a\
-sleep in the bath again.":"Ich bin wieder in der Badewanne eingeschlafen.",Date:"Dattel",Noodles:"Nudeln",Pancakes:"Pfannkuchen",Cricket:"Grille",Melon:"Melone",Popcorn:"Popcorn","\
-Prickly pear":"Kaktusfeige","Music box":"Spieluhr","Jigsaw piece":"Puzzleteil","Bedtime story":"Gutenachtgeschichte","Spool of wire":"Drahtrolle","Bucket of sand":"Eimer Sand","Luc\
-ky number":"Glückszahl",Harp:"Harfe","Alarm clock":"Wecker","Just ears":"Nur Ohren","Snoozing Beauty":"Dornnickerchen","Travel pillow":"Reisekissen",Bow:"Schleife",Bell:"Glöckchen",
-Headphones:"Kopfhörer","Number 407":"Nummer 407",Wires:"Drähte","Heart locket":"Herzmedaillon","Flower chain":"Blumenkette",Nightcap:"Schlafmütze","Sleep mask":"Schlafmaske","No\
-odle bowl":"Nudelschüssel",Fez:"Fes","Chef's hat":"Kochmütze","Sand goggles":"Sandbrille","Still loading":"Lädt noch","Earmuffs, extra large":"Ohrenschützer, extra groß","Hear\
-ts on springs":"Herzen auf Federn","Even more ears":"Noch mehr Ohren","Desert hat":"Wüstenhut","A leaf":"Ein Blatt","Birthday cake":"Geburtstagstorte",Sunflower:"Sonnenblume",Chick:"\
-Küken",Scarecrow:"Vogelscheuche","Bat, no changes needed":"Fledermaus, keine Änderung nötig","Not getting up":"Steht nicht auf",Pyjamas:"Schlafanzug","Step one of twenty":"Schri\
-tt eins von zwanzig","A box with wires":"Ein Kasten mit Drähten",Dinosaur:"Dinosaurier",Pharaoh:"Pharao","The Ears Without Fear":"Die Ohren ohne Furcht","Red fox":"Rotfuchs",Ash:"\
-Asche",Coal:"Kohle","Galaxy in a bottle":"Galaxie in der Flasche","Not decoded yet":"Noch nicht dekodiert","Play the harp":"Spiel Harfe","Eat a wire":"Iss einen Draht","Dig a hole":"\
-Grab ein Loch","Show us your tail":"Zeig uns deinen Schwanz","Build a castle":"Bau eine Burg","Take a nap":"Mach ein Nickerchen","Connect everybody":"Verbinde alle","Share the pill\
-ow":"Teil das Kissen","Listen to somebody":"Hör jemandem zu","Tame me":"Zähme mich","A small prince met one like him, and was told a secret":"Ein kleiner Prinz traf einmal so ein\
-en und erfuhr ein Geheimnis","Sour, probably":"Wahrscheinlich sauer","There is an old fable about somebody who couldn't reach":"Es gibt eine alte Fabel über jemanden, der nicht hin\
-kam","Three wishes":"Drei Wünsche","Rub it. He only ever wants one thing":"Reib daran. Er will immer nur das eine","It has to be the feather":"Es muss die Feder sein","An elephant\
- with ears like that once held one":"Ein Elefant mit solchen Ohren hielt einmal eine","Is this thing on?":"Ist das Ding an?","In 1977 something was heard for 72 seconds":"1977 war \
-72 Sekunden lang etwas zu hören","There was water":"Da war Wasser","It gets very hot where he comes from":"Wo er herkommt, wird es sehr heiß","A good year for it":"Ein gutes Jahr\
- dafür","It was on television on the first of April, in 1957":"Es kam am ersten April 1957 im Fernsehen","Count them again":"Zähl noch mal nach","Pictures made by a computer used\
- to have this trouble with hands":"Bilder aus dem Computer hatten damit früher bei Händen ihre Mühe","What was that one for?":"Wofür war der denn?","There is one wire too many.\
- He is quite sure":"Es ist ein Draht zu viel. Er ist sich ganz sicher","In the shape of an avocado":"In Form einer Avocado","One of the first things anybody asked a computer to dra\
-w":"Eines der ersten Dinge, die jemand einen Computer malen ließ","A photo of an astronaut":"Ein Foto von einem Astronauten","On what, though?":"Aber worauf?","You are early":"Du \
-bist früh dran","Somebody comes by every evening, with a sack":"Jeden Abend kommt jemand vorbei, mit einem Sack","One level down":"Eine Ebene tiefer","He dreams that he is asleep":"\
-Er träumt, dass er schläft","Nine of them":"Neun Stück","In Japan a fox gets another one every hundred years":"In Japan bekommt ein Fuchs alle hundert Jahre einen dazu","Two is \
-enough to fly":"Zwei reichen zum Fliegen","He is somebody's best friend, and never as fast":"Er ist jemandes bester Freund und nie so schnell","Once round, before bed":"Einmal heru\
-m, dann ins Bett","A fox on a ball. You may have seen that before":"Ein Fuchs auf einer Kugel. Vielleicht hast du das schon mal gesehen","And what do you say?":"Und was sagst du?",
-"The cow goes moo. Everybody knows that one":"Die Kuh macht muh. Das weiß doch jeder","A cousin of the family":"Eine Cousine der Familie","Somebody with the same ears was put away\
- three thousand years ago":"Jemand mit denselben Ohren wurde vor dreitausend Jahren weggelegt","Five more minutes":"Noch fünf Minuten","It is seven o'clock":"Es ist sieben Uhr","Y\
-ou could hear it drop":"Man hätte sie fallen hören","It has to be very, very quiet":"Es muss sehr, sehr still sein","Without touching it":"Ohne es zu berühren","It is an instrum\
-ent, and nobody lays a hand on it":"Es ist ein Instrument, und niemand legt Hand daran","It is only sand":"Es ist nur Sand","He would be on time, if he weren't so comfortable":"Er \
-wäre pünktlich, wenn er nicht so bequem läge","He sat for that one":"Dafür hat er Modell gesessen","By the door of a temple there is always somebody lying about":"Vor der Tür e\
-ines Tempels liegt immer jemand herum","It is louder than it looks":"Sie ist lauter, als sie aussieht","Not a sound":"Kein Ton","It landed on an ear":"Sie ist auf einem Ohr gelande\
-t","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","A very small winter":"Ein sehr kleiner Winter","Something warm to wear. \
-And then somebody shakes it":"Etwas Warmes zum Anziehen. Und dann schüttelt jemand","With both ears":"Mit beiden Ohren","Dress him for the snow, and look up":"Zieh ihn für den Sch\
-nee an und schau nach oben","A hundred years":"Hundert Jahre","Do not touch the needle":"Fass die Nadel nicht an","He was named after it":"Danach wurde er benannt","Feed him noodle\
-s 10 times":"Gib ihm 10 Mal Nudeln","He will hold it against you":"Das trägt er dir nach","Give him an alarm clock 5 times":"Gib ihm 5 Mal einen Wecker","It was only a wire":"Es w\
-ar nur ein Draht","See him eat 10 wires":"Sieh zu, wie er 10 Drähte frisst","Forty-seven strings":"Siebenundvierzig Saiten","Have him play the harp 10 times":"Lass ihn 10 Mal Harf\
-e spielen","What a noise":"So ein Lärm","Somebody typed it":"Das hat jemand eingetippt","See the armchair, the astronaut and the wrong number of ears":"Sieh den Sessel, den Astron\
-auten und die falsche Zahl Ohren","It doesn't fit over the ears":"Passt nicht über die Ohren","Another seed":"Ein anderer Seed","I got to page two. It was a very good page two.":"\
-Ich bin bis Seite zwei gekommen. Es war eine sehr gute Seite zwei.","It is about somebody who can't sleep. I don't understand it.":"Es geht um jemanden, der nicht schlafen kann. Ic\
-h verstehe es nicht.","The best part is the end. So I am told.":"Das Beste ist der Schluss. Hat man mir gesagt.","A quiet book. I could still hear it.":"Ein leises Buch. Ich konnte\
- es trotzdem hören.","I used it as a pillow. Very moving.":"Ich habe es als Kissen benutzt. Sehr bewegend.","Everybody lives happily ever after, lying down.":"Alle leben glücklich\
- bis ans Ende, im Liegen.","Here. I kept it warm for you.":"Hier. Ich habe es dir warm gehalten.","It is under your pillow. It was under mine.":"Es liegt unter deinem Kissen. Es la\
-g unter meinem.","I heard that.":"Das habe ich gehört.","Something is coming!":"Da kommt etwas!","That was loud.":"Das war laut.","I was asleep.":"Ich habe geschlafen.","I heard y\
-ou coming.":"Ich habe dich kommen hören.","Stand still, please. I have to connect you.":"Bitte stillhalten. Ich muss dich anschließen.","And I am the output. I just have to wait.":"\
-Und ich bin der Ausgang. Ich muss nur warten.","Four hundred and seven tries. This is the one.":"Vierhundertsieben Versuche. Der hier ist es.","Is it done? I heard nothing.":"Ist e\
-s fertig? Ich habe nichts gehört.","Is anybody else tired? There is room.":"Ist sonst noch jemand müde? Es ist Platz.","Why is everybody up? Did something happen?":"Warum sind al\
-le auf? Ist etwas passiert?","You had soup.":"Du hattest Suppe.","Left foot.":"Linker Fuß.","Right foot. That is the heavy one.":"Rechter Fuß. Das ist der schwere.","Now you have\
- stopped.":"Jetzt bist du stehen geblieben.","You are holding your breath. Don't, that is loud.":"Du hältst die Luft an. Lass das, das ist laut.","And that is your heart. It is a \
-good one.":"Und das ist dein Herz. Es ist ein gutes.","The wall is louder than it looks.":"Die Wand ist lauter, als sie aussieht.","There is somebody typing behind it.":"Dahinter t\
-ippt jemand.","Nobody can hear you up there. Not even me.":"Da oben hört dich niemand. Nicht einmal ich.","I have never slept so well.":"Ich habe noch nie so gut geschlafen.","Oh.\
- Not again.":"Oh. Nicht schon wieder.","Big ears. No brakes.":"Große Ohren. Keine Bremsen.","I fold them up now.":"Ich klappe sie jetzt ein.","That was a good one.":"Das war ein g\
-uter."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+n":"Ein Fennek, der sich gleich hinlegen wird","ComfyUI, and on the fennec its users are fond of":"ComfyUI und der Fennek, den seine Nutzer gern haben","Comfy Org":"Comfy Org","I f\
+ell asleep in the bath again.":"Ich bin wieder in der Badewanne eingeschlafen.",Date:"Dattel",Noodles:"Nudeln",Pancakes:"Pfannkuchen",Cricket:"Grille",Melon:"Melone",Popcorn:"Popco\
+rn","Prickly pear":"Kaktusfeige","Music box":"Spieluhr","Jigsaw piece":"Puzzleteil","Bedtime story":"Gutenachtgeschichte","Spool of wire":"Drahtrolle","Bucket of sand":"Eimer Sand",
+"Lucky number":"Glückszahl",Harp:"Harfe","Alarm clock":"Wecker","Just ears":"Nur Ohren","Snoozing Beauty":"Dornnickerchen","Travel pillow":"Reisekissen",Bow:"Schleife",Bell:"Glöck\
+chen",Headphones:"Kopfhörer","Number 407":"Nummer 407",Wires:"Drähte","Heart locket":"Herzmedaillon","Flower chain":"Blumenkette",Nightcap:"Schlafmütze","Sleep mask":"Schlafmask\
+e","Noodle bowl":"Nudelschüssel",Fez:"Fes","Chef's hat":"Kochmütze","Sand goggles":"Sandbrille","Still loading":"Lädt noch","Earmuffs, extra large":"Ohrenschützer, extra groß",
+"Hearts on springs":"Herzen auf Federn","Even more ears":"Noch mehr Ohren","Desert hat":"Wüstenhut","A leaf":"Ein Blatt","Birthday cake":"Geburtstagstorte",Sunflower:"Sonnenblume",
+Chick:"Küken",Scarecrow:"Vogelscheuche","Bat, no changes needed":"Fledermaus, keine Änderung nötig","Not getting up":"Steht nicht auf",Pyjamas:"Schlafanzug","Step one of twenty":"\
+Schritt eins von zwanzig","A box with wires":"Ein Kasten mit Drähten",Dinosaur:"Dinosaurier",Pharaoh:"Pharao","The Ears Without Fear":"Die Ohren ohne Furcht","Red fox":"Rotfuchs",
+Ash:"Asche",Coal:"Kohle","Galaxy in a bottle":"Galaxie in der Flasche","Not decoded yet":"Noch nicht dekodiert","Play the harp":"Spiel Harfe","Eat a wire":"Iss einen Draht","Dig a \
+hole":"Grab ein Loch","Show us your tail":"Zeig uns deinen Schwanz","Build a castle":"Bau eine Burg","Take a nap":"Mach ein Nickerchen","Connect everybody":"Verbinde alle","Share t\
+he pillow":"Teil das Kissen","Listen to somebody":"Hör jemandem zu","Tame me":"Zähme mich","A small prince met one like him, and was told a secret":"Ein kleiner Prinz traf einmal\
+ so einen und erfuhr ein Geheimnis","Sour, probably":"Wahrscheinlich sauer","There is an old fable about somebody who couldn't reach":"Es gibt eine alte Fabel über jemanden, der ni\
+cht hinkam","Three wishes":"Drei Wünsche","Rub it. He only ever wants one thing":"Reib daran. Er will immer nur das eine","It has to be the feather":"Es muss die Feder sein","An e\
+lephant with ears like that once held one":"Ein Elefant mit solchen Ohren hielt einmal eine","Is this thing on?":"Ist das Ding an?","In 1977 something was heard for 72 seconds":"19\
+77 war 72 Sekunden lang etwas zu hören","There was water":"Da war Wasser","It gets very hot where he comes from":"Wo er herkommt, wird es sehr heiß","A good year for it":"Ein gut\
+es Jahr dafür","It was on television on the first of April, in 1957":"Es kam am ersten April 1957 im Fernsehen","Count them again":"Zähl noch mal nach","Pictures made by a comput\
+er used to have this trouble with hands":"Bilder aus dem Computer hatten damit früher bei Händen ihre Mühe","What was that one for?":"Wofür war der denn?","There is one wire to\
+o many. He is quite sure":"Es ist ein Draht zu viel. Er ist sich ganz sicher","In the shape of an avocado":"In Form einer Avocado","One of the first things anybody asked a computer\
+ to draw":"Eines der ersten Dinge, die jemand einen Computer malen ließ","A photo of an astronaut":"Ein Foto von einem Astronauten","On what, though?":"Aber worauf?","You are earl\
+y":"Du bist früh dran","Somebody comes by every evening, with a sack":"Jeden Abend kommt jemand vorbei, mit einem Sack","One level down":"Eine Ebene tiefer","He dreams that he is \
+asleep":"Er träumt, dass er schläft","Nine of them":"Neun Stück","In Japan a fox gets another one every hundred years":"In Japan bekommt ein Fuchs alle hundert Jahre einen dazu",
+"Two is enough to fly":"Zwei reichen zum Fliegen","He is somebody's best friend, and never as fast":"Er ist jemandes bester Freund und nie so schnell","Once round, before bed":"Ein\
+mal herum, dann ins Bett","A fox on a ball. You may have seen that before":"Ein Fuchs auf einer Kugel. Vielleicht hast du das schon mal gesehen","And what do you say?":"Und was sag\
+st du?","The cow goes moo. Everybody knows that one":"Die Kuh macht muh. Das weiß doch jeder","A cousin of the family":"Eine Cousine der Familie","Somebody with the same ears was \
+put away three thousand years ago":"Jemand mit denselben Ohren wurde vor dreitausend Jahren weggelegt","Five more minutes":"Noch fünf Minuten","It is seven o'clock":"Es ist sieben\
+ Uhr","You could hear it drop":"Man hätte sie fallen hören","It has to be very, very quiet":"Es muss sehr, sehr still sein","Without touching it":"Ohne es zu berühren","It is an\
+ instrument, and nobody lays a hand on it":"Es ist ein Instrument, und niemand legt Hand daran","It is only sand":"Es ist nur Sand","He would be on time, if he weren't so comfortab\
+le":"Er wäre pünktlich, wenn er nicht so bequem läge","He sat for that one":"Dafür hat er Modell gesessen","By the door of a temple there is always somebody lying about":"Vor d\
+er Tür eines Tempels liegt immer jemand herum","It is louder than it looks":"Sie ist lauter, als sie aussieht","Not a sound":"Kein Ton","It landed on an ear":"Sie ist auf einem Oh\
+r gelandet","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","A very small winter":"Ein sehr kleiner Winter","Something warm \
+to wear. And then somebody shakes it":"Etwas Warmes zum Anziehen. Und dann schüttelt jemand","With both ears":"Mit beiden Ohren","Dress him for the snow, and look up":"Zieh ihn fü\
+r den Schnee an und schau nach oben","A hundred years":"Hundert Jahre","Do not touch the needle":"Fass die Nadel nicht an","He was named after it":"Danach wurde er benannt","Feed h\
+im noodles 10 times":"Gib ihm 10 Mal Nudeln","He will hold it against you":"Das trägt er dir nach","Give him an alarm clock 5 times":"Gib ihm 5 Mal einen Wecker","It was only a wi\
+re":"Es war nur ein Draht","See him eat 10 wires":"Sieh zu, wie er 10 Drähte frisst","Forty-seven strings":"Siebenundvierzig Saiten","Have him play the harp 10 times":"Lass ihn 10\
+ Mal Harfe spielen","What a noise":"So ein Lärm","Somebody typed it":"Das hat jemand eingetippt","See the armchair, the astronaut and the wrong number of ears":"Sieh den Sessel, d\
+en Astronauten und die falsche Zahl Ohren","It doesn't fit over the ears":"Passt nicht über die Ohren","Another seed":"Ein anderer Seed","I got to page two. It was a very good pag\
+e two.":"Ich bin bis Seite zwei gekommen. Es war eine sehr gute Seite zwei.","It is about somebody who can't sleep. I don't understand it.":"Es geht um jemanden, der nicht schlafen\
+ kann. Ich verstehe es nicht.","The best part is the end. So I am told.":"Das Beste ist der Schluss. Hat man mir gesagt.","A quiet book. I could still hear it.":"Ein leises Buch. I\
+ch konnte es trotzdem hören.","I used it as a pillow. Very moving.":"Ich habe es als Kissen benutzt. Sehr bewegend.","Everybody lives happily ever after, lying down.":"Alle leben \
+glücklich bis ans Ende, im Liegen.","Here. I kept it warm for you.":"Hier. Ich habe es dir warm gehalten.","It is under your pillow. It was under mine.":"Es liegt unter deinem Kis\
+sen. Es lag unter meinem.","I heard that.":"Das habe ich gehört.","Something is coming!":"Da kommt etwas!","That was loud.":"Das war laut.","I was asleep.":"Ich habe geschlafen.",
+"I heard you coming.":"Ich habe dich kommen hören.","Stand still, please. I have to connect you.":"Bitte stillhalten. Ich muss dich anschließen.","And I am the output. I just hav\
+e to wait.":"Und ich bin der Ausgang. Ich muss nur warten.","Four hundred and seven tries. This is the one.":"Vierhundertsieben Versuche. Der hier ist es.","Is it done? I heard not\
+hing.":"Ist es fertig? Ich habe nichts gehört.","Is anybody else tired? There is room.":"Ist sonst noch jemand müde? Es ist Platz.","Why is everybody up? Did something happen?":"\
+Warum sind alle auf? Ist etwas passiert?","You had soup.":"Du hattest Suppe.","Left foot.":"Linker Fuß.","Right foot. That is the heavy one.":"Rechter Fuß. Das ist der schwere.",
+"Now you have stopped.":"Jetzt bist du stehen geblieben.","You are holding your breath. Don't, that is loud.":"Du hältst die Luft an. Lass das, das ist laut.","And that is your he\
+art. It is a good one.":"Und das ist dein Herz. Es ist ein gutes.","The wall is louder than it looks.":"Die Wand ist lauter, als sie aussieht.","There is somebody typing behind it.":"\
+Dahinter tippt jemand.","Nobody can hear you up there. Not even me.":"Da oben hört dich niemand. Nicht einmal ich.","I have never slept so well.":"Ich habe noch nie so gut geschla\
+fen.","Oh. Not again.":"Oh. Nicht schon wieder.","Big ears. No brakes.":"Große Ohren. Keine Bremsen.","I fold them up now.":"Ich klappe sie jetzt ein.","That was a good one.":"Das\
+ war ein guter."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",snailParcel:"Un hatillo del correo caracol: áb\
 relo",snailHere:"¡El correo caracol!",snailBrought:"Del correo caracol: {what}",snailKept:"Nuevo entre los atuendos: {what}. Haz clic aquí para ponérselo.",seasonNew:"Nuevo para\
  la temporada: {what}",rewardNew:"Un regalo para ti: {what}",coins:"Monedas: {n}",coinsHelp:"Cada nivel nuevo trae una moneda, y el primer hatillo del correo caracol de cada día, t\
@@ -18810,11 +18816,11 @@ juntos","One more page":"Una página más","Listen to a story together":"Escucha
  me?":"¿Perdona?","Mine.":"Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"Como debe ser.","Then nobody gets it.":"Entonces no es para n\
 adie.","My nest, my rules.":"Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","Careful. I live there.":"Cuidado. Vivo ahí.",
 "Put it down gently.":"Déjalo con suavidad.","Moving day. Fine.":"Mudanza. Vale.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","A fennec who is about to lie down":"\
-Un fénec que está a punto de tumbarse","the fennec that people who use ComfyUI are fond of":"el fénec al que tiene cariño la gente que usa ComfyUI","Comfy Org":"Comfy Org","I f\
-ell asleep in the bath again.":"Me he vuelto a dormir en la bañera.",Date:"Dátil",Noodles:"Fideos",Pancakes:"Tortitas",Cricket:"Grillo",Melon:"Melón",Popcorn:"Palomitas","Prickl\
-y pear":"Higo chumbo","Music box":"Caja de música","Jigsaw piece":"Pieza de puzle","Bedtime story":"Cuento para dormir","Spool of wire":"Carrete de cable","Bucket of sand":"Cubo d\
-e arena","Lucky number":"Número de la suerte",Harp:"Arpa","Alarm clock":"Despertador","Just ears":"Solo orejas","Snoozing Beauty":"La bella roncante","Travel pillow":"Almohada de \
-viaje",Bow:"Lazo",Bell:"Cascabel",Headphones:"Auriculares","Number 407":"Número 407",Wires:"Cables","Heart locket":"Medallón de corazón","Flower chain":"Collar de flores",Nightcap:"\
+Un fénec que está a punto de tumbarse","ComfyUI, and on the fennec its users are fond of":"ComfyUI, y el fénec al que tienen cariño quienes lo usan","Comfy Org":"Comfy Org","I \
+fell asleep in the bath again.":"Me he vuelto a dormir en la bañera.",Date:"Dátil",Noodles:"Fideos",Pancakes:"Tortitas",Cricket:"Grillo",Melon:"Melón",Popcorn:"Palomitas","Prick\
+ly pear":"Higo chumbo","Music box":"Caja de música","Jigsaw piece":"Pieza de puzle","Bedtime story":"Cuento para dormir","Spool of wire":"Carrete de cable","Bucket of sand":"Cubo \
+de arena","Lucky number":"Número de la suerte",Harp:"Arpa","Alarm clock":"Despertador","Just ears":"Solo orejas","Snoozing Beauty":"La bella roncante","Travel pillow":"Almohada de\
+ viaje",Bow:"Lazo",Bell:"Cascabel",Headphones:"Auriculares","Number 407":"Número 407",Wires:"Cables","Heart locket":"Medallón de corazón","Flower chain":"Collar de flores",Nightcap:"\
 Gorro de dormir","Sleep mask":"Antifaz para dormir","Noodle bowl":"Cuenco de fideos",Fez:"Fez","Chef's hat":"Gorro de cocinero","Sand goggles":"Gafas para la arena","Still loading":"\
 Aún cargando","Earmuffs, extra large":"Orejeras extragrandes","Hearts on springs":"Corazones con muelle","Even more ears":"Todavía más orejas","Desert hat":"Sombrero del desiert\
 o","A leaf":"Una hoja","Birthday cake":"Tarta de cumpleaños",Sunflower:"Girasol",Chick:"Pollito",Scarecrow:"Espantapájaros","Bat, no changes needed":"Murciélago, sin cambios","N\
@@ -19294,58 +19300,58 @@ st.":"C'est MON nid.","Out. Now.":"Dehors. Tout de suite.","I built that. Myself
 .":"Encore chaud. Dégoûtant.","As it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have\
  a cushion.":"Très bien. J'ai un coussin.","I can wait.":"Je peux attendre.","Careful. I live there.":"Doucement. J’habite là.","Put it down gently.":"Pose ça délicatement.",
 "Moving day. Fine.":"Un déménagement. Soit.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A fennec who is about to lie down":"Un fennec sur \
-le point de s'allonger","the fennec that people who use ComfyUI are fond of":"le fennec que les gens qui utilisent ComfyUI aiment bien","Comfy Org":"Comfy Org","I fell asleep in th\
-e bath again.":"Je me suis encore endormi dans le bain.",Date:"Datte",Noodles:"Nouilles",Pancakes:"Pancakes",Cricket:"Grillon",Melon:"Melon",Popcorn:"Pop-corn","Prickly pear":"Figu\
-e de Barbarie","Music box":"Boîte à musique","Jigsaw piece":"Pièce de puzzle","Bedtime story":"Histoire du soir","Spool of wire":"Bobine de fil","Bucket of sand":"Seau de sable",
-"Lucky number":"Numéro porte-bonheur",Harp:"Harpe","Alarm clock":"Réveil","Just ears":"Rien que les oreilles","Snoozing Beauty":"La belle au bois ronflant","Travel pillow":"Oreil\
-ler de voyage",Bow:"Nœud",Bell:"Grelot",Headphones:"Casque audio","Number 407":"Numéro 407",Wires:"Câbles","Heart locket":"Médaillon en cœur","Flower chain":"Collier de fleurs",
-Nightcap:"Bonnet de nuit","Sleep mask":"Masque de nuit","Noodle bowl":"Bol de nouilles",Fez:"Fez","Chef's hat":"Toque de chef","Sand goggles":"Lunettes anti-sable","Still loading":"\
-Chargement en cours","Earmuffs, extra large":"Cache-oreilles, très grands","Hearts on springs":"Cœurs à ressort","Even more ears":"Encore plus d'oreilles","Desert hat":"Chapeau \
-du désert","A leaf":"Une feuille","Birthday cake":"Gâteau d'anniversaire",Sunflower:"Tournesol",Chick:"Poussin",Scarecrow:"Épouvantail","Bat, no changes needed":"Chauve-souris, \
-sans retouche","Not getting up":"Ne se lève pas",Pyjamas:"Pyjama","Step one of twenty":"Étape un sur vingt","A box with wires":"Une boîte à câbles",Dinosaur:"Dinosaure",Pharaoh:"\
-Pharaon","The Ears Without Fear":"Les oreilles sans peur","Red fox":"Renard roux",Ash:"Cendre",Coal:"Charbon","Galaxy in a bottle":"Galaxie en bouteille","Not decoded yet":"Pas enc\
-ore décodé","Play the harp":"Joue de la harpe","Eat a wire":"Mange un câble","Dig a hole":"Creuse un trou","Show us your tail":"Montre-nous ta queue","Build a castle":"Fais un c\
-hâteau","Take a nap":"Fais une sieste","Connect everybody":"Relie tout le monde","Share the pillow":"Partage l'oreiller","Listen to somebody":"Écoute quelqu'un","Tame me":"Appriv\
-oise-moi","A small prince met one like him, and was told a secret":"Un petit prince en a rencontré un comme lui, et a appris un secret","Sour, probably":"Trop verts, sans doute","\
-There is an old fable about somebody who couldn't reach":"Il y a une vieille fable sur quelqu'un qui n'arrivait pas à les attraper","Three wishes":"Trois vœux","Rub it. He only e\
-ver wants one thing":"Frotte-la. Il ne veut jamais qu'une seule chose","It has to be the feather":"Il faut que ce soit la plume","An elephant with ears like that once held one":"Un\
- éléphant avec des oreilles pareilles en a tenu une, un jour","Is this thing on?":"Ça marche, ce truc ?","In 1977 something was heard for 72 seconds":"En 1977, on a entendu quel\
-que chose pendant 72 secondes","There was water":"Il y avait de l'eau","It gets very hot where he comes from":"Il fait très chaud là d'où il vient","A good year for it":"Une bon\
-ne année pour ça","It was on television on the first of April, in 1957":"C'est passé à la télévision un premier avril, en 1957","Count them again":"Recompte-les","Pictures ma\
-de by a computer used to have this trouble with hands":"Les images faites par ordinateur avaient ce souci avec les mains","What was that one for?":"Il servait à quoi, celui-là ?",
-"There is one wire too many. He is quite sure":"Il y a un câble de trop. Il en est tout à fait sûr","In the shape of an avocado":"En forme d'avocat","One of the first things any\
-body asked a computer to draw":"Une des premières choses qu'on ait demandé à un ordinateur de dessiner","A photo of an astronaut":"Une photo d'un astronaute","On what, though?":"\
-Oui, mais sur quoi ?","You are early":"Tu es en avance","Somebody comes by every evening, with a sack":"Quelqu'un passe chaque soir, avec un sac","One level down":"Un niveau plus b\
-as","He dreams that he is asleep":"Il rêve qu'il dort","Nine of them":"Il y en a neuf","In Japan a fox gets another one every hundred years":"Au Japon, un renard en gagne une de p\
-lus tous les cent ans","Two is enough to fly":"Deux suffisent pour voler","He is somebody's best friend, and never as fast":"C'est le meilleur ami de quelqu'un, et il est toujours \
-moins rapide","Once round, before bed":"Un tour, puis au lit","A fox on a ball. You may have seen that before":"Un renard sur une boule. Tu as peut-être déjà vu ça","And what d\
-o you say?":"Et toi, tu dis quoi ?","The cow goes moo. Everybody knows that one":"La vache fait meuh. Tout le monde sait ça","A cousin of the family":"Une cousine de la famille","\
-Somebody with the same ears was put away three thousand years ago":"Quelqu'un avec les mêmes oreilles a été rangé il y a trois mille ans","Five more minutes":"Encore cinq minut\
-es","It is seven o'clock":"Il est sept heures","You could hear it drop":"On l'entendrait tomber","It has to be very, very quiet":"Il faut un très, très grand silence","Without to\
-uching it":"Sans y toucher","It is an instrument, and nobody lays a hand on it":"C'est un instrument, et personne ne pose la main dessus","It is only sand":"Ce n'est que du sable",
-"He would be on time, if he weren't so comfortable":"Il serait à l'heure s'il n'était pas si bien installé","He sat for that one":"Il a posé pour celle-là","By the door of a t\
-emple there is always somebody lying about":"À la porte d'un temple, il y a toujours quelqu'un de couché","It is louder than it looks":"Plus bruyant qu'il n'y paraît","Not a sou\
-nd":"Pas un bruit","It landed on an ear":"Il s'est posé sur une oreille","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud à porter, et un moment",
-"A very small winter":"Un tout petit hiver","Something warm to wear. And then somebody shakes it":"Quelque chose de chaud à porter. Puis quelqu'un la secoue","With both ears":"Ave\
-c les deux oreilles","Dress him for the snow, and look up":"Habille-le pour la neige et regarde en l'air","A hundred years":"Cent ans","Do not touch the needle":"Ne touche pas l'ai\
-guille","He was named after it":"Son nom vient de là","Feed him noodles 10 times":"Donne-lui des nouilles 10 fois","He will hold it against you":"Il s'en souviendra","Give him an \
-alarm clock 5 times":"Donne-lui un réveil 5 fois","It was only a wire":"Ce n'était qu'un câble","See him eat 10 wires":"Regarde-le manger 10 câbles","Forty-seven strings":"Quar\
-ante-sept cordes","Have him play the harp 10 times":"Fais-le jouer de la harpe 10 fois","What a noise":"Quel vacarme","Somebody typed it":"Quelqu'un l'a tapé","See the armchair, t\
-he astronaut and the wrong number of ears":"Vois le fauteuil, l'astronaute et le mauvais nombre d'oreilles","It doesn't fit over the ears":"Ça ne passe pas les oreilles","Another \
-seed":"Une autre graine","I got to page two. It was a very good page two.":"Je suis arrivé à la page deux. Une excellente page deux.","It is about somebody who can't sleep. I don\
-'t understand it.":"Ça parle de quelqu'un qui ne dort pas. Je ne comprends pas.","The best part is the end. So I am told.":"Le meilleur, c'est la fin. À ce qu'on m'a dit.","A qui\
-et book. I could still hear it.":"Un livre silencieux. Je l'entendais quand même.","I used it as a pillow. Very moving.":"Je m'en suis servi d'oreiller. Très émouvant.","Everybo\
-dy lives happily ever after, lying down.":"Ils vécurent tous heureux, allongés.","Here. I kept it warm for you.":"Tiens. Je te l'ai gardé au chaud.","It is under your pillow. It\
- was under mine.":"C'est sous ton oreiller. C'était sous le mien.","I heard that.":"J'ai entendu.","Something is coming!":"Quelque chose arrive !","That was loud.":"C'était fort.",
-"I was asleep.":"Je dormais.","I heard you coming.":"Je t'ai entendu venir.","Stand still, please. I have to connect you.":"Ne bouge pas, s'il te plaît. Je dois te brancher.","And\
- I am the output. I just have to wait.":"Et moi, je suis la sortie. Je n'ai qu'à attendre.","Four hundred and seven tries. This is the one.":"Quatre cent sept essais. C'est le bon\
-.","Is it done? I heard nothing.":"C'est fini ? Je n'ai rien entendu.","Is anybody else tired? There is room.":"Quelqu'un d'autre a sommeil ? Il y a de la place.","Why is everybody\
- up? Did something happen?":"Pourquoi tout le monde est debout ? Il s'est passé quelque chose ?","You had soup.":"Tu as mangé de la soupe.","Left foot.":"Pied gauche.","Right foo\
-t. That is the heavy one.":"Pied droit. C'est le lourd.","Now you have stopped.":"Là, tu t'es arrêté.","You are holding your breath. Don't, that is loud.":"Tu retiens ton souffl\
-e. Arrête, ça fait du bruit.","And that is your heart. It is a good one.":"Et ça, c'est ton cœur. C'en est un bon.","The wall is louder than it looks.":"Le mur est plus bruyant\
- qu'il n'y paraît.","There is somebody typing behind it.":"Quelqu'un tape au clavier derrière.","Nobody can hear you up there. Not even me.":"Personne ne t'entend là-haut. Même p\
-as moi.","I have never slept so well.":"Je n'ai jamais aussi bien dormi.","Oh. Not again.":"Oh. Encore.","Big ears. No brakes.":"Grandes oreilles. Pas de freins.","I fold them up n\
-ow.":"Je les replie maintenant.","That was a good one.":"C'était un bon."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+le point de s'allonger","ComfyUI, and on the fennec its users are fond of":"ComfyUI et le fennec que ses utilisateurs aiment bien","Comfy Org":"Comfy Org","I fell asleep in the bat\
+h again.":"Je me suis encore endormi dans le bain.",Date:"Datte",Noodles:"Nouilles",Pancakes:"Pancakes",Cricket:"Grillon",Melon:"Melon",Popcorn:"Pop-corn","Prickly pear":"Figue de \
+Barbarie","Music box":"Boîte à musique","Jigsaw piece":"Pièce de puzzle","Bedtime story":"Histoire du soir","Spool of wire":"Bobine de fil","Bucket of sand":"Seau de sable","Luc\
+ky number":"Numéro porte-bonheur",Harp:"Harpe","Alarm clock":"Réveil","Just ears":"Rien que les oreilles","Snoozing Beauty":"La belle au bois ronflant","Travel pillow":"Oreiller \
+de voyage",Bow:"Nœud",Bell:"Grelot",Headphones:"Casque audio","Number 407":"Numéro 407",Wires:"Câbles","Heart locket":"Médaillon en cœur","Flower chain":"Collier de fleurs",Nightcap:"\
+Bonnet de nuit","Sleep mask":"Masque de nuit","Noodle bowl":"Bol de nouilles",Fez:"Fez","Chef's hat":"Toque de chef","Sand goggles":"Lunettes anti-sable","Still loading":"Chargemen\
+t en cours","Earmuffs, extra large":"Cache-oreilles, très grands","Hearts on springs":"Cœurs à ressort","Even more ears":"Encore plus d'oreilles","Desert hat":"Chapeau du désert",
+"A leaf":"Une feuille","Birthday cake":"Gâteau d'anniversaire",Sunflower:"Tournesol",Chick:"Poussin",Scarecrow:"Épouvantail","Bat, no changes needed":"Chauve-souris, sans retouch\
+e","Not getting up":"Ne se lève pas",Pyjamas:"Pyjama","Step one of twenty":"Étape un sur vingt","A box with wires":"Une boîte à câbles",Dinosaur:"Dinosaure",Pharaoh:"Pharaon",
+"The Ears Without Fear":"Les oreilles sans peur","Red fox":"Renard roux",Ash:"Cendre",Coal:"Charbon","Galaxy in a bottle":"Galaxie en bouteille","Not decoded yet":"Pas encore décod\
+é","Play the harp":"Joue de la harpe","Eat a wire":"Mange un câble","Dig a hole":"Creuse un trou","Show us your tail":"Montre-nous ta queue","Build a castle":"Fais un château","\
+Take a nap":"Fais une sieste","Connect everybody":"Relie tout le monde","Share the pillow":"Partage l'oreiller","Listen to somebody":"Écoute quelqu'un","Tame me":"Apprivoise-moi",
+"A small prince met one like him, and was told a secret":"Un petit prince en a rencontré un comme lui, et a appris un secret","Sour, probably":"Trop verts, sans doute","There is a\
+n old fable about somebody who couldn't reach":"Il y a une vieille fable sur quelqu'un qui n'arrivait pas à les attraper","Three wishes":"Trois vœux","Rub it. He only ever wants \
+one thing":"Frotte-la. Il ne veut jamais qu'une seule chose","It has to be the feather":"Il faut que ce soit la plume","An elephant with ears like that once held one":"Un éléphant \
+avec des oreilles pareilles en a tenu une, un jour","Is this thing on?":"Ça marche, ce truc ?","In 1977 something was heard for 72 seconds":"En 1977, on a entendu quelque chose pe\
+ndant 72 secondes","There was water":"Il y avait de l'eau","It gets very hot where he comes from":"Il fait très chaud là d'où il vient","A good year for it":"Une bonne année pou\
+r ça","It was on television on the first of April, in 1957":"C'est passé à la télévision un premier avril, en 1957","Count them again":"Recompte-les","Pictures made by a compu\
+ter used to have this trouble with hands":"Les images faites par ordinateur avaient ce souci avec les mains","What was that one for?":"Il servait à quoi, celui-là ?","There is on\
+e wire too many. He is quite sure":"Il y a un câble de trop. Il en est tout à fait sûr","In the shape of an avocado":"En forme d'avocat","One of the first things anybody asked a\
+ computer to draw":"Une des premières choses qu'on ait demandé à un ordinateur de dessiner","A photo of an astronaut":"Une photo d'un astronaute","On what, though?":"Oui, mais s\
+ur quoi ?","You are early":"Tu es en avance","Somebody comes by every evening, with a sack":"Quelqu'un passe chaque soir, avec un sac","One level down":"Un niveau plus bas","He dre\
+ams that he is asleep":"Il rêve qu'il dort","Nine of them":"Il y en a neuf","In Japan a fox gets another one every hundred years":"Au Japon, un renard en gagne une de plus tous le\
+s cent ans","Two is enough to fly":"Deux suffisent pour voler","He is somebody's best friend, and never as fast":"C'est le meilleur ami de quelqu'un, et il est toujours moins rapid\
+e","Once round, before bed":"Un tour, puis au lit","A fox on a ball. You may have seen that before":"Un renard sur une boule. Tu as peut-être déjà vu ça","And what do you say?":"\
+Et toi, tu dis quoi ?","The cow goes moo. Everybody knows that one":"La vache fait meuh. Tout le monde sait ça","A cousin of the family":"Une cousine de la famille","Somebody with\
+ the same ears was put away three thousand years ago":"Quelqu'un avec les mêmes oreilles a été rangé il y a trois mille ans","Five more minutes":"Encore cinq minutes","It is se\
+ven o'clock":"Il est sept heures","You could hear it drop":"On l'entendrait tomber","It has to be very, very quiet":"Il faut un très, très grand silence","Without touching it":"S\
+ans y toucher","It is an instrument, and nobody lays a hand on it":"C'est un instrument, et personne ne pose la main dessus","It is only sand":"Ce n'est que du sable","He would be \
+on time, if he weren't so comfortable":"Il serait à l'heure s'il n'était pas si bien installé","He sat for that one":"Il a posé pour celle-là","By the door of a temple there i\
+s always somebody lying about":"À la porte d'un temple, il y a toujours quelqu'un de couché","It is louder than it looks":"Plus bruyant qu'il n'y paraît","Not a sound":"Pas un b\
+ruit","It landed on an ear":"Il s'est posé sur une oreille","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud à porter, et un moment","A very sm\
+all winter":"Un tout petit hiver","Something warm to wear. And then somebody shakes it":"Quelque chose de chaud à porter. Puis quelqu'un la secoue","With both ears":"Avec les deux\
+ oreilles","Dress him for the snow, and look up":"Habille-le pour la neige et regarde en l'air","A hundred years":"Cent ans","Do not touch the needle":"Ne touche pas l'aiguille","H\
+e was named after it":"Son nom vient de là","Feed him noodles 10 times":"Donne-lui des nouilles 10 fois","He will hold it against you":"Il s'en souviendra","Give him an alarm cloc\
+k 5 times":"Donne-lui un réveil 5 fois","It was only a wire":"Ce n'était qu'un câble","See him eat 10 wires":"Regarde-le manger 10 câbles","Forty-seven strings":"Quarante-sept \
+cordes","Have him play the harp 10 times":"Fais-le jouer de la harpe 10 fois","What a noise":"Quel vacarme","Somebody typed it":"Quelqu'un l'a tapé","See the armchair, the astrona\
+ut and the wrong number of ears":"Vois le fauteuil, l'astronaute et le mauvais nombre d'oreilles","It doesn't fit over the ears":"Ça ne passe pas les oreilles","Another seed":"Une\
+ autre graine","I got to page two. It was a very good page two.":"Je suis arrivé à la page deux. Une excellente page deux.","It is about somebody who can't sleep. I don't underst\
+and it.":"Ça parle de quelqu'un qui ne dort pas. Je ne comprends pas.","The best part is the end. So I am told.":"Le meilleur, c'est la fin. À ce qu'on m'a dit.","A quiet book. I\
+ could still hear it.":"Un livre silencieux. Je l'entendais quand même.","I used it as a pillow. Very moving.":"Je m'en suis servi d'oreiller. Très émouvant.","Everybody lives h\
+appily ever after, lying down.":"Ils vécurent tous heureux, allongés.","Here. I kept it warm for you.":"Tiens. Je te l'ai gardé au chaud.","It is under your pillow. It was under\
+ mine.":"C'est sous ton oreiller. C'était sous le mien.","I heard that.":"J'ai entendu.","Something is coming!":"Quelque chose arrive !","That was loud.":"C'était fort.","I was a\
+sleep.":"Je dormais.","I heard you coming.":"Je t'ai entendu venir.","Stand still, please. I have to connect you.":"Ne bouge pas, s'il te plaît. Je dois te brancher.","And I am th\
+e output. I just have to wait.":"Et moi, je suis la sortie. Je n'ai qu'à attendre.","Four hundred and seven tries. This is the one.":"Quatre cent sept essais. C'est le bon.","Is i\
+t done? I heard nothing.":"C'est fini ? Je n'ai rien entendu.","Is anybody else tired? There is room.":"Quelqu'un d'autre a sommeil ? Il y a de la place.","Why is everybody up? Did\
+ something happen?":"Pourquoi tout le monde est debout ? Il s'est passé quelque chose ?","You had soup.":"Tu as mangé de la soupe.","Left foot.":"Pied gauche.","Right foot. That \
+is the heavy one.":"Pied droit. C'est le lourd.","Now you have stopped.":"Là, tu t'es arrêté.","You are holding your breath. Don't, that is loud.":"Tu retiens ton souffle. Arrêt\
+e, ça fait du bruit.","And that is your heart. It is a good one.":"Et ça, c'est ton cœur. C'en est un bon.","The wall is louder than it looks.":"Le mur est plus bruyant qu'il n'\
+y paraît.","There is somebody typing behind it.":"Quelqu'un tape au clavier derrière.","Nobody can hear you up there. Not even me.":"Personne ne t'entend là-haut. Même pas moi.",
+"I have never slept so well.":"Je n'ai jamais aussi bien dormi.","Oh. Not again.":"Oh. Encore.","Big ears. No brakes.":"Grandes oreilles. Pas de freins.","I fold them up now.":"Je \
+les replie maintenant.","That was a good one.":"C'était un bon."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",snailParcel:"かたつむり便の包み：開ける",snailHere:"\
 かたつむり便だ！",snailBrought:"かたつむり便から：{what}",snailKept:"新しい衣装：{what}。ここをクリックすると着せられます。",seasonNew:"季節の\
 新作：{what}",rewardNew:"プレゼントです：{what}",coins:"コイン：{n}",coinsHelp:"レベルが上がるたびに、そして毎日最初のかたつむり便の包みから、コインが1枚もらえます。珍しいものほど高くなります。季節の衣装は、その季節になると無料です。",
@@ -19775,18 +19781,18 @@ al":"ゴールへのシュートを止める",Encore:"アンコール","Play in 
 ng.":"まだあったかい。気持ち悪い。","As it should be.":"こうでなくちゃ。","Then nobody gets it.":"じゃあ、だれにもやらない。","My nest, my rules.":"\
 ぼくの巣、ぼくのルール。","Fine. I have a cushion.":"まあいい。クッションができた。","I can wait.":"待てるよ。","Careful. I live there.":"気をつけて。そこに住\
 んでるんだ。","Put it down gently.":"そっと置いて。","Moving day. Fine.":"引っ越しか。まあいい。","I was just leaving.":"ちょうど帰るところでした。",
-"Hm. Nobody.":"ふむ。だれもいない。","A fennec who is about to lie down":"いまにも横になりそうなフェネック","the fennec that people who use ComfyUI are fo\
-nd of":"ComfyUI を使う人たちに愛されているフェネック","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"またおふろで寝ちゃった。",Date:"デーツ",
-Noodles:"めん",Pancakes:"パンケーキ",Cricket:"コオロギ",Melon:"メロン",Popcorn:"ポップコーン","Prickly pear":"ウチワサボテンの実","Music box":"オルゴール",
-"Jigsaw piece":"パズルのピース","Bedtime story":"おやすみ前のお話","Spool of wire":"ワイヤーの糸巻き","Bucket of sand":"バケツの砂","Lucky number":"ラッキー\
-ナンバー",Harp:"ハープ","Alarm clock":"目覚まし時計","Just ears":"耳だけ","Snoozing Beauty":"いびきの森の美女","Travel pillow":"トラベルピロー",Bow:"\
-リボン",Bell:"鈴",Headphones:"ヘッドホン","Number 407":"407番",Wires:"ワイヤー","Heart locket":"ハートのロケット","Flower chain":"花の首飾り",Nightcap:"ナ\
-イトキャップ","Sleep mask":"アイマスク","Noodle bowl":"めんのどんぶり",Fez:"トルコ帽","Chef's hat":"コック帽","Sand goggles":"砂よけゴーグル","Stil\
-l loading":"まだ読み込み中","Earmuffs, extra large":"特大のイヤーマフ","Hearts on springs":"ばねつきハート","Even more ears":"もっとたくさんの耳","De\
-sert hat":"砂漠の帽子","A leaf":"はっぱ","Birthday cake":"誕生日ケーキ",Sunflower:"ひまわり",Chick:"ひよこ",Scarecrow:"かかし","Bat, no changes needed":"コウモ\
-リ、手直し不要","Not getting up":"起きない",Pyjamas:"パジャマ","Step one of twenty":"20ステップ中の1","A box with wires":"ワイヤーつきの箱",Dinosaur:"恐\
-竜",Pharaoh:"ファラオ","The Ears Without Fear":"恐れを知らない耳","Red fox":"アカギツネ",Ash:"灰",Coal:"石炭","Galaxy in a bottle":"びんの中の銀河","Not\
- decoded yet":"まだデコード前","Play the harp":"ハープをひいて","Eat a wire":"ワイヤーを食べて","Dig a hole":"穴をほって","Show us your tail":"しっぽを見せて",
+"Hm. Nobody.":"ふむ。だれもいない。","A fennec who is about to lie down":"いまにも横になりそうなフェネック","ComfyUI, and on the fennec its users are fond\
+ of":"ComfyUIと、それを使う人たちに愛されているフェネック","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"またおふろで寝ちゃった。",Date:"\
+デーツ",Noodles:"めん",Pancakes:"パンケーキ",Cricket:"コオロギ",Melon:"メロン",Popcorn:"ポップコーン","Prickly pear":"ウチワサボテンの実","Music box":"\
+オルゴール","Jigsaw piece":"パズルのピース","Bedtime story":"おやすみ前のお話","Spool of wire":"ワイヤーの糸巻き","Bucket of sand":"バケツの砂","Lu\
+cky number":"ラッキーナンバー",Harp:"ハープ","Alarm clock":"目覚まし時計","Just ears":"耳だけ","Snoozing Beauty":"いびきの森の美女","Travel pillow":"トラベ\
+ルピロー",Bow:"リボン",Bell:"鈴",Headphones:"ヘッドホン","Number 407":"407番",Wires:"ワイヤー","Heart locket":"ハートのロケット","Flower chain":"花の首飾り",
+Nightcap:"ナイトキャップ","Sleep mask":"アイマスク","Noodle bowl":"めんのどんぶり",Fez:"トルコ帽","Chef's hat":"コック帽","Sand goggles":"砂よけゴーグル",
+"Still loading":"まだ読み込み中","Earmuffs, extra large":"特大のイヤーマフ","Hearts on springs":"ばねつきハート","Even more ears":"もっとたくさんの耳",
+"Desert hat":"砂漠の帽子","A leaf":"はっぱ","Birthday cake":"誕生日ケーキ",Sunflower:"ひまわり",Chick:"ひよこ",Scarecrow:"かかし","Bat, no changes needed":"\
+コウモリ、手直し不要","Not getting up":"起きない",Pyjamas:"パジャマ","Step one of twenty":"20ステップ中の1","A box with wires":"ワイヤーつきの箱",Dinosaur:"\
+恐竜",Pharaoh:"ファラオ","The Ears Without Fear":"恐れを知らない耳","Red fox":"アカギツネ",Ash:"灰",Coal:"石炭","Galaxy in a bottle":"びんの中の銀河","\
+Not decoded yet":"まだデコード前","Play the harp":"ハープをひいて","Eat a wire":"ワイヤーを食べて","Dig a hole":"穴をほって","Show us your tail":"しっぽを見せて",
 "Build a castle":"お城を作って","Take a nap":"ひと眠りして","Connect everybody":"みんなをつないで","Share the pillow":"枕を分けて","Listen to somebody":"だれ\
 かの話を聞いて","Tame me":"なつかせて","A small prince met one like him, and was told a secret":"小さな王子さまが同じようなのに出会って、秘密を教わった",
 "Sour, probably":"きっとすっぱい","There is an old fable about somebody who couldn't reach":"手が届かなかっただれかの、古いおとぎ話がある","Three wishe\
@@ -20241,7 +20247,7 @@ Y nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built that. Myself."
 Ainda está quente. Que nojo.","As it should be.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.","Fine. \
 I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"Eu posso esperar.","Careful. I live there.":"Cuidado. Eu moro aí.","Put it down gently.":"Devagar na hora de pou\
 sar.","Moving day. Fine.":"Mudança. Tudo bem.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","A fennec who is about to lie down":"Um feneco prest\
-es a se deitar","the fennec that people who use ComfyUI are fond of":"o feneco de que gosta quem usa o ComfyUI","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Dormi na\
+es a se deitar","ComfyUI, and on the fennec its users are fond of":"ComfyUI e o feneco de que gosta quem o usa","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Dormi na\
  banheira de novo.",Date:"Tâmara",Noodles:"Macarrão",Pancakes:"Panquecas",Cricket:"Grilo",Melon:"Melão",Popcorn:"Pipoca","Prickly pear":"Figo-da-índia","Music box":"Caixinha de\
  música","Jigsaw piece":"Peça de quebra-cabeça","Bedtime story":"História de ninar","Spool of wire":"Carretel de fio","Bucket of sand":"Balde de areia","Lucky number":"Número d\
 a sorte",Harp:"Harpa","Alarm clock":"Despertador","Just ears":"Só orelhas","Snoozing Beauty":"A Bela Roncadora","Travel pillow":"Travesseiro de viagem",Bow:"Laço",Bell:"Sininho",
@@ -20818,8 +20824,8 @@ pfire with the others":"Посиди у костра с другими","A nest"
 "As it should be.":"Вот так и надо.","Then nobody gets it.":"Тогда никому не достанется.","My nest, my rules.":"Моё гнездо, мои правила.",
 "Fine. I have a cushion.":"Ладно. Зато есть подушка.","I can wait.":"Я подожду.","Careful. I live there.":"Осторожно. Я тут живу.","Put\
  it down gently.":"Ставь помягче.","Moving day. Fine.":"Переезд. Ладно.","I was just leaving.":"Я как раз собирался уходить.","Hm. No\
-body.":"Хм. Никого.","A fennec who is about to lie down":"Фенек, который вот-вот приляжет","the fennec that people who use ComfyUI are fond of":"ф\
-енек, которого любят те, кто пользуется ComfyUI","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Я опять уснул в ванне.",
+body.":"Хм. Никого.","A fennec who is about to lie down":"Фенек, который вот-вот приляжет","ComfyUI, and on the fennec its users are fond of":"Com\
+fyUI и фенек, которого любят его пользователи","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Я опять уснул в ванне.",
 Date:"Финик",Noodles:"Лапша",Pancakes:"Блинчики",Cricket:"Сверчок",Melon:"Дыня",Popcorn:"Попкорн","Prickly pear":"Опунция","Music box":"М\
 узыкальная шкатулка","Jigsaw piece":"Кусочек пазла","Bedtime story":"Сказка на ночь","Spool of wire":"Катушка провода","Buck\
 et of sand":"Ведёрко песка","Lucky number":"Счастливый номер",Harp:"Арфа","Alarm clock":"Будильник","Just ears":"Просто уши","Snooz\
@@ -21253,10 +21259,10 @@ Click 100 times":"点击 100 次","Break off 10 naps":"打断 10 次小睡","Tea
 马上。","I built that. Myself.":"那是我搭的。亲自搭的。","Excuse me?":"你说什么？","Mine.":"我的。","Still warm. Disgusting.":"还是热的。真恶心。","A\
 s it should be.":"这才对嘛。","Then nobody gets it.":"那谁也别想要。","My nest, my rules.":"我的窝，我说了算。","Fine. I have a cushion.":"行吧。我有坐垫了。",
 "I can wait.":"我可以等。","Careful. I live there.":"小心。我住在里面。","Put it down gently.":"轻轻放下。","Moving day. Fine.":"搬家。行吧。","I was just \
-leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。","A fennec who is about to lie down":"一只正要躺下的耳廓狐","the fennec that people who use ComfyUI are fond\
- of":"ComfyUI 用户喜爱的那只耳廓狐","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"我又在浴缸里睡着了。",Date:"椰枣",Noodles:"面条",Pancakes:"松\
-饼",Cricket:"蟋蟀",Melon:"甜瓜",Popcorn:"爆米花","Prickly pear":"仙人掌果","Music box":"八音盒","Jigsaw piece":"拼图块","Bedtime story":"睡前故事","Spool of w\
-ire":"一卷电线","Bucket of sand":"一桶沙子","Lucky number":"幸运号码",Harp:"竖琴","Alarm clock":"闹钟","Just ears":"只有耳朵","Snoozing Beauty":"打呼噜的睡美人",
+leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。","A fennec who is about to lie down":"一只正要躺下的耳廓狐","ComfyUI, and on the fennec its users are fond o\
+f":"ComfyUI 和它的用户喜爱的那只耳廓狐","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"我又在浴缸里睡着了。",Date:"椰枣",Noodles:"面条",Pancakes:"\
+松饼",Cricket:"蟋蟀",Melon:"甜瓜",Popcorn:"爆米花","Prickly pear":"仙人掌果","Music box":"八音盒","Jigsaw piece":"拼图块","Bedtime story":"睡前故事","Spool o\
+f wire":"一卷电线","Bucket of sand":"一桶沙子","Lucky number":"幸运号码",Harp:"竖琴","Alarm clock":"闹钟","Just ears":"只有耳朵","Snoozing Beauty":"打呼噜的睡美人",
 "Travel pillow":"旅行枕",Bow:"蝴蝶结",Bell:"铃铛",Headphones:"头戴耳机","Number 407":"407 号",Wires:"电线","Heart locket":"心形吊坠","Flower chain":"花环项链",
 Nightcap:"睡帽","Sleep mask":"眼罩","Noodle bowl":"面碗",Fez:"菲斯帽","Chef's hat":"厨师帽","Sand goggles":"防沙护目镜","Still loading":"还在加载","Earmuffs, e\
 xtra large":"特大号耳罩","Hearts on springs":"弹簧爱心","Even more ears":"更多耳朵","Desert hat":"沙漠帽","A leaf":"一片叶子","Birthday cake":"生日蛋糕",Sunflower:"\

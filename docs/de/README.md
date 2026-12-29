@@ -100,7 +100,7 @@ Es gibt 139 Animationen, jede auch als GIF in [`mascots/nook/gifs/`](../../masco
 
 ## Noodle
 
-Unsere Version von dem, was Leute mit ComfyUI gern haben: ein Fennek, und vor allem Ohren. Er hört alles, verschläft nichts davon und würde es lieber im Liegen tun. Ab und zu frisst er einen Draht.
+Unsere Version von ComfyUI: ein Fennek, und vor allem Ohren. Er hört alles, verschläft nichts davon und würde es lieber im Liegen tun. Ab und zu frisst er einen Draht.
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Frisst einen Draht"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Spielt Harfe"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Baut eine Sandburg"></p>
 
@@ -180,7 +180,7 @@ Wie man an diesem Repository arbeitet und wie eine neue Version erscheint: [CONT
 
 ## Danksagung
 
-Salty ist ein Fan-Maskottchen nach dem Vorbild des Maskottchens von [Basalt](https://github.com/jesdga95/basalt). Keine Verbindung zum Basalt-Projekt. Moby ist ein Fan-Maskottchen nach dem Vorbild des DeepSeek-Wals. Keine Verbindung zu DeepSeek. Brick ist ein Fan-Maskottchen nach dem Vorbild von Claude und von Clawd, dem Maskottchen von Claude Code. Keine Verbindung zu Anthropic. Nimbo ist ein Fan-Maskottchen nach dem Vorbild von ChatGPT und des Begleiters in der Codex-App. Keine Verbindung zu OpenAI. Nook ist ein Fan-Maskottchen nach dem Vorbild des OpenCode-Logos. Keine Verbindung zum OpenCode-Projekt. Noodle ist ein Fan-Maskottchen nach dem Vorbild des Fenneks, den Leute mit ComfyUI gern haben. Keine Verbindung zu Comfy Org.
+Salty ist ein Fan-Maskottchen nach dem Vorbild des Maskottchens von [Basalt](https://github.com/jesdga95/basalt). Keine Verbindung zum Basalt-Projekt. Moby ist ein Fan-Maskottchen nach dem Vorbild des DeepSeek-Wals. Keine Verbindung zu DeepSeek. Brick ist ein Fan-Maskottchen nach dem Vorbild von Claude und von Clawd, dem Maskottchen von Claude Code. Keine Verbindung zu Anthropic. Nimbo ist ein Fan-Maskottchen nach dem Vorbild von ChatGPT und des Begleiters in der Codex-App. Keine Verbindung zu OpenAI. Nook ist ein Fan-Maskottchen nach dem Vorbild des OpenCode-Logos. Keine Verbindung zum OpenCode-Projekt. Noodle ist ein Fan-Maskottchen nach dem Vorbild von ComfyUI und von dem Fennek, den seine Nutzer gern haben. Keine Verbindung zu Comfy Org.
 
 Einige Tricks von Gus sind von Desktop Goose und Untitled Goose Game inspiriert. Keine Verbindung zu ihnen. Einige Tricks von Moby sind vom Wal von Docker inspiriert. Keine Verbindung dazu. Viele Easter Eggs und Kostüme sind eine Verbeugung vor Filmen, Spielen und Memes, alle in unseren eigenen Zeichnungen: siehe die [Danksagungen](../../CREDITS.md) (Englisch).
 

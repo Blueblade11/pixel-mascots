@@ -100,7 +100,7 @@ Gus, Moby, Brick и Nimbo взлетают к сообщениям и к кар�
 
 ## Благодарности
 
-Salty — фанатский маскот по мотивам маскота [Basalt](https://github.com/jesdga95/basalt). Не связан с проектом Basalt. Moby — фанатский маскот по мотивам кита DeepSeek. Не связан с DeepSeek. Brick — фанатский маскот по мотивам Claude и Clawd, маскота Claude Code. Не связан с Anthropic. Nimbo — фанатский маскот по мотивам ChatGPT и компаньона из приложения Codex. Не связан с OpenAI. Nook — фанатский маскот по мотивам логотипа OpenCode. Не связан с проектом OpenCode. Noodle — фанатский маскот по мотивам фенека, которого любят те, кто пользуется ComfyUI. Не связан с Comfy Org.
+Salty — фанатский маскот по мотивам маскота [Basalt](https://github.com/jesdga95/basalt). Не связан с проектом Basalt. Moby — фанатский маскот по мотивам кита DeepSeek. Не связан с DeepSeek. Brick — фанатский маскот по мотивам Claude и Clawd, маскота Claude Code. Не связан с Anthropic. Nimbo — фанатский маскот по мотивам ChatGPT и компаньона из приложения Codex. Не связан с OpenAI. Nook — фанатский маскот по мотивам логотипа OpenCode. Не связан с проектом OpenCode. Noodle — фанатский маскот по мотивам ComfyUI и фенека, которого любят его пользователи. Не связан с Comfy Org.
 
 Некоторые выходки Gus вдохновлены Desktop Goose и Untitled Goose Game. Мы с ними не связаны. Некоторые трюки Moby вдохновлены китом Docker. Мы с ними не связаны. Многие пасхалки и костюмы отсылают к фильмам, играм и мемам, и всё нарисовано нами: смотри [благодарности](https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md) (на английском).
 

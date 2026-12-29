@@ -100,7 +100,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 ## Noodle
 
-ComfyUI を使う人たちに愛されているものを、私たちなりに描きました。フェネックで、ほとんど耳です。何でも聞こえて、おかげで眠れず、できれば横になったままでいたいのです。ときどきワイヤーを食べます。
+私たちが考えた ComfyUI です。フェネックで、ほとんど耳です。何でも聞こえて、おかげで眠れず、できれば横になったままでいたいのです。ときどきワイヤーを食べます。
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="ワイヤーを食べる"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="ハープをひく"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="砂のお城を作る"></p>
 
@@ -180,7 +180,7 @@ node tools/film/edit.mjs takes out              # 編集する: banner.gif（sit
 
 ## クレジット
 
-Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。Noodle は ComfyUI を使う人たちに愛されているフェネックをもとにしたファンメイドのマスコットです。Comfy Org とは関係ありません。
+Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。Noodle は ComfyUI と、それを使う人たちに愛されているフェネックをもとにしたファンメイドのマスコットです。Comfy Org とは関係ありません。
 
 Gus のいたずらの一部は Desktop Goose と Untitled Goose Game から着想を得ています。どちらとも関係ありません。Moby の芸の一部は Docker のクジラから着想を得ています。Docker とは関係ありません。イースターエッグや衣装の多くは映画、ゲーム、ミームへのオマージュで、絵はすべて自分たちで描いています。[クレジット](../../CREDITS.md)（英語）を見てください。
 
