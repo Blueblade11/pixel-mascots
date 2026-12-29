@@ -33,7 +33,7 @@ const OWN = {
   dunk: { goodday: 'Good day', devil: 'Little devil' },
   mop: { bonk: 'Into the wall', spit: 'Spitting' },
   lump: { loaf: 'Loaf', majesty: 'Your Majesty' },
-  noodle: { nap: 'Five more minutes', wire: 'Ate a wire' },
+  noodle: { nap: 'Five more minutes', wire: 'Not a noodle' },
 };
 export const MASCOTS = Object.keys(OWN);
 export const NAMES = {

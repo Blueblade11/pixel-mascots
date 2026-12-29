@@ -283,7 +283,7 @@ export const TAKES = {
       n.call(q => n.takeApart(q), true);
     })()`,
   },
-  /* Noodle makes himself a nest of wires, sleeps in it, Gus joins him, and he eats it up again */
+  /* Noodle makes himself a nest of wires, sleeps in it, Gus joins him, and he winds it up again */
   wires: {
     cast: ['noodle', 'gus'],
     at: { noodle: 0.5, gus: 0.9 },

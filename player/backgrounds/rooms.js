@@ -1878,7 +1878,7 @@ const EXTRA = {
       t.ell(-24, 37, 3, 3, d);
     });
     for (let i = 0; i < 7; i++) p.rect(-20 + i * 2, 43 + Math.round(Math.sin((i * 2 + 4) / 4.2) * 3.4), 1, 34 - i * 5, '#fff4d8');
-    /* a cupboard for wires. They are sorted, by taste */
+    /* a cupboard for wires. They are sorted, by colour */
     under(p, 138, 86, 24);
     p.wood(139, 34, 22, 52, '#8a5a40');
     for (let r = 0; r < 4; r++) {

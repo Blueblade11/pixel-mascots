@@ -1,7 +1,7 @@
 /* What Noodle does when you ask him for it: the special moves. The format is described in ../README.md. */
 PIXEL_MASCOTS.noodle.acts = [
   { id: 'harp', name: 'Play the harp', play: async s => { const p = s.pet, l = s.invite(); for (const g of l) g.do(async x => { x.dir = x.x < p.x ? 1 : -1; x.loop(x.pick('listen')); await x.wait(7000); await x.act('party'); }, 14000); s.set('harp'); await s.wait(7800); await s.play('dance'); } },
-  { id: 'wire', name: 'Eat a wire', play: 'wire' },
+  { id: 'wire', name: 'Catch a wire', play: 'wire' },
   { id: 'dig', name: 'Dig a hole', play: 'dig' },
   { id: 'unfinished', name: 'Show us your tail', play: 'unfinished' },
   { id: 'castle', name: 'Build a castle', play: 'castle' },

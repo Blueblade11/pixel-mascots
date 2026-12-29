@@ -339,7 +339,7 @@ function den(p, x, y, slab) {
     }
   });
   p.rect(x - 1, y - 1, w + 2, ROOM.h + 1, INK);
-  /* grass that likes it dry, and what he hasn't eaten yet of the wires */
+  /* grass that likes it dry, and what is left over of the wires */
   for (const [at, k] of [
     [x - 2, 0],
     [x + 30, 1],

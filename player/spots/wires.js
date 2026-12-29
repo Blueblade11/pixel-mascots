@@ -1,19 +1,21 @@
-/* A nest of wires, every cable that was lying around. He pulls one after the other out from under the edge and throws it on the
-   heap, until it is soft enough. When it has to go he eats it like spaghetti. The colours are the ones of the nodes. */
+/* A nest of wires, every cable that was lying around. He digs them out from under the edge, and they fly over his back onto the
+   heap, until it is soft enough. When it has to go he winds them all up on a reel. The colours are the ones of the nodes. */
 import { INK, arc, ease, hash, lerp, mix, picture, ramp, stick } from './draw.js';
 
-const AT = [16, -16], // his mouth, from his feet, with his head up
+const TAU = Math.PI * 2;
+const PAWS = 10, // his front paws, from his feet
+  REEL = 26, // and where the reel stands, from there too
   LOOP = 24,
   IN = 6400,
-  OUT = 5600;
+  OUT = 6800;
 const COLOURS = ['#e2495b', '#ffc83d', '#6fbf5a', '#6cc4ec', '#b48cf0', '#ff8a35', '#f6a0d0'],
   EDGE = '#3a2c48';
-/* When he throws and when he swallows, in parts of the time it takes. His own picture does it at the same moments (`nest` and
-   `unnest` in his drawings) */
+/* When he digs one out and when he winds one up, in parts of the time it takes. His own picture does it at the same moments
+   (`nest` and `unnest` in his drawings) */
 export const THROWS = [0.08, 0.21, 0.34, 0.47, 0.6, 0.73],
-  FLIES = 0.07,
-  SLURPS = [0.05, 0.2, 0.35, 0.5, 0.65, 0.8],
-  SLURP = 0.13;
+  FLIES = 0.1,
+  WINDS = [0.06, 0.2, 0.34, 0.48, 0.62, 0.76],
+  WIND = 0.13;
 const N = THROWS.length;
 
 const cable = (p, points, c, edge = EDGE) => {
@@ -100,49 +102,91 @@ const sparks = (p, f) => {
 };
 
 const coming = ({ t, at }) => {
-  const [x0, y0] = at || [-70, -16],
-    side = Math.sign(x0),
-    n = THROWS.filter(a => t >= a + FLIES).length;
+  const n = THROWS.filter(a => t >= a + FLIES).length;
   return {
     far: picture(p => lay(p, heap(n).far)),
     near: picture(p => {
       lay(p, heap(n).near);
+      if (!at) return;
+      const side = Math.sign(at),
+        x0 = at + side * PAWS;
       THROWS.forEach((a, i) => {
-        const k = ramp(t, a, a + FLIES);
-        if (!at || k <= 0 || k >= 1) return;
+        const c = COLOURS[(i * 3) % 7],
+          up = ramp(t, a - 0.07, a),
+          k = ramp(t, a, a + FLIES);
+        /* a loop of it comes up between his paws */
+        if (up > 0 && k <= 0)
+          cable(
+            p,
+            Array.from({ length: 26 }, (_, j) => [x0 - 5 + j * 0.4, -9 * up * arc(j / 25)]),
+            c,
+          );
+        if (k <= 0 || k >= 1) return;
         const x = lerp(x0, side * 6, k),
-          y = lerp(y0, -10, k) - 20 * arc(k),
-          turn = k * 5 * -side;
-        cable(p, Array.from({ length: 46 }, (_, j) => { const w = j / 9 + turn, r = 3 + j / 9; return [x + Math.cos(w) * r, y + Math.sin(w) * r * 0.8]; }), COLOURS[(i * 3) % 7]); // prettier-ignore
+          y = lerp(-6, -10, k) - 34 * arc(k),
+          turn = k * 6 * -side;
+        cable(p, Array.from({ length: 46 }, (_, j) => { const w = j / 9 + turn, r = 3 + j / 9; return [x + Math.cos(w) * r, y + Math.sin(w) * r * 0.8]; }), c); // prettier-ignore
       });
     }),
   };
 };
-/* t: 0 to 1. He has the end of one in his mouth, it gets shorter, and the heap is that much lower */
-const eaten = ({ t, at }) => {
-  const [x0, y0] = at || [-70, -16],
-    side = Math.sign(x0),
-    n = N - SLURPS.filter(a => t >= a + SLURP * 0.4).length;
+/* the reel, with n wires on it. turn: how far it has turned; down: how far it is still under the edge */
+const reel = (p, x, n, turn, down) => {
+  const y = -11 + down,
+    low = (q, u, v, w, h, c) => v < 0 && q.rect(u, v, w, Math.min(h, -v), c);
+  p.part(q => {
+    for (const s of [-1, 1])
+      for (let j = 0; j < 11; j++) low(q, Math.round(x + s * (1 + j * 0.6)) - 1, Math.round(y + j), 2, 1, '#8b8794');
+  });
+  const disc = (r, c, edge) => {
+    const fill = q => {
+      for (let v = -r; v <= r; v++) {
+        const w = Math.round(Math.sqrt(r * r + r * 0.6 - v * v));
+        low(q, Math.round(x) - w, Math.round(y) + v, w * 2 + 1, 1, c);
+      }
+    };
+    if (edge) p.part(fill);
+    else fill(p);
+  };
+  disc(9, '#6a5fa0', true);
+  disc(8, '#8d82c4');
+  for (let i = n; i > 0; i--) disc(2 + i, COLOURS[((i - 1) * 3) % 7]);
+  disc(2, '#f1e3c4');
+  for (let i = 0; i < 3; i++) {
+    const a = turn + (i * TAU) / 3;
+    low(p, Math.round(x + Math.cos(a) * 7), Math.round(y + Math.sin(a) * 7), 2, 2, '#3a2c48');
+  }
+};
+/* t: 0 to 1. He turns the reel with his paw, wire after wire runs onto it, and the heap is that much lower */
+const wound = ({ t, at }) => {
+  const n = N - WINDS.filter(a => t >= a + WIND * 0.3).length,
+    side = Math.sign(at || -1),
+    x0 = (at || side * 70) - side * REEL,
+    down = 24 * (1 - ease(ramp(t, 0, 0.05)) + ease(ramp(t, 0.93, 0.99)));
   return {
     far: picture(p => lay(p, heap(n).far)),
     near: picture(p => {
       lay(p, heap(n).near);
-      SLURPS.forEach((a, i) => {
-        const k = ramp(t, a, a + SLURP);
-        if (!at || k <= 0 || k >= 1) return;
+      if (!at) return;
+      WINDS.forEach((a, i) => {
+        const k = ramp(t, a, a + WIND);
+        if (k <= 0 || k >= 1) return;
         const c = COLOURS[(i * 3) % 7],
-          long = 1 - ease(ramp(k, 0.4, 1)),
-          whip = 7 * Math.sin(k * 26) * ramp(k, 0.4, 0.7),
-          to = [side * 20, -6],
+          long = 1 - ramp(k, 0.3, 1) ** 1.5,
+          whip = 6 * Math.sin(k * 26) * ramp(k, 0.3, 0.7),
+          from = [x0, -20],
+          to = [side * 4, -4],
           l = [];
-        for (let j = 0; j <= 40; j++) {
-          const v = (j / 40) * long;
-          l.push([lerp(x0, to[0], v), lerp(y0, to[1], v) + 9 * arc(v) * (1 - 0.6 * ramp(k, 0.4, 1)) + whip * v]);
+        for (let j = 0; j <= 44; j++) {
+          const v = (j / 44) * long;
+          l.push([lerp(from[0], to[0], v), lerp(from[1], to[1], v) - 5 * arc(v) + whip * v]);
         }
         cable(p, l, c);
         const [x, y] = l.at(-1);
-        if (k > 0.4) p.part(q => q.rect(Math.round(x) - 1, Math.round(Math.min(-4, y)) - 1, 4, 4, '#f1e3c4'), INK);
+        if (k > 0.35) p.part(q => q.rect(Math.round(x) - 1, Math.round(Math.min(-4, y)) - 1, 4, 4, '#f1e3c4'), INK);
       });
+      const turned = WINDS.reduce((s, a) => s + ease(ramp(t, a, a + WIND)), 0);
+      if (down < 23) reel(p, x0, N - n, -side * turned * TAU * 1.5, down);
     }),
   };
 };
@@ -163,14 +207,18 @@ export const WIRES = {
       [a * IN, i % 2 ? 'whoosh' : 'pop'],
       [(a + FLIES) * IN, 'rustle'],
     ]),
-    out: SLURPS.map(a => [(a + SLURP * 0.4) * OUT, 'slurp']),
+    out: WINDS.flatMap(a => [
+      [a * OUT, 'whirr'],
+      [(a + WIND) * OUT, 'clink'],
+    ]),
   },
   loop: LOOP,
-  calls: (p, k) => ({ id: p.pack.spot.unpacks[k], cycles: 1 }),
-  with: (p, far) => ({ at: [far - Math.sign(far) * AT[0], AT[1]] }),
+  /* he digs with his back to it */
+  calls: (p, k) => ({ id: p.pack.spot.unpacks[k], cycles: 1, ...(k === 'in' && { dir: -p.dir }) }),
+  with: (p, far) => ({ at: far }),
   pic: s => {
     if (s.k === 'in') return coming(s);
-    if (s.k) return eaten({ ...s, t: 1 - s.t });
+    if (s.k) return wound({ ...s, t: 1 - s.t });
     return {
       far: heap(N).far,
       near: picture(p => {

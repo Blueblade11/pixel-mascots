@@ -18,9 +18,9 @@ Object.assign(own, {
   pace: { id: 'pace', speed: ANIM.pace.speed },
   moves: Object.fromEntries([['walk'], ['run'], ['flee', { hidden: true }], ['carry'], ['sneak'], ['sleepwalk', { level: 2 }], ['skate', { wear: WARM, ice: true }]].map(([k, more]) => [k, { id: k, speed: ANIM[k].speed, ...more }])),
   mishap: { odds: .05, level: 2, play: MISHAP },
-  cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [24, 11], word: 'NOM', tell: 'yawn', eats: true },
+  cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [33, 35], word: 'CHOP', tell: 'yawn' },
   pranks: { wiring: 5, pillow: 5, overhear: 4 }, // what he starts with the others, see player/drowsy.js
-  insulated: true, // he has eaten so many wires
+  insulated: true, // all that fur
   foods: [{ id: 'date', name: 'Date', eat: 'eat' }, { id: 'noodles', name: 'Noodles', eat: 'eat-noodles' }, { id: 'pancake', name: 'Pancakes', eat: 'eat-pancake' }, { id: 'cricket', name: 'Cricket', eat: 'eat-cricket' }, { id: 'melon', name: 'Melon', eat: 'eat-melon' }, { id: 'popcorn', name: 'Popcorn', eat: 'eat-popcorn', rarity: 'common' }, { id: 'pear', name: 'Prickly pear', eat: 'eat-pear', rarity: 'uncommon' }],
   things: [
     { id: 'musicbox', name: 'Music box', use: 'lullaby', quick: true }, { id: 'jigsaw', name: 'Jigsaw piece', use: 'puzzle', quick: true }, { id: 'tome', name: 'Bedtime story', use: 'story', quick: true, says: true }, { id: 'spool', name: 'Spool of wire', use: 'knit', quick: true }, { id: 'bucket', name: 'Bucket of sand', use: 'castle', quick: true }, { id: 'dice', name: 'Lucky number', use: 'seed', quick: true },
@@ -66,7 +66,7 @@ Object.assign(own, {
     { id: 'spindle', name: 'A hundred years', hint: 'Do not touch the needle', wear: ['court'], reward: 'tip' },
   ],
   achievements: [
-    { id: 'noodles-10', name: 'He was named after it', how: 'Feed him noodles 10 times', when: { count: 'feed:noodles', of: 10 } }, { id: 'clock-5', name: 'He will hold it against you', how: 'Give him an alarm clock 5 times', when: { count: 'item:clock', of: 5 } }, { id: 'wires-10', name: 'It was only a wire', how: 'See him eat 10 wires', when: { count: 'anim:wire', of: 10 } }, { id: 'harp-10', name: 'Forty-seven strings', how: 'Have him play the harp 10 times', when: { count: 'anim:harp', of: 10 } },
+    { id: 'noodles-10', name: 'He was named after it', how: 'Feed him noodles 10 times', when: { count: 'feed:noodles', of: 10 } }, { id: 'clock-5', name: 'He will hold it against you', how: 'Give him an alarm clock 5 times', when: { count: 'item:clock', of: 5 } }, { id: 'wires-10', name: 'It was only a wire', how: 'See him catch 10 wires', when: { count: 'anim:wire', of: 10 } }, { id: 'harp-10', name: 'Forty-seven strings', how: 'Have him play the harp 10 times', when: { count: 'anim:harp', of: 10 } },
     { id: 'thrown', name: 'What a noise', how: 'Throw him into the wall and into space', when: { secretsOf: ['wall', 'space'] } }, { id: 'prompts', name: 'Somebody typed it', how: 'See the armchair, the astronaut and the wrong number of ears', when: { secretsOf: ['armchair', 'horse', 'count'] } }, { id: 'hats', name: 'It doesn\'t fit over the ears', how: 'Try on every hat', when: { each: LOOKS.head.map(c => 'wear:' + c) } }, { id: 'furs', name: 'Another seed', how: 'Try on all of his colours', when: { each: Object.keys(FURS).map(c => 'colour:' + c) } },
   ],
   post: ['Here. I kept it warm for you.', 'It is under your pillow. It was under mine.'], // beside a parcel nobody has opened yet (player/post.js)

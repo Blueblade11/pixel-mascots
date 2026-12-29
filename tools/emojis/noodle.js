@@ -100,23 +100,15 @@ const m = (module.exports = {
       posed(face(m, { eyes: { kind: 'closed' }, mouth: 'small', ears: [52, 62] }), -8, 0.86, 0.8, -8, -18) +
       letterZ(122, 34, 1.1, 8) +
       letterZ(142, 8, 0.8, 14),
-    /* it was an important one */
+    /* round his neck, and it was an important one */
     wire: () => {
-      const d = 'M-22 44 C-26 84 -4 124 44 112 M84 112 C124 128 156 96 142 58';
+      const d = 'M-14 78 C-12 116 34 128 64 128 C94 128 140 116 142 78';
       return (
-        posed(face(m, { eyes: look(0.8, 0.5, { lid: 0.28 }), brows: [[5, 8], [5, 8]] }), 0) + // prettier-ignore
-        tube(d, '#8b62e0', 9) +
-        only(path('M-19 50 C-20 82 0 114 42 108 M88 109 C122 120 148 94 138 62', 'none', { s: '#c9b2ff', w: 3 })) +
-        solid(
-          'M44 102 C52 96 76 96 84 102 V118 C76 126 52 126 44 118Z',
-          '#ffffff',
-          path('M57 94 V130 M71 94 V130', 'none', { s: '#b9aecb', w: 3.5 }),
-          { s: m.ink },
-        ) + // prettier-ignore
-        oval(-22, 40, 10, 10, '#e08a3c', {}) +
-        oval(142, 52, 10, 10, '#3fa7a0', {}) +
-        spark(18, 132, 1) +
-        spark(112, 134, 0.8)
+        posed(face(m, { eyes: look(0.8, 0.5, { lid: 0.28 }), brows: [[5, 8], [5, 8]], mouth: 'small' }), 0, 0.88, 0.88, 0, -12) + // prettier-ignore
+        tube(d, '#8b62e0', 10) +
+        only(path('M-10 86 C-4 112 36 123 64 123 C92 123 132 112 138 86', 'none', { s: '#c9b2ff', w: 3 })) +
+        oval(-14, 74, 10, 10, '#e08a3c', {}) +
+        oval(142, 74, 10, 10, '#3fa7a0', {})
       );
     },
   },

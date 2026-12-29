@@ -128,9 +128,9 @@ There are 148 animations, each also a GIF in [`mascots/lump/gifs/`](mascots/lump
 
 ## Noodle
 
-Our take on ComfyUI: a fennec, and mostly ears. He hears everything, he sleeps through none of it, and he would rather do it lying down. Every now and then he eats a wire.
+Our take on ComfyUI: a fennec, and mostly ears. He hears everything, he sleeps through none of it, and he would rather do it lying down. Every now and then he hunts a wire.
 
-<p><img src="mascots/noodle/gifs/wire.gif" width="190" alt="Eating a wire"> <img src="mascots/noodle/gifs/harp.gif" width="190" alt="Playing the harp"> <img src="mascots/noodle/gifs/castle.gif" width="190" alt="Building a sandcastle"></p>
+<p><img src="mascots/noodle/gifs/wire.gif" width="190" alt="Catching a wire"> <img src="mascots/noodle/gifs/harp.gif" width="190" alt="Playing the harp"> <img src="mascots/noodle/gifs/castle.gif" width="190" alt="Building a sandcastle"></p>
 
 There are 166 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/noodle/gifs).
 

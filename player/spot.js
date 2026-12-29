@@ -1090,8 +1090,9 @@ export class Spot {
     this.put();
   }
   async watches(p, k) {
-    const { id, ...o } = this.def.calls(p, k);
-    p.player.play(id, { dir: p.dir, cycles: 0, ...o, brings: true });
+    const { id, dir = p.dir, ...o } = this.def.calls(p, k);
+    p.dir = dir; // some work with their back to it
+    p.player.play(id, { dir, cycles: 0, ...o, brings: true });
     await p.each(() => !this.going);
   }
   /* everybody gets out, and it goes back where it came from */

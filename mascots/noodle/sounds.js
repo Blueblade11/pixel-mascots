@@ -68,7 +68,7 @@
       shake: { 8: 'rustle', 16: 'flap', 24: 'flap', 40: 'rustle' },
       yawn: { 12: 'yawn' },
       unfinished: { 16: 'noise', 44: 'what', 88: 'noise', 104: 'glad' },
-      wire: { 24: 'munch', 48: 'chew', 72: 'chew', 109: 'gulp', 122: 'glad' },
+      wire: { 12: 'nose', 38: 'hop', 53: 'thump', 66: 'glad', 105: 'whoosh', 110: 'what' },
       gaveup: { 10: 'slide', 54: 'sigh', 60: 'hop', 88: 'sigh', 98: 'glad' },
       chase: { 4: 'what', 14: 'glad', 28: 'glad', 42: 'glad', 64: 'munch', 76: 'what' },
       scratch: { 14: 'rustle', 26: 'rustle', 38: 'rustle', 50: 'rustle', 62: 'purr' },
@@ -77,8 +77,8 @@
       listen: { 48: 'hm', 88: 'what', 98: 'glad' },
       sneeze: { 6: 'nose', 14: 'nose', 27: 'sneeze', 48: 'what' },
       harp: { 0: 'part' },
-      nest: { 94: 'glad' },
-      unnest: { 86: 'gulp' },
+      nest: { 4: 'crumble', 18: 'crumble', 32: 'crumble', 46: 'crumble', 60: 'crumble', 74: 'crumble', 90: 'glad' },
+      unnest: { 96: 'glad' },
       dig: { 10: 'crumble', 24: 'crumble', 38: 'crumble', 52: 'crumble', 66: 'crumble', 86: 'glad' },
       castle: { 15: 'knock', 35: 'knock', 55: 'knock', 72: 'rustle', 102: 'glad' },
       stack: { 12: 'knock', 38: 'knock', 64: 'knock', 94: 'oh', 124: 'clatter', 150: 'sigh' },
@@ -184,7 +184,7 @@
       'steal-zen': { 8: 'gong', 40: 'hm', 84: 'snooze', 104: 'thump', 120: 'snore' },
       'steal-orchestra': { 14: 'tick', 20: 'tick', 26: 'opera', 118: 'boom', 152: 'crowd' },
       'steal-qblock': { 30: 'hop', 37: 'knock', 40: 'coin', 48: 'what', 66: 'splat', 76: 'noodle', 100: 'chew', 130: 'glad' },
-      'steal-wire': { ...again([24, 40, 56], 'munch'), 68: 'gulp' },
+      'steal-wire': { ...again([24, 40, 56], 'knock'), 66: 'glad' },
     },
     bag: { first: tail, last: { 12: 'rustle', 5: 'rustle' } }, // out of the tail, and back in
     soft: {
