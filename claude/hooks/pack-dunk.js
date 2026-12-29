@@ -844,7 +844,7 @@ beg"],full:["full"],kick:["flap"],growing:["grow"],hello:["bow","wave"],coin:["c
 "woozy"],air:["fall"],land:["land"],music:["fiddle"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["fiddle-wait"],scared:["scared"],slip:["slip"],
 sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],unmoved:["count"],snubbed:["tuts"],leap:["leap"],party:["cheer"],hero:["hero"],takeoff:["takeoff"],touchdown:[
 "touchdown"]},glide:[44,60],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak"],["fly",{level:2}],["glide",{hidden:!0}],
-["skate",{wear:SNOWY,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[30,27],word:"\
+["skate",{wear:SNOWY,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[27,23],word:"\
 SNIP",tell:"tuts"},pranks:{glove:5,halves:5,returns:5},loves:["rain"],foods:[{id:"bread",name:"Bread",eat:"eat"},{id:"peas",name:"Peas",eat:"eat-peas"},{id:"sandwich",name:"Cucumbe\
 r sandwich",eat:"eat-sandwich"},{id:"tart",name:"Cherry tart",eat:"eat-tart",rarity:"common"}],things:[{id:"key",name:"Your key",use:"keyback",quick:!0},{id:"shoe",name:"Somebody's\
  shoe",use:"polish",quick:!0},{id:"letter",name:"His post",use:"letter",quick:!0,says:!0},{id:"tome",name:"Long novel",use:"story",quick:!0},{id:"stone",name:"Flat stone",use:"ston\

@@ -216,6 +216,16 @@
   --lava: #f2c46d;
   --on: #7c5310;
 }
+.friend[data-mascot='dunk'] {
+  --bg: #14272a;
+  --s1: #1b3336;
+  --s2: #28494a;
+  --line: #44696a;
+  --ink: #f6f3e6;
+  --mut: #b4cac2;
+  --lava: #f2c14e;
+  --on: #2a6e58;
+}
 .surprise.brick span {
   top: 84px;
   text-shadow:
@@ -621,4 +631,12 @@
     0 3px #23252b,
     -3px 0 #23252b,
     0 -3px #23252b;
+}
+.surprise.dunk span {
+  top: 84px;
+  text-shadow:
+    3px 0 #1b3336,
+    0 3px #1b3336,
+    -3px 0 #1b3336,
+    0 -3px #1b3336;
 }

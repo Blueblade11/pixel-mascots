@@ -30,6 +30,7 @@ const OWN = {
   brick: { snap: 'Snap', wall: 'Talking to a wall' },
   nimbo: { rain: 'Raining', crash: 'Crashed' },
   nook: { home: 'Nobody home', move: 'Moving out' },
+  dunk: { goodday: 'Good day', devil: 'Little devil' },
 };
 export const MASCOTS = Object.keys(OWN);
 export const NAMES = {
@@ -41,6 +42,7 @@ export const NAMES = {
   brick: 'Brick',
   nimbo: 'Nimbo',
   nook: 'Nook',
+  dunk: 'Dunk',
 };
 export const emojisOf = id => ({ ...MOODS, ...OWN[id] });
 
