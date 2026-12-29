@@ -112,7 +112,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 <p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="3匹のネズミが Lump を運ぶ"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="キュウリに飛び上がる"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="幸運を招く手"></p>
 
-アニメーションは 145 種類あり、どれも [`mascots/lump/gifs/`](../../mascots/lump/gifs) に GIF があります。
+アニメーションは 148 種類あり、どれも [`mascots/lump/gifs/`](../../mascots/lump/gifs) に GIF があります。
 
 ## 自分のマスコット
 

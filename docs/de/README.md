@@ -112,7 +112,7 @@ Eine Katze, die noch nie einen Schritt gegangen ist. Drei Mäuse tragen Lump auf
 
 <p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="Drei Mäuse tragen Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="Erschrickt vor einer Gurke"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="Eine Pfote für das Glück"></p>
 
-Es gibt 145 Animationen, jede auch als GIF in [`mascots/lump/gifs/`](../../mascots/lump/gifs).
+Es gibt 148 Animationen, jede auch als GIF in [`mascots/lump/gifs/`](../../mascots/lump/gifs).
 
 ## Deine eigenen
 

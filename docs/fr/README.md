@@ -112,7 +112,7 @@ Un chat qui n'a jamais fait un pas. Trois souris portent Lump sur un coussin, et
 
 <p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="Trois souris portent Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="Sursaute devant un concombre"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="Une patte pour la chance"></p>
 
-Il y a 145 animations, chacune aussi en GIF dans [`mascots/lump/gifs/`](../../mascots/lump/gifs).
+Il y a 148 animations, chacune aussi en GIF dans [`mascots/lump/gifs/`](../../mascots/lump/gifs).
 
 ## Les tiennes
 

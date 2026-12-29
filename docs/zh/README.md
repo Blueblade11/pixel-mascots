@@ -112,7 +112,7 @@
 
 <p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="三只老鼠抬着 Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="被黄瓜吓得跳起来"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="招财的爪子"></p>
 
-共有 145 个动画，每个在 [`mascots/lump/gifs/`](../../mascots/lump/gifs) 里也有 GIF。
+共有 148 个动画，每个在 [`mascots/lump/gifs/`](../../mascots/lump/gifs) 里也有 GIF。
 
 ## 你自己的
 
