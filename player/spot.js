@@ -36,7 +36,7 @@ const some = ([a, b]) => a + Math.random() * (b - a);
 
 /* how far in front somebody is while he sits in one, or gets in or out: '' for where he always is. He keeps to it himself (Pet.draw) */
 const raise = (p, z = '') => {
-  p.above = z;
+  p.inFront = z;
   if (p.root) p.root.style.zIndex = z;
 };
 

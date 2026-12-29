@@ -1,7 +1,9 @@
 /* The things of their own besides Gus's nest: a tub and a campfire (player/spot.js, player/spots) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { packs } from '../dist/pixel-mascots.mjs';
+import { Pet } from '../player/pet.js';
 import { Spots, defOf } from '../player/spot.js';
 
 const FAR = Infinity,
@@ -176,4 +178,13 @@ test('Rollo turns his lamp off for bed, and Gus turns it on again', () => {
   assert.equal(px({ asleep: true, low: true, mood: 'lit' }), px({ low: true, mood: 'lit' }));
   assert.ok(tease.when({ dark: true }) && !tease.when({ dark: false }));
   assert.ok(flicks.off > 0 && flicks.off < 1);
+});
+
+test('nothing that is noted down on a mascot has the name of something it can do', () => {
+  const files = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)].filter(
+    f => f.endsWith('.js') && f !== 'odds.js',
+  ); // p is a pace in there
+  for (const f of files)
+    for (const [all, name] of readFileSync(`player/${f}`, 'utf8').matchAll(/\bp\.(\w+) (?:\|\||\?\?)?= /g))
+      assert.notEqual(typeof Object.getOwnPropertyDescriptor(Pet.prototype, name)?.value, 'function', `${f}: ${all}`);
 });
