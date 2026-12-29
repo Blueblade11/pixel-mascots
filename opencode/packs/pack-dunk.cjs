@@ -184,14 +184,14 @@ round(y)-rows.length+deep,rows,pal,flip2)},PUD=9,puddle=(d,k,f=0,x=PUD)=>{if(k<.
 .95&&(raw(d,x+a*(3+11*t),y,i%2?"#7cc7ff":"#d8f0ff"),raw(d,x+a*(3+11*t),y+1,"#5b9bec"))}},DUNKED={...reach(PUD+1,63,-68),lean:-30,tail:0,eye:"shut"},OVERIT={...reach(PUD+2,47,-44),lean:-12,
 eye:"open"},given=o=>!!(o?.inHand||o?.lying),TURN=1,GROWN=1,AWAY=0,GRIPS={brush:[-4,2],tome:[-5,3],letter:[-5,7],stone:[-3,3],boat:[-7,2],shoe:[-1,9],key:[0,9],cup:[-4,1],stove:[-2,
 19],trunk:[-3,16],pipe:[-3,2],drawer:[-7,6],sock:[0,9],sheet:[-11,5],gift:[-2,11],glove:[-3,6],bread:[-3,3],sandwich:[-7,3],tart:[-5,2],peas:[-6,5],plate:[-7,1],hat:[-6,5],ball:[-3,
-4],musicbox:[-5,7],typer:[-8,10]},gripOf=id=>GRIPS[id]||(b=>b&&!ITEMS[id].pulls?[Math.min(-1,4-(b[0]>>1)),Math.min(b[1]>>1,6)]:[-3,3])(ITEMS[id]?.box),pull=(a,k,P,m)=>{let[tx,ty]=a.
-at,[gx,gy]=gripOf(a.item),meal=a.back==="gone"&&!given(P.o),q=glide(k*100,[0,{}],[14,OVERIT],[28,DUNKED],[46,DUNKED],[62,{hy:-2,hx:-1,ha:14,lean:4}],[70,{hy:-1,ha:6}],[86,{...reach(
-clamp(tx-gx,6,18),Math.min(ty-gy,53),-26),lean:-9}],[100,{}]);for(let n in REST)n in q&&(P[n]=k<.7?q[n]:lerp(P[n],q[n],1-go(k,.9,1)));k>.3&&k<.46&&(P.tail+=1.6*Math.sin(k*140)),P.eye=
-q.eye||(k>.5&&k<.72?"happy":"calm"),meal&&(P.eye="calm");let[x,y]=tip(P),on=go(k,.82,.9);return{x:lerp(x+gx,tx,on),y:lerp(y+gy,ty,on),size:k>.36?1:0,beak:k<.86,pool:Math.min(go(k,0,
-.16),1-go(k,.64,.86)),k}},SILVER=["#7d7f97","#b9bccf","#f0f2fa"],CHINA=["#b9c3e2","#f3f6fd","#ffffff"],LINEN=["#cfd6ea","#ffffff","#ffffff"],NAVY=["#1c2036","#2d3557","#4d5a8c"],PINE=[
-"#12664e","#23966f","#5fd3a3"],ROSE=["#d2557f","#ff8fb0","#ffd0dc"],row=(d,x,y,c,...l)=>l.forEach(([i,j,w=1,h=1])=>rect(d,x+i,y+j,w,h,c));Object.assign(ITEMS,{hanky:(d,x,y)=>{part(
-d,l=>poly(l,[[x-4,y-8],[x+5,y-7],[x+4,y-1],[x,y+.9],[x-4,y-2]]),LINEN,{tidy:!1}),row(d,x,y,"#5b9bec",[-3,-6],[2,-2])},watch:(d,x,y)=>{part(d,l=>ell(l,x,y-3.4,3.6,3.6),GOLD),ell(d,x,
-y-3.4,2.3,2.3,PAPER),row(d,x,y,INK,[0,-5,1,2],[1,-3]),part(d,l=>rect(l,x-1,y-9,2,1),GOLD,{tidy:!1})},card:(d,x,y)=>{part(d,l=>rect(l,x-4,y-5,9,6),["#d9cfae",PAPER,WHITE],{tidy:!1}),
+4],musicbox:[-5,7],typer:[-8,10]},gripOf=id=>GRIPS[id]||(b=>b&&!ITEMS[id].pulls?[Math.min(-1,(b[1]<9?1:3)-(b[0]>>1)),Math.min(b[1]>>1,6)]:[-3,3])(ITEMS[id]?.box),pull=(a,k,P,m)=>{let[
+tx,ty]=a.at,[gx,gy]=gripOf(a.item),meal=a.back==="gone"&&!given(P.o),q=glide(k*100,[0,{}],[14,OVERIT],[28,DUNKED],[46,DUNKED],[62,{hy:-2,hx:-1,ha:14,lean:4}],[70,{hy:-1,ha:6}],[86,
+{...reach(clamp(tx-gx,6,18),Math.min(ty-gy,53),-26),lean:-9}],[100,{}]);for(let n in REST)n in q&&(P[n]=k<.7?q[n]:lerp(P[n],q[n],1-go(k,.9,1)));k>.3&&k<.46&&(P.tail+=1.6*Math.sin(k*
+140)),P.eye=q.eye||(k>.5&&k<.72?"happy":"calm"),meal&&(P.eye="calm");let[x,y]=tip(P),on=go(k,.82,.9);return{x:lerp(x+gx,tx,on),y:lerp(y+gy,ty,on),size:k>.36?1:0,beak:k<.86,pool:Math.
+min(go(k,0,.16),1-go(k,.64,.86)),k}},SILVER=["#7d7f97","#b9bccf","#f0f2fa"],CHINA=["#b9c3e2","#f3f6fd","#ffffff"],LINEN=["#cfd6ea","#ffffff","#ffffff"],NAVY=["#1c2036","#2d3557","#\
+4d5a8c"],PINE=["#12664e","#23966f","#5fd3a3"],ROSE=["#d2557f","#ff8fb0","#ffd0dc"],row=(d,x,y,c,...l)=>l.forEach(([i,j,w=1,h=1])=>rect(d,x+i,y+j,w,h,c));Object.assign(ITEMS,{hanky:(d,x,y)=>{
+part(d,l=>poly(l,[[x-4,y-8],[x+5,y-7],[x+4,y-1],[x,y+.9],[x-4,y-2]]),LINEN,{tidy:!1}),row(d,x,y,"#5b9bec",[-3,-6],[2,-2])},watch:(d,x,y)=>{part(d,l=>ell(l,x,y-3.4,3.6,3.6),GOLD),ell(
+d,x,y-3.4,2.3,2.3,PAPER),row(d,x,y,INK,[0,-5,1,2],[1,-3]),part(d,l=>rect(l,x-1,y-9,2,1),GOLD,{tidy:!1})},card:(d,x,y)=>{part(d,l=>rect(l,x-4,y-5,9,6),["#d9cfae",PAPER,WHITE],{tidy:!1}),
 row(d,x,y,PINE[1],[-2,-3,5],[-2,-1,3])},glove:(d,x,y)=>inked(d,x-6,y-6,[".....ww......","....www......",".wwwwwwwwbcc.","wwwwwwwwwbccc",".ssswwwwwbccc","wwwwwwwwsbccc",".ssswwwss.c\
 c."],{w:WHITE,s:"#c3cbe0",b:"#5b9bec",c:"#e6ebf8"}),cup:(d,x,y)=>{part(d,l=>rect(l,x-5,y,11,1),CHINA,{tidy:!1}),part(d,l=>{rect(l,x+4,y-5,2,1),rect(l,x+5,y-5,1,3)},CHINA,{tidy:!1}),
 part(d,l=>{rect(l,x-3,y-6,7,4),rect(l,x-2,y-3,5,3)},CHINA,{tidy:!1}),rect(d,x-2,y-6,5,1,"#a9642c"),row(d,x,y,PINE[1],[-2,-4,1,1],[0,-4],[2,-4])},pot:(d,x,y)=>{part(d,l=>{rect(l,x-9,
