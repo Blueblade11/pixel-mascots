@@ -237,7 +237,7 @@ export const TAKES = {
     cast: ['dunk', 'gus'],
     at: { dunk: 0.45, gus: 0.97 },
     before: 1,
-    seconds: 52,
+    seconds: 64,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('dunk'), n = w.spots.of(o);
       o.go(() => o.play('puddle'), 'act');
@@ -252,7 +252,7 @@ export const TAKES = {
     cast: ['gus', 'mop'],
     at: { gus: 0.06, mop: 0.9 },
     before: 1,
-    seconds: 55,
+    seconds: 68,
     start: `void (async () => {
       const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('mop'), n = w.spots.of(o);
       o.go(() => o.play('confide'), 'act');
