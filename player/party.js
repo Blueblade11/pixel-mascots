@@ -236,7 +236,15 @@ export class Party {
         return { way, by, box, good: !!by * 2 + !!box + w.exits(me.ground, -way) * 1.5 };
       };
     const near = me.x - me.ground.x0 < me.ground.x1 - me.x ? 1 : -1,
-      { way, by, box } = [cast(near), cast(-near)].reduce((a, b) => (b.good > a.good ? b : a));
+      { way, ...best } = [cast(near), cast(-near)].reduce((a, b) => (b.good > a.good ? b : a)),
+      /* where it is too narrow for that the little ones do it, who need no room */
+      short = (by, box) => {
+        const need = me.half * 2 + ((by ? by.half * 2.15 + 84 * u : 99 * u) + (box ? box.half * 2.15 + 35 * u : 37 * u));
+        const g = w.together.stage(me, need);
+        return need > g.x1 - g.x0;
+      },
+      by = short(best.by) ? null : best.by,
+      box = short(by, best.box) ? null : best.box;
     /* ---- where everybody stands, counted from the birthday child, on in the way the trolley comes ---- */
     const wide = q => q.half * 1.15,
       reach = by && this.gripOf(by, way),
@@ -247,8 +255,9 @@ export class Party {
       spots = new Map([[me, 0]]);
     if (by) spots.set(by, cart - off);
     if (box) spots.set(box, gap + laid);
-    let back = cart - (by ? off + wide(by) : 58 * u),
+    let back = cart - (by ? off + wide(by) + 10 * u : 58 * u), // and its tail
       front = box ? gap + laid + wide(box) : gap + 16 * u;
+    const core = [back, front]; // what has to be seen
     for (const q of guests.filter(q => !spots.has(q)).sort((a, b) => stars.includes(b) - stars.includes(a))) {
       if (front <= -back) {
         spots.set(q, front + wide(q));
@@ -260,12 +269,14 @@ export class Party {
     }
     const g = w.together.stage(me, front - back),
       [x0, x1] = [g.x0, g.x1],
-      lo = way > 0 ? -back : front, // how much room it needs on the left
-      hi = way > 0 ? front : -back,
+      [b, f] = front - back > x1 - x0 ? core : [back, front],
+      lo = way > 0 ? -b : f, // how much room it needs on the left
+      hi = way > 0 ? f : -b,
       mid = lo + hi > x1 - x0 ? x0 + ((x1 - x0) * lo) / (lo + hi) : clamp(me.x, x0 + lo, x1 - hi),
       spot = q => clamp(mid + way * spots.get(q), x0 + q.half, Math.max(x0 + q.half, x1 - q.half)),
       base = () => s.ground.y + u;
     let T = mid + way * cart; // the middle of the trolley
+    s.star = me; // in front of everybody where it is too narrow for all
     s.eyes = () => T;
     const faces = q => {
       q.dir = Math.sign(T - q.x) || q.dir;
