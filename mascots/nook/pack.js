@@ -59,6 +59,7 @@ Object.assign(own, {
     { id: 'decree', name: 'By order of the king', hint: 'It is a very long letter', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
+  stages: { lighthouse: { scene: 'nightsea', up: [0, 16], down: [156, 174], high: 80 }, baba: { scene: 'birches', up: [0, 16], down: [172, 190] } },   // the scenes behind his easter eggs (player/staged.js)
   copies: { 'gus:door': 'steal-door', 'nimbo:hal': 'steal-hal', 'cobble:pass': 'steal-pass', 'brick:qblock': 'steal-qblock' },
   achievements: [
     { id: 'pies-10', name: 'Left out to cool', how: 'Give him 10 pies', when: { count: 'feed:pie', of: 10 } }, { id: 'rings-25', name: 'Ding dong ditch', how: 'Ring his doorbell 25 times', when: { count: 'anim:ring', of: 25 } }, { id: 'mats-5', name: 'Open house', how: 'Give him the welcome mat 5 times', when: { count: 'item:mat', of: 5 } }, { id: 'garden-5', name: 'Best kept window box', how: 'Give him the watering can 5 times', when: { count: 'item:can', of: 5 } },

@@ -1,5 +1,5 @@
 /* One mascot: where it is, what it is doing, and what it does when you touch it. */
-import { NEVER, crisp, cutAt, ease, el, hill, lerp, mouthOf, now } from './util.js';
+import { NEVER, alone, crisp, cutAt, ease, el, hill, lerp, mouthOf, now } from './util.js';
 import { coinIcon } from './coin.js';
 import { HUNGRY, allowed, called, MAX_SNACKS, clamp, coloured, has, hungry, isWinter, levelOf, one, wearing } from './rules.js';
 import { Animator } from './animator.js';
@@ -128,7 +128,7 @@ export class Pet {
   /* how far the middle of it, its head and its hat, is over its usual height at this moment: in a hop, or in a tall costume */
   get peak() {
     const { W, feet, body } = this.pack,
-      px = this.player.pic,
+      px = alone(this.player.pic),
       [a, z] = [Math.max(0, Math.round(feet.x - body.w / 4)), Math.min(W - 1, Math.round(feet.x + body.w / 4))],
       usual = Math.round(feet.y - this.high / this.cell);
     if (!px) return 0;
@@ -518,14 +518,34 @@ export class Pet {
       return;
     if (room(this.dir) < this.spread[0] && room(-this.dir) > room(this.dir)) this.dir = -this.dir;
   }
-  /* before something big it takes a few steps away from the edge of the page */
-  async stage(x = this.x) {
+  /* Where the whole picture of an easter egg with a scene fits between lo and hi, and nobody is behind it. When they are too many
+     for that: where they are furthest away */
+  proscenium(x, lo, hi, wide) {
+    const [a, b] = this.range(),
+      from = Math.max(a, lo),
+      to = Math.min(b, hi),
+      l = this.world.pets.filter(q => q !== this && !q.gone && (q.heading || q.on) === this.key),
+      gap = at => l.reduce((n, q) => Math.min(n, Math.abs(q.bound - at) - q.half), wide);
+    if (from >= to) return x;
+    let best = clamp(x, from, to),
+      most = gap(best);
+    for (let d = 8; most < wide && d < to - from; d += 8)
+      for (const at of [x - d, x + d])
+        if (at >= from && at <= to && gap(at) > most + 1) {
+          best = at;
+          most = gap(at);
+        }
+    return best;
+  }
+  /* before something big it takes a few steps away from the edge of the page. id: what it is going to play */
+  async stage(x = this.x, id) {
     if (this.roof || this.air) return;
     const [front, back] = this.spread,
       [l, r] = this.pack.turn === 'flip' ? [front, front] : this.pack.faces < 0 ? [front, back] : [back, front],
       { x0, x1 } = this.view,
       at = x0 + l < x1 - r ? clamp(x, x0 + l, x1 - r) : (x0 + x1) / 2;
-    if (Math.abs(at - this.x) > 5) await this.walk(at === x ? at : this.free(at));
+    const to = this.pack.stages?.[id] ? this.proscenium(at, x0 + l, x1 - r, Math.max(l, r)) : at === x ? at : this.free(at);
+    if (Math.abs(to - this.x) > 5) await this.walk(to);
     this.inwards();
   }
   /* a mascot of your own can be gone from the list while the last of it is still falling */
@@ -1745,7 +1765,7 @@ export class Pet {
     this.go(async () => {
       if (this.roof && !s.anywhere) await this.down();
       /* not right in front of somebody: it needs the room */
-      if (!s.byHand) await this.stage(w.crowded(this, this.x, this.ground) ? this.free(this.x) : this.x);
+      if (!s.byHand) await this.stage(w.crowded(this, this.x, this.ground) ? this.free(this.x) : this.x, s.id);
       const stage = (this.scene = new Scene(this)),
         found = () => {
           if (stage.open) this.world.found(this, s);

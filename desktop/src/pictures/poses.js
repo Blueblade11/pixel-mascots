@@ -45,11 +45,13 @@ export function posesOf(l, at, only) {
   );
   return { things, frames };
 }
+/* one from before easter eggs had a scene looks as it did then */
+const before = ([id, f, o], pack) => (pack?.stages?.[id] && !o.solo ? [id, f, { ...o, solo: true, plain: true }] : [id, f, o]);
 /* and the parts of one of them again, as print() takes them. things: the pictures, loaded   packOf: a mascot by its id */
 export const partsOf = (parts, things, packOf) =>
   parts.map(p =>
     p.pet
-      ? { ...p, pack: packOf(p.pet) }
+      ? { ...p, shown: before(p.shown, packOf(p.pet)), pack: packOf(p.pet) }
       : 'thing' in p
         ? { ...p, sheet: things[p.thing] }
         : p.mid

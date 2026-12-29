@@ -75,6 +75,7 @@ Object.assign(own, {
     { id: 'salute', name: 'One shot for the king', hint: 'A castle has its own way to say good day', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
+  stages: { wilson: { scene: 'island', up: [0, 14], down: [234, 250], sides: [58, 58], high: 78 }, bridge: { scene: 'bay', up: [6, 24], down: [178, 198], sides: [58, 58], high: 78 }, oz: { scene: 'emerald', up: [0, 13], down: [188, 206] }, golem: { scene: 'oldtown', up: [2, 18], down: [140, 158] }, igloo: { scene: 'arctic', up: [0, 14], down: [142, 158] }, rave: { scene: 'boardwalk', up: [0, 12], down: [128, 142], sides: [60, 60], high: 76 } },   // the scenes behind his easter eggs (player/staged.js)
   copies: { 'cobble:sword': 'steal-sword', 'moby:blocks': 'steal-blocks', 'bruno:slab': 'steal-slab', 'cobble:boulder': 'steal-boulder' },
   achievements: [
     { id: 'click-25', name: 'Click, click', how: 'See him snap his pincers 25 times', when: { count: 'anim:click', of: 25 } }, { id: 'lump-5', name: 'You are what you eat', how: 'Give him 5 lumps of clay', when: { count: 'feed:lump', of: 5 } }, { id: 'bricks-10', name: 'Building permit', how: 'Give him small bricks 10 times', when: { count: 'item:bricks', of: 10 } }, { id: 'cactus-5', name: 'Free hugs', how: 'Give him the cactus 5 times', when: { count: 'item:cactus', of: 5 } },

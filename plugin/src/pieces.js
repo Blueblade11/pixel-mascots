@@ -49,7 +49,14 @@ export function createPieces({ React, h, t, useStore }) {
     const data = React.useMemo(() => {
       const id = anim || (hangs ? pack.hang.states.idle[0] : pack.states.idle[0]),
         f = anim ? Math.floor(pack.total(id) * 0.55) : 0;
-      return cut(pack, pack.draw(id, f, pack.dress(wear, colour)), pack.body.w + pad, pack.body.h + pad, hangs, !anim);
+      return cut(
+        pack,
+        pack.draw(id, f, { ...pack.dress(wear, colour), solo: 1 }),
+        pack.body.w + pad,
+        pack.body.h + pad,
+        hangs,
+        !anim,
+      );
     }, [pack, anim, wear, colour, pad, hangs]);
     return h(Pic, { data, max: size, k: tall && k * data.h > tall ? Math.floor((tall / data.h) * 4) / 4 || 0.25 : k });
   }
@@ -65,7 +72,7 @@ export function createPieces({ React, h, t, useStore }) {
     }, [pack, id]);
     const data = React.useMemo(() => {
       const dress = pack.dress(pack.wear[0].id, pack.colours[0]?.id);
-      return cut(pack, pack.draw(id, f % pack.total(id), { ...dress, cycles: 1e6 }), pack.body.w + 34, pack.body.h + 27);
+      return cut(pack, pack.draw(id, f % pack.total(id), { ...dress, cycles: 1e6, solo: 1 }), pack.body.w + 34, pack.body.h + 27);
     }, [pack, id, f]);
     return h(Pic, { data, max: size });
   }

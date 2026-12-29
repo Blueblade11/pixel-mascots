@@ -1,7 +1,7 @@
 /* What becomes of Brick's and Nimbo's easter eggs when somebody else walks into them. Works like the rest of twists.js, which
    takes these in: s is the stage of the one whose easter egg it is, g the one who walks in, id the drawing that belongs to it. */
 import { clamp } from './rules.js';
-import { ease, hill, lerp } from './util.js';
+import { alone, ease, hill, lerp } from './util.js';
 import { hop, until } from './plays.js';
 import { at, beside, face, holds, lend, near, over, quick, sulk } from './twists.js';
 
@@ -14,7 +14,7 @@ const stands = x => x.loop(x.pick('quiet'));
 /* how high the drawing of somebody is right now, over its feet: where one can stand on it */
 const topOf = p => {
   const { W, feet } = p.pack,
-    pic = p.player.pic;
+    pic = alone(p.player.pic);
   for (let y = 0; pic && y < feet.y; y++) if (pic[y * W + feet.x]) return (feet.y - y - 2) * p.cell;
   return p.high;
 };

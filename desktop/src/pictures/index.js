@@ -1,6 +1,6 @@
 /* From a moment to a picture you can keep. A moment that is kept is: what is written about it (facts.js), the sheets with the
    mascots on them (cut.js), how long each is shown, and which one is the moment itself. */
-import { aim, cutOut, round } from './cut.js';
+import { aim, cutOut, round, stageIn } from './cut.js';
 import { factsOf, lookOf, recordOf } from './facts.js';
 import { FORMATS, little as small } from './formats.js';
 import { apart, moveUp } from '../pick.js';
@@ -29,15 +29,20 @@ export function take({ list: all, i, only, store, now, film = true }) {
     lead = only || m.on?.by || m.crew[0]?.id,
     at = aim(m, lead);
   if (!at) return null;
-  const { l, still } = film ? round(list, i) : { l: [m], still: 0 };
+  const { l, still } = film ? round(list, i) : { l: [m], still: 0 },
+    stage = stageIn([m, ...l], at, lead),
+    on = l.map(x => stageIn([x], at, lead)?.on ?? 1);
   return {
     ...recordOf({ m, at, store, now }),
     box: at.box,
     ground: at.ground,
+    /* x: where whoever it belongs to stands on the sheet */
+    ...(stage && { stage: { scene: stage.scene, x: Math.round(stage.x - at.left), flip: stage.flip } }),
     cuts: l.map(x => cutOut(x, at, lead)),
     ms: l.map((x, q) => Math.min(500, Math.round((l[q + 1]?.t ?? x.t + 100) - x.t))),
     still,
     ...(l.some(x => x.dark) && { dark: l.map(x => x.dark || 0) }),
+    ...(stage && film && on.some(k => k < 1) && { on }), // how far the sun has got in each
     ...(film && { poses: posesOf(l, at, lead) }),
   };
 }

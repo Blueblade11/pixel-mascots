@@ -63,6 +63,7 @@ Object.assign(own, {
     { id: 'ballad', name: 'Requests are not taken', hint: 'The minstrel only knows one song', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
+  stages: { twister: { scene: 'prairie', up: [2, 18], down: [150, 172], sides: [58, 58], high: 86 }, clocktower: { scene: 'oldtown', up: [0, 14], down: [172, 190] }, starry: { scene: 'starry', up: [2, 18], down: [190, 212], moves: [22, 98] }, kinto: { scene: 'north', up: [2, 16], down: [142, 158], moves: [32, 52, 126, 146] }, sheep: { scene: 'pasture', up: [2, 18], down: [172, 190] }, poppins: { scene: 'chimneys', up: [0, 14], down: [158, 174] } },   // the scenes behind his easter eggs (player/staged.js)
   copies: { 'bruno:rain': 'steal-rain', 'rollo:runner': 'steal-runner', 'gus:singin': 'steal-singin', 'moby:rainbow': 'steal-rainbow' },
   achievements: [
     { id: 'drizzle-25', name: 'Chance of rain', how: 'See him drizzle 25 times', when: { count: 'anim:drizzle', of: 25 } }, { id: 'cookies-10', name: 'Accept all', how: 'Give him 10 cookies', when: { count: 'feed:cookie', of: 10 } }, { id: 'plant-5', name: 'Green fingers', how: 'Give him the plant 5 times', when: { count: 'item:plant', of: 5 } }, { id: 'pad-5', name: 'High score', how: 'Give him the game pad 5 times', when: { count: 'item:pad', of: 5 } },

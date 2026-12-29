@@ -47,10 +47,11 @@ export async function claude(ids) {
         resolveDir: at('player/').pathname,
         contents: `import { achievementsFor } from './book.js';
 import { badge } from './icons.js';
+import { staged } from './staged.js';
 ${ids.map(id => `import ${id}${waiting.includes(id) ? `, { clock as ${id}Clock }` : ''} from './pack-${id}.js';`).join('\n')}
 ${waiting.map(id => `${id}Clock(setTimeout);`).join('\n')}
 export const packs = [${ids}];
-for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); }`,
+for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); staged(p); }`,
       }));
     },
   };

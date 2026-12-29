@@ -49,7 +49,7 @@ const MAKE = {
   thing: (pack, id) => pack.thing(id, 0),
   /* one moment out of an animation */
   play: (pack, id, wear) =>
-    cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), pack.dress(wear, pack.colours[0]?.id)), 14),
+    cut(pack, pack.draw(id, Math.floor(pack.total(id) * 0.55), { ...pack.dress(wear, pack.colours[0]?.id), solo: 1 }), 14),
   badge: (pack, id, got) => pack.badge(id, got !== 'none' && got),
 };
 /* what is whole already */

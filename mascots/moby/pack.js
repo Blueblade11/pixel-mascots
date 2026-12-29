@@ -56,6 +56,7 @@ Object.assign(own, {
     { id: 'lookout', name: 'Land in sight', hint: 'The admiral is looking for an island', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
+  stages: { kaiju: { scene: 'burning', up: [2, 18], down: [132, 150] }, dick: { scene: 'stormsea', up: [0, 12], down: [130, 142] }, dune: { scene: 'dunes', up: [0, 14], down: [196, 214] }, busstop: { scene: 'rainwood', up: [0, 14], down: [158, 174] }, leap: { scene: 'sunsea', up: [0, 12], down: [96, 110] } },   // the scenes behind his easter eggs (player/staged.js)
   copies:    { 'rollo:magic': 'steal-magic', 'gus:ballet': 'steal-ballet', 'bruno:bow': 'steal-bow', 'rollo:chomp': 'steal-chomp' },
   achievements: [
     { id: 'spout-25', name: 'Thar he blows', how: 'See his fountain 25 times', when: { count: 'anim:spout', of: 25 } }, { id: 'krill-10', name: 'Only 40 million to go', how: 'Give him 10 bowls of krill', when: { count: 'feed:krill', of: 10 } }, { id: 'bottles-5', name: 'Pen pals', how: 'Give him 5 bottles', when: { count: 'item:bottle', of: 5 } }, { id: 'clams-5', name: 'A whole pod', how: 'Open 5 clams', when: { count: 'item:clam', of: 5 } },

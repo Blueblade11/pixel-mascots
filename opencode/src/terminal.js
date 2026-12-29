@@ -104,6 +104,7 @@ export default Plugin.define({
       openPage(url);
       ctx.ui.toast.show({ title: 'Pixel mascots', message: `Opened in your browser: ${url}`, variant: 'info' });
     };
+    for (const p of player.packs) p.loose = true; // a scene behind somebody would hide the messages
     const stage = player.createStage({
       packs: player.packs,
       key: 'opencode-pixel-mascots',

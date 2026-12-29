@@ -1,6 +1,6 @@
 /* What many of the backgrounds have, drawn once so that it is as detailed in one as in the other: mountains, grass, sand, snow,
    pebbles, and walls of houses */
-import { HIGH, INK, L, R, across, along, bump, hash, mix, rough, th, tones } from './brushes.js';
+import { B, HIGH, INK, L, R, across, along, bump, hash, mix, rough, th, tones } from './brushes.js';
 
 const same = c => c;
 /* a row of mountains. Spurs run down from each top, with their light on the left and their shadow on the right, and snow lies
@@ -137,3 +137,46 @@ export function plaster(p, x, y, w, h, c, { seed = 1, foot = '#a89a92' } = {}) {
     p.put(x + i, y + h - 1, (x + i + 1) % 3 === 0 ? fa : fb);
   }
 }
+
+/* water from a row down: the further to the front, the darker, with light on the crests. cols: far to near; glint: [far, near] */
+export const sea = (p, from, cols, [far, near], much = 0.87) => {
+  for (let y = from; y < B; y++)
+    for (let x = L; x < R; x++) {
+      const v = (y - from) / 26 + (th(x, y) - 0.5) * 0.14,
+        l = hash(Math.floor((x + y * 9) / (4 + (y - from + 4) * 0.22)) + y * 19);
+      p.put(
+        x,
+        y,
+        y === from
+          ? far
+          : l > much
+            ? v < 0.4
+              ? far
+              : near
+            : cols[Math.min(cols.length - 1, Math.max(0, Math.floor(v * cols.length)))],
+      );
+    }
+};
+/* the light of a sun or a moon on the water below it */
+export const path = (p, x, from, c, wide = 5) => {
+  for (let y = from; y < B; y++) {
+    const w = wide + (y - from) * 0.5;
+    for (let i = -w; i <= w; i++)
+      if (hash(Math.floor((i + y * 5) / 4) + y * 7) > 0.35 + (Math.abs(i) / w) * 0.6) p.put(x + i, y, c);
+  }
+};
+export const streaks = (p, l, [a, b]) => {
+  for (const [x, y, w] of l) {
+    p.rect(x, y, w, 1, a);
+    p.rect(x + 4, y + 1, w * 0.7, 1, b);
+  }
+};
+
+/* the windows of a house seen from far away, some of them lit */
+export const windows = (p, x, y, w, h, lit, c, seed, sx = 4, sy = 5) => {
+  for (let j = y + 3; j < y + h - 2; j += sy)
+    for (let i = x + 2; i < x + w - 2; i += sx) {
+      const v = hash(i * 1.3 + j * 7.7 + seed);
+      if (v > 0.42) p.rect(i, j, 2, sy > 4 ? 3 : 2, v > 0.7 ? lit : mix(lit, c, 0.6));
+    }
+};

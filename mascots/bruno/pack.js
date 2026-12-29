@@ -44,6 +44,7 @@ Object.assign(own, {
   crowd: { ripple: 'scared', boom: 'scared', fine: 'scared', duel: 'scared', flood: 'scared', wig: 'laugh', cub: 'laugh', space: 'scared' }, // how the others take his easter eggs
   slots: LOOKS,
   dress: (outfit, colour) => ({ outfit, colour }),
+  stages: { cub: { scene: 'savanna', up: [0, 14], down: [128, 142], moves: [16, 48] }, bow: { scene: 'sunsea', up: [2, 16], down: [112, 126] }, stop: { scene: 'rainwood', up: [0, 14], down: [158, 174] }, sphinx: { scene: 'dunes', up: [2, 18], down: [156, 172] }, wig: { scene: 'boardwalk', up: [2, 16], down: [126, 142] }, duel: { scene: 'canyon', up: [2, 16], down: [158, 174] }, balloons: { scene: 'north', up: [2, 16], down: [158, 174], moves: [58, 90, 122, 148] } },   // the scenes behind his easter eggs (player/staged.js)
   copies:    { 'cobble:boulder': 'steal-boulder', 'rollo:spider': 'steal-spider', 'gus:ballet': 'steal-ballet', 'moby:caught': 'steal-caught' },   // whose easter egg he has a version of his own of, after he has watched it
   secrets: [
     { id: 'stop', name: 'The bus is late', hint: 'Two of them wait in the rain' }, { id: 'bench', name: 'A box of chocolates', hint: 'You never know what you are going to get' }, { id: 'surf', name: 'The big one', hint: 'He has waited for this wave all his life' }, { id: 'mona', name: 'What is he thinking', hint: 'Everybody comes to Paris to see him' },

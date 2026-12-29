@@ -145,6 +145,14 @@ A mascot that can hang from the top has `hang: { feet, up, walk, states }` as we
 - `rider` (optional): `{ id, without }`, somebody small who lives on it and can fly off: its item, and the option of the drawing that leaves it out
 - `spell` (optional): `{ play, f, at, side }`, how it does magic on somebody's snack in the scene `spell`: the animation, the frame in which the magic leaves, the art pixel it leaves from, and the side it can only turn to
 - `brings` (optional): `{ hat: hand }`, what it holds with a hat when nothing else is picked for the hand. It keeps that when somebody takes the hat
+- `stages` (optional): the scenes behind its easter eggs, like `{ cub: { scene: 'savanna', up: [0, 14], down: [128, 142] } }`. A
+  framed picture rises out of the floor between the frames `up` and sinks again between `down`, counted from when the prop is
+  out. `sides: [left, right]` and `high` make it smaller than the whole drawing. `moves: [from, to]`
+  is when something in the scene goes its way, like the sun that rises, and with two more frames it goes back again. The scenes
+  are in `player/backgrounds/stages.js` and `scenery.js`, drawn with the brushes of the backgrounds, so they also fill a photo in the book. Your drawing
+  holds only what stands in front: no sky, no sun, no water. What it needs where there is no scene, in a terminal, goes behind
+  `if (o.plain)`. Words in a scene are drawn backwards when `flip` is set, because the page turns the whole picture round. A new
+  scene needs a name for the cards in the book, `stage_…` in `desktop/src/words.js`. See `player/staged.js`
 - `copies` (optional): `{ 'rollo:magic': 'steal-magic' }`, its own version of somebody else's secret, which it may play after watching
 - `lifts` (optional): for a take-off that starts with a run, `{ run, at }`: the frames where it starts to run and where its feet leave the ground
 - `props` (optional): what others take from it in `player/twists.js`, as pictures made by the same functions that draw the easter egg, with `from` (the bottom middle, from its feet) and `grip`. `hands: { items, rect, at }` lets it carry what it takes from somebody else: its list of items, how it draws a rectangle, and where its grip is from the spot its items are drawn at. `up: true` is for a hand (a sword is held upright), and then `whole` and `cell` of its art go with it, so the fingers close round the hilt. Things others brought (`player/hands.js`) are given to it the same way, standing on their bottom middle like its own. Without `hands` the picture follows its mouth

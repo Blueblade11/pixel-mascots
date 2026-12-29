@@ -139,10 +139,13 @@ export function factsOf(r, t) {
     day: dayOf(d),
     clock: clockOf(d),
     wears: r.wears || t('nothing'),
-    where: t(`back_${lookOf(r).scene.split(':')[0]}`),
+    where: t(stageOf(r) ? `stage_${r.stage.scene}` : `back_${lookOf(r).scene.split(':')[0]}`),
     nr: r.nr ? t('nrOf', { n: r.nr[0], all: r.nr[1] }) : r.who.length > 1 ? t('friendsN', { n: r.who.length }) : '',
   };
 }
+const stageOf = r => (backgrounds.STAGES.includes(r.stage?.scene) ? r.stage : null);
 /* where it is. A moment from before there was a choice is at home with the one it is about */
-export const lookOf = r =>
-  lookAt([r.back, backgrounds.OWN[r.by]].find(x => backgrounds.SCENES.includes(x)) || 'meadow', new Date(r.at));
+export const lookOf = r => ({
+  ...lookAt([r.back, backgrounds.OWN[r.by]].find(x => backgrounds.SCENES.includes(x)) || 'meadow', new Date(r.at)),
+  ...(stageOf(r) && { stage: r.stage }),
+});

@@ -86,6 +86,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
         if (!x) return x;
         const cuts = await Promise.all(x.cuts.map(image));
         x.dark?.forEach((k, i) => k && (cuts[i].dark = k));
+        x.on?.forEach((k, i) => (cuts[i].on = k));
         return { ...x, cuts };
       });
       f.catch(() => films.delete(id));
@@ -331,7 +332,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
         id = a || (pack.anims[egg.id] ? egg.id : [pack.states.idle].flat(2).find(x => pack.anims[x])),
         /* somebody who is away in the middle of it is there before or after */
         there = [0.5, 0.35, 0.65, 0.2, 0.8].map(x => Math.round(pack.total(id) * x)),
-        full = x => boxOf(pack.draw(id, x, {}), pack.W, pack.H),
+        full = x => boxOf(pack.draw(id, x, { solo: 1 }), pack.W, pack.H),
         /* the first picture whose outline looks like something */
         look = [f, ...there.filter(full), 0].filter(x => x != null);
       let shape;
@@ -403,7 +404,8 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       v.moving,
       moving => ({ moving }),
     ],
-    [t('book_where'), placesOf(r), pictures.lookOf(r).scene, place => ({ place })],
+    /* an easter egg with a scene of its own stays there */
+    ...(pictures.lookOf(r).stage ? [] : [[t('book_where'), placesOf(r), pictures.lookOf(r).scene, place => ({ place })]]),
   ];
   const wrap = text => {
     const out = [''];

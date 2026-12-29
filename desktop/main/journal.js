@@ -52,6 +52,11 @@ export function cleanMoment(raw) {
     nr: Array.isArray(raw.nr) ? [whole(raw.nr[0], 0, 999), whole(raw.nr[1], 0, 999)] : null,
     box: boxed(raw.box),
     ground: whole(raw.ground, 0, 400),
+    /* the scene of an easter egg: which one, where whoever it belongs to stands, and whether it is turned round */
+    ...(typeof raw.stage?.scene === 'string' &&
+      /^[a-z]{1,30}$/.test(raw.stage.scene) && {
+        stage: { scene: raw.stage.scene, x: whole(raw.stage.x, 0, 400), flip: raw.stage.flip === true },
+      }),
     as: AS.includes(raw.as) ? raw.as : 'card',
     ...(typeof raw.back === 'string' && PLACE.test(raw.back) && { back: raw.back }), // the background it has
     fresh: raw.fresh === true, // its card hasn't been seen yet
@@ -72,6 +77,7 @@ export function cleanFilm(raw) {
     cuts,
     ms: cuts.map((_, i) => whole(raw.ms?.[i], 20, 2000)),
     still: whole(raw.still, 0, cuts.length - 1),
+    ...(Array.isArray(raw.on) && { on: cuts.map((_, i) => share(raw.on[i] ?? 1)) }), // how far the sun in the scene has got
     ...(Array.isArray(raw.dark) && { dark: cuts.map((_, i) => share(raw.dark[i])) }), // how dark it was behind them
     ...(poses && { poses }),
   };

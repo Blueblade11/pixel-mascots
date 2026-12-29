@@ -38,6 +38,7 @@
 - Fixed: in some pictures everybody stood below the ground or hung in the air above it, when they were on a window or in the middle of a jump.
 - Fixed: Brick and Nook no longer start a campfire. They have no fire, so everybody sat down around nothing.
 - **Easter eggs fit two screens of different height.** What marches, flies, falls or floats through them keeps to the floor, the edges and the top of the screen it is on. In Brick's "One of them moved" the bricks on the lower side of two screens used to stand below the edge, where nobody could see them. The same is fixed in about 25 other easter eggs and scenes, and water stands on the floor of each screen now.
+- **Scenes behind easter eggs.** 35 of them are played in front of a framed picture now, which rises out of the floor and sinks again: Bruno's sunrise over the savanna, Gus on top of the skyscraper, Moby in a stormy sea, Salty in the old mine, Brick under the northern lights, Nimbo as he paints a starry night, Nook in the birch wood, and many more. When Gus, Nimbo or Bruno fly, the land goes by far below. Keep a moment of one, and that scene fills the whole postcard, photo, card or film, with the sun still rising in Bruno's.
 
 ## 0.3.0
 

@@ -14,8 +14,8 @@ function behind(w, h, feet, cut, look, top = 6, paint = () => {}) {
   let dy = feet - ground;
   if (b[1] + dy < top) dy = Math.min(top - b[1], h - 4 - b[3]);
   dy = Math.round(dy);
-  const at = ms => {
-    const c = backdrop({ w, h, feet: ground + dy, ms, ...look });
+  const at = (ms, on) => {
+    const c = backdrop({ w, h, feet: ground + dy, ms, on, ...look });
     paint(c.getContext('2d'));
     return c;
   };
@@ -282,7 +282,7 @@ export function card({ facts, cut, look, words }) {
 
   /* the picture */
   const feet = h - 14,
-    behindIt = kind === 'egg' && rays(w, h, feet - Math.min(70, 8 + highOf(cut) / 2)),
+    behindIt = kind === 'egg' && !look.stage && rays(w, h, feet - Math.min(70, 8 + highOf(cut) / 2)),
     { under, ...at } = behind(w, h, feet, cut, look, 6, y => behindIt && y.drawImage(behindIt, 0, 0)),
     [over, o] = make(w, h);
   gloss(o, w, h, kind);

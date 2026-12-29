@@ -49,3 +49,4 @@ export { edit, open, pixels, sizeOf, tagsOf, unzip, written, zip } from './open.
 export { MOVES, mover } from './moves.js';
 export { PICS } from './pictures.js';
 export { createShelf } from './shelf.js';
+export { sceneOf } from './staged.js';

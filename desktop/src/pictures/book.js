@@ -31,7 +31,7 @@ export const LEFT = PX + 18,
 function drawn(pack, id, f, wear = pack.wear[0].id, colour = pack.colours[0]?.id) {
   if (!pack.anims[id]) id = [pack.states.idle].flat(2).find(x => pack.anims[x]);
   const [c, g] = make(pack.W, pack.H);
-  paint(c, pack.W, pack.H, pack.draw(id, f, { dir: -1, ...pack.dress?.(wear, colour) }));
+  paint(c, pack.W, pack.H, pack.draw(id, f, { dir: -1, ...pack.dress?.(wear, colour), solo: 1 }));
   const { data } = g.getImageData(0, 0, pack.W, pack.H);
   let [a, b, r, d] = [pack.W, pack.H, 0, 0];
   for (let y = 0, i = 3; y < pack.H; y++)

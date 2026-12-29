@@ -28,6 +28,7 @@ Object.assign(own, {
   thing: (id, o) => kit.as(o, () => kit.crop(l => kit.ITEMS[id](l, 30, 50))),
   lifts: { run: 3, at: 18 },                                                       // his take-off: runs from frame 3, in the air from 18
   blamed: true, pranks: { chase: 4, wake: 3, fish: 3, hat: 3 }, loves: ['rain'], grabs: .34,                               // what he starts with the others, and how far into `snatch` he has it
+  stages: { singin: { scene: 'wetstreet', up: [2, 16], down: [142, 158] }, kong: { scene: 'skyline', up: [2, 18], down: [148, 166] }, nils: { scene: 'north', up: [2, 16], down: [158, 174], moves: [32, 54, 132, 154] }, joust: { scene: 'lists', up: [2, 16], down: [134, 150] }, wingman: { scene: 'deck', up: [2, 16], down: [124, 140] } },   // the scenes behind his easter eggs (player/staged.js)
   copies:    { 'cobble:sword': 'steal-sword', 'rollo:magic': 'steal-magic', 'moby:orchestra': 'steal-opera', 'bruno:zen': 'steal-zen' },   // whose easter egg he has a version of his own of, after he has watched it
   /* the nest that stays on the page when he gets up, see player/nest.js: how he builds it, sits in it, takes it apart, and gets somebody out of it */
   nest: { ...kit.NEST, build: 'nest', sits: ['nest', 'brood'], apart: 'unnest', torn: kit.torn, pic: kit.nestPic, left: kit.nestLeft, name: 'A nest',

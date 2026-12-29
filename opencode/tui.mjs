@@ -308,18 +308,18 @@ pixels.cell().map(x=>x/scale()):size()==="large"?[1,2]:[2,4],letters=()=>({w:gra
 {size:grain,page:()=>page,edge:EDGE}),box=ground.element(()=>place&&{...place,h:3}),low=()=>{let b=bar();return b&&page&&{x:b.x,y:Math.min(under(side),page.y+page.h),w:b.width,h:1}},
 foot=ground.element(low),deep=()=>page&&place?depths(page,place,low(),Math.ceil(LEAST/grain()[0])):[],floors=[0,1,2,3].map(i=>ground.element(()=>deep()[i]&&{...deep()[i],h:1})),bar=()=>side&&
 !side.isDestroyed?sidebarOf(side):null,messages=()=>{let{list:l,cards}=list;return l&&!l.isDestroyed?cards.filter(b=>!b.isDestroyed&&b.y>=l.y+ROOM&&b.y<l.y+l.height-1).map(ground.of):
-[]},visit=url=>{openPage(url),ctx.ui.toast.show({title:"Pixel mascots",message:`Opened in your browser: ${url}`,variant:"info"})},stage=player2.createStage({packs:player2.packs,key:"\
-opencode-pixel-mascots",kept:{save:copy(stored.save),settings:copy(stored.settings)},letters:letters(),density:1,still:()=>!1,screens:()=>deep().map(q=>{let[w,h]=grain();return{x0:(q.
-x-page.x)*w,y0:0,x1:(q.x-page.x+q.w)*w,y1:(q.y-page.y)*h}}),places:[{id:"box",elements:()=>place?[box]:[]},{id:"sidebar",fresh:!0,elements:()=>bar()?[foot]:[],shut:()=>[!0,!1]},{id:"\
-chat",fresh:!0,high:!0,elements:messages},{id:"ceiling",fresh:!0,hang:!0},{id:"floor",elements:()=>floors.slice(0,deep().length)}],defaults:{sound:!1,size:"small",places:["box","si\
-debar","chat","ceiling"]},onKeep(kind,v){saved={...saved,[kind]:JSON.parse(v)}},onOpen(){},onPanel(id,tab){return panel.show(tab||"care",id),!0}}),panel=createPanel({ctx,player:player2,
-stage,pixels,look,own:()=>({size:size(),blocks:stored.blocks||"auto",quick:stored.quick!==!1}),setOwn:change=>store(d=>void Object.assign(d,change)),update:()=>update(),notes:()=>visit(
-NOTES),open:url=>visit(url)}),care=createCare({ctx,player:player2,stage,shown:()=>stored.quick!==!1,hide:()=>store(d=>void(d.quick=!1)),open:id=>panel.show("care",id)}),news=null,newsTimer=null,
-installed="",where=()=>ctx.location??ctx.data.location.default(),toast=(message,variant)=>ctx.ui.toast.show({title:"Pixel mascots",message,variant}),lookNews=async()=>{clearTimeout(
-newsTimer);try{let x=ownEntry((await ctx.client.plugin.list({location:where()})).data);x&&(news=installed?{...x,version:installed,outdated:!1}:x)}catch{}gone||(newsTimer=setTimeout(
-lookNews,LOOKS))};newsTimer=setTimeout(lookNews,15e3);let update=async()=>{if(!panel.updating){panel.updating=!0,panel.told="";try{let location=where(),x=ownEntry((await ctx.client.
-plugin.list({location})).data);x?.outdated&&await ctx.client.plugin.update({location,targets:[x.target]}),installed=x?.version||"done",panel.told="The new version is installed. Sta\
-rt OpenCode again to see it.",toast(panel.told,"success"),await lookNews()}catch(e){panel.told=`The update did not work: ${e?.message||e}`,toast(panel.told,"error")}panel.updating=
+[]},visit=url=>{openPage(url),ctx.ui.toast.show({title:"Pixel mascots",message:`Opened in your browser: ${url}`,variant:"info"})};for(let p of player2.packs)p.loose=!0;let stage=player2.
+createStage({packs:player2.packs,key:"opencode-pixel-mascots",kept:{save:copy(stored.save),settings:copy(stored.settings)},letters:letters(),density:1,still:()=>!1,screens:()=>deep().
+map(q=>{let[w,h]=grain();return{x0:(q.x-page.x)*w,y0:0,x1:(q.x-page.x+q.w)*w,y1:(q.y-page.y)*h}}),places:[{id:"box",elements:()=>place?[box]:[]},{id:"sidebar",fresh:!0,elements:()=>bar()?
+[foot]:[],shut:()=>[!0,!1]},{id:"chat",fresh:!0,high:!0,elements:messages},{id:"ceiling",fresh:!0,hang:!0},{id:"floor",elements:()=>floors.slice(0,deep().length)}],defaults:{sound:!1,
+size:"small",places:["box","sidebar","chat","ceiling"]},onKeep(kind,v){saved={...saved,[kind]:JSON.parse(v)}},onOpen(){},onPanel(id,tab){return panel.show(tab||"care",id),!0}}),panel=createPanel(
+{ctx,player:player2,stage,pixels,look,own:()=>({size:size(),blocks:stored.blocks||"auto",quick:stored.quick!==!1}),setOwn:change=>store(d=>void Object.assign(d,change)),update:()=>update(),
+notes:()=>visit(NOTES),open:url=>visit(url)}),care=createCare({ctx,player:player2,stage,shown:()=>stored.quick!==!1,hide:()=>store(d=>void(d.quick=!1)),open:id=>panel.show("care",id)}),
+news=null,newsTimer=null,installed="",where=()=>ctx.location??ctx.data.location.default(),toast=(message,variant)=>ctx.ui.toast.show({title:"Pixel mascots",message,variant}),lookNews=async()=>{
+clearTimeout(newsTimer);try{let x=ownEntry((await ctx.client.plugin.list({location:where()})).data);x&&(news=installed?{...x,version:installed,outdated:!1}:x)}catch{}gone||(newsTimer=
+setTimeout(lookNews,LOOKS))};newsTimer=setTimeout(lookNews,15e3);let update=async()=>{if(!panel.updating){panel.updating=!0,panel.told="";try{let location=where(),x=ownEntry((await ctx.
+client.plugin.list({location})).data);x?.outdated&&await ctx.client.plugin.update({location,targets:[x.target]}),installed=x?.version||"done",panel.told="The new version is install\
+ed. Start OpenCode again to see it.",toast(panel.told,"success"),await lookNews()}catch(e){panel.told=`The update did not work: ${e?.message||e}`,toast(panel.told,"error")}panel.updating=
 !1}},{session}=ctx.data,current=()=>{let r=ctx.ui.router.current();return r.type==="session"?r.sessionID:null},signals=createSignals({current,parentOf:id=>session.get(id)?.parentID||
 null,waiting:()=>{let here=current();return(here?session.family(here):[]).filter(id=>session.permission.list(id)?.length||session.form.list(id)?.length)},onMoment:kind=>stage.moment(
 kind)}),ends=[ctx.data.listen(({details})=>signals.hear(details.type,details.data))],on=(name,fn)=>{renderer.on(name,fn),ends.push(()=>renderer.off(name,fn))};on("focus",()=>focused=
