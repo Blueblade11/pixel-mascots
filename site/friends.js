@@ -321,6 +321,45 @@ const everybody = p => {
 };
 export const TOGETHER = everybody;
 
+/* the river early in the morning: he is up before everybody else */
+const dunk = p => {
+  sky(p, ['#4a6a94', '#7a92b4', '#b4b8c4', '#e8cdb0', '#f8e0b0']);
+  disc(p, '#fff0c0', p.w * 0.74, p.base * 0.44, 11);
+  disc(p, '#fffbe6', p.w * 0.74, p.base * 0.44, 8);
+  tops(p, '#8a9a9c', 0.52, 15, 21, 10);
+  tops(p, '#66847c', 0.6, 10, 60, 9);
+  /* mist lies on the meadow */
+  for (let i = 0; i < p.w / 18; i++) p.box('#c4ccc4', hash(i + 5) * p.w - 14, p.base * (0.66 + hash(i + 6) * 0.05), 24 + Math.round(hash(i + 7) * 30), 1);
+  water(p, 0.71, ['#4a7e98', '#5f95ac', '#a8cbd2']);
+  /* the sun in the river */
+  for (let j = 2; p.base * 0.71 + j < p.base; j += 3) {
+    const long = 5 + Math.round(hash(j + 3) * 12);
+    p.box(j % 2 ? '#ffe8ac' : '#f4d49c', p.w * 0.74 - long / 2 + (hash(j) - 0.5) * 6, p.base * 0.71 + j, long, 1);
+  }
+  /* a willow on the left, with its hair in the water */
+  const x = Math.round(p.w * 0.1),
+    top = Math.round(p.base * 0.2);
+  for (let y = top; y < p.base * 0.74; y++) {
+    const lean = Math.round(5 * Math.sin((y - top) / 34));
+    p.box('#4a3a30', x + lean, y, 7, 1);
+    p.box('#6a5444', x + lean, y, 2, 1);
+  }
+  for (let i = 0; i < 30; i++) {
+    const at = x - 34 + i * 2.6,
+      from = top - 9 + Math.abs(i - 15) * 0.9 + hash(i) * 5,
+      long = p.base * (0.26 + hash(i + 50) * 0.2);
+    for (let j = 0; j < long; j++)
+      p.box(j % 5 < 2 ? '#7a9a5a' : i % 2 ? '#4f7048' : '#628652', at + 3 * Math.sin(j / 15 + i) * (j / long), from + j, 2, 1);
+  }
+  /* reeds in front */
+  for (let i = 0; i < p.w / 11; i++) {
+    const a = hash(i + 90) * p.w,
+      high = 9 + Math.round(hash(i + 91) * 15),
+      y = p.base * 0.97 - high;
+    p.box(i % 2 ? '#3f5f48' : '#557a50', a, y, 1, high + 9);
+    if (i % 3 === 0) p.box('#7a5038', a - 1, y - 1, 3, 6);
+  }
+};
 export const FRIENDS = {
   cobble: {
     scene: columns,
@@ -425,6 +464,18 @@ export const FRIENDS = {
       'Finished. I moved one wall, you will not notice.',
       'It works. Please wipe your feet before you try it.',
       'Solved. The door is open, so you can look for yourself.',
+    ],
+  },
+  dunk: {
+    scene: dunk,
+    hello: 'Good day. I hope I am not in the way?',
+    helpers: 'Asking the ducklings, politely',
+    answers: [
+      'Done. No, no, it was a pleasure.',
+      'It is fixed. I also gave back a shoe. It was yours, I believe.',
+      'All finished. I took the liberty of tidying up behind me.',
+      'There you are. If it breaks again, it was my cousin.',
+      'I beg your pardon, that took a while. There was a queue, and I let everybody go first.',
     ],
   },
 };

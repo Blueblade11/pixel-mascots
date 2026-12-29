@@ -11,6 +11,7 @@ import { cave } from './cave.js';
 import { live, SPEED } from './live.js';
 import { meadow } from './meadow.js';
 import * as places from './places.js';
+import { river } from './river.js';
 import { rooms } from './rooms.js';
 import { seafloor } from './sea.js';
 import { sill } from './sill.js';
@@ -20,7 +21,7 @@ import * as trips from './trips.js';
 export { FEET, HIGH, SPEED, WIDE };
 export { NAMES, OWN, REWARDS, TRIPS, backsOf, nameOf } from './list.js';
 
-const DRAW = { meadow, cave, seafloor, site, sill, throne: throneRoom };
+const DRAW = { meadow, cave, river, seafloor, sill, site, throne: throneRoom };
 for (const id of ['rainforest', 'spring', 'pond', 'harbour', 'clouds', 'street']) DRAW[id] = places[id];
 for (const id of ['beach', 'city', 'desert', 'woods', 'cabin', 'moon']) DRAW[id] = trips[id];
 for (const id in rooms) DRAW['room:' + id] = rooms[id];

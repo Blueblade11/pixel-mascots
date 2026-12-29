@@ -8,13 +8,15 @@ const face = (p, q) => {
     p.dir = q.x < p.x ? -1 : 1;
   },
   /* where somebody lies who lies on top of this one */
-  top = p => (p.pack.body.h - (p.pack.body.over || 0)) * p.cell * 0.94,
+  top = p => (p.pack.body.back ?? (p.pack.body.h - (p.pack.body.over || 0)) * 0.94) * p.cell,
+  /* nobody can lie on those: there is a neck in the way */
+  NECKS = ['gus', 'dunk', 'fringe'],
   has = (p, state) => !!p.pack.states[state],
   says = (s, p, text, ms = 2200) => {
     p.say(text, null, ms);
     s.voice(p);
   };
-const STUCK = [
+const JOKES = [
   'I have to go to work.',
   'My leg has gone to sleep.',
   'I needed to be somewhere at three.',
@@ -26,6 +28,7 @@ export const SEDAN = {
   /* Somebody warm stands there. From then on nobody may move, as everybody knows who ever had one on their lap */
   lapcat: {
     lead: p => !!p.pack.pranks?.lapcat,
+    with: q => !NECKS.includes(q.pack.id),
     mood: 3,
     play: async (s, q) => {
       const p = s.pet,
@@ -45,7 +48,7 @@ export const SEDAN = {
         await x.act('scared', { rate: 1.6 });
         x.loop(x.pick('quiet'));
         await x.wait(2600);
-        says(s, x, one(STUCK), 2600);
+        says(s, x, one(JOKES), 2600);
         await x.wait(2800);
         /* very slowly now, one step to the side */
         const x0 = x.x,
@@ -70,31 +73,28 @@ export const SEDAN = {
       s.sound('thump', { x: p.x });
       s.shake(2);
       /* on top, and along with whatever is underneath */
-      s.rides = () => {
-        if (off || !here) return;
+      s.tick(() => {
+        if (off) return false;
         p.x = q.x;
         p.y = q.y - top(q);
-      };
-      s.tick(() => {
-        s.rides();
-        return !off;
+        return true;
       });
-      await s._(p.act('done', { rate: 1.2 }));
-      p.loop(p.pick('asleep'));
+      p.loop('knead', { shadow: false });
+      await s.wait(1500);
+      p.loop(p.pick('asleep'), { shadow: false });
       s.sound('purr', { by: p, x: p.x, loud: 0.7 });
       await s._(until(p, () => tried > 0 || !g.here, 12000));
       if (g.here) {
         /* one eye opens. That is enough */
-        p.loop('stare');
+        p.loop('stare', { shadow: false });
         s.sound('hm', { by: p, x: p.x });
         await s._(until(p, () => tried > 1 || !g.here, 4000));
-        p.loop(p.pick('asleep'));
+        p.loop(p.pick('asleep'), { shadow: false });
         await s.wait(2600);
-        await s._(p.act('waking'));
+        await s._(p.act('waking', { shadow: false }));
         says(s, p, 'You may go now.');
       }
       off = true;
-      s.rides = null;
       const side = q.x - s.ground.x0 > s.ground.x1 - q.x ? -1 : 1;
       await s._(hop(p, clamp(q.x + side * (p.half + q.half + 10 * s.u), ...p.range()), s.ground.y, 18 * s.u, 560));
       p.land(s.ground, p.x);
@@ -121,7 +121,7 @@ export const FOLLOWERS = {
         await x.walk(clamp(p.x + side * (p.half + x.half + 10 * s.u), ...x.range()), 'run');
         face(x, p);
         await x.every(() => sings || over);
-        x.loop(x.pick(has(x, 'shout') ? 'shout' : 'hello'));
+        x.loop(x.pick(has(x, 'sing') ? 'sing' : 'music'));
         for (let i = 0; i < 5 && !over; i++) {
           s.voice(x);
           s.bit(x.x + x.dir * 8 * s.u, x.y - x.high * 0.8, {

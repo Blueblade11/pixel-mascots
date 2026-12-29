@@ -59,9 +59,7 @@ export function frame(p, x, y, w, h, c, view) {
   const t = new Picture(w - 4, h - 4);
   view(t);
   p.part(q => q.rect(x + 2, y + 2, w - 4, h - 4, '#000000'), tones(c)[0]);
-  for (let j = 0; j < t.h; j++)
-    for (let i = Math.max(0, -(x + 2 + p.ox)); i < t.w && x + 2 + i + p.ox < p.w; i++)
-      p.data.set(t.data.subarray((j * t.w + i) * 4, (j * t.w + i) * 4 + 4), ((y + 2 + j + p.oy) * p.w + x + 2 + i + p.ox) * 4);
+  p.paste(t, x + 2 + p.ox, y + 2 + p.oy);
 }
 export function pane(p, x, y, w, h, c, view) {
   frame(p, x, y, w, h, c, view);
@@ -265,4 +263,29 @@ export const hole = (p, cx, cy, r) => {
   p.rect(cx + r / 3, cy - 3, 1, 1, '#d8f6ff');
   p.rect(cx + r / 3 - 1, cy + 2, 1, 1, '#d8f6ff');
   p.glow(cx, cy, r * 2.6, r * 2.6, '#6fd8ff', 0.3);
+};
+/* a drake in a hat, in an oval frame */
+export const portrait = (p, x, y, coat = '#5a4a72', hat = true) => {
+  p.part(t => (t.ell(x, y, 9, 11.4, '#c8963c'), t.ell(x - 0.6, y - 0.6, 8, 10.4, '#f0cc70')));
+  p.ell(x, y, 6.8, 9.2, INK);
+  p.ell(x, y, 6, 8.4, '#d8c49c');
+  p.art(
+    x - 5,
+    y - 7,
+    [
+      hat ? '...hhhh....' : '...........',
+      hat ? '...hhhh....' : '...........',
+      hat ? '...rrrr....' : '....gg.....',
+      hat ? '..hhhhhh...' : '...gggg....',
+      '...gggg....',
+      '..ogkgg....',
+      '.oogggg....',
+      '....ggg....',
+      '...wwwww...',
+      '..cccccccc.',
+      '..cycccccc.',
+      '..cccccccc.',
+    ],
+    { h: '#2b2838', r: '#b8564a', g: '#2f8a5c', k: INK, o: '#f0b43c', w: '#ffffff', c: coat, y: '#ffd45e' },
+  );
 };

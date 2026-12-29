@@ -37,8 +37,13 @@ const mascots = createMascots({
   ],
   quakes: () => stage,
   t: (key, v = {}) =>
-    ({ found: `You found a secret: ${v.name}`, badge: `Achievement: ${v.name}`, ball: 'A ball. Throw it', thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`, open: v.name })[key] ||
-    '',
+    ({
+      found: `You found a secret: ${v.name}`,
+      badge: `Achievement: ${v.name}`,
+      ball: 'A ball. Throw it',
+      thingTip: `Brought by ${v.name}\nClick to use, right-click to remove`,
+      open: v.name,
+    })[key] || '',
 });
 if (mascots.settings.size !== size) mascots.set({ size });
 /* spread out over the whole ground, until somebody is put somewhere else */
@@ -104,6 +109,9 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Say good morning', 'morning'],
         ['Stand in the way', 'block'],
         ['Drop in on Nook', 'housecall'],
+        ['Slap with a glove', 'glove'],
+        ['Share fairly with Gus', 'halves'],
+        ['Return what Gus took', 'returns'],
         ['Pull the plug', 'unplug'],
         ['Rain on somebody', 'soak'],
         ['Give a small shock', 'shock'],
@@ -146,6 +154,10 @@ const LEADS = {
   soak: 'nimbo',
   shock: 'nimbo',
   housecall: 'nook',
+  lapcat: 'lump',
+  glove: 'dunk',
+  halves: 'dunk',
+  returns: 'dunk',
 };
 async function start(id, secret) {
   const lead = LEADS[id],
@@ -205,6 +217,7 @@ const WHO = {
     brick: ['brick.html', 'Our take on Claude: a block of clay. He was here first.'],
     nimbo: ['nimbo.html', 'Our take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
     nook: ['nook.html', 'Our take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
+    dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
   },
   TIES = [
     ['Gus chases people', 'Rollo turns invisible, Salty stomps, and Bruno does not move at all.', 'chase'],
@@ -245,6 +258,9 @@ const WHO = {
       'Somebody hops in through the window. It gets loud in there, and then they come out again.',
       'housecall',
     ],
+    ['Dunk throws down his glove', 'He challenges Gus to a duel, with all the rules. Gus eats the glove.', 'glove'],
+    ['Dunk shares fairly', 'Half for him, half for Gus. Gus has never heard of halves.', 'halves'],
+    ['Dunk brings it back', 'What Gus took yesterday is at your door today, with a bow.', 'returns'],
     ['The boulder is loose', 'They run, jump over it, or get knocked flat.', 'boulder', true],
   ];
 const movers = [];
