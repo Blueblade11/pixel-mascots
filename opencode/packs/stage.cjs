@@ -515,7 +515,7 @@ lump:()=>beret({w:21,h:8,hang:1.5,deep:2}),noodle:()=>beret({w:12,h:6,hang:1,dee
 h:7,out:1,deep:2}),mop:()=>paper({w:19,h:12,out:1,brim:4,news:"#6b7690",deep:6}),lump:()=>paper({w:22,h:10,brim:4,news:"#6b7690",deep:2}),noodle:()=>paper({w:11,h:8,out:0,brim:3,news:"\
 #6b7690",deep:3})},"story:pirate":{rollo:()=>pirate({w:17,h:11}),cobble:()=>pirate({w:30,h:18,deep:3}),bruno:()=>pirate({w:23,h:14,deep:1}),gus:()=>pirate({w:14,h:10,deep:1}),brick:()=>pirate(
 {w:32,h:18,deep:3}),nimbo:()=>pirate({w:31,h:18,deep:6}),nook:()=>pirate({w:30,h:17,deep:2}),noodle:()=>pirate({w:13,h:10,deep:3}),mop:()=>pirate({w:21,h:14,deep:5}),dunk:()=>pirate(
-{w:16,h:10,deep:2}),lump:()=>pirate({w:23,h:14,deep:2})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(
+{w:16,h:10,deep:2}),lump:()=>pirate({w:23,h:14,deep:-1})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(
 14,3,7,1),pin:[0,1]}),bruno:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),gus:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),moby:()=>({...camera(
 {w:13,h:8,c:{light:"#ffe58a",mid:"#ffc62e",dark:"#c98a12",metal:"#fff1b8",shade:"#e0a52a"},pin:[0,4]}),back:{x:48,y:40,strap:"#ff8a3d"}}),brick:()=>({...camera({w:13,h:9}),cord:{at:[
 5,4.4],colours:["#ffd45e","#d99526"]}}),nimbo:()=>camera({w:15,h:8,strap:V(16,2,7,1),pin:[0,3]}),nook:()=>camera({w:11,h:7,lens:2,pin:[0,-1]}),dunk:()=>({...camera({w:11,h:8}),cord:{
