@@ -206,22 +206,56 @@ test('every celebration can be drawn with everybody, in a strip and in a whole s
   assert.deepEqual([...Object.keys(SMALL), 'move', 'act', 'show'].sort(), [...PLAYS].sort());
 });
 
+/* a flash is light that goes up and comes down again by a tenth (WCAG 2.3.1), so one quick change from dark to light is none.
+   Counted for each sixth of the picture, since a part of it can flash too */
 test('nothing flashes faster than three times a second', () => {
-  const s = new Stage(160, 90, letter),
+  const [w, h] = [240, 136],
+    s = new Stage(w, h, letter),
     light = () => {
-      let n = 0;
-      for (const c of s.px) if (c >>> 24) n += ((c & 255) * 0.3 + ((c >> 8) & 255) * 0.6 + ((c >> 16) & 255) * 0.1) / 255;
-      return n / s.px.length;
+      const n = Array(6).fill(0);
+      for (let y = 0, i = 0; y < h; y++)
+        for (let x = 0; x < w; x++, i++) {
+          const c = s.px[i];
+          if (c >>> 24)
+            n[Math.floor((x * 3) / w) + 3 * Math.floor((y * 2) / h)] +=
+              ((c & 255) * 0.3 + ((c >> 8) & 255) * 0.6 + ((c >> 16) & 255) * 0.1) / 255;
+        }
+      return n.map(v => (v * 6) / (w * h));
+    },
+    flashes = l => {
+      const at = [];
+      let [low, high, up] = [l[0], l[0], false];
+      l.forEach((v, i) => {
+        if (up) {
+          high = Math.max(high, v);
+          if (v < high - 0.1) {
+            at.push(i);
+            [low, up] = [v, false];
+          }
+        } else {
+          low = Math.min(low, v);
+          if (v > low + 0.1) [high, up] = [v, true];
+        }
+      });
+      return at;
     };
-  for (const p of packs) {
-    const a = actOf(p.id),
-      l = [];
+  assert.equal(flashes([0, 1, 0, 1, 0, 1, 1, 1]).length, 2, 'it can count');
+  const who = p => ({ pack: p, dress: p.dress('', '') });
+  for (const [id, a, p] of [
+    ...packs.map(p => [p.id, actOf(p.id), p]),
+    ['mine', actOf('mine'), packs[0]],
+    ['show', SHOW, packs[0]],
+  ]) {
+    const l = [];
     for (let t = 0; t < a.long; t += 1 / 30) {
       s.clear();
-      a.draw(s, t, { who: { pack: p, dress: p.dress('', '') }, name: 'Mira', line: 'x' });
+      a.draw(s, t, { who: who(p), name: 'Mira', line: 'x', cast: packs.slice(0, 4).map(who) });
       l.push(light());
     }
-    const jumps = l.map((v, i) => (i && v - l[i - 1] > 0.1 ? i : 0)).filter(Boolean);
-    for (const i of jumps) assert.ok(jumps.filter(j => j >= i && j < i + 30).length <= 3, `${p.id} at ${(i / 30).toFixed(1)} s`);
+    for (let part = 0; part < 6; part++) {
+      const at = flashes(l.map(v => v[part]));
+      for (const i of at)
+        assert.ok(at.filter(j => j >= i && j < i + 30).length <= 3, `${id}, part ${part}, at ${(i / 30).toFixed(1)} s`);
+    }
   }
 });

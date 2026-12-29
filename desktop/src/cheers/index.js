@@ -9,7 +9,7 @@ import { SMALL } from './small.js';
 import { Stage } from './stage.js';
 
 const FRAME = 1000 / 30,
-  ROWS = 300, // a big one is never finer than this
+  ROWS = 200, // a big one never has more than this, or everybody in it would be tiny
   BREAK = 700; // ms between two of them
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
@@ -53,11 +53,12 @@ export function createCheers({ store, layer, canvas, letters, say, rules }) {
   };
 
   /* draws until it is over. unit: how many px of the window one pixel is */
-  async function play({ draw, long, sounds = [] }, unit, facts, each) {
+  async function play({ draw, long, scene, sounds = [] }, unit, facts, each) {
     const w = Math.ceil(innerWidth / unit),
       h = Math.ceil(innerHeight / unit),
-      s = new Stage(w, h, letters),
-      c = canvas.getContext('2d'),
+      s = new Stage(w, h, letters);
+    if (scene) s.place(scene, 0); // drawn before it starts, so that nothing stops on the way
+    const c = canvas.getContext('2d'),
       hush = heard(sounds, () => (facts().x ?? w / 2) * unit),
       image = new ImageData(new Uint8ClampedArray(s.px.buffer), w, h);
     canvas.width = w;
@@ -174,17 +175,8 @@ export function createCheers({ store, layer, canvas, letters, say, rules }) {
       await p.wait(a.long * 1000);
     });
     p.root.classList.add('elsewhere');
-    let glad = false;
-    await play(
-      a,
-      coarse(),
-      () => ({ who: one, name, line }),
-      t => {
-        if (glad || t < 2.2) return;
-        glad = true;
-        for (const q of l) if (q !== p) keep(q, 'party', (a.long - 2.2) * 1000);
-      },
-    ).finally(() => p.root.classList.remove('elsewhere'));
+    await play(a, coarse(), () => ({ who: one, name, line })).finally(() => p.root.classList.remove('elsewhere'));
+    for (const q of here()) keep(q, 'party', 1800);
   }
   async function show(name, line) {
     const l = here(),

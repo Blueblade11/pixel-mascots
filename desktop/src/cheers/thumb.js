@@ -15,12 +15,13 @@ export function thumb(play, raid, one, line) {
   const key = [play, raid, one.pack.id, JSON.stringify(one.dress)].join();
   if (made.has(key)) return made.get(key);
   write ||= letters("'Pixel Mascots', system-ui, sans-serif");
-  const s = new Stage(W, H, write);
-  s.rect(0, 0, W, H, '#33244f');
+  const big = play === 'act' || play === 'show' ? 2 : 1,
+    s = new Stage(W * big, H * big, write);
+  s.fill('#33244f');
   s.rect(0, H - 9, W, 9, '#4b3569');
   if (play === 'act') {
     const a = actOf(one.pack.id);
-    a.draw(s, a.long * 0.56, { who: one, name: NAME, line: '' });
+    a.draw(s, 4.4, { who: one, name: NAME, line: '' });
   } else if (play === 'show') SHOW.draw(s, 5, { name: NAME, line: '', cast: [one] });
   else if (play === 'move' && raid) airship(s, 0, NAME, W / 2 + 4, SHIP.mid * 0.55 + 6, 0.55);
   else if (play === 'move') {
@@ -39,9 +40,9 @@ export function thumb(play, raid, one, line) {
     });
   }
   const c = document.createElement('canvas');
-  c.width = W;
-  c.height = H;
-  c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(s.px.buffer), W, H), 0, 0);
+  c.width = s.w;
+  c.height = s.h;
+  c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(s.px.buffer), s.w, s.h), 0, 0);
   made.set(key, c);
   return c;
 }

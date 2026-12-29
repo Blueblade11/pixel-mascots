@@ -207,18 +207,15 @@ export function createGuests({ world, layer, letters }) {
       for (let i = 0; i < many; i++) lands(add(packs[i % packs.length], ''));
       return Promise.resolve();
     }
-    const k = Math.min(
-      Math.max(1, Math.round((innerHeight * 0.34) / SHIP.h / u)) * u,
-      (floor * 0.62) / SHIP.h,
-      (innerWidth * 0.8) / SHIP.w,
-    );
+    /* as large as there is room for, in the same pixels as everybody else */
+    const size = clamp(Math.min((floor * 0.62) / u / SHIP.h, (innerWidth * 0.8) / u / SHIP.w), 0.35, 1.25);
     return new Promise(done => {
       ship = {
-        k,
+        k: u,
         y: Math.max(2, innerHeight * 0.03),
         at: now(),
         done,
-        p: picture(SHIP.w, SHIP.h, (s, t) => airship(s, t, name, 126, SHIP.mid - 2), 'ship'),
+        p: picture(SHIP.w * size, SHIP.h * size + 4, (s, t) => airship(s, t, name, 134 * size, SHIP.mid * size, size), 'ship'),
       };
       w().sounds.effect('engine', { x: innerWidth / 2, loud: 0.5 });
       run();
@@ -226,7 +223,10 @@ export function createGuests({ world, layer, letters }) {
         setTimeout(
           () => {
             if (!w() || w().gone || !ship) return;
-            const g = add(packs[i % packs.length], '', { x: ship.x + (luck(i) - 0.5) * 100 * k, from: ship.y + SHIP.h * k });
+            const g = add(packs[i % packs.length], '', {
+              x: ship.x + (luck(i) - 0.5) * 100 * size * u,
+              from: ship.y + SHIP.h * size * u,
+            });
             lands(g);
           },
           SHIPPED * 0.24 + (i * SHIPPED * 0.44) / many,

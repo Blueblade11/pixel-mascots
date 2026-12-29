@@ -174,14 +174,14 @@ export const cheerSettings = (kit, { own, desktop }) => {
               PLAIN.includes(what)
                 ? t('every')
                 : [
-                    !s.tier && h('span', { key: 1 }, t('from')),
+                    !s.tier && h('span', { key: 1 }, t('fromOn')),
                     !s.tier &&
                       h(Write, {
                         key: 2,
                         now: s.from,
                         number: true,
                         disabled: off,
-                        'aria-label': `${t('from')} (${t(`unit_${what}`)})`,
+                        'aria-label': `${t('fromOn')} (${t(`unit_${what}`)})`,
                         set: from => edit(i, { from }),
                       }),
                     what === 'sub'

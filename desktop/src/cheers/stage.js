@@ -1,6 +1,7 @@
 /* A picture as wide as the stream window, in the mascots' own large pixels. Every celebration is drawn on it anew for each
    moment, so it is the same however fast the computer is, and it can be looked at without a browser */
 import { clamp } from '../../../player/rules.js';
+import { FEET, HIGH, SPEED, WIDE, backdrop, moving } from '../../../player/backgrounds/index.js';
 import { ease, lerp } from '../../../player/util.js';
 
 export { clamp, ease, lerp };
@@ -37,8 +38,31 @@ export const mix = (a, b, k) => {
   return ((part(a, b, 24, k) << 24) | (part(a, b, 16, k) << 16) | (part(a, b, 8, k) << 8) | part(a, b, 0, k)) >>> 0;
 };
 
-export const PAPER = ['#ff5f8f', '#ffd257', '#6ee0d0', '#9b7bff', '#7be07a', '#ffffff'];
-const HEART = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'];
+export const PAPER = [
+  ['#ff7fa6', '#c92e68'],
+  ['#ffd257', '#d08a1e'],
+  ['#6ee0d0', '#2f9c94'],
+  ['#a98cff', '#6c46c9'],
+  ['#8be87a', '#3f9c4a'],
+  ['#ffffff', '#c9c0da'],
+];
+const STARS = [['#'], ['.#.', '###', '.#.'], ['..#..', '..#..', '##*##', '..#..', '..#..'], ['...#...', '...#...', '..#*#..', '##***##', '..#*#..', '...#...', '...#...']]; // prettier-ignore
+const HEART = [
+    '..ee.ee..',
+    '.ehhefhe.',
+    'ehwffffde',
+    'ehffffdde',
+    'effffffde',
+    '.efffdde.',
+    '..effde..',
+    '...ede...',
+    '....e....',
+  ],
+  LITTLE = ['.e.e.', 'ehefe', 'effde', '.ede.', '..e..'],
+  LOVE = [
+    { e: '#4a0a2a', h: '#ffb3cb', w: '#ffffff', f: '#ff5f8f', d: '#d6336c' },
+    { e: '#4a1030', h: '#ffd9e0', w: '#ffffff', f: '#ff8fa8', d: '#e8527c' },
+  ];
 
 export class Stage {
   /* letters(text) gives [{ wide, w, top, rows: ['#..#'] }], see letters.js */
@@ -48,7 +72,75 @@ export class Stage {
   clear() {
     this.px.fill(0);
   }
+  /* ---- a place behind them ---- */
+  /* one of the backgrounds, as large as the picture, with what moves in it. It is only put together again when something in it
+     has moved. show(x, y): whether it is seen there, everywhere without it */
+  place(scene, t, show) {
+    const { w, h } = this,
+      f = Math.floor(t * SPEED);
+    if (this.kept?.scene !== scene) this.kept = { scene, px: new Uint32Array(w * h) };
+    if (this.kept.f !== f) {
+      const feet = Math.max(FEET, this.ground),
+        look = { width: Math.max(w, WIDE), up: feet - FEET, down: Math.max(0, h - feet - (HIGH - FEET)), dark: true },
+        a = backdrop(scene, look),
+        b = moving(scene, f, look),
+        left = (a.w - w) >> 1,
+        top = feet - this.ground,
+        of = p => new Uint32Array(p.data.buffer, p.data.byteOffset, p.data.length >> 2),
+        [below, over] = [of(a), of(b)];
+      for (let y = 0; y < h; y++) {
+        const at = (y + top) * a.w + left;
+        this.kept.px.set(below.subarray(at, at + w), y * w);
+        for (let x = 0; x < w; x++) {
+          const c = over[at + x];
+          if (c >>> 24) this.kept.px[y * w + x] = c >>> 24 > 250 ? c : mix(below[at + x], c | 0xff000000, (c >>> 24) / 255);
+        }
+      }
+      this.kept.f = f;
+    }
+    const { px } = this.kept;
+    if (!show) return void this.px.set(px);
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (show(x, y)) this.px[i] = px[i];
+  }
+  /* the row they stand on */
+  get ground() {
+    return this.h - (HIGH - FEET);
+  }
   /* ---- shapes ---- */
+  /* a small light that twinkles: q from 0 to 1 is all of its life */
+  star(x, y, q, c = '#ffffff', most = 3) {
+    if (q <= 0 || q >= 1) return;
+    const r = STARS[Math.min(most, Math.round(Math.sin(q * Math.PI) * most))],
+      n = r.length >> 1;
+    r.forEach((l, j) =>
+      [...l].forEach(
+        (z, i) => z !== '.' && this.dot(Math.round(x) + i - n, Math.round(y) + j - n, ink(z === '*' ? '#ffffff' : c)),
+      ),
+    );
+  }
+  /* a round thing with light from the left above: colours from the lightest to the darkest, and its edge */
+  ball(x, y, r, ramp, edge, wide = 1) {
+    x = Math.round(x);
+    y = Math.round(y);
+    const rx = r * wide;
+    for (let j = -Math.ceil(r); j <= r; j++)
+      for (let i = -Math.ceil(rx); i <= rx; i++) {
+        const d = Math.hypot(i / (rx + 0.4), j / (r + 0.4));
+        if (d > 1) continue;
+        if (
+          edge &&
+          Math.max(
+            Math.hypot((Math.abs(i) + 1) / (rx + 0.4), j / (r + 0.4)),
+            Math.hypot(i / (rx + 0.4), (Math.abs(j) + 1) / (r + 0.4)),
+          ) > 1
+        ) {
+          this.dot(x + i, y + j, ink(edge));
+          continue;
+        }
+        const v = Math.hypot(i / rx + 0.42, j / r + 0.48) / 1.55;
+        this.dot(x + i, y + j, ink(ramp[clamp(Math.floor(v * ramp.length + (((i + j) & 1) - 0.5) * 0.45), 0, ramp.length - 1)]));
+      }
+  }
   dot(x, y, c, a = 1) {
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
     const i = y * this.w + x,
@@ -90,15 +182,12 @@ export class Stage {
     const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
     for (let i = 0; i <= n; i++) this.rect(lerp(x0, x1, i / n) - thick / 2, lerp(y0, y1, i / n) - thick / 2, thick, thick, c);
   }
-  heart(x, y, c, k = 1) {
-    HEART.forEach((r, j) =>
-      [...r].forEach((q, i) => q === '#' && this.rect(x + (i - 3) * k, y + j * k, k, k, i === 1 && j === 1 ? '#ffd9e6' : c)),
+  heart(x, y, kind = 0, big = 1) {
+    const l = big ? HEART : LITTLE,
+      n = l.length >> 1;
+    l.forEach((r, j) =>
+      [...r].forEach((q, i) => q !== '.' && this.dot(Math.round(x) + i - n, Math.round(y) + j - n, ink(LOVE[kind][q]))),
     );
-  }
-  coin(x, y, r, turn = 1) {
-    this.disc(x, y, r, '#7a4a10', 1, Math.max(0.15, turn));
-    this.disc(x, y, r - 1, '#ffd257', 1, Math.max(0.1, turn * 0.95));
-    if (r > 2) this.rect(x - r * 0.5 * turn, y - r * 0.5, Math.max(1, r * 0.4 * turn), r * 0.7, '#fff3b8');
   }
   /* paper bits shot up from x, y; t: how long ago */
   confetti(t, x, y, n, seed = 0, force = 1) {
@@ -109,9 +198,9 @@ export class Stage {
       this.rect(
         x + (Math.cos(a) * v) / 1.2,
         y + (Math.sin(a) * v) / 1.1 + 46 * t * t,
-        Math.abs(Math.sin(t * 8 + i)) * 3 + 1,
-        3,
-        PAPER[(i + seed) % PAPER.length],
+        Math.abs(Math.sin(t * 8 + i)) * 2 + 1,
+        2 + (i % 2),
+        PAPER[(i + seed) % PAPER.length][Math.sin(t * 8 + i) > 0 ? 0 : 1],
       );
     }
   }
@@ -134,8 +223,8 @@ export class Stage {
       n = pack.total(id),
       at = Math.max(0, Math.floor(t * pack.fps(id) * rate)),
       flat = pack.turn === 'flip',
-      px = pack.draw(id, hold ? Math.min(n - 1, at) : at % n, flat ? dress : { ...dress, dir }),
-      flip = flat && dir * pack.faces < 0,
+      flip = flat && dir * pack.faces < 0, // letters in the drawing turn round with it
+      px = pack.draw(id, hold ? Math.min(n - 1, at) : at % n, flat ? { ...dress, flip } : { ...dress, dir }),
       { W, H, feet, body } = pack;
     if (!turn) return this.put(px, W, H, x - (flip ? W - feet.x : feet.x) * s, y - feet.y * s, s, flip);
     const cy = feet.y - body.h / 2,
@@ -190,12 +279,10 @@ export class Stage {
   /* a line of letters about x. at(i) moves one of them: [x, y], or nothing to leave it out */
   text(text, x, y, { k = 1, c = '#ffffff', edge, thick = k > 2 ? 3 : k, at } = {}) {
     const l = this.spread(text, x, k)
-      .map((r, i) => ({ ...r, by: at ? at(i) : [0, 0] }))
+      .map((r, i) => ({ ...r, by: at ? at(i, r) : [0, 0] }))
       .filter(r => r.by);
     y = Math.round(y);
     if (edge) for (const { g, x: a, by } of l) this.glyph(g, a + Math.round(by[0]), y + Math.round(by[1]), k, edge, edge, thick);
     for (const { g, x: a, by } of l) this.glyph(g, a + Math.round(by[0]), y + Math.round(by[1]), k, c);
   }
 }
-/* light at the top of the letters and a stronger colour below */
-export const shine = (light, full) => row => (row < 4 ? light : full);

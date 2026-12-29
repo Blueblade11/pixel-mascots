@@ -582,6 +582,7 @@ async function begin() {
   window.pixelMascots = {
     say,
     store,
+    own: () => own,
     moments: Object.assign(moments, { movie: { ...movie, begins }, framed, going, hidden, pick, pictures, print, sheet }),
     desk,
     focus,

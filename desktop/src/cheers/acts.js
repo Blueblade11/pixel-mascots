@@ -1,545 +1,714 @@
-/* The big act each of them has: fn(s, t, { who, name, line }) draws the moment t (in seconds) on a stage of any size, on
-   nothing, since the stream lies behind it. `long` is how long it takes, `sounds` what is heard and when. The one who acts
-   is drawn here, larger than life, and is gone from the ground meanwhile */
-import { bounce, clamp, ease, ink, lerp, luck, mix, out, shine, upTo } from './stage.js';
+/* The big act each of them has: draw(s, t, { who, name, line }) draws the moment t (in seconds) on a picture of any size. For a
+   few seconds the stream becomes the place of the one who acts, and the name is made of what belongs there. One pixel is one of
+   the mascot, everywhere, so nothing looks blown up. The stream lies behind the picture: it can be covered, but never moved */
+import { basalt, blinds, brickAt, clouds, dim, leaves, steam, wall } from './covers.js';
+import { cut } from './letters.js';
+import { bounce, clamp, ease, ink, lerp, luck, mix, out, upTo } from './stage.js';
+import { RED, ribbon, room, title } from './title.js';
 
-const DARK = '#1c1730';
-/* what all of them need to know: how large the letters, the one who acts and the line below are */
-const plan = (s, { name, line }, { wide = 0.86, high = 0.34, big = 1 } = {}) => {
-  const k = s.fits(name, s.w * wide, s.h * high),
-    small = line ? s.fits(line, s.w * 0.94, Math.min(k * 5, s.h * 0.12), 3) : 0;
-  return { k, small, u: clamp(Math.round((s.h / 90) * big), 1, 5), mid: s.w / 2, ms: s.h / 270 };
-};
-const under = (s, p, line, y, edge) => line && s.text(line, p.mid, y, { k: p.small, edge, thick: Math.max(1, p.small) });
-
-/* ---- Moby: the sea rises, and he leaps over the name ---- */
-const sea = (s, t, a) => {
-  const p = plan(s, a, { high: 0.3 }),
-    { w, h } = s,
-    deep = t < 3.8 ? ease(upTo(0, 1.1, t)) : 1 - ease(upTo(3.8, 4.8, t)),
-    top = h - deep * h * 0.6,
-    level = x => top + (Math.sin(x / (26 * p.ms + 6) + t * 5) * 5 + Math.sin(x / 11 - t * 7) * 2) * p.ms;
-  const q = upTo(1, 2.8, t);
-  if (q > 0 && q < 1)
-    s.pet(a.who, 'fall', t, lerp(-w * 0.18, w * 1.18, q), top + h * 0.3 - Math.sin(q * Math.PI) * h * 0.52, {
-      s: p.u,
-      dir: 1,
-      turn: -Math.cos(q * Math.PI) * 0.75,
-    });
-  for (let i = 0; i < 130; i++) {
-    const back = i > 64,
-      ago = t - (back ? 2.45 : 1.15) - luck(i) * 0.15;
-    if (ago < 0 || ago > 1.6) continue;
-    const an = -Math.PI * (0.15 + 0.7 * luck(i + 7)),
-      v = (110 + 190 * luck(i + 3)) * p.ms;
-    s.disc(
-      w * (back ? 0.87 : 0.14) + Math.cos(an) * v * ago * 0.8,
-      top + Math.sin(an) * v * ago + 190 * p.ms * ago * ago,
-      (1 + 3 * luck(i + 11)) * Math.max(0.5, p.ms),
-      i % 3 ? '#bfe6ff' : '#ffffff',
-    );
-  }
-  if (t > 1.7)
-    s.text(a.name, p.mid, top - p.k * 9 + lerp(h * 0.5, 0, out(upTo(1.7, 2.4, t))) + ease(upTo(4, 4.8, t)) * p.k * 14, {
-      k: p.k,
-      c: shine('#ffffff', '#c9ecff'),
-      edge: '#1b3fae',
-      at: i => [0, Math.sin(t * 5 + i * 1.1) * p.k * 0.7],
-    });
-  if (deep <= 0) return;
-  for (let x = 0; x < w; x++) {
-    const y = Math.round(level(x));
-    s.rect(x, y, 1, 3 * p.ms + 1, '#ffffff');
-    s.rect(x, y + 3 * p.ms + 1, 1, 3, '#a9dcff');
-    s.rect(x, y + 3 * p.ms + 4, 1, 34 * p.ms, '#3f7df0', 0.86);
-    s.rect(x, y + 3 * p.ms + 4 + Math.round(34 * p.ms), 1, h, '#2f5fd8', 0.88);
-  }
-  for (let i = 0; i < 22; i++)
-    s.disc(luck(i) * w, h - ((t * 40 + luck(i + 4) * 160) % (h * 0.52)) * deep, 1 + luck(i + 8) * 2 * p.ms, '#a9dcff');
-  if (t > 1.9) under(s, p, a.line, top + 20 * p.ms + 5, '#1b3fae');
-};
-
-/* ---- Gus: he drags a wall in over the stream, and there it is ---- */
-const wall = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { wide: 0.66, high: 0.34, big: 0.75 }),
-    far = w * 0.84,
-    has = t < 3 ? ease(upTo(0.8, 1.9, t)) * far : lerp(far, 0, bounce(upTo(4.1, 4.8, t))),
-    edge = y =>
-      Math.round(w - has + (t < 3 ? Math.sin(y / (40 * p.ms)) * 9 * p.ms * upTo(0.8, 1.2, t) : 0) - ((h - y) / h) * has * 0.1),
-    mid = w * 0.6,
-    ground = h - 3;
-  if (has > 0) {
-    const [bw, bh] = [Math.max(10, Math.round(32 * p.ms)), Math.max(5, Math.round(14 * p.ms))];
-    for (let y = 0; y < h; y++) {
-      const e = edge(y),
-        r = Math.floor(y / bh),
-        shift = (r % 2) * (bw >> 1),
-        lit = t > 1.7 ? (y + h * 0.07) * 0.95 : 0;
-      for (let x = Math.max(0, e); x < w; x++) {
-        const joint = (x + shift) % bw < 1 || y % bh < 1,
-          c = joint ? '#2a1c2e' : luck(r * 31 + Math.floor((x + shift) / bw)) > 0.5 ? '#4b3148' : '#543850';
-        s.px[y * w + x] = Math.abs(x - mid) < lit ? mix(c, '#ffd9a0', 0.3) : ink(c);
+const LONG = 6.6,
+  LEAVES = 5.3; // when it starts to go
+/* the cover comes, opens to the place, comes again and is gone. What is played there gets its own time, from 0 on */
+const framed = (cover, scene, play) =>
+  Object.assign(
+    (s, t, a) => {
+      const there = t > 0.65 && t < LEAVES + 0.65;
+      if (there) {
+        s.place(scene, t);
+        play(s, t - 0.9, a, layout(s, a));
       }
-      s.rect(e - 4, y, 4, 1, '#fff4dc');
-    }
-    const y = h * 0.16,
-      half = Math.min(w * 0.36, s.wide(a.name, p.k) / 2 + 12 * p.ms),
-      seen = (x, at) => x > edge(at) + 4,
-      n = Math.max(6, Math.round(half / (8 * p.ms)));
-    s.text(a.name, mid, y, {
-      k: p.k,
-      c: shine('#fff3b8', '#ffd257'),
-      edge: '#7a3a12',
-      at: i => (seen(s.spread(a.name, mid, p.k)[i].x, y) ? [0, 0] : null),
-    });
-    for (let i = 0; i <= n; i++)
-      for (const at of [y - 11 * p.ms - 2, y + p.k * 10 + 10 * p.ms + 2]) {
-        const x = mid - half + (i * 2 * half) / n;
-        if (seen(x, at)) s.disc(x, at, Math.max(1, 3 * p.ms), (i + Math.floor(t * 8)) % 3 ? '#fff3b8' : '#e0803a');
-      }
-    if (has > w * 0.75) under(s, p, a.line, y + p.k * 10 + 20 * p.ms + 5, '#2a1c2e');
-  }
-  const o = { s: p.u, dir: -1 };
-  if (t < 0.8) s.pet(a.who, 'walk', t, lerp(w * 1.12, w - 8 * p.ms, t / 0.8), ground, { ...o, rate: 1.6 });
-  else if (t < 1.95) s.pet(a.who, 'walk', t, w - has - 6 * p.ms, ground, { ...o, rate: 2 });
-  else if (t < 4.1) s.pet(a.who, t < 3 ? 'proud' : 'honk', t - (t < 3 ? 1.95 : 3), w * 0.16, ground, { s: p.u, dir: 1 });
-  else s.pet(a.who, 'flee', t, w * 0.16 - (t - 4.1) * w * 0.55, ground, { ...o, rate: 1.5 });
-};
-
-/* ---- Nimbo: a storm that writes with lightning ---- */
-const storm = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { high: 0.36, big: 0.7 }),
-    d = t < 4.6 ? upTo(0, 0.5, t) : 1 - upTo(4.6, 5.2, t);
-  if (d <= 0) return;
-  s.fill('#0e1030', 0.72 * d);
-  const step = 70 * p.ms;
-  for (let i = 0; i < w / step + 2; i++) {
-    const x = ((i * step + t * 14) % (w + 2 * step)) - step,
-      y = lerp(-50, 4, d) * p.ms;
-    for (const [q, z, r] of [[0, 0, 26], [26, 6, 20], [-24, 5, 19]]) s.disc(x + q * p.ms, y + z * p.ms, r * p.ms, '#3a3f78'); // prettier-ignore
-    s.disc(x - 4 * p.ms, y - 6 * p.ms, 18 * p.ms, '#565ca0');
-  }
-  const up = p.u * a.who.pack.body.h,
-    feet = lerp(-20, Math.max(up + 6 * p.ms, h * 0.3), out(upTo(0.2, 0.9, t))) - (t > 4.6 ? (t - 4.6) * h : 0),
-    y = Math.max(h * 0.4, h * 0.3 + 14 * p.ms),
-    l = s.spread(a.name, p.mid, p.k),
-    pause = Math.min(0.45, 1.5 / l.length),
-    turn = Math.floor(t * 15);
-  let flash = 0;
-  l.forEach(({ g, x, wide }, i) => {
-    const at = 1.1 + i * pause,
-      ago = t - at;
-    if (ago < 0) return;
-    const hot = 1 - upTo(0, 0.5, ago),
-      mid = x + wide / 2 - p.k;
-    if (t < 4.6)
-      s.glyph(
-        g,
-        x,
-        y,
-        p.k,
-        hot > 0.5 ? '#ffffff' : shine('#fff7a8', '#ffcf3d'),
-        hot > 0.3 ? '#8fd0ff' : '#7a3a12',
-        p.k > 2 ? 3 : p.k,
-      );
-    if (ago < Math.min(0.22, pause)) {
-      /* the whole picture lights up twice a second at most: more can harm somebody who watches */
-      const half = q => Math.floor((1.1 + q * pause) / 0.55);
-      if (!i || half(i) > half(i - 1)) flash = 1;
-      let [u, v] = [mid + (p.mid - mid) * 0.25, h * 0.05];
-      const n = 8,
-        [u0, v0] = [u, v];
-      for (let j = 1; j <= n; j++) {
-        const z = [lerp(u0, mid, j / n) + (luck(j + i * 9 + turn) - 0.5) * 30 * p.ms * (j < n), lerp(v0, y + p.k * 2, j / n)];
-        s.line(u, v, ...z, Math.max(3, 7 * p.ms), '#8fd0ff');
-        s.line(u, v, ...z, Math.max(1, 3 * p.ms), '#ffffff');
-        [u, v] = z;
-      }
-    }
-    if (ago < 0.7)
-      for (let j = 0; j < 12; j++) {
-        const an = luck(j + i * 20) * 6.28;
-        s.rect(
-          mid + Math.cos(an) * ago * 130 * p.ms,
-          y + p.k * 5 + Math.sin(an) * ago * 90 * p.ms + 60 * ago * ago,
-          2,
-          2,
-          '#fff7a8',
-        );
-      }
-  });
-  const struck = t > 1.1 + pause * l.length;
-  s.pet(a.who, struck ? 'dance' : 'thunder', t, p.mid, feet, { s: p.u });
-  if (struck) {
-    const t0 = 1.1 + pause * l.length;
-    for (let i = 0; i < 40 + w / 8; i++) {
-      const ago = t - t0 - luck(i) * 1.5;
-      if (ago < 0) continue;
-      const floor = h - (8 + luck(i + 3) * 18) * p.ms,
-        fell = (-10 + ago * ago * 230 + 40 * ago) * p.ms,
-        lies = fell > floor,
-        gone = t > 4.7 ? (t - 4.7) ** 2 * 400 : 0;
-      s.coin(
-        luck(i + 20) * w,
-        lies ? floor - Math.abs(Math.sin(ago * 6)) * 22 * p.ms * Math.exp(-ago * 2.2) + gone : fell,
-        Math.max(2, 7 * p.ms),
-        lies ? 1 : Math.abs(Math.cos(t * 7 + i)),
-      );
-    }
-    if (t < 4.6) under(s, p, a.line, y + p.k * 11 + 6 * p.ms + 2, '#0e1030');
-  }
-  if (flash) s.fill('#ffffff', 0.18);
-};
-
-/* ---- Rollo: every flick of his tongue is a splash of paint ---- */
-const PAINT = ['#ff5f8f', '#ffb52e', '#6ee080', '#45c8ff', '#a77bff'];
-const paint = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { high: 0.36, wide: 0.8, big: 0.9 }),
-    off = t > 4.6 ? ease(upTo(4.6, 5.2, t)) : 0,
-    x = lerp(-w * 0.2, w * 0.13, out(upTo(0, 0.7, t))) - off * w * 0.4,
-    ground = h - 3,
-    y = h * 0.2 - off * h,
-    l = s.spread(a.name, p.mid + w * 0.05, p.k),
-    pause = Math.min(0.42, 1.9 / l.length),
-    mouth = [x + 27 * p.u, ground - 13 * p.u];
-  const c = i => PAINT[i % PAINT.length];
-  let shot = null;
-  /* the splashes first, so that they lie behind all letters */
-  l.forEach(({ x: gx, wide }, i) => {
-    const ago = t - 0.9 - i * pause - 0.1;
-    if (ago < 0) return;
-    const [mx, my] = [gx + wide / 2 - p.k, y + p.k * 5],
-      r = p.k * 7 * out(Math.min(1, ago * 5));
-    for (let j = 0; j < 9; j++) {
-      const an = luck(i * 13 + j) * 6.28,
-        z = r * (0.5 + 0.6 * luck(i * 7 + j));
-      s.disc(mx + Math.cos(an) * z, my + Math.sin(an) * z * 0.9, r * (0.16 + 0.3 * luck(i + j * 3)), c(i));
-    }
-    s.disc(mx, my, r * 0.85, c(i));
-    /* it runs down */
-    for (let j = 0; j < 3; j++) {
-      const z = mx + (luck(i * 3 + j) - 0.5) * r * 1.4,
-        long = Math.min(1, ago * 0.7) * h * (0.12 + 0.16 * luck(i + j * 5));
-      s.rect(z - p.k / 2, my + r * 0.4, p.k, long + r * 0.4, c(i));
-      s.disc(z, my + r * 0.8 + long, p.k * 0.8, c(i));
-    }
-  });
-  l.forEach(({ g, x: gx, wide }, i) => {
-    const ago = t - 0.9 - i * pause;
-    if (t < 0.5) return;
-    if (ago > 0.1)
-      s.glyph(g, gx, y - Math.max(0, 1 - ago * 3) * p.k * 2, p.k, shine('#ffffff', '#fff1d6'), DARK, p.k > 2 ? 3 : p.k);
-    else s.glyph(g, gx, y, p.k, DARK, '#ffffff', 1);
-    if (ago > 0 && ago < Math.min(pause, 0.3))
-      shot = [gx + wide / 2, y + p.k * 5, Math.sin((ago / Math.min(pause, 0.3)) * Math.PI)];
-  });
-  const done = t > 0.9 + pause * l.length + 0.2;
-  s.pet(a.who, t < 0.7 || off ? 'walk' : done ? 'done-cheer' : 'lick-out', t, x, ground, {
-    s: p.u,
-    dir: off ? -1 : 1,
-    rate: off ? 2 : 1,
-  });
-  if (shot) {
-    const [u, v] = [lerp(mouth[0], shot[0], shot[2]), lerp(mouth[1], shot[1], shot[2])];
-    s.line(...mouth, u, v, 3 * p.u, '#a3324f');
-    s.line(...mouth, u, v, 2 * p.u, '#ff7a94');
-    s.disc(u, v, 3 * p.u, '#a3324f');
-    s.disc(u, v, 2.4 * p.u, '#ff7a94');
-  }
-  if (done && !off)
-    under(s, { ...p, mid: w * 0.6, small: s.fits(a.line || ' ', w * 0.74, h * 0.12, p.small) }, a.line, h * 0.86, DARK);
-};
-
-/* ---- Bruno: a whole caravan of him brings the letters ---- */
-const caravan = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { high: 0.3, wide: 0.8, big: 0.8 }),
-    wide = s.wide(a.name, p.k),
-    each = 60 * p.u,
-    n = clamp(Math.ceil((wide + 8) / each), 1, 8),
-    span = Math.max(wide + 12 * p.u, n * each),
-    go = t < 2 ? out(upTo(0, 2, t)) - 1 : t > 3.9 ? ease(upTo(3.9, 5.4, t)) : 0,
-    mid = p.mid + go * (w + span) * 0.62,
-    ground = h - 3,
-    moves = go !== 0,
-    step = i => (moves ? Math.abs(Math.sin(t * 8 + i)) * 1.5 * p.u : 0),
-    top = ground - (a.who.pack.body.h + 3) * p.u;
-  for (let i = 0; i < n; i++) {
-    const x = mid + (i - (n - 1) / 2) * (span / n);
-    s.pet(a.who, moves ? 'walk' : 'cheer', t + i * 0.23, x, ground, { s: p.u, dir: 1, rate: 1.4 });
-  }
-  for (let i = 0; i < 4; i++)
-    s.kid(a.who.pack, i, moves ? 'walking' : 'happy', t + i * 0.2, mid - span / 2 - (22 + i * 24) * p.u, ground, {
-      dir: 1,
-      s: p.u,
-    });
-  /* a long board on their backs, and the letters stand on it */
-  const board = top + step(0);
-  s.rect(mid - span / 2, board, span, 5 * p.u, DARK);
-  s.rect(mid - span / 2 + p.u, board + p.u, span - 2 * p.u, 3 * p.u, '#c98f4e');
-  s.rect(mid - span / 2 + p.u, board + p.u, span - 2 * p.u, p.u, '#e0ad6c');
-  s.text(a.name, mid, board - p.k * 10, {
-    k: p.k,
-    c: shine('#fff3b8', '#ffc93d'),
-    edge: '#7a3a12',
-    at: i => [
-      0,
-      moves ? -Math.abs(Math.sin(t * 8 + i * 0.8)) * p.k * 0.5 : -Math.max(0, Math.sin((t - 2) * 6 - i * 0.7)) * p.k * 2.5,
-    ],
-  });
-  if (!moves) {
-    s.confetti(t - 2.1, w * 0.12, h * 0.8, 50, 3, p.ms);
-    s.confetti(t - 2.1, w * 0.88, h * 0.8, 50, 90, p.ms);
-    under(s, p, a.line, Math.max(3, board - p.k * 13 - p.small * 14), '#7a3a12');
-  }
-};
-
-/* ---- Brick: the name falls into place, brick by brick, until he stamps ---- */
-const CLAY = ['#e08a6a', '#d9795a', '#cf6d4f', '#e59a7c'];
-const bricks = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { high: 0.42, wide: 0.88, big: 0.8 }),
-    y0 = h * 0.14,
-    bang = 4,
-    all = [];
-  for (const { g, x } of s.spread(a.name, p.mid, p.k))
-    g.rows.forEach((r, j) => {
-      for (let i = 0; i < r.length; i++) if (r[i] === '#') all.push([x + i * p.k, y0 + (j + g.top) * p.k, j + g.top]);
-    });
-  const low = Math.max(9, ...all.map(b => b[2])),
-    cells = all.map(([x, y, j], i) => {
-      const at = 0.35 + (low - j) * 0.17 + luck(i) * 0.16,
-        q = upTo(at, at + 0.32, t);
-      if (t < at) return null;
-      if (t < bang) return [x, lerp(-p.k * 4, y, q * q), i, t - at - 0.32];
-      const ago = t - bang - luck(i + 5) * 0.08,
-        an = Math.atan2(y - h, x - p.mid);
-      if (ago < 0) return [x, y, i, 1];
-      return [x + Math.cos(an) * ago * w * 0.5 * (0.5 + luck(i)), y - ago * h * (0.5 + luck(i + 2)) + 1.9 * h * ago * ago, i, 1];
-    }).filter(Boolean); // prettier-ignore
-  const k = p.k;
-  for (const [x, y] of cells) s.rect(x - 2, y - 2, k + 4, k + 4, '#3a1c1c');
-  for (const [x, y, i, ago] of cells) {
-    s.rect(x, y, k, k, ago < 0.12 && ago >= 0 ? '#ffe9d8' : CLAY[Math.floor(luck(i) * 4)]);
-    if (k < 4) continue;
-    s.rect(x, y, k, 1, '#f6bfa6');
-    s.rect(x, y + k - 1, k, 1, '#a65238');
-    s.rect(x + k - 1, y, 1, k, '#a65238');
-  }
-  if (t > 2.5 && t < bang) under(s, p, a.line, y0 + (low + 1) * k + 8 * p.ms + 2, '#3a1c1c');
-  const x = lerp(w * 1.15, w * 0.8, out(upTo(0, 0.6, t))) + (t > 4.9 ? (t - 4.9) * w * 0.6 : 0),
-    jump = upTo(bang - 0.5, bang, t),
-    air = jump < 1 ? 4 * jump * (1 - jump) * h * 0.22 : 0;
-  s.pet(a.who, t < 0.6 || t > 4.9 ? 'walk' : air ? 'jump' : t > bang ? 'proud' : 'hammer', t, x, h - 3 - air, {
-    s: p.u,
-    dir: t > 4.9 ? 1 : -1,
-    rate: 1.5,
-  });
-  const dust = t - bang;
-  if (dust > 0 && dust < 0.7)
-    for (let i = 0; i < 16; i++) {
-      const d = (i % 2 ? 1 : -1) * (16 + dust * (60 + 90 * luck(i))) * p.u;
-      s.disc(x + d, h - 4 - luck(i + 4) * 12 * p.u * dust, (5 - dust * 6) * p.u, '#e9d8cc', 1 - dust);
-    }
-};
-
-/* ---- Nook: he opens a terminal as large as the stream ---- */
-const SCREEN = '#0b1512',
-  GREEN = '#5ef2a0';
-const terminal = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { high: 0.34, wide: 0.82, big: 0.8 }),
-    opens = out(upTo(0, 0.25, t)),
-    wide = t < 0.25 ? opens : 1 - upTo(5, 5.15, t),
-    high = t < 0.5 ? 0.02 + 0.98 * out(upTo(0.2, 0.5, t)) : 1 - 0.98 * ease(upTo(4.7, 5, t)),
-    [ww, hh] = [w * 0.94 * wide, h * 0.92 * high],
-    [x0, y0] = [(w - ww) / 2, (h - hh) / 2];
-  if (ww < 1) return;
-  s.rect(x0 - 3, y0 - 3, ww + 6, hh + 6, '#17132b');
-  s.rect(x0, y0, ww, hh, high < 0.3 ? '#d8ffe9' : SCREEN);
-  if (high < 0.95) return;
-  const bar = Math.max(8, Math.round(14 * p.ms));
-  s.rect(x0, y0, ww, bar, '#22332d');
-  ['#ff6b6b', '#ffd257', '#6ee080'].forEach((c, i) => s.disc(x0 + bar * (0.6 + i * 0.75), y0 + bar / 2, bar * 0.2, c));
-  /* he types, and then it is written out line by line */
-  const small = Math.max(1, Math.min(p.small || 1, Math.round(2 * p.ms))),
-    asks = `> welcome ${a.name.toLowerCase()}`,
-    room = s.wide(asks, small) < ww * 0.92,
-    said = [...(room ? asks : '> welcome')].slice(0, Math.floor(upTo(0.6, 1.5, t) * asks.length)).join(''),
-    left = x0 + 10 * p.ms + 3,
-    y = y0 + bar + 7 * p.ms + 2,
-    write = (text, x, at, k, c) => s.text(text, x + s.wide(text, k) / 2, at, { k, c });
-  write(said, left, y, small, GREEN);
-  if (t < 1.6 && Math.floor(t * 6) % 2) s.rect(left + s.wide(said, small) + small, y, small * 5, small * 10, GREEN);
-  const n = t - 1.65,
-    top = y + small * 13 + h * 0.06;
-  if (n > 0) {
-    const rows = n * 22;
-    for (const { g, x } of s.spread(a.name, p.mid, p.k))
-      g.rows.forEach((r, j) => {
-        if (j + g.top > rows) return;
-        const fresh = rows - j - g.top < 2;
-        for (let i = 0; i < r.length; i++)
-          if (r[i] === '#') {
-            const c = fresh ? '#eafff3' : j + g.top < 4 ? '#a8ffcf' : GREEN;
-            s.rect(x + i * p.k, top + (j + g.top) * p.k, p.k - (p.k > 3), p.k - (p.k > 3), c);
-          }
-      });
-  }
-  if (n > 0.7) {
-    const line = a.line || '';
-    if (line)
-      under(
-        s,
-        { ...p, mid: w * 0.42, small: s.fits(line, w * 0.6, h * 0.12, p.small) },
-        [...line].slice(0, Math.floor((n - 0.7) * 40)).join(''),
-        top + p.k * 11 + 8 * p.ms,
-        SCREEN,
-      );
-    /* a bar that fills up */
-    const full = upTo(0.9, 2.2, n),
-      by = y0 + hh - 16 * p.ms - 3;
-    s.rect(left, by, w * 0.42, 7 * p.ms + 1, '#22332d');
-    s.rect(left, by, w * 0.42 * full, 7 * p.ms + 1, GREEN);
-  }
-  for (let j = Math.round(y0 + bar); j < y0 + hh; j += 3) s.rect(x0, j, ww, 1, '#000000', 0.16);
-  s.pet(a.who, n > 1.6 ? 'rave' : n > 0 ? 'proud' : 'types', t, x0 + ww - 34 * p.u, y0 + hh - 2, { s: p.u });
-};
-
-/* ---- Salty: the ground breaks open, and the name rises out of the lava ---- */
-const lava = (s, t, a) => {
-  const { w, h } = s,
-    p = plan(s, a, { high: 0.36, big: 0.75 }),
-    d = t < 4.6 ? ease(upTo(0.5, 1.3, t)) : 1 - ease(upTo(4.6, 5.3, t)),
-    top = h - d * h * 0.24,
-    glow = 0.5 + 0.5 * Math.sin(t * 4);
-  if (d > 0) {
-    s.fill('#1a0708', 0.55 * d);
-    for (let j = 0; j < 5; j++) s.rect(0, top - (j + 1) * h * 0.05, w, h * 0.05, '#ff6a1f', (0.3 - j * 0.055) * d);
-  }
-  /* the letters come up glowing and cool down to stone */
-  const l = s.spread(a.name, p.mid, p.k),
-    y = h * 0.24;
-  l.forEach(({ g, x }, i) => {
-    const at = 1.2 + (Math.abs(i - (l.length - 1) / 2) / l.length) * 1,
-      q = out(upTo(at, at + 0.8, t)),
-      cool = upTo(at + 0.7, at + 1.6, t);
-    if (!q) return;
-    const sinks = ease(upTo(4.4, 5, t)),
-      ly = lerp(h + p.k * 3, y, q) + sinks * h + Math.sin(t * 3 + i) * p.k * 0.25;
-    s.glyph(
-      g,
-      x,
-      ly,
-      p.k,
-      j => mix(j < 4 ? '#fff3b0' : j < 7 ? '#ffc23d' : '#ff7a26', j < 4 ? '#8b8398' : j < 7 ? '#6a6278' : '#4f485c', cool * 0.9),
-      mix('#ffef9e', glow > 0.5 ? '#ff8a2a' : '#f0641c', cool),
-      p.k > 2 ? 3 : p.k,
-    );
-    /* cracks that still glow */
-    if (cool > 0.2)
-      g.rows.forEach((r, j) => {
-        for (let c = 0; c < r.length; c++)
-          if (r[c] === '#' && luck(i * 50 + j * 9 + c) > 0.86) s.rect(x + c * p.k, ly + (j + g.top) * p.k, p.k, Math.max(1, p.k / 3), glow > 0.4 ? '#ffb03a' : '#ff7a26');
-      }); // prettier-ignore
-  });
-  if (d > 0) {
-    for (let x = 0; x < w; x++) {
-      const e = top + (Math.sin(x / 17 + t * 2.4) * 2.5 + Math.sin(x / 7 - t * 3) * 1.2) * Math.max(0.6, p.ms);
-      s.rect(x, e, 1, 3 * p.ms + 1, '#fff0a0');
-      s.rect(x, e + 3 * p.ms + 1, 1, 7 * p.ms + 1, '#ffb52e');
-      s.rect(x, e + 10 * p.ms + 2, 1, 16 * p.ms, '#ff7a26');
-      s.rect(x, e + 26 * p.ms + 2, 1, h, '#d8431a');
-    }
-    for (let i = 0; i < 14; i++) {
-      const x = ((luck(i) * w + t * 9) % (w + 60)) - 30;
-      s.disc(x, top + (18 + luck(i + 3) * 30) * p.ms, (3 + 4 * luck(i + 6)) * p.ms, '#a82c12', 1, 2.4);
-    }
-    for (let i = 0; i < 60; i++) {
-      const q = (t * (0.35 + 0.4 * luck(i)) + luck(i + 9)) % 1;
-      s.rect(luck(i + 2) * w + Math.sin(t * 3 + i) * 5, top - q * h * 0.8, 2, 2, q < 0.4 ? '#ffe08a' : '#ff8a3a', d * (1 - q));
-    }
-  }
-  const x = w * 0.12;
-  /* the rock he stands on */
-  if (d > 0)
-    for (let j = 0; j < 12 * p.u; j++)
-      s.rect(x - 24 * p.u - j * 0.6, top - 5 * p.u + j, 48 * p.u + j * 1.2, 1, j < p.u ? '#7b7389' : '#3a3344');
-  s.pet(
-    a.who,
-    t < 0.5 ? 'slam' : 'cast',
-    t,
-    x,
-    (d > 0 ? top - 5 * p.u : h) + (t > 5 ? (t - 5) * h * 2 : 0) + (t < 0.4 ? (0.4 - t) * h : 0),
-    { s: p.u, dir: 1 },
+      if (t < 1.3) cover(s, t / 0.65, t);
+      else if (t > LEAVES) cover(s, (t - LEAVES) / 0.65, t);
+    },
+    { scene },
   );
-  if (t > 2.3 && t < 4.4) under(s, p, a.line, y + p.k * 13 + 4 * p.ms, '#1a0708');
+/* where the name, the line and the one who acts are, so that none is in front of another */
+const layout = (s, { name, line }) => {
+  const { w, h, ground } = s,
+    low = h < 130, // a strip: they stand beside the name instead of below it
+    free = low ? h - 4 : ground - 50,
+    k = room(s, name, w * (low ? 0.64 : 0.88), Math.max(10, (free - (line ? 24 : 0)) * (low ? 0.75 : 0.62)), 5),
+    all = k * 10 + (line ? 24 : 0),
+    y = Math.round(low ? Math.max(3 + k, (free - all) * 0.5) : clamp((free - all) * 0.5, 4 + k, h * 0.2));
+  return {
+    k,
+    y,
+    low,
+    under: y + k * 10 + Math.min(4, k) + 5,
+    mid: w * (low ? 0.62 : 0.5),
+    at: low ? Math.max(36, w * 0.13) : w / 2,
+    w,
+    h,
+    ground,
+  };
+};
+/* so many seconds between two letters that the last one is there in time */
+const each = (l, all, most = 0.16) => Math.min(most, all / Math.max(1, l));
+const drops = (s, t, x, y, n, seed, c, force = 1) => {
+  if (t < 0 || t > 1.1) return;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI * (0.1 + 0.8 * luck(i + seed)),
+      v = (40 + 70 * luck(i + seed + 40)) * force;
+    s.rect(x + Math.cos(a) * v * t, y + Math.sin(a) * v * t + 120 * t * t, luck(i + seed) > 0.6 ? 2 : 1, 2, c[i % c.length]);
+  }
 };
 
-/* ---- everybody else, your own mascots too: fireworks that come down as the name ---- */
-const fireworks = (s, t, a) => {
+/* ---- Moby: the sea comes in, and there it is, with all that lives in it ---- */
+const GOLD = {
+  face: ['#fff6c2', '#ffe27a', '#ffc83d', '#f59a23'],
+  light: '#fffbe6',
+  shade: '#c96a1a',
+  side: '#8a3f18',
+  edge: '#2a1230',
+};
+const sea = (s, t, a) => {
   const { w, h } = s,
-    p = plan(s, a, { high: 0.36, big: 0.6 }),
-    d = t < 4.7 ? upTo(0, 0.4, t) : 1 - upTo(4.7, 5.3, t),
-    y0 = h * 0.16;
-  s.fill('#0d0b26', 0.6 * d);
-  const l = s.spread(a.name, p.mid, p.k);
-  l.forEach(({ g, x, wide }, i) => {
-    const at = 0.9 + (i / l.length) * 1.1,
-      ago = t - at,
-      c = PAINT[i % PAINT.length],
-      mx = x + wide / 2,
-      my = y0 + p.k * 5;
-    if (ago < 0) {
-      const q = upTo(at - 0.7, at, t);
-      if (q > 0)
-        for (let j = 0; j < 5; j++)
-          s.rect(mx - 1, lerp(h, my, out(q)) + j * 5 * p.ms, 3, 3, j ? '#ffb52e' : '#ffffff', 1 - j * 0.18);
-      return;
-    }
-    if (ago < 0.9)
-      for (let j = 0; j < 26; j++) {
-        const an = (j / 26) * 6.28,
-          r = out(ago / 0.9) * h * 0.24 * (j % 2 ? 1 : 0.65);
-        s.rect(mx + Math.cos(an) * r, my + Math.sin(an) * r + ago * ago * 14, 2, 2, ago < 0.15 ? '#ffffff' : c, 1 - ago / 0.9);
+    p = layout(s, a),
+    q = t < LEAVES ? out(upTo(0, 1.15, t)) : 1 - ease(upTo(LEAVES, LONG - 0.1, t)),
+    top = lerp(h + 6, -14, q),
+    wave = x => top + Math.sin(x / 19 + t * 5) * 3.2 + Math.sin(x / 7.3 - t * 6) * 1.4,
+    line = Array.from({ length: w }, (_, x) => Math.round(wave(x)));
+  s.place('seafloor', t, (x, y) => y >= line[x]);
+  const under = y => y > top + 4;
+  /* those who swim along with him */
+  const n = t - 0.7,
+    way = upTo(0, 2, n),
+    x = lerp(-60, p.low ? p.at : w * 0.24, out(way)),
+    y = p.ground - 3 - Math.sin(way * Math.PI) * h * 0.2;
+  title(s, a.name, p.mid, p.y, p.k, GOLD, {
+    glint: upTo(2.6, 3.4, t),
+    at: (i, r, l) => {
+      const e = upTo(1.1 + i * each(l, 0.9), 1.9 + i * each(l, 0.9), t);
+      if (!e) return null;
+      const X = r.x + r.wide / 2,
+        Y = lerp(-p.y - p.k * 14, 0, out(e)) + Math.sin(t * 2.6 + i * 0.8) * 1.6;
+      for (let b = 0; b < 3; b++) {
+        const up = (n * 0.8 + luck(i * 3 + b)) % 1;
+        if (e > 0.3 && under(p.y + Y - up * 24))
+          bubble(s, X + Math.sin(up * 9 + b) * 3 + (b - 1) * p.k * 2, p.y + Y - up * 26, 1 + (b % 2));
       }
-    /* the sparks gather to the letter */
-    const q = ease(upTo(0.1, 0.8, ago)),
-      away = t > 4.4 ? (t - 4.4) ** 2 * h : 0;
-    if (q >= 1 && !away) s.glyph(g, x, y0, p.k, c, DARK, p.k > 2 ? 3 : p.k);
-    g.rows.forEach((r, row) => {
-      for (let j = 0; j < r.length; j++) {
-        if (r[j] !== '#') continue;
-        const n = i * 200 + row * 14 + j,
-          an = luck(n) * 6.28,
-          far = (1 - q) * h * 0.2 * (0.4 + luck(n + 1)),
-          size = Math.max(1, Math.round(p.k * (0.4 + 0.6 * q)));
-        s.rect(
-          x + j * p.k + Math.cos(an) * (far + away * 0.3),
-          y0 + (row + g.top) * p.k + Math.sin(an) * far + away * (0.4 + luck(n + 2)),
-          size,
-          size,
-          luck(n + Math.floor(t * 10)) > 0.93 || q < 0.4 ? '#ffffff' : row + g.top < 4 ? mix(c, '#ffffff', 0.45) : c,
+      return under(p.y + Y) ? { x: Math.sin((1 - e) * 7 + i) * 7 * (1 - e), y: Y } : null;
+    },
+  });
+  if (t < LEAVES + 0.5) ribbon(s, a.line, p.mid, p.under + 2, upTo(2.3, 2.7, t) - upTo(LEAVES - 0.2, LEAVES + 0.1, t), RED);
+  if (t > 0.6 && under(p.ground - 60)) {
+    const dir = 1;
+    if (a.who.pack.little && !p.low)
+      for (let i = 0; i < 3; i++) {
+        const u = upTo(0.25 + i * 0.16, 2.3 + i * 0.16, n);
+        s.kid(a.who.pack, i, u < 1 ? 'walking' : 'happy', t + i * 0.2, lerp(-40, w * (0.62 + i * 0.12), out(u)), p.ground + 1 - Math.sin(u * Math.PI) * h * (0.3 - i * 0.05), { dir }); // prettier-ignore
+      }
+    s.pet(a.who, way < 1 ? 'fly' : 'party', way < 1 ? t : n - 2, x, way < 1 ? y : p.ground, { dir, rate: way < 1 ? 1.5 : 1 });
+    if (way < 1)
+      for (let i = 0; i < 9; i++)
+        bubble(s, x - 28 - i * 6 - luck(i) * 5, y - 16 + Math.sin(i * 2 + t * 9) * 5, 1 + (i % 3 === 0));
+  }
+  for (let i = 0; i < 16; i++) {
+    const up = (t * (0.16 + luck(i) * 0.14) + luck(i + 5)) % 1,
+      by = p.ground - up * h;
+    if (under(by)) bubble(s, luck(i + 9) * w + Math.sin(up * 12 + i) * 3, by, i % 4 ? 1 : 2);
+  }
+  /* the crest */
+  if (top > -13)
+    for (let i = 0; i < w; i++) {
+      const y0 = line[i];
+      s.rect(i, y0 - 1, 1, 1, '#ffffff');
+      s.rect(i, y0, 1, 2 + (Math.sin(i / 5 + t * 9) > 0.2), '#ffffff');
+      s.rect(i, y0 + 3, 1, 2, '#c4f1ff');
+      s.rect(i, y0 + 5, 1, 3, '#7fd8f2', 0.75);
+      s.rect(i, y0 + 8, 1, 6, '#4fb9e6', 0.4);
+      if (luck(i * 3 + Math.floor(t * 12)) > 0.93) s.rect(i, y0 - 2 - luck(i) * 9, 1 + (i % 2), 2, i % 3 ? '#ffffff' : '#a9e6ff');
+    }
+};
+const bubble = (s, x, y, r) => {
+  x = Math.round(x);
+  y = Math.round(y);
+  if (r < 2) return s.rect(x, y, 1, 1, '#d8f7ff');
+  for (const [i, j] of [[1, 0], [2, 0], [0, 1], [0, 2], [3, 1], [3, 2], [1, 3], [2, 3]]) s.rect(x + i, y + j, 1, 1, '#bdeeff'); // prettier-ignore
+  s.rect(x + 1, y + 1, 1, 1, '#ffffff');
+};
+
+/* ---- Gus: he drags a whole other place in over the stream ---- */
+const SIGN = {
+  face: ['#ffffff', '#ffffff', '#f3f0f5', '#d9d3e2'],
+  light: '#ffffff',
+  shade: '#b0a7c0',
+  side: '#c22f3b',
+  edge: '#3a0f22',
+};
+const pond = (s, t, a) => {
+  const { w, h } = s,
+    p = layout(s, a),
+    pull = upTo(0.45, 1.75, t),
+    away = ease(upTo(LEAVES, LONG - 0.15, t)),
+    left = t < 3 ? w - Math.round((ease(pull) + Math.sin(pull * Math.PI * 5) * 0.025 * (pull < 1)) * (w + 8)) : -8,
+    right = w + 8 - Math.round(away * (w + 20)),
+    slack = pull > 0 && pull < 1 ? 7 : 0,
+    bend = y => Math.round(Math.sin((y / h) * Math.PI) * slack + Math.sin(y / 9 + t * 9) * (slack ? 1 : 0)),
+    seen = (x, y) => x >= left + bend(y) && x < right + (away ? bend(y) : 0);
+  s.place('pond', t, seen);
+  const n = t - 1.9,
+    honk = [3.1, 4.35].map(x => t - x).find(x => x > 0 && x < 0.9);
+  title(s, a.name, p.mid, p.y, p.k, SIGN, {
+    glint: upTo(4.3, 5, t),
+    at: (i, r, l) => {
+      const X = r.x + r.wide / 2,
+        e = bounce(upTo(i * each(l, 0.5, 0.08), 0.45 + i * each(l, 0.5, 0.08), n));
+      if (n < i * each(l, 0.5, 0.08) || !seen(X, p.y)) return null;
+      /* his honk goes through the letters like a gust */
+      const z = honk === undefined ? 0 : Math.max(0, 1 - Math.abs(honk * w * 1.6 - (X - w * 0.2)) / 40);
+      return { y: lerp(-p.y - p.k * 14, 0, e) - z * 9, x: z * 3 };
+    },
+  });
+  ribbon(s, a.line, p.mid, p.under + 2, upTo(0.6, 1, n), RED);
+  if (left > 0 || away) for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (!seen(x, y)) s.px[i] = 0;
+  /* the hem of it: cloth with loops, as if it hung on a line */
+  for (let y = 0; y < h; y++)
+    for (const [e, on] of [[left + bend(y), pull > 0 && pull < 1], [right + bend(y), away > 0 && away < 1]])
+      if (on) {
+        s.rect(e - 3, y, 1, 1, '#3a0f22');
+        s.rect(e - 2, y, 4, 1, (y >> 2) % 2 ? '#e0384f' : '#fff6ea');
+        s.rect(e + 2, y, 1, 1, '#3a0f22');
+        s.rect(e + 3, y, 5, 1, '#1c1730', 0.25);
+      } // prettier-ignore
+  const at = p.low ? p.at : w * 0.2;
+  if (t < 0.45) s.pet(a.who, 'run', t, lerp(w + 40, w - 6, t / 0.45), p.ground, { dir: -1, rate: 2 });
+  else if (pull < 1) s.pet(a.who, 'walk', t, Math.max(at, left - 18), p.ground, { dir: -1, rate: 2.4 });
+  else if (t < 2.4) s.pet(a.who, 'proud', t - 1.75, at, p.ground, { dir: 1 });
+  else if (t < LEAVES) {
+    s.pet(a.who, 'honk', t - 2.4, at, p.ground, { dir: 1 });
+    if (honk !== undefined)
+      for (let i = 0; i < 3; i++) {
+        const r = honk * 150 - i * 9;
+        if (r > 4)
+          for (let j = -12; j <= 12; j++) {
+            const an = -0.45 + j * 0.045;
+            s.rect(
+              at + 26 + Math.cos(an) * r,
+              p.ground - 34 + Math.sin(an) * r,
+              2,
+              2,
+              i ? '#ffffff' : '#ffd257',
+              Math.min(1, 1.8 - honk * 2),
+            );
+          }
+      }
+  } else s.pet(a.who, 'run', t, Math.min(at, right - 14) - Math.max(0, away - 0.9) * 300, p.ground, { dir: -1, rate: 1.6 });
+  if (pull > 0 && pull < 1) for (let i = 0; i < 6; i++) dust(s, left - 4 + luck(i) * 10, p.ground, (t * 3 + luck(i + 3)) % 1, i);
+};
+const dust = (s, x, y, q, i) =>
+  s.ball(x + (luck(i) - 0.5) * 16 * q + q * 12, y - q * 8, 3.4 * (1 - q) + 0.6, ['#fff6ea', '#e6d3c4', '#c4a899']);
+
+/* ---- Nimbo: clouds close over the stream, and his lightning writes on the night ---- */
+const NEON = {
+  face: ['#ffffff', '#d5f6ff', '#8fe3ff', '#4fb4ff'],
+  light: '#ffffff',
+  shade: '#3a7be0',
+  side: '#3b3aa6',
+  edge: '#120f38',
+};
+const bolt = (s, x0, y0, x1, y1, seed) => {
+  let [x, y] = [x0, y0];
+  const n = Math.max(3, Math.round(Math.abs(y1 - y0) / 9)),
+    l = [[x, y]];
+  for (let j = 1; j <= n; j++) l.push([lerp(x0, x1, j / n) + (j < n ? (luck(seed + j) - 0.5) * 17 : 0), lerp(y0, y1, j / n)]);
+  const run = (thick, c) => {
+    [x, y] = l[0];
+    for (const [u, v] of l.slice(1)) {
+      s.line(x, y, u, v, thick, c);
+      [x, y] = [u, v];
+    }
+  };
+  run(5, '#5a6cf0');
+  run(3, '#9fe8ff');
+  for (const j of [1, 3]) if (l[j]) s.line(...l[j], l[j][0] + (luck(seed + j * 7) - 0.5) * 34, l[j][1] + 13, 1, '#9fe8ff');
+  run(1, '#ffffff');
+};
+const storm = framed(clouds, 'clouds', (s, t, a, p) => {
+  const { w } = s,
+    hover = Math.sin(t * 3) * 2,
+    feet = p.ground - 1 + hover,
+    l = s.spread(a.name, p.mid, p.k),
+    pause = each(l.length, 1.9, 0.3),
+    start = 0.35,
+    done = start + pause * l.length;
+  dim(s, 0.28 * upTo(0, 0.3, t));
+  title(s, a.name, p.mid, p.y, p.k, NEON, {
+    glint: upTo(done + 0.6, done + 1.4, t),
+    at: i => {
+      const ago = t - start - i * pause;
+      if (ago < 0) return null;
+      const hot = 1 - upTo(0.05, 0.4, ago),
+        off = ago > 0.12 && ago < 0.18;
+      return {
+        y: -hot * 3,
+        look:
+          hot > 0.5
+            ? { face: ['#ffffff'], shade: '#ffffff', side: '#9fe8ff' }
+            : off
+              ? { face: ['#5a6cf0'], light: '#5a6cf0' }
+              : {},
+      };
+    },
+  });
+  l.forEach(({ x, wide }, i) => {
+    const ago = t - start - i * pause,
+      X = x + wide / 2 - p.k / 2;
+    /* never more than three of them in a second are bright */
+    if (ago > 0 && ago < 0.13) bolt(s, lerp(X, p.mid, 0.3), -4, X, p.y + p.k, i * 11 + Math.floor(ago * 16));
+    if (ago > 0 && ago < 0.6)
+      for (let j = 0; j < 7; j++) {
+        const an = luck(j + i * 9) * 6.28;
+        s.star(
+          X + Math.cos(an) * ago * 46,
+          p.y + p.k * 5 + Math.sin(an) * ago * 34 + ago * ago * 30,
+          ago / 0.6,
+          '#fff29a',
+          1 + (j % 2),
         );
       }
-    });
   });
-  s.pet(a.who, t > 0.5 && t < 4.8 ? 'party' : 'idle', t, p.mid, h - 3 + (1 - d) * h * 0.5, { s: p.u });
-  if (t > 2.3 && t < 4.5) under(s, p, a.line, y0 + p.k * 12 + 6 * p.ms, DARK);
+  ribbon(s, a.line, p.mid, p.under + 2, upTo(done, done + 0.4, t), {
+    light: '#a58cff',
+    full: '#7355e0',
+    dark: '#4a33a8',
+    edge: '#120f38',
+    ink: '#ffffff',
+  });
+  s.pet(a.who, t < done ? 'thunder' : 'dance', t < done ? 0.8 + ((t * 0.9) % 1.1) : t - done, p.at, feet);
+  if (t > done)
+    for (let i = 0; i < 14; i++)
+      s.star(luck(i) * w, luck(i + 4) * p.ground * 0.8, (t * 0.9 + luck(i + 7)) % 1, i % 2 ? '#fff29a' : '#9fe8ff', 2 + (i % 2));
+});
+
+/* ---- Rollo: leaves close, and he licks the paint onto every letter ---- */
+const PAINT = [
+  ['#ffb3cb', '#ff5f8f', '#c92e68'],
+  ['#ffe08a', '#ffb52e', '#d07a14'],
+  ['#c5f59a', '#6fd35f', '#358f43'],
+  ['#a5ecff', '#45c8ff', '#2283cf'],
+  ['#dcc6ff', '#a77bff', '#6c46c9'],
+];
+const WHITE = { face: ['#ffffff', '#fffaf0', '#ffeccf'], light: '#ffffff', shade: '#e3bf96', side: '#6b3f3a', edge: '#2a1626' };
+const splat = (s, x, y, r, ago, n) => {
+  const c = PAINT[n % PAINT.length],
+    z = r * out(Math.min(1, ago * 6)),
+    l = [[0, 0, 0.78]];
+  for (let j = 0; j < 9; j++) {
+    const an = (j / 9 + luck(n * 5 + j) * 0.08) * 6.28,
+      far = 0.62 + 0.45 * luck(n * 7 + j);
+    l.push([Math.cos(an) * far, Math.sin(an) * far * 0.85, 0.14 + 0.2 * luck(n + j * 3)]);
+  }
+  const runs = [0, 1, 2].map(j => [(luck(n * 3 + j) - 0.5) * 1.1, Math.min(1, ago * 0.8) * (0.5 + luck(n + j * 5) * 0.9)]);
+  for (const [grow, dy, col] of [[1, 0, '#2a1626'], [0, 0, c[2]], [-1, -1, c[1]]]) {
+    for (const [u, v, q] of l) s.disc(x + u * z, y + v * z + dy, Math.max(0.5, q * z + grow), col);
+    for (const [u, d] of runs) {
+      s.rect(x + u * z - 1 - grow, y + dy, 3 + 2 * grow, z * (0.5 + d) + grow, col);
+      s.disc(x + u * z, y + z * (0.5 + d) + dy, 2 + grow, col);
+    }
+  }
+  s.rect(x - z * 0.45, y - z * 0.5, Math.max(1, z * 0.3), 1, c[0]);
+  s.rect(x - z * 0.55, y - z * 0.5 + 1, 1, Math.max(1, z * 0.2), c[0]);
+}; // prettier-ignore
+const paint = framed(leaves, 'rainforest', (s, t, a, p) => {
+  const { w } = s,
+    x = p.low ? p.at : w * 0.16,
+    l = s.spread(a.name, p.mid, p.k),
+    pause = each(l.length, 2.1, 0.32),
+    done = 0.35 + l.length * pause + 0.15,
+    mouth = [x + 25, p.ground - 14];
+  let hit = null;
+  l.forEach(({ x: X, wide }, i) => {
+    const ago = t - 0.35 - i * pause,
+      at = [X + wide / 2 - p.k / 2, p.y + p.k * 5];
+    if (ago > pause * 0.45) splat(s, ...at, p.k * 6 + 3, ago - pause * 0.45, i);
+    if (ago > 0 && ago < pause) hit = [...at, Math.sin((ago / pause) * Math.PI)];
+  });
+  title(s, a.name, p.mid, p.y, p.k, WHITE, {
+    glint: upTo(done + 0.5, done + 1.3, t),
+    at: i => {
+      const ago = t - 0.35 - (i + 0.45) * pause;
+      if (ago < 0) return null;
+      return {
+        y: -Math.sin(Math.min(1, ago * 3.4) * Math.PI) * 5 - Math.max(0, Math.sin((t - done) * 7 - i * 0.6)) * 3 * (t > done),
+      };
+    },
+  });
+  ribbon(s, a.line, p.mid + w * 0.04, p.under + 8, upTo(done, done + 0.4, t), {
+    light: '#ffd87a',
+    full: '#ff9d2e',
+    dark: '#d0661a',
+    edge: '#2a1626',
+    ink: '#fffaf0',
+  });
+  s.pet(a.who, t < done ? 'lick-out' : 'party', t < done ? 9 : t - done, x, p.ground, { dir: 1, hold: t < done });
+  /* the tongue bends on its way up, as tongues do */
+  if (hit && t < done) {
+    const [hx, hy, q] = hit,
+      [ex, ey] = [lerp(mouth[0], hx, q), lerp(mouth[1], hy, q)],
+      [cx, cy] = [lerp(mouth[0], ex, 0.75), mouth[1] + 5 * q];
+    for (const [r, c] of [
+      [2.4, '#6b1d3a'],
+      [1.4, '#ff7a9c'],
+      [0.4, '#ffb3c6'],
+    ]) {
+      for (let i = 0; i <= 70; i++) {
+        const z = i / 70,
+          o = r * (1 - z * 0.25);
+        s.disc(
+          (1 - z) ** 2 * mouth[0] + 2 * z * (1 - z) * cx + z * z * ex,
+          (1 - z) ** 2 * mouth[1] + 2 * z * (1 - z) * cy + z * z * ey - (r < 1 ? 1 : 0),
+          o,
+          c,
+        );
+      }
+      if (r > 1) s.disc(ex, ey, r + 1.6, c);
+    }
+    s.rect(ex - 2, ey - 2, 2, 1, '#ffe1ea');
+  }
+  if (t > done) for (let i = 0; i < 26; i++) flake(s, i, t - done, PAINT[i % 5][1]);
+});
+const flake = (s, i, t, c) => {
+  const y = -6 + t * (26 + luck(i) * 22) - luck(i + 9) * 40;
+  if (y > -4) s.rect(luck(i + 3) * s.w + Math.sin(t * 3 + i) * 7, y, 1 + Math.round(Math.abs(Math.sin(t * 5 + i)) * 2), 2, c);
 };
 
+/* ---- Bruno: steam, his hot spring, and a lantern for every letter ---- */
+const lantern = (s, x, y, wide, high, lit, n) => {
+  const half = Math.round(wide / 2),
+    ramp = lit ? ['#fff0b0', '#ffc95c', '#ff9a3d', '#e8602c'] : ['#a35a48', '#8a4640', '#713839', '#5a2c33'];
+  if (lit) for (let r = 3; r > 0; r--) s.disc(x, y + high / 2, half + 2 + r * 3, '#ffb45a', 0.09, 1);
+  s.rect(x - 3, y - 3, 7, 3, '#2a1420');
+  s.rect(x - 2, y - 2, 5, 1, '#6a4a3a');
+  for (let j = 0; j < high; j++) {
+    const v = (j + 0.5) / high,
+      e = Math.round(half * Math.min(1, 0.72 + Math.sin(v * Math.PI) * 0.42)),
+      rib = j % 5 === 4;
+    s.rect(x - e, y + j, e * 2 + 1, 1, '#2a1420');
+    for (let i = -e + 1; i < e; i++) {
+      const d = Math.abs(i / e),
+        q = clamp(Math.floor(d * d * 4 + ((i + j) & 1) * 0.5), 0, 3);
+      s.dot(x + i, y + j, ink(rib ? ramp[Math.min(3, q + 1)] : ramp[q]));
+    }
+  }
+  s.rect(x - half * 0.7, y - 1, half * 1.4 + 1, 1, '#2a1420');
+  s.rect(x - 3, y + high, 7, 2, '#2a1420');
+  s.rect(x, y + high + 2, 1, 5, '#ffcf5a');
+  s.rect(x - 1, y + high + 4 + (n % 2), 3, 2, '#e0384f');
+};
+const INKED = { face: ['#5a1a22'], bare: true };
+const bath = framed(steam, 'spring', (s, t, a, p) => {
+  const { w } = s,
+    n = s.letters(a.name).length,
+    k = room(s, a.name, w * (p.low ? 0.7 : 0.94) - n * 9, p.low ? p.h - (a.line ? 52 : 34) : p.ground - 92, 3),
+    l = s.spread(a.name, p.mid, k),
+    pad = Math.min(9, (w * (p.low ? 0.7 : 0.94) - s.wide(a.name, k)) / n), // many letters hang close together
+    pause = each(n, 1.3, 0.16),
+    high = k * 10 + 8,
+    done = 1 + pause * n,
+    rope = x => 5 + Math.round(9 * (1 - ((x - p.mid) / (w / 2)) ** 2)),
+    down = bounce(upTo(0, 0.7, t));
+  for (let x = 0; x < w; x++) {
+    s.rect(x, rope(x) - 30 * (1 - down), 1, 2, '#2a1420');
+    if (x % 4 < 2) s.rect(x, rope(x) - 30 * (1 - down), 1, 1, '#b98a5a');
+  }
+  l.forEach(({ g, x, wide }, i) => {
+    if (!g.w) return;
+    const X = Math.round(x + wide / 2 - k / 2 + (i - (n - 1) / 2) * pad),
+      swing = Math.round(Math.sin(t * 2.4 + i * 0.7) * 1.2 + Math.sin(t * 9) * 3 * (1 - upTo(0.4, 1.4, t))),
+      Y = Math.round(lerp(-high - 20, rope(X) + 6, down)),
+      ago = t - 0.9 - i * pause,
+      lit = ago > 0 && !(ago > 0.08 && ago < 0.14);
+    s.rect(X, Y - 6, 1, 4, '#2a1420');
+    lantern(s, X + swing, Y, Math.max(k * 7, wide) + Math.min(7, Math.max(2, pad)), high, lit, i);
+    title(
+      s,
+      cut(a.name)[i],
+      X + swing + k / 2,
+      Y + ((high - g.rows.length * k) >> 1) - g.top * k,
+      k,
+      lit ? INKED : { ...INKED, face: ['#2f141d'] },
+    );
+    if (ago > 0 && ago < 0.5) s.star(X + swing + 5, Y + 3, ago / 0.5, '#fff6c2', 3);
+  });
+  ribbon(s, a.line, p.mid, Math.min(rope(p.mid) + high + 17, p.h - 19), upTo(done, done + 0.4, t), {
+    light: '#7fb6e6',
+    full: '#3f78c0',
+    dark: '#2a5291',
+    edge: '#1a1a38',
+    ink: '#ffffff',
+  });
+  s.pet(a.who, t < 3 ? 'soak' : 'cheer', t, p.at, p.ground, { dir: 1 });
+  if (a.who.pack.little && !p.low)
+    for (const [i, x] of [0.2, 0.8, 0.9].entries())
+      s.kid(a.who.pack, i, 'happy', t + i * 0.2, w * x, p.ground + 1, { dir: i ? -1 : 1 });
+  for (let i = 0; i < 26; i++) {
+    const q = (t * (0.13 + luck(i) * 0.1) + luck(i + 5)) % 1,
+      [x, y] = [luck(i + 2) * w * 1.2 - q * 40 + Math.sin(q * 14 + i) * 6, q * p.h];
+    s.rect(x, y, 2, 1, '#ffc2d8');
+    s.rect(x + (Math.sin(q * 30 + i) > 0 ? 1 : 0), y + 1, 1, 1, '#f08fb4');
+  }
+});
+
+/* ---- Brick: a wall, a building site behind it, and the crane brings the name ---- */
+const YELLOW = {
+  face: ['#fff2a0', '#ffd93d', '#ffc21f', '#f2a012'],
+  light: '#fffbd6',
+  shade: '#c97a10',
+  side: '#7a3f1c',
+  edge: '#2a1620',
+};
+const site = framed(wall, 'site', (s, t, a, p) => {
+  const { w } = s,
+    wide = Math.min(w * (p.low ? 0.7 : 0.96), s.wide(a.name, p.k) + 22),
+    left = Math.round(p.mid - wide / 2),
+    q = bounce(upTo(0.1, 1.1, t)),
+    sway = Math.sin(t * 3.2) * 2.2 * (1 - upTo(0.6, 3.4, t)) + Math.sin(t * 1.7) * 0.5,
+    Y = Math.round(lerp(-p.k * 14 - 30, p.y, q)),
+    beam = Y + p.k * 10 + Math.min(4, p.k),
+    tilt = x => Math.round(((x - p.mid) / (wide / 2)) * sway),
+    n = s.letters(a.name).length;
+  /* chains up to the hook */
+  for (const d of [-1, 1]) {
+    const x = Math.round(p.mid + d * (wide / 2 - 6));
+    for (let y = -2; y < beam + tilt(x); y++) {
+      const X = x - d * Math.max(0, Math.round((beam - y) * 0.06));
+      s.rect(X - 1, y, 3, 1, '#2a1620');
+      if (y % 4 < 3) s.rect(X, y, 1, 1, y % 4 === 1 ? '#e8edf5' : '#9aa4b8');
+    }
+  }
+  /* a steel beam in the colours of a site */
+  for (let i = 0; i < wide; i++) {
+    const x = left + i,
+      y = beam + tilt(x);
+    s.rect(x, y, 1, 9, '#2a1620');
+    if (i === 0 || i >= wide - 1) continue;
+    s.rect(x, y + 1, 1, 7, (((i + 40) / 5) | 0) % 2 ? '#ffc21f' : '#38303f');
+    for (let j = 1; j < 8; j++)
+      s.rect(
+        x,
+        y + j,
+        1,
+        1,
+        (((i + j + 40) / 6) | 0) % 2 ? (j < 2 ? '#fff2a0' : j > 6 ? '#d08a10' : '#ffc21f') : j < 2 ? '#6b6075' : '#38303f',
+      );
+  }
+  title(s, a.name, p.mid, Y, p.k, YELLOW, {
+    glint: upTo(2.5, 3.3, t),
+    at: (i, r) => {
+      /* he bangs, and they all jump */
+      const z = [1.6, 2.2].map(b => t - b - i * 0.02).find(b => b > 0 && b < 0.3);
+      return { y: tilt(r.x + r.wide / 2) - (z ? Math.sin((z / 0.3) * Math.PI) * 6 : 0) };
+    },
+  });
+  if (n) ribbon(s, a.line, p.mid, beam + (p.low ? 9 : 14), upTo(1.9, 2.3, t), RED);
+  const x = p.at;
+  s.pet(a.who, t < 2.4 ? 'hammer' : 'party', t < 2.4 ? t + 2 : t - 2.4, x, p.ground, { dir: 1 });
+  if (a.who.pack.little && !p.low)
+    for (const [i, u] of [0.37, 0.75].entries())
+      s.kid(a.who.pack, i, 'happy', t + i * 0.3, w * u, p.ground + 1, { dir: i ? -1 : 1 });
+  if (t < 0.9)
+    for (let i = 0; i < 9; i++) {
+      const u = t * 1.1;
+      brickAt(s, luck(i) * w, p.ground - 40 * u * (1 + luck(i + 3)) + 160 * u * u - 3, 9, 6, i);
+      dust(s, luck(i + 6) * w, p.ground, u, i);
+    }
+  if (t > 2.4)
+    (s.confetti((t - 2.4) * 1.1, w * 0.1, p.ground, 34, 5, 0.62), s.confetti((t - 2.4) * 1.1, w * 0.9, p.ground, 34, 70, 0.62));
+});
+
+/* ---- Nook: the blinds go down, and up again on his street, where a sign lights up ---- */
+const TUBES = [['#ffe3f1', '#ff6fb0', '#c42d78'], ['#dffbff', '#58dcff', '#2089c4'], ['#fff6cf', '#ffcf4a', '#cf861c']]; // prettier-ignore
+const street = framed(blinds, 'street', (s, t, a, p) => {
+  const { w } = s,
+    wide = Math.min(w * (p.low ? 0.72 : 0.97), s.wide(a.name, p.k) + 20),
+    high = p.k * Math.max(10, ...s.letters(a.name).map(g => g.top + g.rows.length)) + 16,
+    left = Math.round(p.mid - wide / 2),
+    top = Math.max(1, p.y - 7),
+    n = s.letters(a.name).length,
+    pause = each(n, 1.5, 0.2),
+    done = 0.6 + pause * n;
+  /* the sign: a frame of steel, a dark board, and bulbs around it */
+  for (const x of [left + 12, left + wide - 15]) {
+    s.rect(x - 1, 0, 5, top, '#120f24');
+    s.rect(x, 0, 2, top, '#6d6690');
+  }
+  s.rect(left - 1, top - 1, wide + 2, high + 2, '#120f24');
+  s.rect(left, top, wide, high, '#8d86b0');
+  s.rect(left, top + high - 1, wide, 1, '#4d4670');
+  s.rect(left + 2, top + 2, wide - 4, high - 4, '#120f24');
+  s.rect(left + 3, top + 3, wide - 6, high - 6, '#1f1a3a');
+  for (let y = top + 6; y < top + high - 4; y += 5) s.rect(left + 3, y, wide - 6, 1, '#282249');
+  const l = s.spread(a.name, p.mid, p.k);
+  /* the glow lies on the board before the tubes do */
+  l.forEach(({ x, wide: v }, i) => {
+    const ago = t - 0.6 - i * pause;
+    if (ago > 0) for (let r = 3; r > 0; r--) s.disc(x + v / 2, p.y + p.k * 5 + 1, p.k * (3 + r * 1.6), TUBES[i % 3][1], 0.1);
+  });
+  title(
+    s,
+    a.name,
+    p.mid,
+    p.y + 1,
+    p.k,
+    {},
+    {
+      at: i => {
+        const ago = t - 0.6 - i * pause,
+          on = ago > 0 && !(ago > 0.07 && ago < 0.12) && !(ago > 0.2 && ago < 0.24),
+          c = TUBES[i % 3];
+        return {
+          look: on
+            ? { face: [c[0], c[0], c[1], c[1]], light: '#ffffff', shade: c[1], side: c[2], edge: '#120f24' }
+            : { face: ['#4a4470'], light: '#5f588a', shade: '#3a3560', side: '#2c2850', edge: '#120f24' },
+        };
+      },
+    },
+  );
+  if (t > done) {
+    const m = Math.round((wide - 6) / 8),
+      f = Math.floor(t * 6);
+    for (let i = 0; i <= m; i++)
+      for (const y of [top + 1, top + high - 3]) {
+        const on = (i + f) % 3 > 0;
+        s.rect(left + 2 + (i * (wide - 6)) / m, y, 2, 2, on ? '#fff2b0' : '#9a6a2a');
+      }
+  }
+  ribbon(s, a.line, p.mid, top + high + 5, upTo(done, done + 0.4, t), {
+    light: '#ff8fbd',
+    full: '#d9417f',
+    dark: '#9c2560',
+    edge: '#1a1030',
+    ink: '#ffffff',
+  });
+  s.pet(a.who, t < done ? 'idle' : 'party', t < done ? t : t - done, p.at, p.ground);
+  if (a.who.pack.little && !p.low)
+    for (const [i, u] of [0.22, 0.78].entries())
+      s.kid(a.who.pack, i, t < done ? 'resting' : 'happy', t + i * 0.3, w * u, p.ground + 1, { dir: i ? -1 : 1 });
+  if (t > done) rockets(s, t - done, p.ground * 0.5);
+});
+const rockets = (s, t, low) => {
+  for (let i = 0; i < 7; i++) {
+    const ago = t - i * 0.42,
+      x = s.w * (i % 2 ? 0.06 + luck(i) * 0.16 : 0.78 + luck(i) * 0.16),
+      y = low * (0.35 + luck(i + 3) * 0.5),
+      c = PAINT[i % 5];
+    if (ago < 0 || ago > 1.5) continue;
+    if (ago < 0.4) {
+      s.rect(x, lerp(s.ground - 20, y, out(ago / 0.4)), 1, 5, '#fff2b0');
+      continue;
+    }
+    const q = (ago - 0.4) / 1.1;
+    for (let j = 0; j < 26; j++) {
+      const an = (j / 13) * 6.28 + (j > 12 ? 0.2 : 0),
+        r = out(q) * (j > 12 ? 12 : 24);
+      if (q < 0.8 || (j + Math.floor(t * 20)) % 2)
+        s.rect(
+          x + Math.cos(an) * r,
+          y + Math.sin(an) * r + q * q * 12,
+          q < 0.5 ? 2 : 1,
+          q < 0.5 ? 2 : 1,
+          c[q < 0.3 ? 0 : q < 0.65 ? 1 : 2],
+        );
+    }
+  }
+};
+
+/* ---- Salty: pillars shoot up, and in his cave the name comes out of the lava ---- */
+const HOT = ['#fffbd0', '#ffe45c', '#ffb02e', '#ff7326'],
+  COLD = ['#f1ecff', '#cbc3e2', '#a398c0', '#ff9a3d'];
+const lava = framed(basalt, 'cave', (s, t, a, p) => {
+  const { w } = s,
+    pool = p.ground - 18,
+    glow = 0.5 + 0.5 * Math.sin(t * 5);
+  dim(s, 0.2 * upTo(0, 0.4, t), '#1a0708');
+  for (let i = 0; i < 40; i++) {
+    const q = (t * (0.3 + luck(i) * 0.35) + luck(i + 8)) % 1;
+    s.rect(
+      luck(i + 3) * w + Math.sin(q * 11 + i) * 6,
+      pool - q * pool,
+      q < 0.5 && i % 3 === 0 ? 2 : 1,
+      q < 0.5 ? 2 : 1,
+      q < 0.35 ? '#fff0a0' : q < 0.7 ? '#ffb02e' : '#ff7326',
+      1 - q * 0.6,
+    );
+  }
+  title(
+    s,
+    a.name,
+    p.mid,
+    p.y,
+    p.k,
+    {},
+    {
+      glint: upTo(3.1, 3.9, t),
+      at: (i, r, l) => {
+        const at = 0.35 + (Math.abs(i - (l - 1) / 2) / l) * 0.9,
+          q = out(upTo(at, at + 0.75, t)),
+          cool = upTo(at + 0.7, at + 1.5, t),
+          X = r.x + r.wide / 2;
+        if (!q) return null;
+        if (q < 0.9) drops(s, t - at, X, pool, 9, i * 13, ['#ffe45c', '#ff9a2e', '#ff7326'], 0.9);
+        if (cool < 0.8) for (let j = 0; j < 3; j++) s.rect(X + (luck(i * 5 + j) - 0.5) * r.wide, lerp(pool, p.y, q) + p.k * 11 + ((t * 40 + j * 9 + i * 5) % 18), 1, 3, '#ffb02e'); // prettier-ignore
+        return {
+          y: lerp(pool + 6 - p.y, 0, q) + (cool >= 1 ? 0 : Math.sin(t * 6 + i) * 0.8),
+          look: {
+            face: HOT.map((c, n) => mix(c, COLD[n], cool)),
+            light: '#ffffff',
+            shade: mix('#ff5a1f', '#ff7326', cool),
+            side: mix('#c4340f', '#a32a12', cool),
+            edge: mix('#4a0f08', '#1a0d18', cool),
+            /* what is still hot shines through the cracks */
+            paint: (x, y) => {
+              if (cool < 0.4) return 0;
+              const z = Math.abs(Math.sin(x * 0.55 + Math.sin(y * 0.9 + i * 2) * 1.6) + Math.sin(y * 0.6 + i));
+              return z < 0.09 ? mix('#ff7326', '#ffe45c', glow) : 0;
+            },
+          },
+        };
+      },
+    },
+  );
+  ribbon(s, a.line, p.mid, p.under + 3, upTo(2, 2.4, t), RED);
+  s.pet(a.who, t < 2.3 ? 'cast' : 'cheer', t < 2.3 ? t : t - 2.3, p.at, p.ground, { dir: 1 });
+  if (a.who.pack.little && !p.low)
+    for (const [i, u] of [0.3, 0.7].entries())
+      s.kid(a.who.pack, i, 'happy', t + i * 0.3, w * u, p.ground + 1, { dir: i ? -1 : 1 });
+});
+
+/* ---- everybody else, your own mascots too: a roof in the city at night, and fireworks ---- */
+const fireworks = framed(clouds, 'city', (s, t, a, p) => {
+  rockets(s, t - 0.2, p.ground * 0.5);
+  rockets(s, t - 2.3, p.ground * 0.5);
+  title(s, a.name, p.mid, p.y, p.k, GOLD, {
+    glint: upTo(1.9, 2.7, t),
+    at: (i, r, l) => {
+      const e = upTo(0.3 + i * each(l, 0.8), 0.75 + i * each(l, 0.8), t);
+      return e ? { y: lerp(-p.y - p.k * 14, 0, bounce(e)) - Math.max(0, Math.sin(t * 5 - i * 0.6)) * 2 * (t > 2) } : null;
+    },
+  });
+  ribbon(s, a.line, p.mid, p.under + 2, upTo(1.5, 1.9, t), RED);
+  s.pet(a.who, 'party', t, p.at, p.ground);
+});
+
+/* scene: the place in it, which takes a moment to draw for the first time */
+const act = (draw, ...sounds) => ({ draw, long: LONG, sounds, scene: draw.scene });
 export const ACTS = {
-  moby: { draw: sea, long: 4.9, sounds: [[0, 'waves'], [1.1, 'splash'], [1.7, 'tada'], [2.5, 'splash']] },
-  gus: { draw: wall, long: 5, sounds: [[0.8, 'strain'], [2, 'fanfare'], [4.1, 'whoosh'], [4.4, 'thump']] },
-  nimbo: { draw: storm, long: 5.2, sounds: [[0.1, 'wind'], [1.1, 'boom'], [2, 'crack'], [2.7, 'coin'], [3.1, 'coin'], [3.5, 'coin']] },
-  rollo: { draw: paint, long: 5.2, sounds: [[0.9, 'slide'], [1.1, 'splash'], [1.6, 'splash'], [2.2, 'splash'], [3, 'tada']] },
-  bruno: { draw: caravan, long: 5.4, sounds: [[0.1, 'patter'], [0.8, 'patter'], [2.1, 'fanfare'], [4, 'patter']] },
-  brick: { draw: bricks, long: 5.4, sounds: [[0.6, 'thump'], [1, 'thump'], [1.4, 'thump'], [1.8, 'thump'], [2.4, 'tada'], [4, 'boom'], [4.2, 'crumble']] },
-  nook: { draw: terminal, long: 5.15, sounds: [[0, 'startup'], [0.7, 'keys'], [1.1, 'keys'], [2.3, 'levelup'], [4.8, 'powerdown']] },
-  cobble: { draw: lava, long: 5.4, sounds: [[0.1, 'thump'], [0.6, 'crumble'], [1.2, 'boom'], [2.2, 'magic'], [4.6, 'bubbles']] },
-}; // prettier-ignore
-export const OTHER = { draw: fireworks, long: 5.3, sounds: [[0.2, 'whistle'], [0.9, 'boom'], [1.3, 'crackle'], [1.7, 'boom'], [2.3, 'tada'], [2.8, 'crackle']] }; // prettier-ignore
+  moby: act(
+    Object.assign(sea, { scene: 'seafloor' }),
+    [0, 'waves'],
+    [1.1, 'splash'],
+    [1.8, 'bubbles'],
+    [2.7, 'tada'],
+    [5.3, 'waves'],
+  ),
+  gus: act(Object.assign(pond, { scene: 'pond' }), [0.5, 'strain'], [1.8, 'thump'], [3.1, 'fanfare'], [5.3, 'whoosh']),
+  nimbo: act(storm, [0.1, 'wind'], [1.3, 'boom'], [2.2, 'crack'], [3.3, 'tada'], [5.4, 'wind']),
+  rollo: act(paint, [0.1, 'whoosh'], [1.4, 'splash'], [2, 'splash'], [2.7, 'splash'], [3.5, 'tada'], [5.3, 'whoosh']),
+  bruno: act(bath, [0.1, 'wind'], [1.8, 'magic'], [3.1, 'fanfare'], [5.3, 'wind']),
+  brick: act(site, [0.1, 'thump'], [0.4, 'thump'], [0.7, 'crumble'], [2.5, 'thump'], [3.1, 'thump'], [3.3, 'tada']),
+  nook: act(street, [0.1, 'slide'], [1.5, 'startup'], [3.1, 'levelup'], [3.6, 'boom'], [4.4, 'crackle'], [5.3, 'slide']),
+  cobble: act(lava, [0, 'crumble'], [1.3, 'boom'], [2.1, 'magic'], [3, 'tada'], [5.3, 'crumble']),
+};
+export const OTHER = act(fireworks, [0.1, 'wind'], [1.5, 'boom'], [2.2, 'crackle'], [2.6, 'tada'], [3.6, 'boom']);
 export const actOf = id => (Object.hasOwn(ACTS, id) ? ACTS[id] : OTHER);

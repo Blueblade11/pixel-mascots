@@ -8,6 +8,54 @@ import path2 from "node:path";
 import fs from "node:fs";
 import path from "node:path";
 
+// desktop/main/heard.js
+var ASKS = {
+  "channel.follow": { version: "2", of: (id) => ({ broadcaster_user_id: id, moderator_user_id: id }), scope: "moderator:read:followers" },
+  "channel.subscribe": { version: "1", scope: "channel:read:subscriptions" },
+  "channel.subscription.message": { version: "1", scope: "channel:read:subscriptions" },
+  "channel.subscription.gift": { version: "1", scope: "channel:read:subscriptions" },
+  "channel.cheer": { version: "1", scope: "bits:read" },
+  "channel.raid": { version: "1", of: (id) => ({ to_broadcaster_user_id: id }) },
+  "channel.chat.message": { version: "1", of: (id) => ({ broadcaster_user_id: id, user_id: id }), scope: "user:read:chat" },
+  "channel.channel_points_custom_reward_redemption.add": { version: "1", scope: "channel:read:redemptions" }
+};
+var SCOPES = [...new Set(Object.values(ASKS).flatMap((a) => a.scope || []))];
+
+// desktop/main/cheers.js
+var SMALL = ["hello", "balloon", "ride", "treat", "cheer"];
+var BIG = ["move", "act", "show"];
+var PLAYS = [...SMALL, ...BIG];
+var steps = (...l) => l.map(([play, from = 1, tier = 0]) => ({ from, tier, play }));
+var MIXES = {
+  calm: {
+    follow: steps(["hello"]),
+    sub: steps(["balloon"], ["cheer", 6]),
+    gift: steps(["ride"], ["cheer", 5]),
+    bits: steps(["treat", 100]),
+    tip: steps(["treat"]),
+    raid: steps(["cheer", 2]),
+    points: []
+  },
+  lively: {
+    follow: steps(["hello"]),
+    sub: steps(["cheer"], ["move", 3], ["act", 12], ["act", 1, 3]),
+    gift: steps(["ride"], ["move", 3], ["act", 5], ["show", 20]),
+    bits: steps(["treat", 100], ["act", 1e3]),
+    tip: steps(["treat"], ["act", 20]),
+    raid: steps(["cheer", 2], ["move", 5]),
+    points: steps(["treat"])
+  },
+  show: {
+    follow: steps(["balloon"]),
+    sub: steps(["move"], ["act", 3], ["show", 12], ["show", 1, 3]),
+    gift: steps(["move"], ["act", 3], ["show", 10]),
+    bits: steps(["treat", 1], ["act", 100], ["show", 1e3]),
+    tip: steps(["act"], ["show", 20]),
+    raid: steps(["move", 2]),
+    points: steps(["treat"])
+  }
+};
+
 // desktop/main/tools.js
 var SILENT = 30 * 6e4;
 var GONE = 12 * 36e5;
