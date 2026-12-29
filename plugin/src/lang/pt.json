@@ -614,7 +614,8 @@
     "savedNot": "Não deu certo. Tente outra pasta.",
     "copied": "Copiado. Cole em um chat ou em uma imagem.",
     "copiedNot": "Não deu certo. Tente Salvar.",
-    "share": "Compartilhar"
+    "share": "Compartilhar",
+    "all_contest": "Ver quem dorme mais"
   },
   "texts": {
     "A small boulder with a big hat": "Uma pedrinha com um chapelão",
@@ -2801,6 +2802,11 @@
     "One of us is missing!": "Falta um de nós!",
     "Hello?": "Olá?",
     "Found one!": "Encontrei um!",
-    "There you are. Now we are all here!": "Aí estás. Agora estamos todos!"
+    "There you are. Now we are all here!": "Aí estás. Agora estamos todos!",
+    "Who sleeps longer": "Quem dorme mais",
+    "Goodnight.": "Boa noite.",
+    "Ready?": "Pronto?",
+    "Who won?": "Quem ganhou?",
+    "The clock.": "O despertador."
   }
 }

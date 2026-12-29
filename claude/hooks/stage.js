@@ -37,17 +37,17 @@ x=>x.tie).sort((a,b)=>ORDER.indexOf(a.tie)-ORDER.indexOf(b.tie)).map(({id,tie})=
 name:x=>s.nameOf(x),today:dayOf(new Date),lang:language()})}));function boardMenu(s){let ids=here(s);if(ids.length<2)return null;let board=boardOf(s.save,ids);return{title:say("boa\
 rd"),help:say("boardHelp"),size:[board.w,board.h],photo:[PHOTO.w,PHOTO.h],photos:board.photos,name:`board ${boardName(board,Object.fromEntries(ids.map(id=>[id,[s.wears(s.pack(id)),
 coloured(s.pack(id),s.save.pets[id],s.settings)||"",s.nameOf(id)]])))}`,who:ids.map(id=>({id,name:s.nameOf(id),notes:notesOf(s,id),alone:say("boardAlone",{name:s.nameOf(id)})}))}}var GAMES=["race","goal","hide","snow","ice","chase","tower","heroes","copy","fountain","ride"],COSY=["party","campfire","carol","band","listen","bath","story","photo","sit","lulla\
-by","share","yawn","setfree","court","kings","dragon","sorry","rub","shake","finish","keep","door","standup","sauna","siesta","cycle","repairs","hotel","weathercock","staff","bed"],
-WORDS=Object.fromEntries([...["who","where","does","sound","progress","app"].map(k=>`group_${k}`),...["size","wander","side","surprises","ears","quiet"].flatMap(k=>CHOICES[k].map(x=>`${k}\
-_${x}`)),"on","onHelp","sWho","whoHelp","size","places","place_chat","wander","side","sideHelp","forget","forgetHelp","forgetDo","surprisesOften","things","thingsHelp","tidy","slee\
-p","never","bubbles","eyes","company","helpers","sound","ears","earsHelp","quiet","season","earn","hunger","wishes","snail","unlocked","unlockedHelp","backs","backHelp","backLook",
-"backStop","sealed","sealedTip","sealedGo","whatsNew","update","dismiss","updates","reset","resetHelp","resetDo","sAgain","againHelp","againAll","againYes","againNo","photos","phot\
-osHelp","keepNow","keepNobody","book","book_open","book_close","book_note","book_name_edit","book_back","book_on","sTips","tipAsk","tipped","tipThanks","sCredits","letterTo","lette\
-r"].map(k=>[k,say(k)])),goods=(s,pack,own,kind,more)=>byRarity(pack[kind].filter(x=>onShow(kind,x,own)||sealed(kind,x,own))).map(x=>{let has=bought(kind,x,own,s.settings);return{id:x.
-id,name:x.name,rare:RARITY[rarityOf(x)].colour,...has?{}:x.reward?{sealed:!0,about:say("sealed")}:{price:priceOf(x,!0),about:[say(`rarity_${rarityOf(x)}`),x.season&&say(`free_${x.season}`)].
-filter(Boolean).join(". ")},...more(x)}}),rackOf=pack=>{let placed=Object.values(pack.slots||{}).flat();return x=>["head","neck","hand","full"].find(k=>pack.slots?.[k]?.includes(x.
-id))||(pack.slots&&!placed.includes(x.id)?"full":"head")};function menuOf(s,pet){let{settings}=s;return{coins:s.coins,snail:snailLine(s.snail,PARCELS),roomPrice:s.roomPrice,ball:!!s.
-world?.toy,version:s.version&&say("version",{v:s.version}),newer:s.newer&&{hid:s.newer.hid,name:say("newer",{v:s.newer.version}),notes:s.newer.notes},audio:!!globalThis.AudioContext,
+by","share","yawn","setfree","court","kings","dragon","sorry","rub","shake","finish","keep","door","standup","sauna","siesta","contest","cycle","repairs","hotel","weathercock","sta\
+ff","bed"],WORDS=Object.fromEntries([...["who","where","does","sound","progress","app"].map(k=>`group_${k}`),...["size","wander","side","surprises","ears","quiet"].flatMap(k=>CHOICES[k].
+map(x=>`${k}_${x}`)),"on","onHelp","sWho","whoHelp","size","places","place_chat","wander","side","sideHelp","forget","forgetHelp","forgetDo","surprisesOften","things","thingsHelp",
+"tidy","sleep","never","bubbles","eyes","company","helpers","sound","ears","earsHelp","quiet","season","earn","hunger","wishes","snail","unlocked","unlockedHelp","backs","backHelp",
+"backLook","backStop","sealed","sealedTip","sealedGo","whatsNew","update","dismiss","updates","reset","resetHelp","resetDo","sAgain","againHelp","againAll","againYes","againNo","ph\
+otos","photosHelp","keepNow","keepNobody","book","book_open","book_close","book_note","book_name_edit","book_back","book_on","sTips","tipAsk","tipped","tipThanks","sCredits","lette\
+rTo","letter"].map(k=>[k,say(k)])),goods=(s,pack,own,kind,more)=>byRarity(pack[kind].filter(x=>onShow(kind,x,own)||sealed(kind,x,own))).map(x=>{let has=bought(kind,x,own,s.settings);
+return{id:x.id,name:x.name,rare:RARITY[rarityOf(x)].colour,...has?{}:x.reward?{sealed:!0,about:say("sealed")}:{price:priceOf(x,!0),about:[say(`rarity_${rarityOf(x)}`),x.season&&say(
+`free_${x.season}`)].filter(Boolean).join(". ")},...more(x)}}),rackOf=pack=>{let placed=Object.values(pack.slots||{}).flat();return x=>["head","neck","hand","full"].find(k=>pack.slots?.[k]?.
+includes(x.id))||(pack.slots&&!placed.includes(x.id)?"full":"head")};function menuOf(s,pet){let{settings}=s;return{coins:s.coins,snail:snailLine(s.snail,PARCELS),roomPrice:s.roomPrice,
+ball:!!s.world?.toy,version:s.version&&say("version",{v:s.version}),newer:s.newer&&{hid:s.newer.hid,name:say("newer",{v:s.newer.version}),notes:s.newer.notes},audio:!!globalThis.AudioContext,
 settings:Object.fromEntries(["on","size","wander","side","surprises","quiet","bubbles","eyes","company","snail","snacks","hunger","wishes","season","unlocked","sound","volume","ear\
 s","pets","things","helpers","tidy","sleep","places","updates","photos"].map(k=>[k,settings[k]])),choices:{...CHOICES,things:Array.from({length:MAX_THINGS+1},(_,i)=>i),helpers:Array.
 from({length:MAX_HELPERS+1},(_,i)=>i)},words:{...WORDS,updatesHelp:say("updatesHelp",{who:"GitHub"})},again:[...s.packs.filter(p=>s.met.includes(p.id)).map(p=>[p.id,s.nameOf(p.id),

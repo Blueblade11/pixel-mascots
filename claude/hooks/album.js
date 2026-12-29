@@ -500,23 +500,24 @@ s",hide:"Hide and seek",goal:"Goal!",copy:"Copycat",band:"The band",carol:"The c
 huff:"Not talking",block:"No way past",unplug:"Lights out",soak:"A bit of rain",shock:"Bzzt!",behind:"It wasn’t me",shove:"Move along",steal:"Mine now",listen:"Good music",housecall:"\
 Come on in",squatter:"That is my nest!",court:"At court",dragon:"The knight and the dragon",sorry:"Sorry about that",line:"My side, your side",tellhim:"Pass it on",rub:"The line is\
  gone",shake:"The secret handshake",finish:"Two voices, one sentence",keep:"Half for a friend",door:"Welcome back!",standup:"Hands off!",sauna:"In the sauna",siesta:"A quiet hour",
-cycle:"Round it goes",repairs:"Fixing the house",hotel:"A room for the night",weathercock:"Where the wind blows",staff:"A word of thanks",bed:"The best bed",fence:"A wall between t\
-hem",tornmap:"The torn map"},ALONE=[[/^(honk|loud)/,"Honk!"],[/^(flap|stretch|preen)/,"A good stretch"],[/^(sleep|oneleg|bathnap|snore|nap|hang-sleep)/,"Fast asleep"],[/^yawn|^hang-yawn/,
-"So sleepy"],[/^(eat|drink|crumb|toast|sip|snack|hang-snack)/,"Snack time"],[/^(run|flee|chase)/,"In a hurry"],[/^(walk|sneak)/,"Out for a walk"],[/^(fly|glide|takeoff|touchdown|hover)/,
-"Up in the air"],[/^(dance|groove|party|rave)/,"Dancing"],[/^(sing|croon|carols|song|trumpet|marimba|guitar|tuba|drums|keys|squeeze)/,"Music!"],[/^(wave|hello|hey|wait-wave)/,"Hell\
-o there"],[/^(hearts|nuzzle|tap-hearts|tap-nuzzle|hug)/,"Friends"],[/^(giggle|tickle)/,"That tickles!"],[/^(sneeze|hang-sneeze)/,"Achoo!"],[/^(coin)/,"A coin!"],[/^(ball|play-ball|hold)/,
-"With the ball"],[/^(scared|wake-jump|fright)/,"Oh no!"],[/^(sulk|grumpy|tantrum)/,"In a mood"],[/^(jump|leap|roll)/,"Hop!"],[/^(hang)/,"Just hanging"],[/^(skate|slip|slide)/,"On t\
-he ice"],[/^(fish)/,"Gone fishing"],[/^(bath|soak|spa|puddle|shower|rainy|bubbles)/,"Bath time"],[/^(read|story|recital)/,"A good book"],[/^(cold|snowman|flake|boots)/,"Brrr!"],[/^(campfire|marshmallow|tale)/,
-"By the fire"]],clothesOf=(pack3,wear)=>pack3?.wear.filter(x=>wear.split("+").includes(x.id)&&x!==pack3.wear[0])||[],wornBy=(pack3,wear)=>clothesOf(pack3,wear).map(x=>low(x.name)).
-join(", ");function recordOf({m,at:at3,store,now:now2=new Date}){let{on}=m,line2=store.line||(x=>x),lead2=on?.by||at3.who[0],of=m.crew.find(c=>c.id===lead2),pack3=store.pack(lead2),
-egg2=on?.kind==="egg"&&pack3?.secrets.find(s=>s.id===on.id),wear=of?.wear||"",dressed3=clothesOf(pack3,wear),who2=[...new Set([...at3.who,lead2,...on?.with||[]])].filter(id3=>at3.who.
-includes(id3)||store.pack(id3)),kind=egg2?"egg":who2.length>1?"together":dressed3.length?"season":"everyday";return{at:now2.getTime(),kind,of:on?.id||of?.anim||"",by:lead2,who:who2,
-name:egg2?egg2.name:on?.kind==="group"?line2(SCENES2[on.id])||store.world.together.nameOf(on.id)||line2("All together"):who2.length>1?line2("Side by side"):line2(ALONE.find(([r])=>r.
-test(of?.anim||""))?.[1])||say("justOne",{name:store.nameOf(lead2)}),names:who2.map(id3=>store.nameOf(id3)),wears:wornBy(pack3,wear),said:m.said||"",back:store.scene(lead2).scene,...egg2&&
-{nr:[pack3.secrets.indexOf(egg2)+1,pack3.secrets.length]}}}function factsOf(r,t){let d=new Date(r.at);return{kind:r.kind,name:r.name,who:both(r.names),date:dateOf(d),day:dayOf(d),clock:clockOf(
-d),wears:r.wears||t("nothing"),where:stageOf(r)?placeIn(`stage_${r.stage.scene}`,t):t(`back_${lookOf(r).scene.split(":")[0]}`),nr:r.nr?t("nrOf",{n:r.nr[0],all:r.nr[1]}):r.who.length>
-1?t("friendsN",{n:r.who.length}):""}}var placeIn=(k,t)=>t(k)===k?t("stage_any"):t(k),stageOf=r=>backgrounds_exports.STAGES.includes(r.stage?.scene)?r.stage:null,lookOf=r=>({...lookAt(
-[r.back,backgrounds_exports.OWN[r.by]].find(x=>backgrounds_exports.SCENES.includes(x))||"meadow",new Date(r.at)),...stageOf(r)&&{stage:r.stage}});var airmail_exports={};__export(airmail_exports,{BLUE:()=>BLUE,CREAM:()=>CREAM,RED:()=>RED,SIZES:()=>SIZES2,around:()=>around2,found:()=>found,guard:()=>guard,hash:()=>hash,meant:()=>meant,
+contest:"Who sleeps longer",cycle:"Round it goes",repairs:"Fixing the house",hotel:"A room for the night",weathercock:"Where the wind blows",staff:"A word of thanks",bed:"The best \
+bed",fence:"A wall between them",tornmap:"The torn map"},ALONE=[[/^(honk|loud)/,"Honk!"],[/^(flap|stretch|preen)/,"A good stretch"],[/^(sleep|oneleg|bathnap|snore|nap|hang-sleep)/,
+"Fast asleep"],[/^yawn|^hang-yawn/,"So sleepy"],[/^(eat|drink|crumb|toast|sip|snack|hang-snack)/,"Snack time"],[/^(run|flee|chase)/,"In a hurry"],[/^(walk|sneak)/,"Out for a walk"],
+[/^(fly|glide|takeoff|touchdown|hover)/,"Up in the air"],[/^(dance|groove|party|rave)/,"Dancing"],[/^(sing|croon|carols|song|trumpet|marimba|guitar|tuba|drums|keys|squeeze)/,"Music\
+!"],[/^(wave|hello|hey|wait-wave)/,"Hello there"],[/^(hearts|nuzzle|tap-hearts|tap-nuzzle|hug)/,"Friends"],[/^(giggle|tickle)/,"That tickles!"],[/^(sneeze|hang-sneeze)/,"Achoo!"],[
+/^(coin)/,"A coin!"],[/^(ball|play-ball|hold)/,"With the ball"],[/^(scared|wake-jump|fright)/,"Oh no!"],[/^(sulk|grumpy|tantrum)/,"In a mood"],[/^(jump|leap|roll)/,"Hop!"],[/^(hang)/,
+"Just hanging"],[/^(skate|slip|slide)/,"On the ice"],[/^(fish)/,"Gone fishing"],[/^(bath|soak|spa|puddle|shower|rainy|bubbles)/,"Bath time"],[/^(read|story|recital)/,"A good book"],
+[/^(cold|snowman|flake|boots)/,"Brrr!"],[/^(campfire|marshmallow|tale)/,"By the fire"]],clothesOf=(pack3,wear)=>pack3?.wear.filter(x=>wear.split("+").includes(x.id)&&x!==pack3.wear[0])||
+[],wornBy=(pack3,wear)=>clothesOf(pack3,wear).map(x=>low(x.name)).join(", ");function recordOf({m,at:at3,store,now:now2=new Date}){let{on}=m,line2=store.line||(x=>x),lead2=on?.by||
+at3.who[0],of=m.crew.find(c=>c.id===lead2),pack3=store.pack(lead2),egg2=on?.kind==="egg"&&pack3?.secrets.find(s=>s.id===on.id),wear=of?.wear||"",dressed3=clothesOf(pack3,wear),who2=[
+...new Set([...at3.who,lead2,...on?.with||[]])].filter(id3=>at3.who.includes(id3)||store.pack(id3)),kind=egg2?"egg":who2.length>1?"together":dressed3.length?"season":"everyday";return{
+at:now2.getTime(),kind,of:on?.id||of?.anim||"",by:lead2,who:who2,name:egg2?egg2.name:on?.kind==="group"?line2(SCENES2[on.id])||store.world.together.nameOf(on.id)||line2("All togeth\
+er"):who2.length>1?line2("Side by side"):line2(ALONE.find(([r])=>r.test(of?.anim||""))?.[1])||say("justOne",{name:store.nameOf(lead2)}),names:who2.map(id3=>store.nameOf(id3)),wears:wornBy(
+pack3,wear),said:m.said||"",back:store.scene(lead2).scene,...egg2&&{nr:[pack3.secrets.indexOf(egg2)+1,pack3.secrets.length]}}}function factsOf(r,t){let d=new Date(r.at);return{kind:r.
+kind,name:r.name,who:both(r.names),date:dateOf(d),day:dayOf(d),clock:clockOf(d),wears:r.wears||t("nothing"),where:stageOf(r)?placeIn(`stage_${r.stage.scene}`,t):t(`back_${lookOf(r).
+scene.split(":")[0]}`),nr:r.nr?t("nrOf",{n:r.nr[0],all:r.nr[1]}):r.who.length>1?t("friendsN",{n:r.who.length}):""}}var placeIn=(k,t)=>t(k)===k?t("stage_any"):t(k),stageOf=r=>backgrounds_exports.
+STAGES.includes(r.stage?.scene)?r.stage:null,lookOf=r=>({...lookAt([r.back,backgrounds_exports.OWN[r.by]].find(x=>backgrounds_exports.SCENES.includes(x))||"meadow",new Date(r.at)),
+...stageOf(r)&&{stage:r.stage}});var airmail_exports={};__export(airmail_exports,{BLUE:()=>BLUE,CREAM:()=>CREAM,RED:()=>RED,SIZES:()=>SIZES2,around:()=>around2,found:()=>found,guard:()=>guard,hash:()=>hash,meant:()=>meant,
 mend:()=>mend,short:()=>short2,stripes:()=>stripes,written:()=>written2});var RED=[214,64,60],CREAM=[251,241,220],BLUE=[58,98,190],HUES=[RED,CREAM,BLUE],LONG2=3,DEEP2=6,PIECES=4,NAME=12,ON=8,DATA=ON+2*PIECES+NAME,VERSION=1,SIZES2=[[242,210],[316,252]],hash=text4=>{
 let h=2166136261;for(let c of new TextEncoder().encode(text4))h=Math.imul(h^c,16777619)>>>0;return(h>>>16^h)&65535},two2=n=>[n>>8,n&255],short2=name=>{let out="";for(let c of String(
 name||"").trim()){if(new TextEncoder().encode(out+c).length>NAME)break;out+=c}return out.trim()},EXP=new Uint8Array(512),LOG=new Uint8Array(256);for(let i=0,x=1;i<255;i++)EXP[i]=EXP[i+

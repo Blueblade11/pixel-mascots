@@ -252,6 +252,7 @@ export const TAKES = {
       n.call(q => n.takeApart(q), true);
     })()`,
   },
+  contest: { cast: ['lump', 'noodle'], before: 1, seconds: 30, start: scene('contest', 'lump', [['lump', 'noodle', 8]]) },
   /* Dunk makes a pond, Gus drinks from it, and he fills it again */
   pond: {
     cast: ['dunk', 'gus'],

@@ -221,6 +221,7 @@ export const WORDS = {
   all_standup: 'Stand up for a friend',
   all_sauna: 'Heat up the sauna',
   all_siesta: 'Have a quiet hour',
+  all_contest: 'See who sleeps longer',
   all_cycle: 'Send the water round',
   all_repairs: 'Fix the house',
   all_hotel: 'Stay at the hotel',

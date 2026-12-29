@@ -614,7 +614,8 @@
     "savedNot": "Das hat nicht geklappt. Versuch einen anderen Ordner.",
     "copied": "Kopiert. Füg es in einen Chat oder ein Bild ein.",
     "copiedNot": "Das hat nicht geklappt. Versuch Speichern.",
-    "share": "Teilen"
+    "share": "Teilen",
+    "all_contest": "Wettschlafen"
   },
   "texts": {
     "A small boulder with a big hat": "Ein kleiner Felsbrocken mit einem großen Hut",
@@ -2801,6 +2802,11 @@
     "One of us is missing!": "Einer von uns fehlt!",
     "Hello?": "Hallo?",
     "Found one!": "Einen gefunden!",
-    "There you are. Now we are all here!": "Da bist du ja. Jetzt sind wir vollzählig!"
+    "There you are. Now we are all here!": "Da bist du ja. Jetzt sind wir vollzählig!",
+    "Who sleeps longer": "Wer länger schläft",
+    "Goodnight.": "Gute Nacht.",
+    "Ready?": "Bereit?",
+    "Who won?": "Wer hat gewonnen?",
+    "The clock.": "Der Wecker."
   }
 }

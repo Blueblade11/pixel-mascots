@@ -455,7 +455,7 @@ const MEMORY = {
   ...Object.fromEntries(['band', 'listen', 'carol'].map(id => [id, 'music'])),
   ...Object.fromEntries(['ride', 'fountain', 'setfree', 'spell'].map(id => [id, 'help'])),
   share: 'share',
-  ...Object.fromEntries(['sauna', 'siesta', 'cycle'].map(id => [id, 'cosy'])),
+  ...Object.fromEntries(['sauna', 'siesta', 'cycle', 'contest'].map(id => [id, 'cosy'])),
   repairs: 'help',
   hotel: 'cosy',
   staff: 'cosy',

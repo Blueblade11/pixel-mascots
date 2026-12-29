@@ -72,6 +72,7 @@ export const SCENES = {
   standup: 'Hands off!',
   sauna: 'In the sauna',
   siesta: 'A quiet hour',
+  contest: 'Who sleeps longer',
   cycle: 'Round it goes',
   repairs: 'Fixing the house',
   hotel: 'A room for the night',

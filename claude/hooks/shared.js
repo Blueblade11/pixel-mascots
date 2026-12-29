@@ -1236,29 +1236,29 @@ ide"?round4(Math.sin(t*17),2):puff2),this.eye){let[hx,hy]=this.head(49,15),a2=Ma
 dir>0?W2-MIDDLE:MIDDLE)*u*this.dir;e.style.transformOrigin="50% 50%",e.style.transform=`translate(${crisp(a)}px,${crisp(this.y-FLOOR*u)}px) scaleX(${-this.dir})`,e.style.clipPath=within(
 s,a,W2*u,this.dir)}breathes(name,when,long,every2,loud){let t=now();(!this.breath||this.breath.name!==name||t-this.breath.at>=every2)&&(this.breath={name,at:t,n:0});let{breath}=this,
 k=(t-breath.at)/1e3;return k>=when[breath.n]&&(breath.n++,(name!=="sniff"||breath.n===1)&&this.s.sound(name,{x:this.x,loud,pitch:breath.n%2?1:.8})),when.some(a=>k>=a&&k<a+long)?1:0}to(o,ms=260){
-let from={...this.P};return this.s.carry(ms,t=>{for(let k in o)this.P[k]=lerp(from[k],o[k],ease(t))})}async go(x,{gait="walk",rounds={walk:1.5,trot:2.1,gallop:2.7}[gait],back:back7=!1,
+let from={...this.P};return this.s.carry(ms,t=>{for(let k in o)this.P[k]=lerp(from[k],o[k],ease(t))})}async go(x,{gait="walk",rounds:rounds2={walk:1.5,trot:2.1,gallop:2.7}[gait],back:back7=!1,
 heavy:heavy3=!1,stop=!0}={}){let{s}=this,{u}=s,x0=this.x,dir=x<x0?-1:1,far3=Math.abs(x-x0)/u/roundOf(gait);if(far3<.02)return;!back7&&dir!==this.dir&&await this.turn(dir);let on2=dir===
 this.dir?1:-1,grow=.5,ends2=stop?2:1,big=Math.min(1,far3/(grow*ends2/2)),all2=far3/big+grow*ends2/2,amp=r=>big*Math.min(1,r/grow,stop?(all2-r)/grow:1),come2=r=>big*(r<grow?r*r/2/grow:
 !stop||r<all2-grow?r-grow/2:all2-grow-(all2-r)**2/2/grow),first=gait==="gallop"?.52-all2:.1,{front:front3,hind}=GAITS[gait].first,falls=[...new Set([...hind,...front3])],down2=r=>falls.
-map(f=>Math.floor(first+on2*r-f)),beat=Math.floor(first+.5),trod=down2(0);await s.carry(all2/rounds*1e3,t=>{let r=t*all2;this.x=x0+dir*come2(r)*roundOf(gait)*u,this.going={gait,step:first+
+map(f=>Math.floor(first+on2*r-f)),beat=Math.floor(first+.5),trod=down2(0);await s.carry(all2/rounds2*1e3,t=>{let r=t*all2;this.x=x0+dir*come2(r)*roundOf(gait)*u,this.going={gait,step:first+
 on2*r,amp:Math.max(0,amp(r))};let is2=down2(r);gait==="gallop"?(is2[0]>trod[0]&&s.sound("paws",{loud:heavy3?1:.6,pitch:heavy3?.85:1,x:this.x}),first>=0&&is2[2]>trod[2]&&this.tread(
 .6),Math.floor(first+r+.5)>beat&&(beat++,this.dust(2))):is2.some((n,i)=>n!==trod[i])&&this.tread(this.sniffing?.22:.4),trod=is2}),this.x=x,stop&&(this.going=null)}tread(loud){let{ground}=this.
 s;this.x>ground.x0&&this.x<ground.x1&&this.s.sound("step",{loud,pitch:.8,x:this.x})}async turn(dir=-this.dir,ms=620){if(dir===this.dir)return;let STEPS5=3,trod=0;await this.s.carry(
 ms,t=>{let n=Math.floor((t*1.1-.05)*STEPS5*2);n>trod&&n<=STEPS5*2&&this.tread(.3),trod=Math.max(trod,n);let face11=ease(part2(t*1.4)),yaw=ease(part2(t*1.12-.12));this.turning={yaw,
 face:Math.min(face11,yaw+.38),feet:LEGS.map((_,i)=>{let k=part2(t*1.1-.05)*STEPS5-(i<2?0:.5),n2=clamp2(Math.floor(k),0,STEPS5-1),q=part2((k-n2)*2);return[(n2+ease(q))/STEPS5,k>0?hill(
 q):0]})}}),Object.assign(this,{dir,turning:null})}async up(ms=240){let{P}=this;(P.sit||P.bow||P.hx||P.hy||P.nod||P.wing||P.low||P.brake||P.jaw)&&await this.to({sit:0,bow:0,low:0,brake:0,
-hx:0,hy:0,nod:0,wing:0,jaw:0},P.sit?ms*1.3:ms)}async run(x,{rounds=2.7,slide=0,heavy:heavy3=!1,eye=null}={}){let{s}=this,{u}=s,dir=x<this.x?-1:1;if(await this.up(180),this.eye=eye,
-await this.go(x-dir*slide*u,{gait:"gallop",rounds,heavy:heavy3,stop:!slide}),!slide)return;s.sound("scrape",{loud:.5,x,pitch:clamp2(31/slide,1,1.5)});let from=this.x,last=this.going,
-n=0;await s.carry(slide*13,t=>{this.x=lerp(from,x,1-(1-t)**2),this.P.brake=part2(t*5),this.going=t<.2?{...last,amp:1-t*5}:null,t>n/5&&(n++,this.dust(2))}),this.going=null,await this.
-to({brake:0},200)}async flies(x,{out:out2=!1,high=34,loud=.6}={}){let{s,P}=this,{u}=s,ground=this.s.ground.y,from=this.x,far3=Math.abs(x-from)/u,ms=clamp2(far3*4.6,420,2600),beats2=Math.
-max(1,Math.round(ms/230)),rise=Math.min(1,520/ms),n=-1;out2&&s.sound("hop",{x:from}),this.going=null,this.flaps=0,await s.carry(ms,t=>{let up=out2?t:1-t,k=t*beats2;Math.floor(k)>n&&
-n<beats2-1&&(n++,s.sound("flap",{x:this.x,loud,pitch:.75})),this.x=lerp(from,x,t),this.y=ground-u*(high*ease(part2(up/rise))+5*Math.sin(k*Math.PI*2-1)*part2(up/rise)),P.wing=.5+.5*
-Math.cos(k*Math.PI*2),P.fly=part2(up*ms/160),P.nod=(out2?.12:-.12)*part2(up/rise)}),Object.assign(P,{wing:0,fly:0,nod:0}),this.x=x,!out2&&(this.y=ground,s.sound("thump",{x,loud:.8}),
-this.dust(2))}async jump(high=12,ms=340){let{s,P}=this,y=this.y;await this.to({low:1},110),s.sound("hop",{x:this.x}),await s.carry(ms,t=>{this.y=y-high*s.u*hill(t),P.fly=part2(Math.
-min(t,1-t)*6),P.low=1-P.fly}),this.y=y,P.fly=0,s.sound("thump",{x:this.x,loud:.5}),this.dust(2),P.low=1,await this.to({low:0},130)}dust(n){let{s}=this,{u}=s;for(let i=0;i<n;i++){let x=this.
-x+this.dir*(i*26-20)*u;x>s.ground.x0&&x<s.ground.x1&&s.bit(x,this.y-2*u,{color:["#b8b0c4","#8f8a9a"][i%2],size:(3-i%2)*u,ms:460,to:[[-this.dir*(6+4*i)*u,-(4+3*i)*u,.7],[-this.dir*(11+
-5*i)*u,-(5+3*i)*u,0]]})}}async sit(ms=420){let was=this.P.sit;await this.to({sit:1,bow:0,hx:0,hy:0,nod:0},ms),was||this.s.sound("thump",{x:this.x,loud:.3})}leave(){this.gone=!0,this.
-kept.clear(),this.prop.away(0)}};var rnd4=(a,b)=>a+Math.random()*(b-a),crew=(s,most2=9)=>{let me=s.pet,guests=s.world.together.guests(me,s.asked).filter(g=>g.pet.pack===me.pack).sort((a,b)=>Math.abs(a.pet.x-me.x)-
+hx:0,hy:0,nod:0,wing:0,jaw:0},P.sit?ms*1.3:ms)}async run(x,{rounds:rounds2=2.7,slide=0,heavy:heavy3=!1,eye=null}={}){let{s}=this,{u}=s,dir=x<this.x?-1:1;if(await this.up(180),this.
+eye=eye,await this.go(x-dir*slide*u,{gait:"gallop",rounds:rounds2,heavy:heavy3,stop:!slide}),!slide)return;s.sound("scrape",{loud:.5,x,pitch:clamp2(31/slide,1,1.5)});let from=this.
+x,last=this.going,n=0;await s.carry(slide*13,t=>{this.x=lerp(from,x,1-(1-t)**2),this.P.brake=part2(t*5),this.going=t<.2?{...last,amp:1-t*5}:null,t>n/5&&(n++,this.dust(2))}),this.going=
+null,await this.to({brake:0},200)}async flies(x,{out:out2=!1,high=34,loud=.6}={}){let{s,P}=this,{u}=s,ground=this.s.ground.y,from=this.x,far3=Math.abs(x-from)/u,ms=clamp2(far3*4.6,
+420,2600),beats2=Math.max(1,Math.round(ms/230)),rise=Math.min(1,520/ms),n=-1;out2&&s.sound("hop",{x:from}),this.going=null,this.flaps=0,await s.carry(ms,t=>{let up=out2?t:1-t,k=t*beats2;
+Math.floor(k)>n&&n<beats2-1&&(n++,s.sound("flap",{x:this.x,loud,pitch:.75})),this.x=lerp(from,x,t),this.y=ground-u*(high*ease(part2(up/rise))+5*Math.sin(k*Math.PI*2-1)*part2(up/rise)),
+P.wing=.5+.5*Math.cos(k*Math.PI*2),P.fly=part2(up*ms/160),P.nod=(out2?.12:-.12)*part2(up/rise)}),Object.assign(P,{wing:0,fly:0,nod:0}),this.x=x,!out2&&(this.y=ground,s.sound("thump",
+{x,loud:.8}),this.dust(2))}async jump(high=12,ms=340){let{s,P}=this,y=this.y;await this.to({low:1},110),s.sound("hop",{x:this.x}),await s.carry(ms,t=>{this.y=y-high*s.u*hill(t),P.fly=
+part2(Math.min(t,1-t)*6),P.low=1-P.fly}),this.y=y,P.fly=0,s.sound("thump",{x:this.x,loud:.5}),this.dust(2),P.low=1,await this.to({low:0},130)}dust(n){let{s}=this,{u}=s;for(let i=0;i<
+n;i++){let x=this.x+this.dir*(i*26-20)*u;x>s.ground.x0&&x<s.ground.x1&&s.bit(x,this.y-2*u,{color:["#b8b0c4","#8f8a9a"][i%2],size:(3-i%2)*u,ms:460,to:[[-this.dir*(6+4*i)*u,-(4+3*i)*
+u,.7],[-this.dir*(11+5*i)*u,-(5+3*i)*u,0]]})}}async sit(ms=420){let was=this.P.sit;await this.to({sit:1,bow:0,hx:0,hy:0,nod:0},ms),was||this.s.sound("thump",{x:this.x,loud:.3})}leave(){
+this.gone=!0,this.kept.clear(),this.prop.away(0)}};var rnd4=(a,b)=>a+Math.random()*(b-a),crew=(s,most2=9)=>{let me=s.pet,guests=s.world.together.guests(me,s.asked).filter(g=>g.pet.pack===me.pack).sort((a,b)=>Math.abs(a.pet.x-me.x)-
 Math.abs(b.pet.x-me.x)).slice(0,most2-1);s.guests.push(...guests);for(let g of guests)g.pet.part=s;return{all:s.shared?s.shared.cast.map(id=>[me,...guests.map(g=>g.pet)].find(p=>p.
 id===id)).filter(Boolean):[me,...guests.map(g=>g.pet)].sort((a,b)=>a.x-b.x),tell:(p,fn,ms=6e4)=>p===me?s._(fn(p)):guests.find(g=>g.pet===p).do(fn,ms)}},line=async(s,{all:all2,tell:tell2},gap,dir,ends2=gap/
 2)=>{let me=s.pet,u=s.u,n=all2.length-1,wide2=(n*gap+ends2*2)*u,ground=s.world.together.stage(me,wide2),k=Math.min(1,(ground.x1-ground.x0)/wide2),mid=all2.reduce((sum2,p)=>sum2+p.x,
@@ -1727,48 +1727,48 @@ q,x=>(x.dir=d,x.loop(x.pick("scared"))));await s.wait(560)}let calm4=s.mute(othe
 d),spots2=row(line3,home-d*(gus.half+(line3[0]?.half||0))*.95,-d,Math.max(1,crowd-gus.half));for(let[q,x]of spots2)tell2(q,async p=>{p.key!==s.pet.key?await p.jump(s.ground,clamp2(
 x,...p.range())):await p.walk(clamp2(x,...p.range()),"run"),p.dir=d,p.loop(p.pick("scared"))});s.says(gus,"A dragon! Stand behind me!",1900,{as:"yelp"}),await gusTo("enguard"),s.set(
 "guard");let at4=on({x:home,y:gus.y,dir:d,cell:gus.cell},...GRIP),it=new Dragon(s,off,-d,[gus,...others2]),pole4=new Lance(s,[gus]),near5=it.stand(DOWN2,...HELD,at4[0],-d),away3=async({
-eye=null,rounds,gait="gallop"}={})=>{gait==="gallop"?await it.up(180):await it.turn(d),it.eye=eye;let o={gait,rounds,stop:!1},to=off+(it.hold==="log"?d*LOG*u/2:0);if(brink===null)return it.
-go(to,o);(brink-it.x)*d>0&&await it.go(brink,o),await it.flies(to,{out:!0,high:it.hold==="log"?20:34})},back7=async(x,{sniffs,...o}={})=>{it.dir=-d,brink!==null&&(await it.flies(brink,
-{high:it.hold==="log"?20:34}),o.heavy&&rumble(.8)),x!==void 0&&await it.run(x,o)};s.risks.push(()=>it.gone=!0),s.eyes=()=>it.x,pole4.prop.el.style.zIndex=6,it.eyes="wide",calm4(),await s.
-_(back7(near5+d*26*u,{slide:34,heavy:!0})),calm4=s.mute(others2),it.eye=gus,s.sound("drumroll",{loud:.5}),await s._(it.to({wing:1,nod:.35,hy:-4,hx:5},620)),await s.wait(420),it.to(
-{wing:.2,nod:-.05,hy:3,hx:-5},120).then(()=>it.jump(4,200)),it.says("yip"),s.says(it.top,"Woof!",1100),it.eyes="look",await s.wait(500),it.pants=!0,it.joy=1,await s._(it.to({wing:0,
-nod:0,hy:0,hx:0},300)),await s.wait(700),it.to({...SNAP,...WIDE,wing:.3},300),s.set("charge"),await s.carry(340,()=>{}),it.pants=!1;let from=gus.x,[hold2]=on({x:0,y:0,dir:d,cell:gus.
-cell},12.5,33.4),meet2=it.head(...HELD,{...it.P,...SNAP})[0]-hold2;await s.carry(Math.max(260,Math.abs(meet2-from)/u/95*1e3),t=>gus.x=from+(meet2-from)*t),(what=>{pole4.hide(),it.hold=
-what,it.P.jaw=0,s.sound("snap",{x:it.x})})("lance");let lost=gusTo("robbed");it.eyes="wide",await s.wait(260),await s._(it.to({bow:0,hy:-3,nod:.15,wing:0},240)),it.eyes="happy",it.
-flaps=.5,await s._(it.to({nod:0,hy:0},160)),await s._(it.jump(7,260)),await s._(it.jump(9,280)),it.flaps=0,it.eyes="look",it.eye=gus,await s._(lost),s.set(gus.pick("quiet"));let drop2=async(looks2=1)=>{
-await s._(it.to({sit:0,...DOWN2},380)),await s.wait(120),it.hold="",pole4.dir=d,pole4.show(...it.head(...HELD),-DOWN2.nod),it.P.jaw=.8,it.eye=pole4,await s._(pole4.fly(...at4,100,{
-high:0,a:0})),s.sound("clatter",{x:at4[0],loud:.5}),await s._(it.up(260)),await s._(it.go(near5+d*13*u,{back:!0})),it.joy=1,await s._(it.sit()),it.pants=!0;for(let e of[gus,pole4,gus].
-slice(0,looks2))it.eye=e,await s.wait(360)},pick2=async()=>{await s.walk(home),gus.dir=d;let has13=gusTo("picks");await s.wait(690),pole4.hide(),await s._(has13),it.eye=gus},hurl=async(x,ms,high)=>{
-let has13=gusTo("hurls");it.joy=1;let ready=it.up(180).then(()=>it.go(near5+d*34*u,{back:!0,rounds:2.9})).then(()=>it.to({bow:1,hy:5},150));await s.wait(860),pole4.dir=d,pole4.show(
-...on(gus,10,28),.5),it.eye=pole4,it.pants=!1;let lands=s._(pole4.fly(x,gus.y-3*u,ms,{high,a:-Math.PI*3}));return await s._(ready),await s.wait(170),await s._(it.to({bow:0,hy:0,nod:.2},
-160)),{lands,has:has13}};s.set(gus.pick("quiet"));let step=s.walk(home);await s._(it.go(near5,{back:it.x*d<near5*d})),await step,gus.dir=d,await drop2(3),calm4();for(let q of others2)
-tell2(q,x=>(x.dir=d,quiet(x)));await pick2(),s.says(gus,"Shoo!",1100,{as:"cross"});let reach3=Math.abs(end-gus.x)/u,fling=high=>hurl(end+d*60*u,clamp2(700+reach3*1.1,1050,2200),high),
-first=await fling(146),after2=s._(it.turn(d).then(()=>away3({eye:pole4})));await first.lands,pole4.hide(),s.sound("clatter",{x:end,loud:.5}),await first.has,gus.dir=d,s.set(gus.pick(
-"quiet")),await after2,await s.wait(500),it.hold="lance",it.flaps=.4,await s._(back7(near5,{slide:20})),it.flaps=0,it.eye=gus,await drop2(),await pick2();let trick=gusTo("feints");
-it.up().then(()=>it.to({bow:.9},220)),await s.wait(1320),it.pants=!1;let search=away3();await s._(trick),s.set("sniggers");for(let[i,q]of others2.entries())tell2(q,async x=>(await x.
-wait(i*140),await x.act("tickle",{rate:1.2}),quiet(x)),3500);await s._(search),await s.wait(900),it.joy=0,it.eyes="look",await s._(back7()),it.dir=-d,brink===null?Object.assign(it.
-P,SNIFF):await s._(it.to(SNIFF,260)),it.eye={x:home,y:gus.y},it.sniffing=!0;for(let[far4,ms]of[[104,420],[84,300],[56,380]])await s._(it.go(near5+d*far4*u,{rounds:1.8})),await s.wait(
-ms);it.sniffing=!1,await s._(it.up(280)),s.says(it.top,"?",1e3),it.says("huh"),it.eye=gus,await s._(it.sit()),await s._(it.to({nod:.22,hx:3},200)),await s.wait(600),await gusTo("en\
-guard"),s.set("guard"),it.joy=1,it.eyes="wide",it.P.ear=.6,await s._(it.to({nod:0,hx:0,hy:-3},120)),await s.wait(380),it.eyes="look",it.P.ear=0,await s._(it.run(near5,{slide:16})),
-it.eye=gus,await s.wait(300);let last=await fling(170),gone=s._(away3({eye:pole4}));await s.all([last.lands,last.has]),pole4.hide(),gus.dir=d;let triumph=s.play("proud",{rate:1.7});
-await gone,await triumph,s.set("stare"),await s.wait(250),s.sound("cricket",{loud:.6}),await s.wait(1300);for(let force of[.4,.7])rumble(force),await s.wait(420);it.hold="log",it.joy=
-1;let far3=near5+d*26*u;await s._(back7(far3,{slide:26,heavy:!0})),it.eye=gus,await s.wait(380),await s._(it.to({hy:9,hx:-4,bow:.8},340)),it.hold="",it.P.jaw=.8;let wood=s.prop(log(),
-0,0,"pxm-back"),[wx,wy]=it.head(34,40);wood.el.style.transformOrigin="50% 50%";let lay2=(x,y)=>{wood.at(x,y),d>0?wood.el.style.transform+=" scaleX(1)":wood.el.style.transform+=" sc\
-aleX(-1)",wood.el.style.clipPath=""};await s.carry(240,t=>lay2(wx,wy+8*u+(gus.y-wy-8*u)*t*t)),rumble(.8),s.sound("knock",{x:wx}),gus.dir=d,await s.carry(200,t=>lay2(wx,gus.y-5*u*hill(
-t))),lay2(wx,gus.y),await s._(it.to({hy:0,hx:0,bow:0,jaw:0},220)),await s._(it.sit()),it.pants=!0,await s.wait(600),s.says(gus,"That is not my lance.",1800),it.pants=!1,it.joy=0,it.
-to({hy:7,ear:-.3},400),s.wait(450).then(()=>it.says("whine")),await s.wait(1200),it.to({hy:0,ear:.6},160),it.eyes="wide",it.says("yip"),s.says(it.top,"!",800),await s.wait(500),it.
-eyes="look",it.P.ear=0,await s._(away3({rounds:2.9})),await s.wait(500),it.hold="lance",it.joy=1,await s._(back7(near5,{slide:20})),it.eye=gus,await drop2(),await pick2(),s.set("gu\
-ard"),s.says(gus,"Good boy.",1700),await s.wait(700),it.pants=!1,it.eyes="happy",it.joy=.5,await s._(it.up()),await s._(it.go(near5)),await s._(it.sit()),await s._(it.to({hy:13,hx:-6},
-420)),s.sound("drumroll",{loud:.5}),s.shot([gus],it.prop);let dubbed=gusTo("dubs");for(let ms of[1080,1370]){await s.wait(ms);let[x,y]=it.head(22,18);for(let[i,j]of[[-1,-.4],[-.3,-1],
-[.8,-.6]])s.bit(x,y,{color:"#fff0a0",size:2*u,ms:420,to:[[i*13*u,j*13*u,0]]})}await s._(dubbed),s.endShot();let put3=gusTo("sheathes").then(()=>s.set(gus.pick("quiet")));s.sound("f\
-anfare",{loud:.7}),s.burst(it.x-d*20*u,s.ground.y-80*u,["#f2b632","#ffe48a","#d62f3f","#8563d6"],18,34*u,2*u),it.joy=1,it.flaps=.9;for(let q of others2)tell2(q,async x=>(await x.act(
-"party",{rate:1.2}),quiet(x)),3200);await s._(it.up());for(let i=0;i<2;i++)await s._(it.jump(15,380));it.flaps=0,it.eyes="look",await s._(put3),it.eye=gus,await s._(it.go(near5-d*14*
-u)),await s._(it.to({hy:8,hx:-7,bow:.7,jaw:.6},260)),it.prop.el.style.zIndex=6,it.eyes="happy",it.tongue="lick",it.lap=-.6,await s.wait(150);let wet=gusTo("licked");await s.carry(520,
-t=>(it.lap=-.6+1.5*ease(t),it.P.hy=8-6*ease(t),it.P.bow=.7*(1-ease(t)))),it.tongue="",it.pants=!0,await s._(it.to({hy:0,hx:0,jaw:0},220)),it.prop.el.style.zIndex="",wet.then(()=>s.
-set(gus.pick("quiet"))),await s.wait(1500),it.pants=!1,it.eyes="look",s.says(it.top,"Woof!",1e3),it.says("woof"),await s.wait(700),await s._(it.go(far3,{back:!0})),await s._(it.to(
-{...WIDE,hy:14,hx:-4,bow:.9},340)),it.hold="log",it.P.jaw=0,wood.away(0),s.sound("snap",{x:it.x}),await s._(it.to({hy:0,hx:0,bow:0},260));let leaves4=away3({gait:"trot"});await s.wait(
-500);for(let q of[gus,...others2])tell2(q,async x=>(await x.act("hello",{rate:1.2}),quiet(x)),3e3);await s._(leaves4),it.leave();for(let q of[gus,...others2])world.count(q,"dragon");
-await s.wait(500)}},DRAGON={dragon};var tossed=(g,away3)=>g.do(async x=>{await flung(x,away3,1.1),await x.act("failed",{rate:1.4}),near2(x)?await yields(x,away3):x.loop(x.idle())},9e3),near2=x=>{let n=x.world.spots.fought;
+eye=null,rounds:rounds2,gait="gallop"}={})=>{gait==="gallop"?await it.up(180):await it.turn(d),it.eye=eye;let o={gait,rounds:rounds2,stop:!1},to=off+(it.hold==="log"?d*LOG*u/2:0);if(brink===
+null)return it.go(to,o);(brink-it.x)*d>0&&await it.go(brink,o),await it.flies(to,{out:!0,high:it.hold==="log"?20:34})},back7=async(x,{sniffs,...o}={})=>{it.dir=-d,brink!==null&&(await it.
+flies(brink,{high:it.hold==="log"?20:34}),o.heavy&&rumble(.8)),x!==void 0&&await it.run(x,o)};s.risks.push(()=>it.gone=!0),s.eyes=()=>it.x,pole4.prop.el.style.zIndex=6,it.eyes="wid\
+e",calm4(),await s._(back7(near5+d*26*u,{slide:34,heavy:!0})),calm4=s.mute(others2),it.eye=gus,s.sound("drumroll",{loud:.5}),await s._(it.to({wing:1,nod:.35,hy:-4,hx:5},620)),await s.
+wait(420),it.to({wing:.2,nod:-.05,hy:3,hx:-5},120).then(()=>it.jump(4,200)),it.says("yip"),s.says(it.top,"Woof!",1100),it.eyes="look",await s.wait(500),it.pants=!0,it.joy=1,await s.
+_(it.to({wing:0,nod:0,hy:0,hx:0},300)),await s.wait(700),it.to({...SNAP,...WIDE,wing:.3},300),s.set("charge"),await s.carry(340,()=>{}),it.pants=!1;let from=gus.x,[hold2]=on({x:0,y:0,
+dir:d,cell:gus.cell},12.5,33.4),meet2=it.head(...HELD,{...it.P,...SNAP})[0]-hold2;await s.carry(Math.max(260,Math.abs(meet2-from)/u/95*1e3),t=>gus.x=from+(meet2-from)*t),(what=>{pole4.
+hide(),it.hold=what,it.P.jaw=0,s.sound("snap",{x:it.x})})("lance");let lost=gusTo("robbed");it.eyes="wide",await s.wait(260),await s._(it.to({bow:0,hy:-3,nod:.15,wing:0},240)),it.eyes=
+"happy",it.flaps=.5,await s._(it.to({nod:0,hy:0},160)),await s._(it.jump(7,260)),await s._(it.jump(9,280)),it.flaps=0,it.eyes="look",it.eye=gus,await s._(lost),s.set(gus.pick("quie\
+t"));let drop2=async(looks2=1)=>{await s._(it.to({sit:0,...DOWN2},380)),await s.wait(120),it.hold="",pole4.dir=d,pole4.show(...it.head(...HELD),-DOWN2.nod),it.P.jaw=.8,it.eye=pole4,
+await s._(pole4.fly(...at4,100,{high:0,a:0})),s.sound("clatter",{x:at4[0],loud:.5}),await s._(it.up(260)),await s._(it.go(near5+d*13*u,{back:!0})),it.joy=1,await s._(it.sit()),it.pants=
+!0;for(let e of[gus,pole4,gus].slice(0,looks2))it.eye=e,await s.wait(360)},pick2=async()=>{await s.walk(home),gus.dir=d;let has13=gusTo("picks");await s.wait(690),pole4.hide(),await s.
+_(has13),it.eye=gus},hurl=async(x,ms,high)=>{let has13=gusTo("hurls");it.joy=1;let ready=it.up(180).then(()=>it.go(near5+d*34*u,{back:!0,rounds:2.9})).then(()=>it.to({bow:1,hy:5},150));
+await s.wait(860),pole4.dir=d,pole4.show(...on(gus,10,28),.5),it.eye=pole4,it.pants=!1;let lands=s._(pole4.fly(x,gus.y-3*u,ms,{high,a:-Math.PI*3}));return await s._(ready),await s.
+wait(170),await s._(it.to({bow:0,hy:0,nod:.2},160)),{lands,has:has13}};s.set(gus.pick("quiet"));let step=s.walk(home);await s._(it.go(near5,{back:it.x*d<near5*d})),await step,gus.dir=
+d,await drop2(3),calm4();for(let q of others2)tell2(q,x=>(x.dir=d,quiet(x)));await pick2(),s.says(gus,"Shoo!",1100,{as:"cross"});let reach3=Math.abs(end-gus.x)/u,fling=high=>hurl(end+
+d*60*u,clamp2(700+reach3*1.1,1050,2200),high),first=await fling(146),after2=s._(it.turn(d).then(()=>away3({eye:pole4})));await first.lands,pole4.hide(),s.sound("clatter",{x:end,loud:.5}),
+await first.has,gus.dir=d,s.set(gus.pick("quiet")),await after2,await s.wait(500),it.hold="lance",it.flaps=.4,await s._(back7(near5,{slide:20})),it.flaps=0,it.eye=gus,await drop2(),
+await pick2();let trick=gusTo("feints");it.up().then(()=>it.to({bow:.9},220)),await s.wait(1320),it.pants=!1;let search=away3();await s._(trick),s.set("sniggers");for(let[i,q]of others2.
+entries())tell2(q,async x=>(await x.wait(i*140),await x.act("tickle",{rate:1.2}),quiet(x)),3500);await s._(search),await s.wait(900),it.joy=0,it.eyes="look",await s._(back7()),it.dir=
+-d,brink===null?Object.assign(it.P,SNIFF):await s._(it.to(SNIFF,260)),it.eye={x:home,y:gus.y},it.sniffing=!0;for(let[far4,ms]of[[104,420],[84,300],[56,380]])await s._(it.go(near5+d*
+far4*u,{rounds:1.8})),await s.wait(ms);it.sniffing=!1,await s._(it.up(280)),s.says(it.top,"?",1e3),it.says("huh"),it.eye=gus,await s._(it.sit()),await s._(it.to({nod:.22,hx:3},200)),
+await s.wait(600),await gusTo("enguard"),s.set("guard"),it.joy=1,it.eyes="wide",it.P.ear=.6,await s._(it.to({nod:0,hx:0,hy:-3},120)),await s.wait(380),it.eyes="look",it.P.ear=0,await s.
+_(it.run(near5,{slide:16})),it.eye=gus,await s.wait(300);let last=await fling(170),gone=s._(away3({eye:pole4}));await s.all([last.lands,last.has]),pole4.hide(),gus.dir=d;let triumph=s.
+play("proud",{rate:1.7});await gone,await triumph,s.set("stare"),await s.wait(250),s.sound("cricket",{loud:.6}),await s.wait(1300);for(let force of[.4,.7])rumble(force),await s.wait(
+420);it.hold="log",it.joy=1;let far3=near5+d*26*u;await s._(back7(far3,{slide:26,heavy:!0})),it.eye=gus,await s.wait(380),await s._(it.to({hy:9,hx:-4,bow:.8},340)),it.hold="",it.P.
+jaw=.8;let wood=s.prop(log(),0,0,"pxm-back"),[wx,wy]=it.head(34,40);wood.el.style.transformOrigin="50% 50%";let lay2=(x,y)=>{wood.at(x,y),d>0?wood.el.style.transform+=" scaleX(1)":
+wood.el.style.transform+=" scaleX(-1)",wood.el.style.clipPath=""};await s.carry(240,t=>lay2(wx,wy+8*u+(gus.y-wy-8*u)*t*t)),rumble(.8),s.sound("knock",{x:wx}),gus.dir=d,await s.carry(
+200,t=>lay2(wx,gus.y-5*u*hill(t))),lay2(wx,gus.y),await s._(it.to({hy:0,hx:0,bow:0,jaw:0},220)),await s._(it.sit()),it.pants=!0,await s.wait(600),s.says(gus,"That is not my lance.",
+1800),it.pants=!1,it.joy=0,it.to({hy:7,ear:-.3},400),s.wait(450).then(()=>it.says("whine")),await s.wait(1200),it.to({hy:0,ear:.6},160),it.eyes="wide",it.says("yip"),s.says(it.top,
+"!",800),await s.wait(500),it.eyes="look",it.P.ear=0,await s._(away3({rounds:2.9})),await s.wait(500),it.hold="lance",it.joy=1,await s._(back7(near5,{slide:20})),it.eye=gus,await drop2(),
+await pick2(),s.set("guard"),s.says(gus,"Good boy.",1700),await s.wait(700),it.pants=!1,it.eyes="happy",it.joy=.5,await s._(it.up()),await s._(it.go(near5)),await s._(it.sit()),await s.
+_(it.to({hy:13,hx:-6},420)),s.sound("drumroll",{loud:.5}),s.shot([gus],it.prop);let dubbed=gusTo("dubs");for(let ms of[1080,1370]){await s.wait(ms);let[x,y]=it.head(22,18);for(let[
+i,j]of[[-1,-.4],[-.3,-1],[.8,-.6]])s.bit(x,y,{color:"#fff0a0",size:2*u,ms:420,to:[[i*13*u,j*13*u,0]]})}await s._(dubbed),s.endShot();let put3=gusTo("sheathes").then(()=>s.set(gus.pick(
+"quiet")));s.sound("fanfare",{loud:.7}),s.burst(it.x-d*20*u,s.ground.y-80*u,["#f2b632","#ffe48a","#d62f3f","#8563d6"],18,34*u,2*u),it.joy=1,it.flaps=.9;for(let q of others2)tell2(q,
+async x=>(await x.act("party",{rate:1.2}),quiet(x)),3200);await s._(it.up());for(let i=0;i<2;i++)await s._(it.jump(15,380));it.flaps=0,it.eyes="look",await s._(put3),it.eye=gus,await s.
+_(it.go(near5-d*14*u)),await s._(it.to({hy:8,hx:-7,bow:.7,jaw:.6},260)),it.prop.el.style.zIndex=6,it.eyes="happy",it.tongue="lick",it.lap=-.6,await s.wait(150);let wet=gusTo("licke\
+d");await s.carry(520,t=>(it.lap=-.6+1.5*ease(t),it.P.hy=8-6*ease(t),it.P.bow=.7*(1-ease(t)))),it.tongue="",it.pants=!0,await s._(it.to({hy:0,hx:0,jaw:0},220)),it.prop.el.style.zIndex=
+"",wet.then(()=>s.set(gus.pick("quiet"))),await s.wait(1500),it.pants=!1,it.eyes="look",s.says(it.top,"Woof!",1e3),it.says("woof"),await s.wait(700),await s._(it.go(far3,{back:!0})),
+await s._(it.to({...WIDE,hy:14,hx:-4,bow:.9},340)),it.hold="log",it.P.jaw=0,wood.away(0),s.sound("snap",{x:it.x}),await s._(it.to({hy:0,hx:0,bow:0},260));let leaves4=away3({gait:"t\
+rot"});await s.wait(500);for(let q of[gus,...others2])tell2(q,async x=>(await x.act("hello",{rate:1.2}),quiet(x)),3e3);await s._(leaves4),it.leave();for(let q of[gus,...others2])world.
+count(q,"dragon");await s.wait(500)}},DRAGON={dragon};var tossed=(g,away3)=>g.do(async x=>{await flung(x,away3,1.1),await x.act("failed",{rate:1.4}),near2(x)?await yields(x,away3):x.loop(x.idle())},9e3),near2=x=>{let n=x.world.spots.fought;
 return!!n&&Math.abs(x.x-n.x)<n.half+x.half+20*x.world.unit},yields=async(x,away3)=>{let n=x.world.spots.fought;n&&(n.has(x)&&await n.out(x,away3),await x.walk(clamp2(n.x+away3*(n.half+
 x.half+22*x.world.unit),...x.range())),face(x,n),x.loop(x.idle()))},TOOLS2={sweep:async(s,p,g,side2,hits)=>{let n=s.world.spots.of(p);await s._(p.walk(n.x+side2*47*s.u)),face(p,n),
 g.do(x=>(face(x,p),x.loop(x.pick("scared"))));let call=s.play("sweep");for(let[i,f]of hits.entries())if(await s._(until(p,()=>p.player.f>=f||p.player.id!=="sweep")),s.sound("thump",
@@ -1932,75 +1932,90 @@ a===BW-1||b===BH-1?"#3a2320":b?BRICKS[i%3]:"#e58a66")}};for(let i=0;i<n;i++){let
 [4,1],[14,1],[9,2]];for(let i=0;i<Math.ceil((COLS*ROWS2-n)/3);i++)put3(heap2[i][0],H7-(heap2[i][1]+1)*BH,i);return wet?pic(W6,H7,(x,y)=>{let drop2=Math.round(H7*wet*(.88+.12*Math.sin(
 x*.55)*(1-wet))),c=y>=drop2?out2.px[(y-drop2)*W6+x]:null,from=Math.abs(x-left-15)/(8+24*wet);return from<1&&H7-1-y<(1-from*from)*6*wet?from>.86||y===H7-1?"#8a3d29":(x+y)%7?"#c0603f":
 "#d97f5c":c}):out2},ARROW=sketch({k:INK12,y:"#ffd45e",o:"#d9a441"},"..kk.............kkk....",".kyykk...........kyykk..","kyyyykkkkkkkkkkkkkyyyykk","kyyyyyyyyyyyyyyyyyyyyyyk","kooo\
-okkkkkkkkkkkkkooookk",".kookk...........kookk..","..kk.............kkk...."),PAIRS={sauna:two("cobble","moby",async(s,c,m,tell2,g)=>{let u=s.u;await pairUp(s,g,34,{room:14});let mid=(c.
-x+m.x)/2,wide2=Math.abs(c.x-m.x)+c.half+m.half,fog=[];tell2(c,x=>(face3(x,m.x),x.loop("glow"))),s.sound("fire",{x:c.x,loud:.6}),await s.wait(900);for(let round6=0;round6<3;round6++){
-let spout=tell2(m,x=>(face3(x,c.x),x.play("spout",{rate:1.7})));await s.wait(800);let hat3=[c.x,c.y-c.high*.8];drops(s,[m.x,m.y-m.high],hat3,12),await s.wait(600),s.sound("splash",
-{x:c.x,loud:.5}),s.sound("groan",{x:c.x,loud:.2,pitch:2});for(let i=0;i<4;i++){let k=round6*4+i,e=s.prop(FOG,...hat3,"pxm-front"),to=[mid+((k*5%12+.5)/12-.5)*(wide2+40*u),s.ground.
-y-[0,14,30,6][k%4]*u+4*u],f={e,to,k};fog.push(f),s.wait(i*170).then(()=>s.carry(1300,t=>e.at(lerp(hat3[0],to[0],ease(t)),lerp(hat3[1],to[1],ease(t)),0,0,.15+1.15*ease(t)))),e.at(...hat3,
-0,0,.15)}await s._(spout),tell2(m,x=>x.loop(x.idle()))}s.tick(t=>{if(fog.over)return!1;for(let{e,to,k}of fog)now()>fog.from&&e.at(to[0]+Math.sin(t/900+k)*4*u,to[1],0,0,1.3);return!0}),
-fog.from=now()+900,await s.wait(700),s.says(m,"Aaah.",1700),await s.wait(1300),s.says(c,"Aaah.",1700),s.best?.([c,m]),await s.wait(1100),s.react("notice"),await s.wait(2600),fog.over=
-!0,s.sound("whoosh",{x:mid,loud:.4}),s.carry(1900,t=>{for(let{e,to,k}of fog)e.at(to[0]+(to[0]-mid)*.4*t,to[1]-(30+k%4*9)*u*t*t,0,0,1.3),e.el.style.opacity=1-ease(Math.max(0,t*1.3-.3))}),
-await s.wait(1500),tell2(c,x=>brief(x,"thanks",2400)),await tell2(m,x=>brief(x,"done",2400)),s.world.count(c,"sauna")}),siesta:two("bruno","gus",async(s,b,q,tell2,g)=>{let u=s.u;s.
-star=q,await pairUp(s,g,14,{room:20}),tell2(b,x=>(face3(x,q.x),x.loop("bathnap"))),await s.wait(700),await tell2(q,x=>(face3(x,b.x),brief(x,"thinking",1500))),await tell2(q,x=>x.play(
-"yawn",{rate:1.3}));let seat=[b.x-b.dir*9*u,b.y-21*u],up=!0,nap2=tell2(q,async x=>{await hop(x,...seat,26*u),s.sound("thump",{x:b.x,loud:.3}),x.dir=b.dir,x.loop("sleep",{shadow:!1}),
-await x.every(()=>([x.x,x.y]=seat,!up)),await x.play("stretch",{rate:1.4,shadow:!1}),await hop(x,clamp2(b.x-b.dir*(b.half+x.half+8*u),...x.range(s.ground)),s.ground.y,16*u,520),x.land(
-s.ground,x.x),face3(x,b.x),await brief(x,"tap",2e3)},3e4);await s.wait(1600);let box=s.music("musicbox",{loop:!0,loud:.35});s.best?.([b,q]);let m=s.guests.find(x=>x!==g&&x.here&&s.
-crowd.has(x.pet)&&!x.pet.roof&&x.pet.key===s.pet.key);m&&(s.kept=null,m.do(async x=>{let side2=Math.sign(b.x-x.x)||1;s.says(x,"Shh.",1500,{loud:.3}),await x.wait(900),await x.walk(
-clamp2(b.x-side2*(b.half+x.half+(side2===b.dir?2*q.half+24*u:30*u)),...x.range()),"sneak"),face3(x,b.x),s.says(x,"He is asleep. Finally.",2300,{loud:.3}),x.loop(x.pick("quiet"))},14e3)),
-await s.wait(m?8500:6e3),box.stop(),up=!1,await nap2,await tell2(b,x=>x.act("waking",{rate:1.2}))}),cycle:two("nimbo","moby",async(s,n,m,tell2,g)=>{let u=s.u;await pairUp(s,g,10,{room:10});
-let water2=jet(s,m),level=0,up=!1,over7=!1,pours=!1;tell2(m,x=>(face3(x,n.x),water2.blow()));let ride=tell2(n,async x=>{await flies(x,m.x,m.y-m.high-26*u),up=!0,x.loop("hover",{shadow:!1}),
-await x.every(()=>(x.x+=(water2.middle()-x.x)*.2,x.y+=(Math.min(water2.top(),m.y-m.high-14*u)+3*u-x.y)*.16,over7));let side2=x.x<(s.ground.x0+s.ground.x1)/2?1:-1;await flies(x,clamp2(
-m.x+side2*(m.half+x.half+8*u),...x.range(s.ground)),s.ground.y,800),x.land(s.ground,x.x),face3(x,m.x)},32e3);if(rains(s,n,()=>pours,()=>m.y-m.high*.85),await s._(until2(s.pet,()=>up||
-!g.here,4e3)),!up)return water2.away();for(let i=0;i<3;i++){s.sound("splash",{x:m.x,loud:.5});let from=level;await s.carry(1e3,t=>water2.level=level=lerp(from,.95,ease(t))),await s.
-wait(500),i===1&&s.best?.([n,m]),pours=!0,tell2(n,x=>x.pack.anims.pour&&(x.air=!0)),n.loop("pour",{shadow:!1}),await s.carry(1500,t=>water2.level=level=lerp(.95,.15,ease(t))),pours=
-!1,n.loop("hover",{shadow:!1}),await s.wait(250),i===0&&s.says(m,"Again!",1500)}await s.carry(300,t=>water2.level=level*(1-t)),water2.away(),over7=!0,tell2(m,x=>x.loop(x.idle())),await ride,
-splash(s,m.x,m.y-m.high,12),tell2(n,x=>brief(x,"tap",2200)),await tell2(m,x=>brief(x,"tickle",2200))}),repairs:two("brick","nook",async(s,b,h,tell2,g)=>{await pairUp(s,g,26),tell2(
-h,x=>(face3(x,b.x),x.loop("idle"))),await tell2(b,x=>(face3(x,h.x),x.play("knock",{rate:1.5}))),s.says(b,"Load-bearing?",2200),tell2(b,x=>x.loop(x.idle())),await s.wait(1700),s.says(
-h,"Always was.",2e3),await s.wait(1500);let works=tell2(b,x=>x.play("hammer",{rate:2}),12e3);if(s.wait(2300).then(()=>s.best?.([b,h])),await works,await tell2(b,x=>brief(x,"done",2e3)),
-!has8(h,"give")||!h.pack.foods.some(f=>f.id==="soup"))return;let picture5=h.pack.thing("soup"),eats=b.pack.foods.find(f=>f.id==="soup"),bowl;await tell2(h,async x=>{face3(x,b.x),bowl=
-await carries(s,x,picture5,x.dir).down(),x.loop(x.idle())}),await tell2(b,async x=>{let at4=bowl.where(),d=Math.sign(at4-x.x)||1;await x.walk(at4-d*x.apart("soup",eats.eat),"calm"),
-x.dir=d,bowl.away(0);let got=await x.grab("soup",eats.eat);await x.play(eats.eat,{item:"soup",dir:d,skip:got||eats.skip,rate:1.6})},16e3),s.says(b,"Load-bearing soup.",2300),hearts(
-s,h,4),tell2(b,x=>x.loop(x.idle())),await tell2(h,x=>brief(x,"tap",2400))}),hotel:two("mop","nook",async(s,m,h,tell2,g)=>{await pairUp(s,g,12,{room:12}),tell2(h,x=>(face3(x,m.x),x.
-loop("idle"))),await tell2(m,x=>(face3(x,h.x),x.play("who",{rate:1.3}))),s.says(m,"A room, please.",2e3),tell2(m,x=>x.loop(x.idle())),await s.wait(700),s.react("notice"),await s.wait(
-1500),s.says(h,"I am the room.",2200),await s.wait(2400),s.says(m,"Is there breakfast?",2e3),await tell2(h,x=>brief(x,"tap",2200)),tell2(h,x=>(face3(x,m.x),x.loop("evening")),3e4),
-tell2(m,x=>(face3(x,h.x),x.loop("loaf")),3e4);let box=s.music("musicbox",{loop:!0,loud:.35});await s.wait(3200),s.best?.([m,h]),await s.wait(1800),h.pack.anims.evening&&h.loop("eve\
-ning",{lit:!1}),await s.wait(4600),box.stop(),await tell2(h,x=>x.play("bell",{rate:1.3})),await tell2(m,x=>x.act("waking",{rate:1.2})),s.says(m,"Lovely hotel.",1900),await s.wait(2100),
-s.says(m,"The lamp was very kind.",2300),hearts(s,h,4),await tell2(h,x=>brief(x,"tap",2400))}),weathercock:two("rollo","nook",async(s,r,h,tell2,g)=>{let u=s.u;s.star=r,await pairUp(
-s,g,20,{room:20}),tell2(h,x2=>(face3(x2,r.x),x2.loop("idle")));let d=Math.sign(h.x-r.x)||1,roof2=()=>h.y-back2(h),on2=!1,off=!1,it,sits=tell2(r,async x2=>{it=await fetches(s,x2,ARROW,
--d),await x2.walk(h.x-d*(h.half+x2.half+6*u),"carry");let[a,b]=[x2.x,x2.y];x2.air=!0,x2.on="",x2.dir=d,x2.loopLeap(),s.sound("hop",{x:x2.x}),await x2.over(620,t=>{x2.x=lerp(a,h.x,t),
-x2.y=lerp(b,roof2(),t)-26*u*hill(t)}),s.sound("thump",{x:h.x,loud:.4}),x2.loop(x2.pack.moves.carry.id,{item:x2.item,rate:.01,had:!0,steady:!0,shadow:!1}),on2=!0,await x2.every(()=>(x2.
-x=h.x,x2.y=roof2(),off)),x2.dir=-d;let to=clamp2(h.x-d*(h.half+x2.half+12*u),...x2.range(s.ground));x2.loopLeap(),await x2.over(560,t=>{x2.x=lerp(h.x,to,t),x2.y=lerp(roof2(),s.ground.
-y,t*t)-14*u*hill(t)}),x2.land(s.ground,to),await takesAway(s,x2,it,-d)},4e4),t0=now();for(;!on2&&g.here&&now()-t0<2e4;)await s.wait(100);if(!on2)return;let gust=k=>{s.sound("wind",
-{x:h.x,loud:.5});for(let i=0;i<9;i++)s.bit(h.x-k*rnd7(40,90)*u,roof2()-rnd7(-20,40)*u,{color:one(["#ffffffb0","#dfe8ffb0"]),size:1.5*u,delay:i*45,ms:700,to:[[k*rnd7(90,160)*u,rnd7(
--5,5)*u,0]]})};await s.wait(500),s.best?.([r,h]);for(let k of[-d,d,-d])gust(k),await s.wait(380),r.dir=k,s.sound("squeak",{x:r.x,loud:.4}),await s.wait(900);gust(d);for(let i=0;i<9;i++)
-r.dir=-r.dir,await s.wait(80+i*22);s.says(r,"It will rain.",2100),await s.wait(2500);let[x,y]=[r.x+r.dir*5*u,r.y-r.high],from=Math.max(s.screen.y0,y-130*u);s.bit(x,from,{color:"#5b\
-b8ff",size:3*u,ms:620,to:[[0,y-from,1]],easing:"ease-in"}),await s.wait(620),s.sound("drip",{x}),splash(s,x,y,7,14),await s.wait(500),s.says(r,"See?",1500),await s.wait(1300),off=!0,
-await sits,await tell2(h,x2=>(face3(x2,r.x),brief(x2,"tap",2200)))}),staff:two("dunk","lump",async(s,d,l,tell2,g)=>{await pairUp(s,g,52,{room:8}),tell2(l,x=>(face3(x,d.x),x.loop("i\
-dle"))),await tell2(d,x=>(face3(x,l.x),x.play("cough",{rate:1.3}))),s.says(d,"Thank you, all three.",2300),await tell2(d,x=>x.play("bow",{rate:1.2})),tell2(d,x=>x.loop(x.idle())),s.
-says(l,"You are welcome.",1900),await tell2(l,x=>brief(x,"moment",1700)),s.says(d,"I meant the staff.",2e3),await tell2(l,x=>x.play("stare",{rate:1.5}));let bows=tell2(l,x=>x.play(
-"thanked"),12e3);await s.wait(2100),s.best?.([d,l]),await s.wait(1700),tell2(d,async x=>{await x.play("bow",{rate:1.4}),x.loop(x.idle())}),await s.wait(900),s.says(l,s.pickOne("sta\
-ff",["And who is holding me?","Hello? Down here.","This comes off your cheese."]),2300),await bows,tell2(l,x=>x.loop("idle")),s.says(d,"After you, gentlemen.",2e3),await tell2(d,x=>brief(
-x,"thanks",2200)),await tell2(l,x=>x.play("sigh",{rate:1.2}))}),bed:two("mop","lump",async(s,m,l,tell2,g)=>{let u=s.u;s.star=l,await pairUp(s,g,20,{room:20});let d=Math.sign(m.x-l.
-x)||1;tell2(m,x=>(x.dir=d,x.loop("loaf"))),await tell2(l,x=>(face3(x,m.x),brief(x,"stare",2e3))),s.says(l,"That one. Up.",1900),await tell2(l,x=>x.play("boost"));let crew2=l.pack.kit.
-offduty,at4=l.x,wear=l.dress,seat=[m.x-d*4*u,m.y-12*u],look2=(t2,f)=>{let c=crew2(t2,f,wear);return d*(l.pack.faces||1)>0?c:pic(c.w,c.h,(x,y)=>c.px[y*c.w+c.w-1-x])},up=!0,t=0,cushion2=s.
-prop(look2(0,0),at4,l.y+u,"",{of:l,behind:!0}),began=now(),shows2=()=>cushion2.show(look2(t,(now()-began)/1e3*l.pack.fps("bedded")).px),throws=async(x,to,y,high)=>{let[a,b]=[x.x,x.
-y];x.air=!0,x.on="",x.loop("tossed",{shadow:!1}),s.sound("boing",{x:a,loud:.4}),await x.over(720,k=>{x.x=lerp(a,to,k),x.y=lerp(b,y,k)-high*hill(k)})},nap2=tell2(l,async x=>{x.y-=10*
-u,await throws(x,...seat,34*u),s.sound("thump",{x:m.x,loud:.3}),x.loop("bedded",{shadow:!1}),await x.every(()=>([x.x,x.y]=seat,!up)),await throws(x,at4,s.ground.y-10*u,24*u),cushion2.
-away(0),x.land(s.ground,at4),x.loop("idle")},4e4);await s.carry(3600,k=>{t=k,shows2()}),s.every(90,()=>t===1&&shows2()),s.says(m,"Humid today.",2300);let box=s.music("musicbox",{loop:!0,
-loud:.35});await s.wait(2400),s.best?.([m,l]),await s.wait(1500),s.says(m,s.pickOne("bed",["Is that thunder, or is it purring?","A low cloud. Very low.","It has claws today, the we\
-ather."]),2600),await s.wait(4200),box.stop(),s.sound("peeps",{x:at4}),await s.carry(2200,k=>{t=1-k,shows2()}),up=!1;let wakes=tell2(m,async x=>{await x.play("wake",{rate:1.3}),x.loop(
-x.idle())});await nap2,s.says(m,"Ah. It has cleared up.",2200),await wakes,s.says(l,"Adequate.",1600),await tell2(l,x=>brief(x,"proud",1900))}),fence:two("brick","nimbo",async(s,b,n,tell2,g)=>{
-let u=s.u;await pairUp(s,g,92,{room:4});let d=Math.sign(n.x-b.x)||1,turned3=l=>d>0?l:pic(l.w,l.h,(x,y)=>l.px[y*l.w+l.w-1-x]),full=COLS*ROWS2,heap2=pic(29,15,(x,y)=>wall(0).px[(y+ROWS2*
-BH-15)*WALL+x]),site;tell2(n,x=>(face3(x,b.x),x.loop(x.pick("quiet"))));let near5=b.x;await tell2(b,async x=>{let it=await fetches(s,x,heap2,-d);await x.walk(near5,"carry");let pile=await it.
-down();s.sound("clatter",{x:x.x});let at4=pile.where()+d*(WALL/2-14.5)*u;site=s.prop(turned3(wall(0)),at4,s.ground.y,"",{of:x}),pile.away(0)},2e4);let last={n:0};await tell2(b,async x=>{
-x.dir=d;for(let i=1;i<=full;i++){let y=x.y;x.loop(x.pick("quiet")),await x.over(i<7?260:170,t=>x.y=y-4*u*hill(t)),x.y=y,site.show(turned3(wall(last.n=i)).px),s.sound("clink",{x:site.
-where(),loud:.4,pitch:.9+i*.02})}},2e4),s.says(b,"Finally. Peace.",1900),await tell2(b,x=>brief(x,"done",2e3));let over7=site.where()+d*(49-WALL/2)*u,pours=!1,wet=0,on2="wall";await tell2(
-n,x=>flies(x,over7,s.ground.y-(ROWS2*BH+24)*u),5e3),n.loop("hover",{shadow:!1}),await s.wait(900),rains(s,n,()=>pours,()=>on2==="wall"?s.ground.y-ROWS2*BH*u*(1-wet):b.y-b.high*.85),
-n.loop("pour",{shadow:!1}),s.sound("splash",{x:over7,loud:.5}),pours=!0,tell2(b,x=>x.loop(x.pick("scared"))),await s.wait(700),s.best?.([b,n],site);let drawn5=0;await s.carry(2600,
-t=>{wet=t,!(t-drawn5<.06&&t<1)&&(drawn5=t,site.show(turned3(wall(full,Math.max(.01,t))).px))}),on2="him",await tell2(n,x=>{let from=x.x;return x.over(900,t=>x.x=lerp(from,b.x,ease(
-t)))}),await tell2(b,x=>x.act(has8(x,"wet")?"wet":"failed",{rate:1.6}),8e3),pours=!1,await tell2(n,async x=>{await flies(x,clamp2(b.x+d*(b.half+60*u),...x.range(s.ground)),s.ground.
-y),x.land(s.ground,x.x),face3(x,b.x),x.loop(x.idle())}),s.says(b,"That was a wall.",2e3),await s.wait(1700),s.says(n,"Now it is a puddle.",2100),await s.wait(1500),s.react("laugh"),
-tell2(n,x=>brief(x,"tickle",2e3)),await tell2(b,x=>(x.dir=-d,sulk2(x)))},{only:"rivals",mood:0,longest:9e4})};var has9=(p,state)=>!!p.pack.states[state],taker=q=>!!q.pack.steals&&has9(q,"gobble"),GLOVE=32,CRUMB=32,BREAD=46,PULL=21,slice=(w,h=5)=>({w,h,px:Array.from({length:w*h},(_,i)=>{let x=i%
+okkkkkkkkkkkkkooookk",".kookk...........kookk..","..kk.............kkk...."),CLOCK=sketch({k:INK12,r:"#e2495b",p:"#ff8f97",y:"#ffc83d",w:"#fff8e8",g:"#d9cdb8"},".kkk.....kkk.","kyy\
+ykkkkkyyyk","kyykrrrrrkyyk",".kkrpwwwrrkk.","..krwwkwwrk..",".krwwwkwwwrk.",".krwwwkkkwrk.",".krwwwwwwwrk.","..krwwwwwrk..","..kkrgggrkk..",".kykkrrrkkyk.",".kk..kkk..kk."),ZED=sketch(
+{z:"#cfc0ff"},"zzzz","..z.",".z..","zzzz"),DIGITS=[[7,5,5,5,7],[2,6,2,2,7],[7,1,7,4,7],[7,1,7,1,7],[5,5,7,1,1],[7,4,7,1,7],[7,4,7,5,7],[7,1,1,2,2],[7,5,7,5,7],[7,5,7,1,7]],rounds=(n,fold2=1)=>pic(
+25,46,(x,y)=>{if(y>14)return x===11||x===13?INK12:x===12?"#a06a3a":null;if(!x||x===24||!y||y===14)return INK12;if(x===1||x===23||y===1||y===13)return"#c08a4e";let i=Math.floor((x-2)/
+7),a=(x-2)%7,b=y-2;if(i>2||a===6||i===2&&fold2<1&&Math.abs(b-5)>5*Math.abs(1-2*fold2))return"#3a2c48";let row3=DIGITS[+String(n)[i]][Math.floor((b-.5)/2)];return a>0&&a<5&&b>0&&b<11&&
+row3!==void 0&&row3>>2-Math.floor((a-1)*3/4)&1?"#2a1a22":b===5?"#d9cdb8":"#fff8e8"}),PAIRS={sauna:two("cobble","moby",async(s,c,m,tell2,g)=>{let u=s.u;await pairUp(s,g,34,{room:14});
+let mid=(c.x+m.x)/2,wide2=Math.abs(c.x-m.x)+c.half+m.half,fog=[];tell2(c,x=>(face3(x,m.x),x.loop("glow"))),s.sound("fire",{x:c.x,loud:.6}),await s.wait(900);for(let round6=0;round6<
+3;round6++){let spout=tell2(m,x=>(face3(x,c.x),x.play("spout",{rate:1.7})));await s.wait(800);let hat3=[c.x,c.y-c.high*.8];drops(s,[m.x,m.y-m.high],hat3,12),await s.wait(600),s.sound(
+"splash",{x:c.x,loud:.5}),s.sound("groan",{x:c.x,loud:.2,pitch:2});for(let i=0;i<4;i++){let k=round6*4+i,e=s.prop(FOG,...hat3,"pxm-front"),to=[mid+((k*5%12+.5)/12-.5)*(wide2+40*u),
+s.ground.y-[0,14,30,6][k%4]*u+4*u],f={e,to,k};fog.push(f),s.wait(i*170).then(()=>s.carry(1300,t=>e.at(lerp(hat3[0],to[0],ease(t)),lerp(hat3[1],to[1],ease(t)),0,0,.15+1.15*ease(t)))),
+e.at(...hat3,0,0,.15)}await s._(spout),tell2(m,x=>x.loop(x.idle()))}s.tick(t=>{if(fog.over)return!1;for(let{e,to,k}of fog)now()>fog.from&&e.at(to[0]+Math.sin(t/900+k)*4*u,to[1],0,0,
+1.3);return!0}),fog.from=now()+900,await s.wait(700),s.says(m,"Aaah.",1700),await s.wait(1300),s.says(c,"Aaah.",1700),s.best?.([c,m]),await s.wait(1100),s.react("notice"),await s.wait(
+2600),fog.over=!0,s.sound("whoosh",{x:mid,loud:.4}),s.carry(1900,t=>{for(let{e,to,k}of fog)e.at(to[0]+(to[0]-mid)*.4*t,to[1]-(30+k%4*9)*u*t*t,0,0,1.3),e.el.style.opacity=1-ease(Math.
+max(0,t*1.3-.3))}),await s.wait(1500),tell2(c,x=>brief(x,"thanks",2400)),await tell2(m,x=>brief(x,"done",2400)),s.world.count(c,"sauna")}),siesta:two("bruno","gus",async(s,b,q,tell2,g)=>{
+let u=s.u;s.star=q,await pairUp(s,g,14,{room:20}),tell2(b,x=>(face3(x,q.x),x.loop("bathnap"))),await s.wait(700),await tell2(q,x=>(face3(x,b.x),brief(x,"thinking",1500))),await tell2(
+q,x=>x.play("yawn",{rate:1.3}));let seat=[b.x-b.dir*9*u,b.y-21*u],up=!0,nap2=tell2(q,async x=>{await hop(x,...seat,26*u),s.sound("thump",{x:b.x,loud:.3}),x.dir=b.dir,x.loop("sleep",
+{shadow:!1}),await x.every(()=>([x.x,x.y]=seat,!up)),await x.play("stretch",{rate:1.4,shadow:!1}),await hop(x,clamp2(b.x-b.dir*(b.half+x.half+8*u),...x.range(s.ground)),s.ground.y,
+16*u,520),x.land(s.ground,x.x),face3(x,b.x),await brief(x,"tap",2e3)},3e4);await s.wait(1600);let box=s.music("musicbox",{loop:!0,loud:.35});s.best?.([b,q]);let m=s.guests.find(x=>x!==
+g&&x.here&&s.crowd.has(x.pet)&&!x.pet.roof&&x.pet.key===s.pet.key);m&&(s.kept=null,m.do(async x=>{let side2=Math.sign(b.x-x.x)||1;s.says(x,"Shh.",1500,{loud:.3}),await x.wait(900),
+await x.walk(clamp2(b.x-side2*(b.half+x.half+(side2===b.dir?2*q.half+24*u:30*u)),...x.range()),"sneak"),face3(x,b.x),s.says(x,"He is asleep. Finally.",2300,{loud:.3}),x.loop(x.pick(
+"quiet"))},14e3)),await s.wait(m?8500:6e3),box.stop(),up=!1,await nap2,await tell2(b,x=>x.act("waking",{rate:1.2}))}),contest:two("lump","noodle",async(s,l,n,tell2,g)=>{let u=s.u;await pairUp(
+s,g,42,{room:12});let at4=(l.x+Math.sign(n.x-l.x)*l.half+n.x-Math.sign(n.x-l.x)*n.half)/2,board2=stand(s,rounds(214),at4,"pxm-back"),clock=stand(s,CLOCK,at4,"pxm-front");tell2(l,x=>face3(
+x,at4)),tell2(n,x=>face3(x,at4)),s.sound("pop",{x:at4}),clock.up(),await board2.up(),await s.wait(700),s.says(l,"Ready?",1300),await s.wait(1500),s.says(n,"Goodnight.",1200),await s.
+wait(900);let over7=!1,sleeps=x=>tell2(x,async q=>{q.loop("sleep"),await until2(q,()=>over7,4e4)},42e3);sleeps(n),await s.wait(250),sleeps(l),s.sound("bell",{x:at4,loud:.4}),await s.
+wait(2600);for(let[ms,high,loud]of[[900,3,.35],[1300,7,.55],[1700,13,.75]])s.sound("buzz",{x:at4,loud}),s.sound("bell",{x:at4,loud,pitch:1.6}),await s.carry(ms,t=>{let k=t*ms/130;clock.
+at(at4+Math.sin(k*5)*u,s.ground.y-high*u*Math.abs(Math.sin(k))*hill(t),0,Math.sin(k*3)*.16*hill(t))}),clock.at(at4,s.ground.y),await s.wait(900);s.sound("powerdown",{x:at4,loud:.4}),
+await s.carry(700,t=>clock.at(at4,s.ground.y+1*u*t,0,-1.45*ease(t))),s.sound("snooze",{x:at4,loud:.3,pitch:1.6}),s.best?.([l,n],board2);for(let i=0;i<4;i++){let z=s.prop(ZED,at4,s.
+ground.y-12*u,"pxm-front");s.carry(1700,t=>{z.at(at4+(3*Math.sin(t*5)+3*t)*u,s.ground.y-(12+15*t)*u),z.el.style.opacity=1-ease(Math.max(0,t*2-1))}).then(()=>z.away(0)),await s.wait(
+1050)}s.sound("snap",{x:at4,loud:.6}),await s.carry(420,t=>board2.show(rounds(t<.5?214:215,t).px)),s.react("laugh"),await s.wait(2200),over7=!0,s.world.count(l,"contest"),tell2(l,x=>x.
+act("waking",{rate:1.3})),await tell2(n,x=>x.act("waking",{rate:1.3})),s.says(n,"Who won?",1500),await s.wait(1700),s.says(l,"The clock.",1700),await s.wait(1300),clock.away(),await board2.
+down()}),cycle:two("nimbo","moby",async(s,n,m,tell2,g)=>{let u=s.u;await pairUp(s,g,10,{room:10});let water2=jet(s,m),level=0,up=!1,over7=!1,pours=!1;tell2(m,x=>(face3(x,n.x),water2.
+blow()));let ride=tell2(n,async x=>{await flies(x,m.x,m.y-m.high-26*u),up=!0,x.loop("hover",{shadow:!1}),await x.every(()=>(x.x+=(water2.middle()-x.x)*.2,x.y+=(Math.min(water2.top(),
+m.y-m.high-14*u)+3*u-x.y)*.16,over7));let side2=x.x<(s.ground.x0+s.ground.x1)/2?1:-1;await flies(x,clamp2(m.x+side2*(m.half+x.half+8*u),...x.range(s.ground)),s.ground.y,800),x.land(
+s.ground,x.x),face3(x,m.x)},32e3);if(rains(s,n,()=>pours,()=>m.y-m.high*.85),await s._(until2(s.pet,()=>up||!g.here,4e3)),!up)return water2.away();for(let i=0;i<3;i++){s.sound("spl\
+ash",{x:m.x,loud:.5});let from=level;await s.carry(1e3,t=>water2.level=level=lerp(from,.95,ease(t))),await s.wait(500),i===1&&s.best?.([n,m]),pours=!0,tell2(n,x=>x.pack.anims.pour&&
+(x.air=!0)),n.loop("pour",{shadow:!1}),await s.carry(1500,t=>water2.level=level=lerp(.95,.15,ease(t))),pours=!1,n.loop("hover",{shadow:!1}),await s.wait(250),i===0&&s.says(m,"Again\
+!",1500)}await s.carry(300,t=>water2.level=level*(1-t)),water2.away(),over7=!0,tell2(m,x=>x.loop(x.idle())),await ride,splash(s,m.x,m.y-m.high,12),tell2(n,x=>brief(x,"tap",2200)),await tell2(
+m,x=>brief(x,"tickle",2200))}),repairs:two("brick","nook",async(s,b,h,tell2,g)=>{await pairUp(s,g,26),tell2(h,x=>(face3(x,b.x),x.loop("idle"))),await tell2(b,x=>(face3(x,h.x),x.play(
+"knock",{rate:1.5}))),s.says(b,"Load-bearing?",2200),tell2(b,x=>x.loop(x.idle())),await s.wait(1700),s.says(h,"Always was.",2e3),await s.wait(1500);let works=tell2(b,x=>x.play("ham\
+mer",{rate:2}),12e3);if(s.wait(2300).then(()=>s.best?.([b,h])),await works,await tell2(b,x=>brief(x,"done",2e3)),!has8(h,"give")||!h.pack.foods.some(f=>f.id==="soup"))return;let picture5=h.
+pack.thing("soup"),eats=b.pack.foods.find(f=>f.id==="soup"),bowl;await tell2(h,async x=>{face3(x,b.x),bowl=await carries(s,x,picture5,x.dir).down(),x.loop(x.idle())}),await tell2(b,
+async x=>{let at4=bowl.where(),d=Math.sign(at4-x.x)||1;await x.walk(at4-d*x.apart("soup",eats.eat),"calm"),x.dir=d,bowl.away(0);let got=await x.grab("soup",eats.eat);await x.play(eats.
+eat,{item:"soup",dir:d,skip:got||eats.skip,rate:1.6})},16e3),s.says(b,"Load-bearing soup.",2300),hearts(s,h,4),tell2(b,x=>x.loop(x.idle())),await tell2(h,x=>brief(x,"tap",2400))}),
+hotel:two("mop","nook",async(s,m,h,tell2,g)=>{await pairUp(s,g,12,{room:12}),tell2(h,x=>(face3(x,m.x),x.loop("idle"))),await tell2(m,x=>(face3(x,h.x),x.play("who",{rate:1.3}))),s.says(
+m,"A room, please.",2e3),tell2(m,x=>x.loop(x.idle())),await s.wait(700),s.react("notice"),await s.wait(1500),s.says(h,"I am the room.",2200),await s.wait(2400),s.says(m,"Is there b\
+reakfast?",2e3),await tell2(h,x=>brief(x,"tap",2200)),tell2(h,x=>(face3(x,m.x),x.loop("evening")),3e4),tell2(m,x=>(face3(x,h.x),x.loop("loaf")),3e4);let box=s.music("musicbox",{loop:!0,
+loud:.35});await s.wait(3200),s.best?.([m,h]),await s.wait(1800),h.pack.anims.evening&&h.loop("evening",{lit:!1}),await s.wait(4600),box.stop(),await tell2(h,x=>x.play("bell",{rate:1.3})),
+await tell2(m,x=>x.act("waking",{rate:1.2})),s.says(m,"Lovely hotel.",1900),await s.wait(2100),s.says(m,"The lamp was very kind.",2300),hearts(s,h,4),await tell2(h,x=>brief(x,"tap",
+2400))}),weathercock:two("rollo","nook",async(s,r,h,tell2,g)=>{let u=s.u;s.star=r,await pairUp(s,g,20,{room:20}),tell2(h,x2=>(face3(x2,r.x),x2.loop("idle")));let d=Math.sign(h.x-r.
+x)||1,roof2=()=>h.y-back2(h),on2=!1,off=!1,it,sits=tell2(r,async x2=>{it=await fetches(s,x2,ARROW,-d),await x2.walk(h.x-d*(h.half+x2.half+6*u),"carry");let[a,b]=[x2.x,x2.y];x2.air=
+!0,x2.on="",x2.dir=d,x2.loopLeap(),s.sound("hop",{x:x2.x}),await x2.over(620,t=>{x2.x=lerp(a,h.x,t),x2.y=lerp(b,roof2(),t)-26*u*hill(t)}),s.sound("thump",{x:h.x,loud:.4}),x2.loop(x2.
+pack.moves.carry.id,{item:x2.item,rate:.01,had:!0,steady:!0,shadow:!1}),on2=!0,await x2.every(()=>(x2.x=h.x,x2.y=roof2(),off)),x2.dir=-d;let to=clamp2(h.x-d*(h.half+x2.half+12*u),...x2.
+range(s.ground));x2.loopLeap(),await x2.over(560,t=>{x2.x=lerp(h.x,to,t),x2.y=lerp(roof2(),s.ground.y,t*t)-14*u*hill(t)}),x2.land(s.ground,to),await takesAway(s,x2,it,-d)},4e4),t0=now();
+for(;!on2&&g.here&&now()-t0<2e4;)await s.wait(100);if(!on2)return;let gust=k=>{s.sound("wind",{x:h.x,loud:.5});for(let i=0;i<9;i++)s.bit(h.x-k*rnd7(40,90)*u,roof2()-rnd7(-20,40)*u,
+{color:one(["#ffffffb0","#dfe8ffb0"]),size:1.5*u,delay:i*45,ms:700,to:[[k*rnd7(90,160)*u,rnd7(-5,5)*u,0]]})};await s.wait(500),s.best?.([r,h]);for(let k of[-d,d,-d])gust(k),await s.
+wait(380),r.dir=k,s.sound("squeak",{x:r.x,loud:.4}),await s.wait(900);gust(d);for(let i=0;i<9;i++)r.dir=-r.dir,await s.wait(80+i*22);s.says(r,"It will rain.",2100),await s.wait(2500);
+let[x,y]=[r.x+r.dir*5*u,r.y-r.high],from=Math.max(s.screen.y0,y-130*u);s.bit(x,from,{color:"#5bb8ff",size:3*u,ms:620,to:[[0,y-from,1]],easing:"ease-in"}),await s.wait(620),s.sound(
+"drip",{x}),splash(s,x,y,7,14),await s.wait(500),s.says(r,"See?",1500),await s.wait(1300),off=!0,await sits,await tell2(h,x2=>(face3(x2,r.x),brief(x2,"tap",2200)))}),staff:two("dun\
+k","lump",async(s,d,l,tell2,g)=>{await pairUp(s,g,52,{room:8}),tell2(l,x=>(face3(x,d.x),x.loop("idle"))),await tell2(d,x=>(face3(x,l.x),x.play("cough",{rate:1.3}))),s.says(d,"Thank\
+ you, all three.",2300),await tell2(d,x=>x.play("bow",{rate:1.2})),tell2(d,x=>x.loop(x.idle())),s.says(l,"You are welcome.",1900),await tell2(l,x=>brief(x,"moment",1700)),s.says(d,
+"I meant the staff.",2e3),await tell2(l,x=>x.play("stare",{rate:1.5}));let bows=tell2(l,x=>x.play("thanked"),12e3);await s.wait(2100),s.best?.([d,l]),await s.wait(1700),tell2(d,async x=>{
+await x.play("bow",{rate:1.4}),x.loop(x.idle())}),await s.wait(900),s.says(l,s.pickOne("staff",["And who is holding me?","Hello? Down here.","This comes off your cheese."]),2300),await bows,
+tell2(l,x=>x.loop("idle")),s.says(d,"After you, gentlemen.",2e3),await tell2(d,x=>brief(x,"thanks",2200)),await tell2(l,x=>x.play("sigh",{rate:1.2}))}),bed:two("mop","lump",async(s,m,l,tell2,g)=>{
+let u=s.u;s.star=l,await pairUp(s,g,20,{room:20});let d=Math.sign(m.x-l.x)||1;tell2(m,x=>(x.dir=d,x.loop("loaf"))),await tell2(l,x=>(face3(x,m.x),brief(x,"stare",2e3))),s.says(l,"T\
+hat one. Up.",1900),await tell2(l,x=>x.play("boost"));let crew2=l.pack.kit.offduty,at4=l.x,wear=l.dress,seat=[m.x-d*4*u,m.y-12*u],look2=(t2,f)=>{let c=crew2(t2,f,wear);return d*(l.
+pack.faces||1)>0?c:pic(c.w,c.h,(x,y)=>c.px[y*c.w+c.w-1-x])},up=!0,t=0,cushion2=s.prop(look2(0,0),at4,l.y+u,"",{of:l,behind:!0}),began=now(),shows2=()=>cushion2.show(look2(t,(now()-
+began)/1e3*l.pack.fps("bedded")).px),throws=async(x,to,y,high)=>{let[a,b]=[x.x,x.y];x.air=!0,x.on="",x.loop("tossed",{shadow:!1}),s.sound("boing",{x:a,loud:.4}),await x.over(720,k=>{
+x.x=lerp(a,to,k),x.y=lerp(b,y,k)-high*hill(k)})},nap2=tell2(l,async x=>{x.y-=10*u,await throws(x,...seat,34*u),s.sound("thump",{x:m.x,loud:.3}),x.loop("bedded",{shadow:!1}),await x.
+every(()=>([x.x,x.y]=seat,!up)),await throws(x,at4,s.ground.y-10*u,24*u),cushion2.away(0),x.land(s.ground,at4),x.loop("idle")},4e4);await s.carry(3600,k=>{t=k,shows2()}),s.every(90,
+()=>t===1&&shows2()),s.says(m,"Humid today.",2300);let box=s.music("musicbox",{loop:!0,loud:.35});await s.wait(2400),s.best?.([m,l]),await s.wait(1500),s.says(m,s.pickOne("bed",["I\
+s that thunder, or is it purring?","A low cloud. Very low.","It has claws today, the weather."]),2600),await s.wait(4200),box.stop(),s.sound("peeps",{x:at4}),await s.carry(2200,k=>{
+t=1-k,shows2()}),up=!1;let wakes=tell2(m,async x=>{await x.play("wake",{rate:1.3}),x.loop(x.idle())});await nap2,s.says(m,"Ah. It has cleared up.",2200),await wakes,s.says(l,"Adequ\
+ate.",1600),await tell2(l,x=>brief(x,"proud",1900))}),fence:two("brick","nimbo",async(s,b,n,tell2,g)=>{let u=s.u;await pairUp(s,g,92,{room:4});let d=Math.sign(n.x-b.x)||1,turned3=l=>d>
+0?l:pic(l.w,l.h,(x,y)=>l.px[y*l.w+l.w-1-x]),full=COLS*ROWS2,heap2=pic(29,15,(x,y)=>wall(0).px[(y+ROWS2*BH-15)*WALL+x]),site;tell2(n,x=>(face3(x,b.x),x.loop(x.pick("quiet"))));let near5=b.
+x;await tell2(b,async x=>{let it=await fetches(s,x,heap2,-d);await x.walk(near5,"carry");let pile=await it.down();s.sound("clatter",{x:x.x});let at4=pile.where()+d*(WALL/2-14.5)*u;
+site=s.prop(turned3(wall(0)),at4,s.ground.y,"",{of:x}),pile.away(0)},2e4);let last={n:0};await tell2(b,async x=>{x.dir=d;for(let i=1;i<=full;i++){let y=x.y;x.loop(x.pick("quiet")),
+await x.over(i<7?260:170,t=>x.y=y-4*u*hill(t)),x.y=y,site.show(turned3(wall(last.n=i)).px),s.sound("clink",{x:site.where(),loud:.4,pitch:.9+i*.02})}},2e4),s.says(b,"Finally. Peace.",
+1900),await tell2(b,x=>brief(x,"done",2e3));let over7=site.where()+d*(49-WALL/2)*u,pours=!1,wet=0,on2="wall";await tell2(n,x=>flies(x,over7,s.ground.y-(ROWS2*BH+24)*u),5e3),n.loop(
+"hover",{shadow:!1}),await s.wait(900),rains(s,n,()=>pours,()=>on2==="wall"?s.ground.y-ROWS2*BH*u*(1-wet):b.y-b.high*.85),n.loop("pour",{shadow:!1}),s.sound("splash",{x:over7,loud:.5}),
+pours=!0,tell2(b,x=>x.loop(x.pick("scared"))),await s.wait(700),s.best?.([b,n],site);let drawn5=0;await s.carry(2600,t=>{wet=t,!(t-drawn5<.06&&t<1)&&(drawn5=t,site.show(turned3(wall(
+full,Math.max(.01,t))).px))}),on2="him",await tell2(n,x=>{let from=x.x;return x.over(900,t=>x.x=lerp(from,b.x,ease(t)))}),await tell2(b,x=>x.act(has8(x,"wet")?"wet":"failed",{rate:1.6}),
+8e3),pours=!1,await tell2(n,async x=>{await flies(x,clamp2(b.x+d*(b.half+60*u),...x.range(s.ground)),s.ground.y),x.land(s.ground,x.x),face3(x,b.x),x.loop(x.idle())}),s.says(b,"That\
+ was a wall.",2e3),await s.wait(1700),s.says(n,"Now it is a puddle.",2100),await s.wait(1500),s.react("laugh"),tell2(n,x=>brief(x,"tickle",2e3)),await tell2(b,x=>(x.dir=-d,sulk2(x)))},
+{only:"rivals",mood:0,longest:9e4})};var has9=(p,state)=>!!p.pack.states[state],taker=q=>!!q.pack.steals&&has9(q,"gobble"),GLOVE=32,CRUMB=32,BREAD=46,PULL=21,slice=(w,h=5)=>({w,h,px:Array.from({length:w*h},(_,i)=>{let x=i%
 w,y=i/w|0;return x===0||y===0||x===w-1||y===h-1?"#17131f":y===1?"#ffe0a8":y===h-2?"#c98f4e":"#e6b06a"})}),turned=(pic3,dir)=>dir<0?pic3:{...pic3,px:pic3.px.map((_,i)=>pic3.px[i-i%pic3.
 w+pic3.w-1-i%pic3.w])},puzzled=(q,id)=>q.pack.anims[id]?id:q.idle(),says4=async(s,p,text2,ms=2e3)=>{p.say(text2,null,ms),s.voice(p),await s.wait(ms)},meet=async(s,g,far3)=>{let p=s.
 pet,q=g.pet,u=p.cell,[a,b]=p.range(),room2=far3*u+p.half,side2=Math.sign(p.x-q.x)||1;(side2>0?q.x+room2>b:q.x-room2<a)&&(side2=-side2);let at4=clamp2(q.x,side2>0?a:a+room2,side2>0?
@@ -2380,18 +2395,18 @@ only||me.world.together.tie(me.id,q.id)===x.only)&&(!x.if||pack3.ok(x.if,me,q));
 with:(q,lead)=>theirs?mine(q)&&may(q,lead):fits2(q)&&may(lead,q),play:async(s,who)=>{let them=several?who:s.invite(!0,who)[0];them&&await(theirs?x.play(s,them,s.pet):x.play(s,void 0,
 them))}}]}))),MOODS2={party:1,heroes:1,snow:1,campfire:2,tower:1,lullaby:1,chase:-2,wake:-2,fish:-2,squatter:-1},MEMORY={...Object.fromEntries(["campfire","lullaby","bath","sit","y\
 awn","morning","story","housecall","photo","nap"].map(id=>[id,"cosy"])),...Object.fromEntries(["band","listen","carol"].map(id=>[id,"music"])),...Object.fromEntries(["ride","founta\
-in","setfree","spell"].map(id=>[id,"help"])),share:"share",...Object.fromEntries(["sauna","siesta","cycle"].map(id=>[id,"cosy"])),repairs:"help",hotel:"cosy",staff:"cosy",bed:"cosy",
-fish:"rob",tongue:"rob"},TEMPER=.1,TEMPER_SORRY=.35,LONGEST=75e3,NEAR=380,TRY2=.4,pickBy=(l,weight)=>{let n=Math.random()*l.reduce((sum2,x)=>sum2+weight(x),0);return l.find(x=>(n-=
-weight(x))<0)??l[0]},Together=class{book=new Map;kept=new Map;constructor(world){this.world=world,newDay(world.save,this.today),this.dangers=new Set,this.ice=new Ice(world),this.brought=
-brought(world.packs),this.score=new Map,this.spots=new WeakMap}know(){this.brought=brought(this.world.packs)}scene(id){return SCENES[id]||this.brought.get(id)}nameOf(id){return this.
-brought.get(id)?.name}others(lead,asked=!1){let w=this.world,x=this.sharing(lead);return(x?x.cast.map(id=>w.pets.find(p=>p.id===id)).filter(Boolean):w.pets).filter(p=>p!==lead&&this.
-inRoom(p)===this.inRoom(lead)&&!this.resting(p)&&!p.held&&!p.air&&!p.silent&&p.status==="idle"&&w.standing(p).some(s=>s.key===lead.key)&&(asked?!["held","drop","thrown"].includes(p.
-busy):!BUSY2.includes(p.busy)&&!p.asleep&&p.key===lead.key))}inRoom(p){return!!this.room?.ids.includes(p.id)}resting(p){return this.inRoom(p)&&!!this.room.rests?.includes(p.id)}sharing(p){
-let x=p.shared;return x&&(p.scene?.shared===x||now()<x.until)?x:null}async perform(id,cast2,luck){let mine=this.next={};for(let i=0;i<50&&this.next===mine;i++){let l=cast2.map(id2=>this.
-world.pets.find(p=>p.id===id2)),[lead]=l;if(l.includes(void 0)||this.world.still||!(GROUP[id]||this.scene(id)))return!1;if(!lead.held&&!lead.air&&!lead.silent){if(lead.shared={cast:cast2,
-luck,until:now()+15e3},this.others(lead,!0).length===l.length-1&&this.ready(id,lead,!0))return this.play(id,lead,!0),!0;lead.shared=null}await new Promise(ok2=>setTimeout(ok2,200))}
-return!1}get choices(){let s=this.world.settings;return Object.keys(GROUP).filter(k=>k!=="snow"||s.season&&isWinter(new Date))}scenes(ids=this.world.pets.map(p=>p.id)){return ids.length<
-2?[]:[...this.choices,...Object.keys(SCENES),...this.brought.keys(),"steal"].filter(id=>GROUP[id]||this.possible(id,ids))}tie(a,b){let n=bondOf(this.world.save,pair2(a,b));return n>=
+in","setfree","spell"].map(id=>[id,"help"])),share:"share",...Object.fromEntries(["sauna","siesta","cycle","contest"].map(id=>[id,"cosy"])),repairs:"help",hotel:"cosy",staff:"cosy",
+bed:"cosy",fish:"rob",tongue:"rob"},TEMPER=.1,TEMPER_SORRY=.35,LONGEST=75e3,NEAR=380,TRY2=.4,pickBy=(l,weight)=>{let n=Math.random()*l.reduce((sum2,x)=>sum2+weight(x),0);return l.find(
+x=>(n-=weight(x))<0)??l[0]},Together=class{book=new Map;kept=new Map;constructor(world){this.world=world,newDay(world.save,this.today),this.dangers=new Set,this.ice=new Ice(world),
+this.brought=brought(world.packs),this.score=new Map,this.spots=new WeakMap}know(){this.brought=brought(this.world.packs)}scene(id){return SCENES[id]||this.brought.get(id)}nameOf(id){
+return this.brought.get(id)?.name}others(lead,asked=!1){let w=this.world,x=this.sharing(lead);return(x?x.cast.map(id=>w.pets.find(p=>p.id===id)).filter(Boolean):w.pets).filter(p=>p!==
+lead&&this.inRoom(p)===this.inRoom(lead)&&!this.resting(p)&&!p.held&&!p.air&&!p.silent&&p.status==="idle"&&w.standing(p).some(s=>s.key===lead.key)&&(asked?!["held","drop","thrown"].
+includes(p.busy):!BUSY2.includes(p.busy)&&!p.asleep&&p.key===lead.key))}inRoom(p){return!!this.room?.ids.includes(p.id)}resting(p){return this.inRoom(p)&&!!this.room.rests?.includes(
+p.id)}sharing(p){let x=p.shared;return x&&(p.scene?.shared===x||now()<x.until)?x:null}async perform(id,cast2,luck){let mine=this.next={};for(let i=0;i<50&&this.next===mine;i++){let l=cast2.
+map(id2=>this.world.pets.find(p=>p.id===id2)),[lead]=l;if(l.includes(void 0)||this.world.still||!(GROUP[id]||this.scene(id)))return!1;if(!lead.held&&!lead.air&&!lead.silent){if(lead.
+shared={cast:cast2,luck,until:now()+15e3},this.others(lead,!0).length===l.length-1&&this.ready(id,lead,!0))return this.play(id,lead,!0),!0;lead.shared=null}await new Promise(ok2=>setTimeout(
+ok2,200))}return!1}get choices(){let s=this.world.settings;return Object.keys(GROUP).filter(k=>k!=="snow"||s.season&&isWinter(new Date))}scenes(ids=this.world.pets.map(p=>p.id)){return ids.
+length<2?[]:[...this.choices,...Object.keys(SCENES),...this.brought.keys(),"steal"].filter(id=>GROUP[id]||this.possible(id,ids))}tie(a,b){let n=bondOf(this.world.save,pair2(a,b));return n>=
 5?"friends":n<=-5?"rivals":""}mood(p,q){return this.inRoom(p)&&this.inRoom(q)?BORN[pair2(p.pack.id,q.pack.id)]??0:bondOf(this.world.save,pair2(p.id,q.id))}bond(p,q,n,{kind:kind2=n>
 0?"help":"trick",temper=!1,small=!1}={}){if(!n||p===q||p.friend||q.friend)return;let w=this.world;if(happen(w.save,pair2(p.id,q.id),n,{kind:small?"":kind2,who:p.id,today:this.today,
 here:w.pets.map(x=>x.id),temper:temper&&Math.random()<(p.pack.sorry?TEMPER_SORRY:TEMPER),small,sorry:!!p.pack.sorry})==="friends")for(let x of[p,q])w.count(x,"friend");w.store()}get today(){
@@ -4777,85 +4792,85 @@ Tap and hide",all_shove:"Shove somebody along",all_steal:"Steal the show",all_co
 Have a slow duel",all_bathhouse:"Open the bath",all_pile:"Climb on each other",all_tilt:"Hold a joust",all_vee:"Fly in formation",all_heist:"Pull off a heist",all_wall:"Build a wal\
 l",all_shimmer:"Pass a colour on",all_street:"Light up the street",all_tempest:"Make a real storm",all_fountains:"Put on a fountain show",all_taller:"Tell tall tales",all_sorry:"Sa\
 y sorry",all_line:"Draw a line",all_tellhim:"Pass a message on",all_rub:"Rub out the line",all_shake:"Secret handshake",all_finish:"Finish each other's sentences",all_keep:"Keep ha\
-lf for a friend",all_door:"Welcome a friend back",all_standup:"Stand up for a friend",all_sauna:"Heat up the sauna",all_siesta:"Have a quiet hour",all_cycle:"Send the water round",
-all_repairs:"Fix the house",all_hotel:"Stay at the hotel",all_weathercock:"Turn with the wind",all_staff:"Thank the staff",all_bed:"Try out the best bed",all_fence:"Wall somebody o\
-ff",friendsWith:"Friends with {names}.",rivalsWith:"Not on speaking terms with {names}.",noTies:"Nobody is a friend or a rival yet. That comes with what they do together.",board:"F\
-riends",boardHelp:"Who likes whom comes from what they do together. Tap somebody, and the board says why.",boardAlone:"Nobody special for {name} yet. That comes with what they do t\
-ogether.",tie_best:"Best friends",tie_friends:"Friends",tie_rivals:"Not talking to each other",did_play:"Played together.",did_cosy:"Had a cosy time together.",did_share:"{who} sha\
-red something with {other}.",did_music:"Made music together.",did_help:"{who} helped {other}.",did_trick:"{who} played a trick on {other}.",did_rob:"{who} took something from {othe\
-r}.",did_stage:"{who} stole the show from {other}.",did_sorry:"{who} said sorry three times, and it was enough.",did_over:"Made up. Nobody remembers why.",did_born:"They were like \
-that when they came.",sorryOf:"{name} has said sorry {n} of {all} times.",sorryNone:"{name} has not said sorry yet.",hush:"Quiet for now, they only peek over the edge",unhush:"End \
-quiet",stats:"Fed {fed} times, played {played} times, days in a row: {days}.",since:"Moved in on {day}.",peckish:"Could eat something.",content:"Well fed.",secrets:"Secrets",secretsHelp:"\
-They happen by themselves, or when you do something clever. The switch says whether one may play by itself.",secretsNone:"They happen by themselves, or when you do something clever\
-. Here is a hint for each.",toGo:"{n} to go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"Show {name} again",achievements:"Achi\
-evements",achievementsHelp:"Every one is a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"Bronze",medal_silver:"Silver",medal_gold:"\
-Gold",reached:"Reached",progressOf:"{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a tip",sealedTip:"Tip",sealedGo:"Read their le\
-tter",wearsNow:"Wears: {what}",tryHelp:"Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go together.",rarity_common:"Common",rarity_uncommon:"\
-Uncommon",rarity_rare:"Rare",rarity_epic:"Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"Costumes",colours:"Colours",backs:"Backgr\
-ounds",backLook:"Look at {name}",backNow:"Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip is paid for once, and then all of them ca\
-n go.",backStop:"Go back",back_cave:NAMES.cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.harbour,back_site:NAMES.site,back_sill:NAMES.
-sill,back_river:NAMES.river,back_clouds:NAMES.clouds,back_street:NAMES.street,back_pasture:NAMES.pasture,back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.
-city,back_dunes:NAMES.dunes,back_desert:NAMES.desert,back_woods:NAMES.woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"\
-Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"Places",group_does:"Behaviour",group_sound:"Sound",group_progress:"Progress",group_app:"App",sWho:"Who is her\
-e",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"we live here for free, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you \
-like having us around, a tip makes all of us very proud.",letterFrom:"From all of us",tipAsk:"Did you leave one? Then we dress up for you.",tipped:"I left a tip",tipThanks:"Thank y\
-ou! We put on our finest: a royal costume for each of us, under Outfits.",website:"Website",gallery:"Who left a tip",problem:"Report a problem",impressum:"Impressum",sOwn:"Your own\
- mascots and clothes",ownHelp:"Add a mascot or clothes that somebody made, or make them yourself. No programming.",ownAdd:"Add a mascot or clothes",ownDrop:"or drop the file here: \
-a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"Make a mascot",ownLooking:"Looking at it...",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"\
-From Aseprite",ownHas:"Drawn: {n} animations. The rest is played with those.",ownHasOne:"Drawn: 1 animation. The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outf\
-its",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secrets",ownN_scenes:"scenes with the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"\
-Walking",ownShow_writing:"Working",ownShow_waiting:"Needs you",ownShow_done:"Finished",ownShow_failed:"Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {nam\
-e} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{name} is here already. The new one keeps its level, snacks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",
-ownBadHelp:"Fix this in the file, then drop it here again:",ownTips:"It works. Something could be better:",ownMore:"And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"K\
-ept in this browser only. Save it as a file to use it somewhere else.",ownSave:"Save as file",ownSaveOf:"Save {name} as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Re\
-move {name}? Its level and secrets are kept in case it comes back, the file is not.",ownYes:"Yes, remove",ownKeep:"Keep it",clothesGuide:"Make clothes",clothesIn:"Hang {name} in th\
-e wardrobe",clothesSwap:"{name} hangs here already. The new one takes its place.",clothesNobody:"It fits nobody who is here.",clothesBad:"These clothes can’t be worn yet",clothesSure:"\
-Remove {name}? Whoever wears it takes it off. The file is not kept.",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound of\
-f",sound:"Volume",soundHelp:"How loud all of them are. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo co\
-mes from the side they are on. Single sounds the same in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",size_medium:"\
-Medium",size_large:"Large",size_huge:"Huge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Your messages \
-in the chat",place_cards:"Cards on the start page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the chat (only tho\
-se who can hang)",placesHelp:"Click where they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least one place",map_box:"\
-Message box",map_floor:"Bottom of the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title bar",wander:"How much \
-they wander",wander_none:"Stay put",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",side_middle:"Middle",
-side_right:"Right",sideHelp:"Drag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window too when something heav\
-y lands",shakeHelp:"The mascots are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"Without an open chat\
- there is no sidebar, so it opens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers for subagents",min:"{n\
-} min",never:"Never",surprisesOften:"Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"Quiet mode",quiet_off:"\
-Off",quiet_calm:"Sit still",quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They peek over the edge betwee\
-n these times.",from:"From",to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through them",throughHelp:"You can\
- still open this from Plugins.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Snail post",snailHelp:"Whi\
-le you work, a snail brings a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active minutes away.",snailReady:"\
-A bundle is waiting to be opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it that can’t be bought. You hav\
-e had {had}.",snailOdds:"Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing\
- comes twice, and at least one bundle in {sure} has something to keep.",stories:"Stories",storiesHelp:"Now and then an easter egg goes on: a story in small parts, one a day at most\
-. What has happened so far is in the book.",hunger:"Get peckish now and then",wishes:"Wish for something now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"Reset set\
-tings",resetHelp:"Back to how they came. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements. Names an\
-d settings stay. Starting over with all of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}? This can\
-not be undone.",againSureAll:"Start over with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made mascot based \
-on {what}. Not affiliated with {owner}.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are a nod to \
-films, games and memes.",creditsAll:"All credits",fromPlugin:"From the plugin {name}",madeBy:"Made by {name}",handmade:"Handmade",addons:"From other plugins",addonsHelp:"Switch one\
- off and nothing of it is here. What you bought is kept.",addonTells:"Tells them what is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"colours",brings_snacks:"\
-snacks",brings_tricks:"tricks",brings_mascots:"mascots",forget:"Everybody back home",forgetHelp:"After you dragged them around",forgetDo:"Send",minutes:"{n} min",nothing:"nothing s\
-pecial",nrOf:"{n} of {all}",justOne:"Just {name}",friendsN:"{n} friends",card_when:"When",card_wears:"Wears",card_where:"Where",card_everyday:"Everyday",card_season:"Dressed up",card_together:"\
-Together",card_egg:"Easter egg",stage_any:"Somewhere special",in_winter:"winter",in_spring:"spring",in_summer:"summer",in_autumn:"autumn",book:"The book of moments",book_open:"Open\
- the book",book_days:"Days",book_cards:"Cards",book_name:"Our moments",book_close:"Close",book_new:"new",book_rest:"Everyday and together",book_since:"since {day}",book_count:"{n} \
-moments, {eggs} easter eggs",book_count_1:"1 moment",book_empty:"Nothing in it yet",book_none:"No picture on this day.",book_hint:"Say yes when one of them has taken a picture.",book_found:"\
-{name} found {egg}. First time!",book_level:"{name} is level {n} now.",book_tried:"{name} tried {food}.",book_hours:"{h} h {m}",book_worked:"You worked side by side for {time}.",book_note:"\
-Write something about this day",book_eggs:"{n} of {all} easter eggs",book_more:"{n} more cards of {name}",book_more_1:"1 more card of {name}",book_more_0:"The other cards of {name}\
- go here",book_back:"Back",book_on:"Turn the page",book_sure:"Really? Press once more",book_as:"Save it as",book_where:"Background",book_room:"{name}’s room",book_picture:"Pictur\
-e",book_waits:"Keep it?",book_name_edit:"The name of this moment",book_new_n:"{n} new pictures in it",book_new_1:"A new picture in it",book_toss:"Discard this picture",dress_them:"\
-What they wear",dress_who:"What does {name} wear?",dress_now:"Now: {what}",dress_other:"Click somebody else to dress them",dress_done:"Done",dress_was:"As it was",as_postcard:"Post\
-card",as_photo:"Photo",as_card:"Card",still:"Still",moving:"Moving",save:"Save",copy:"Copy",before:"a moment before",after:"a moment after",pressed:"when you pressed",makes:"One mo\
-ment …",ago:"{n} seconds ago",ago_1:"A second ago",dragIt:"Drag to choose the moment",shot_took:"{name} took a picture!",shot_self:"We took a selfie!",shot_us:"We took a picture!",
-shot_by:"Taken by {name}.",shot_bird:"a little bird",shot_Bird:"A bird",shot_waits:"It stays here for a week, unless you keep it.",shot_first:"The first time! It stays here until y\
-ou decide.",shot_share:"Share …",shot_keep:"Keep",shot_no:"Discard",shot_now:"{name}, just now",shot_copied:"Copied! Paste me into a chat.",photos:"They take pictures",photosHelp:"\
-Now and then one of them takes a picture of something special. It waits in the book for a week, unless you keep it. Only the mascots are in it.",askMe:"Ask me about each picture",askMeHelp:"\
-A small window shows it right away. Without it, a number on the book says how many are waiting for you.",keepNow:"Keep this moment",keepNowHelp:"The last ten seconds are still ther\
-e. Only the mascots get into the picture, never your screen.",keepNobody:"There is nobody to see right now.",keepIn:"Keep in the book",keep_egg:"An easter egg, so the card shines.",
-keep_together:"They are together, so the card is gold.",keep_season:"Dressed up, so the card is silver.",keep_everyday:"Only the mascots are in it, never your screen.",keptIn:"It i\
-s in the book now.",keptNot:"The book is full. Take something out first.",savedAs:"Saved as {file}",savedNot:"That didn’t work. Try another folder.",copied:"Copied. Paste it into\
- a chat or a picture.",copiedNot:"That didn’t work. Try Save.",share:"Share"},other={},tongue2="en";var language=()=>tongue2,say=(k,v={})=>(other[k]??WORDS2[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");function snailLine(way,{odds,snacks:[a,b],sure}){let minutes2=way&&Math.max(1,
+lf for a friend",all_door:"Welcome a friend back",all_standup:"Stand up for a friend",all_sauna:"Heat up the sauna",all_siesta:"Have a quiet hour",all_contest:"See who sleeps longe\
+r",all_cycle:"Send the water round",all_repairs:"Fix the house",all_hotel:"Stay at the hotel",all_weathercock:"Turn with the wind",all_staff:"Thank the staff",all_bed:"Try out the \
+best bed",all_fence:"Wall somebody off",friendsWith:"Friends with {names}.",rivalsWith:"Not on speaking terms with {names}.",noTies:"Nobody is a friend or a rival yet. That comes w\
+ith what they do together.",board:"Friends",boardHelp:"Who likes whom comes from what they do together. Tap somebody, and the board says why.",boardAlone:"Nobody special for {name}\
+ yet. That comes with what they do together.",tie_best:"Best friends",tie_friends:"Friends",tie_rivals:"Not talking to each other",did_play:"Played together.",did_cosy:"Had a cosy \
+time together.",did_share:"{who} shared something with {other}.",did_music:"Made music together.",did_help:"{who} helped {other}.",did_trick:"{who} played a trick on {other}.",did_rob:"\
+{who} took something from {other}.",did_stage:"{who} stole the show from {other}.",did_sorry:"{who} said sorry three times, and it was enough.",did_over:"Made up. Nobody remembers \
+why.",did_born:"They were like that when they came.",sorryOf:"{name} has said sorry {n} of {all} times.",sorryNone:"{name} has not said sorry yet.",hush:"Quiet for now, they only p\
+eek over the edge",unhush:"End quiet",stats:"Fed {fed} times, played {played} times, days in a row: {days}.",since:"Moved in on {day}.",peckish:"Could eat something.",content:"Well\
+ fed.",secrets:"Secrets",secretsHelp:"They happen by themselves, or when you do something clever. The switch says whether one may play by itself.",secretsNone:"They happen by thems\
+elves, or when you do something clever. Here is a hint for each.",toGo:"{n} to go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"\
+Show {name} again",achievements:"Achievements",achievementsHelp:"Every one is a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"\
+Bronze",medal_silver:"Silver",medal_gold:"Gold",reached:"Reached",progressOf:"{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a ti\
+p",sealedTip:"Tip",sealedGo:"Read their letter",wearsNow:"Wears: {what}",tryHelp:"Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go t\
+ogether.",rarity_common:"Common",rarity_uncommon:"Uncommon",rarity_rare:"Rare",rarity_epic:"Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"\
+Costumes",colours:"Colours",backs:"Backgrounds",backLook:"Look at {name}",backNow:"Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip \
+is paid for once, and then all of them can go.",backStop:"Go back",back_cave:NAMES.cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.
+harbour,back_site:NAMES.site,back_sill:NAMES.sill,back_river:NAMES.river,back_clouds:NAMES.clouds,back_street:NAMES.street,back_pasture:NAMES.pasture,back_room:NAMES.room,back_meadow:NAMES.
+meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_dunes:NAMES.dunes,back_desert:NAMES.desert,back_woods:NAMES.woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.seafloor,back_moon:NAMES.
+moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"Places",group_does:"Behaviour",group_sound:"Sound",group_progress:"P\
+rogress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"we live here for free, and that stays so. DumiFlex draws us, builds \
+our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.",letterFrom:"From all of us",tipAsk:"Did you leave one? Then we dress up for you.",
+tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each of us, under Outfits.",website:"Website",gallery:"Who left a tip",problem:"Report a probl\
+em",impressum:"Impressum",sOwn:"Your own mascots and clothes",ownHelp:"Add a mascot or clothes that somebody made, or make them yourself. No programming.",ownAdd:"Add a mascot or c\
+lothes",ownDrop:"or drop the file here: a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"Make a mascot",ownLooking:"Looking at it...",ownBy:"by {name}",ownFrom_codex:"\
+From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations. The rest is played with those.",ownHasOne:"Drawn: 1 animation. The rest is played with it.",ownExtras:"\
+Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secrets",ownN_scenes:"scenes with the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"\
+Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"Needs you",ownShow_done:"Finished",ownShow_failed:"Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"\
+Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{name} is here already. The new one keeps its level, snacks and secrets.",ownNo:"Not now",ownBad:"Th\
+is one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here again:",ownTips:"It works. Something could be better:",ownMore:"And {n} more.",ownFull:"It couldn’t \
+be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use it somewhere else.",ownSave:"Save as file",ownSaveOf:"Save {name} as a file",ownOut:"Remove",ownOutOf:"\
+Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case it comes back, the file is not.",ownYes:"Yes, remove",ownKeep:"Keep it",clothesGuide:"Make clothes",clothesIn:"\
+Hang {name} in the wardrobe",clothesSwap:"{name} hangs here already. The new one takes its place.",clothesNobody:"It fits nobody who is here.",clothesBad:"These clothes can’t be wo\
+rn yet",clothesSure:"Remove {name}? Whoever wears it takes it off. The file is not kept.",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"\
+Turn sound off",sound:"Volume",soundHelp:"How loud all of them are. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"\
+Stereo comes from the side they are on. Single sounds the same in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"\
+Small",size_medium:"Medium",size_large:"Large",size_huge:"Huge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"\
+Your messages in the chat",place_cards:"Cards on the start page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the \
+chat (only those who can hang)",placesHelp:"Click where they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at leas\
+t one place",map_box:"Message box",map_floor:"Bottom of the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title \
+bar",wander:"How much they wander",wander_none:"Stay put",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Lef\
+t",side_middle:"Middle",side_right:"Right",sideHelp:"Drag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window\
+ too when something heavy lands",shakeHelp:"The mascots are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"\
+Without an open chat there is no sidebar, so it opens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers fo\
+r subagents",min:"{n} min",never:"Never",surprisesOften:"Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"\
+Quiet mode",quiet_off:"Off",quiet_calm:"Sit still",quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They pe\
+ek over the edge between these times.",from:"From",to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through the\
+m",throughHelp:"You can still open this from Plugins.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Sna\
+il post",snailHelp:"While you work, a snail brings a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active m\
+inutes away.",snailReady:"A bundle is waiting to be opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it tha\
+t can’t be bought. You have had {had}.",snailOdds:"Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, lege\
+ndary {legendary} %. Nothing comes twice, and at least one bundle in {sure} has something to keep.",stories:"Stories",storiesHelp:"Now and then an easter egg goes on: a story in sm\
+all parts, one a day at most. What has happened so far is in the book.",hunger:"Get peckish now and then",wishes:"Wish for something now and then",earn:"Earn snacks",sleep:"Fall as\
+leep after",reset:"Reset settings",resetHelp:"Back to how they came. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secret\
+s and achievements. Names and settings stay. Starting over with all of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Star\
+t over with {name}? This cannot be undone.",againSureAll:"Start over with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name}\
+ is a fan-made mascot based on {what}. Not affiliated with {owner}.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter egg\
+s and costumes are a nod to films, games and memes.",creditsAll:"All credits",fromPlugin:"From the plugin {name}",madeBy:"Made by {name}",handmade:"Handmade",addons:"From other plu\
+gins",addonsHelp:"Switch one off and nothing of it is here. What you bought is kept.",addonTells:"Tells them what is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"\
+colours",brings_snacks:"snacks",brings_tricks:"tricks",brings_mascots:"mascots",forget:"Everybody back home",forgetHelp:"After you dragged them around",forgetDo:"Send",minutes:"{n}\
+ min",nothing:"nothing special",nrOf:"{n} of {all}",justOne:"Just {name}",friendsN:"{n} friends",card_when:"When",card_wears:"Wears",card_where:"Where",card_everyday:"Everyday",card_season:"\
+Dressed up",card_together:"Together",card_egg:"Easter egg",stage_any:"Somewhere special",in_winter:"winter",in_spring:"spring",in_summer:"summer",in_autumn:"autumn",book:"The book \
+of moments",book_open:"Open the book",book_days:"Days",book_cards:"Cards",book_name:"Our moments",book_close:"Close",book_new:"new",book_rest:"Everyday and together",book_since:"si\
+nce {day}",book_count:"{n} moments, {eggs} easter eggs",book_count_1:"1 moment",book_empty:"Nothing in it yet",book_none:"No picture on this day.",book_hint:"Say yes when one of th\
+em has taken a picture.",book_found:"{name} found {egg}. First time!",book_level:"{name} is level {n} now.",book_tried:"{name} tried {food}.",book_hours:"{h} h {m}",book_worked:"Yo\
+u worked side by side for {time}.",book_note:"Write something about this day",book_eggs:"{n} of {all} easter eggs",book_more:"{n} more cards of {name}",book_more_1:"1 more card of \
+{name}",book_more_0:"The other cards of {name} go here",book_back:"Back",book_on:"Turn the page",book_sure:"Really? Press once more",book_as:"Save it as",book_where:"Background",book_room:"\
+{name}’s room",book_picture:"Picture",book_waits:"Keep it?",book_name_edit:"The name of this moment",book_new_n:"{n} new pictures in it",book_new_1:"A new picture in it",book_toss:"\
+Discard this picture",dress_them:"What they wear",dress_who:"What does {name} wear?",dress_now:"Now: {what}",dress_other:"Click somebody else to dress them",dress_done:"Done",dress_was:"\
+As it was",as_postcard:"Postcard",as_photo:"Photo",as_card:"Card",still:"Still",moving:"Moving",save:"Save",copy:"Copy",before:"a moment before",after:"a moment after",pressed:"whe\
+n you pressed",makes:"One moment …",ago:"{n} seconds ago",ago_1:"A second ago",dragIt:"Drag to choose the moment",shot_took:"{name} took a picture!",shot_self:"We took a selfie!",
+shot_us:"We took a picture!",shot_by:"Taken by {name}.",shot_bird:"a little bird",shot_Bird:"A bird",shot_waits:"It stays here for a week, unless you keep it.",shot_first:"The firs\
+t time! It stays here until you decide.",shot_share:"Share …",shot_keep:"Keep",shot_no:"Discard",shot_now:"{name}, just now",shot_copied:"Copied! Paste me into a chat.",photos:"T\
+hey take pictures",photosHelp:"Now and then one of them takes a picture of something special. It waits in the book for a week, unless you keep it. Only the mascots are in it.",askMe:"\
+Ask me about each picture",askMeHelp:"A small window shows it right away. Without it, a number on the book says how many are waiting for you.",keepNow:"Keep this moment",keepNowHelp:"\
+The last ten seconds are still there. Only the mascots get into the picture, never your screen.",keepNobody:"There is nobody to see right now.",keepIn:"Keep in the book",keep_egg:"\
+An easter egg, so the card shines.",keep_together:"They are together, so the card is gold.",keep_season:"Dressed up, so the card is silver.",keep_everyday:"Only the mascots are in \
+it, never your screen.",keptIn:"It is in the book now.",keptNot:"The book is full. Take something out first.",savedAs:"Saved as {file}",savedNot:"That didn’t work. Try another fold\
+er.",copied:"Copied. Paste it into a chat or a picture.",copiedNot:"That didn’t work. Try Save.",share:"Share"},other={},tongue2="en";var language=()=>tongue2,say=(k,v={})=>(other[k]??WORDS2[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");function snailLine(way,{odds,snacks:[a,b],sure}){let minutes2=way&&Math.max(1,
 Math.ceil(way.left/60)),now4=way&&(way.ready?say("snailReady"):way.done?say("snailDone"):say("snailLeft",{n:minutes2}));return[say("snailHelp"),now4,way?.next&&say("snailNext",way),
 say("snailOdds",{a,b,sure,...odds,coins:odds.coin+odds.coins})].filter(Boolean).join(" ")}var VERSION=1,MOST3=36e5,bytesOf=text2=>Uint8Array.from(atob(text2),c=>c.charCodeAt(0)),textOf=bytes=>{let s="";for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(
 i,i+8192));return btoa(s)},Bytes=class{constructor(){this.a=new Uint8Array(65536),this.n=0}put(v){if(this.n+5>this.a.length){let a=new Uint8Array(this.a.length*2);a.set(this.a),this.

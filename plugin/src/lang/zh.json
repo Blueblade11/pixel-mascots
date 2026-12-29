@@ -614,7 +614,8 @@
     "savedNot": "没有成功。换个文件夹试试。",
     "copied": "已复制。粘贴到聊天或图片里吧。",
     "copiedNot": "没有成功。试试保存。",
-    "share": "分享"
+    "share": "分享",
+    "all_contest": "看谁睡得更久"
   },
   "texts": {
     "A small boulder with a big hat": "戴着大帽子的小石头",
@@ -2801,6 +2802,11 @@
     "One of us is missing!": "我们少了一个！",
     "Hello?": "有人吗？",
     "Found one!": "找到一个！",
-    "There you are. Now we are all here!": "你在这儿啊。现在人齐了！"
+    "There you are. Now we are all here!": "你在这儿啊。现在人齐了！",
+    "Who sleeps longer": "谁睡得更久",
+    "Goodnight.": "晚安。",
+    "Ready?": "准备好了吗？",
+    "Who won?": "谁赢了？",
+    "The clock.": "闹钟。"
   }
 }

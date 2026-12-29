@@ -36,6 +36,7 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'standup',
     'sauna',
     'siesta',
+    'contest',
     'cycle',
     'repairs',
     'hotel',

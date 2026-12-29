@@ -614,7 +614,8 @@
     "savedNot": "うまくいきませんでした。別のフォルダーで試してください。",
     "copied": "コピーしました。チャットや画像に貼り付けられます。",
     "copiedNot": "うまくいきませんでした。保存を試してください。",
-    "share": "共有"
+    "share": "共有",
+    "all_contest": "どちらが長く眠れるか"
   },
   "texts": {
     "A small boulder with a big hat": "大きな帽子をかぶった小さな岩",
@@ -2801,6 +2802,11 @@
     "One of us is missing!": "ひとり足りない！",
     "Hello?": "おーい？",
     "Found one!": "ひとり見つけた！",
-    "There you are. Now we are all here!": "そこにいたんだ。これで全員そろった！"
+    "There you are. Now we are all here!": "そこにいたんだ。これで全員そろった！",
+    "Who sleeps longer": "寝くらべ",
+    "Goodnight.": "おやすみ。",
+    "Ready?": "いい？",
+    "Who won?": "どっちが勝った？",
+    "The clock.": "目覚まし時計。"
   }
 }
