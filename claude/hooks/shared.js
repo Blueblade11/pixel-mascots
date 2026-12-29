@@ -4473,12 +4473,12 @@ out2.put(c)}}}async function pack2({cuts,poses,...plain2},rest=async()=>{}){let 
 put2(out2,px,was,colours),was=px,await rest()}let things2=(poses?.things||[]).map(c=>(put2(out2,c.px,null,colours),[c.width,c.height])),head2=new TextEncoder().encode(JSON.stringify(
 {...plain2,v:VERSION,n:cuts.length,w,h,things:things2,frames:poses?.frames,colours:[...colours.keys()]})),all2=new Uint8Array(4+head2.length+out2.n);return new DataView(all2.buffer).
 setUint32(0,head2.length),all2.set(head2,4),all2.set(out2.a.subarray(0,out2.n),4+head2.length),textOf(await deflate(all2,rest))}async function unpack2(text2){let all2=await inflate(
-bytesOf(text2)),size2=new DataView(all2.buffer).getUint32(0),{v,n,w,h,things:things2,frames,colours,...plain2}=JSON.parse(new TextDecoder().decode(all2.subarray(4,4+size2)));if(v!==
-VERSION||!(n>0)||!(w*h>0)||w*h>1e6)throw new Error("not one of our pictures");let starts=[4+size2],i=0,get=()=>{let x=0,by=0,b;do b=all2[i++],x|=(b&127)<<by,by+=7;while(b>127);return x},
-read3=(from2,long,px2)=>{i=from2;for(let k=0;k<long;){k+=get();for(let q=get();q>0;q--,k++){let c=get();px2&&(px2[k]=colours[c])}if(i>all2.length)throw new Error("not all of it is \
-here")}return i};for(let k=0;k<n;k++)starts.push(read3(starts[k],w*h));let at4=-1,px=null,sheet2=k=>{if(k===at4)return px;px=k>at4&&px?px.slice():new Uint32Array(w*h);for(let q=k>at4?
-at4+1:0;q<=k;q++)read3(starts[q],w*h,px);return at4=k,px},made4=[],from=starts[n];for(let[a,b]of things2||[]){let p=new Uint32Array(a*b);from=read3(from,a*b,p),made4.push({width:a,
-height:b,px:p})}return{...plain2,cuts:Array.from({length:n},(_,k)=>({width:w,height:h,get px(){return sheet2(k)}})),...frames&&{poses:{things:made4,frames}}}}var cleanFlat=raw=>typeof raw?.
+bytesOf(text2)),size2=new DataView(all2.buffer,all2.byteOffset).getUint32(0),{v,n,w,h,things:things2,frames,colours,...plain2}=JSON.parse(new TextDecoder().decode(all2.subarray(4,4+
+size2)));if(v!==VERSION||!(n>0)||!(w*h>0)||w*h>1e6)throw new Error("not one of our pictures");let starts=[4+size2],i=0,get=()=>{let x=0,by=0,b;do b=all2[i++],x|=(b&127)<<by,by+=7;while(b>
+127);return x},read3=(from2,long,px2)=>{i=from2;for(let k=0;k<long;){k+=get();for(let q=get();q>0;q--,k++){let c=get();px2&&(px2[k]=colours[c])}if(i>all2.length)throw new Error("no\
+t all of it is here")}return i};for(let k=0;k<n;k++)starts.push(read3(starts[k],w*h));let at4=-1,px=null,sheet2=k=>{if(k===at4)return px;px=k>at4&&px?px.slice():new Uint32Array(w*h);
+for(let q=k>at4?at4+1:0;q<=k;q++)read3(starts[q],w*h,px);return at4=k,px},made4=[],from=starts[n];for(let[a,b]of things2||[]){let p=new Uint32Array(a*b);from=read3(from,a*b,p),made4.
+push({width:a,height:b,px:p})}return{...plain2,cuts:Array.from({length:n},(_,k)=>({width:w,height:h,get px(){return sheet2(k)}})),...frames&&{poses:{things:made4,frames}}}}var cleanFlat=raw=>typeof raw?.
 film=="string"&&raw.film.length<MOST3&&/^[A-Za-z0-9+/]+=*$/.test(raw.film)?{film:raw.film}:null;var TIPS=[{id:"github",name:"GitHub Sponsors",short:"Sponsors",url:"https://github.com/sponsors/DumiFlex"},{id:"kofi",name:"Ko-fi",short:"Ko-fi",url:"https://ko-fi.com/dumiflex"},{
 id:"paypal",name:"PayPal",short:"PayPal",url:"https://paypal.me/DumiFlex"}],LINKS=[["website","https://mascots.dumiflex.dev/"],["gallery","https://mascots.dumiflex.dev/gallery.html"],
 ["problem","https://github.com/DumiFlex/pixel-mascots/issues"],["creditsAll","https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md"],["impressum","https://wp.dumiflex.dev\
