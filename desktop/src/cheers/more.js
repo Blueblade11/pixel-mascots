@@ -372,7 +372,7 @@ const disco = (s, t, a) => {
     r = clamp(Math.round(s.h * 0.075), 9, 17),
     down = out(upTo(0, 0.8, t)) * (1 - ease(upTo(DISCO.long - 0.6, DISCO.long, t))),
     wide = s.wide(a.name, k),
-    x = about(s, a.x, wide),
+    x = Math.round(about(s, a.x, wide)),
     name = Math.max(2 * r + 16, Math.min(a.y - a.high - 12 - k * 10, s.h * 0.5)),
     y = Math.round(lerp(-r - 4, Math.max(r + 5, name - r - 9), down));
   /* light that goes round slowly, on the floor and in the air */

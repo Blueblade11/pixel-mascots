@@ -89,6 +89,22 @@ test('of the chat only the three words come through', () => {
   assert.equal(fromStreamerBot('Twitch', 'Sub', { user: { name: 'M' }, sub_tier: 'prime' }).tier, 1);
 });
 
+test('a small one is all there, wherever somebody stands', () => {
+  const s = new Stage(240, 136, letter),
+    p = packs[0],
+    treat = p.thing(p.foods[0].id, p.dress('', '')),
+    count = (k, x) => {
+      let n = 0;
+      for (const q of [0.3, 0.5, 0.7]) {
+        s.clear();
+        SMALL[k].draw(s, SMALL[k].long * q, { name: 'Mira', line: 'x', x, y: 128 + (x % 1), high: 30, treat });
+        n += s.px.filter(Boolean).length;
+      }
+      return n;
+    };
+  for (const k in SMALL) assert.ok(Math.abs(count(k, 120.4) / count(k, 120) - 1) < 0.05, k);
+});
+
 test('a surprise is another one each time, and it can be tried', () => {
   const lately = [],
     l = Array.from({ length: 60 }, (_, i) => another(lately, () => (i * 0.37) % 1));
