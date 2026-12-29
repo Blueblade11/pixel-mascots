@@ -2,3 +2,4 @@ node_modules/
 __pycache__/
 pi/packs/
 desktop/try/.video/
+comfyui/web/

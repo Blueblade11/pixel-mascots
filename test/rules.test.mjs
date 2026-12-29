@@ -59,6 +59,8 @@ test('a place that came later starts as the host has it, one switched off stays 
   assert.deepEqual(places({ places: ['box'], knows: ['box'] }, { defaults: { places: ['box'] } }), ['box']);
 });
 test('no mascot at all is a valid choice', () => assert.deepEqual(cleanSettings({ pets: [] }, here).pets, []));
+test('who moved in first is still the first after a reload', () =>
+  assert.deepEqual(cleanSettings({ pets: ['rollo', 'my-own', 'cobble', 'rollo'] }, here).pets, ['rollo', 'cobble', 'my-own']));
 test('quiet hours can run past midnight', () => {
   const at = h => new Date(2026, 0, 5, h),
     s = { quietFrom: '22:00', quietTo: '07:00' };
@@ -359,10 +361,7 @@ test('you start with the one you choose, and the others wait for levels', () => 
   s.save.pets.gus.xp = levelXp(3);
   assert.equal(s.room, true);
   s.choose('rollo');
-  assert.deepEqual(
-    [s.settings.pets, s.room, s.next],
-    [['rollo', 'gus'].sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), false, { n: 4, of: 7 }],
-  );
+  assert.deepEqual([s.settings.pets, s.room, s.next], [['gus', 'rollo'], false, { n: 4, of: 7 }]);
 });
 test('the panel stays when the last one goes out, and moves on to another one before that', () => {
   const s = store();

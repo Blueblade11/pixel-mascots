@@ -5,6 +5,7 @@
 - **The website has moved** to [mascots.dumiflex.dev](https://mascots.dumiflex.dev/). Old links bring you there, and what your mascots learnt there and what you made in the workshop can come along with one click.
 - **A gallery for everybody who left a tip.** On the website hangs a picture for each of them, in the order they came, and the very first has a large one with the whole royal court. You choose the mascot, its colour, what it wears and where it is. The mascots from the pictures walk about in every room, look at them and take photos of each other. Only who wants to be seen is in it. **Who left a tip** under About takes you there.
 - **Small games with you.** There are three under **Care** in the panel. Rock, paper, scissors: best of three, and everybody has a habit you can find out. Gus cheats. Catch the snack: it runs to your pointer and eats what it catches, only not the chilli. Get it back: it has your key, so sneak up while it looks away and hold still while it looks. Each takes less than a minute and only the mouse. A win brings experience, the first one of the day a snack. A click anywhere else ends it.
+- **New: the mascots live in ComfyUI too.** They stand on your nodes and round the edges of the canvas, walk to the node that is at work and celebrate finished runs. It is an extension of its own, in ComfyUI's Manager: [how to get it](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/guides/comfyui.md).
 - **The settings page uses the whole width.** On the page of the plugin in DeepSeek Harness the settings stand in two columns now, with up to twelve mascots in one row. In a narrow window they are one column, as before.
 - **More to eat.** Every mascot has seven things on the menu now. New are a geode, coal and a block of salt for Salty, grapes, a banana and a lollipop for Rollo, a lettuce, a pumpkin and dango for Bruno, somebody's sandwich, a doughnut and chips for Gus, and bubble tea for Moby. Everything is eaten in its own way.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
@@ -29,6 +30,7 @@
 - **New easter eggs are rarer.** The mascots show you about one new one a day now, in eight hours on screen and all of them together. The first few come sooner. It used to be dozens on the first day. What you have found stays found and still plays now and then, and what you set off yourself, such as a throw at the wall, counts at any time. **Secrets happen** in the settings makes it more or fewer.
 - Fixed: Nook's smoke no longer shows in small pictures of him, also when it touches a hat.
 - Fixed: the green face in the sidebar has even pixels at every zoom. One eye used to be wider than the other.
+- Fixed: whoever you took first is still the first one after a reload. They used to be sorted anew every time.
 
 ## 1.5.0 — 2026-12-29
 

@@ -38,7 +38,9 @@ function drawn(pack, id, f, wear = pack.wear[0].id, colour = pack.colours[0]?.id
     c,
     pack.W,
     pack.H,
-    stands ? still(pack, wear, colour, { id, f, dir: -1, solo: 1 }) : pack.draw(id, f, { dir: -1, ...pack.dress?.(wear, colour), solo: 1 }),
+    stands
+      ? still(pack, wear, colour, { id, f, dir: -1, solo: 1 })
+      : pack.draw(id, f, { dir: -1, ...pack.dress?.(wear, colour), solo: 1 }),
   );
   const { data } = g.getImageData(0, 0, pack.W, pack.H);
   let [a, b, r, d] = [pack.W, pack.H, 0, 0];
