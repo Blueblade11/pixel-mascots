@@ -53,7 +53,17 @@ export const teller = (s, l) => {
 export const heights = l => Object.fromEntries(l.map(q => [q.pack.id, q.pack.sounds?.tone]));
 export const everyone = (s, l) => [s.pet, ...l.map(g => g.pet)];
 /* What their instruments need in front of them and behind them, in drawn pixels */
-const STAND = { gus: [16, 0], moby: [24, 0], rollo: [10, 0], cobble: [9, 0], brick: [6, 16], bruno: [2, 0] };
+const STAND = {
+  gus: [16, 0],
+  moby: [24, 0],
+  rollo: [10, 0],
+  cobble: [9, 0],
+  brick: [6, 16],
+  bruno: [2, 0],
+  dunk: [14, 0],
+  mop: [8, 0],
+  noodle: [12, 0],
+};
 /* Where the band stands: whoever sings in the middle, the others in the order they are in, everybody turned to the middle
    and with room for what they play. Closer together where there is little room */
 const lineUp = (all, singer, { x0, x1 }, u) => {
@@ -279,7 +289,7 @@ const vault = async (s, x, to, thing, under, high = thing.h + 6 * s.u) => {
   x.under = under;
 };
 /* nobody can break these in two */
-const WHOLE = ['water', 'mug', 'soup', 'noodles', 'jar', 'drop', 'battery', 'cable'];
+export const WHOLE = ['water', 'mug', 'soup', 'noodles', 'jar', 'drop', 'battery', 'cable'];
 /* something somebody carries in front of him for as long as `by` says who. It ends where the ground ends, like he does */
 export const held = (s, picture, first, lift = 0.38) => {
   const p = s.prop(picture, -999, -999),
@@ -299,6 +309,67 @@ export const held = (s, picture, first, lift = 0.38) => {
     return true;
   });
   return it;
+};
+/* some of it falls down while it is eaten */
+export const crumbs = (s, picture, x, y) => {
+  const u = s.u;
+  for (let i = 0; i < 6; i++)
+    s.bit(x, y, {
+      color: one(picture.px.filter(Boolean)),
+      size: 2 * u,
+      delay: i * 40,
+      ms: 420,
+      to: [[rnd(-6, 6) * u, 14 * u, 0]],
+    });
+};
+/* Picks up what lies in front of it and eats it. h: { picture, x, prop }, and prop is that picture on the ground at x */
+export const bite = async (s, x, h) => {
+  const u = s.u,
+    { w, h: high } = h.picture;
+  await x.wait(250);
+  if (x.pack.hands && x.pack.states.take) {
+    /* picks it up. One with arms throws it into its mouth, the others have it in their mouth and bite it smaller */
+    const { px } = h.picture,
+      some = n =>
+        pic(w, high, (i, j) => (j < (high * n) / 3 + (n && i % 4 < 2 ? 1 : 0) ? null : px[j * w + (x.mirrored ? w - 1 - i : i)])),
+      left = [0, 1, 2].map(n => lend(x.pack, `half ${n}`, some(n))),
+      none = lend(x.pack, 'nothing'),
+      hold = item => x.loop(x.pack.moves.carry.id, { item, rate: 0.01, had: true, steady: true }), // it has it: nothing grows in its hand
+      to = h.x - x.dir * x.apart('gift');
+    if (Math.abs(to - x.x) > 2) await x.stride(clamp(to, ...x.range()), x.pack.moves.walk);
+    const { el } = h.prop;
+    s.endShot();
+    x.wait(60).then(() => (el.style.visibility = 'hidden'));
+    await x.act('take', { item: left[0], rate: 1.2 });
+    hold(left[0]);
+    await x.wait(420);
+    if (x.pack.hands.up) {
+      const [ax, ay] = bottomOf(x, left[0]),
+        [bx, by] = mouth(x),
+        low = (high / 2) * u; // it is placed by its bottom
+      el.style.visibility = '';
+      hold(none);
+      await x.over(420, t => h.prop.at(lerp(ax, bx, t), lerp(ay, by + low, t) - 16 * u * hill(t), 0, 0, 1 - 0.5 * t * t));
+      h.prop.away(0);
+      s.sound('crack', { x: x.x, loud: 0.4 });
+      crumbs(s, h.picture, bx, by);
+      await x.wait(500);
+    } else
+      for (const item of [left[1], left[2], none]) {
+        s.sound('crack', { x: x.x, loud: 0.4 });
+        crumbs(s, h.picture, ...holds(x));
+        hold(item);
+        await x.wait(420);
+      }
+    await x.act('tap', { rate: 1.1 });
+    return;
+  }
+  /* up to the mouth with it, and in */
+  const [hx, hy] = [h.x, s.ground.y];
+  await x.over(200, t => h.prop.at(lerp(hx, x.x + x.dir * x.half * 0.8, ease(t)), lerp(hy, x.y - x.high * 0.35, ease(t))));
+  h.prop.away(0);
+  crumbs(s, h.picture, x.x + x.dir * x.half * 0.8, x.y - x.high * 0.4);
+  await x.act('tap', { rate: 1.1 });
 };
 /* thrown from one point to another */
 export const toss = (s, it, from, to, ms = 520, high = 60) => {
@@ -1690,7 +1761,7 @@ export const PLAYS = {
   },
   /* a story by the fire. There is something behind him */
   story: {
-    lead: p => !!p.pack.pranks?.story && !!p.pack.anims.campfire,
+    lead: p => !!p.pack.pranks?.story && !!p.pack.anims.campfire && !p.world?.spots?.of(p).on,
     several: true,
     mood: 2,
     play: async (s, l) => {
@@ -1916,6 +1987,7 @@ export const PLAYS = {
   /* half for you, half for me. Also the way to say sorry */
   share: {
     lead: anybody,
+    not: 'rivals', // not before that is settled
     mood: 4,
     play: async (s, q) => {
       const p = s.pet,
@@ -1976,65 +2048,7 @@ export const PLAYS = {
         [p, q],
         halves.map(h => h.prop),
       );
-      const crumbs = (x, y) => {
-        for (let i = 0; i < 6; i++)
-          s.bit(x, y, {
-            color: one(thing.px.filter(Boolean)),
-            size: 2 * u,
-            delay: i * 40,
-            ms: 420,
-            to: [[rnd(-6, 6) * u, 14 * u, 0]],
-          });
-      };
-      const bite = async (x, h) => {
-        await x.wait(250);
-        if (x.pack.hands && x.pack.states.take) {
-          /* picks it up. One with arms throws it into its mouth, the others have it in their mouth and bite it smaller */
-          const { px } = h.picture,
-            some = n =>
-              pic(w, thing.h, (i, j) =>
-                j < (thing.h * n) / 3 + (n && i % 4 < 2 ? 1 : 0) ? null : px[j * w + (x.mirrored ? w - 1 - i : i)],
-              ),
-            left = [0, 1, 2].map(n => lend(x.pack, `half ${n}`, some(n))),
-            none = lend(x.pack, 'nothing'),
-            hold = item => x.loop(x.pack.moves.carry.id, { item, rate: 0.01, had: true, steady: true }), // it has it: nothing grows in its hand
-            to = h.x - x.dir * x.apart('gift');
-          if (Math.abs(to - x.x) > 2) await x.stride(clamp(to, ...x.range()), x.pack.moves.walk);
-          const { el } = h.prop;
-          s.endShot();
-          x.wait(60).then(() => (el.style.visibility = 'hidden'));
-          await x.act('take', { item: left[0], rate: 1.2 });
-          hold(left[0]);
-          await x.wait(420);
-          if (x.pack.hands.up) {
-            const [ax, ay] = bottomOf(x, left[0]),
-              [bx, by] = mouth(x),
-              low = (thing.h / 2) * u; // it is placed by its bottom
-            el.style.visibility = '';
-            hold(none);
-            await x.over(420, t => h.prop.at(lerp(ax, bx, t), lerp(ay, by + low, t) - 16 * u * hill(t), 0, 0, 1 - 0.5 * t * t));
-            h.prop.away(0);
-            s.sound('crack', { x: x.x, loud: 0.4 });
-            crumbs(bx, by);
-            await x.wait(500);
-          } else
-            for (const item of [left[1], left[2], none]) {
-              s.sound('crack', { x: x.x, loud: 0.4 });
-              crumbs(...holds(x));
-              hold(item);
-              await x.wait(420);
-            }
-          await x.act('tap', { rate: 1.1 });
-          return;
-        }
-        /* up to the mouth with it, and in */
-        const [hx, hy] = [mid + (h.prop === halves[1].prop ? 1 : -1) * (w / 2 + 3) * u, s.ground.y];
-        await x.over(200, t => h.prop.at(lerp(hx, x.x + x.dir * x.half * 0.8, ease(t)), lerp(hy, x.y - x.high * 0.35, ease(t))));
-        h.prop.away(0);
-        crumbs(x.x + x.dir * x.half * 0.8, x.y - x.high * 0.4);
-        await x.act('tap', { rate: 1.1 });
-      };
-      await s.all(halves.map(h => (h.pet === p ? s._(bite(p, h)) : g.do(x => bite(x, h)))));
+      await s.all(halves.map(h => (h.pet === p ? s._(bite(s, p, h)) : g.do(x => bite(s, x, h)))));
       for (const x of [p, q]) s.world.count(x, 'shared');
     },
   },

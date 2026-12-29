@@ -1,8 +1,11 @@
 /* The rules that need no page: settings, levels, and what is saved. */
+import { firstDay, isDay, mergeDays, tidyHat } from './birthday.js';
 import { cleanMedals, mergeMedals } from './book.js';
 import { cleanPace, mergePace } from './odds.js';
 import { isEmojiKey } from './emojis.js';
 import { cleanSnail, mergeSnail } from './parcels.js';
+import { cleanBonds, cleanTies, sortOut } from './ties.js';
+import { cleanStory, mergeStory } from './story.js';
 import { SLOTS, fits, pieces } from './wear.js';
 
 export { SLOTS, fits, has, isOn, pieces, putOn } from './wear.js';
@@ -33,6 +36,7 @@ export const DEFAULTS = {
   photos: true, // one of them may take a picture, where the host has the book of moments
   askMe: false, // and ask about it at once; otherwise it waits in the book
   snail: true, // the snail post, where the host has it, see snailpost.js
+  stories: true, // a story in small parts, where the host has it, see story.js
   quietFrom: '',
   quietTo: '',
   bubbles: true,
@@ -73,6 +77,7 @@ const SWITCHES = [
   'snail',
   'photos',
   'askMe',
+  'stories',
   'company',
   'eyes',
   'through',
@@ -241,10 +246,13 @@ export const bought = (kind, thing, own, settings) =>
 export const onShow = (kind, thing, own) => !thing.reward || keyOf(kind, thing.id) in own.bought;
 /* but what thanks for a tip can be shown under a seal, by who has a mark for it: tried on, and never bought */
 export const sealed = (kind, thing, own) => thing.reward === 'tip' && !onShow(kind, thing, own);
-/* what the awards in a save are worth to a mascot: theirs from now on. Gives back what is new */
+/* What the awards in a save are worth to a mascot: theirs from now on. Gives back what is new. `gift`: something with a price
+   that comes free with that award */
 export function rewards(pack, own, awards) {
   const l = KINDS.flatMap(k =>
-    pack[k].filter(x => awards.includes(x.reward) && !(keyOf(k, x.id) in own.bought)).map(x => [k, x]),
+    pack[k]
+      .filter(x => (awards.includes(x.reward) || awards.includes(x.gift)) && !(keyOf(k, x.id) in own.bought))
+      .map(x => [k, x]),
   );
   for (const [k, x] of l) own.bought[keyOf(k, x.id)] = 0;
   return l.map(x => x[1]);
@@ -364,6 +372,15 @@ export function greet(own, now = new Date()) {
   return true;
 }
 
+/* The day somebody moved in, for good: as far back as its save remembers, or today. False when it was known */
+export function moveIn(own, now = new Date()) {
+  if (own.since) return false;
+  const today = dayOf(now),
+    first = firstDay(own, dayOf);
+  own.since = first && first < today ? first : today;
+  return true;
+}
+
 /* ---- peckish ----
    Counts the minutes it was awake in an open window since its last meal, so nobody comes back from a weekend to a hungry
    mascot. All it changes is which small moments it plays; nothing is ever lost. */
@@ -374,10 +391,13 @@ export const hungry = (own, settings) => settings.hunger && own.empty >= HUNGRY;
    { v, awards: [what was earned on the page they live on, for good], met: [ids of those who moved in], anew: how often everything was started over,
      pace: { t: seconds on screen, due, rare, past }, from odds.js, once something happened by itself,
      snail: how far the snail post is, from parcels.js, where there is one,
+     story: how far the story is, from story.js, once there is one,
      purse: { found: coins found, made: coins to make up for a mascot that started over, rooms: { <id>: paid }, trips: { <background>: paid }, day, lucky: found by luck that day, won: the last day a small game brought a snack },
      wish: { day, had: whether somebody has wished for something that day }, from wishes.js,
+     bonds, ties: how each pair gets along and what that comes from, from ties.js,
      away: the same as pets, for mascots that are not here right now,
-     pets: { <id>: { name, xp, bought: { 'wear:<id>': paid }, wear, colour, back: '' for its own place or another background, snacks: { <food>: n }, empty, place, at, secrets: [ids], badges: [ids], medals: { <achievement>: { step, at } }, n: { <counter>: n }, day, days } } } */
+     pets: { <id>: { name, xp, bought: { 'wear:<id>': paid }, wear, colour, back: '' for its own place or another background, snacks: { <food>: n }, empty, place, at, secrets: [ids], badges: [ids], medals: { <achievement>: { step, at } }, n: { <counter>: n }, day, days,
+       since: the day it moved in, feted: how many of its birthdays were held, see birthday.js } } } */
 const counters = raw =>
   Object.fromEntries(
     Object.entries(raw && typeof raw === 'object' ? raw : {})
@@ -385,11 +405,8 @@ const counters = raw =>
       .slice(0, 200)
       .map(([k, v]) => [k, count(v)]),
   );
-/* how two of them get along: 'a|b', in alphabetical order, from rivals to friends. Nothing there means they don't mind */
-export const BOND = 12,
-  FRIENDS = 5,
-  RIVALS = -5;
-export const pair = (a, b) => [a, b].sort().join('|');
+/* how two of them get along, and why: ties.js */
+export { BOND, BORN, FRIENDS, RIVALS, bondOf, pair } from './ties.js';
 /* The record of a mascot that is only visiting: like everybody else's, but never saved. What it wears was paid for at home */
 export function visiting(pack, { name, xp, wear, colour, place, at } = {}) {
   const own = cleanSave({ pets: { [pack.id]: { name, xp, wear, colour, place, at } } }, [pack]).pets[pack.id];
@@ -400,18 +417,6 @@ export function visiting(pack, { name, xp, wear, colour, place, at } = {}) {
     for (const id of l) if (pack[kind].some(x => x.id === id)) own.bought[keyOf(kind, id)] = 0;
   return own;
 }
-/* those who already had something to settle before they met you */
-export const BORN = { 'brick|nimbo': -6, 'brick|nook': 4, 'nimbo|nook': 2 };
-export const bondOf = (save, k) => save.bonds[k] ?? BORN[k] ?? 0;
-const bonds = raw => {
-  const out = {};
-  for (const [k, n] of Object.entries(raw && typeof raw === 'object' ? raw : {}).slice(0, 1000)) {
-    const [a, b] = k.split('|');
-    if (b && isId(a) && isId(b) && a !== b && pair(a, b) === k && Number.isFinite(n) && n)
-      out[k] = clamp(Math.round(n), -BOND, BOND);
-  }
-  return out;
-};
 /* a price for each of these; free ones count as 0 */
 const paid = (raw, ok) =>
   Object.fromEntries(
@@ -419,7 +424,6 @@ const paid = (raw, ok) =>
       .filter(([k]) => ok(k))
       .map(([k, v]) => [k, Math.min(DEAREST, count(v))]),
   );
-const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d);
 const cleanPurse = raw => {
   const p = raw && typeof raw === 'object' ? raw : {};
   return {
@@ -434,10 +438,21 @@ const cleanPurse = raw => {
 };
 export function cleanSave(raw, packs) {
   const s = raw && typeof raw === 'object' ? raw : {},
-    out = { v: 1, met: [], anew: count(s.anew), pets: {}, away: {}, purse: cleanPurse(s.purse), bonds: bonds(s.bonds) };
+    out = {
+      v: 1,
+      met: [],
+      anew: count(s.anew),
+      pets: {},
+      away: {},
+      purse: cleanPurse(s.purse),
+      bonds: cleanBonds(s.bonds),
+      ties: cleanTies(s.ties),
+    };
+  if (!s.ties) out.bonds = sortOut(out.bonds);
   if (s.pace) out.pace = cleanPace(s.pace);
   if (s.snail) out.snail = cleanSnail(s.snail);
   if (isDay(s.wish?.day)) out.wish = { day: s.wish.day, had: s.wish.had === true };
+  if (s.story) out.story = cleanStory(s.story);
   out.awards = Array.isArray(s.awards) ? [...new Set(s.awards.filter(isAward))].slice(0, 40) : [];
 
   for (const p of packs) {
@@ -476,6 +491,8 @@ export function cleanSave(raw, packs) {
       bare: isDay(q.bare) ? q.bare : '',
       day: isDay(q.day) ? q.day : '',
       days: count(q.days),
+      since: isDay(q.since) ? q.since : '',
+      feted: count(q.feted),
     };
     out.pets[p.id].medals = cleanMedals(q.medals, p, out.pets[p.id]);
     /* from before the coins: what its level had opened stays its own */
@@ -489,6 +506,7 @@ export function cleanSave(raw, packs) {
             .map(([k]) => [k, 0]),
         );
     rewards(p, own, out.awards);
+    tidyHat(own);
   }
   /* Mascots that are not here right now, such as one somebody added and took out again: kept as they are for when they
      come back */
@@ -519,11 +537,15 @@ export function mergeSaves(a, b, packs) {
     again = (s, k) => k.split('|').reduce((n, id) => n + (s.pets[id]?.again || s.away[id]?.again || 0), s.anew * 1e6),
     ahead = known(other) > known(out),
     [mine, theirs] = [out.bonds, other.bonds];
+  const [ours, others] = [out.ties, other.ties];
   out.bonds = {};
-  for (const k of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+  out.ties = {};
+  for (const k of new Set([mine, theirs, ours, others].flatMap(Object.keys))) {
     const later = again(other, k) - again(out, k),
-      n = later > 0 ? theirs[k] : later < 0 ? mine[k] : ahead ? (theirs[k] ?? mine[k]) : (mine[k] ?? theirs[k]);
+      take = later ? later > 0 : ahead ? k in theirs || k in others : !(k in mine || k in ours),
+      [n, tie] = take ? [theirs[k], others[k]] : [mine[k], ours[k]];
     if (n) out.bonds[k] = n;
+    if (tie) out.ties[k] = tie;
   }
   if (other.anew > out.anew) out.away = other.away;
   else if (other.anew === out.anew)
@@ -547,6 +569,8 @@ export function mergeSaves(a, b, packs) {
   else if (other.snail && other.anew === out.anew) out.snail = mergeSnail(out.snail, other.snail);
   if (other.wish && !(out.wish?.day > other.wish.day))
     out.wish = { day: other.wish.day, had: other.wish.had || (out.wish?.day === other.wish.day && out.wish.had) };
+  if (other.story && (!out.story || other.anew > out.anew)) out.story = other.story;
+  else if (other.story && other.anew === out.anew) out.story = mergeStory(out.story, other.story);
   if (out.pace && other.pace) out.pace = mergePace(out.pace, other.pace);
   else if (other.pace) out.pace = other.pace;
   out.anew = Math.max(out.anew, other.anew);
@@ -567,6 +591,8 @@ export function mergeSaves(a, b, packs) {
     z.bought = { ...y.bought, ...x.bought };
     const late = x.day > y.day ? x : x.day < y.day ? y : x.days > y.days ? x : y;
     [z.day, z.days] = [late.day, late.days];
+    Object.assign(z, mergeDays(x, y));
+    tidyHat(z);
   }
   /* an award is for something you did: starting over doesn't take it back */
   out.awards = [...new Set([...out.awards, ...other.awards])];

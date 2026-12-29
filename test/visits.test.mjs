@@ -85,11 +85,13 @@ test('nothing of a visitor is saved, and none of what it does counts here', asyn
   w.found(p, p.pack.secrets[0]);
   w.coin(p, 'a coin');
   w.together.bond(p, w.pets[0], 5);
+  w.together.sorry(w.pets[0], p);
+  w.together.settle(p, w.pets[0]);
   p.stay();
   w.menu(p);
   assert.equal(JSON.stringify(w.save.pets), was);
   assert.equal(w.save.purse.found, found);
-  assert.ok(!Object.keys(w.save.bonds).some(k => k.includes('@')));
+  assert.ok(![w.save.bonds, w.save.ties].some(l => Object.keys(l).some(k => k.includes('@'))));
   assert.deepEqual(panels, [], 'its panel is at home');
 });
 

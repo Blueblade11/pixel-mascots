@@ -82,7 +82,7 @@ Something wrong in it breaks neither your plugin nor the mascots. The console sa
 | `animations` | `id`, `name`, `frames` (pictures), `for`, `feet`, `fps`, `once`, `moments`                                                                                                                                               | 40      |
 | `mascots`    | Addresses of `.mascot` files, or their bytes                                                                                                                                                                             | 4       |
 
-Outfits, colours, snacks and tricks are for everybody. With `for: ['gus', 'moby']` only those get them. The mascots are `cobble`, `rollo`, `bruno`, `gus`, `moby`, `brick`, `nimbo` and `nook`.
+Outfits, colours, snacks and tricks are for everybody. With `for: ['gus', 'moby']` only those get them. The mascots are `cobble`, `rollo`, `bruno`, `gus`, `moby`, `brick`, `nimbo`, `nook`, `dunk`, `mop`, `lump` and `noodle`.
 
 `rarity` sets the price: `common` 1 coin, `uncommon` 2, `rare` 3, `epic` 6, `legendary` 10. Without it, it is `common`. The snail post never brings what is yours while your plugin is there.
 
@@ -104,7 +104,7 @@ One letter is one pixel, a dot is nothing. The picture looks to the right: for t
 | `icon`          | 11 by 11   |                                                        |
 | Animation frame | 128 by 128 | `feet`: where it stands. Without it, the middle below  |
 
-Give it a dark outline, `#17131f` is ours. On the eight mascots their own outline takes its place, so it is never drawn twice.
+Give it a dark outline, `#17131f` is ours. On the twelve mascots their own outline takes its place, so it is never drawn twice.
 
 A picture file works as well, one pixel for one pixel:
 
@@ -114,7 +114,7 @@ const helmet = await side.pixelMascots.picture(new URL('helmet.png', import.meta
 
 ### One for each head
 
-One picture is the same size on everybody. Between 11 and 15 pixels wide it can be worn by all eight, but it is small on a wide head. It looks best when each gets one of its own, with `fits`. Who isn't in it wears `picture`.
+One picture is the same size on everybody. Between 11 and 15 pixels wide it can be worn by all twelve, but it is small on a wide head. It looks best when each gets one of its own, with `fits`. Who isn't in it wears `picture`.
 
 ```js
 const hat = {
@@ -126,9 +126,9 @@ const hat = {
 };
 ```
 
-| Mascot                          | Rollo | Salty (`cobble`) | Bruno | Gus | Moby | Brick | Nimbo | Nook |
-| ------------------------------- | ----- | ---------------- | ----- | --- | ---- | ----- | ----- | ---- |
-| Hat without its brim, in pixels | 14    | 26               | 19    | 11  | 20   | 28    | 27    | 26   |
+| Mascot                          | Rollo | Salty (`cobble`) | Bruno | Gus | Moby | Brick | Nimbo | Nook | Dunk | Mop | Lump | Noodle |
+| ------------------------------- | ----- | ---------------- | ----- | --- | ---- | ----- | ----- | ---- | ---- | --- | ---- | ------ |
+| Hat without its brim, in pixels | 14    | 26               | 19    | 11  | 20   | 28    | 27    | 26   | 13   | 17  | 22   | 12     |
 
 A hat sits well when it is one pixel wider than the head on each side, only its brim sticks out, and its lower edge is just above the eyes. The things of Hardware Monitor, Comfy Chat and Clean Paste are drawn for each of them in [player/guests.js](../player/guests.js).
 

@@ -116,6 +116,46 @@ export const PLAYS = {
     jumping: 'hearts',
     waving: 'wave',
   },
+  dunk: {
+    rest: 'idle',
+    tricks: ['preen', 'dust', 'bow'],
+    running: 'work',
+    waiting: 'knock',
+    review: 'proud',
+    failed: 'sorry',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
+  mop: {
+    rest: 'idle',
+    tricks: ['quiff', 'sneeze', 'sway'],
+    running: 'work',
+    waiting: 'who',
+    review: 'proud',
+    failed: 'bonk',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
+  lump: {
+    rest: 'idle',
+    tricks: ['yawn', 'tailwatch', 'cup'],
+    running: 'work',
+    waiting: 'knock',
+    review: 'proud',
+    failed: 'flop',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
+  noodle: {
+    rest: 'idle',
+    tricks: ['ears', 'unfinished', 'harp'],
+    running: 'work',
+    waiting: 'knock',
+    review: 'dance',
+    failed: 'red',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
 };
 /* These hold up a bubble or a sign of their own, and one is enough */
 const TALKS = {
@@ -127,6 +167,10 @@ const TALKS = {
   brick: ['think', 'ponder', 'ask', 'clang'],
   nimbo: ['think', 'ask', 'ping', 'thunder', 'tick'],
   nook: ['think', 'ask', 'sign'],
+  dunk: ['think', 'ponder', 'ask', 'card'],
+  mop: ['think', 'ponder', 'ask'],
+  lump: ['think', 'ponder', 'ask', 'sign'],
+  noodle: ['think', 'ponder', 'ask', 'sign', 'listen', 'queue', 'beg', 'chew', 'greet', 'tummy'],
 };
 
 /* ---- the signs: all of one size, and in one place for as long as an animation is on ---- */

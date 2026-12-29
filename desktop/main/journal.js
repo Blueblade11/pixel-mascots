@@ -6,7 +6,8 @@ import { files } from './files.js';
 import { DAY, ID, MOST, changed, cleanDays, cleanFilm, cleanList, cleanMoment, over, unique, withDay } from './moment.js';
 
 export { cleanMoment };
-export function journal(dir, now = Date.now()) {
+/* clean: what makes sure that the pictures of a moment are pictures */
+export function journal(dir, now = Date.now(), clean = cleanFilm) {
   const own = files(dir),
     film = files(path.join(dir, 'moments'));
   let moments = cleanList(own.read('moments')),
@@ -42,11 +43,11 @@ export function journal(dir, now = Date.now()) {
       days = cleanDays(own.read('days'));
       return { moments, days };
     },
-    film: id => (ID.test(id) ? cleanFilm(film.read(id)) : null),
+    film: id => (ID.test(id) ? clean(film.read(id)) : null),
     /* false when it can't be kept: there is no room, or something is wrong with it */
     add(raw) {
       const m = cleanMoment(raw),
-        f = cleanFilm(raw);
+        f = clean(raw);
       fresh();
       if (!m || !f || moments.length >= MOST || moments.some(x => x.id === m.id)) return false;
       film.write(m.id, f); // the pictures first: a moment in the list always has some
@@ -73,13 +74,11 @@ export function journal(dir, now = Date.now()) {
       own.write('days', days);
     },
     /* everything, for the backup, and everything from one */
-    pack: () => ({ moments: moments.map(m => ({ ...m, ...cleanFilm(film.read(m.id)) })).filter(m => m.cuts), days }),
+    pack: () => ({ moments: moments.map(m => ({ ...m, ...clean(film.read(m.id)) })).filter(m => m.cuts), days }),
     unpack(raw) {
-      const l = unique(
-          (Array.isArray(raw?.moments) ? raw.moments.slice(0, MOST) : []).filter(x => cleanMoment(x) && cleanFilm(x)),
-        ),
+      const l = unique((Array.isArray(raw?.moments) ? raw.moments.slice(0, MOST) : []).filter(x => cleanMoment(x) && clean(x))),
         old = moments;
-      for (const m of l) film.write(m.id, cleanFilm(m));
+      for (const m of l) film.write(m.id, clean(m));
       moments = l.map(cleanMoment);
       days = cleanDays(raw?.days);
       write();

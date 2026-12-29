@@ -1,5 +1,5 @@
 /* The guides and the page with all the places: the shops, the sky behind them, copying commands, and the newest download */
-import { outside, shop } from './outside.js?v=134';
+import { outside, shop } from './outside.js?v=135';
 
 const u = Math.round(2 * (devicePixelRatio || 1)) / (devicePixelRatio || 1),
   put = (canvas, picture) => {
@@ -37,7 +37,14 @@ for (const box of document.querySelectorAll('.code')) {
   box.append(b);
 }
 
-const FILES = { exe: /Setup.*\.exe$/, zip: /\.zip$/, deb: /\.deb$/, AppImage: /\.AppImage$/ };
+const FILES = {
+  exe: /Setup.*\.exe$/,
+  zip: /\.zip$/,
+  arm64: /mac-arm64\.dmg$/,
+  x64: /mac-x64\.dmg$/,
+  deb: /\.deb$/,
+  AppImage: /\.AppImage$/,
+};
 /* The app for the desktop has releases of its own among those of the plugin, so there is no address for its newest file. GitHub is
    asked once somebody wants it, and when that fails the link leads to the list, as it does without this script. */
 for (const a of document.querySelectorAll('[data-newest]'))

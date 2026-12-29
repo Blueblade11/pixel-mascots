@@ -127,7 +127,7 @@ export function createDesk({ layer, marks, over = [] }) {
     },
     lineOf: el => byEl.get(el),
     places: [
-      { id: 'floor', elements: () => of('floor'), of: whole },
+      { id: 'floor', elements: () => of('floor'), of: whole, shut: e => byEl.get(e)?.shut },
       {
         id: 'windows',
         apart: true,

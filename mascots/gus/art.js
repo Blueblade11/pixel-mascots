@@ -542,7 +542,7 @@ const pull = (a, k, P, m) => {
   const [x, y] = tip(P), on = go(k, .78, .86); return { x: lerp(x, tx, on), y: lerp(y + 4, ty, on), size: go(k, .3, .45), beak: k < .84, slid: [TURN, GROWN, AWAY] };
 };
 /* His nest: a wide cup of twigs. It is the same from both sides, so it stays as it is while he turns round, and it is there without him
-   too (see player/nest.js). The far side of it is behind whoever sits in it, the near side in front. `high`: how far the rim is up */
+   too (see player/spot.js). The far side of it is behind whoever sits in it, the near side in front. `high`: how far the rim is up */
 const TWIG = ['#4d3022', '#80532f', '#a9764a', '#d0a064', '#efd096'];
 const both = (l, x, fn) => { for (const s of [1, -1]) fn((a, b, c, e, k) => line(l, s > 0 ? x + a : x - 1 - a, b, s > 0 ? x + c : x - 1 - c, e, k)); };
 const WOVEN = [[0, 1, 7, 0, 3], [9, 1, 16, 1, 4], [17, 0, 21, 1, 2], [2, 3, 10, 2, 2], [12, 3, 19, 2, 3], [0, 4, 5, 5, 4], [7, 4, 15, 5, 0], [16, 5, 19, 4, 2], [1, 7, 9, 6, 3], [10, 7, 17, 6, 2], [4, 8, 12, 9, 0], [0, 9, 4, 8, 2], [13, 8, 16, 8, 3]];
@@ -631,7 +631,7 @@ add('load', 'Loading a model', 'Flaps up to speed', { pose: f => { const s = Mat
 const STRAWS = [[-15, 0, 1], [-11, -1, -1], [-7, 0, -1], [-4, -2, 1], [0, 0, 1], [3, -1, -1], [7, 0, -1], [11, -1, 1], [15, 0, -1]];
 const straws = (d, x, y, k = 1, r = 99) => part(d, l => STRAWS.forEach(([u, v, s], i) => { const a = Math.round(x + lerp((i % 3 - 1) * 2, u, k)), b = Math.round(y + lerp(-(i % 4), v, k)), c = TWIG[[2, 3, 1, 4, 2][i % 5]], p = Math.max(a - 6, Math.round(x - r)), q = Math.min(a + 5, Math.round(x + r)); if (q >= p) { rect(l, p, b, q - p + 1, 1, c); if (r > 90) rect(l, s > 0 ? q : p, b - 1, 1, 1, c); } }), TWIG, { tidy: false });
 const cup = (d, x, high) => { farRim(d, x, high); nearRim(d, x, high); }, RIM = 10, SEAT = 5;    // SEAT: how far above the ground he sits in it
-/* what holds the nest on the page while he plays this (player/nest.js): it is there already, so only he is drawn, and he is as far down as the page has him up */
+/* what holds the nest on the page while he plays this (player/spot.js): it is there already, so only he is drawn, and he is as far down as the page has him up */
 const onPageNest = (P, o) => (o?.laid ? { ...P, dy: (P.dy || 0) + SEAT, noshadow: 1 } : P);
 const nestled = f => ({ dy: -SEAT, by: 4, ...breathe(f) });
 /* how he builds it, in one go: a bundle from under his wing, raked in under himself, trampled until it is a nest, and down into it */
@@ -867,7 +867,7 @@ add('eat-donut', 'Eating', 'Wears his doughnut, then eats it', { len: 132, once:
 const pool = (d, k) => { if (k > .05) { ell(d, 6, 56, 11 * k, 1.8 * Math.min(1, k * 1.6), '#3568b8'); ell(d, 6, 55.6, 9 * k, Math.min(1, k * 1.6), '#7cc7ff'); } };
 /* there is a leak somewhere up there, and he waits until it is worth it */
 const LEAK = [0, 9, 17, 24], leaked = f => LEAK.reduce((n, s) => n + go(f, s + 8, s + 13) / 4, 0);
-add('drink', 'Eating', 'Drinks what drips down', { len: 72, once: 1, keep: 1, bg: (d, f) => pool(d, 1 - .35 * go(f, 14, 24) - .65 * go(f, 40, 56)), pose: f => { const a = bump(f, 8, 14, 18, 24) + bump(f, 34, 40, 44, 50), b = bump(f, 22, 27, 30, 35) + bump(f, 48, 53, 56, 62); return { ...pose({ hx: -7, hy: 18, ha: -34, lean: -9 }, a), hy: 18 * a - 3 * b, ha: -34 * a + 46 * b, beak: a > .8 ? .3 : 0, eye: a + b > .5 ? 'shut' : 'calm' }; }, fx: (d, f) => { for (const s of [14, 40]) { const k = f - s; if (k > 0 && k < 8) { raw(d, 6 - 3 - k, 55, WHITE); raw(d, 6 + 3 + k, 55, WHITE); } } },
+add('drink', 'Eating', 'Drinks what drips down', { len: 72, once: 1, keep: 1, bg: (d, f, P, o) => { if (!o.laid) pool(d, 1 - .35 * go(f, 14, 24) - .65 * go(f, 40, 56)); }, pose: f => { const a = bump(f, 8, 14, 18, 24) + bump(f, 34, 40, 44, 50), b = bump(f, 22, 27, 30, 35) + bump(f, 48, 53, 56, 62); return { ...pose({ hx: -7, hy: 18, ha: -34, lean: -9 }, a), hy: 18 * a - 3 * b, ha: -34 * a + 46 * b, beak: a > .8 ? .3 : 0, eye: a + b > .5 ? 'shut' : 'calm' }; }, fx: (d, f, P, o) => { for (const s of [14, 40]) { const k = f - s; if (k > 0 && k < 8) { raw(d, 6 - 3 - k, 55, WHITE); if (!o.laid || k < 4) raw(d, 6 + 3 + k, 55, WHITE); } } },
   intro: { len: 38, bg: (d, f) => pool(d, leaked(f)), pose: f => ({ hx: -2 * bump(f, 4, 8, 32, 38), hy: 3 * bump(f, 4, 8, 32, 38) * Math.abs(Math.sin(f * .37)), ha: 12 * bump(f, 0, 3, 5, 8), ly: LEAK.some(s => f >= s && f < s + 5) ? -1 : 1, lx: -1, eye: 'open' }), fx: (d, f) => { for (const s of LEAK) { const k = f - s; if (k >= 0 && k < 9) drop(d, 6, -18 + 73 * (k / 9) ** 1.5); else if (k >= 9 && k < 13) for (const u of [-1, 1]) raw(d, 6 + u * (k - 7), 54 - 3 * arc((k - 9) / 4), WHITE); } } }, outro: { len: 1, pose: () => ({}) } });
 
 // looking after him

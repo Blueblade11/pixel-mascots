@@ -3,11 +3,15 @@
    So they live in the server (server.js), and the app says how large its window is and where the pointer went, and gets what
    is to be seen (desktop.js).
 
-   createPlay({ kept, options })   one window full of them
+   createPlay({ kept, options, book })   one window full of them
+     book: where the book of moments is kept, { dir, downloads } (book.js); without it there is none
      beat({ w, h, dpr, still, focused, events: [[type, x, y, button]], state, moments, asks, wants, panel, forget })
-       gives { things, hits, carry, pictures, sounds, kept, menu, named, actor }, each only when there is something new
+       gives { things, hits, carry, pictures, sounds, kept, menu, named, actor, page }, each only when there is something new
+       page: the open one of the book, { picture, w, h, spots, name, note, lines, says, turns }, { nobody: true } when there is nothing
+       to keep, and null once it is closed
      stop() */
 import { createHash } from 'node:crypto';
+import { createBook } from './book.js';
 import { hits } from './page.js';
 import { createStage } from './stage.js';
 import { createActor } from './actor.js';
@@ -18,6 +22,7 @@ import { png } from './png.js';
 import { straight, turned } from './view.js';
 import { wav } from './wav.js';
 import { KIT, Sounds, gainOf, recipe } from '../../player/sound.js';
+import { say } from '../../plugin/src/words.js';
 import { packs as all } from 'mascots';
 
 const TUNE = 2.4, // seconds from which on a sound is a tune, as in player/sound.js
@@ -25,7 +30,7 @@ const TUNE = 2.4, // seconds from which on a sound is a tune, as in player/sound
   OFF = 300; // so many of those it hasn't shown for longest go at a time
 const packs = all.map(reuse);
 
-export function createPlay({ kept = {}, options = {} } = {}) {
+export function createPlay({ kept = {}, options = {}, book: place = null } = {}) {
   let dpr = 2,
     still = false,
     lastThings = '',
@@ -318,15 +323,52 @@ export function createPlay({ kept = {}, options = {} } = {}) {
     return l;
   };
 
+  /* ---- the book of moments: a page is one picture, and goes over with the next beat ---- */
+  let book = null;
+  const page = { now: null, news: false, png: '', id: 0, sent: '' }; // sent: the picture they have
+  const turnTo = x => {
+    page.news = true;
+    page.now = x;
+    if (!x?.picture) return;
+    const { picture: c, w, h, spots, name, note, says, turns } = x;
+    page.png = png(c.px, c.width).toString('base64');
+    page.size = [c.width, c.height];
+    const at = note || name; // where on the page the words are
+    page.now = {
+      ...{ w, h, spots, says, turns },
+      ...(name && { name: name.text }),
+      ...(note && { note: [note.day, note.text] }),
+      ...(at && { lines: [at.x, at.y, at.w, at.h].map(Math.round) }),
+    };
+  };
+  const pages = () => {
+    if (!page.news) return;
+    page.news = false;
+    const is = page.now?.spots ? page.png : '';
+    if (is !== page.sent) {
+      if (page.id) (out.gone ||= []).push(page.id);
+      page.id = is ? ++ids : 0;
+      if (is) (out.pictures ||= {})[page.id] = [...page.size, is];
+      page.sent = is;
+    }
+    out.page = page.now && { ...page.now, ...(page.id ? { picture: page.id } : {}) };
+  };
+
   /* ---- the panel ---- */
   const actor = createActor(packs, () => still);
 
   return {
     stage,
+    get book() {
+      return book;
+    },
     beat(x) {
       out = {};
       if (x.forget) {
         forget();
+        page.sent = '';
+        page.id = 0;
+        book?.ask('close');
         out.fresh = true;
       }
       dpr = x.dpr > 0 ? Math.max(1, Math.round(x.dpr)) : dpr;
@@ -341,6 +383,15 @@ export function createPlay({ kept = {}, options = {} } = {}) {
       const list = stage.beat({ width: x.w, height: x.h, focused: x.focused !== false }),
         s = stage.store,
         t = performance.now();
+      if (place && !book && s)
+        book = createBook({
+          ...place,
+          store: s,
+          t: say,
+          show: turnTo,
+          nobody: () => turnTo({ nobody: true }),
+          changed: () => (menuAt = 0),
+        });
       if (news && s?.world) {
         ask(s, 'news', news);
         news = null;
@@ -349,7 +400,9 @@ export function createPlay({ kept = {}, options = {} } = {}) {
         for (const [what, ...rest] of x.asks || [])
           try {
             if (what === 'tap') actor.tap();
+            else if (what === 'book') book?.ask(...rest);
             else ask(s, what, ...rest);
+            if (what === 'receive') book?.refresh(); // another window may have put something into it
             menuAt = 0;
           } catch (e) {
             out.error = String(e?.stack || e);
@@ -367,6 +420,7 @@ export function createPlay({ kept = {}, options = {} } = {}) {
         out.things = l;
       }
       thin();
+      pages();
       const h = hits().map(q => [q.n, half(q.x), half(q.y), Math.ceil(q.w), Math.ceil(q.h)]),
         holds = JSON.stringify(h);
       if (holds !== lastHits) {
@@ -376,7 +430,7 @@ export function createPlay({ kept = {}, options = {} } = {}) {
       if (x.panel && s?.world) {
         if (t - menuAt > 400) {
           menuAt = t;
-          const menu = menuOf(s, x.panel.pet),
+          const menu = { ...menuOf(s, x.panel.pet), book: book?.menu },
             is = JSON.stringify(menu);
           if (is !== lastMenu) {
             lastMenu = is;
@@ -419,6 +473,9 @@ export function createPlay({ kept = {}, options = {} } = {}) {
       asked = null;
       return out;
     },
-    stop: () => stage.stop(),
+    stop() {
+      book?.stop();
+      stage.stop();
+    },
   };
 }

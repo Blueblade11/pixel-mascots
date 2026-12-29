@@ -47,12 +47,48 @@ const guitar = (k, at, d, n) => [
       k.chip(at, d, f, { w: k.TRI, env, g: 0.6 }),
     ];
   },
+  /* wires that are pulled: a hard start, a long ring, and the octave rings with it */
+  harp = (k, at, d, n) => {
+    const ring = Math.max(0.35, Math.min(d * 1.6, 0.8)),
+      env = [[0, 1], [0.08, 0.7], [0.4, 0.28], [1, 0]]; // prettier-ignore
+    return [
+      k.chip(at, ring, k.note(n), { w: k.TRI, env, g: 1.35 }),
+      k.chip(at, ring * 0.6, k.note(n + 12), { w: k.TRI, env, g: 0.4 }),
+      k.chip(at, 0.04, k.note(n + 19), { duty: 0.25, env: DOWN, g: 0.3 }),
+    ];
+  },
   /* two reeds that don't quite agree, and air for as long as the bellows last */
   accordion = (k, at, d, n) =>
     [0.994, 1.006].map(x => k.chip(at, d, k.note(n) * x, { duty: 0.5, env: HOLD, vib: d > 0.3 ? [7, 0.2] : [0, 0], g: 0.55 })),
+  /* a bow on a string: it takes a moment to speak, swells, and trembles as soon as there is time for it */
+  violin = (k, at, d, n) => {
+    const env = [[0, 0.25], [Math.min(0.35, 0.05 / d), 0.8], [0.6, 1], [0.9, 0.8], [1, 0]], // prettier-ignore
+      vib = d > 0.22 ? [5.6, 0.32] : [0, 0];
+    return [
+      k.chip(at, d, k.note(n), { w: k.throat(k.note(n), [[540, 260, 1], [1500, 500, 0.6], [2900, 700, 0.35]], 0.35), env, vib, g: 1 }), // prettier-ignore
+      k.chip(at, d, k.note(n) * 1.003, { w: k.table(t => 1 - 2 * t), env, vib, g: 0.22 }),
+      k.chip(at, 0.03, 5200, { w: 'noise', env: DOWN, g: 0.12 }),
+    ];
+  },
+  /* breath over the end of a cane: more air than note at first, and it bends up into the note */
+  panpipes = (k, at, d, n) => {
+    const env = [[0, 0.4], [Math.min(0.3, 0.04 / d), 1], [0.8, 0.75], [1, 0]], // prettier-ignore
+      f = [[0, k.note(n) * 0.96], [Math.min(0.4, 0.05 / d), k.note(n)], [1, k.note(n)]]; // prettier-ignore
+    return [
+      k.chip(at, d, f, { w: k.TRI, env, vib: d > 0.22 ? [5, 0.25] : [0, 0], g: 1.3 }),
+      k.chip(at, Math.min(d, 0.07), 6400, { w: 'noise', env: DOWN, g: 0.4 }),
+      k.chip(at, d, 4600, { w: 'noise', env, g: 0.09 }),
+    ];
+  },
   tuba = (k, at, d, n) => [
     k.chip(at, d, k.note(n), { w: k.TRI, env: HOLD, g: 1.5 }),
     k.chip(at, d, k.note(n), { w: k.throat(k.note(n), [[260, 160, 1], [620, 260, 0.5]], 0.5), env: HOLD, g: 0.8 }), // prettier-ignore
+  ],
+  /* one clear stroke that rings for a while, whatever is asked of it */
+  triangle = (k, at, d, n) => [
+    k.chip(at, 0.7, k.note(n), { w: k.TRI, env: RING, g: 0.9 }),
+    k.chip(at, 0.45, k.note(n) * 2.76, { w: k.TRI, env: RING, g: 0.3 }),
+    k.chip(at, 0.02, 7000, { w: 'metal', g: 0.35 }),
   ],
   keys = (k, at, d, n) =>
     [0.996, 1.005].map(x => k.chip(at, d, k.note(n) * x, { w: k.table(t => 1 - 2 * t), env: DOWN, g: 0.6 }));
@@ -91,6 +127,11 @@ const WITH = {
   marimba: { play: marimba, own: every([[0, 1, 0], [2, 1, 1], [3, 1, 2], [5, 1, 1], [6, 1, 0], [8, 1, 2], [10, 1, 1], [11, 1, 0], [13, 1, 1], [14, 1, 2]].map(([i, d, n]) => [i, d, n, 12])), up: 12, loud: 0.62 }, // prettier-ignore
   tuba: { play: tuba, own: every([[0, 3, -1], [3, 2, -1], [6, 2, -1, 12], [8, 3, -1, 7], [11, 2, -1], [14, 2, -1, 12]]), up: -24, loud: 0.75 }, // prettier-ignore
   accordion: { play: accordion, own: strum([0, 8], 4), up: 0, loud: 0.5 },
+  violin: { play: violin, own: every([[0, 7, 2, 12], [8, 3, 1, 12], [12, 4, 2, 12]]), up: 0, loud: 0.5 }, // prettier-ignore
+  panpipes: { play: panpipes, own: every([[0, 2, 0, 12], [2, 2, 2, 12], [4, 4, 1, 12], [10, 2, 2, 12], [12, 4, 0, 12]]), up: 0, loud: 0.62 }, // prettier-ignore
+  /* once a bar, and the last one a little later than anybody hoped */
+  triangle: { play: triangle, own: [[4, 88, 4], [20, 88, 4], [36, 89, 4], [54, 91, 4]], up: 12, loud: 0.5 }, // prettier-ignore
+  harp: { play: harp, own: every([[0, 2, 0, 12], [1, 2, 1, 12], [2, 2, 2, 12], [3, 4, 0, 24], [8, 2, 2, 12], [9, 2, 1, 12], [10, 4, 0, 12], [14, 2, 1, 12]]), up: 0, loud: 0.66 }, // prettier-ignore
   drums: { loud: 1 },
   microphone: { loud: 1.3 },
 };
@@ -104,6 +145,10 @@ export const PLAYS = {
   brick: 'drums',
   gus: 'microphone',
   nook: 'accordion',
+  dunk: 'violin',
+  mop: 'panpipes',
+  lump: 'triangle',
+  noodle: 'harp',
 };
 export const INSTRUMENTS = Object.keys(WITH);
 /* `who` is everywhere one of our mascots, or an instrument */
@@ -116,7 +161,19 @@ const guest = sing => ({
   up: 0,
   loud: 0.6,
 });
-const LEADS = ['trumpet', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba'];
+const LEADS = [
+  'trumpet',
+  'violin',
+  'panpipes',
+  'guitar',
+  'accordion',
+  'harp',
+  'keys',
+  'marimba',
+  'microphone',
+  'tuba',
+  'triangle',
+];
 
 /* who of these has the tune */
 export const leadOf = l => LEADS.map(i => l.find(who => played(who) === i)).find(Boolean) ?? l[0];

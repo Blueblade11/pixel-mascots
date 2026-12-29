@@ -7,5 +7,5 @@ if (what === 'list') {
   console.log(JSON.stringify(m.ids));
   process.exit();
 }
-for (let f = +from; f < Math.min(to ?? Infinity, m.total(id)); f += +step) F.push(m.draw(id, f, { outfit }));
+for (let f = +from; f < Math.min(to ?? Infinity, m.total(id)); f += +step) F.push(m.draw(id, f, { outfit, plain: 1 })); // no scene behind it, so what a drawing has instead
 process.stdout.write(JSON.stringify({ W: m.W, H: m.H, fps: m.fps(id), step: +step, from: +from, frames: F }));

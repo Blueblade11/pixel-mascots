@@ -1,6 +1,7 @@
 /* Which of the last seconds is the one to keep. A picture somebody took a little late should still show the goose in the air and
    not the goose tidying up. */
 import { isKept } from '../../player/kept.js';
+import { poseOf } from './moments.js';
 
 /* The best picture of an easter egg, where the measure further down doesn't find it: the animation and
    the number of the picture in it, and how far from it is still fine. Found by looking through every easter egg. No animation: it isn't there itself, but hangs on a
@@ -119,6 +120,127 @@ const BEST = {
     train: ['train', 186],
     bigbad: ['bigbad', 44],
   },
+  dunk: {
+    rabbit: ['rabbit', 37],
+    clockwork: ['clockwork', 65],
+    cargo: ['cargo', 44],
+    hook: ['hook', 74],
+    vault: ['vault', 111],
+    agent: ['agent', 69],
+    decoy: ['decoy', 73],
+    detective: ['detective', 44],
+    fog: ['fog', 112],
+    shield: ['shield', 65],
+    lake: ['lake', 99],
+    band: ['band', 80],
+    raft: ['raft', 128],
+    jekyll: ['jekyll', 80],
+    rolls: ['rolls', 44],
+    silly: ['silly', 26],
+    teaparty: ['teaparty', 122],
+    coat: ['coat', 128],
+    newton: ['newton', 41],
+    season: ['season', 41],
+    nessie: ['nessie', 96],
+    question: ['question', 107],
+    poppins: ['poppins', 76],
+    flake: ['flake', 32],
+    snowduck: ['snowduck', 65],
+    icehole: ['icehole', 111],
+    midnight: ['midnight', 122],
+    announce: ['announce', 80],
+  },
+  mop: {
+    wall: ['dizzy', 20],
+    cousin: ['cousin', 72],
+    emperor: ['emperor', 148],
+    player: ['player', 106],
+    credits: ['credits', 125],
+    drama: ['drama', 119],
+    two: ['two', 66],
+    justice: ['justice', 117],
+    swing: ['swing', 171],
+    abbey: ['abbey', 131],
+    selfie: ['selfie', 92],
+    carpet: ['carpet', 120],
+    mop: ['mop', 147],
+    rapunzel: ['rapunzel', 125],
+    barber: ['barber', 102],
+    coyote: ['coyote', 114],
+    luck: ['luck', 106],
+    cowbell: ['cowbell', 117],
+    quiff: ['quiff', 125],
+    thread: ['thread', 111],
+    noon: ['noon', 106],
+    circle: ['circle', 88],
+    chess: ['chess', 143],
+    optician: ['optician', 143],
+    flake: ['flake', 69],
+    slalom: ['slalom', 119],
+    pole: ['pole', 69],
+    guard: ['guard', 66],
+  },
+  lump: {
+    boss: ['boss', 88],
+    longcat: ['longcat', 84],
+    cheshire: ['cheshire', 68],
+    schrod: ['schrod', 88],
+    plead: ['plead', 61],
+    piper: ['piper', 104],
+    pea: ['pea', 104],
+    blimp: ['blimp', 92],
+    belt: ['belt', 88],
+    vacuum: ['vacuum', 72],
+    strike: ['strike', 72],
+    cucumber: ['cucumber', 76],
+    loaf: ['loaf', 115],
+    serenade: ['serenade', 70],
+    flap: ['flap', 81],
+    liquid: ['liquid', 100],
+    maneki: ['maneki', 75],
+    lion: ['lion', 88],
+    sawn: ['sawn', 115],
+    xray: ['xray', 115],
+    dejavu: ['dejavu', 115],
+    sumo: ['sumo', 130],
+    keyspam: ['keyspam', 92],
+    flake: ['flake', 40],
+    snowcat: ['snowcat', 94],
+    fanfare: ['fanfare', 57],
+    audit: ['audit', 80],
+    wall: ['knead', 20],
+    space: ['blimp', 92],
+  },
+  noodle: {
+    wall: ['dizzy', 20],
+    prince: ['prince', 125],
+    grapes: ['grapes', 145],
+    genie: ['genie', 65],
+    feather: ['feather', 85],
+    signal: ['signal', 85],
+    mirage: ['mirage', 45],
+    harvest: ['harvest', 145],
+    count: ['count', 65],
+    plug: ['plug', 105],
+    armchair: ['armchair', 105],
+    horse: ['horse', 125],
+    sandman: ['sandman', 105],
+    dream: ['dream', 125],
+    nine: ['nine', 85],
+    twin: ['twin', 85],
+    globe: ['globe', 85],
+    say: ['say', 105],
+    tomb: ['tomb', 145],
+    alarm: ['alarm', 85],
+    pin: ['pin', 45],
+    theremin: ['theremin', 105],
+    hourglass: ['hourglass', 65],
+    anubis: ['anubis', 65],
+    flake: ['flake', 65],
+    snowglobe: ['snowglobe', 105],
+    telemark: ['telemark', 85],
+    spindle: ['spindle', 200],
+  },
 };
 /* the same for the shape in an empty pocket */
 export const bestOf = (id, egg) => (Array.isArray(BEST[id]?.[egg]) ? BEST[id][egg] : undefined);
@@ -161,7 +283,7 @@ export function boxOf(px, w, h) {
   boxes.set(px, box);
   return box;
 }
-const drawnPart = p => (p.pack ? (p.px ||= p.pack.draw(...p.shown)) : p.px);
+const drawnPart = p => (p.pack ? (p.px ||= poseOf(p)) : p.px);
 /* the same box on the desktop, in pixels of the drawing */
 export function spot(p) {
   const w = p.pack?.W ?? p.w ?? p.wide,
@@ -187,6 +309,7 @@ export const around = (a, b) =>
 const SMALL = 114, // what fits on a card of the usual size
   NEAR = 60, // so far from who it is about something still belongs to it, in pixels of the drawing
   WIDE = 254,
+  LOOSE = 24,
   CLOSE = 0.4, // so much closer they may move for a selfie
   HIGH = 150; // what fits on the largest card
 
@@ -204,8 +327,9 @@ const keyBox = m =>
     ...m.crew.filter(c => m.on.key.includes(c.id)).map(c => boxAround(m, c)),
     ...m.parts.filter(p => p.key === m.on.run && p.fade !== 0).map(spot),
   ].reduce(around, null);
-/* what belongs in the picture, and the box around all of it */
-export function frame(m, only) {
+/* what belongs in the picture, and the box around all of it
+   stay: who is in the picture itself. In a moving one they don't leave because somebody jumps and takes up a little more room */
+export function frame(m, only, stay = []) {
   let who = cast(m, only),
     box = null;
   const key = keyBox(m),
@@ -222,7 +346,8 @@ export function frame(m, only) {
     box = key;
     for (const { c, b } of l) {
       const all = around(box, b);
-      if (c !== first && (all[2] - all[0] > WIDE || all[3] - all[1] > HIGH)) continue;
+      const more = stay.includes(c.id) ? LOOSE : 0;
+      if (c !== first && (all[2] - all[0] > WIDE + more || all[3] - all[1] > HIGH + more)) continue;
       box = all;
       who.push(c);
     }
@@ -351,8 +476,9 @@ export function worth(m, only) {
   );
 }
 const RANK = { egg: 2, group: 1 };
-/* the place in the list to begin with, and from where to where it is about the same thing */
-export function pick(list, only) {
+/* the place in the list to begin with, and from where to where it is about the same thing.
+   Bit by bit, for a place where everybody else waits meanwhile: every picture is drawn once to see how good it is */
+export function* picks(list, only) {
   if (!list.length) return null;
   const last = list.at(-1),
     on = list.reduce((best, m) => (m.on && (!best || RANK[m.on.kind] >= RANK[best.kind]) ? m.on : best), null);
@@ -374,8 +500,17 @@ export function pick(list, only) {
   for (let i = from; i <= to; i++) {
     const v = (Math.abs(list[i].t - then) < 400 ? 99 : 1) * worth(nearer(list[i]), only ?? on?.by);
     if (v > best || (!on && v === best)) [at, best] = [i, v]; // nothing going on: as it was when you pressed
+    yield;
   }
   return { at, from, to, on };
+}
+/* all at once */
+export function pick(...a) {
+  const steps = picks(...a);
+  for (;;) {
+    const { done, value } = steps.next();
+    if (done) return value;
+  }
 }
 
 /* Nobody hides somebody else in a picture: where one stands in front of another, in all pictures of it they stand further apart, as

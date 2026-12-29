@@ -530,7 +530,7 @@ export class Scene {
   }
   /* A drawing of the pack's own that follows a path: path(t) gives { x, y, turn, flip, size, fade, o, cut: [left, right] }, x and y its middle.
      near: it is what the scene is about, so the picture is taken while it is no further than that from the mascot, see shot() */
-  actor(id, ms, path, { onclick, near = 0, ...o } = {}, scale = 1) {
+  actor(id, ms, path, { onclick, behind, near = 0, ...o } = {}, scale = 1) {
     if (this.still) return this.wait(200);
     const pack = this.pet.pack,
       c = el('canvas', 'pxm-extra', this.world.layer),
@@ -544,6 +544,7 @@ export class Scene {
     let hit = false,
       at = null,
       by = null;
+    if (behind) c.classList.add('pxm-back'); // it passes behind everybody
     if (onclick) {
       c.classList.add('pxm-press');
       c.onclick = () => {

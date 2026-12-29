@@ -1,10 +1,10 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="一列に並んで何かたくらんでいる8体のマスコット"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="一列に並んで何かたくらんでいる12体のマスコット"></a>
 
 # DeepSeek Harness のピクセルマスコット
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · **日本語** · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-メッセージ入力欄の上で暮らす8体の小さなマスコットです。チャットのようすを見せ、あなたが必要なときは知らせてくれます。その合間に食べて、育って、遊んで、いたずらもします。
+メッセージ入力欄の上で暮らす12体の小さなマスコットです。チャットのようすを見せ、あなたが必要なときは知らせてくれます。その合間に食べて、育って、遊んで、いたずらもします。
 
 ## インストール
 
@@ -27,16 +27,20 @@ DSH 0.2.2 以降が必要です。新しいバージョンが出ると、マス�
 
 ## だれが来るか
 
-|                                                                            |                                                      |                                                                         |
-| -------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------- |
-| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html) | 大きな帽子をかぶった小さな岩                                            |
-| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://mascots.dumiflex.dev/rollo.html) | タイトルバーにもぶら下がるカメレオン                                    |
-| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://mascots.dumiflex.dev/bruno.html) | カピバラと、仕事を全部こなす鳥                                          |
-| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt="">    | [**Gus**](https://mascots.dumiflex.dev/gus.html)     | 人のものを持っていくガチョウ                                            |
-| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt="">   | [**Moby**](https://mascots.dumiflex.dev/moby.html)   | 私たちが考えた DeepSeek。なくしたもののほとんどを飲み込んだ小さなクジラ |
-| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html) | 私たちが考えた Claude。小さな粘土のブロック                             |
-| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html) | 私たちが考えた ChatGPT。画面に顔が映る雲                                |
-| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)   | 私たちが考えた OpenCode。小さな家で、中に誰かいます                     |
+|                                                                            |                                                        |                                                                         |
+| -------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html)   | 大きな帽子をかぶった小さな岩                                            |
+| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://mascots.dumiflex.dev/rollo.html)   | タイトルバーにもぶら下がるカメレオン                                    |
+| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://mascots.dumiflex.dev/bruno.html)   | カピバラと、仕事を全部こなす鳥                                          |
+| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt="">    | [**Gus**](https://mascots.dumiflex.dev/gus.html)       | 人のものを持っていくガチョウ                                            |
+| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt="">   | [**Moby**](https://mascots.dumiflex.dev/moby.html)     | 私たちが考えた DeepSeek。なくしたもののほとんどを飲み込んだ小さなクジラ |
+| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html)   | 私たちが考えた Claude。小さな粘土のブロック                             |
+| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html)   | 私たちが考えた ChatGPT。画面に顔が映る雲                                |
+| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)     | 私たちが考えた OpenCode。小さな家で、中に誰かいます                     |
+| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)     | 礼儀正しいマガモ。Gus が取ったものを返しに来ます                        |
+| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)       | 毛が目にかかったラマ。みんなの名前をまちがえて覚えています              |
+| <img src="https://mascots.dumiflex.dev/site/lump.svg" width="40" alt="">   | [**Lump**](https://mascots.dumiflex.dev/lump.html)     | 一歩も歩いたことのないネコと、クッションを運ぶ3匹のネズミ               |
+| <img src="https://mascots.dumiflex.dev/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://mascots.dumiflex.dev/noodle.html) | 私たちが考えた ComfyUI。ほとんど耳のフェネックで、いまにも横になりそう  |
 
 最初の1体はあなたが選びます。ほかのみんなは、その子のレベルが上がるとやってきます。設定で一度に全員を呼ぶこともできます。
 
@@ -68,12 +72,13 @@ DSH 0.2.2 以降が必要です。新しいバージョンが出ると、マス�
 - **ペース。** イースターエッグやゲームなどの大きな場面は順番を待ち、めったに見られないネタはめったに出ません。
 - **コイン。** レベルが上がるたびに1枚、その日最初のかたつむり便の包みにも1枚入っています。衣装、色、おやつはめずらしいものほど高く、1、2、3、6、10 枚です。
 - **かたつむり便。** 作業しているあいだに、制服姿のかたつむりが包みを届けます。最初は作業時間15分で、2つ目はさらに90分で届きます。中身はおやつ、ときどきコイン、たまに衣装や色や新しいおやつで、めずらしいものほど開けるときが盛り上がります。同じものは二度と出ません。残るものがない包みが14回続いたら、次には必ず何か入っています。数えるのは作業している時間だけで、何をしているかは見ません。確率とオン・オフのスイッチは設定にあります。ときどき、ベレー帽やプロペラ帽のように買えないものが入っています。大きさはそれぞれに合わせてあります。
+- **誕生日。** どのマスコットにも誕生日があります。引っ越してきた日から数え、その日は**お世話**に表示されます。1か月たつとカップケーキがもらえます。毎年、仲間たちがその子だけのケーキをワゴンで運んできて歌い、ろうそくを吹き消すと、プレゼントからは買うことのできないケーキの帽子が出てきます。ろうそくは1年に1本ずつ増えます。パーティーは、あなたがいるときまで待ってくれます。集中しているあいだや静かにしてほしいあいだも同じです。
 - **小さな願いごと。** ときどき、だれかが何かをしたがります。友だちとの写真、おやつ、お気に入りの帽子など。頭の上の小さな雲に、それが絵で出ます。クリックするとかなえられ、コインが 1 枚もらえます。願いごとは 1 日 1 つで、何もしなければ自然に消えます。設定のスイッチは**ときどきお願いごとをする**です。
 - **背景。** ステージのうしろは、それぞれの場所です。Salty は溶岩の洞窟、Moby は港。**衣装 › 背景** で、部屋、草原、ビーチから月まで7つの旅行の中から、マスコットごとに選べます。旅行は一度払えば、みんなが行けます。
 - **季節。** 新年、バレンタイン、春、イースター、夏、秋、ハロウィン、クリスマス、冬には、それぞれに着るものが届きます。季節が来れば無料でそのまま持っていられ、早くほしければ買えます。お祝いの時期には小さなものを自分で身に着け、毎日ちがうものになり、当日は衣装をまるごと着ます。
 - **引っ越し。** 最初のマスコットはあなたが選びます。ほかのみんなは、いる子のレベルが上がるか、5 コインで早めにやってきます。設定ですぐに全部開くこともできます。
 - **発見。** どのマスコットにも、自分だけの秘密と実績があります。見つけた秘密はオフにでき、そうするとクリックしたときだけ再生されます。
-- **自分のマスコット。** 設定の _マスコットを追加_ には、マスコットファイル、Codex のペット、Aseprite のシートを入れられます。引っ越してくる前に動きを確かめられ、問題があれば何がおかしいか読めます。始めるにはアニメーション2つで十分です。手順のリストを書くと、イースターエッグ、特別な動き、ほかの子との場面が加わります。ポインターも見るし、用意された10種類の声の1つ、絵に合わせた音、バンドの楽器も持てます。[作り方](https://mascots.dumiflex.dev/make.html): プログラミングは不要です。
+- **自分のマスコット。** 設定の _マスコットや服を追加_ には、マスコットファイル、Codex のペット、Aseprite のシートを入れられます。引っ越してくる前に動きを確かめられ、問題があれば何がおかしいか読めます。始めるにはアニメーション2つで十分です。手順のリストを書くと、イースターエッグ、特別な動き、ほかの子との場面が加わります。ポインターも見るし、用意された10種類の声の1つ、絵に合わせた音、バンドの楽器も持てます。[作り方](https://mascots.dumiflex.dev/make.html): プログラミングは不要です。すでにいるマスコットの [服を描く](https://mascots.dumiflex.dev/dress.html) こともできます。帽子、首に巻くもの、新しい色。それぞれにぴったりのサイズになります。
 - **ほかのプラグインから。** Hardware Monitor、Comfy Chat、Clean Paste が帽子、おやつ、芸、立てる場所を持ってきます。マスコットはそれらに反応し、グラフィックカードが熱くなると汗をかきます。どこから来たものかはバッジでわかり、プラグインごとにスイッチがあります。[自分のプラグインで使うには](https://github.com/DumiFlex/pixel-mascots/blob/main/docs/other-plugins.md)。
 - **音。** 最初からオンで、音量は半分です。昔の携帯ゲーム機のように、Gus は鳴き、Moby は歌い、Bruno の鳥はさえずります。マスコットを選ぶとあいさつします。パネルの上にあるスピーカーで消せて、その下のスライダーで音量を変えられます。音は両耳で同じに聞こえます。いる側から聞こえるようにするには、設定でステレオを選びます。どのアニメーションにも音があり、イースターエッグには専用の曲があり、いっしょにいるとそれぞれの声とパートでクリスマスの歌を歌います。入力中、静かモード、ページが隠れているときは何も聞こえません。
 - **静かに。** じっと座らせる、縁からのぞくだけにする、隠れさせる。いつもか、2つの時刻の間だけにできます。最初の設定では、入力中はじっとしています。
@@ -100,7 +105,7 @@ Gus、Moby、Brick、Nimbo はメッセージやサイドバーのカードま�
 
 ## クレジット
 
-Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。
+Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。Noodle は ComfyUI と、それを使う人たちに愛されているフェネックをもとにしたファンメイドのマスコットです。Comfy Org とは関係ありません。
 
 Gus のいたずらの一部は Desktop Goose と Untitled Goose Game から着想を得ています。どちらとも関係ありません。Moby の芸の一部は Docker のクジラから着想を得ています。Docker とは関係ありません。イースターエッグや衣装の多くは映画、ゲーム、ミームへのオマージュで、絵はすべて自分たちで描いています。[クレジット](https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md)（英語）を見てください。
 

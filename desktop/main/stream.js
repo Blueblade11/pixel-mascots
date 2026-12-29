@@ -82,7 +82,7 @@ export function createStream({ own, keep, tell, kept, icon, hush = false }) {
     solid = null;
     clicks();
     touch(false);
-    view.once('ready-to-show', () => alive(view) && view.showInactive());
+    view.once('ready-to-show', () => alive(view) && clear(view));
   }
   function shut() {
     ready = framed = draws = false;
@@ -102,6 +102,13 @@ export function createStream({ own, keep, tell, kept, icon, hush = false }) {
     solid = on;
     frame.setIgnoreMouseEvents(!on);
   };
+  /* shows it. Windows paints the see-through part of it white until its size has changed once */
+  function clear(w) {
+    w.showInactive();
+    const b = w.getBounds();
+    w.setBounds({ ...b, height: b.height + 1 });
+    w.setBounds(b);
+  }
   function put(b) {
     if (!alive(view)) return;
     const f = frameOf(b, area(b));
@@ -119,11 +126,7 @@ export function createStream({ own, keep, tell, kept, icon, hush = false }) {
     if (!alive(frame) || !framed) return;
     if (!frame.isVisible()) {
       put(bounds());
-      frame.showInactive();
-      /* Windows paints the see-through part of it white until its size has changed once */
-      const b = frame.getBounds();
-      frame.setBounds({ ...b, height: b.height + 1 });
-      frame.setBounds(b);
+      clear(frame);
     }
     const p = screen.getCursorScreenPoint(),
       f = frameOf(view.getBounds(), area(view.getBounds()));

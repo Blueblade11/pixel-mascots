@@ -740,7 +740,7 @@ export class SnailPost {
       if (p.scene === s) p.scene = null;
       this.opens = null;
       this.run(() => this.home());
-      await p.act(rank > 0 ? 'party' : 'happy');
+      await p.act(rank > 0 ? 'party' : 'thanks');
     }, 'secret');
     p.asked = asked;
     this.opens.run = p.run;
@@ -1063,7 +1063,7 @@ export class SnailPost {
       easing: 'ease-out',
     });
     eyes({ eyes: rank > 2 ? 'wide' : 'glad' });
-    for (const q of watch) q.go(() => q.act(rank > 2 ? 'party' : 'happy'), 'moment');
+    for (const q of watch) q.go(() => q.act(rank > 2 ? 'party' : 'thanks'), 'moment');
     await s.wait(show.ms);
     await this.give(s, c, pic, find, lip(1));
     eyes({ eyes: 'glad' });
@@ -1165,7 +1165,7 @@ export class SnailPost {
         look = q && !q.gone && this.box.look(find);
       if (look) this.tries(q, find, look);
     }
-    if (pet?.run === run && run && !pet.dead) pet.go(() => pet.act(find ? 'party' : 'happy'), 'moment');
+    if (pet?.run === run && run && !pet.dead) pet.go(() => pet.act(find ? 'party' : 'thanks'), 'moment');
     const l = [find && find.thing.name, loot.coins && w.t('coins', { n: loot.coins }), ...loot.snacks.map(f => f.name)].filter(
       Boolean,
     );
@@ -1219,7 +1219,7 @@ export class SnailPost {
       s.close();
       if (q.scene === s) q.scene = null;
       this.kept(q, find);
-      await q.act('happy');
+      await q.act('thanks');
     }, 'moment');
   }
   kept(q, find) {

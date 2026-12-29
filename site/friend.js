@@ -1,15 +1,15 @@
 /* The page around any mascot from the player: which one is in <body data-mascot>. What is different
    about each of them (what he says, what is behind him) is in friends.js. */
 import { achievementsOf, createMascots, css, icon as badge, packs, paint, secretsOf } from '../dist/pixel-mascots.mjs';
-import { neighbours, place, redraw as scene } from './place.js?v=134';
-import { FRIENDS } from './friends.js?v=134';
-import { chatgpt } from './chatgpt.js?v=134';
-import { emojis } from './emojis.js?v=134';
-import { gallery } from './gallery.js?v=134';
-import { byKind, pieces } from './kinds.mjs?v=134';
-import { sameLevel, sounds } from './sounds.js?v=134';
-import { tabs } from './tabs.js?v=134';
-import { wardrobe } from './wardrobe.js?v=134';
+import { neighbours, place, redraw as scene } from './place.js?v=135';
+import { FRIENDS } from './friends.js?v=135';
+import { chatgpt } from './chatgpt.js?v=135';
+import { emojis } from './emojis.js?v=135';
+import { gallery } from './gallery.js?v=135';
+import { byKind, pieces } from './kinds.mjs?v=135';
+import { sameLevel, sounds } from './sounds.js?v=135';
+import { tabs } from './tabs.js?v=135';
+import { wardrobe } from './wardrobe.js?v=135';
 
 const $ = id => document.getElementById(id);
 const id = document.body.dataset.mascot;
@@ -98,7 +98,7 @@ function wayBack(from) {
 }
 new IntersectionObserver(l => { if (l.at(-1).isIntersecting) back?.remove(); }).observe($('rows'));
 emojis($('faces'), id);
-$('faces').append(make('a', { href: 'emojis.html', textContent: 'The emojis and GIFs of all eight' }));
+$('faces').append(make('a', { href: 'emojis.html', textContent: 'The emojis and GIFs of all twelve' }));
 /* The real thing, not just its picture: a part of a secret plays the secret it is from, a snack gets eaten, a move moves,
    what belongs on the branch goes there, and everything else plays where he is. */
 const lists = k => new RegExp(`["'\`]${k}["'\`]`), scenes = l => l.filter(x => typeof x.play === 'function');

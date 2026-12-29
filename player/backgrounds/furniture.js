@@ -264,3 +264,28 @@ export const hole = (p, cx, cy, r) => {
   p.rect(cx + r / 3 - 1, cy + 2, 1, 1, '#d8f6ff');
   p.glow(cx, cy, r * 2.6, r * 2.6, '#6fd8ff', 0.3);
 };
+/* a drake in a hat, in an oval frame */
+export const portrait = (p, x, y, coat = '#5a4a72', hat = true) => {
+  p.part(t => (t.ell(x, y, 9, 11.4, '#c8963c'), t.ell(x - 0.6, y - 0.6, 8, 10.4, '#f0cc70')));
+  p.ell(x, y, 6.8, 9.2, INK);
+  p.ell(x, y, 6, 8.4, '#d8c49c');
+  p.art(
+    x - 5,
+    y - 7,
+    [
+      hat ? '...hhhh....' : '...........',
+      hat ? '...hhhh....' : '...........',
+      hat ? '...rrrr....' : '....gg.....',
+      hat ? '..hhhhhh...' : '...gggg....',
+      '...gggg....',
+      '..ogkgg....',
+      '.oogggg....',
+      '....ggg....',
+      '...wwwww...',
+      '..cccccccc.',
+      '..cycccccc.',
+      '..cccccccc.',
+    ],
+    { h: '#2b2838', r: '#b8564a', g: '#2f8a5c', k: INK, o: '#f0b43c', w: '#ffffff', c: coat, y: '#ffd45e' },
+  );
+};

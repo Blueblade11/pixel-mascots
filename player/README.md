@@ -41,10 +41,13 @@ mascots.world.onMoment('done');
 - **Small pictures**: `tidy(pack, px)` takes a drawn frame and leaves out what floats beside or above the mascot, such as smoke, before you cut it to size. Its hat, its shadow and anything large stay. `still(pack, wear, colour)` draws a mascot standing there like that, also without smoke that touches a hat ([`tidy.js`](tidy.js)).
 - **Backgrounds**: `backs(id)` lists what can be behind a mascot, as `{ id, kind, scene, rarity, open }`: a place of its own, its room, the meadow and the trips. `scene(id)` is the one it has, `back(id, which)` changes it, and `travel(id)` pays for a trip, for all of them. `backgrounds.backdrop(scene, look)` draws what stands still, `backgrounds.moving(scene, f, look)` what moves in front of that, and `backgrounds.cut(scene, w, h, look)` both in one picture of any size, with the feet on row `look.feet`; each gives `{ w, h, data }`, and `.onto(canvas)` paints it. Put the feet on row `backgrounds.FEET`, in the middle ([`backgrounds/index.js`](backgrounds/index.js)).
 - **Snail post**: with `snail: { runsOn: 30 }` a snail comes by with a bundle once somebody has been active for long enough, up to twice a day; `runsOn` is for how many seconds they count as active after they last did something, more where the host hears less. Then the coin of the day is in its first bundle, no lucky coins are found, and epic and legendary things cost more (`mascots.priceOf(thing)` says what). `mascots.snail` is how far it is: `{ k, ready, left, done, had, next }`, or `null` where it doesn't come. Bundle number `next` has a treasure in it: something from another plugin that can't be bought, see `treasures.js`. The setting `snail` turns it off. It puts the bundle down whatever somebody is at and goes home; the bundle stays until it is opened. A click takes the bundle from its back, and it can be carried about like a mascot. All numbers are in `parcels.js`. The host reports what is done by hand through `world.touched`, and longer work through the state.
+- **Birthdays** come by themselves: `since` in a mascot's save is the day it moved in, and `feted` how many were held. `hush: () => boolean` is true while none is to begin, during a film or a focus timer for example.
 - **Seasons**: an outfit with a `season` is given to everybody who lives here once that has begun, and stays theirs. `SEASONS` in [`rules.js`](rules.js) says when each one is. With the setting `season` they put the festive ones on by themselves while you have picked nothing: a small one every day, and the whole costume (`slots.full`) on the days its `big` names.
 - **Rewards**: an outfit, colour or snack with `reward: 'shared'` is for something people did on your page. It has no price, no season brings it, the setting `unlocked` leaves it closed, and `onShow(kind, thing, own)` says whether to list it yet. With `reward: 'tip'` it is a thank-you for a tip: `sealed(kind, thing, own)` is true until it is theirs, for a page that shows it with a seal on it before that. `award('shared')` gives it to every mascot for good, one of them says so (`rewardNew`), and it returns `true` when somebody got something new. The save remembers the award, so whoever moves in later gets theirs too, and starting over keeps it.
 - **Characters**: a pack says what its mascot starts with the others (`pranks`: chase, wake, fish, lullaby, tower, campfire) and how it takes such things. `world.together.play('chase', null, true)` shows one now, `together.possible(id, ids)` says whether these mascots can.
-- **Friends and rivals**: what they do to each other is remembered (`save.bonds`), and friends share while rivals get even. `world.together.tie(a, b)` gives `'friends'`, `'rivals'` or `''`. `world.together.scenes()` lists every scene those on the page can play, for buttons, and `world.together.start(id, pet)` plays one.
+- **Friends and rivals**: every pair remembers what happened between the two (`save.bonds` is how they get along, from -12 to 12, and `save.ties` why). They come closer a little each day, everybody has room for three or so real friends, and at most two pairs don't talk to each other at a time. Whoever took something can say sorry, one try a day, and the third is enough (`sorry: true` in the pack); everybody else has had enough of it after a week. All rules are in [`ties.js`](ties.js), without a page. `world.together.tie(a, b)` gives `'friends'`, `'rivals'` or `''`. `world.together.scenes()` lists every scene those on the page can play, for buttons, and `world.together.start(id, pet)` plays one. Some scenes are only for friends, some only for two certain ones (`friends.js`, `pairs.js`); a button plays them all.
+- **The pinboard**: `boardOf(save, ids)` in [`board.js`](board.js) says where everybody's photo hangs and which strings go from one to the other, `drawBoard(packs, board, dressOf, chosen)` draws it, and `whyOf(save, a, b, …)` says why in words.
+- **A story in small parts**: with `stories: { hush, told }` a story goes on at the end of an easter egg somebody played by himself, one part a day at most ([`story.js`](story.js)). `hush()` is true while it has to wait, and `told(part, scene)` says that a part has been told. `mascots.story` is how far it is: `{ id, parts: [{ by, day, egg }], end, seen }`, or `null` without the option, and `readStory()` says that people have looked at it. The setting `stories` turns it off. What the chest gives is a hat for everybody and a few coins.
 - **How often** anything happens by itself is in `odds.js`, all of it: pauses, what comes next, and a clock each for easter eggs, scenes and stolen shows. The clocks count time on screen and are saved, so a rare gag stays rare after a restart. An easter egg nobody has seen yet has a clock for itself (`GAP.fresh`): about one in eight hours on screen for all of them together, the first few sooner. Those that were found play as often as before. `test/odds.test.mjs` measures the rates.
 - **Secrets**: whoever is near watches, and somebody may walk in and take the bow (`twists.js`). `mascots.mute('bruno', 'flood')` stops one that was found from playing by itself, `mascots.mute('bruno', 'flood', false)` lets it again; the list is `settings.muted`. It still counts as found and plays when you ask for it.
 - **Water**: a secret can flood the page (`s.water()`, `water.js`). Everybody lower than the surface swims, or sinks.
@@ -62,43 +65,47 @@ mascots.world.onMoment('done');
 
 They stay out of the way: a mascot in front of a button walks aside, and turns see-through while the pointer is on that button. People who ask for less motion get still poses.
 
-| File                      | What it does                                                    |
-| ------------------------- | --------------------------------------------------------------- |
-| `store.js`                | Settings and progress, the front door                           |
-| `world.js`                | The layer: places, clock, what the page says                    |
-| `pet.js`                  | One mascot: moving, reacting, your hand                         |
-| `animator.js`             | Plays the drawings and changes smoothly between them            |
-| `scene.js`                | The stage for secrets                                           |
-| `sound.js`                | Makes the sounds and decides when one is heard                  |
-| `tunes.js`                | The tunes of the easter eggs, all our own                       |
-| `carol.js`                | The carol in parts, and who gets which                          |
-| `beat.js`                 | Listening to music together: one beat for all, and their places |
-| `company.js`              | Keeping you company while you type                              |
-| `reach.js`                | How much room a mascot takes, measured from its drawing         |
-| `band.js`                 | What the band plays, with an instrument for everybody           |
-| `voices.js`               | Ready-made voices for a mascot somebody makes                   |
-| `speaker.js`              | The loudspeaker for a sound switch, as an svg path              |
-| `plays.js`, `twists.js`   | More scenes for several, and other endings for secrets          |
-| `shadow.js`               | The shadow that grows behind who tells the story by the fire    |
-| `water.js`                | Water over the page                                             |
-| `together.js`             | What they do with each other                                    |
-| `mischief.js`             | Tricks that are meant well                                      |
-| `pail.js`                 | The bucket of water, hanging from whoever carries it            |
-| `pesky.js`                | What they do to annoy each other                                |
-| `pranks.js`               | What they do to each other because of what they are like        |
-| `visitor.js`              | Another mascot who comes by for a scene                         |
-| `nap.js`                  | No step between two pictures while nobody moves                 |
-| `tag.js`                  | The name of a thing on the ground, when the pointer rests on it |
-| `wishes.js`, `cloud.js`   | What one of them would like today, and the cloud that shows it  |
-| `parcels.js`              | The snail post in numbers: how often, and what is in it         |
-| `post.js`                 | A new version: when to ask for it, and the parcel               |
-| `snail.js`, `finds.js`    | The snail, its bundle, and things lying by themselves           |
-| `snailpost.js`            | Its way there, the opening and the way home                     |
-| `treasures.js`            | What can't be bought, and which bundles it is in                |
-| `kitchen.js`, `sewing.js` | Snacks and clothes a pack didn't bring itself                   |
-| `little.js` `things.js`   | Helpers, things, food and the ball                              |
-| `rules.js` `book.js`      | Levels, saving, secrets and achievements, without a page        |
-| `icons.js`                | The medals of the achievements                                  |
+| File                                   | What it does                                                      |
+| -------------------------------------- | ----------------------------------------------------------------- |
+| `store.js`                             | Settings and progress, the front door                             |
+| `world.js`                             | The layer: places, clock, what the page says                      |
+| `pet.js`                               | One mascot: moving, reacting, your hand                           |
+| `animator.js`                          | Plays the drawings and changes smoothly between them              |
+| `scene.js`                             | The stage for secrets                                             |
+| `sound.js`                             | Makes the sounds and decides when one is heard                    |
+| `tunes.js`                             | The tunes of the easter eggs, all our own                         |
+| `carol.js`                             | The carol in parts, and who gets which                            |
+| `beat.js`                              | Listening to music together: one beat for all, and their places   |
+| `company.js`                           | Keeping you company while you type                                |
+| `reach.js`                             | How much room a mascot takes, measured from its drawing           |
+| `band.js`                              | What the band plays, with an instrument for everybody             |
+| `voices.js`                            | Ready-made voices for a mascot somebody makes                     |
+| `speaker.js`                           | The loudspeaker for a sound switch, as an svg path                |
+| `plays.js`, `twists.js`                | More scenes for several, and other endings for secrets            |
+| `shadow.js`                            | The shadow that grows behind who tells the story by the fire      |
+| `water.js`                             | Water over the page                                               |
+| `together.js`                          | What they do with each other                                      |
+| `mischief.js`                          | Tricks that are meant well                                        |
+| `pail.js`                              | The bucket of water, hanging from whoever carries it              |
+| `pesky.js`                             | What they do to annoy each other                                  |
+| `pranks.js`                            | What they do to each other because of what they are like          |
+| `visitor.js`                           | Another mascot who comes by for a scene                           |
+| `nap.js`                               | No step between two pictures while nobody moves                   |
+| `tag.js`                               | The name of a thing on the ground, when the pointer rests on it   |
+| `wishes.js`, `cloud.js`                | What one of them would like today, and the cloud that shows it    |
+| `story.js`                             | A story in small parts: when the next one comes, and what is kept |
+| `storytelling.js`                      | What happens in each part, with its pictures in `story-art.js`    |
+| `parcels.js`                           | The snail post in numbers: how often, and what is in it           |
+| `post.js`                              | A new version: when to ask for it, and the parcel                 |
+| `birthday.js`, `party.js`              | When somebody has a birthday, and what they make of it            |
+| `cakes.js`, `bakery.js`, `cake-hat.js` | The cakes, the trolley and the hat, and how cakes are drawn       |
+| `snail.js`, `finds.js`                 | The snail, its bundle, and things lying by themselves             |
+| `snailpost.js`                         | Its way there, the opening and the way home                       |
+| `treasures.js`                         | What can't be bought, and which bundles it is in                  |
+| `kitchen.js`, `sewing.js`              | Snacks and clothes a pack didn't bring itself                     |
+| `little.js` `things.js`                | Helpers, things, food and the ball                                |
+| `rules.js` `book.js`                   | Levels, saving, secrets and achievements, without a page          |
+| `icons.js`                             | The medals of the achievements                                    |
 
 ## Mascots people add themselves
 

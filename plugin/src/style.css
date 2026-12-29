@@ -1299,6 +1299,18 @@ label.pxm-field {
   border-radius: 4px;
   overflow: hidden;
 }
+.pxm-tried {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px 6px;
+}
+.pxm-tried > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
 .pxm-problems {
   margin: 0;
   padding-left: 18px;
@@ -1410,6 +1422,78 @@ label.pxm-field {
   .pxm-ui .pxm-switch::after {
     transition: none;
   }
+}
+
+/* the pinboard: one picture, and a button on each photo with the name under it */
+.pxm-board {
+  position: relative;
+  margin: 10px auto 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #7a5230;
+}
+.pxm-board > canvas {
+  display: block;
+}
+.pxm-board > button {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 4px 5px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #241c30;
+  font: 17px/1 var(--pxm-pixel);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+.pxm-ui .pxm-board > button[type]:hover:not(:disabled):not(.pxm-key) {
+  background: #ffd45e33;
+}
+.pxm-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+div.pxm-notes > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  white-space: normal;
+}
+.pxm-paper {
+  padding: 9px 12px 10px;
+  border-left: 5px solid #7fd46a;
+  background: #fff3c4;
+  color: #241c30;
+}
+.pxm-paper.pxm-best {
+  border-color: #ffc83d;
+}
+.pxm-paper.pxm-rivals {
+  border-color: #f0506a;
+}
+.pxm-paper > * {
+  display: block;
+}
+.pxm-paper > b {
+  font: 19px/1.1 var(--pxm-pixel);
+}
+.pxm-paper > em {
+  margin: 1px 0 5px;
+  font-style: normal;
+  font-weight: 600;
+}
+.pxm-paper > small {
+  color: #4b4258;
+  font-size: 12px;
+}
+.pxm-paper > small + small {
+  margin-top: 3px;
 }
 /* ---- the book of moments, see book.js: what asks, what looks out from behind the panel, and the book itself ---- */
 .pxm-over-page {

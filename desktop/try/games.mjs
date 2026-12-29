@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { begin, check, failed, linux, until, wait } from './kit.mjs';
+import { begin, check, failed, linux, mac, until, wait } from './kit.mjs';
 
 if (!process.argv.includes('--keys')) {
   console.log('this moves the pointer: only with --keys');
@@ -51,20 +51,43 @@ const shot = name => tell(`shot ${path.join(out, `games-${++n}-${name}.png`)}`),
       q,
       text,
     ),
-  click = async (q, text) => {
+  click = async (q, text, rest = 250) => {
     const p = await until(() => spot(q, text), 5000);
     if (!p) return check(`there is ${q} ${text || ''}`, false);
     await go(...p);
-    await wait(250);
+    await wait(rest);
     await tell('down');
     await wait(60);
     await tell('up');
   },
   on = () => page.run(() => pixelMascots.store.world.games.on?.id || ''),
+  why = () => page.run(() => pixelMascots.store.world.games.ended),
   count = id => page.run(id => pixelMascots.store.save.pets[id].n?.played || 0, id),
   /* over its head and through the small menu, the way you would */
   play = async (id, name, face) => {
-    const p = await until(() => page.run(id => (p => !p.busy && [p.x, p.y - p.high / 2])(pixelMascots.store.pet(id)), id), 15000);
+    /* nobody stands in front of it, or the click is theirs, and both are where they mean to be */
+    const t0 = Date.now(), // a small Mac's Dock has no room for that: after a while they stand as far apart as they can
+      p = await until(
+        () =>
+          page.run(
+            (id, tight) => {
+              const { store } = pixelMascots,
+                p = store.pet(id),
+                q = store.world.pets.find(q => q !== p);
+              if (p.busy || q?.busy) return null;
+              if (!q || tight || Math.abs(q.x - p.x) > q.half + p.half + 60) return [p.x, p.y - p.high / 2];
+              q.go(() => q.walk(innerWidth * (p.x > innerWidth / 2 ? 0.15 : 0.85))); // there is room, on a small screen too
+              return null;
+            },
+            id,
+            Date.now() - t0 > 8000,
+          ),
+        30000,
+      );
+    if (!p) {
+      const at = () => pixelMascots.store.world.pets.map(q => [q.id, Math.round(q.x), Math.round(q.half), q.busy, q.status]);
+      return check(`${id} is free, with nobody in front`, false, await page.run(at));
+    }
     await go(...p);
     await wait(300);
     await page.run(id => {
@@ -77,6 +100,15 @@ const shot = name => tell(`shot ${path.join(out, `games-${++n}-${name}.png`)}`),
     await click('.pxm-quick button', 'Play');
     await wait(400);
     if (face) await shot(`${face}-games`);
+    check(
+      'every game can be read and pressed',
+      await page.run(() => {
+        const e = document.querySelector('.pxm-quick'),
+          c = e.getBoundingClientRect(),
+          l = [...e.querySelectorAll('.pxm-tiles button')].map(b => b.getBoundingClientRect());
+        return l.length === 3 && l.every(r => r.left >= c.left && r.right <= c.right && r.top >= c.top && r.bottom <= c.bottom);
+      }),
+    );
     await click('.pxm-quick button', name);
     return until(on, 10000);
   };
@@ -98,18 +130,23 @@ try {
   if (only.includes('rps')) {
     check('rock, paper, scissors begins', (await play('gus', 'Rock', 'rps')) === 'rps');
     const free = '.pxm-hand.pxm-on button';
+    /* Gus shows what would have beaten you the last time. One after the other would be the same as his every time, this way round you win */
     for (let i = 0; i < 9; i++) {
       await until(async () => (await spot(free)) || !(await on()), 12000);
       if (!(await on())) break;
       if (!i) await shot('rps-hands');
       await wait(500);
-      await page.run((free, i) => (document.querySelectorAll(free)[i % 3].id = `choice${i}`), free, i);
-      await click(`#choice${i}`);
+      await page.run((free, i) => (document.querySelectorAll(free)[(i * 2) % 3].id = `choice${i}`), free, i);
+      /* now and then you think about it, with the pointer at rest: the click is no typing */
+      await click(`#choice${i}`, '', i % 2 ? 250 : 1900);
       await wait(900);
       if (!i) await shot('rps-shown');
       await until(async () => !(await spot(free)), 2000);
     }
-    check('it is played to its end', !!(await until(async () => !(await on()), 15000)) && (await count('gus')) === 1);
+    check('it is played to its end', !!(await until(async () => !(await on()), 15000)) && (await count('gus')) === 1, [
+      await count('gus'),
+      await why(),
+    ]);
     await wait(2500);
   }
   if (only.includes('catch')) {
@@ -131,7 +168,7 @@ try {
       if (Date.now() - t0 > 7000 && !fs.existsSync(path.join(out, 'games-catch.png')))
         await tell(`shot ${path.join(out, 'games-catch.png')}`);
     }
-    check('and is over after a while', !(await on()) && (await count('bruno')) === 1);
+    check('and is over after a while', !(await on()) && (await count('bruno')) === 1, [await count('bruno'), await why()]);
     await wait(3000);
   }
   if (only.includes('sneak')) {
@@ -159,18 +196,30 @@ try {
         await put(at[0] + (to[0] - at[0]) * k, at[1] + (to[1] - at[1]) * k);
       }
     }
-    check('and ends', !(await on()) && (await count('gus')) === was + 1);
+    check('and ends', !(await on()) && (await count('gus')) === was + 1, [was, await count('gus'), await why()]);
     await wait(4000);
   }
   if (only.includes('window')) {
-    await tell('front one');
+    if (!linux) {
+      await tell('new two 700 120');
+      await tell('new one 380 120');
+    }
+    /* a Mac lets no program come to the front by itself, only by a click */
+    const front = async (name, x) => {
+      if (!mac) return tell(`front ${name}`);
+      await go(x, 230);
+      await tell('down');
+      await wait(60);
+      await tell('up');
+    };
+    await front('one', 530);
     await wait(2500);
     check('one begins', (await play('bruno', 'Rock')) === 'rps');
     await until(() => spot('.pxm-hand'), 8000);
     await put(at[0] + 3, at[1]);
     await wait(1500);
     await put(at[0] - 3, at[1]);
-    await tell('front two');
+    await front('two', 850);
     check('a click on another window ends it', !!(await until(async () => !(await on()), 6000)));
     check('and nothing is left of it', !!(await until(async () => !(await spot('.pxm-hand, .pxm-score')), 3000)));
     await wait(3000);

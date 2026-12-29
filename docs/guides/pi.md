@@ -26,6 +26,7 @@ Then start Pi, or type `/reload` if it is running. A window asks who moves in.
 - In the way? **Settings › Sound** in the panel has a quiet mode. There are no sounds in Pi.
 - While you work, a post snail brings a bundle, at most twice a day: snacks, sometimes coins, and now and then something to wear. Click it, and one of them opens it. The snail puts it down and leaves again while you go on working, and the bundle waits for you.
 - Now and then one of them would like something: a picture with a friend, a snack, its hat on. It says so in a speech bubble. Click it, and it happens and brings a coin. It is one wish a day, and when you do nothing it goes away by itself. The switch is **Wish for something now and then** in the settings.
+- They keep an album, a page in the panel. Now and then one of them takes a picture of something special and puts it in there, and a red number says how many are new. **Older** and **Newer** go from one to the next, **Save** and **Save film** put it into your `Downloads` folder, still or moving, and **Discard** throws it away. **Keep this moment** under **Care** takes one of the last ten seconds. The pictures stay in `~/.pi/agent/pixel-mascots/book`.
 - Rather nobody at all? Turn off **Settings › Mascots › Show mascots**, and they all leave until you switch it on again. Levels and clothes stay.
 
 ## Update and remove

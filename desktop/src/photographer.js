@@ -18,9 +18,10 @@ export const REST = 10 * 60e3, // ms between two pictures nobody asked for, twic
   LANDS = 6000; // ms until whoever found something in the air is down again and plays what belongs to it
 
 const TAKES = ['photo', 'selfie'], // they take one themselves
+  STORY = 'tornmap', // and a part of the story goes into the book by itself, nobody comes or asks
   /* what all of them do together, or what there is only now and then: the first time counts as it does for an easter egg */
   BIG =
-    'party heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal standoff bathhouse pile tilt vee heist wall shimmer street tempest fountains taller'.split(
+    'party birthday heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal standoff bathhouse pile tilt vee heist wall shimmer street tempest fountains taller headcount'.split(
       ' ',
     );
 
@@ -55,6 +56,7 @@ const castOf = (w, on) => w.pets.filter(p => p === on.run.pet || p.part === on.r
 export class Photographer {
   /* world(): the one there is now   list(): the last seconds   on(): may they?   hush(): but without anybody coming or asking
      known(id, egg): was that seen before   pictured(on): is there a picture of it in the book
+     part(on, shots, n): part n of the story has been told
      taken({ by, shots, on, first, quiet }): there is a picture; gives what it became, or nothing when there was nothing to see */
   constructor({
     world,
@@ -63,6 +65,7 @@ export class Photographer {
     hush = () => false,
     known,
     pictured = () => true,
+    part = () => {},
     taken,
     asking = () => false,
     missed = () => 0,
@@ -70,7 +73,7 @@ export class Photographer {
     clock = () => performance.now(),
     top = () => 0,
   }) {
-    Object.assign(this, { world, list, on, hush, known, pictured, taken, asking, missed, dice, clock, top });
+    Object.assign(this, { world, list, on, hush, known, pictured, part, taken, asking, missed, dice, clock, top });
     this.last = -Infinity;
     this.runs = new Map(); // what goes on, and what is to become of it
     this.owed = []; // seen for the first time, and nobody has taken it
@@ -116,7 +119,7 @@ export class Photographer {
           : without && BIG.includes(on.id),
       /* found before there were pictures, or when nobody could take one: the next time it is taken */
       often = without ? 1 : OFTEN[on.kind],
-      goes = !TAKES.includes(on.id) && (first || (!hush && this.rested && this.dice() < often));
+      goes = !TAKES.includes(on.id) && on.id !== STORY && (first || (!hush && this.rested && this.dice() < often));
     return {
       ...on,
       on,
@@ -154,6 +157,10 @@ export class Photographer {
       }
       this.runs.delete(run);
       r.shots = shotsOf(this.list(), run); // whoever is still on the way there may take longer than they are kept
+      if (r.id === STORY) {
+        if (run.told && r.shots.length) this.part(r.on, r.shots, run.part);
+        continue;
+      }
       /* no goal, no picture: the next time */
       if ((r.first || lost) && !missedIt(r.on)) this.owed.push({ ...r, r, over: now, shots: r.shots });
       if (hush) continue;

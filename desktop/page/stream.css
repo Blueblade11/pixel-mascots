@@ -14,7 +14,35 @@ canvas#front {
   image-rendering: pixelated;
 }
 [hidden] {
-  display: none;
+  display: none !important;
+}
+/* a celebration lies over everything, and clicks go through it */
+#cheers {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.cheer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+/* the name of a viewer can be read whoever stands in front of them */
+.cheer.tag {
+  z-index: 4;
+}
+/* one of them is in the air, or all of them are on the stage */
+.elsewhere,
+.behind {
+  visibility: hidden;
+}
+.behind * {
+  visibility: hidden !important;
 }
 #floor {
   position: absolute;

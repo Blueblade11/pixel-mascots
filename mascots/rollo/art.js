@@ -375,6 +375,8 @@ const BALLWAY = t => t < .68 ? [10 + 46 * t / .68, 28 - 25 * arc(t / .68)] : [56
 const THUMP = f => { const p = f % 12, big = f > 35 ? 1.5 : 1, up = p < 7 ? ease(p / 6) : p < 9 ? 1 - ((p - 6) / 2) ** 2 : 0, k = ease(ramp(f, 0, 4)) * (1 - ease(ramp(f, 47, 54))); return { p, big, up, k, hop: f < 48 && p > 7 && f > 6 ? arc(ramp(p, 7.5, 12)) * big : 0 }; };
 /* all his colours at once, stirred round */
 const STIR = (f, n) => (x, y) => kind((x + 5 * Math.sin(y / 3 + TAU * f / n) + f * 100 / n) / 5);
+/* t: how far it is, 0 to 1. He leans back with every heave */
+const LAMPED = t => { const [a, b, c] = [[.04, .36], [.42, .78], [.84, .92]].map(([a, b]) => t > a && t < b), n = a ? (t - .12) / .063 : (t - .5) / .0575, h = (a && t > .12 && t < .31 || b && t > .5 && t < .73) && n % 1 < .6; return a || b || c ? { mouth: 'yawn', eye: h ? 'shut' : 'wide', hx: h ? 1 : -1, hy: h ? -1 : 0, dx: h ? 1 : 0 } : { eye: t > .92 ? 'happy' : 'open', lx: -1, ly: t > .38 && t < .84 ? -1 : 1 }; };
 const A = {
   // waiting
   'idle-calm': { group: 'idle', name: 'Calm', pose: f => ({ lx: f < 16 ? -1 : f < 26 ? 1 : -1, ly: f > 15 && f < 26 ? -1 : 0, curl: .15 * wave(f), track: true }) },
@@ -1111,6 +1113,10 @@ Object.assign(A, {
   'egg-hit': { group: 'part', once: 1, name: 'Hit by a snowball', pose: f => ({ eye: f < 6 ? 'shut' : 'open', mouth: f < 6 ? 'open' : 'flat', hx: f < 3 ? 2 : 0, dx: f < 3 ? 1 : 0, fill: (x, y) => y < 24 + 4 * Math.sin(x) + 4 ? '#f3f6ff' : GREEN }) },
   'egg-nose': { group: 'part', once: 1, name: 'Looks at it closely', pose: f => ({ hx: -Math.round(3 * ramp(f, 4, 10) * (1 - ramp(f, 40, 46))), hy: Math.round(3 * ramp(f, 4, 10) * (1 - ramp(f, 40, 46))), lx: -1.4, ly: .8, eye: f > 34 ? 'wide' : 'open', mouth: 'flat' }) },
   'egg-lick': { group: 'part', name: 'Licks your pointer', pose: f => ({ mouth: 'yawn', eye: 'wide', hx: -1, track: true }) },
+  /* his lamp: his tongue is out while it fetches the stone, the lamp, and while it is at the switch. The tongue itself is drawn by the page (LICKS in player/spots/lamp.js) */
+  lamp: { group: 'part', once: 1, len: 77, name: 'Sets up his lamp', pose: f => LAMPED(f / 77) },
+  unlamp: { group: 'part', once: 1, len: 68, name: 'Puts his lamp away', pose: f => LAMPED(1 - f / 68) },
+  flick: { group: 'part', once: 1, len: 10, name: 'Turns the light off', pose: f => (f > 0 && f < 8 ? { mouth: 'yawn', eye: 'half', hx: -1 } : { eye: 'half' }) },
   'egg-ew': { group: 'part', once: 1, name: 'That was not a fly', pose: f => ({ mouth: f < 26 ? 'blep' : 'sad', eye: f < 6 ? 'wide' : f < 26 ? 'shut' : 'half', dx: f > 5 && f < 24 && f % 4 < 2 ? 1 : 0, hy: f < 26 ? 1 : 0 }) },
   'egg-egg': { group: 'egg', raw: 1, name: 'A strange egg', about: 'He hatches it by accident', pose: () => ({ air: true }), prop: (d, f, P, o) => { const l = layer(); ell(l, 34, 38, 7.6, 9.6, '#fff6e2'); stamp(d, l); for (const [x, y, r] of [[30, 35, 2], [37, 40, 2.4], [35, 32, 1.4], [30, 43, 1.4]]) ell(d, x, y, r, r, o.tone || '#22d3ee'); if (o.crack) for (const [i, j] of [[27, 37], [28, 36], [29, 37], [30, 38], [31, 37], [32, 36], [33, 37], [34, 38], [35, 37], [36, 36], [37, 37], [38, 38], [39, 37], [40, 36], [41, 37]].slice(0, o.crack * 5)) put(d, i, j, INK); } },
   'egg-yarn': { group: 'part', raw: 1, name: 'Runaway yarn', pose: () => ({ air: true }), prop: d => { const l = layer(); ell(l, 34, 26, 23, 23, '#e8507a'); stamp(d, l); for (const [cx, cy, r] of [[20, 14, 14], [20, 14, 18], [20, 14, 22], [50, 40, 15], [50, 40, 19], [46, 8, 12], [46, 8, 16], [16, 44, 14], [16, 44, 18]]) for (let i = 0; i < 160; i++) { const x = cx + Math.cos(TAU * i / 160) * r, y = cy + Math.sin(TAU * i / 160) * r; if (Math.hypot(x - 34, y - 26) < 21.5) put(d, x, y, r % 4 ? '#ff8fb1' : '#b83560'); } } },

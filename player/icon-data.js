@@ -46,6 +46,10 @@ export const ENAMEL = {
   brick: '#7d5f43',
   nimbo: '#3f4c94',
   nook: '#55525e',
+  dunk: '#356a62',
+  mop: '#6f7a3a',
+  lump: '#8a3346',
+  noodle: '#3a5a66',
 };
 /* runs of one colour, from the top left, row by row: '12.3k' is twelve empty pixels and three dark ones. In front of it
    the enamel, and '*' when it is gold wherever nobody says what metal it is */
@@ -236,6 +240,73 @@ export const ICONS = {
       'nook 164.24k7.k24hk6.k2h2rh2yh2n14hk6.k2h2rh2yh2n14hk6.k24hk6.k22j3k6.k22j3k6.k22j3k6.k3j2l17j3k6.k4j2l16j3k6.k5j2l8j2h5j3k6.k6j2l7j2h5j3k6.k5j2l15j3k6.k4j2l10j3w3j3k6.k3j2l4j6lj3w3j3k6.k9j6lj3w3j3k6.k22j3k6.k22j3k6.k22j3k6.k22j3k6.k22j3k7.24k',
     painted:
       'nook 109.6k25.k6hk7.2k14.kh6khk5.kmMk8.18k2.kmMk7.k14n4N2kmMk8.k14n4N2kmMk8.k14n4N2kmMk8.k14n4N2kmMk8.k4W2n3Wn8WkmMk10.4k2n3kn9kmMk10.k2wk2nk2wk3w4W2kmMk10.k2wk2nk6w4WkmMk11.k3w2kr3y3b4W4k11.k3w3r3y3b3Wk3nNk10.k3w3r3y3b3Wk3nNk10.k3w3r3y3b3Wk3nNk10.k3w3r3y3b3Wk3nNk10.k12w3Wk3nNk10.k12w4W4k11.k2W10h4Hk14.k2W10h4Hk14.k2W10h4Hk14.k2W10h4Hk14.k2W10h4Hk15.16k',
+  },
+  dunk: {
+    'keys-5':
+      'dunk 136.5k25.2k5y2k22.ky2c6yk21.k4c5yk20.k2y2c3k4y12k8.k3yk2.k16yk7.k3yk2.k16yk7.k3y4k3y13Yk7.k3yk2rk2y2Y5k2y2k3yk8.k2yk2rky2Yk4.k2y2k3yk8.k3yk2rk2Yk4.k2y2k3yk9.2kyk2r3k5.k2yk.3k12.4krk7.2k17.k3c5k23.k8c6k16.k15c3k13.k4c3r11ck12.k7c4r7ck12.k3c4h4c3r3ck12.k8c4h6ck12.k3t15ck13.3k5t10ck16.5k6t3ck22.6k3tk28.3k',
+    'peas-10':
+      'dunk 142.2k29.k2nk27.knl2nk26.k5nk23.3k5nk.2k19.k6nN2nk2nk17.knl9nl2nk16.k15nk15.k4nN4nN5nk14.k5nl9n2k13.knl9nl6nk12.k15nl3nk9.24k7.k24hk6.k16w8Wk7.k14w8Wk8.k22bk9.k20bk10.k12w8Wk11.k11w7Wk13.k10w6Wk15.k8w6Wk17.kw11Wk19.k10Wk21.10k',
+    'letters-5':
+      'dunk 60.k30.kwk28.kwhk26.2kwhwk25.k3whWk24.k3wh2Wk23.k3w3Wwk23.k2w4Wk23.k3w3Wwk23.k2wh3Wk8.17k2wh2Wk8.km15wkwhw2Wk8.kcm13wkwh2wW2k8.k2cm12wkwhw2ktk8.k4cm11w3k2ctk8.k5cm4w2r4w5ctk8.k6cm2w4rwm6ctk8.k7cm2rq2Rr7ctk8.k7ct2r4Rt6ctk8.k6ctc2r4Rct5ctk8.k5ct3cr4R2ct4ctk8.k3c2t5cr2R4c2t2ctk8.k2ct16ctctk8.kct18c2tk8.kt20ctk8.k22tk9.22k',
+    'tea-10':
+      'dunk 107.a4.a4.a21.a4.a4.a20.a4.a4.a22.a4.a4.a21.a4.a4.a21.a4.a4.a20.a4.a4.a49.18k13.kw16mWk12.k18bw2k10.k12w6W3wk9.k12w6W3wk10.k16qWk3wk9.k2wr3wr3wr3WrW2k3wk9.k10w6W2k3wk9.k10w6W4wk10.k10w6W4wk11.k9w5W3w2k13.k7w5W4k13.4k6w4W5k11.2k4wk5w3Wk5w2k8.k7w8k8wk7.k3w17W3wk8.2kw17Ww2k11.4k11w4k17.11k',
+    thrown:
+      'dunk 99.26k5.k26tk4.k6oO11oO7ok4.k6oO6ok4ok7ok4.k6oO7oko5k5ok4.k6oO8o7k4ok4.k15O9k2Ok4.k2oO12o12k4.k2oO3ok8o10kok4.k2oO4ok6o9kO2ok4.k2oO4ok6o8koO2ok4.k2oO5o14koO2ok4.k6O16k4Ok4.k4o18k4ok4.k5o17k4ok4.k5o16ko2k2ok4.k6o15k3okok4.k6o14k6ok4.k8O11k7Ok4.k3oO6o5k6oO4ok4.k3oO6okO9oO4ok4.k3oO6okO9oO4ok4.k3oO5okoO9oO4ok4.k3oO7oO9oO4ok5.26k',
+    ships:
+      'dunk 47.3k28.k3r4k24.k7rk23.k5r2k23.2k2r3k24.k2w2k2Wk24.k2w2k3Wk22.k3w2k3Wk21.k4w2k4Wk20.k4w2k5Wk18.k5w2k5Wk17.k6w2k6Wk16.k6w2k7Wk14.kw6r2k7Rk13.kw7r2k8Rk12.k8r2k8Rk11.k9r2k9Rk10.10kM11k9.k10tk11tk9.k21tk9.k12t8Mk11.k11m8Mk9.5k3m5k3M6k9.kb3abkmkb3ab3kb3ab2k7.k2a3b2ak2a3b2ab2a3b3ak5.k26bk5.k25bk5.k25bk6.25k',
+    hats: 'dunk 135.18k.k11.k17Z2knk10.k15Z3knlk10.k5Z8z5knlk10.k5Z8z4knl2Nk9.k5Z8z3kn4Nk10.k4Z8z2k2n3Nnk10.k4Z8z2k2n3Nnk10.k4Z8zk2nl3Nk11.k4Z8zk2nl2Nnk11.k5Z7zknln2Nk12.k5Z7zknlnNnk12.k5Z6zknl2nNk13.k11rknl2nk15.k10rkl2nk16.k10rkl3k14.3k10rRk2R3k11.k2jk4Z7z4k2jk9.k3jk4Z7z4k3jk7.k5j14k5jk7.k2j18k2jk9.kj18kjk11.5k10j5k17.10k',
+    feathers:
+      'dunk 149.k29.2kb2k15.5k6.k5bk13.k5nk4.k7bk11.k7nk2.k5bwk2bk9.k5nwk2nk.k4bB2kBb3k7.k5n2k2n3k3b2B2kB4ok6.k4nN2kN3yk3b5B4ok6.k3n5N4Yk2b5B4k7.k3n6N5kb4Bk12.k2n5Nk4vk5wk12.k6wk6vk4wk12.k5wk8vk3wk12.k5Wk5vwk2vk2wk12.k4Wk6v2k2v5k11.k4Wk4v2V2kV6yk10.k4Wk4v5V6Yk11.6k2v7V5k17.k3v5Vk23.k2v4Vk23.k5w3Wk22.k5w3Wk22.k5w3Wk22.k5w3Wk22.k5w3Wk23.8k',
+  },
+  mop: {
+    'combs-5':
+      'mop 165.22k9.k19a3Bk8.k19a3Bk8.k19b3Bk8.k19b3Bk8.k19b3Bk8.k19b3Bk8.k19b3Bk8.k3bk3bk3bk2bk3bk3Bk8.k3bk3bk3bk2bk3bk3Bk8.k3bk3bk3bk2bk3bk3Bk8.k3bk3bk3bk2bk3bk3Bk8.k3bk3bk3b4k3bk3Bk8.k3bk3bk3bk2.k3bk3Bk8.k3bk3bk3bk2.k3bk3Bk8.k3bk3bk3bk2.k3bk3Bk8.k3bk3bk3bk2.k3bk3Bk9.3k.3k.3k4.3k.3k13.k7.3k5.kok12.ko2k3.2k3o2k2.kok14.kOo3k2o3O2o2kok16.k2O2o2O3k2O2ok18.2k2O2k3.2k2Ok20.2k7.2k',
+    'cactus-10':
+      'mop 138.3k28.k3qk26.k2qy2qk25.kq3yq3k23.k2qy2qk2nk23.k3qknN2nk22.4k2nN3nk16.k3.k2nl3n4Nnk14.kwk.k3nl3n5Nn4k11.kw2k3nl2n7Nk3nk11.2k4nln7Nk5nk11.k4nln8Nk3nk12.k4nln9N3k10.k.2k4nl10Nk11.kwkwk3nln10Nk12.k.2k3nln10Nk.3k11.k3nln10N2k3nk11.k2nln9Nk.k3nk10.2k2nl2n8Nk.k3nk8.2kw2knl2n7Nk3.3k8.kw2k2.kl2n6Nk4.k11.k5.k3n4Nk4.knk17.k3n2Nk4.k3nk17.5k6.knk30.k',
+    'clips-5':
+      'mop 182.3k27.2k3y2k24.k7yk22.2k2yc4yk21.2k2y3c2Y2yk18.2krk3y5Yyk17.k2rqk2y7Yk15.2kr2q2rky6Yk14.2k2rq4rk2y5Yk13.k2r2q4r2R2ky2Y2k12.2kr2q4r4R5k13.k2rq3r5R2k16.2kr2q2r5R2k17.k2rq2r4R3k18.k4r4R2k22.kr4R2k25.k2R2k12.3k13.2k4.3k5.2k3w2k15.2k3w2k2.k3w2k2wk13.k3w2k2wk.k3w2k2wk13.k3w2k2wk.k3w2k2wk13.k3w2k2wk2.2k3w2k15.2k3w2k5.3k19.3k',
+    'pipes-10':
+      'mop 197.20k11.k20ck10.k20Mk10.k3tm3tm3tm3tm3tmk10.k3tm3tm3tm3tm3tmk10.k3tm3tm3tm3tm3tmk10.k20rk10.k20rk10.k20Rk10.k3tm3tm3tm3tm4k11.k3tm3tm3tm3tmk14.k3tm3tm3tm3tmk.k12.k3tm3tm3tm4k.ky2k10.k3tm3tm3tmk4.k3yk9.k3tm3tm3tmk4.ky2kyk8.k3tm3tm4k5.ky2kyk8.k3tm3tmk6.3ky2kyk8.k3tm3tmk5.k4yk.k9.k3tm4k5.k5yk11.k3tmk8.k5yk11.k3tmk8.k5yk12.4k10.k3yk28.3k',
+    thrown:
+      'mop 79.k30.kyk22.k6.k2yk6.k13.ky2k3.k3yk4.2kyk12.k3y2k.k4yk.2k3yk12.k5yk2yc2y2k5yk13.k7y2c8yk13.k2yc3y3c3y2c2yk14.k2y3cy4k4c2yk11.3k4yc2k4o2k2c3y3k6.2k7yk8ok7y2k3.k7y2ck4o3Ookc8yk3.k4y3ck2o2w2O2w2Ok3c4yk5.2k3y2ck2owk2Owk2Ok2c4yk8.k4yk2o8Okc3y2k10.2k2yk2o8Ok3yk13.k2ycko7Ok2c2yk12.k3yck2o6Ok2c3yk11.k2y3c2k4O2k4c2yk10.k3y2c3y4k4y2c3yk9.k9y3c9yk8.k6y2k2y2c3y2k6yk7.k2y4k.k3yc3yk.4k2yk8.2k6.k5yk6.2k18.k3yk27.k3yk28.kyk30.k',
+    blind:
+      'mop 47.kyk5.k23.k2yk3.kyk21.k3yk2.k2yk20.2k4yk.k3yk17.2k2o4kok4yk16.k10o4k16.k13ok16.k15ok9.k4.k8o5O4ok7.krk2.k6o11O2ok7.krk.k19qk8.krk21rk8.2k21rk8.2k21rk7.krk21rk7.kRk21Rk6.krRk21Rk6.krR2k2o17Ok6.krkR2k2o3O8k6Ok7.kRk2.k2oO10k4Ok8.kRk3.koO10k3Ok10.k5.koO8k3Ok18.ko10Ok20.2k7O2k23.7k',
+    hats: 'mop 47.kvk28.k2vk27.k4vk26.k4vk25.k6vk23.2k6v2k21.2k8v2k20.kr8kRk20.k7r3Rk20.k10wk18.3k10w3k15.k10r3R3rk14.k10r3R3rk14.k16rk15.3k10r3k15.3ky10ky3k12.2k2b14y2b2k9.k22bk8.k4b4B6b4B4bk8.kb20Bbk9.2k18B2k12.4k10B4k14.k3o10k3Ok14.k12o4Ok14.k12o4Ok14.k12o4Ok14.k12o4Ok15.16k',
+    wools:
+      'mop 168.5k6.5k15.k5ok4.k5ck13.k6oOk2.k6ctk11.ko4toO2o2k6ct2ck9.k2o4tO3ok6ct4ck8.k2o2t2Ot3ok4c5t2ck8.k3oO2t2o2Ok3c7tck8.k2oO4oO2ok2c9tk8.koO4oO2o4kc8tk9.k3o2Oo2k4q2k6tk11.koO2ok5qQ2qk4tk13.k2ok5qQ4qk2tk15.2k5qQ5qQ2k17.k3q2Qq5Qqk18.k2qQq7Qqk18.kqQ2q8Qk18.kQ2q9Qk18.k3q9Qk18.k3q8Q2k4.k14.k3q6Qkq2k2.kqk14.kq7Q2k2q2kqk16.2k2q2Q2k2.2k2qk19.4k6.2k',
+  },
+  lump: {
+    'cheese-10':
+      'lump 179.k29.2kck27.k2y2c2k23.2k3y4ck21.k5y5ck18.2k6y6c2k15.k6y2Yy7ck12.2k6y4Y8ck10.k9y2Yy8ck8.2k13y8ck7.k15y8ck6.k24yk6.k17y2O5yk6.kY16y3O4Yk6.kY3yO2YO9y3O4Yk6.kY3y3YO9y2Oy4Yk6.kY3yO2YO4y3O5y4Yk6.kY4y3O4y3O5y4Yk6.k12Y3O9Yk6.k13YO10Yk6.k24Yk7.24k',
+    'bell-10':
+      'lump 174.4k18.c8.k2c2yk8.c9.c7.k2c2yk7.c11.c6.6k6.c13.c3.3k4y3k3.c17.k10yk19.k9y2Yyk12.3c2.k10y4Yk2.3c10.k2y2c8y4Yk14.k2y3c8y3Yk13.k3y3c8y4Yk12.k3y2c9y4Yk12.k3y2c10y3Yk11.k16y4Yk10.k16y4Yk9.24k7.k24Hk6.k17j8k6.k17j8k6.k17j8k6.k17j8k7.24k',
+    'boxes-5':
+      'lump 170.k10.k19.kck8.kck18.k2ck6.k2ck18.kcqck4.kcqck18.k3qc4kc3qk18.kc2q2c2m2c3qck16.ktc3kc2mc3k2ck16.ktklklk2cklklkck16.ktklklk2cklklkck14.5klkl4klkl5k11.kt2k14t2kmk9.k4tk12tk4mk7.k4tk5m4t4mMk4mk5.k4tk6m4t4m2Mk4mk3.k5tk6m4t4m2Mk5mk3.k3tk7m4t4m3Mk3mk5.ktk8m4t4m4Mkmk7.2k8m4t4m4M2k9.k8m4t4m4Mk10.k8m4t4m4Mk10.k8m4t4m4Mk10.k8m4t4m4Mk11.20k',
+    'kittens-5':
+      'lump 109.6k24.2k6M2k20.2k10M2k17.k4M6k4Mk15.k3M2k6.2k3Mk13.2k2Mk5.k4.k3Mk11.2kh2k5.khk4.k3Mk10.2k2hk4.kh2k5.2kMk9.kMkhqh4khko2k3.2kokMk8.kMk8hk3o3k3okMk8.kMk8hkoq2oO2oqokMk8.kMk2hk4h2k4oO4okMk8.kMk8hk2ok3ok2okMk8.24k7.k17t7mk6.k24ck7.k4tM3tM3tM3tM5mk8.k16t6mk8.kt21Mk9.k5tM3tM3tM3mM2mk10.k14t6mk10.kt19Mk11.k13t5mk12.k13t5mk13.18k',
+    thrown:
+      'lump 147.5k17.w8.k5vk3.k20.k7vk.kck18.k3u5v2kckyk6.w9.kv3u4vk2c2yk13.y2.k2v3u3vkcky2k17.k6v2kc2ykVk17.k2v4k2cy2k2Vk15.5k4c2yk2v2Vk14.k5c4y2k2v3Vk14.k5y4k3v3Vk16.5k6v3Vk22.kv6Vk9.k.14kvk3Vk9.kyk14qky3k11.k15rRk14.k15rRk14.k15rRk14.kr15Rk6.w6.kyk14Rkyk13.k.14k.k48.a5.a5.a6.w11.a5.a5.a18.a5.a5.a',
+    internet:
+      'lump 133.22k9.k22Hk8.k22jk8.k2j18a2jk8.k2j3ak10ak3a2jk8.k2j2akt2k6a2ktk2a2jk8.k2j2ak3t6k3tk2a2jk8.k2j2aktq3t2m3tqtk2a2jk8.k2j2ak5tm3t3mk2a2jk8.k2j2ak2tlk3tlk3mk2a2jk8.k2j2ak2t2k3t2k3mk2a2jk8.k2j2bk5t2q2t3mk2b2jk8.k2j2bk3t6M3mk2b2jk8.k2j2bk9t3mk2b2jk8.k2j3b12k3b2jk8.k22jk8.24k7.k20W4hk6.k20W4hk5.k3W20H3hk4.k22W4hk3.k11W6H6W5hk2.k23W5hk3.28k',
+    coats:
+      'lump 140.k6.k23.khk4.knk21.k3hk2.k3nk19.kh2w2h2kn2l2nk18.kh2w2h2kn2l2nk18.k5h2k5nk18.k5h2k5nk15.4k5h2k5n5k10.k3o3kh2k2.2kn3k4yk8.k3cok2.k6.k.ky2c2yk8.k3c2ok2.6k2.ky2c3yk7.k5o3k6t3k6yk7.k4o2k10tk6yk7.k4ok2t3c7tk4yk9.5k2t2c8t5k14.k11tmk17.k12tmtk17.k10t2mk18.k9t3mk18.k2tm4t5mk19.k2t8mk21.2k6m2k24.6k',
+    hats: 'lump 47.2k29.k2yk27.k4yk27.k2yk27.k2v2Vk26.k2v2Vk26.k2v2Vk25.k3v3Vk24.k4vVyk23.k2v4y2Vk22.k2y3v3Vk22.k5v3yk21.k2v4y4Vk20.k6v4Vk20.12k17.3k6b6B3k13.k13w5Wk12.k13w5Wk12.k13w5Wk13.18k16.k9j4k18.k9r4k18.k9r4k15.4k9j7k11.k20Hk10.k20jk10.k20jk11.20k',
+  },
+  noodle: {
+    'noodles-10':
+      'noodle 58.k16.a13.kmk10.a4.a11.2kmk11.a3.a11.k2mk3.k7.a5.a9.km2k2.2kmk7.a4.a7.2kmk2.2k2mk8.a5.7k2mk2.k2m2k13.2k5ykm5km2k13.2k2yc2y2kmky2k2mk14.k2yYcyck2m3k2m3k14.kyYycYkm3k2m2kyYyk12.k2yYc2yYkykm2k3yYyk12.kyYyc4ycyk6yYyk9.2k3yc16y2k7.k2c20k2ck6.k16r8Rk7.k22yk8.k14r8Rk8.k14r8Rk9.k13r7Rk10.k12r8Rk11.k11r7Rk13.k10r6Rk15.k9r5Rk17.k7r5Rk19.k10Rk20.k10Rk21.10k',
+    'clock-5':
+      'noodle 78.4k22.2k3.k4yk3.2k14.2k2y2k.k4yk.2k2y2k11.k6yk.4k.k6yk9.k6y3k4r3k6yk8.k5yk10rk5yk8.k4yk12rk4yk8.k3yk6r2w6rk3yk9.kyk4r3w2h3wR3rkyk11.k4r4wk5wR3rk12.k3r4w3k5w2Rrk11.k3r5w3k6w2Rrk10.k3r5w3k4wWw2Rrk10.k3r5w3k6w3Rk10.k3rh4w3k5wh3Rk10.k3rh4w4k4wh3Rk10.k3r6w5kw2W3Rk10.k3r7w5k2W3Rk10.k3r9w2k3W3Rk11.k2rR9w3W3Rk12.k2r2R2wW4w4W3Rk13.k2r2R3w2h3W4Rk14.k3r3R4w6Rk15.2k2r10R2k15.kH2k2r8R2kHk14.kHk.2k2r4R2k.kHk13.kHk4.6k4.kHk13.k16.k',
+    'wires-10':
+      'noodle 79.4k27.k4yk26.kyc2yk25.k2ycyk21.y4.kyc2yk4.y17.y3.kyc2yk3.y21.k2ycy4k12.k10.kyc6yk8.k2.vk8.k2yc5yk8.kv2.2vk7.k8yk8.kv2.Vvk8.3k4yk8.k2v2.kVvk6.4k3y4k6.kvV2.kVvk5.k3ok2y2k3ok5.kvV3.kVvk4.k2ok3y2k3ok4.kvVk3.kVv2k3.k2ok2yk.k3ok4.kvVk4.kV2v2k.k2okyk2.k3ok3.k2vVk4.kV4v2k3Ok3.k3O2k.2kvVk6.kVk3vk3Ok3.k3O3k3vVk7.k2VkvV3k5.3kV3v2Vk9.2k2Vk10.kVv2V2k12.2k12.kV2k29.k51.y8.y21.y10.y',
+    'harp-10':
+      'noodle 77.k29.2kyk10.k15.2k4y2k7.kyk13.k4yY3y2k3.2k2yk13.k2y2YkY4y3k4yYk12.ky2Yk.k2Y8yYk13.k2yYk.a2k2Y3y2YyYk13.k2yYk.a2.2k3YkyYk14.k2yYk.a2.a.kakyYk15.k2yYk.a2.a2.akyYk15.k2yYk.a2.a2.ayYk3.2w11.k2yYk.a2.a2.ayYk3.w12.k2yYk.a2.a.kyYk3.2w13.k2yYka2.akyYk19.k2yYka2.akyYk19.k2yYka2.ayYk20.k2yYka.kyYk2.2w17.k2yYka.kyYk2.w18.k2yYkakyYk2.2w18.k2yYkakyYk22.k2yY2kyYk22.2k2yYkyY2k21.k10yk20.k10yk20.k10Yk20.k10Yk21.10k',
+    thrown:
+      'noodle 122.k19.3k8.krk17.k3Wk6.krk18.k3Wk5.krk17.3k3Wk4.krk16.2k2hk3Wk5.k16.k4hk3Wk3.k16.2k5hk3Wk2.kyk4.2k8.k7hk3Wk.kyk2.3k2rk4.3k8hk3W2kyk2.k3r2k4.k4W7hk3Wk.k4.3k6.k4W7hk3Wk15.k4W3H4hk3Wk.5k9.k4W7Hk3W2k5yk8.k4W7Hk3Wk.5k9.k4W7Hk3hk16.3k8Hk3hk.k4.2k11.k7Hk3h2kyk2.k2r3k9.2k5Hk3hk.kyk2.2k3rk10.k4Hk3hk2.kyk3.3k12.2k2Hk3hk3.k21.3k3hk5.k21.k3hk4.krk20.k3hk5.krk20.3k7.krk30.krk30.k',
+    prompts:
+      'noodle 163.26k5.k26Zk4.k2Z2rZ2yZ2n16Zk4.k2Z2rZ2yZ2n16Zk4.k26Zk4.k26zk4.k3zk3z8kz6k4zk4.k2zknkzk8wk6uk3zk4.k3zkn2k8wk6uk3zk4.k4zkn9kz6k4zk4.k3zknkz5kz7k6zk4.k2zknkzk5uk7wk5zk4.k3zk2zk5uk7wk5zk4.k7z13k6zk4.k3z9k2yk2z5k4zk4.k2zk8wk2yk2z2kw4k2zk4.k2zk8wk2yk2z2k3w3kzk4.k3z8kz2k3z2k5w3k4.k17z2k3w3kzk5.19kwk2w3k23.5k2w2k24.2k.5k29.2k',
+    hats: 'noodle 73.k12.k17.ktk10.ktk14.2k3tk8.k3t2k11.k6tk6.k6tk9.k4tq2tk6.k2tq4tk8.k3t3q2tk4.k3t2q3tk8.k2t4q3tk2.k3t4q2tk8.k2t5q2tk2.k3t4q2tk8.k2t2q14k2q2tk8.k2tqk4Z7z4kq2tk7.k3tqk4Z7z4kq3tk6.k3tqk4Z7z4kq3tk6.k3tqk4Z7z4kq3tk6.k3tqk4Z7z4kq3tk6.k3tqk4Z7z4kq3tk6.k4tk14rk4tk7.5kr12kr5k10.4k12z4k10.2k2z16Z2z2k7.kz22Zzk6.k4z16Z4zk6.k24zk7.2k20z2k10.4k12z4k16.12k',
+    furs: 'noodle 104.16k15.k16wk14.k16wk12.3k16w2k10.k3w16k2wk9.k5w3k6w3k4wk9.k4wk3tk4wk3vk3wk9.k3wk5tk2wk5vk2wk9.k2wk2twtm2t2k2vwvV2vkwk9.k2wk3t3mt2k3v3Vvkwk9.k2wk2t5m2k2v5Vkwk9.k3wk2t3mk2wk2v3Vk2wk9.k4wk2tmk4wk2vVk3wk9.k5w3k6w3k4wk9.k4wk3nk4wk3ok3wk9.k3wk5nk2wk5ok2wk9.k2wk2nwnN2n2k2owoO2okwk9.k2wk3n3Nn2k3o3Ookwk9.k2wk2n5N2k2o5Okwk9.k3wk2n3Nk2wk2o3Ok2wk9.k4wk2nNk4wk2oOk3wk9.k5w3k6w3k4wk9.k21wk10.21k',
   },
   unknown: {
     unknown:

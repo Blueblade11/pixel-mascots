@@ -12,6 +12,7 @@ import { clamp, one } from './rules.js';
 import { ease, hill, lerp, now } from './util.js';
 import { hop, sketch, splash, until } from './plays.js';
 import { RIVALS } from './rivals.js';
+import { FOLLOWERS } from './litter.js';
 import { MOVERS } from './neighbours.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a),
@@ -163,6 +164,7 @@ export { at, beside, face, holds, lend, near, over, quick, sulk };
 export const TWISTS = {
   ...RIVALS,
   ...MOVERS,
+  ...FOLLOWERS,
   /* the light follows whoever is more interesting */
   spotlight: {
     nice: true,
@@ -236,10 +238,10 @@ export const TWISTS = {
         s.sound('tada');
         s.burst(light.x, y - H * 0.6, ['#ffd45e', '#ffffff', '#ff9ec4'], 24, 100, 2 * u);
         await s.all([s._(p.act('done')), g.do(x => x.act('done'))]);
-        s.world.together.bond(p, q, 2);
+        s.world.together.bond(q, p, 2);
         return;
       }
-      s.world.together.bond(p, q, -1);
+      s.world.together.bond(q, p, -1);
       await s.walk(clamp(q.x - e * near(p, q, 0.6), ...p.range()), 'run');
       const off = g.do(async x => {
         x.dir = -e;
@@ -629,7 +631,7 @@ export const TWISTS = {
         await s._(g.do(x => x.act('done')));
         p.dir = d;
         await s._(p.act('thanks'));
-        s.world.together.bond(p, q, 2);
+        s.world.together.bond(q, p, 2);
         return;
       }
       /* or there are two who think so */
@@ -644,7 +646,7 @@ export const TWISTS = {
       g.do(x => x.loop(x.pick('quiet')));
       await show;
       await s.all([s._(p.act('tickle')), g.do(x => x.act('tickle'))]);
-      s.world.together.bond(p, q, 2);
+      s.world.together.bond(q, p, 2);
     },
   },
   /* somebody else has one, too */
@@ -782,7 +784,7 @@ export const TWISTS = {
           });
         await s.wait(700);
         await s.all([s._(p.act('tickle')), g.do(x => x.act('tickle'))]);
-        s.world.together.bond(p, q, 3);
+        s.world.together.bond(q, p, 3);
         return;
       }
       /* or one of them is quicker, and the other one comes with it */
@@ -868,7 +870,7 @@ export const TWISTS = {
       p.land(s.ground, p.x);
       face(p, q);
       await s.all([s._(p.act('thanks')), g.do(x => x.act('done'))]);
-      s.world.together.bond(p, q, 3);
+      s.world.together.bond(q, p, 3);
     },
   },
   /* it was this big, until somebody ate it */

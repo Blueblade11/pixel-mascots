@@ -1,6 +1,6 @@
 # Pixel mascots for OpenCode
 
-Eight small mascots that live on OpenCode's message box, in the desktop app and in the terminal. They show what your sessions are doing: thinking, writing, using a tool, sending out helpers, waiting for you, done or failed. In between they wander about, bring you things, eat, grow, play together and have secrets to find.
+Twelve small mascots that live on OpenCode's message box, in the desktop app and in the terminal. They show what your sessions are doing: thinking, writing, using a tool, sending out helpers, waiting for you, done or failed. In between they wander about, bring you things, eat, grow, play together and have secrets to find.
 
 <p><img src="docs/app.png" width="800" alt="The desktop app: the mascots on the message box, the paw in the title bar, and the panel with Nook on the stage"></p>
 <p><img src="docs/terminal.png" width="800" alt="The terminal: the mascots on the message box, and one line in the sidebar for feeding"></p>
@@ -24,12 +24,13 @@ It needs OpenCode 2.6 or newer. The [guide](https://github.com/DumiFlex/pixel-ma
 ## Use
 
 - The first time, a window asks who moves in. The others follow for coins, which levels and the snail post bring: while you work, a snail comes by with a bundle, up to twice a day.
+- Each of them has a birthday, counted from the day it moved in: a cupcake after a month, and every year a cake, a song and a hat nobody can buy.
 - `/mascots` opens the panel, and so does "Pixel mascots" in the command palette. The three dots beside a mascot do the same.
 - `/feed` gives everybody a snack. In the desktop app, the paw in the title bar opens a small menu for feeding, fetching and tricks; a click anywhere else closes it. In the terminal, one line in the sidebar feeds whoever's turn it is, and its cross takes the line away. Settings › App turns both off and on.
 - Behind each of them in the panel is a place of its own. **Outfits › Backgrounds** has their rooms, a meadow and trips too; a trip costs coins once, and then all of them can go.
 - What you want to watch, like feeding or a trick, closes the panel when it lies over them. Trying on clothes and settings leave it open.
 - Click them, stroke them, pick them up and put them down somewhere else.
-- In the terminal's panel, the arrows or Tab go from button to button, Enter presses, and 1 to 5 change the page.
+- In the terminal's panel, the arrows or Tab go from button to button, Enter presses, and 1 to 6 change the page.
 - In the app they can make sounds. Settings › Sound has the volume; all the way down is off.
 - Are they in the way? Settings › Sound has a quiet mode: sit still, only peek or hide.
 
@@ -38,6 +39,7 @@ It needs OpenCode 2.6 or newer. The [guide](https://github.com/DumiFlex/pixel-ma
 - In a session they walk on the message box and beside it, and Rollo hangs under the title. Settings › Places turns places off. On other pages they have the message box or the bottom of the window. OpenCode doesn't tell a plugin where messages or the sidebar are, so they can't stand on those.
 - Drop Rollo on or just below the title, and he hangs there. The others walk about on their own; Settings › Places says how much.
 - With the side panel open they walk on into it, up to the right edge of the window.
+- They keep a book of moments: the button with the open book, over the picture in the panel, or "Book of moments" in the command palette. Now and then one of them takes a picture of something special, and a red number says how many are new. **Save** puts one into your `Downloads` folder, and **Keep this moment** under **Care** takes one of the last ten seconds. The terminal has an album of its own, a page in the panel with one picture after the other.
 - They come and go at the edge of the page: off the message box they jump, or fly. While the window is put away they hardly use the processor.
 - They stay awake while you write, send or change pages, and for 20 minutes while the app is in front. After that they fall asleep, and wake up when you are back.
 

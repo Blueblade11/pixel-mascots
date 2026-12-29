@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="八只吉祥物排成一排。Rollo 吊着钢丝下来拿饼干，Brick 剪断钢丝，Gus 背了黑锅，还吃掉了饼干。一块大石头从大多数伙伴身上滚过，最后大家拍了一张合影。"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="十二只吉祥物排成一排。Rollo 吊着钢丝下来拿饼干，Brick 剪断钢丝，Gus 背了黑锅，还吃掉了饼干。一块大石头从大多数伙伴身上滚过，最后大家拍了一张合影。"></a>
 
 # 像素吉祥物
 
@@ -14,10 +14,11 @@
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-来看看活生生的 **[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**和**[Nook](https://mascots.dumiflex.dev/nook.html)**，或者 **[大家一起](https://mascots.dumiflex.dev/together.html)**：点一点、扔一扔、发条消息、点它们带给你的东西，或者什么都不做，看着就好。
+来看看活生生的 **[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**、**[Dunk](https://mascots.dumiflex.dev/dunk.html)**、**[Mop](https://mascots.dumiflex.dev/mop.html)**、**[Lump](https://mascots.dumiflex.dev/lump.html)**和**[Noodle](https://mascots.dumiflex.dev/noodle.html)**，或者 **[大家一起](https://mascots.dumiflex.dev/together.html)**：点一点、扔一扔、发条消息、点它们带给你的东西，或者什么都不做，看着就好。
 
 ## 它们住在哪里
 
@@ -30,6 +31,7 @@
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | 在消息框上，任何终端都可以。它们会跟着你的对话                       | 可用，在 npm 上     | [指南](guides/pi.md)               |
 | <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | 在你的节点上和画布边缘。它们会走到正在运行的节点上                   | 可用，在 Manager 里 | [指南](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | 沿着任务栏和窗口边缘走，任何程序都行                                 | 测试版，可下载      | [指南](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | 沿着程序坞和它的两边，还有窗口边缘走                                 | 测试版，可下载      | [指南](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | 沿着屏幕底部走，桌面允许时也沿着窗口边缘走                           | 测试版，可下载      | [指南](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="DeepSeek Harness 消息框上的 Moby：发送问题时它扑通落下来，写回答时喷水，写完就唱歌"></p>
@@ -100,11 +102,43 @@
 
 共有 139 个动画，每个在 [`mascots/nook/gifs/`](../../mascots/nook/gifs) 里也有 GIF。
 
+## Dunk
+
+一只彬彬有礼的绿头鸭，也是 Gus 的表亲。Gus 拿走什么，Dunk 就还回来，还鞠个躬。
+
+<p><img src="../../mascots/dunk/gifs/fiddle.gif" width="190" alt="拉小提琴"> <img src="../../mascots/dunk/gifs/tea.gif" width="190" alt="四点钟的茶"> <img src="../../mascots/dunk/gifs/jekyll.gif" width="240" alt="另一个 Dunk"></p>
+
+共有 152 个动画，每个在 [`mascots/dunk/gifs/`](../../mascots/dunk/gifs) 里也有 GIF。
+
+## Mop
+
+为在自己家里跑模型的人准备的羊驼。毛一直垂在眼睛前面，所以这里的一切他都没见过。他坚信自己见过。
+
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="吹排箫"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="向熟人打招呼"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="他的刘海下面有一张飞毯"></p>
+
+共有 148 个动画，每个在 [`mascots/mop/gifs/`](../../mascots/mop/gifs) 里也有 GIF。
+
+## Lump
+
+一只从没走过一步路的猫。三只老鼠用垫子抬着 Lump，功劳全归 Lump。
+
+<p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="三只老鼠抬着 Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="被黄瓜吓得跳起来"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="招财的爪子"></p>
+
+共有 148 个动画，每个在 [`mascots/lump/gifs/`](../../mascots/lump/gifs) 里也有 GIF。
+
+## Noodle
+
+我们版本的 ComfyUI：一只耳廓狐，大半是耳朵。他什么都听得见，所以什么都吵得到他，而且他更愿意躺着做事。他时不时会吃掉一根电线。
+
+<p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="吃电线"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="弹竖琴"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="堆沙堡"></p>
+
+共有 166 个动画，每个在 [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) 里也有 GIF。
+
 ## 你自己的
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus 在 Morel（入门文件里的蘑菇）上弹跳"></p>
 
-画至少两个动画，写下它会什么，它就能和大家一起生活：**[做一只自己的](https://mascots.dumiflex.dev/make.html)**。不用编程。入门文件在 [`starter/`](../../starter)，那里也有 [所有字段](../../starter/FORMAT.md)。Codex 宠物和 Aseprite 的图表也能用。可以把它挂到 **[公告板](https://mascots.dumiflex.dev/board.html)** 上给大家看，也可以把别人做的带回家。
+画至少两个动画，写下它会什么，它就能和大家一起生活：**[做一只自己的](https://mascots.dumiflex.dev/make.html)**。不用编程。入门文件在 [`starter/`](../../starter)，那里也有 [所有字段](../../starter/FORMAT.md)。Codex 宠物和 Aseprite 的图表也能用。可以把它挂到 **[公告板](https://mascots.dumiflex.dev/board.html)** 上给大家看，也可以把别人做的带回家。你也可以给已有的宠物 [画服装](https://mascots.dumiflex.dev/dress.html)：帽子、围在脖子上的东西或新的颜色，每只都会得到合身的尺寸。
 
 ## 表情
 
@@ -112,7 +146,7 @@
 
 还有贴纸，128 x 128 像素，每只吉祥物 22 张。各页面可以单张下载，也可以下载 zip。
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty 拿着法杖，谁也不让过"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="变成石头脑袋的 Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="惊叹的 Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="彩虹色的 Rollo，在大笑"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="思考的 Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="头顶柚子的 Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="拿着刀的 Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="嘎嘎叫的 Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="哭泣的 Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby 拿着杯子，四周是火"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="夹着钳子的 Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="砖墙前的 Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="下雨的 Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="屏幕崩溃的 Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="放下百叶窗的 Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="提着行李箱跑掉的 Nook"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty 拿着法杖，谁也不让过"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="变成石头脑袋的 Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="惊叹的 Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="彩虹色的 Rollo，在大笑"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="思考的 Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="头顶柚子的 Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="拿着刀的 Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="嘎嘎叫的 Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="哭泣的 Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby 拿着杯子，四周是火"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="夹着钳子的 Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="砖墙前的 Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="下雨的 Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="屏幕崩溃的 Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="放下百叶窗的 Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="提着行李箱跑掉的 Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk 祝你日安"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="扮成小恶魔的 Dunk"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop 找到了墙"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="吐口水的 Mop"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="像一条面包的 Lump"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="戴着王冠、由三只老鼠抬着的 Lump"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="嘴里叼着电线的 Noodle"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="盖着被子睡觉的 Noodle"></p>
 
 ## 在网页上使用
 
@@ -176,7 +210,7 @@ node tools/film/edit.mjs takes out              # 并剪辑: banner.gif（放进
 
 ## 致谢
 
-Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。
+Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。Noodle 是以 ComfyUI 以及它的用户喜爱的耳廓狐为原型的粉丝作品，与 Comfy Org 无关。
 
 Gus 的一些把戏受 Desktop Goose 和 Untitled Goose Game 启发，与它们无关。Moby 的一些把戏受 Docker 的鲸鱼启发，与 Docker 无关。许多彩蛋和服装是在向电影、游戏和梗致敬，全部由我们自己绘制：见 [致谢](../../CREDITS.md)（英文）。
 

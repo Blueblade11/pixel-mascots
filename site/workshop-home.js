@@ -1,8 +1,8 @@
 /* Take it home: its name, what is still missing, the file, and where it can live */
-import { named } from './pet.mjs?v=134';
+import { named } from './pet.mjs?v=135';
 import { packs } from '../dist/pixel-mascots.mjs';
-import { REPO } from './board-list.mjs?v=134';
-import { petFile } from './pet-file.mjs?v=134';
+import { REPO } from './board-list.mjs?v=135';
+import { petFile } from './pet-file.mjs?v=135';
 
 const HERE = /win/i.test(navigator.userAgentData?.platform || navigator.platform)
   ? ['%USERPROFILE%\\.codex\\pets', 'the address bar of a folder']
@@ -122,10 +122,10 @@ export function home({ make, press, show, state, change, go, save }) {
         'div',
         { className: 'homes' },
         make('section', {}, make('h4', { textContent: 'DeepSeek Harness' }), steps('Open the mascots’ Settings.', 'Press Add a mascot and choose the file.', `${name} walks in, and levels up like the others.`), make('a', { href: 'deepseek-harness.html', textContent: 'Get the plugin' })), // prettier-ignore
-        make('section', {}, make('h4', { textContent: 'Windows and Linux' }), steps('Right-click a mascot on your desktop and open Settings.', 'Press Add a mascot and choose the file.', `${name} walks along your windows.`), make('a', { href: 'get.html#windows', textContent: 'Get the app' })), // prettier-ignore
+        make('section', {}, make('h4', { textContent: 'Windows, Mac and Linux' }), steps('Right-click a mascot on your desktop and open Settings.', 'Press Add a mascot and choose the file.', `${name} walks along your windows.`), make('a', { href: 'get.html#windows', textContent: 'Get the app' })), // prettier-ignore
         make('section', {}, make('h4', { textContent: 'ChatGPT' }), steps('Download it as a pet and open the zip.', make('span', {}, 'Drag the folder in it to ', make('code', { textContent: HERE[0] }), `. You can paste that into ${HERE[1]}.`), 'In ChatGPT’s settings, open Mini & Pets, press the round arrow next to My pets, and click it.'), press('Download the pet', e => chatgpt(e.currentTarget), { className: 'main small', disabled: bad })), // prettier-ignore
       ),
-      make('p', { className: 'hint', textContent: 'Claude and OpenCode only have the eight mascots for now.' }),
+      make('p', { className: 'hint', textContent: 'Claude and OpenCode only have the twelve mascots for now.' }),
       make('h3', { textContent: 'Put it on the pinboard' }),
       make('p', { className: 'hint' }, `Show ${name} to everybody on `, make('a', { href: 'board.html', textContent: 'the pinboard' }), '. For that it has to be your own character, and others may then use and change it, as long as they say it is from you. You need an account at GitHub.'), // prettier-ignore
       ...(bad ? [] : [send(name)]),

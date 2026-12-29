@@ -12,14 +12,14 @@ main { position: relative; overflow: hidden; }
 .hero p { max-width: 24em; font-size: 18px; line-height: 1.5; }
 .hero .do { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
 #house { position: relative; width: var(--wide); margin-left: var(--left); }
-#roof { position: relative; margin-left: calc(var(--u) * -9); margin-top: calc(var(--u) * 2); z-index: 1; }
-#smoke { position: absolute; top: calc(var(--u) * 2); }
+#roof { position: relative; margin-left: calc(var(--u) * -9); margin-top: calc(var(--u) * 3); z-index: 1; }
+#smoke { position: absolute; top: 0; }
 .sign .long { font-size: 0.65em; }
 #smoke i { position: absolute; width: calc(var(--u) * 7); height: calc(var(--u) * 5); background: #f4fbfd; box-shadow: calc(var(--u) * 2) calc(var(--u) * -2) #fff, calc(var(--u) * -2) var(--u) #d4e8f0; opacity: 0; animation: smoke 6s linear infinite; }
 #smoke i:nth-child(2) { animation-delay: 2s; }
 #smoke i:nth-child(3) { animation-delay: 4s; }
 @keyframes smoke { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 12% { opacity: 0.9; } 100% { opacity: 0; transform: translate(calc(var(--u) * 16), calc(var(--u) * -40)) scale(1.7); } }
-#roof { width: calc(var(--wide) + var(--u) * 18); height: calc(var(--u) * 96); }
+#roof { width: calc(var(--wide) + var(--u) * 18); height: calc(var(--u) * 172); }
 /* where the rooms are, as plan() in outside.js has it: the drawings fall into place without moving anything */
 #rooms { position: relative; --step: 142; --side: 10; --row: 0; --col: 0; height: calc(var(--u) * 250); }
 #walls { position: absolute; width: 100%; height: 100%; }
@@ -28,14 +28,24 @@ main { position: relative; overflow: hidden; }
 .room:nth-of-type(4n + 3) { --col: 2; }
 .room:nth-of-type(4n) { --col: 3; }
 .room:nth-of-type(n + 5) { --row: 1; }
-[data-cols='2'] #rooms { --step: 140; --side: 5; height: calc(var(--u) * 494); }
+/* the ninth is in the tower on the roof, the tenth in the hut, the eleventh in the dune */
+.room.room:nth-of-type(n + 9) { z-index: 2; top: calc(var(--u) * -122); }
+.room.room:nth-of-type(9) { --col: 1; }
+.room.room:nth-of-type(10) { --col: 3; }
+.room.room:nth-of-type(11) { --col: 2; }
+[data-cols='2'] #rooms { --step: 140; --side: 5; height: calc(var(--u) * 616); }
 [data-cols='2'] .room:nth-of-type(odd) { --col: 0; }
 [data-cols='2'] .room:nth-of-type(even) { --col: 1; }
 [data-cols='2'] .room:nth-of-type(n + 3) { --row: 1; }
 [data-cols='2'] .room:nth-of-type(n + 5) { --row: 2; }
 [data-cols='2'] .room:nth-of-type(n + 7) { --row: 3; }
+[data-cols='2'] .room.room:nth-of-type(9) { --col: 0; }
+[data-cols='2'] .room.room:nth-of-type(10) { --col: 1; }
+/* on a narrow page there is only room for two up there */
+[data-cols='2'] .room.room:nth-of-type(11) { z-index: auto; --col: 0.5; top: calc(var(--u) * 494); }
+[data-cols='2'] #roof { margin-top: calc(var(--u) * 2); }
 /* before they are drawn */
-#roof:not([width]) { background: #5a4a72; clip-path: polygon(6% 52%, 94% 52%, 100% 100%, 0 100%); }
+#roof:not([width]) { background: #5a4a72; clip-path: polygon(6% 73%, 94% 73%, 100% 100%, 0 100%); }
 #walls:not([width]) { background: #a8503c; }
 .room > canvas:not([width]) { width: 100%; height: 100%; background: #3a2c38; }
 .shop canvas { width: calc(var(--u) * 80); height: calc(var(--u) * 118); }
@@ -49,7 +59,7 @@ main { position: relative; overflow: hidden; }
 #bell canvas { transform-origin: 50% 0; }
 #bell.rings canvas { animation: swing 1.5s ease-out; }
 @keyframes swing { 0%, 100% { rotate: 0deg; } 10%, 42% { rotate: 24deg; } 26%, 58% { rotate: -24deg; } 72% { rotate: 12deg; } 86% { rotate: -8deg; } }
-#ding { position: absolute; z-index: 3; left: 0; right: 30%; top: calc(var(--u) * 46); display: flex; justify-content: center; gap: calc(var(--u) * 16); font: calc(var(--u) * 34)/1 "Jersey 10", monospace; color: #ffe9a8; pointer-events: none; text-shadow: var(--u) 0 #17131c, calc(var(--u) * -1) 0 #17131c, 0 var(--u) #17131c, 0 calc(var(--u) * -1) #17131c, var(--u) calc(var(--u) * 2) #17131c, calc(var(--u) * -1) calc(var(--u) * 2) #17131c; }
+#ding { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--u) * 122); display: flex; justify-content: center; gap: calc(var(--u) * 16); font: calc(var(--u) * 34)/1 "Jersey 10", monospace; color: #ffe9a8; pointer-events: none; text-shadow: var(--u) 0 #17131c, calc(var(--u) * -1) 0 #17131c, 0 var(--u) #17131c, 0 calc(var(--u) * -1) #17131c, var(--u) calc(var(--u) * 2) #17131c, calc(var(--u) * -1) calc(var(--u) * 2) #17131c; }
 #ding b { font-weight: 400; opacity: 0; }
 #ding.rings b { animation: ding 1.9s 0.02s both; }
 #ding.rings b + b { animation-delay: 0.47s; }
@@ -89,6 +99,11 @@ main { position: relative; overflow: hidden; }
 .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 96px)); justify-content: space-evenly; gap: 14px; padding: 18px; background: #4c3640; box-shadow: 0 0 0 4px #17131c; }
 .wall img { width: 100%; height: auto; }
 .cave { justify-self: end; box-shadow: 0 0 0 var(--u) #17131c, 0 0 0 calc(var(--u) * 4) #6e3a34, 0 0 0 calc(var(--u) * 5) #17131c; position: relative; }
+/* Lump has the cellar */
+.cave .room.room { position: relative; left: 0; top: 0; }
+.cellar { padding-top: calc(var(--u) * 12); }
+.cellar .plate { top: calc(100% + var(--u) * 6); }
+.cellar .cave { margin: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 18); }
 #workshop { width: calc(var(--u) * 134); height: calc(var(--u) * 104); background: #3a2c38; }
 .shed { grid-template-columns: auto 1fr; }
 .shed .cave { order: -1; justify-self: start; margin: calc(var(--u) * 5); }
@@ -109,5 +124,6 @@ main { position: relative; overflow: hidden; }
 [data-cols='2'] #street h2 { padding-left: calc(var(--u) * 8); font-size: 40px; }
 [data-cols='2'] .part { grid-template-columns: minmax(0, 1fr); }
 [data-cols='2'] .shed .cave { order: 0; justify-self: center; }
+[data-cols='2'] .cellar .cave { justify-self: center; }
 [data-cols='2'] .cloud { display: none; }
 @media (prefers-reduced-motion: reduce) { .cloud, #smoke i, #bell.rings canvas { animation: none; } }

@@ -36,9 +36,9 @@ import { createQuick } from './quick.js';
 import { reach } from './reach.js';
 import { extra } from './settings.js';
 import { timePage } from './time.js';
-import { LINUX, NO_WINDOWS, WORDS as MINE } from './words.js';
+import { LINUX, MAC, NO_WINDOWS, WORDS as MINE } from './words.js';
 
-const OURS = '.pxm-panel, .pxm-book', // what wants the keyboard
+const OURS = '.pxm-panel, .pxm-book, .pxm-menu', // what wants the keyboard
   CORNER = 8, // px: the panel is round there
   PEEKS = 108; // and the book looks out here, see .pxm-peek
 const { desktop } = window,
@@ -59,6 +59,7 @@ async function begin() {
     desk = createDesk({ layer, marks: $('desk'), over: [$('shot'), $('quick'), $('hung')] }),
     { can } = kept.own;
   if (can.linux) Object.assign(WORDS, LINUX);
+  if (can.mac) Object.assign(WORDS, MAC);
   if (!can.windows) Object.assign(WORDS, NO_WINDOWS);
   let own = kept.own,
     life = null,
@@ -86,6 +87,8 @@ async function begin() {
     emojis: true,
     elsewhere: away,
     snail: { runsOn: 30, hush: () => focus.on },
+    stories: { hush: () => focus.on },
+    hush: () => focus.on || locked || !!desk.now?.full, // no birthday over a film either
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
     heard: () => !locked && !!desk.now?.at && !desk.now.full,
@@ -167,6 +170,7 @@ async function begin() {
     });
   /* what is asked for in the panel comes in its place */
   const openBook = (tab, from) => {
+      menu.close();
       album.show(tab, from);
       store.show(null);
     },
@@ -175,6 +179,21 @@ async function begin() {
       if (ok) store.show(null);
       return ok;
     };
+  /* the settings of the stream window, on a page of their own size */
+  const menu = {
+    page: '',
+    open(page = 'window') {
+      menu.page = page;
+      album.close();
+      store.show(null);
+      store.tell();
+    },
+    close() {
+      if (!menu.page) return;
+      menu.page = '';
+      store.tell();
+    },
+  };
   /* the book looks out from behind the panel, and comes up when you point at it */
   const peek = createPeek({ root: $('peek'), album, open: from => openBook('', from), t: say });
   /* how: 'paste' or 'open', or a picture itself. What came of it, for the page */
@@ -201,6 +220,7 @@ async function begin() {
       acted,
       openBook,
       snap,
+      menu,
       pages: {
         time: timePage({ time: () => time, say: (...x) => desktop.say('time', ...x) }),
         friends: friendsPage({ friends, acted, ours: packs, time: () => time, mail: how => mail(how), own: () => own, desktop }),
@@ -209,6 +229,7 @@ async function begin() {
   );
   createRoot($('panel')).render(React.createElement(ui.Panel));
   createRoot($('book')).render(React.createElement(album.View));
+  createRoot($('menu')).render(React.createElement(menu.View));
   let open = false,
     spot = null; // the screen the panel is on
   /* whoever stands where the panel comes up runs out from behind it, and stays out while it is open */
@@ -277,7 +298,7 @@ async function begin() {
     if (s && (fresh || !spot || spot.all !== all))
       spot = { ...((!fresh && desk.screens().find(q => q.id === spot?.id)) || s), all };
     if (spot)
-      for (const id of ['panel', 'book', 'peek'])
+      for (const id of ['panel', 'book', 'menu', 'peek'])
         Object.assign($(id).style, {
           left: `${spot.work.x0 - x}px`,
           top: `${spot.work.y0 - y}px`,
@@ -287,7 +308,7 @@ async function begin() {
   };
   const frame = () => {
     /* while the book comes in the place of the panel, or the other way round, neither is there for a moment */
-    const is = !!document.querySelector(OURS) || album.open || !!store.open;
+    const is = !!document.querySelector(OURS) || album.open || !!menu.page || !!store.open;
     peek.behind(document.querySelector('.pxm-panel:not(.pxm-first)'));
     if (is) {
       const fresh = !open;
@@ -310,14 +331,17 @@ async function begin() {
     }
   };
   const watch = new MutationObserver(frame);
-  for (const id of ['panel', 'book']) watch.observe($(id), { childList: true });
+  for (const id of ['panel', 'book', 'menu']) watch.observe($(id), { childList: true });
   const show = tab => {
     if (!tab) {
       album.close();
+      menu.close();
       return store.show(null);
     }
     if (tab === 'book') return openBook();
+    if (tab === 'stream') return menu.open();
     album.close();
+    menu.close();
     if (tab.pet) return store.show(tab.pet, tab.tab); // you clicked one in the stream window
     if (!store.met.length) {
       store.later = false;
@@ -363,6 +387,7 @@ async function begin() {
     'pointerdown',
     e => {
       down = true;
+      if (store.world) store.world.moved = performance.now(); // a click is no key, however long the pointer was at rest
       if (e.target.closest?.(OURS)) desktop.say('type');
     },
     true,
@@ -469,7 +494,7 @@ async function begin() {
       at = r && JSON.stringify(r);
     if (!on || !at) return;
     on.front ??= at;
-    if (on.front !== at) store.world.games.stop();
+    if (on.front !== at) store.world.games.stop('another window');
   });
   desktop.on('idle', s => {
     life?.idle(s);
@@ -573,6 +598,7 @@ async function begin() {
     hush: () => focus.on || open,
     known: (id, egg) => !!store.save.pets?.[id]?.secrets?.includes(egg),
     pictured: on => album.pictured(on),
+    part: (on, shots, story) => album.shoot({ shots, on, story }),
     taken: x => asked.show(x),
     asking: () => asked.busy,
     missed: () => asked.missed,
@@ -582,6 +608,7 @@ async function begin() {
   window.pixelMascots = {
     say,
     store,
+    own: () => own,
     moments: Object.assign(moments, { movie: { ...movie, begins }, framed, going, hidden, pick, pictures, print, sheet }),
     desk,
     focus,

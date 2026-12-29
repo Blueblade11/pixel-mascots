@@ -111,6 +111,59 @@ const paper = ({ w, deep = 0, h = round(w * 0.55), brim = 3, out = 2, c = PRINT,
   return done(s, [m, top + h + brim - 1 - deep]);
 };
 
+/* a pirate's: the brim turned up in front with a skull on it, gold along the edge, and a red cloth under it */
+const FELT = {
+  light: '#4a4d66',
+  mid: '#2b2d3e',
+  dark: '#1b1c28',
+  gold: '#ffc93f',
+  brass: '#d9952a',
+  bone: '#fff6e4',
+  cloth: '#d8323f',
+  shade: '#a3202f',
+};
+const SKULLS = [
+  ['.www.', 'wkwkw', 'wwkww', '.www.', 'w...w', '.www.', 'w...w'],
+  ['..www..', '.wwwww.', 'wkkwkkw', 'wkkwkkw', '.wwkww.', '..www..', 'w..w..w', '.wwwww.', 'w.....w'],
+];
+const pirate = ({ w, deep = 0, h = round(w * 0.6), c = FELT }) => {
+  const W = w + 4,
+    m = (W - 1) / 2,
+    half = m - 0.5,
+    big = h > 12 ? 1 : 0,
+    skull = SKULLS[big],
+    band = big ? 3 : 2,
+    s = sheet(W, h + band + 2);
+  for (let x = 0; x < W; x++) {
+    const a = abs(x - m) / half;
+    if (a > 1) continue;
+    /* high in the middle, and drawn out to a point at both ends */
+    const top = round((h - 3) * a ** 1.7),
+      low = h - 1 - round(a ** 2 * (h * 0.16));
+    for (let y = top; y <= low; y++)
+      s.put(
+        x,
+        y,
+        y === top || y === low
+          ? x < m + half * 0.3
+            ? c.gold
+            : c.brass
+          : x > m + half * 0.5
+            ? c.dark
+            : x < m - half * 0.4 && y < top + 4
+              ? c.light
+              : c.mid,
+      );
+    if (a < 0.84)
+      for (let y = low + 1; y <= h - 1 + band - round(a ** 2); y++)
+        s.put(x, y, x > m + half * 0.45 || y === h - 1 + band ? c.shade : c.cloth);
+  }
+  const x0 = round(m - skull[0].length / 2),
+    y0 = round((h - skull.length) / 2) + (big ? 0 : 1);
+  skull.forEach((l, y) => [...l].forEach((k, x) => k !== '.' && s.put(x0 + x, y0 + y, k === 'w' ? c.bone : c.dark)));
+  return done(s, [m, h - 1 + band - deep]);
+};
+
 const BEANIE = ['#2fb457', '#eef3f6'];
 /* a cap with panels, a button and a propeller on a pin */
 const propeller = ({
@@ -347,6 +400,30 @@ const PIECES = {
         deep: 6,
       }),
     nook: () => propeller({ w: 23, h: 9, blade: 10, band: '#1f8a40', deep: 2 }),
+    /* green would be lost on him as well */
+    dunk: () => propeller({ w: 15, h: 7, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 2 }),
+    mop: () =>
+      propeller({
+        w: 19,
+        h: 10,
+        blade: 9,
+        panels: ['#2f9a9a', '#fff3d6'],
+        blades: ['#e2495b', '#ffd45e'],
+        band: '#20757a',
+        deep: 6,
+      }),
+    lump: () =>
+      propeller({
+        w: 21,
+        h: 8,
+        blade: 9,
+        panels: ['#4fa8e8', '#fff3d6'],
+        blades: ['#e2495b', '#ffd45e'],
+        band: '#2f6fb0',
+        deep: 2,
+      }),
+    /* it nearly lifts him, with the ears */
+    noodle: () => propeller({ w: 12, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#4fd0e8', '#ffd45e'], band: '#a82c47', deep: 3 }), // prettier-ignore
   },
   'comfy-chat:beret': {
     /* flat and wide, and slipping down behind his eye. From the front it stays between his eyes */
@@ -403,6 +480,11 @@ const PIECES = {
       }),
     nimbo: () => beret({ w: 27, h: 11, hang: 1.5, deep: 6 }),
     nook: () => beret({ w: 23, h: 9, deep: 2 }),
+    /* straight, as one wears it */
+    dunk: () => beret({ w: 15, h: 7, deep: 2 }),
+    mop: () => beret({ w: 21, h: 9, hang: 1.5, deep: 5 }),
+    lump: () => beret({ w: 21, h: 8, hang: 1.5, deep: 2 }),
+    noodle: () => beret({ w: 12, h: 6, hang: 1, deep: 3 }),
   },
   'clean-paste:hat': {
     rollo: () => paper({ w: 14, h: 8, out: 1 }),
@@ -414,6 +496,24 @@ const PIECES = {
     brick: () => paper({ w: 28, h: 13, brim: 5, news: '#6b7690', deep: 3 }),
     nimbo: () => paper({ w: 27, h: 12, brim: 5, news: '#e2495b', deep: 6 }),
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
+    dunk: () => paper({ w: 15, h: 7, out: 1, deep: 2 }),
+    mop: () => paper({ w: 19, h: 12, out: 1, brim: 4, news: '#6b7690', deep: 6 }),
+    lump: () => paper({ w: 22, h: 10, brim: 4, news: '#6b7690', deep: 2 }),
+    noodle: () => paper({ w: 11, h: 8, out: 0, brim: 3, news: '#6b7690', deep: 3 }),
+  },
+  /* what the chest in the story has for everybody (story.js); Moby has one of his own */
+  'story:pirate': {
+    rollo: () => pirate({ w: 17, h: 11 }),
+    cobble: () => pirate({ w: 30, h: 18, deep: 3 }),
+    bruno: () => pirate({ w: 23, h: 14, deep: 1 }),
+    gus: () => pirate({ w: 14, h: 10, deep: 1 }),
+    brick: () => pirate({ w: 32, h: 18, deep: 3 }),
+    nimbo: () => pirate({ w: 31, h: 18, deep: 6 }),
+    nook: () => pirate({ w: 30, h: 17, deep: 2 }),
+    noodle: () => pirate({ w: 13, h: 10, deep: 3 }),
+    mop: () => pirate({ w: 21, h: 14, deep: 5 }),
+    dunk: () => pirate({ w: 16, h: 10, deep: 2 }),
+    lump: () => pirate({ w: 23, h: 14, deep: 2 }),
   },
   'comfy-chat:camera': {
     rollo: () =>
@@ -446,6 +546,10 @@ const PIECES = {
     nimbo: () => camera({ w: 15, h: 8, strap: V(16, 2, 7, 1), pin: [0, 3] }),
     /* one that watches the street */
     nook: () => camera({ w: 11, h: 7, lens: 2, pin: [0, -1] }),
+    dunk: () => ({ ...camera({ w: 11, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
+    mop: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
+    lump: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#35b5ac', '#1f7f7a'] } }),
+    noodle: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
   },
   'hwmon:fan': {
     rollo: () =>
@@ -468,6 +572,12 @@ const PIECES = {
     nimbo: () => fan({ size: 11, strap: V(16, 2, 5, 1), pin: [0, 4], c: ['#8a3fc4', '#c77dff', '#f0d6ff'] }),
     /* air conditioning */
     nook: () => fan({ size: 11, pin: [-14, 7] }),
+    dunk: () => ({ ...fan({ size: 11, pin: [0, 2] }), cord: { colours: ['#e2495b', '#a82c47'] } }),
+    /* he has two of these at home, and they are never off */
+    mop: () => ({ ...fan({ size: 11 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
+    lump: () => ({ ...fan({ size: 11 }), cord: { colours: ['#4fa8e8', '#2f6fb0'] } }),
+    /* for hot ears */
+    noodle: () => ({ ...fan({ size: 11 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
   'clean-paste:clip': {
     rollo: () =>
@@ -495,6 +605,10 @@ const PIECES = {
     brick: () => ({ ...clip({ w: 9, h: 8, long: 6, pin: [1, 0] }), cord: { at: [5, 3], colours: ['#7ddb8f', '#2f9a55'] } }),
     nimbo: () => clip({ w: 12, h: 10, long: 7, strap: V(16, 2, 5, 1), pin: [0, 3] }),
     nook: () => clip({ w: 10, h: 8, long: 6, pin: [0, -2] }),
+    dunk: () => ({ ...clip({ w: 8, h: 8, wide: 4, long: 6, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
+    mop: () => ({ ...clip({ w: 10, h: 10 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
+    lump: () => ({ ...clip({ w: 11, h: 9, long: 7 }), cord: { colours: ['#e2495b', '#a82c47'] } }),
+    noodle: () => ({ ...clip({ w: 10, h: 9, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
 };
 
@@ -597,7 +711,20 @@ const SNACKS = {
     COOKIE,
   ],
 };
-const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1 };
+const MOUTH = {
+  rollo: 0,
+  gus: 1,
+  cobble: 1,
+  bruno: 2,
+  moby: 2,
+  brick: 2,
+  nimbo: 2,
+  nook: 1,
+  dunk: 1,
+  mop: 1,
+  lump: 2,
+  noodle: 1,
+};
 
 /* how much a head slopes when it looks to the side */
 const SLOPE = { bruno: -0.14, rollo: 0.12 };
@@ -609,7 +736,7 @@ export function fitted(thing, mascot) {
     const own = Object.hasOwn(PIECES, thing) && PIECES[thing][mascot],
       bite = Object.hasOwn(SNACKS, thing) && Object.hasOwn(MOUTH, mascot) && SNACKS[thing],
       p = own ? own() : bite ? rows(bite[MOUTH[mascot]], bite[3]) : null,
-      head = /propeller|beret|hat$/.test(thing);
+      head = /propeller|beret|pirate|hat$/.test(thing);
     made.set(key, p && head && !p.flat && SLOPE[mascot] ? { ...sloped(p, SLOPE[mascot]), front: p } : p);
   }
   return made.get(key);

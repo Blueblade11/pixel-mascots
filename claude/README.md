@@ -1,6 +1,6 @@
 # Pixel mascots for Claude Code
 
-Eight pixel mascots that live on top of the message box in the Code tab of the Claude desktop app. They walk over the chat, react to what Claude is doing, can be picked up and thrown, earn snacks and wear outfits.
+Twelve pixel mascots that live on top of the message box in the Code tab of the Claude desktop app. They walk over the chat, react to what Claude is doing, can be picked up and thrown, earn snacks and wear outfits.
 
 You need Claude Code 2.1.331 or newer. They only show up in the desktop app: a terminal has too little room for them.
 
@@ -85,7 +85,7 @@ How it draws, and what to keep to when changing it:
   They stand on the message box and on messages inside that strip. The sidebar and other panels are out of reach.
 - A Client runs in a hidden frame of the app, shared by all of them: never assign to its globals. `src/page.js` stands in for the page.
 - `register.js`, `panel.js`, `open.js`, `shelf.js`, `mail.js`, `land.js` and `letters.js` are the hooks side and are copied as they are.
-- The book of moments is `src/album.js`, a file of its own because no file of a mod may be over 1 MB. There is no page to put it on, so
+- The book of moments is `src/album.js` and the backgrounds with what they need are `scenes.js`, files of their own because no file of a mod may be over 1 MB. There is no page to put it on, so
   `desktop/src/flat` draws each page as one picture, and `src/open.js` lays buttons over it. Pictures and files go between the stage and
   the hooks in pieces (`src/mail.js`), and only the hooks can write (`src/shelf.js`).
 - Show mascots off (`settings.on`): they walk out, then the player's clock and sound stop and the stage only looks four times a second

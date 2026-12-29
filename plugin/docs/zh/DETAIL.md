@@ -10,6 +10,10 @@
 - **Brick**，我们版本的 Claude：一小块黏土，怎么看都很结实
 - **Nimbo**，我们版本的 ChatGPT：一朵屏幕上有脸的云，天气随心情而变
 - **Nook**，我们版本的 OpenCode：一座两条腿的小房子，还有住在里面的那位
+- **Dunk**，一只非常有礼貌的绿头鸭，会归还 Gus 拿走的东西
+- **Mop**，毛遮住眼睛的羊驼，会跟衣帽架打招呼，把每个人的名字都叫错
+- **Lump**，一只从没走过一步路的猫，由三只老鼠抬着
+- **Noodle**，一只耳朵和自己一样大的耳廓狐，什么都听得见，更愿意躺着
 
 从一只开始，最后全员到齐。
 
@@ -22,7 +26,7 @@
 - **在一起。** 它们开派对、赛跑、扮成英雄、躲开 Salty 的大石头，互相抢风头，有时还偷条鱼。
 - **金币和季节。** 升级会带来金币，可以买服装、颜色和零食；你工作时每天最多来两次的蜗牛邮递也会带来金币。每个季节都有自己的衣服，到了季节就免费。
 - **发现。** 每只吉祥物都有自己的秘密和成就。成就是一枚枚奖牌：大多从铜牌开始，还能升到银牌和金牌。
-- **你自己的。** 在设置里可以用文件、Codex 宠物或 Aseprite 图表添加吉祥物，也可以不用编程就 [做一只](https://mascots.dumiflex.dev/make.html)。
+- **你自己的。** 在设置里可以用文件、Codex 宠物或 Aseprite 图表添加吉祥物，也可以不用编程就 [做一只](https://mascots.dumiflex.dev/make.html)。你也可以给已有的宠物 [画服装](https://mascots.dumiflex.dev/dress.html)：帽子、围在脖子上的东西或新的颜色，每只都会得到合身的尺寸。
 - **声音。** 一开始就开着，音量一半：Gus 嘎嘎叫，Moby 唱歌，Bruno 的小鸟啾啾叫，就像老式掌机一样。选一只吉祥物，它会打招呼。面板顶部的喇叭可以关掉声音，下面的滑块调节音量。声音两耳相同。想让声音从它们所在的一侧传来，就在设置里选立体声。每个动画都有音效，彩蛋有自己的曲子，它们在一起时还会唱圣诞颂歌，每只都有自己的嗓音和声部。你打字时、安静模式下或页面隐藏时，不会有声音。
 - **安静。** 让它们坐着不动、只从边缘探头，或者藏起来，可以一直如此，也可以只在两个时间点之间。默认情况下，你打字时它们不动。
 
@@ -40,6 +44,6 @@ Gus、Moby、Brick 和 Nimbo 会飞到你的消息和侧边栏的卡片上，Rol
 
 它读取这个窗口中对话的状态（运行中、等待中、已完成），不读取里面写了什么。设置和进度保存在你的 DSH 配置和这个浏览器中。它每天通过 DSH 向 npm 查询一次最新版本，可以在 **设置 › 应用** 里关掉。除此之外，它不发送任何内容。你添加的吉祥物保存在 DSH 主目录的 `pixel-mascots` 里，或保存在这个浏览器中。
 
-Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。
+Salty 是以 [Basalt](https://github.com/jesdga95/basalt) 的吉祥物为原型的粉丝作品，与 Basalt 项目无关。Moby 是以 DeepSeek 的鲸鱼为原型的粉丝作品，与 DeepSeek 无关。Brick 是以 Claude 以及 Claude Code 的吉祥物 Clawd 为原型的粉丝作品，与 Anthropic 无关。Nimbo 是以 ChatGPT 以及 Codex 应用里的伙伴为原型的粉丝作品，与 OpenAI 无关。Nook 是以 OpenCode 的标志为原型的粉丝作品，与 OpenCode 项目无关。Noodle 是以 ComfyUI 以及它的用户喜爱的耳廓狐为原型的粉丝作品，与 Comfy Org 无关。
 
 Gus 的一些把戏受 Desktop Goose 和 Untitled Goose Game 启发，与它们无关。Moby 的一些把戏受 Docker 的鲸鱼启发，与 Docker 无关。

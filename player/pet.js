@@ -8,6 +8,7 @@ import { Gaze } from './gaze.js';
 import { HUNGER, ROAM, SMALL, pauseOf } from './odds.js';
 import { Shake, hold } from './shake.js';
 import { lend, spotOf } from './hands.js';
+import { foeNear, friendNear } from './friends.js';
 import { hatch, pocket, unpack } from './unpack.js';
 import { PAPER } from './post.js';
 
@@ -41,6 +42,7 @@ export class Pet {
       sink: 0,
       side: 0,
       perch: 0, // px above the ground it sits, in a nest or on somebody
+      inFront: '', // how far in front it is meanwhile (spot.js)
       size: 1,
       on: '',
       run: 0,
@@ -172,7 +174,7 @@ export class Pet {
     const l = this.world.reach(this).filter(s => !s.hang),
       free = l.filter(s => this.world.roomy(this, s));
     for (const q of [free, l]) {
-      const s = q.find(x => x.place === this.own.place) || q.find(x => !x.high);
+      const s = q.find(x => x.place === this.own?.place) || q.find(x => !x.high);
       if (s) return s;
     }
     return this.world.surface('floor');
@@ -229,7 +231,7 @@ export class Pet {
   }
   /* after something with the others: it stays around, or goes home when it isn't one to wander */
   async settle() {
-    if (this.status !== 'idle' || this.roof || this.air || this.world.nest.sitter === this) return;
+    if (this.status !== 'idle' || this.roof || this.air || this.world.spots.under(this)) return;
     const x = this.room(ROAM[this.world.settings.wander] > 0.2 ? this.x : this.homeX());
     if (Math.abs(x - this.x) > 8) await this.walk(x);
   }
@@ -287,7 +289,7 @@ export class Pet {
     this.moves = [];
     this.way = this.errand = null;
     this.letGo();
-    this.world.nest.dropped(this, busy === 'held' || busy === 'thrown');
+    this.world.spots.dropped(this, busy === 'held' || busy === 'thrown');
     this.scene?.close(true);
     this.scene = null;
     this.busy = busy;
@@ -306,7 +308,7 @@ export class Pet {
       await this.recover();
       if (r !== this.run) return;
       if (dozing && !['tap', 'sleep', 'thrown', 'over'].includes(busy)) await this.act('waking', { rate: 1.5 });
-      if (this.world.nest.parts(this, busy)) await this.world.nest.out(this);
+      await this.world.spots.parts(this, busy);
       if (r !== this.run) return;
     }
     try {
@@ -427,7 +429,8 @@ export class Pet {
   }
   rest() {
     if (this.world.gone) return;
-    if (this.world.nest.sitter === this) this.world.nest.rest(this);
+    const under = this.world.spots.under(this);
+    if (under) under.rest(this);
     else this.loop(this.idle());
   }
   loop(id, o = {}) {
@@ -445,16 +448,25 @@ export class Pet {
     return holds && !o.item && this.pack.hands ? { ...o, item: lend(this.pack, 'nothing') } : o;
   }
   async play(id, o = {}) {
-    if (id === this.pack.nest?.build && (await this.nests(o))) return;
+    if (this.nestles(id, o) && (await this.nests(o))) return;
     if (!this.pack.chains?.[this.player.id]?.includes(id)) await this.away(); // it needs the same thing in its hand
     this.seen(id);
     await this._(this.player.play(id, { dir: this.dir, ...o }));
   }
+  /* does that end in its own thing that stays on the page (spot.js)? Not in the middle of what it plays for you or with others,
+     and not with something you have given it */
+  nestles(id, o) {
+    const { spot } = this.pack;
+    return (
+      !!spot &&
+      (id === spot.build || (!!spot.leads?.includes(id) && !o.skip && !o.item && !['secret', 'group'].includes(this.busy)))
+    );
+  }
   /* It builds itself a nest: that stays, so there is nothing to wait for once it sits in it. One that is there already it goes
      back to. Where there is no room for one it has it for itself, and longer than one round */
   async nests(o) {
-    const n = this.world.nest;
-    if (n.on && n.owner === this && (n.sitter ? n.sitter === this : n.reached(this))) await n.enter(this);
+    const n = this.world.spots.of(this);
+    if (n.on && (n.def.tools && n.sitter ? n.sitter === this : n.reached(this))) await n.enter(this);
     else if (!(await n.build(this))) {
       o.cycles ??= 4;
       return false;
@@ -559,7 +571,7 @@ export class Pet {
     x = clamp(x, a, b);
     const far = Math.abs(x - this.x);
     if (far < 5) return;
-    if (this.world.nest.sitter === this) await this.world.nest.out(this, Math.sign(x - this.x));
+    await this.world.spots.out(this, Math.sign(x - this.x));
     if (this.world.still) {
       this.x = x;
       return;
@@ -1353,7 +1365,7 @@ export class Pet {
       if (!seat) return;
       this.perch = seat;
       this.y -= seat;
-      if (!on) this.world.nest.sits(this);
+      if (!on) this.world.spots.sits(this);
     };
     if (this.world.still) {
       this.land(s, x);
@@ -1577,7 +1589,7 @@ export class Pet {
         return;
       }
     }
-    if (this.ducks && (['', 'work', 'sleep', 'mind'].includes(this.busy) || w.nest.rests(this))) return this.duckDown();
+    if (this.ducks && (['', 'work', 'sleep', 'mind'].includes(this.busy) || w.spots.rests(this))) return this.duckDown();
     if (!this.asleep && t - (this.ate ??= t) >= 60000) {
       this.ate = t;
       if (this.own.empty < HUNGRY) {
@@ -1600,7 +1612,7 @@ export class Pet {
       });
       return;
     }
-    if (w.nest.thinks(this, t)) return;
+    if (w.spots.thinks(this, t)) return;
     if (this.makeWay(t)) return;
     if (this.busy || this.status !== 'idle') return;
     if (this.food) {
@@ -1709,6 +1721,8 @@ export class Pet {
   }
   /* a small moment; now and then one of the longer ones the pack tells itself */
   idly() {
+    const foe = !this.roof && foeNear(this);
+    if (foe) this.dir = foe.x < this.x ? 1 : -1; // he doesn't even look at him
     const mine = !this.roof && this.reaction('idle');
     if (mine) return void this.go(() => this.respond(mine));
     const l = Object.values(this.pack.moments || {});
@@ -1731,17 +1745,45 @@ export class Pet {
   }
   sleep() {
     this.go(async () => {
+      /* two who like each other sleep side by side */
+      const pal = !this.roof && this.world.settings.wander !== 'none' && !this.world.spots.under(this) && friendNear(this);
+      if (pal && Math.random() < 0.8) await this.joins(pal);
       /* now and then you see it go to bed; that ends in the pose the first of its ways to sleep begins with */
-      const bed = !this.roof && this.world.nest.sitter !== this && this.has('bedtime') && Math.random() < 0.5;
+      const inside = this.world.spots.under(this),
+        bed = !this.roof && !inside && this.has('bedtime') && Math.random() < 0.5;
       if (bed) await this.act('bedtime');
       this.asleep = true;
       this.root.classList.add('pxm-asleep');
-      this.loop(bed ? this.pack.states.asleep[0] : this.pick('asleep'));
+      this.loop(bed ? this.pack.states.asleep[0] : this.pick('asleep'), inside ? { laid: true } : {});
       await NEVER;
     }, 'sleep');
   }
+  /* over to a friend, and close beside him where there is room for that. False when there is none */
+  async joins(q) {
+    const w = this.world,
+      far = (this.half + q.half) * 1.02,
+      side = this.x < q.x ? -1 : 1,
+      [a, b] = this.range(),
+      x = [side, -side]
+        .map(d => q.x + d * far)
+        .find(
+          x =>
+            x >= a &&
+            x <= b &&
+            !w.covers(this, x, this.ground) &&
+            w.pets.every(
+              o => o === this || o === q || o.key !== this.key || Math.abs((o.bound ?? o.x) - x) > (o.half + this.half) * 0.9,
+            ),
+        );
+    if (x === undefined) return false;
+    await this.walk(x);
+    this.dir = q.x < this.x ? -1 : 1;
+    return true;
+  }
   stroll(k) {
     this.go(async () => {
+      const pal = !this.roof && Math.random() < 0.4 && friendNear(this);
+      if (pal && Math.abs(pal.x - this.x) > (this.half + pal.half) * 1.2 && (await this.joins(pal))) return this.act('quiet');
       if (this.pack.pane && this.flies && !this.roof && k > 0.3 && Math.random() < this.pack.pane.odds) return this.pane();
       const oops = this.pack.mishap;
       if (
@@ -1855,6 +1897,7 @@ export class Pet {
       if (!taken) await (typeof s.play === 'function' ? stage._(s.play(stage)) : this.play(s.play || s.id));
       clearTimeout(soon);
       if (!s.byHand) found();
+      if (!id && !s.byHand) await w.stories.follow(this, s.id);
     }, 'secret');
     this.asked ||= !!id;
     return true;
@@ -2486,7 +2529,7 @@ export class Pet {
           const r = this.flies && !q.shake?.dizzy && this.pack.recalls;
           await this.fall(v(0), v(1), null, r && Math.random() < r.odds ? 150 + Math.random() * 350 : Infinity);
         }
-        if (w.nest.under(this)) await w.nest.caught(this);
+        await w.spots.catches(this)?.caught(this);
         this.stay();
         const s = this.met;
         if (s?.play) {
@@ -2555,7 +2598,8 @@ export class Pet {
     /* whatever went wrong: nobody stays behind in a scene that is over */
     if (!this.part || this.part.open || this.busy !== 'group') this.late = 0;
     else if (t - (this.late ||= t) > 9000) this.go(() => this.back());
-    const n = this.player.step(t, { ...eyes, gaze: gaze && gaze.view(flip), ...minds, flip, room: this.margins }),
+    const shade = this.perch && this.world.spots.under(this)?.def.floats ? { shadow: false } : null; // there is no ground under him
+    const n = this.player.step(t, { ...eyes, gaze: gaze && gaze.view(flip), ...minds, ...shade, flip, room: this.margins }),
       from = this.x + this.behind(t);
     let strode = false;
     if (this.moves.length) {
@@ -2779,7 +2823,7 @@ export class Pet {
         bh = Math.max(0, this.high - seen),
         top = roof ? this.y : this.y - bh;
       this.root.style.visibility = hide ? 'hidden' : '';
-      this.root.style.zIndex = this.row || '';
+      this.root.style.zIndex = this.row || this.inFront || '';
       s.width = p.W * c + 'px';
       s.height = p.H * c + 'px';
       s.transform = `translate(${crisp(at - feet.x * c)}px,${crisp(this.y - feet.y * c + (roof ? -off : off) + lane)}px)${flip ? ` translateX(${2 * feet.x * c}px) scaleX(-1)` : ''}${thin === 1 ? '' : ` translateX(${feet.x * c}px) scaleX(${thin}) translateX(${-feet.x * c}px)`}${flat === 1 ? '' : ` translate(${feet.x * c}px,${feet.y * c}px) scale(${1 + (1 - flat) * 0.45},${flat}) translate(${-feet.x * c}px,${-feet.y * c}px)`}`;
@@ -2875,9 +2919,10 @@ export class Pet {
     this.hit.style.pointerEvents = 'none';
     this.go(async () => {
       await this.down();
-      const { nest } = this.world;
-      if (nest.owner === this && nest.key === this.on) await nest.takeApart(this);
-      else await nest.out(this);
+      const { spots } = this.world,
+        mine = this.pack.spot && spots.of(this);
+      if (mine?.on && mine.key === this.on) await mine.takeApart(this);
+      else await spots.out(this);
       if (this.has('goodbye') && Math.random() < 0.5) await this.act('goodbye');
       else await this.exit();
       this.remove();

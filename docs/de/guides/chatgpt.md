@@ -12,7 +12,7 @@ Du brauchst [die ChatGPT-App](https://chatgpt.com/download) für Windows, Mac od
 
 ## Eines holen
 
-1. Öffne auf deinem Computer die Seite des Maskottchens, das du möchtest: [Salty](https://mascots.dumiflex.dev/salty.html), [Rollo](https://mascots.dumiflex.dev/rollo.html), [Bruno](https://mascots.dumiflex.dev/bruno.html), [Gus](https://mascots.dumiflex.dev/gus.html), [Moby](https://mascots.dumiflex.dev/moby.html), [Brick](https://mascots.dumiflex.dev/brick.html), [Nimbo](https://mascots.dumiflex.dev/nimbo.html) oder [Nook](https://mascots.dumiflex.dev/nook.html).
+1. Öffne auf deinem Computer die Seite des Maskottchens, das du möchtest: [Salty](https://mascots.dumiflex.dev/salty.html), [Rollo](https://mascots.dumiflex.dev/rollo.html), [Bruno](https://mascots.dumiflex.dev/bruno.html), [Gus](https://mascots.dumiflex.dev/gus.html), [Moby](https://mascots.dumiflex.dev/moby.html), [Brick](https://mascots.dumiflex.dev/brick.html), [Nimbo](https://mascots.dumiflex.dev/nimbo.html), [Nook](https://mascots.dumiflex.dev/nook.html), [Dunk](https://mascots.dumiflex.dev/dunk.html), [Mop](https://mascots.dumiflex.dev/mop.html), [Lump](https://mascots.dumiflex.dev/lump.html) oder [Noodle](https://mascots.dumiflex.dev/noodle.html).
 2. Such dir unter **Outfits** Kleidung aus, wenn du magst, und öffne dann **For ChatGPT**. Dort kannst du auch wählen, was es spielt, wenn ein Chat arbeitet, dich braucht, fertig oder fehlgeschlagen ist.
 3. Drücke **Download for ChatGPT**.
 4. Drücke **Copy the command**, füge den Befehl in PowerShell (Windows) oder ein Terminal (Mac, Linux) ein und drücke Enter. Er entpackt den Download in den Pet-Ordner von ChatGPT und ändert sonst nichts.

@@ -6,7 +6,7 @@
      picked(colour)          another colour is in the hand
      cut(picture)            something was taken into the clipboard
    gives { el, show(picture, { ghost, back }), colour(c), tool(name), undoable } */
-import { blank, bounds, copy, cut as part, hex, lay } from './workshop-sheet.mjs?v=134';
+import { blank, bounds, copy, cut as part, hex, lay } from './workshop-sheet.mjs?v=135';
 
 /* name, key, and a picture of it: k line, a and b colours */
 export const TOOLS = {
@@ -66,7 +66,7 @@ export function pad({ make, change, picked = () => {}, high = 520 }) {
         g.fillStyle = (x + y) % 2 ? '#efe3cb' : '#f8efdc';
         g.fillRect(x * k, y * k, k, k);
       }
-    if (ghost) onto(ghost, 0, 0, 0.28);
+    if (ghost) onto(ghost, 0, 0, ghost.alpha || 0.28);
     onto(pen?.now || pic, 0, 0);
     if (sel?.lifted) onto(sel.lifted, sel.x, sel.y);
     if (k >= 6 * (devicePixelRatio || 1)) {

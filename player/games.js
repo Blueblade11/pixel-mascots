@@ -371,7 +371,7 @@ async function snacks(s, g) {
   const run = P.moves.run || P.moves.walk,
     pace = 190 * u, // px a second, whoever it is
     rate = clamp(pace / (run.speed * p.cell * P.fps(run.id)), 0.8, 3),
-    dine = P.states.dine?.[0],
+    dine = P.games?.eats || P.states.dine?.[0],
     [bx, by, at] = P.games?.bite || [...(P.mouth || [P.body.w * 0.4, P.body.h * 0.5]), 7],
     likes = P.foods.some(f => f.id === 'chilli'),
     bad = likes ? SOCK : w.packs.flatMap(q => (q.foods.some(f => f.id === 'chilli') ? [q.thing('chilli')] : []))[0] || CHILLI,
@@ -738,6 +738,7 @@ export class Games {
     this.world = world;
     this.invites = invites;
     this.now = null; // { id, pet, scene }
+    this.ended = ''; // what ended the last one: won, lost, left, or why it was broken off
   }
   get on() {
     return this.now?.scene.open ? this.now : null;
@@ -754,13 +755,18 @@ export class Games {
     const w = this.world,
       make = LIST[id];
     if (!make || !p || p.dead || p.held || w.still || w.mode() !== 'off' || !make.ok(p, w)) return false;
-    this.stop();
+    this.stop('another game');
     p.hush();
     p.go(async () => {
       await p.down();
       p.cast = p;
       const s = (p.scene = new Scene(p)),
         g = (this.now = { id, pet: p, scene: s, stop: () => this.stop(), since: now(), typed: w.typed });
+      this.ended = '';
+      /* taken away by something else: what that is, it is busy with right after */
+      s.risks.push(() => {
+        if (!this.ended) queueMicrotask(() => (this.ended ||= `cut off by: ${p.busy || (p.dead ? 'it left' : 'an error')}`));
+      });
       s.asked = true;
       s.name = id;
       p.root.classList.add('pxm-plays');
@@ -777,6 +783,7 @@ export class Games {
   async over({ id, pet: p, scene: s, sign }, good) {
     const w = this.world;
     sign?.off();
+    this.ended = good === null ? 'left' : good ? 'won' : 'lost';
     if (good === null) return void s.say('Another time, then.', 1800);
     w.count(p, 'played');
     if (good) {
@@ -799,9 +806,10 @@ export class Games {
     await brief(p, happy ? glad || p.pick('party') : sad || p.pick('tickle'), 2.6);
   }
   /* you have had enough of it, or something else to do */
-  stop() {
+  stop(why = 'its ×') {
     const g = this.on;
     if (!g) return;
+    this.ended ||= why;
     this.now = null;
     const p = g.pet;
     p.go(async () => {
@@ -815,14 +823,24 @@ export class Games {
     if (!g || now() - g.since < 400) return;
     if (e.target.closest?.('.pxm-hand, .pxm-score') || g.pet.root.contains(e.target)) return;
     if (g.id === 'sneak' && this.world.layer.contains(e.target)) return;
-    this.stop();
+    this.stop('a click elsewhere');
   }
   /* a few times a second */
   think() {
     const w = this.world,
       g = this.on;
     if (g) {
-      if (w.typed > g.typed || w.mode() !== 'off' || w.still || w.state.waiting) this.stop();
+      const why =
+        w.typed > g.typed
+          ? 'typing'
+          : w.mode() !== 'off'
+            ? 'quiet hours'
+            : w.still
+              ? 'holding still'
+              : w.state.waiting
+                ? 'waiting'
+                : '';
+      if (why) this.stop(why);
       return;
     }
     if (!this.invites() || w.settings.surprises === 'never' || w.still || w.calm() || w.state.waiting || !w.pointer) return;

@@ -1,10 +1,15 @@
 /* What moves in each background, drawn on an empty sheet above it. f counts up, SPEED times a second; what comes back does so
    after a while of its own, so nothing ever jumps. Pictures that stand still show f = 0. */
+import { POOL, WIRES, along as wire } from './dunes.js';
 import { BAY, THRONE, candles } from './throne.js';
 import { HIGH, INK, L, R, T, WIDE, across, along, hash, mix, mod, within } from './brushes.js';
 import { lavafall } from './cave.js';
 import { brink, floors, lantern, steam, waterfall } from './places.js';
+import { CHIMNEY, FLAGS, flags } from './pasture.js';
+import { POLE, bird } from './sill.js';
 import { bricks, drum, jib } from './site.js';
+import { FANS } from './rooms.js';
+import { NOODLES } from './rooms.js';
 import { aurora } from './trips.js';
 
 export const SPEED = 6;
@@ -324,6 +329,55 @@ export const live = {
     });
     gull(p, f, 1, 24);
   },
+  river(p, f, below) {
+    within(p, below, water, () => sea(p, f, 12, 66, 84, '#dcecf0'));
+    /* the last of the mist */
+    for (let i = 0; i < across(5); i++) {
+      const long = R - L + 60,
+        x = L - 40 + mod(f * 0.22 + i * 47 + hash(i) * 30, long),
+        y = 63 + hash(i + 4) * 9;
+      p.ell(x, y, 17 + hash(i + 7) * 9, 1.6, '#fff4e02c');
+      p.ell(x + 6, y + 1, 10, 1, '#fff4e03c');
+    }
+    /* a duck takes her ducklings across, all in one line */
+    const x = R + 12 - mod(f * 0.5, R - L + 70);
+    within(p, below, water, () => {
+      for (let i = 0; i < 6; i++) {
+        const at = Math.round(x + (i ? 8 + i * 6 : 0)),
+          y = 75 + (mod(Math.floor(f / 3) + i, 4) < 2 ? 0 : 1);
+        if (i) p.art(at, y - 2, ['.yy.', 'oyyy', '.yyy'], { y: i % 2 ? '#ffd95e' : '#f2c648', o: '#e8862c' });
+        else
+          p.art(at, y - 5, ['.bbb.......', 'obkb.......', '.bbb.....b.', '..bbdddbbb.', '..bbbdddbb.', '...bbbbbb..'], {
+            b: '#a8794e',
+            d: '#7d5638',
+            k: INK,
+            o: '#e8a02c',
+          });
+        p.rect(at + (i ? 4 : 10), y + 1, i ? 2 : 5, 1, '#dcecf0');
+      }
+    });
+  },
+  pasture(p, f) {
+    smoke(p, f, CHIMNEY[0], CHIMNEY[1] - 1, '#f0ece8', 24);
+    /* small flags in the wind, one after the other */
+    flags.forEach(([x, y], i) => {
+      const k = Math.sin(f / 2.4 - i * 0.9),
+        c = FLAGS[i % 5];
+      for (let j = 0; j < 4; j++)
+        p.rect(x - 1 + Math.round((j / 3) * k * 1.4), y + 1 + j, 3 - (j > 2), 1, j ? c : mix(c, '#ffffff', 0.35));
+    });
+    /* a large bird goes round up there and hardly moves its wings */
+    const a = f / 26,
+      x = 92 + Math.cos(a) * 46,
+      y = 20 + Math.sin(a) * 7 + T * 0.4,
+      beat = mod(f, 60) < 6 ? (mod(f, 2) ? 1 : -1) : 0;
+    p.rect(x - 1, y, 3, 1, '#2c2a3c');
+    for (const s of [-1, 1])
+      for (let i = 1; i < 6; i++) p.put(x + s * i, y - (i > 3 ? 1 : 0) - (i > 1 ? beat : 0), i > 4 ? '#6a6880' : '#2c2a3c');
+    p.put(x - Math.sign(Math.sin(a)) * 2, y, '#f4f0e8');
+    /* and a butterfly nobody sees */
+    fly(p, f, 98 + Math.sin(f / 17) * 26, 76 + Math.sin(f / 7) * 6, '#f4b04a', '#e0704a');
+  },
   street(p, f, below) {
     within(p, below, night, () => twinkle(p, f, 18, 40, '#ffffff', 31));
     smoke(p, f, 24, 32 - floors(0), '#a8a4d0', 18);
@@ -331,6 +385,20 @@ export const live = {
     /* moths round the lamp */
     for (let i = 0; i < 3; i++)
       p.put(148 + Math.sin(f / 3 + i * 2) * (5 + i * 2), 45 + Math.cos(f / 2.3 + i * 4) * (5 + i), '#fff6d8');
+  },
+  /* somebody else's birds: one eats, one comes and goes. Dust in the sun */
+  sill(p, f) {
+    const [x, y] = POLE,
+      u = mod(f, 150),
+      off = (u < 30 ? 1 - u / 30 : u > 110 ? (u - 110) / 40 : 0) ** 1.5;
+    bird(p, x - 7, y - 5 + (mod(f, 11) < 3 ? 1 : 0), '#5b8cd0', '#ffd45e');
+    if (off < 0.98)
+      bird(p, x + 3 + off * 60, y - 5 - off * 46 + (off ? Math.sin(f) * 1.4 : mod(f, 17) < 2 ? 1 : 0), '#c8503c', '#f4d8c0');
+    for (let i = 0; i < across(12); i++) {
+      const at = mod(f / (70 + hash(i) * 60) + hash(i + 4), 1);
+      if (at > 0.12 && at < 0.88)
+        p.put(along(hash(i + 9)) + Math.sin(f / 11 + i) * 5 + at * 12, 50 + hash(i + 2) * 34 + at * 10, '#fff6c8b0');
+    }
   },
   meadow(p, f, below, { season = 'summer', dark = false } = {}) {
     if (dark) within(p, below, night, () => twinkle(p, f, 16, 34, '#ffffff', 61));
@@ -464,6 +532,37 @@ export const live = {
     p.ox = at;
     for (let i = 0; i < 8; i++) bubbles(p, f, i, [22, 30, 41, 155, 164, 118, 86, 176][i], 84, 84);
   },
+  dunes(p, f, below) {
+    within(p, below, night, () => {
+      twinkle(p, f, 26, 50, '#ffffff', 31);
+      /* a falling star, not very often */
+      const k = mod(f, 97);
+      if (k < 7)
+        for (let i = 0; i < 9; i++)
+          p.put(58 - k * 6 + i, 14 + k * 2.4 - i * 0.4, i < 2 ? '#ffffff' : i < 5 ? '#c8ccff' : '#8f94e0');
+    });
+    glints(p, f, 7, [POOL[0], POOL[1], POOL[2] - 4, POOL[3] - 1], '#c8c4f8');
+    /* something runs through the wires and in at the door */
+    WIRES.forEach(([c, pts], i) => {
+      const l = wire(pts),
+        at = Math.floor(mod(f * 2.2 + i * 23, l.length + 26));
+      for (let j = 0; j < 4; j++) {
+        const q = l[at - j];
+        if (q) p.rect(q[0], q[1], 1, j < 2 ? 2 : 1, j < 1 ? '#ffffff' : mix(c, '#ffffff', 0.6 - j * 0.15));
+      }
+    });
+    /* he has left the light on, and it isn't quite steady */
+    if (hash(Math.floor(f / 3)) > 0.4) p.ell(161, 90, 5, 5, '#ffc87a60');
+    for (let i = 0; i < across(5); i++) {
+      const on = Math.sin(f / 5 + i * 1.9);
+      if (on > 0)
+        p.put(
+          POOL[0] - 30 + hash(i + 2) * 60 + Math.sin(f / 13 + i) * 6,
+          72 + hash(i + 9) * 14 + Math.sin(f / 8 + i * 2) * 3,
+          on > 0.5 ? '#fbffc8' : '#c8e870',
+        );
+    }
+  },
   desert(p, f) {
     /* a tumbleweed comes by */
     const long = R - L + 120,
@@ -581,6 +680,17 @@ const inside = {
     }
     if (mod(f, 20) < 3) p.rect(27 - mod(f, 20) * 5, 60 + mod(f, 2), 1, 1, '#ffffff');
   },
+  dunk(p, f) {
+    /* the tap still drips, and what swims below it nods */
+    const u = mod(f, 14);
+    if (u < 5) p.rect(-9, 61 + u * 1.6, 1, 2, '#b8e4f4');
+    else if (u < 8) p.rect(-10 - (u - 5), 69, 3 + (u - 5) * 2, 1, '#eafaff');
+    /* tea, as it should be */
+    for (let i = 0; i < 2; i++) fumes(p, f, 98 + i * 2, 56, 9, i, '#ffffff');
+    /* and somebody goes by outside */
+    const x = mod(f / 3, 90);
+    if (x < 26) p.art(53 + x, 36, ['...gg', '...gg', 'bbbb.', '.bbb.'], { g: '#2f8a5c', b: '#a07a58' });
+  },
   brick(p, f) {
     flame(p, f, 100, 79, 7, 2.5, 11);
     sparks(p, f, 4, [99, 74, 16, 10], ['#fff0a8', '#ffb04a', '#ff6a2a']);
@@ -600,6 +710,77 @@ const inside = {
       p.rect(149, 63, 1, 2, '#ffffff');
       p.rect(148, 65, 1, 2, '#ffffff');
     }
+  },
+  mop(p, f) {
+    /* the fans of the computer and its lights */
+    const spin = mod(f, 4);
+    for (const [cx, cy] of FANS)
+      for (let k = 0; k < 4; k++) {
+        const a = ((k + spin / 4) * Math.PI) / 2;
+        p.put(cx + Math.round(Math.cos(a) * 2), cy + Math.round(Math.sin(a) * 2), '#8fe8ff');
+        p.put(cx + Math.round(Math.cos(a)), cy + Math.round(Math.sin(a)), '#4a9ab8');
+      }
+    for (let i = 0; i < 3; i++) if (hash(i + Math.floor(f / 3) * 5) > 0.4) p.rect(116 + i * 2, 79, 1, 1, '#ffd45e');
+    if (mod(f, 6) < 3) p.rect(90, 55, 2, 1, '#fff0d0');
+    /* warm air over it, for the socks */
+    for (const [x, k] of [
+      [116, 0],
+      [121, 5],
+      [126, 2],
+    ]) {
+      const u = mod(f + k * 2, 14);
+      if (u < 9) p.rect(x + (mod(f + k, 6) < 3 ? 0 : 1), 48 - u, 1, 2, '#ffffff70');
+    }
+  },
+  lump(p, f) {
+    /* the goldfish goes round. It has seen things */
+    const u = Math.sin(f / 10),
+      left = Math.cos(f / 10) < 0;
+    p.art(41 + u * 3, 58 + Math.round(Math.sin(f / 6)), left ? ['.ff.f', 'fkfff', '.ff.f'] : ['f.ff.', 'fffkf', 'f.ff.'], {
+      f: '#ff9a3c',
+      k: INK,
+    });
+    p.put(46, 62 - mod(f / 3, 8), '#d8f6ff');
+    /* somebody looks out of the small door now and then */
+    const n = mod(f, 90);
+    if (n > 50 && n < 74) p.art(64, 73, ['g.g', 'ggg', 'kgk'], { g: '#b9aec6', k: INK });
+  },
+  noodle(p, f) {
+    /* something runs through his plan, box by box */
+    const n = Math.floor(f / 2) % 30;
+    NOODLES.forEach(([, l], i) => {
+      const at = n - (i < 2 ? 2 : 13);
+      if (at < 0 || at > 8) return;
+      const u = (at / 8) * 3,
+        k = Math.min(2, Math.floor(u)),
+        [x, y] = [0, 1].map(q => l[k][q] + (l[k + 1][q] - l[k][q]) * (u - k));
+      p.rect(x - 0.5, y - 0.5, 2, 2, '#ffffff');
+    });
+    /* and on the screen a picture comes out of the noise, again and again */
+    const done = mod(f, 60) / 60;
+    for (let y = 0; y < 5; y++)
+      for (let x = 0; x < 8; x++) {
+        const clear = hash(x * 5 + y * 11) < done * 1.25,
+          sun = Math.hypot(x - 5, y - 1.5) < 1.3;
+        p.rect(
+          113 + x * 2,
+          49 + y * 2,
+          2,
+          2,
+          clear
+            ? sun
+              ? '#fff0c0'
+              : y > 2
+                ? '#e0a080'
+                : '#6a5ab0'
+            : ['#64b5f6', '#ff7a7a', '#ffd24a', '#7fcf8d', '#b39ddb', '#5b5678'][
+                Math.floor(hash(x + y * 9 + Math.floor(f / 2) * 3) * 6)
+              ],
+        );
+      }
+    for (let i = 0; i < 2; i++) fumes(p, f, 118 + i * 5, 37, 9, i, '#ffffff');
+    /* one of the lights has a bad contact */
+    if (hash(Math.floor(f / 2)) > 0.7) p.rect(4, 15, 2, 3, '#7a5a4a');
   },
   nook(p, f) {
     const x = 18 + Math.round(Math.sin(f / 3) * 2);

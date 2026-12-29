@@ -7,6 +7,8 @@ import look from '../../plugin/src/style.css';
 import font from '../../plugin/src/jersey-10.woff2';
 import { WORDS, say } from '../../plugin/src/words.js';
 import { newer } from './away.js';
+import { createCheers } from './cheers/index.js';
+import { letters } from './cheers/letters.js';
 import { LEAST, pace } from './pace.js';
 import { WORDS as MINE } from './words.js';
 
@@ -16,12 +18,14 @@ Object.assign(WORDS, MINE);
 
 /* Your settings, as they are in a stream: they walk about more, nobody hides at night or sends for parcels there, and who, where and how large is
    chosen for this window alone */
-export const inStream = (settings, s) => ({
+/* over the whole stream they are seen from afar, so they are larger the larger it is */
+const fits = high => (high < 480 ? 'medium' : high < 900 ? 'large' : 'huge');
+export const inStream = (settings, s, high = 0) => ({
   ...settings,
   on: true,
   pets: s.who,
   places: [s.shape === 'whole' && s.lines.length ? 'lines' : 'floor'],
-  size: s.size || settings?.size || 'medium',
+  size: s.size || (s.shape === 'whole' && high ? fits(high) : settings?.size) || 'medium',
   side: 'middle',
   wander: 'lots', // the whole window is theirs
   quiet: 'off',
@@ -75,7 +79,7 @@ async function begin() {
           for (const id in l) if (v.pets[id]) Object.assign(v.pets[id], l[id]);
         });
     },
-    tune = () => store.receive('settings', inStream(settings, s));
+    tune = () => store.receive('settings', inStream(settings, s, innerHeight));
   if (save) store.receive('save', save);
   store.link({ write: (kind, value) => kind === 'save' && stream.say('save', JSON.parse(JSON.stringify(value))) });
   const shelf = createShelf({ store, name: 'pixel-mascots-desktop' });
@@ -135,7 +139,7 @@ async function begin() {
       moves();
     }, 1000 / SPEED);
   setInterval(place, 600000); // the day goes by
-  addEventListener('resize', place);
+  addEventListener('resize', () => (tune(), place()));
 
   /* ---- from the app ---- */
   stream.on('stream', x => {
@@ -143,6 +147,7 @@ async function begin() {
     here = new Set(s.who.filter(id => here.has(id)));
     tune();
     place();
+    cheers.turn();
   });
   stream.on('draws', on => {
     draws = on;
@@ -171,6 +176,7 @@ async function begin() {
       looks(Object.fromEntries(s.who.filter(id => x.save.pets?.[id]).map(id => [id, pickLooks(x.save.pets[id])])));
     }
     if (x.looks) looks(x.looks);
+    if (x.heard) cheers.hear(x.heard);
     const p = x.does && store.pet(x.does.id);
     if (p && Object.hasOwn(HOW, x.does.what)) {
       HOW[x.does.what](p, ...(x.does.with || []));
@@ -184,6 +190,17 @@ async function begin() {
   const close = on => near !== on && stream.say('near', (near = on));
   addEventListener('pointermove', () => close(true), { passive: true });
   document.documentElement.addEventListener('pointerleave', () => close(false));
+
+  /* ---- what happens on the stream ---- */
+  const cheers = createCheers({
+    store,
+    layer,
+    canvas: $('cheers'),
+    letters: letters("'Pixel Mascots', 'Segoe UI', 'Yu Gothic UI', 'Microsoft YaHei UI', 'Malgun Gothic', system-ui, sans-serif"),
+    say,
+    rules: () => s,
+  });
+  await document.fonts.load("20px 'Pixel Mascots'").catch(() => {});
 
   tune();
   place();
@@ -199,6 +216,7 @@ async function begin() {
   setInterval(() => store.push(), 2000); // so that their level in the panel keeps up
   window.pixelStream = {
     store,
+    cheers,
     get scene() {
       return scene;
     },

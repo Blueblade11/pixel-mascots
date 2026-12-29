@@ -8,6 +8,56 @@ import path2 from "node:path";
 import fs from "node:fs";
 import path from "node:path";
 
+// desktop/main/heard.js
+var ASKS = {
+  "channel.follow": { version: "2", of: (id) => ({ broadcaster_user_id: id, moderator_user_id: id }), scope: "moderator:read:followers" },
+  "channel.subscribe": { version: "1", scope: "channel:read:subscriptions" },
+  "channel.subscription.message": { version: "1", scope: "channel:read:subscriptions" },
+  "channel.subscription.gift": { version: "1", scope: "channel:read:subscriptions" },
+  "channel.cheer": { version: "1", scope: "bits:read" },
+  "channel.raid": { version: "1", of: (id) => ({ to_broadcaster_user_id: id }) },
+  "channel.chat.message": { version: "1", of: (id) => ({ broadcaster_user_id: id, user_id: id }), scope: "user:read:chat" },
+  "channel.channel_points_custom_reward_redemption.add": { version: "1", scope: "channel:read:redemptions" }
+};
+var SCOPES = [...new Set(Object.values(ASKS).flatMap((a) => a.scope || []))];
+
+// desktop/main/cheers.js
+var ANY = "any";
+var SMALL = ["hello", "balloon", "rocket", "bubbles", "flowers", "plane", "ride", "treat", "gift", "disco", "cheer"];
+var BIG = ["move", "act", "show"];
+var PLAYS = [...SMALL, ...BIG];
+var CHOICES = [ANY, ...PLAYS];
+var steps = (...l) => l.map(([play, from = 1, tier = 0]) => ({ from, tier, play }));
+var MIXES = {
+  calm: {
+    follow: steps(["hello"]),
+    sub: steps(["balloon"], ["flowers", 6]),
+    gift: steps(["gift"], ["disco", 5]),
+    bits: steps(["treat", 100]),
+    tip: steps(["bubbles"]),
+    raid: steps(["plane", 2]),
+    points: []
+  },
+  lively: {
+    follow: steps(["any"]),
+    sub: steps(["plane"], ["move", 3], ["act", 12], ["act", 1, 3]),
+    gift: steps(["gift"], ["move", 3], ["act", 5], ["show", 20]),
+    bits: steps(["treat", 100], ["disco", 500], ["act", 1e3]),
+    tip: steps(["flowers"], ["act", 20]),
+    raid: steps(["cheer", 2], ["move", 5]),
+    points: steps(["any"])
+  },
+  show: {
+    follow: steps(["any"]),
+    sub: steps(["move"], ["act", 3], ["show", 12], ["show", 1, 3]),
+    gift: steps(["move"], ["act", 3], ["show", 10]),
+    bits: steps(["any", 1], ["act", 100], ["show", 1e3]),
+    tip: steps(["act"], ["show", 20]),
+    raid: steps(["move", 2]),
+    points: steps(["any"])
+  }
+};
+
 // desktop/main/tools.js
 var SILENT = 30 * 6e4;
 var GONE = 12 * 36e5;
@@ -92,6 +142,8 @@ function cleanMoment(raw) {
     // of an easter egg nobody had seen before: that one waits as long as it takes
     ...raw.waits === true && { waits: true },
     // one of them took it, and you haven't said whether you want it
+    ...raw.story > 0 && { story: whole(raw.story, 1, 20) },
+    // a part of the story, see player/story.js
     ...raw.taker && { taker: text(raw.taker, 60) },
     // who that was
     ...Object.keys(clothes).length && was && { clothes, was: { box: was, wears: text(raw.was.wears, 120) } },
@@ -209,7 +261,7 @@ var withDay = (days, day, value) => cleanDays({ ...days, [day]: { ...days[day], 
 var over = (m, now) => m.waits && !m.first && now - m.at > WEEK;
 
 // desktop/main/journal.js
-function journal(dir, now = Date.now()) {
+function journal(dir, now = Date.now(), clean = cleanFilm) {
   const own = files(dir), film = files(path2.join(dir, "moments"));
   let moments = cleanList(own.read("moments")), days = cleanDays(own.read("days"));
   const list0 = path2.join(dir, "moments.json"), stamp = () => {
@@ -240,10 +292,10 @@ function journal(dir, now = Date.now()) {
       days = cleanDays(own.read("days"));
       return { moments, days };
     },
-    film: (id) => ID.test(id) ? cleanFilm(film.read(id)) : null,
+    film: (id) => ID.test(id) ? clean(film.read(id)) : null,
     /* false when it can't be kept: there is no room, or something is wrong with it */
     add(raw) {
-      const m = cleanMoment(raw), f = cleanFilm(raw);
+      const m = cleanMoment(raw), f = clean(raw);
       fresh();
       if (!m || !f || moments.length >= MOST || moments.some((x) => x.id === m.id)) return false;
       film.write(m.id, f);
@@ -270,12 +322,10 @@ function journal(dir, now = Date.now()) {
       own.write("days", days);
     },
     /* everything, for the backup, and everything from one */
-    pack: () => ({ moments: moments.map((m) => ({ ...m, ...cleanFilm(film.read(m.id)) })).filter((m) => m.cuts), days }),
+    pack: () => ({ moments: moments.map((m) => ({ ...m, ...clean(film.read(m.id)) })).filter((m) => m.cuts), days }),
     unpack(raw) {
-      const l = unique(
-        (Array.isArray(raw?.moments) ? raw.moments.slice(0, MOST) : []).filter((x) => cleanMoment(x) && cleanFilm(x))
-      ), old2 = moments;
-      for (const m of l) film.write(m.id, cleanFilm(m));
+      const l = unique((Array.isArray(raw?.moments) ? raw.moments.slice(0, MOST) : []).filter((x) => cleanMoment(x) && clean(x))), old2 = moments;
+      for (const m of l) film.write(m.id, clean(m));
       moments = l.map(cleanMoment);
       days = cleanDays(raw?.days);
       write();

@@ -10,6 +10,10 @@ Pequeñas mascotas de píxeles que viven en tu ventana. Están sobre el cuadro d
 - **Brick**, nuestra versión de Claude: un pequeño bloque de arcilla, sólido en todos los sentidos
 - **Nimbo**, nuestra versión de ChatGPT: una nube con una cara en una pantalla, y un tiempo a juego con su humor
 - **Nook**, nuestra versión de OpenCode: una casita con dos piernas, y el que vive en ella
+- **Dunk**, un ánade real con muy buenos modales, que devuelve lo que se llevó Gus
+- **Mop**, una llama con la lana en los ojos, que saluda al perchero y llama a todos por el nombre equivocado
+- **Lump**, un gato que nunca ha dado un paso, llevado por tres ratones
+- **Noodle**, un fénec con orejas tan grandes como él, que lo oye todo y preferiría tumbarse
 
 Empieza con una y acaba con todas a la vez.
 
@@ -22,7 +26,7 @@ Empieza con una y acaba con todas a la vez.
 - **Juntas.** Hacen fiestas y carreras, se disfrazan de héroes, huyen de la roca de Salty, se roban el protagonismo y a veces un pez.
 - **Monedas y temporadas.** Los niveles dan monedas para atuendos, colores y bocaditos, y también el correo caracol, que pasa hasta dos veces al día mientras trabajas. Cada temporada tiene su propia ropa, gratis cuando llega.
 - **Hallazgos.** Cada mascota tiene sus propios secretos y logros. Los logros son medallas: la mayoría empieza en bronce y sigue con plata y oro.
-- **Las tuyas.** En los ajustes puedes añadir una mascota desde un archivo, un pet de Codex o una hoja de Aseprite, o [hacer una](https://mascots.dumiflex.dev/make.html) sin programar.
+- **Las tuyas.** En los ajustes puedes añadir una mascota desde un archivo, un pet de Codex o una hoja de Aseprite, o [hacer una](https://mascots.dumiflex.dev/make.html) sin programar. También puedes [dibujar ropa](https://mascots.dumiflex.dev/dress.html) para las mascotas que ya están: un sombrero, algo para el cuello o colores nuevos, y cada una lo recibe en su talla.
 - **Sonido.** Activado desde el principio, a medio volumen: Gus grazna, Moby canta y el pájaro de Bruno pía, como en una consola portátil antigua. Elige una mascota y te saluda. El altavoz de la parte superior del panel lo apaga, y el control de debajo ajusta el volumen. Suenan igual en los dos oídos. Si quieres oírlas desde el lado donde están, elige estéreo en los ajustes. Cada animación tiene sus sonidos, los easter eggs tienen melodías propias, y juntas cantan un villancico, cada una con su voz y su parte. No se oye nada mientras escribes, en modo silencioso o cuando la página está oculta.
 - **Calma.** Déjalas sentadas, solo asomadas por el borde, o escondidas, siempre o entre dos horas. De serie se quedan quietas mientras escribes.
 
@@ -40,6 +44,6 @@ Funciona por su cuenta y junto al complemento Claude Code Style.
 
 Lee el estado de tus chats en esta ventana (en marcha, en espera, listo), no lo que hay escrito en ellos. Los ajustes y el progreso se guardan en tu perfil de DSH y en este navegador. Una vez al día hace que DSH pregunte a npm por la versión más reciente; se desactiva en **Ajustes › App**. Aparte de eso, no envía nada. Las mascotas que añades se guardan en `pixel-mascots`, dentro de tu carpeta de DSH, o en este navegador.
 
-Salty es una mascota hecha por fans y basada en la mascota de [Basalt](https://github.com/jesdga95/basalt). Sin relación con el proyecto Basalt. Moby es una mascota hecha por fans y basada en la ballena de DeepSeek. Sin relación con DeepSeek. Brick es una mascota hecha por fans y basada en Claude, y en Clawd, la mascota de Claude Code. Sin relación con Anthropic. Nimbo es una mascota hecha por fans y basada en ChatGPT, y en el compañero de la app Codex. Sin relación con OpenAI. Nook es una mascota hecha por fans y basada en el logotipo de OpenCode. Sin relación con el proyecto OpenCode.
+Salty es una mascota hecha por fans y basada en la mascota de [Basalt](https://github.com/jesdga95/basalt). Sin relación con el proyecto Basalt. Moby es una mascota hecha por fans y basada en la ballena de DeepSeek. Sin relación con DeepSeek. Brick es una mascota hecha por fans y basada en Claude, y en Clawd, la mascota de Claude Code. Sin relación con Anthropic. Nimbo es una mascota hecha por fans y basada en ChatGPT, y en el compañero de la app Codex. Sin relación con OpenAI. Nook es una mascota hecha por fans y basada en el logotipo de OpenCode. Sin relación con el proyecto OpenCode. Noodle es una mascota hecha por fans y basada en ComfyUI, y en el fénec al que tienen cariño quienes lo usan. Sin relación con Comfy Org.
 
 Algunos trucos de Gus se inspiran en Desktop Goose y Untitled Goose Game. Sin relación con ellos. Algunos trucos de Moby se inspiran en la ballena de Docker. Sin relación con ellos.

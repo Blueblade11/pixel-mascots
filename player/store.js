@@ -37,6 +37,9 @@
                ask in the panel: the mascot itself, or what the host gives for one that is elsewhere
      snail     { runsOn, hush } where the snail post comes, see parcels.js: how many seconds you count as active after you last did
                something. hush() is true while nobody is to open its bundle by himself. The rarest things cost more there. store.snail: how far it is, or null
+     stories   { hush, told } where a story is told in small parts, see story.js: hush() is true while it has to wait, and told(part, scene) says that
+               one has just been shown. store.story: how far it is, or null
+     hush()    true while nobody is to begin a birthday by himself, during a focus timer for example. See birthday.js and party.js
      settings, set(change)   save, edit(fn)   open, show(id, tab)   subscribe(fn)   world */
 import {
   KINDS,
@@ -54,6 +57,7 @@ import {
   keyOf,
   levelsOf,
   mergeSaves,
+  moveIn,
   pieces,
   priceOf,
   purse,
@@ -66,8 +70,10 @@ import {
 } from './rules.js';
 import { TRIPS, backsOf } from './backgrounds/list.js';
 import { createAddons } from './addons.js';
+import { due, hatOf, hats, tidyHat } from './birthday.js';
 import { emojisOf, hasEmoji } from './emojis.js';
 import { cleanSnail, gather, owned, pick, topUp, used, wayTo } from './parcels.js';
+import { AWARD, COINS, PARTS, cleanStory, far, nextPart, tell, waitsFor } from './story.js';
 import { nextAt, treasures } from './treasures.js';
 import { Sounds } from './sound.js';
 import { World } from './world.js';
@@ -100,12 +106,17 @@ export function createMascots({
   elsewhere = null,
   clouds,
   snail = null,
+  hush,
   emojis = false,
+  stories = null,
   starter = false,
   cast = [],
 }) {
   packs = [...packs];
-  for (const p of packs) treasures(p);
+  for (const p of packs) {
+    treasures(p);
+    hats(p);
+  }
   places = [...places];
   defaults = { ...defaults, ...(defaults.places && { places: [...defaults.places] }) };
   /* the ones people added themselves live here without waiting for room */
@@ -188,6 +199,18 @@ export function createMascots({
         had: s.save.snail.all,
         next: nextAt(packs, s.save),
       };
+    },
+    /* the story: what cleanStory gives, or null where none is told */
+    get story() {
+      return stories ? s.save.story || cleanStory() : null;
+    },
+    /* you have looked at all of it that has been told */
+    readStory() {
+      const { story } = s.save;
+      if (!story || story.seen === far(story) || !s.writable) return;
+      story.seen = far(story);
+      s.keep();
+      s.push();
     },
     priceOf: x => priceOf(x, !!snail),
     owns(id, kind, what) {
@@ -343,6 +366,7 @@ export function createMascots({
       if (old) lift(pack.id);
       packs.push(pack);
       rules.ids.push(pack.id);
+      hats(pack);
       addons.fit(pack);
       const known = cleanSave(s.save, packs);
       s.save.pets[pack.id] = known.pets[pack.id];
@@ -390,11 +414,13 @@ export function createMascots({
               again: v.pets[p.id].again + 1,
               bare: dayOf(new Date()),
             };
-        for (const k of Object.keys(v.bonds)) if (!id || k.split('|').includes(id)) delete v.bonds[k];
+        if (!id) delete v.story;
+        for (const l of [v.bonds, v.ties]) for (const k of Object.keys(l)) if (!id || k.split('|').includes(id)) delete l[k];
         for (const p of packs) rewards(p, v.pets[p.id], v.awards);
         /* what the others wear was paid with its levels too, so nobody ends up owing anything */
         v.purse.made += Math.max(0, -purse(v));
       });
+      if (id || !starter) settle();
       for (const p of s.world?.pets || []) if (!id || p.id === id) p.renew();
       if (starter && !id) {
         s.save.met = [];
@@ -529,6 +555,8 @@ export function createMascots({
         glides,
         clouds,
         parcels,
+        tale,
+        birthdays,
       }));
       today();
       const day = setInterval(today, 600000),
@@ -560,9 +588,10 @@ export function createMascots({
       remote = r;
     },
     get addons() {
-      return addons.list;
+      return addons.list.filter(x => !x.d.made);
     },
     extend: d => addons.extend(d),
+    dress: c => addons.dress(c),
     /* another plugin came or went */
     retune() {
       wish = cleanSettings(wish, rules);
@@ -589,10 +618,12 @@ export function createMascots({
         s.save.awards = next.awards;
         s.save.anew = next.anew;
         s.save.bonds = next.bonds;
+        s.save.ties = next.ties;
         s.save.purse = next.purse;
         if (next.pace) s.save.pace = next.pace;
         if (next.snail) s.save.snail = next.snail;
         if (next.wish) s.save.wish = next.wish;
+        if (next.story) s.save.story = next.story;
         s.save.away = next.away;
         fit();
       }
@@ -615,6 +646,22 @@ export function createMascots({
     opened() {
       s.set({ post: { ...about(s.offered), done: true, hid: false } });
     },
+  };
+  /* what the birthdays ask for, see party.js */
+  const birthdays = {
+    hush: hush || (() => false),
+    due: id => (s.save.pets[id] ? due(s.save.pets[id], dayOf(new Date())) : null),
+    /* The candle is out. What it gets for that is its own from now on, and gives its id */
+    held(id, step) {
+      const own = s.save.pets[id];
+      s.edit(() => {
+        own.feted = Math.max(own.feted, step);
+        tidyHat(own);
+      });
+      s.push();
+      return s.pack(id).wear.some(x => x.id === hatOf(own)) ? hatOf(own) : '';
+    },
+    wear: (id, hat) => s.isOn(id, hat) || s.putOn(id, hat),
   };
   /* what the snail post asks for, see snailpost.js */
   const parcels = snail && {
@@ -678,6 +725,48 @@ export function createMascots({
       else s.putOn(pack.id, thing.id);
     },
   };
+  /* what the story asks for, see storytelling.js */
+  let passed = { day: '', n: 0 }; // easter eggs of today that were left to somebody else
+  const tale = stories && {
+    due(pet) {
+      if (!s.settings.stories || pet.friend || !s.writable || stories.hush?.()) return 0;
+      const day = dayOf(new Date()),
+        n = nextPart(s.story, day, s.world.eggs().found);
+      if (!n) return 0;
+      if (passed.day !== day) passed = { day, n: 0 };
+      const others = s.world.pets.filter(p => p !== pet && !p.parting && !p.friend).map(p => p.id);
+      if (!waitsFor(s.story, pet.id, others, passed.n)) return n;
+      passed.n++;
+      return 0;
+    },
+    get parts() {
+      return s.story.parts;
+    },
+    get coins() {
+      return !s.settings.unlocked;
+    },
+    /* it was seen: from now on it counts, whatever happens to the rest of the scene */
+    tell(pet, egg, scene) {
+      s.save.story = s.story;
+      tell(s.save.story, { by: pet.id, egg, day: dayOf(new Date()) });
+      const end = !!s.save.story.end;
+      if (end) {
+        s.save.purse.found += COINS;
+        s.award(AWARD);
+      }
+      s.keep();
+      s.push();
+      s.tell();
+      stories.told?.(end ? PARTS + 1 : s.save.story.parts.length, scene);
+    },
+    hat: id => s.pack(id)?.wear.find(x => x.reward === AWARD || x.gift === AWARD)?.id,
+    /* a friend's mascot has it on until it goes home */
+    wear(pet, outfit) {
+      if (!pet.friend) return s.wear(pet.id, outfit);
+      pet.friend.own.wear = outfit;
+      pet.dressUp();
+    },
+  };
   const lift = id => {
     const pack = s.pack(id);
     s.save.away[id] = { ...s.save.pets[id], here: false };
@@ -688,10 +777,19 @@ export function createMascots({
     delete s.save.pets[id];
     s.world?.know();
   };
+  /* Who lives here has a day it moved in, also from before that was written down. With everything unlocked nobody had to move in, so
+     only those who are out count */
+  const settle = () => {
+    const l = s.met.filter(id => !starter || s.pack(id).custom || s.save.met.includes(id) || s.settings.pets.includes(id));
+    let any = false;
+    for (const id of l) any = moveIn(s.save.pets[id]) || any;
+    if (any) s.keep();
+  };
   /* the first time they see you on a day: that is worth a coin, and a season that has begun brings its clothes */
   const today = () => {
     const w = s.world,
       date = dayOf(new Date());
+    settle();
     if (!w) return;
     for (const p of w.pets) if (greet(p.own)) w.check(p);
     if (s.settings.unlocked) return;
