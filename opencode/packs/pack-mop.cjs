@@ -696,8 +696,8 @@ e way ends here, it seems",{len:32,once:1,pose:f=>{let h=bump(f,0,2,4,10);return
 fx:(d,f)=>{if(f<7)for(let[i,j]of[[0,-5],[-3,0],[0,5]])rect(d,12+i-(f>>1),31+j*(1+f*.15),1,1,WHITE)}});let CUT=d=>d.map((c,i)=>i>=8008?0:c),scene=(d,f,L,fn,x=4)=>rises(d,go(f,0,12)*
 (1-go(f,L-13,L-1)),x,fn),E=(id,name,len,def)=>add(id,EGG,name,{len,once:1,keep:1,...def}),NIGHT=["#1c2036","#2d3557","#4d5a8c"],STONE=["#6d6a80","#9d9ab2","#cfcde0"],VELVET=["#6d12\
 26","#a81b2c","#d62f3f"],nods=(f,...l)=>l.reduce((n,a)=>n+bump(f,a,a+4,a+5,a+10),0),boxed=(l,x,y,w,h,C)=>part(l,m=>rect(m,x,y,w,h),C,{tidy:!1}),hits=(d,f,at2,x,y)=>{let k=f-at2;if(k>=
-0&&k<7)for(let[i,j]of[[-4,-4],[4,-4],[-5,2],[5,2],[0,-6]])rect(d,Math.round(x+i*(1+k*.25)),Math.round(y+j*(1+k*.25)),1,1,WHITE)},VIEWS={},view=(d,id,x,y,w,h,fn)=>{VIEWS[id]||still(
-()=>{let t=layer(),o=VIEWS[id]=layer();fn(t),rect(o,x-1,y-1,w+2,h+2,INK),window2(o,t,x,y,w,h)});let l=VIEWS[id];for(let i=0;i<l.length;i++)l[i]&&(d[i]=l[i])},window2=(d,t,x,y,w,h)=>{
+0&&k<7)for(let[i,j]of[[-4,-4],[4,-4],[-5,2],[5,2],[0,-6]])rect(d,Math.round(x+i*(1+k*.25)),Math.round(y+j*(1+k*.25)),1,1,WHITE)},VIEWS={},view=(d,id,x,y,w,h,fn)=>{let key=id+MIRROR;
+VIEWS[key]||still(()=>{let t=layer(),o=VIEWS[key]=layer();fn(t),rect(o,x-1,y-1,w+2,h+2,INK),window2(o,t,x,y,w,h)});let l=VIEWS[key];for(let i=0;i<l.length;i++)l[i]&&(d[i]=l[i])},window2=(d,t,x,y,w,h)=>{
 for(let v=y;v<y+h;v++)for(let u=x;u<x+w;u++){let i=(v+20)*104+u+16,c=t[i];c&&(d[i]=c)}},LEAVES=["#1f5a3c","#2f7d4c","#4ea35c","#86c66e"],crown2=(l,bs,C=LEAVES)=>{let on=(k,dx,dy,c)=>bs.
 forEach(([x,y,r])=>ell(l,x+dx*r,y+dy*r,r*k,r*k*.86,c));on(1,0,0,C[0]),on(.86,-.1,-.14,C[1]),on(.56,-.26,-.34,C[2]),bs.forEach(([x,y,r],n)=>{for(let i=0;i<r*2.2;i++){let a=i*2.4+n,q=r*
 (.3+.62*((i*7+n*3)%10)/10),u=x+q*Math.cos(a),v=y+q*.84*Math.sin(a);rect(l,Math.round(u),Math.round(v),2,1,v-y<-r*.2&&u<x+r*.3?C[3]:v<y+r*.3?C[2]:C[1])}})},BILLOW=[[0,0,12],[-13,4,9],

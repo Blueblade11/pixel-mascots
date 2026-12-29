@@ -1146,8 +1146,8 @@ const NIGHT = ['#1c2036', '#2d3557', '#4d5a8c'], STONE = ['#6d6a80', '#9d9ab2', 
 const nods = (f, ...l) => l.reduce((n, a) => n + bump(f, a, a + 4, a + 5, a + 10), 0);
 const boxed = (l, x, y, w, h, C) => part(l, m => rect(m, x, y, w, h), C, { tidy: false });
 const hits = (d, f, at, x, y) => { const k = f - at; if (k >= 0 && k < 7) for (const [i, j] of [[-4, -4], [4, -4], [-5, 2], [5, 2], [0, -6]]) rect(d, Math.round(x + i * (1 + k * .25)), Math.round(y + j * (1 + k * .25)), 1, 1, WHITE); };
-/* a picture as wide as it goes, drawn once and then kept: fn draws it, in a frame of ink from (x, y), w wide and h high */
-const VIEWS = {}, view = (d, id, x, y, w, h, fn) => { if (!VIEWS[id]) still(() => { const t = layer(), o = VIEWS[id] = layer(); fn(t); rect(o, x - 1, y - 1, w + 2, h + 2, INK); window2(o, t, x, y, w, h); }); const l = VIEWS[id]; for (let i = 0; i < l.length; i++) if (l[i]) d[i] = l[i]; };
+/* a picture as wide as it goes, drawn once for each way he faces (words are never backwards) and then kept: fn draws it, in a frame of ink from (x, y), w wide and h high */
+const VIEWS = {}, view = (d, id, x, y, w, h, fn) => { const key = id + MIRROR; if (!VIEWS[key]) still(() => { const t = layer(), o = VIEWS[key] = layer(); fn(t); rect(o, x - 1, y - 1, w + 2, h + 2, INK); window2(o, t, x, y, w, h); }); const l = VIEWS[key]; for (let i = 0; i < l.length; i++) if (l[i]) d[i] = l[i]; };
 /* of t only what is seen through that frame */
 const window2 = (d, t, x, y, w, h) => { for (let v = y; v < y + h; v++) for (let u = x; u < x + w; u++) { const i = (v + OY) * W + u + OX, c = t[i]; if (c) d[i] = c; } };
 /* a head of leaves: dark at the bottom, lit from the left, with single leaves on it */

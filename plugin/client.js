@@ -16680,11 +16680,11 @@ go(f,40,55)},beak:f>26&&f<38?.7:0,puff:0}},fx:(d,f)=>{f>58&&snore(d,f+150,37,24)
 12+i-(f>>1),31+j*(1+f*.15),1,1,WHITE2)}});let CUT=d=>d.map((c,i)=>i>=8008?0:c),scene=(d,f,L2,fn2,x=4)=>rises(d,go(f,0,12)*(1-go(f,L2-13,L2-1)),x,fn2),E=(id3,name,len,def)=>add(id3,
 EGG,name,{len,once:1,keep:1,...def}),NIGHT2=["#1c2036","#2d3557","#4d5a8c"],STONE2=["#6d6a80","#9d9ab2","#cfcde0"],VELVET=["#6d1226","#a81b2c","#d62f3f"],nods=(f,...l)=>l.reduce((n,a2)=>n+
 bump3(f,a2,a2+4,a2+5,a2+10),0),boxed=(l,x,y,w,h,C2)=>part3(l,m=>rect(m,x,y,w,h),C2,{tidy:!1}),hits=(d,f,at4,x,y)=>{let k=f-at4;if(k>=0&&k<7)for(let[i,j]of[[-4,-4],[4,-4],[-5,2],[5,
-2],[0,-6]])rect(d,Math.round(x+i*(1+k*.25)),Math.round(y+j*(1+k*.25)),1,1,WHITE2)},VIEWS={},view3=(d,id3,x,y,w,h,fn2)=>{VIEWS[id3]||still2(()=>{let t=layer(),o=VIEWS[id3]=layer();fn2(
-t),rect(o,x-1,y-1,w+2,h+2,INK13),window2(o,t,x,y,w,h)});let l=VIEWS[id3];for(let i=0;i<l.length;i++)l[i]&&(d[i]=l[i])},window2=(d,t,x,y,w,h)=>{for(let v=y;v<y+h;v++)for(let u=x;u<x+
-w;u++){let i=(v+20)*104+u+16,c=t[i];c&&(d[i]=c)}},LEAVES=["#1f5a3c","#2f7d4c","#4ea35c","#86c66e"],crown22=(l,bs,C2=LEAVES)=>{let on2=(k,dx,dy,c)=>bs.forEach(([x,y,r2])=>ell(l,x+dx*
-r2,y+dy*r2,r2*k,r2*k*.86,c));on2(1,0,0,C2[0]),on2(.86,-.1,-.14,C2[1]),on2(.56,-.26,-.34,C2[2]),bs.forEach(([x,y,r2],n)=>{for(let i=0;i<r2*2.2;i++){let a2=i*2.4+n,q=r2*(.3+.62*((i*7+
-n*3)%10)/10),u=x+q*Math.cos(a2),v=y+q*.84*Math.sin(a2);rect(l,Math.round(u),Math.round(v),2,1,v-y<-r2*.2&&u<x+r2*.3?C2[3]:v<y+r2*.3?C2[2]:C2[1])}})},BILLOW=[[0,0,12],[-13,4,9],[12,
+2],[0,-6]])rect(d,Math.round(x+i*(1+k*.25)),Math.round(y+j*(1+k*.25)),1,1,WHITE2)},VIEWS={},view3=(d,id3,x,y,w,h,fn2)=>{let key=id3+MIRROR;VIEWS[key]||still2(()=>{let t=layer(),o=VIEWS[key]=
+layer();fn2(t),rect(o,x-1,y-1,w+2,h+2,INK13),window2(o,t,x,y,w,h)});let l=VIEWS[key];for(let i=0;i<l.length;i++)l[i]&&(d[i]=l[i])},window2=(d,t,x,y,w,h)=>{for(let v=y;v<y+h;v++)for(let u=x;u<
+x+w;u++){let i=(v+20)*104+u+16,c=t[i];c&&(d[i]=c)}},LEAVES=["#1f5a3c","#2f7d4c","#4ea35c","#86c66e"],crown22=(l,bs,C2=LEAVES)=>{let on2=(k,dx,dy,c)=>bs.forEach(([x,y,r2])=>ell(l,x+
+dx*r2,y+dy*r2,r2*k,r2*k*.86,c));on2(1,0,0,C2[0]),on2(.86,-.1,-.14,C2[1]),on2(.56,-.26,-.34,C2[2]),bs.forEach(([x,y,r2],n)=>{for(let i=0;i<r2*2.2;i++){let a2=i*2.4+n,q=r2*(.3+.62*((i*
+7+n*3)%10)/10),u=x+q*Math.cos(a2),v=y+q*.84*Math.sin(a2);rect(l,Math.round(u),Math.round(v),2,1,v-y<-r2*.2&&u<x+r2*.3?C2[3]:v<y+r2*.3?C2[2]:C2[1])}})},BILLOW=[[0,0,12],[-13,4,9],[12,
 5,9],[-9,-11,9],[6,-8,9],[-20,-6,6],[18,-3,6],[-8,-20,7],[-3,9,8],[7,4,10],[9,10,7],[-18,9,6]],puffed=(d,q,c=["#8f8bab","#c9c5dd","#f1eefb"])=>{if(q<0||q>22)return;let k=Math.min(1,
 (q+2)/4),t=Math.max(0,(q-8)/14);t<.2?part3(d,l=>BILLOW.forEach(([x,y,r2])=>ell(l,35+x*k,38+y*k,r2*k,r2*.9*k)),c):BILLOW.forEach(([x,y,r2],i)=>{let z=r2*(.85-t*.85);z>1&&part3(d,l=>ell(
 l,35+x*(1+t*.7),38+y*(1+t*.5)-8*t,z,z*.9),c,{tidy:!1})})},again=(P,o,outfit)=>{let l=layer();return figure(l,{...P},{colour:o.colour,outfit}),l};E("cousin","A relative of somebody",

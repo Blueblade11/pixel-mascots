@@ -431,3 +431,16 @@ test('the icicles stay as far below the snow on his cap while Brick bobs', () =>
     was = gap(0);
   for (let f = 1; f < 96; f++) assert.equal(gap(f), was, `picture ${f}`);
 });
+test('the sign behind Mop is never written backwards, whichever way he faces', () => {
+  const mop = packs.find(p => p.id === 'mop'),
+    sign = flip => {
+      const px = mop.draw('noon', 90, { flip }),
+        at = [];
+      for (let i = 0; i < mop.W * mop.H; i++)
+        if (px[i] === '#7a3a22') at.push([flip ? mop.W - 1 - (i % mop.W) : i % mop.W, Math.floor(i / mop.W)]);
+      const left = Math.min(...at.map(([x]) => x));
+      return at.map(([x, y]) => `${x - left},${y}`).sort();
+    };
+  assert.ok(sign(false).length > 20, 'there is a word on it');
+  assert.deepEqual(sign(true), sign(false));
+});
