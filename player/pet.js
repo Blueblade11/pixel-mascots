@@ -41,6 +41,7 @@ export class Pet {
       sink: 0,
       side: 0,
       perch: 0, // px above the ground it sits, in a nest or on somebody
+      inFront: '', // how far in front it is meanwhile (spot.js)
       size: 1,
       on: '',
       run: 0,
@@ -2791,7 +2792,7 @@ export class Pet {
         bh = Math.max(0, this.high - seen),
         top = roof ? this.y : this.y - bh;
       this.root.style.visibility = hide ? 'hidden' : '';
-      this.root.style.zIndex = this.row || this.above || '';
+      this.root.style.zIndex = this.row || this.inFront || '';
       s.width = p.W * c + 'px';
       s.height = p.H * c + 'px';
       s.transform = `translate(${crisp(at - feet.x * c)}px,${crisp(this.y - feet.y * c + (roof ? -off : off) + lane)}px)${flip ? ` translateX(${2 * feet.x * c}px) scaleX(-1)` : ''}${thin === 1 ? '' : ` translateX(${feet.x * c}px) scaleX(${thin}) translateX(${-feet.x * c}px)`}${flat === 1 ? '' : ` translate(${feet.x * c}px,${feet.y * c}px) scale(${1 + (1 - flat) * 0.45},${flat}) translate(${-feet.x * c}px,${-feet.y * c}px)`}`;
