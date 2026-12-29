@@ -52,20 +52,20 @@ static CGPoint pointer(void) {
   CFRelease(e);
   return p;
 }
-static void send(CGEventRef e) { CGEventPost(kCGHIDEventTap, e); CFRelease(e); }
+static void post(CGEventRef e) { CGEventPost(kCGHIDEventTap, e); CFRelease(e); }
 static void mouse(CGEventType t, CGPoint p, int dx, int dy) {
   CGEventRef e = CGEventCreateMouseEvent(NULL, t, p, kCGMouseButtonLeft);
   CGEventSetIntegerValueField(e, kCGMouseEventDeltaX, dx);
   CGEventSetIntegerValueField(e, kCGMouseEventDeltaY, dy);
   if (t == kCGEventLeftMouseDown || t == kCGEventLeftMouseUp) CGEventSetIntegerValueField(e, kCGMouseEventClickState, 1);
-  send(e);
+  post(e);
 }
 static void key(CGKeyCode k, UniChar c, CGEventFlags flags) {
   for (int down = 1; down >= 0; down--) {
     CGEventRef e = CGEventCreateKeyboardEvent(NULL, k, down);
     CGEventSetFlags(e, flags);
     if (c) CGEventKeyboardSetUnicodeString(e, 1, &c);
-    send(e);
+    post(e);
     usleep(12000);
   }
 }
@@ -148,7 +148,7 @@ static NSString *obey(NSArray<NSString *> *c, NSString *dir) {
     }];
   } else if ([what isEqual:@"down"]) { held = YES; mouse(kCGEventLeftMouseDown, pointer(), 0, 0); }
   else if ([what isEqual:@"up"]) { held = NO; mouse(kCGEventLeftMouseUp, pointer(), 0, 0); }
-  else if ([what isEqual:@"wheel"]) send(CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 1, (int)(n(1) / 24)));
+  else if ([what isEqual:@"wheel"]) post(CGEventCreateScrollWheelEvent(NULL, kCGScrollEventUnitLine, 1, (int)(n(1) / 24)));
   else if ([what isEqual:@"keys"]) { /* letters, or a key the way Windows' helper wants it: {ESC}, and ^%{J} with Control and Option */
     if ([rest isEqual:@"{ESC}"]) key(53, 0, 0);
     else if ([rest hasPrefix:@"^%{"]) {
