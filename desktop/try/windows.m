@@ -8,6 +8,8 @@ static NSMutableDictionary<NSString *, NSWindow *> *forms;
 static NSMutableArray<void (^)(void)> *steps;
 static NSRunningApplication *game;
 static BOOL held = NO;
+/* on their way to full screen, and the ones that are to come back from there at once */
+static NSMutableSet<NSWindow *> *entering, *leaving;
 
 @interface Click : NSView
 @property(strong) NSColor *fill;
@@ -96,10 +98,13 @@ static NSString *obey(NSArray<NSString *> *c, NSString *dir) {
   } else if ([what isEqual:@"min"]) [f miniaturize:nil];
   else if ([what isEqual:@"normal"]) {
     if (f.miniaturized) [f deminiaturize:nil];
-    if (f.styleMask & NSWindowStyleMaskFullScreen) [f toggleFullScreen:nil];
+    /* asked on the way there, a Mac doesn't listen, and it would stay in full screen for good */
+    if ([entering containsObject:f]) [leaving addObject:f];
+    else if (f.styleMask & NSWindowStyleMaskFullScreen) [f toggleFullScreen:nil];
   } else if ([what isEqual:@"full"]) {
     [NSApp activateIgnoringOtherApps:YES];
     [f makeKeyAndOrderFront:nil];
+    [entering addObject:f];
     [f toggleFullScreen:nil];
   } else if ([what isEqual:@"front"]) {
     [NSApp activateIgnoringOtherApps:YES];
@@ -187,7 +192,16 @@ int main(int argc, char **argv) {
     NSString *dir = @(argv[1]), *how = argc > 2 ? @(argv[2]) : @"";
     forms = [NSMutableDictionary dictionary];
     steps = [NSMutableArray array];
+    entering = [NSMutableSet set];
+    leaving = [NSMutableSet set];
     [NSApplication sharedApplication];
+    [NSNotificationCenter.defaultCenter addObserverForName:NSWindowDidEnterFullScreenNotification object:nil queue:nil usingBlock:^(NSNotification *n) {
+      NSWindow *f = n.object;
+      [entering removeObject:f];
+      if (![leaving containsObject:f]) return;
+      [leaving removeObject:f];
+      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2e8), dispatch_get_main_queue(), ^{ [f toggleFullScreen:nil]; });
+    }];
     BOOL quiet = [how isEqual:@"-Quiet"];
     NSApp.activationPolicy = quiet ? NSApplicationActivationPolicyAccessory : NSApplicationActivationPolicyRegular;
     [NSApp finishLaunching];
