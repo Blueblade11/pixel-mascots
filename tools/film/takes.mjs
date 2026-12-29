@@ -75,6 +75,7 @@ export const TAKES = {
   repairs: { cast: ['brick', 'nook'], before: 1, seconds: 28, start: scene('repairs', 'brick', [['brick', 'nook', 8]]) },
   weathercock: { cast: ['rollo', 'nook'], before: 1, seconds: 30, start: scene('weathercock', 'rollo', [['nook', 'rollo', 8]]) },
   fence: { cast: ['brick', 'nimbo', 'gus'], before: 1, seconds: 46, start: scene('fence', 'brick') },
+  hotel: { cast: ['mop', 'nook'], before: 1, seconds: 46, start: scene('hotel', 'mop') },
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
   wire: {
     cast: LINE,

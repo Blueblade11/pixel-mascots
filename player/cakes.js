@@ -1019,6 +1019,132 @@ C.nook = d => {
   ])
     put(d, x, y, '#ffffff');
 };
+/* tea for one, and everything in its place */
+C.dunk = d => {
+  const S = R.white,
+    G = R.gold;
+  wall(d, CX, 74, 11, 3, 3, G);
+  lid(d, CX, 74, 11, 3, G);
+  const tray = (y, rx) => {
+    const ry = rx * 0.27;
+    wall(d, CX, y, rx, ry, 3, S, { paint: (u, v, t, a) => (v < 1 ? [G, t + 1] : a % 12 < 4 && v > 2 ? 1 : t) });
+    lid(d, CX, y, rx, ry, S, {
+      base: 4,
+      paint: (a, b) => {
+        const e = a * a + b * b;
+        return e < 0.74 && e > 0.6 ? [G, 3] : null;
+      },
+    });
+  };
+  const pole = (a, b) => {
+    for (let y = a; y <= b; y++) {
+      for (const [i, t] of [
+        [-2, 0],
+        [-1, 4],
+        [0, 3],
+        [1, 1],
+        [2, 0],
+      ])
+        put(d, CX + i, y, G[t]);
+    }
+  };
+  const mac = (x, y, r) => {
+    obj(
+      d,
+      (i, j) => Math.abs(i - x) <= 4 && j >= y - 6 && j <= y && !(Math.abs(i - x) === 4 && (j === y - 6 || j === y)),
+      (i, j) =>
+        j === y - 3
+          ? R.cream[4]
+          : j === y - 6
+            ? i < x + 1
+              ? 5
+              : 4
+            : j < y - 3
+              ? i < x - 1
+                ? 4
+                : i < x + 3
+                  ? 3
+                  : 2
+              : i < x + 1
+                ? 2.6
+                : 1.4,
+      r,
+    );
+  };
+  const cup = (x, y, r, b) => {
+    obj(
+      d,
+      (i, j) => j > y - 6 && j <= y && Math.abs(i - x) <= 4.4 - (y - j < 2 ? 1 : 0),
+      (i, j) => ((i - x + 9) % 2 ? (i < x ? 3 : 2) : i < x ? 4 : 1.6),
+      b,
+    );
+    ball(d, x, y - 7, 5, r, { ry: 3 });
+    ball(d, x, y - 10, 3.4, r, { ry: 2.4 });
+    ball(d, x, y - 12.4, 1.7, r, { shine: false });
+  };
+  tray(66, 33);
+  pole(45, 64);
+  mac(24, 60, R.mint);
+  mac(54, 60, R.lilac);
+  cup(15, 70, R.pink, R.berry);
+  cup(61, 70, R.mint, R.green);
+  /* chequered like a proper tea cake */
+  const chess = (x, y) => {
+    obj(
+      d,
+      (i, j) => i >= x && i < x + 11 && j >= y && j < y + 11,
+      (i, j) =>
+        i === x || j === y || i === x + 10 || j === y + 10
+          ? R.gold[j === y || i === x ? 4 : 2]
+          : (((i - x - 1) / 4.6) | 0) ^ (((j - y - 1) / 4.6) | 0)
+            ? R.pink[3]
+            : R.sponge[4],
+      R.gold,
+    );
+    for (let j = 0; j < 11; j++) for (let i = 0; i < 4; i++) put(d, x + 11 + i, y - i + j, R.gold[j === 0 ? 4 : 2]);
+  };
+  chess(24, 60);
+  mac(48, 72, R.yuzu);
+  mac(48, 66, R.berry);
+  tray(43, 22);
+  pole(33, 41);
+  cup(24, 43, R.cream, R.blue);
+  cup(52, 43, R.cream, R.blue);
+  cherryS(d, 24, 29.5);
+  cherryS(d, 52, 29.5);
+  mac(38, 49, R.pink);
+  /* on top his cup of tea, with a biscuit in it */
+  tray(30, 11);
+  obj(
+    d,
+    (x, y) =>
+      x >= 45 &&
+      x <= 51 &&
+      y >= 17 &&
+      y <= 26 &&
+      !(((x - 47.5) / 2.1) ** 2 + ((y - 21) / 2.2) ** 2 <= 1) &&
+      ((x - 46) / 5) ** 2 + ((y - 21) / 4.6) ** 2 <= 1.05,
+    (x, y) => (x < 48 ? 3 : 2),
+    S,
+  );
+  wall(d, CX - 1, 17, 9, 2.8, 11, S, {
+    rx2: 5,
+    paint: (u, v, t) => (v < 1 ? [G, t + 1] : v > 4 && v < 6.5 ? [R.leaf, t] : null),
+  });
+  lid(d, CX - 1, 17, 9, 2.8, S, { paint: (a, b) => (a * a + b * b < 0.72 ? [R.yuzu, b < -0.2 ? 1 : 2] : null) });
+  obj(
+    d,
+    poly([
+      [28, 6],
+      [35, 4],
+      [39, 17],
+      [33, 18],
+    ]),
+    (x, y) => ((x + y * 2) % 5 === 0 && x > 31 && x < 37 ? 1 : x < 33 ? 4 : 3),
+    R.sponge,
+  );
+  candle(d, 42, 17, R.leaf, 5);
+};
 
 C.dunk = d => {
   /* tea for one, and everything in its place */ const S = R.white,
