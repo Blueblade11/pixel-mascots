@@ -1,5 +1,5 @@
 /* One mascot: where it is, what it is doing, and what it does when you touch it. */
-import { NEVER, crisp, cutAt, ease, el, hill, lerp, mouthOf, now } from './util.js';
+import { NEVER, alone, crisp, cutAt, ease, el, hill, lerp, mouthOf, now } from './util.js';
 import { coinIcon } from './coin.js';
 import { HUNGRY, allowed, called, MAX_SNACKS, clamp, coloured, has, hungry, isWinter, levelOf, one, wearing } from './rules.js';
 import { Animator } from './animator.js';
@@ -28,11 +28,13 @@ const BESIDE = 1.1;
 /* how far in front of it the coin comes to rest in its `coin` animation, in drawn pixels */
 const COIN_AT = 34.5;
 export class Pet {
-  constructor(world, pack) {
+  /* friend: for one that is only visiting, see welcome() in world.js. Its id is its own then, so what a mascot is goes by pack.id */
+  constructor(world, pack, friend = null) {
     Object.assign(this, {
       world,
       pack,
-      id: pack.id,
+      friend,
+      id: friend?.id || pack.id,
       x: 0,
       y: 0,
       dir: 1,
@@ -79,7 +81,7 @@ export class Pet {
     this.arrive();
   }
   get own() {
-    return this.world.save.pets[this.id];
+    return this.friend?.own || this.world.save.pets[this.id];
   }
   get name() {
     return this.own.name || this.pack.name;
@@ -126,7 +128,7 @@ export class Pet {
   /* how far the middle of it, its head and its hat, is over its usual height at this moment: in a hop, or in a tall costume */
   get peak() {
     const { W, feet, body } = this.pack,
-      px = this.player.pic,
+      px = alone(this.player.pic),
       [a, z] = [Math.max(0, Math.round(feet.x - body.w / 4)), Math.min(W - 1, Math.round(feet.x + body.w / 4))],
       usual = Math.round(feet.y - this.high / this.cell);
     if (!px) return 0;
@@ -283,7 +285,7 @@ export class Pet {
     const r = ++this.run,
       dozing = this.asleep;
     this.moves = [];
-    this.way = null;
+    this.way = this.errand = null;
     this.letGo();
     this.world.nest.dropped(this, busy === 'held' || busy === 'thrown');
     this.scene?.close(true);
@@ -359,6 +361,7 @@ export class Pet {
   async recover() {
     this.size = this.flat = 1;
     this.lane = this.row = 0;
+    this.player.bare = null;
     this.under = false;
     if (this.air && !this.world.water?.holds(this)) await this.fall();
     if (this.gone) {
@@ -515,19 +518,39 @@ export class Pet {
       return;
     if (room(this.dir) < this.spread[0] && room(-this.dir) > room(this.dir)) this.dir = -this.dir;
   }
-  /* before something big it takes a few steps away from the edge of the page */
-  async stage(x = this.x) {
+  /* Where the whole picture of an easter egg with a scene fits between lo and hi, and nobody is behind it. When they are too many
+     for that: where they are furthest away */
+  proscenium(x, lo, hi, wide) {
+    const [a, b] = this.range(),
+      from = Math.max(a, lo),
+      to = Math.min(b, hi),
+      l = this.world.pets.filter(q => q !== this && !q.gone && (q.heading || q.on) === this.key),
+      gap = at => l.reduce((n, q) => Math.min(n, Math.abs(q.bound - at) - q.half), wide);
+    if (from >= to) return x;
+    let best = clamp(x, from, to),
+      most = gap(best);
+    for (let d = 8; most < wide && d < to - from; d += 8)
+      for (const at of [x - d, x + d])
+        if (at >= from && at <= to && gap(at) > most + 1) {
+          best = at;
+          most = gap(at);
+        }
+    return best;
+  }
+  /* before something big it takes a few steps away from the edge of the page. id: what it is going to play */
+  async stage(x = this.x, id) {
     if (this.roof || this.air) return;
     const [front, back] = this.spread,
       [l, r] = this.pack.turn === 'flip' ? [front, front] : this.pack.faces < 0 ? [front, back] : [back, front],
       { x0, x1 } = this.view,
       at = x0 + l < x1 - r ? clamp(x, x0 + l, x1 - r) : (x0 + x1) / 2;
-    if (Math.abs(at - this.x) > 5) await this.walk(at === x ? at : this.free(at));
+    const to = this.pack.stages?.[id] ? this.proscenium(at, x0 + l, x1 - r, Math.max(l, r)) : at === x ? at : this.free(at);
+    if (Math.abs(to - this.x) > 5) await this.walk(to);
     this.inwards();
   }
   /* a mascot of your own can be gone from the list while the last of it is still falling */
   seen(id) {
-    if (this.world.watched[this.id]?.has(id)) this.world.count(this, 'anim:' + id);
+    if (this.world.watched[this.pack.id]?.has(id)) this.world.count(this, 'anim:' + id);
   }
   /* ---- getting about ---- */
   async walk(x, kind) {
@@ -1258,10 +1281,69 @@ export class Pet {
     this.x = clamp(x, a, b);
     this.y = s.y;
   }
+  /* On foot to where it is only a jump away from s, and x is where it comes down there. Nobody jumps across a whole screen:
+     from one screen to the next they cross where the two meet, and to a window further off they go until they are under it.
+     Null when it has gone in the meantime, or is where it stands already */
+  async near(s, x) {
+    const w = this.world,
+      seen = new Set(),
+      far = (m, n) => Math.abs(m - n) > Math.max(160, this.half * 2.6);
+    for (;;) {
+      const g = this.ground;
+      s = w.surface(s.key);
+      if (!s) return null;
+      if (s.key === g.key) {
+        await this.walk(x);
+        return null;
+      }
+      if (!far(clamp(x, ...this.range(s)), this.x)) return x;
+      if (this.roof) {
+        await this.down();
+        continue;
+      }
+      const at = clamp(x, ...this.range(g)),
+        to = clamp(at, ...this.range(s));
+      seen.add(g.key);
+      if (far(at, to)) {
+        /* not beside each other: down to the floor first, and over the ones in between */
+        const floors = w.surfaces().filter(q => q.place === 'floor' && !seen.has(q.key) && q.key !== s.key),
+          off = (q, n) => Math.max(q.x0 - n, n - q.x1, 0),
+          [m, n] = [Math.min(at, to), Math.max(at, to)],
+          via =
+            g.place === 'floor'
+              ? floors.filter(q => q.x1 > m && q.x0 < n).sort((p, q) => off(p, at) - off(q, at))[0]
+              : floors.sort((p, q) => off(p, this.x) - off(q, this.x))[0];
+        if (via) {
+          await this.jump(via, clamp(at, via.x0, via.x1));
+          continue;
+        }
+      }
+      await this.walk(at);
+      if (this.key === g.key) return to;
+    }
+  }
+  /* Whoever stops them on the way asks for this first, and calls it afterwards: they go on to where they wanted to */
+  onward() {
+    const to = this.way?.x ?? this.x,
+      e = this.errand;
+    return () => {
+      const s = e && this.world.surface(e.key);
+      return s ? this.jump(s, e.x) : this.walk(to);
+    };
+  }
   /* from one place to another in one jump; up to the ceiling it goes curled up */
   /* seat: how far above the ground it comes to sit, in the nest, or `on` somebody; 0 for a hop out of there */
   async jump(s, x, { anim, high, seat, on } = {}) {
     if (!s) return;
+    const end = x;
+    if (!anim && seat === undefined && high === undefined && !this.flies && !this.world.still && this.on && s.key !== this.key) {
+      const first = !this.errand; // on the way there they may have to jump somewhere else first
+      if (first) this.errand = { key: s.key, x: end ?? this.x };
+      x = await this.near(s, x ?? this.x);
+      if (first) this.errand = null;
+      s = this.world.surface(s.key);
+      if (x === null || !s) return;
+    }
     const [a, b] = this.range(s),
       x0 = this.x,
       y0 = this.roof ? this.y + this.pack.body.h * this.cell : this.y,
@@ -1306,6 +1388,7 @@ export class Pet {
       if (this.pack.heavy) this.world.quake(this, this.pack.heavy * 0.5);
       await this.touch();
     }
+    if (end !== undefined && Math.abs(clamp(end, a, b) - x) > 4) await this.walk(end);
   }
   async down() {
     if (this.roof) await this.fall();
@@ -1554,7 +1637,7 @@ export class Pet {
     }
     /* the big things, each when its time has come */
     if (!w.together.showing(this)) {
-      if (w.odds.due('egg') && this.secret()) return;
+      if ((w.odds.due('fresh') || w.odds.due('egg')) && this.secret()) return;
       if (roam > 0 && w.odds.due('scene') && w.together.any(this)) return;
     }
     let p = Math.random(),
@@ -1711,7 +1794,7 @@ export class Pet {
   /* ---- secrets ---- */
   /* switched off: found once, and from then on only when you ask for it */
   muted(id) {
-    return this.own.secrets.includes(id) && this.world.settings.muted.includes(`${this.id}:${id}`);
+    return this.own.secrets.includes(id) && this.world.settings.muted.includes(`${this.pack.id}:${id}`);
   }
   /* what came with a costume is only played in it, also when somebody asks for it */
   dressed(s) {
@@ -1728,24 +1811,40 @@ export class Pet {
         (!s.needs || s.needs !== 'ceiling' || w.above(this.x)),
     );
   }
-  /* turn: what somebody else makes of it, from together.turns. One it plays by itself gets that when it is time for it */
+  /* By itself it plays one you know, or, when it is time for that, one you haven't seen yet.
+     turn: what somebody else makes of it, from together.turns. One it plays by itself gets that when it is time for it */
   secret(id, turn) {
     const w = this.world,
       name = `egg:${this.id}:`,
-      l = w.odds.fresh(name, this.secrets(), x => x.id),
-      fresh = l.filter(s => !this.own.secrets.includes(s.id));
-    if (!id) turn = w.together.turn(this, l);
-    const s =
-      turn?.egg || (id ? this.pack.secrets.find(x => x.id === id) : fresh.length && Math.random() < 0.7 ? one(fresh) : one(l));
+      seen = w.save.pets[this.pack.id]?.secrets || [], // a visitor only plays what you have found with yours
+      unseen = s => !seen.includes(s.id);
+    let s = id && this.pack.secrets.find(x => x.id === id),
+      fresh = false;
+    if (!id) {
+      const all = this.secrets();
+      fresh = !this.friend && w.odds.due('fresh') && all.some(unseen);
+      if (!fresh && !w.odds.due('egg')) return false;
+      const l = w.odds.fresh(
+        name,
+        all.filter(x => unseen(x) === fresh),
+        x => x.id,
+      );
+      turn = w.together.turn(this, l);
+      s = turn?.egg || one(l);
+    }
     if (!s) return false;
+    if (fresh) w.odds.tried();
     w.odds.took('egg', name + s.id, !!id);
     this.go(async () => {
       if (this.roof && !s.anywhere) await this.down();
       /* not right in front of somebody: it needs the room */
-      if (!s.byHand) await this.stage(w.crowded(this, this.x, this.ground) ? this.free(this.x) : this.x);
+      if (!s.byHand) await this.stage(w.crowded(this, this.x, this.ground) ? this.free(this.x) : this.x, s.id);
       const stage = (this.scene = new Scene(this)),
         found = () => {
-          if (stage.open) this.world.found(this, s);
+          if (!stage.open) return;
+          const first = !this.friend && unseen(s);
+          w.found(this, s);
+          if (first) w.odds.learnt();
         },
         soon = s.byHand ? 0 : setTimeout(found, 5000);
       stage.found = found;
@@ -1770,6 +1869,7 @@ export class Pet {
       const stage = (this.scene = new Scene(this));
       if (typeof a.play === 'function') await stage._(a.play(stage));
       else await this.play(a.play);
+      this.world.wishes?.saw(this, `act:${id}`);
     });
     this.asked = true;
   }
@@ -2292,8 +2392,9 @@ export class Pet {
     b.style.transform = `translate(${Math.round(p.x + (this.lag || 0))}px,${Math.round(p.y)}px)`;
     /* who says it */
     const over = !this.beside && !this.ground.hang && p.y + h < this.y - this.high && this.x > p.x && this.x < p.x + w;
-    b.classList.toggle('pxm-tail', over);
-    if (over) {
+    if (b.cloud) b.lead(over ? this.x - p.x : null);
+    else b.classList.toggle('pxm-tail', over);
+    if (over && !b.cloud) {
       b.style.setProperty('--at', `${Math.round(clamp(this.x - p.x, 14, w - 14))}px`);
       b.style.setProperty('--far', `${Math.round(from - p.y) + 7}px`);
     }
@@ -2423,6 +2524,7 @@ export class Pet {
       this.taps = 0;
     }, 900);
     w.count(this, 'tap');
+    if (w.games.has(this)) return; // it is playing with you already
     if (this.air || this.busy === 'secret' || this.busy === 'moment' || (this.busy === 'tap' && this.taps < 4)) return;
     const woke = this.asleep;
     if (woke) w.count(this, 'wake');

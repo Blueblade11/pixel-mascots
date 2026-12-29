@@ -24,7 +24,7 @@ const changed = (a, b) => a.reduce((n, c, i) => n + (!c !== !b[i] ? 1 : 0), 0);
 let bad = 0;
 for (const id of only ? only.split(',') : m.ids) {
   const once = m.once(id),
-    F = Array.from({ length: m.total(id) }, (_, f) => m.draw(id, f)),
+    F = Array.from({ length: m.total(id) }, (_, f) => m.draw(id, f, { solo: 1 })),
     notes = [];
   const steps = F.slice(1).map((d, i) => changed(F[i], d)),
     usual = [...steps].sort((x, y) => x - y)[steps.length >> 1];

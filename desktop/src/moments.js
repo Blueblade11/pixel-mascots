@@ -1,6 +1,6 @@
 /* The last few seconds, so that a moment can still be kept when it is over. What is remembered is who played which picture where,
    never the screen: a picture is only drawn once you ask for one. */
-import { onCanvas, waterOn } from '../../player/index.js';
+import { onCanvas, sceneOf, waterOn } from '../../player/index.js';
 import { looks } from './boxes.js';
 
 export const EVERY = 100, // ms between two of them
@@ -124,6 +124,7 @@ export function look(w, now) {
     [on = null, ...also] = goings(w),
     pets = new Map(w.pets.map(p => [p.root, p])),
     parts = [],
+    stages = [], // the scenes of easter eggs that have one
     crew = [],
     /* what a scene says has to be in its picture */
     keys = new Map(goings(w).flatMap(o => (o.run.key?.things || []).map(e => [e, o.run]))),
@@ -141,6 +142,11 @@ export function look(w, now) {
         k = pet.cell,
         { from: _, mix: __, ...plain } = o; // the pose itself, not halfway from the last one to it
       if (id === 'selfie') plain.bare = true; // nobody sees the phone in its own picture
+      const behind = sceneOf(pack, id, f, plain);
+      if (behind) {
+        plain.solo = true; // the scene fills the whole picture instead
+        stages.push({ by: pet.id, x: pet.x / u, ...behind });
+      }
       parts.push({
         z: 2 + (pet.row || 0),
         pack,
@@ -242,17 +248,23 @@ export function look(w, now) {
   if (on) for (const p of [on.run.pet, ...(also.length ? [] : w.pets)]) said ||= says(p);
   for (const o of also) o.said = says(o.run.pet);
   parts.sort((a, b) => a.z - b.z);
-  return { t: now, on, ...(also.length && { also }), parts, crew, said, ...(dark && { dark }) };
+  return { t: now, on, ...(also.length && { also }), parts, crew, said, ...(dark && { dark }), ...(stages.length && { stages }) };
 }
 
 /* The last seconds. While something special goes on, all of it stays, from its beginning */
 export class Moments {
-  constructor(world) {
+  /* tape: writes down what it sounded like (tape.js), where that can be used */
+  constructor(world, tape = null) {
     this.world = world; // world() gives the one there is now
     this.list = [];
+    this.tape = tape;
   }
   start() {
     this.timer ||= setInterval(() => this.step(), EVERY);
+  }
+  stop() {
+    this.timer = clearInterval(this.timer);
+    this.list = [];
   }
   step(now = performance.now()) {
     const w = this.world();
@@ -260,6 +272,7 @@ export class Moments {
       this.list = [];
       return;
     }
+    this.tape?.attach(w, () => w.pets.some(p => p.scene?.open));
     const last = this.list.at(-1),
       busy = w.pets.some(p => p.scene || p.busy);
     /* while they only stand about, one now and then is enough */

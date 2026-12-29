@@ -1,11 +1,11 @@
 /* The pinboard: a photo of every mascot and all clothes people sent in, and a page for each. board.html#name is a mascot, it
    lives there and does everything it can. board.html#clothes/name are clothes, and ours wear them. What is on it comes from board-list.mjs. */
 import { createMascots, css, open, packs, wornAs } from '../dist/pixel-mascots.mjs';
-import { FEET, HIGH, SPEED, cut } from '../player/backgrounds/index.js?v=133';
-import { KINDS, REPO, both, bytes } from './board-list.mjs?v=133';
-import { INK, Picture, hash, mix } from './pixels.mjs?v=133';
-import { sameLevel, sounds } from './sounds.js?v=133';
-import { portrait } from './wardrobe.js?v=133';
+import { FEET, HIGH, SPEED, cut } from '../player/backgrounds/index.js?v=134';
+import { KINDS, REPO, both, bytes } from './board-list.mjs?v=134';
+import { INK, Picture, hash, mix } from './pixels.mjs?v=134';
+import { sameLevel, sounds } from './sounds.js?v=134';
+import { portrait } from './wardrobe.js?v=134';
 
 const $ = id => document.getElementById(id),
   make = (tag, props = {}, ...kids) => {
