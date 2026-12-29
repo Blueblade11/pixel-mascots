@@ -38,7 +38,7 @@ Clothes come as a `.mascot` file too, a zip with one text in it, `clothes.json`.
 It needs `head`, `neck` or `tones`. With more than one of them it is a costume: they are put on together.
 
 - `colours` has a colour for each letter, 64 at most. A dot is nothing.
-- `fits` has the drawing for each mascot, by id: `cobble` (Salty), `rollo`, `bruno`, `gus`, `moby`, `brick`, `nimbo` and `nook`. One is enough. Whoever has none gets the one of whoever has the closest head, as it is, so give everybody one.
+- `fits` has the drawing for each mascot, by id: `cobble` (Salty), `rollo`, `bruno`, `gus`, `moby`, `brick`, `nimbo`, `nook` and `noodle`. One is enough. Whoever has none gets the one of whoever has the closest head, as it is, so give everybody one.
 - `rows` is the picture, at most 44 wide and 32 high.
 - `pin` is the pixel of it that sits on top of the head, or at the throat: how many from the left and how many from the top. It may be outside the picture.
 
