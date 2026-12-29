@@ -47,6 +47,8 @@ export { INSTRUMENTS } from './band.js';
 export { custom } from './custom.js';
 export { Gaze } from './gaze.js';
 export { edit, open, pixels, sizeOf, tagsOf, unzip, written, zip } from './open.js';
+/* and clothes they make for those that are here */
+export { CLOTHES, FIELDS, HEADS, SIZES, closestTo, look as lookAtClothes, lined, partsOf, wornAs } from './clothes.js';
 export { MOVES, mover } from './moves.js';
 export { PICS } from './pictures.js';
 export { createShelf } from './shelf.js';

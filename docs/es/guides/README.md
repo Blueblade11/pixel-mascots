@@ -16,4 +16,4 @@ Cómo conseguir las mascotas, una guía para cada lugar donde pueden vivir:
 
 Cada lugar tiene sus propias mascotas. Los niveles, las monedas y la ropa no viajan de uno a otro.
 
-Una mascota tuya funciona en DeepSeek Harness: [haz una](https://mascots.dumiflex.dev/make.html).
+Una mascota tuya funciona en DeepSeek Harness: [haz una](https://mascots.dumiflex.dev/make.html). También puedes [dibujar ropa](https://mascots.dumiflex.dev/dress.html) para las mascotas que ya están: un sombrero, algo para el cuello o colores nuevos, y cada una lo recibe en su talla.

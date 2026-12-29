@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 import { comfyui } from '../comfyui/build.mjs';
+import { createMascots, createShelf, packs, zip } from '../dist/pixel-mascots.mjs';
 
 const at = p => fileURLToPath(new URL(`../${p}`, import.meta.url)),
   read = p => readFileSync(at(p), 'utf8'),
@@ -250,6 +251,47 @@ test('a broken file does no harm, and only mascots are listed as mascots', async
   assert.deepEqual(await keep.files.names(), []);
   await assert.rejects(keep.files.get('morel.mascot'));
   delete globalThis.document;
+});
+
+test('clothes people made stay in ComfyUI, and hang in the wardrobe after a restart', async () => {
+  const api = server(),
+    clothes = {
+      format: 1,
+      id: 'red-hat-with-a-long-name', // as long as a name may be
+      name: 'Red hat',
+      head: { colours: { r: '#e2495b' }, fits: { gus: { rows: ['.rr.', 'rrrr'], pin: [1, 1] } } },
+    },
+    file = () => ({
+      name: 'x.mascot',
+      bytes: zip([{ name: 'clothes.json', bytes: new TextEncoder().encode(JSON.stringify(clothes)) }]),
+    }),
+    open = () => {
+      const store = createMascots({
+        packs,
+        places: [{ id: 'box' }, { id: 'floor' }],
+        defaults: { places: ['box'] },
+        t: k => k,
+      });
+      return createShelf({ store, name: 'comfyui-test', host: createKeep(api).files });
+    },
+    until = async ok => {
+      for (let i = 0; i < 200 && !ok(); i++) await new Promise(r => setTimeout(r, 5));
+    };
+  const one = open(),
+    end = one.start();
+  await until(() => one.ready);
+  assert.equal(one.shared, true);
+  await one.keep(await one.look([file()]));
+  assert.deepEqual([...api.files.keys()], [`pixel-mascots/clothes_${clothes.id}.mascot`]);
+  end();
+  const two = open(),
+    over = two.start();
+  await until(() => two.ready);
+  assert.deepEqual(
+    two.clothes.map(c => c.clothes.id),
+    [clothes.id],
+  );
+  over();
 });
 
 test('everything that is said differently here is there in every language', () => {

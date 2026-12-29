@@ -1299,6 +1299,18 @@ label.pxm-field {
   border-radius: 4px;
   overflow: hidden;
 }
+.pxm-tried {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px 6px;
+}
+.pxm-tried > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
 .pxm-problems {
   margin: 0;
   padding-left: 18px;

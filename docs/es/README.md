@@ -106,7 +106,7 @@ Hay 139 animaciones, cada una también como GIF en [`mascots/nook/gifs/`](../../
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus rebota sobre Morel, una seta del archivo inicial"></p>
 
-Dibuja al menos dos animaciones, escribe lo que sabe hacer, y vivirá con las demás: **[haz la tuya](https://mascots.dumiflex.dev/make.html)**. Sin programar. El punto de partida está en [`starter/`](../../starter), con [todos los campos](../../starter/FORMAT.md). También sirven los pets de Codex y las hojas de Aseprite. Enséñala a todos en **[el tablón](https://mascots.dumiflex.dev/board.html)**, o llévate una que haya hecho otra persona.
+Dibuja al menos dos animaciones, escribe lo que sabe hacer, y vivirá con las demás: **[haz la tuya](https://mascots.dumiflex.dev/make.html)**. Sin programar. El punto de partida está en [`starter/`](../../starter), con [todos los campos](../../starter/FORMAT.md). También sirven los pets de Codex y las hojas de Aseprite. Enséñala a todos en **[el tablón](https://mascots.dumiflex.dev/board.html)**, o llévate una que haya hecho otra persona. También puedes [dibujar ropa](https://mascots.dumiflex.dev/dress.html) para las mascotas que ya están: un sombrero, algo para el cuello o colores nuevos, y cada una lo recibe en su talla.
 
 ## Emojis
 

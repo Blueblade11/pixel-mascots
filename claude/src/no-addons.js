@@ -9,4 +9,7 @@ export const createAddons = () => ({
   extend() {
     throw new Error('Not in Claude');
   },
+  dress() {
+    throw new Error('Not in Claude');
+  },
 });

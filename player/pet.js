@@ -173,7 +173,7 @@ export class Pet {
     const l = this.world.reach(this).filter(s => !s.hang),
       free = l.filter(s => this.world.roomy(this, s));
     for (const q of [free, l]) {
-      const s = q.find(x => x.place === this.own.place) || q.find(x => !x.high);
+      const s = q.find(x => x.place === this.own?.place) || q.find(x => !x.high);
       if (s) return s;
     }
     return this.world.surface('floor');
