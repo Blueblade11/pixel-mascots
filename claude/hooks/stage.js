@@ -121,16 +121,16 @@ pace;p.t=Math.round(this.t),asked||(p.due[id]=Math.round(this.t+this.gap(id)*(.6
 REST*60*this.busy,this.world.store?.()}get busy(){return BUSY[this.world.settings.wander]}fresh(kind,list,key){let last=this.pace.past.filter(x=>x.startsWith(kind)),n=Math.min(AGAIN[kind.
 split(":")[0]],list.length-1),out=n>0?last.slice(-n):[];return list.filter(x=>!out.includes(kind+key(x)))}rare(id,asked){let{chance,hours}=RARE[id],at4=this.pace.rare[id];return!asked&&
 at4!==void 0&&this.t-at4<hours*HOUR*this.busy||(asked||at4===void 0)&&this.rnd()>=chance?!1:(asked||(this.pace.rare[id]=Math.round(this.t)),!0)}};var DRIFTS={cobble:["campfire","marshmallow","tale"],moby:["full","load","over","ponder","proud","rush","scribe","shaken","shower","snore","sulk","teach"]},LIVELY={cobble:["flowers",
-"none","moss","clay","disco","quartz","cauldron","potion"],bruno:["goldbow","butterfly"],dunk:["pond","ace","hero","devil"],gus:["glitter","peacock","hen","tree"],moby:["scarf","mo\
-nocle","firework","cupid","meadow","balloons"],brick:"lights rocket hearts nest squirrel candle clock flowerbox castle telly chimney robot court".split(" "),nimbo:"propeller dish b\
-ulb goblin antlers frog chicks owl ghost lantern gale thunder".split(" "),nook:"vane aerial cat washing stuck wreath lovebirds stork ears swallows witch stand birdhouse rabbit tree\
-house haunted gingerbread arcade fridge caped".split(" ")},WORN=["outfit","hat","neck","suit","face"],CALM=[...WORN,"colour","lava","dir","flip","shadow","laid"],AT=["gaze","lx","l\
-y","settled"],calm=(pack,o)=>Object.keys(o).every(k=>CALM.includes(k)||o.settled&&AT.includes(k)||o[k]===void 0||o[k]===null||o[k]===!1)&&!WORN.some(k=>o[k]&&`${o[k]}`.split("+").some(
-x=>x.includes(":")||LIVELY[pack.id]?.includes(x)))&&!`${o.colour||""}`.includes(":");function round(pack,id,f,cycles=1){if(DRIFTS[pack.id]?.includes(id))return;let into=pack.intro(
-id),loop2=pack.total(id,2)-pack.total(id,1);if(!(!(loop2>0)||f<into+loop2||f>=pack.total(id,cycles)-pack.outro(id)-loop2))return into+loop2+(f-into)%loop2}var nameOf=v=>{if(v===null||
-["string","number","boolean","undefined"].includes(typeof v))return typeof v=="string"?JSON.stringify(v):`${v}`;if(Array.isArray(v)){let l=v.map(nameOf);return l.includes("")?"":`[${l}\
-]`}if(typeof v!="object"||Object.getPrototypeOf(v)!==Object.prototype)return"";let s="{";for(let k in v){if(v[k]===void 0)continue;let n=nameOf(v[k]);if(!n)return"";s+=`${k}:${n},`}
-return s+"}"},watch=room2=>{let seen3={asked:!1},l=[];return room2.forEach((v,i)=>Object.defineProperty(l,i,{enumerable:!0,get:()=>(seen3.asked=!0,v)})),[seen3,l]},Kept=class{constructor(w,h,x,y,wide4,inks4,dots3){
+"none","moss","clay","disco","quartz","cauldron","potion"],bruno:["goldbow","butterfly"],dunk:["pond","ace","hero","devil"],fringe:["cupid","super"],gus:["glitter","peacock","hen",
+"tree"],moby:["scarf","monocle","firework","cupid","meadow","balloons"],brick:"lights rocket hearts nest squirrel candle clock flowerbox castle telly chimney robot court".split(" "),
+nimbo:"propeller dish bulb goblin antlers frog chicks owl ghost lantern gale thunder".split(" "),nook:"vane aerial cat washing stuck wreath lovebirds stork ears swallows witch stan\
+d birdhouse rabbit treehouse haunted gingerbread arcade fridge caped".split(" ")},WORN=["outfit","hat","neck","suit","face"],CALM=[...WORN,"colour","lava","dir","flip","shadow","la\
+id"],AT=["gaze","lx","ly","settled"],calm=(pack,o)=>Object.keys(o).every(k=>CALM.includes(k)||o.settled&&AT.includes(k)||o[k]===void 0||o[k]===null||o[k]===!1)&&!WORN.some(k=>o[k]&&
+`${o[k]}`.split("+").some(x=>x.includes(":")||LIVELY[pack.id]?.includes(x)))&&!`${o.colour||""}`.includes(":");function round(pack,id,f,cycles=1){if(DRIFTS[pack.id]?.includes(id))return;
+let into=pack.intro(id),loop2=pack.total(id,2)-pack.total(id,1);if(!(!(loop2>0)||f<into+loop2||f>=pack.total(id,cycles)-pack.outro(id)-loop2))return into+loop2+(f-into)%loop2}var nameOf=v=>{
+if(v===null||["string","number","boolean","undefined"].includes(typeof v))return typeof v=="string"?JSON.stringify(v):`${v}`;if(Array.isArray(v)){let l=v.map(nameOf);return l.includes(
+"")?"":`[${l}]`}if(typeof v!="object"||Object.getPrototypeOf(v)!==Object.prototype)return"";let s="{";for(let k in v){if(v[k]===void 0)continue;let n=nameOf(v[k]);if(!n)return"";s+=
+`${k}:${n},`}return s+"}"},watch=room2=>{let seen3={asked:!1},l=[];return room2.forEach((v,i)=>Object.defineProperty(l,i,{enumerable:!0,get:()=>(seen3.asked=!0,v)})),[seen3,l]},Kept=class{constructor(w,h,x,y,wide4,inks4,dots3){
 Object.assign(this,{w,h,x,y,wide:wide4,inks:inks4,dots:dots3})}get bytes(){return 120+this.dots.length+this.inks.length*4}fill(q){let{w,x,y,wide:wide4,inks:inks4,dots:dots3}=this;for(let i=0,
 at4=y*w+x;i<dots3.length;at4+=w)for(let a=0;a<wide4;a++,i++)q[at4+a]=inks4[dots3[i]]}like(o){let same3=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);return this.w===o.w&&this.
 h===o.h&&this.x===o.x&&this.y===o.y&&this.wide===o.wide&&same3(this.inks,o.inks)&&same3(this.dots,o.dots)}};function keep(px,w,h,ink3){let x0=w,x1=-1,y0=h,y1=-1;for(let y=0,i=0;y<h;y++)

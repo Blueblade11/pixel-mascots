@@ -27,18 +27,18 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # 桌面应用版
 
 ## 谁会搬进来
 
-|                                                                                        |                                                                  |                                                           |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | 一块戴着大帽子的小石头                                    |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | 一只还会挂在标题栏上的变色龙                              |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | 一只水豚，和包揽所有活儿的小鸟                            |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | 一只爱拿别人东西的鹅                                      |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)   | 我们版本的 DeepSeek：一只小鲸鱼，你弄丢的东西大多被他吞了 |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html) | 我们版本的 Claude：一小块黏土                             |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | 我们版本的 ChatGPT：一朵屏幕上有脸的云                    |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | 我们版本的 OpenCode：一座小房子，而且有人在家             |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | 一只彬彬有礼的绿头鸭，会归还 Gus 拿走的东西               |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/fringe.svg" width="40" alt="">   | [**Fringe**](https://dumiflex.github.io/pixel-mascots/fringe.html)   | 毛遮住眼睛的羊驼，谁都认识，就是名字全叫错               |
+|                                                                                        |                                                                    |                                                           |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html)   | 一块戴着大帽子的小石头                                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html)   | 一只还会挂在标题栏上的变色龙                              |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html)   | 一只水豚，和包揽所有活儿的小鸟                            |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)       | 一只爱拿别人东西的鹅                                      |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)     | 我们版本的 DeepSeek：一只小鲸鱼，你弄丢的东西大多被他吞了 |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html)   | 我们版本的 Claude：一小块黏土                             |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html)   | 我们版本的 ChatGPT：一朵屏幕上有脸的云                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)     | 我们版本的 OpenCode：一座小房子，而且有人在家             |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)     | 一只彬彬有礼的绿头鸭，会归还 Gus 拿走的东西               |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/fringe.svg" width="40" alt=""> | [**Fringe**](https://dumiflex.github.io/pixel-mascots/fringe.html) | 毛遮住眼睛的羊驼，谁都认识，就是名字全叫错                |
 
 第一只由你来选。它升级后，其他伙伴会陆续搬来，也可以在设置里让大家一次到齐。
 

@@ -1,6 +1,6 @@
 /* What is filmed: real scenes, started the way the buttons on the pages start them.
    cast: who is there, from left to right. before: how long they just stand there first. */
-const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'dunk', 'moby', 'gus'],
+const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'dunk', 'fringe', 'moby', 'gus'],
   together = id => `film.world.together.play('${id}', null, true)`;
 export const TAKES = {
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
@@ -12,13 +12,13 @@ export const TAKES = {
   },
   /* Salty's easter egg: the boulder is loose */
   boulder: {
-    cast: ['moby', 'rollo', 'brick', 'nimbo', 'cobble', 'gus', 'dunk', 'nook', 'bruno'],
+    cast: ['moby', 'rollo', 'brick', 'nimbo', 'cobble', 'gus', 'dunk', 'fringe', 'nook', 'bruno'],
     seconds: 10,
     start: `film.pet('cobble').secret('boulder')`,
   },
   /* everybody close together, with Brick on the outside: he sets up the camera, and they gather beside it */
   photo: {
-    cast: ['rollo', 'cobble', 'nimbo', 'nook', 'moby', 'bruno', 'dunk', 'gus', 'brick'],
+    cast: ['rollo', 'cobble', 'nimbo', 'nook', 'moby', 'bruno', 'fringe', 'dunk', 'gus', 'brick'],
     seconds: 13,
     start: `film.world.together.play('photo', film.pet('brick'), true)`,
   },

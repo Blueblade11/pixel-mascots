@@ -349,7 +349,16 @@ const PIECES = {
     nook: () => propeller({ w: 23, h: 9, blade: 10, band: '#1f8a40', deep: 2 }),
     /* green would be lost on him as well */
     dunk: () => propeller({ w: 13, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 1 }),
-    fringe: () => propeller({ w: 17, h: 7, blade: 8, panels: ['#2f9a9a', '#fff3d6'], blades: ['#e2495b', '#ffd45e'], band: '#20757a', deep: 2 }),
+    fringe: () =>
+      propeller({
+        w: 17,
+        h: 7,
+        blade: 8,
+        panels: ['#2f9a9a', '#fff3d6'],
+        blades: ['#e2495b', '#ffd45e'],
+        band: '#20757a',
+        deep: 2,
+      }),
   },
   'comfy-chat:beret': {
     /* flat and wide, and slipping down behind his eye. From the front it stays between his eyes */

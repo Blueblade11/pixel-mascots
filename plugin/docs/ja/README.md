@@ -27,18 +27,18 @@ DSH 0.2.2 以降が必要です。新しいバージョンが出ると、マス�
 
 ## だれが来るか
 
-|                                                                                        |                                                                  |                                                                         |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | 大きな帽子をかぶった小さな岩                                            |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | タイトルバーにもぶら下がるカメレオン                                    |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | カピバラと、仕事を全部こなす鳥                                          |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | 人のものを持っていくガチョウ                                            |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)   | 私たちが考えた DeepSeek。なくしたもののほとんどを飲み込んだ小さなクジラ |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html) | 私たちが考えた Claude。小さな粘土のブロック                             |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | 私たちが考えた ChatGPT。画面に顔が映る雲                                |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | 私たちが考えた OpenCode。小さな家で、中に誰かいます                     |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | 礼儀正しいマガモ。Gus が取ったものを返しに来ます                        |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/fringe.svg" width="40" alt="">   | [**Fringe**](https://dumiflex.github.io/pixel-mascots/fringe.html)   | 毛が目にかかったラマ。みんなの名前をまちがえて覚えています                        |
+|                                                                                        |                                                                    |                                                                         |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html)   | 大きな帽子をかぶった小さな岩                                            |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html)   | タイトルバーにもぶら下がるカメレオン                                    |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html)   | カピバラと、仕事を全部こなす鳥                                          |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)       | 人のものを持っていくガチョウ                                            |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)     | 私たちが考えた DeepSeek。なくしたもののほとんどを飲み込んだ小さなクジラ |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html)   | 私たちが考えた Claude。小さな粘土のブロック                             |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html)   | 私たちが考えた ChatGPT。画面に顔が映る雲                                |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)     | 私たちが考えた OpenCode。小さな家で、中に誰かいます                     |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)     | 礼儀正しいマガモ。Gus が取ったものを返しに来ます                        |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/fringe.svg" width="40" alt=""> | [**Fringe**](https://dumiflex.github.io/pixel-mascots/fringe.html) | 毛が目にかかったラマ。みんなの名前をまちがえて覚えています              |
 
 最初の1体はあなたが選びます。ほかのみんなは、その子のレベルが上がるとやってきます。設定で一度に全員を呼ぶこともできます。
 
