@@ -583,25 +583,25 @@ lerp2(a,17,t),lerp2(b,8,t)-18*arc(t),.6+Math.min(1,t*1.4)*5.68,0,0,()=>bun(d,0,7
 0&&k<12){let[x,y]=tip(P);for(let i of[-1,0,1])raw(d,x+i*(2+k*.3),Math.min(55,y+k*k*.12),i?"#ff8fb0":"#e6b06a")}}}});let pool=(d,k)=>{k>.05&&(ell(d,6,56,11*k,1.8*Math.min(1,k*1.6),"\
 #3568b8"),ell(d,6,55.6,9*k,Math.min(1,k*1.6),"#7cc7ff"))},LEAK=[0,9,17,24],leaked=f=>LEAK.reduce((n,s)=>n+go(f,s+8,s+13)/4,0);add("drink","Eating","Drinks what drips down",{len:72,
 once:1,keep:1,bg:(d,f,P,o)=>{o.laid||pool(d,1-.35*go(f,14,24)-.65*go(f,40,56))},pose:f=>{let a=bump(f,8,14,18,24)+bump(f,34,40,44,50),b=bump(f,22,27,30,35)+bump(f,48,53,56,62);return{
-...pose({hx:-7,hy:18,ha:-34,lean:-9},a),hy:18*a-3*b,ha:-34*a+46*b,beak:a>.8?.3:0,eye:a+b>.5?"shut":"calm"}},fx:(d,f)=>{for(let s of[14,40]){let k=f-s;k>0&&k<8&&(raw(d,3-k,55,WHITE),
-raw(d,9+k,55,WHITE))}},intro:{len:38,bg:(d,f)=>pool(d,leaked(f)),pose:f=>({hx:-2*bump(f,4,8,32,38),hy:3*bump(f,4,8,32,38)*Math.abs(Math.sin(f*.37)),ha:12*bump(f,0,3,5,8),ly:LEAK.some(
-s=>f>=s&&f<s+5)?-1:1,lx:-1,eye:"open"}),fx:(d,f)=>{for(let s of LEAK){let k=f-s;if(k>=0&&k<9)drop(d,6,-18+73*(k/9)**1.5);else if(k>=9&&k<13)for(let u of[-1,1])raw(d,6+u*(k-7),54-3*
-arc((k-9)/4),WHITE)}}},outro:{len:1,pose:()=>({})}}),add("hungry","Hungry","Asks for bread",{len:96,pose:f=>{let k=bump(f,48,54,78,86);return{...breathe(f),face:1-.9*k,hy:1+2*k,beak:.8*
-honks(f,12),ha:f<46?10:0,eye:k>.5?"open":f<46?"sad":"calm"}},fx:(d,f)=>{let k=Math.min(ramp(f,2,9),1-ramp(f,86,93));bubble(d,-4,2,17,13,(x,y)=>ITEMS.bread(d,x+8,y+9),k)}}),add("tum\
-my","Hungry","His tummy rumbles",{len:48,pose:f=>({sq:(f>8&&f<24?Math.sin(f*2.4):0)>0?1:0,face:-1+2*(1-bump(f,4,10,34,44)),hx:4*bump(f,4,10,34,44),hy:12*bump(f,4,10,34,44),ly:1,eye:f>
-10&&f<36?"open":"sad"}),fx:(d,f)=>{for(let s of[8,14,20]){let k=f-s;if(k>=0&&k<6)for(let[x,r]of[[16-k,[".#","#.",".#"]],[60+k,["#.",".#","#."]]])art(d,x,42,r,{"#":"#cfc8ff"})}}}),add(
-"wilt","Hungry","Wastes away, allegedly",{len:112,once:1,pose:f=>{let k=bump(f,4,18,94,106),p=bump(f,58,60,74,76),m=bump(f,26,32,44,50);return{...pose({by:5,hx:-7,hy:21,wing:-.12},
-k),ha:-4*k+16*m,beak:m*.7,eye:p>.5?"open":f>80&&f<96?"mad":m>.2?"sad":k>.5?"shut":"calm",lx:p>.5?-1:0,wing:-.12*k+.5*bump(f,8,12,16,22),tail:0}},fx:(d,f,P)=>{if(dust(d,f-17,36,18),
-f>32&&f<45){let[x,y]=tip(P),k=f-32;y+3+k<55&&drop(d,x-2,y+3+k)}}}),ITEMS.bowl=(d,x,y)=>{part(d,l=>poly(l,[[x-7,y-5],[x+8,y-5],[x+5,y+.9],[x-4,y+.9]]),REDS,{tidy:!1}),rect(d,x-5,y-5,
-12,1,INK)},add("beg","Hungry","Bangs his empty bowl",{len:48,item:"bowl",at:[7,55],bg:(d,f)=>{let k=[4,12,20].map(s=>f>=s&&f<s+6?arc((f-s)/6):0).reduce((a,b)=>a+b);part(d,l=>poly(l,
-[[0,50-k*5],[15,50-k*5],[12,55.9-k*5],[3,55.9-k*5]]),REDS,{tidy:!1}),rect(d,2,50-k*5,12,1,INK)},pose:f=>{let k=[4,12,20].map(s=>f>=s-3&&f<s+4?arc((f-s+3)/7):0).reduce((a,b)=>a+b),l=bump(
-f,26,31,40,46);return{hx:-4,hy:10+5*k-8*l,ha:-30+30*l,lean:-6,face:1-.9*l,eye:l>.5?"open":"mad"}}}),add("full","Looking after him","Full and happy",{len:96,pose:f=>({by:6,sq:-1+(wave(
-f/2,2)>.2?1:0),hy:4,hx:2,eye:"happy",wing:f>40&&f<64?.08+.06*Math.sin(f):0,beak:f>78&&f<84?.8:0}),fx:(d,f,P)=>{if(f>78&&f<90){let[x,y]=tip(P),k=f-78;part(d,l=>ell(l,x-2-k*.8,y-k*1.2,
-1.5+k*.1,1.5+k*.1),["#8fdc95"],{tidy:!1})}}}),add("ball","Looking after him","Plays football",{len:116,once:1,item:"ball",at:[14,55],pose:f=>{let k=bump(f,12,16,18,24),h=bump(f,48,
-52,54,60),t=bump(f,72,76,84,92);return{l2x:-6*k+3*bump(f,8,12,13,15),l2y:-3*k,lean:8*k,hy:-4*h+0,hx:-3*h,ha:16*bump(f,26,40,60,70),wing:.3*k+.9*t,beak:t>.5?1:0,eye:t>.3?"happy":"op\
-en",ly:f>20&&f<60?-1:0}},fx:(d,f)=>{let p=f<15?[14,55,0]:f<50?[lerp2(14,11,(f-15)/35),55-60*arc((f-15)/37),f/4]:f<72?[lerp2(11,-8,(f-50)/22),keys(f,[50,22],[58,12],[72,55]),f/4]:f<
-88?[-8,55-4*arc(clamp((f-72)/8)),18]:[lerp2(-8,14,go(f,88,112)),55,lerp2(18,23.5,go(f,88,112))];ITEMS.ball(d,p[0],p[1],f<15?0:p[2])}}),add("grow","Looking after him","Grows a littl\
-e",{len:56,once:1,pose:f=>{let k=bump(f,4,20,40,52),s=f>6&&f<30?Math.sin(f*2):0;return{sq:-2*k,hy:-5*k,by:0,wing:k*.5+.1*s,ha:20*k,eye:k>.4?"happy":"open"}},fx:(d,f)=>{for(let i=0;i<
+...pose({hx:-7,hy:18,ha:-34,lean:-9},a),hy:18*a-3*b,ha:-34*a+46*b,beak:a>.8?.3:0,eye:a+b>.5?"shut":"calm"}},fx:(d,f,P,o)=>{for(let s of[14,40]){let k=f-s;k>0&&k<8&&(raw(d,3-k,55,WHITE),
+(!o.laid||k<4)&&raw(d,9+k,55,WHITE))}},intro:{len:38,bg:(d,f)=>pool(d,leaked(f)),pose:f=>({hx:-2*bump(f,4,8,32,38),hy:3*bump(f,4,8,32,38)*Math.abs(Math.sin(f*.37)),ha:12*bump(f,0,3,
+5,8),ly:LEAK.some(s=>f>=s&&f<s+5)?-1:1,lx:-1,eye:"open"}),fx:(d,f)=>{for(let s of LEAK){let k=f-s;if(k>=0&&k<9)drop(d,6,-18+73*(k/9)**1.5);else if(k>=9&&k<13)for(let u of[-1,1])raw(
+d,6+u*(k-7),54-3*arc((k-9)/4),WHITE)}}},outro:{len:1,pose:()=>({})}}),add("hungry","Hungry","Asks for bread",{len:96,pose:f=>{let k=bump(f,48,54,78,86);return{...breathe(f),face:1-
+.9*k,hy:1+2*k,beak:.8*honks(f,12),ha:f<46?10:0,eye:k>.5?"open":f<46?"sad":"calm"}},fx:(d,f)=>{let k=Math.min(ramp(f,2,9),1-ramp(f,86,93));bubble(d,-4,2,17,13,(x,y)=>ITEMS.bread(d,x+
+8,y+9),k)}}),add("tummy","Hungry","His tummy rumbles",{len:48,pose:f=>({sq:(f>8&&f<24?Math.sin(f*2.4):0)>0?1:0,face:-1+2*(1-bump(f,4,10,34,44)),hx:4*bump(f,4,10,34,44),hy:12*bump(f,
+4,10,34,44),ly:1,eye:f>10&&f<36?"open":"sad"}),fx:(d,f)=>{for(let s of[8,14,20]){let k=f-s;if(k>=0&&k<6)for(let[x,r]of[[16-k,[".#","#.",".#"]],[60+k,["#.",".#","#."]]])art(d,x,42,r,
+{"#":"#cfc8ff"})}}}),add("wilt","Hungry","Wastes away, allegedly",{len:112,once:1,pose:f=>{let k=bump(f,4,18,94,106),p=bump(f,58,60,74,76),m=bump(f,26,32,44,50);return{...pose({by:5,
+hx:-7,hy:21,wing:-.12},k),ha:-4*k+16*m,beak:m*.7,eye:p>.5?"open":f>80&&f<96?"mad":m>.2?"sad":k>.5?"shut":"calm",lx:p>.5?-1:0,wing:-.12*k+.5*bump(f,8,12,16,22),tail:0}},fx:(d,f,P)=>{
+if(dust(d,f-17,36,18),f>32&&f<45){let[x,y]=tip(P),k=f-32;y+3+k<55&&drop(d,x-2,y+3+k)}}}),ITEMS.bowl=(d,x,y)=>{part(d,l=>poly(l,[[x-7,y-5],[x+8,y-5],[x+5,y+.9],[x-4,y+.9]]),REDS,{tidy:!1}),
+rect(d,x-5,y-5,12,1,INK)},add("beg","Hungry","Bangs his empty bowl",{len:48,item:"bowl",at:[7,55],bg:(d,f)=>{let k=[4,12,20].map(s=>f>=s&&f<s+6?arc((f-s)/6):0).reduce((a,b)=>a+b);part(
+d,l=>poly(l,[[0,50-k*5],[15,50-k*5],[12,55.9-k*5],[3,55.9-k*5]]),REDS,{tidy:!1}),rect(d,2,50-k*5,12,1,INK)},pose:f=>{let k=[4,12,20].map(s=>f>=s-3&&f<s+4?arc((f-s+3)/7):0).reduce((a,b)=>a+
+b),l=bump(f,26,31,40,46);return{hx:-4,hy:10+5*k-8*l,ha:-30+30*l,lean:-6,face:1-.9*l,eye:l>.5?"open":"mad"}}}),add("full","Looking after him","Full and happy",{len:96,pose:f=>({by:6,
+sq:-1+(wave(f/2,2)>.2?1:0),hy:4,hx:2,eye:"happy",wing:f>40&&f<64?.08+.06*Math.sin(f):0,beak:f>78&&f<84?.8:0}),fx:(d,f,P)=>{if(f>78&&f<90){let[x,y]=tip(P),k=f-78;part(d,l=>ell(l,x-2-
+k*.8,y-k*1.2,1.5+k*.1,1.5+k*.1),["#8fdc95"],{tidy:!1})}}}),add("ball","Looking after him","Plays football",{len:116,once:1,item:"ball",at:[14,55],pose:f=>{let k=bump(f,12,16,18,24),
+h=bump(f,48,52,54,60),t=bump(f,72,76,84,92);return{l2x:-6*k+3*bump(f,8,12,13,15),l2y:-3*k,lean:8*k,hy:-4*h+0,hx:-3*h,ha:16*bump(f,26,40,60,70),wing:.3*k+.9*t,beak:t>.5?1:0,eye:t>.3?
+"happy":"open",ly:f>20&&f<60?-1:0}},fx:(d,f)=>{let p=f<15?[14,55,0]:f<50?[lerp2(14,11,(f-15)/35),55-60*arc((f-15)/37),f/4]:f<72?[lerp2(11,-8,(f-50)/22),keys(f,[50,22],[58,12],[72,55]),
+f/4]:f<88?[-8,55-4*arc(clamp((f-72)/8)),18]:[lerp2(-8,14,go(f,88,112)),55,lerp2(18,23.5,go(f,88,112))];ITEMS.ball(d,p[0],p[1],f<15?0:p[2])}}),add("grow","Looking after him","Grows \
+a little",{len:56,once:1,pose:f=>{let k=bump(f,4,20,40,52),s=f>6&&f<30?Math.sin(f*2):0;return{sq:-2*k,hy:-5*k,by:0,wing:k*.5+.1*s,ha:20*k,eye:k>.4?"happy":"open"}},fx:(d,f)=>{for(let i=0;i<
 8;i++){let k=f-6-i*3;k>0&&k<18&&star(d,38+26*Math.cos(i*2.4),52-k*2.2,k>5&&k<12?1:0)}confetti(d,f,38,12,28)}});let tied=d=>{rect(d,14,25,2,6,REDS[1]),rect(d,14,30,2,1,REDS[0]),part(
 d,l=>{for(let k of[-1,1])poly(l,[[15,23.4],[15+k*4.4,20],[15+k*4.4,25.6]])},REDS,{tidy:!1}),rect(d,14,22,2,2,REDS[2])},strand=(d,x,y,f,k)=>{let l=5*k;for(let s of[-1,1])for(let i=0;i<
 l;i++)rect(d,x+s*i*1.2,y+i*.9+Math.sin(f*.9+i)*1.2,2,2,REDS[i%3?1:2])},SITS={by:6,hy:3};add("quiet","Looking after him","Ties his beak shut",{len:96,pose:f=>({...SITS,...breathe(f),
