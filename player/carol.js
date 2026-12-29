@@ -33,13 +33,13 @@ const WORDS = [
 /* Parts are given out from the top, one each, and whoever is first in a list gets it. One alone sings the tune, two sing it
    in two voices, and so on. */
 const FIRST = {
-  melody: ['gus', 'dunk', 'rollo', 'brick', 'nimbo', 'nook', 'bruno', 'cobble', 'moby'],
-  alto: ['brick', 'dunk', 'nook', 'rollo', 'nimbo', 'cobble', 'bruno', 'moby', 'gus'],
-  bass: ['moby', 'bruno', 'cobble'],
-  tenor: ['bruno', 'nook', 'dunk', 'cobble', 'brick', 'moby'],
+  melody: ['gus', 'dunk', 'rollo', 'brick', 'nimbo', 'nook', 'fringe', 'bruno', 'cobble', 'moby'],
+  alto: ['brick', 'dunk', 'nook', 'rollo', 'nimbo', 'fringe', 'cobble', 'bruno', 'moby', 'gus'],
+  bass: ['moby', 'bruno', 'fringe', 'cobble'],
+  tenor: ['fringe', 'bruno', 'nook', 'dunk', 'cobble', 'brick', 'moby'],
   bells: ['nimbo', 'rollo', 'brick'],
   high: ['rollo', 'nimbo', 'brick', 'gus', 'dunk'],
-  drone: ['cobble', 'moby', 'bruno'],
+  drone: ['fringe', 'cobble', 'moby', 'bruno'],
 };
 const LOW = ['bass', 'tenor', 'drone'],
   HIGH = ['bells', 'high'];
