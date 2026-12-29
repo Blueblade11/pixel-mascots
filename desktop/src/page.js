@@ -387,6 +387,7 @@ async function begin() {
     'pointerdown',
     e => {
       down = true;
+      if (store.world) store.world.moved = performance.now(); // a click is no key, however long the pointer was at rest
       if (e.target.closest?.(OURS)) desktop.say('type');
     },
     true,
@@ -493,7 +494,7 @@ async function begin() {
       at = r && JSON.stringify(r);
     if (!on || !at) return;
     on.front ??= at;
-    if (on.front !== at) store.world.games.stop();
+    if (on.front !== at) store.world.games.stop('another window');
   });
   desktop.on('idle', s => {
     life?.idle(s);

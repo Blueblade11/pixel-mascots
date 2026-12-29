@@ -5613,21 +5613,23 @@ null,tries--,sign4.set(t(tries?"game_seen":"game_lost",{n:tries})),s.react("laug
 item,p.loop(P2.moves.carry.id,{item}),await s.wait(500),p.item=null,await s._(p.away()),!1;async function finish(){guard2=null,free4=!1,sign4.set(t("game_yours"));let{x,y,q}=key,down2=w.
 bottom(x)+KEY.h*u;return key=null,p.dir=where(),p.looks=null,sign4.el.classList.remove("pxm-watch"),await s._(new Promise(ok2=>{let t0=now();s.tick(t2=>{let at5=y+700*((t2-t0)/1e3)**
 2;return q.at(x,Math.min(at5,down2)-Math.max(0,at5-(down2-KEY.h*u)),Math.max(0,at5-(down2-KEY.h*u))),at5<down2?!0:(q.away(0),ok2(),!1)})})),s.sound("coin",{loud:.6}),!0}}var LIST={
-rps:{play:rps,ok:()=>!0},catch:{play:snacks,ok:(p,w)=>w.points},sneak:{play:sneak,ok:(p,w)=>w.points&&!!p.pack.hands&&!!p.pack.states.take&&!!p.pack.states.give}};var ASKS2=9e3,NEAR4=420,Games=class{constructor(world,invites=()=>!1){this.world=world,this.invites=invites,this.now=null}get on(){return this.now?.scene.open?this.now:null}has(p){
-return this.on?.pet===p}list(p){return Object.keys(LIST).filter(id4=>LIST[id4].ok(p,this.world))}start(id4,p){let w=this.world,make3=LIST[id4];return!make3||!p||p.dead||p.held||w.still||
-w.mode()!=="off"||!make3.ok(p,w)?!1:(this.stop(),p.hush(),p.go(async()=>{await p.down(),p.cast=p;let s=p.scene=new Scene(p),g=this.now={id:id4,pet:p,scene:s,stop:()=>this.stop(),since:now(),
-typed:w.typed};s.asked=!0,s.name=id4,p.root.classList.add("pxm-plays"),s.risks.push(()=>p.root.classList.remove("pxm-plays"));let good=await s._(make3.play(s,g));p.looks=null,p.item=
-null,await s._(this.over(g,good)),s.close(),await p.settle()},"group"),!0)}async over({id:id4,pet:p,scene:s,sign:sign4},good){let w=this.world;if(sign4?.off(),good===null)return void s.
-say("Another time, then.",1800);if(w.count(p,"played"),good){w.count(p,"beaten"),w.earn(p,"game"),s.sound("tada",{loud:.6});let day3=dayOf(new Date);w.save.purse.won!==day3&&(w.save.
-purse.won=day3,w.news(p,w.t("game_prize",{what:w.snack(p)}),"care"))}else s.sound("lose",{loud:.5});let{glad,sad}=p.pack.games||{},happy=id4==="catch"||!good;id4==="catch"?s.say(good?
-"That was tasty!":"A few got away.",2200):id4==="sneak"?s.say(good?"Fine. Have it back.":"Mine now!",2200):s.say(good?"You win!":"I win!",2200),s.react(good?"notice":"laugh"),await brief2(
-p,happy?glad||p.pick("party"):sad||p.pick("tickle"),2.6)}stop(){let g=this.on;if(!g)return;this.now=null;let p=g.pet;p.go(async()=>{await p.away(),await p.back()})}press(e){let g=this.
-on;!g||now()-g.since<400||e.target.closest?.(".pxm-hand, .pxm-score")||g.pet.root.contains(e.target)||g.id==="sneak"&&this.world.layer.contains(e.target)||this.stop()}think(){let w=this.
-world,g=this.on;if(g){(w.typed>g.typed||w.mode()!=="off"||w.still||w.state.waiting)&&this.stop();return}if(!this.invites()||w.settings.surprises==="never"||w.still||w.calm()||w.state.
-waiting||!w.pointer||!w.odds.due("game"))return;let near5=w.pets.filter(p=>!p.busy&&!p.roof&&!p.bubble&&w.free(p)&&now()-w.touched<4e3&&Math.hypot(w.look.x-p.x,w.look.y-p.y)<NEAR4*
-Math.max(1,w.unit));!near5.length||w.pets.some(p=>p.scene)||this.ask(one(near5))}ask(p){let w=this.world,id4=one(this.list(p));w.odds.took("game");let answers=[[w.t("game_yes"),()=>this.
-start(id4,p)],[w.t("game_no"),()=>{}]];id4==="catch"?p.say("I could eat. Help me catch something?",answers,ASKS2):id4==="sneak"?p.say("I have your key. Come and get it!",answers,ASKS2):
-p.say("Rock, paper, scissors?",answers,ASKS2),w.sounds.effect(p.pack.sounds?.make?.call?"call":"hm",{by:p,x:p.x,loud:.5})}};var W6=52,H7=38,FINE=2,INK18="#2a2433",SHADE="#dfe4f4",PUFFS3=[[12,13,11],[24,11,11],[38,12,11],[42,23,10],[30,27,11],[14,25,11]],DOTS2={w:12,h:14,puffs:[[7,4,3.4],[3.5,11,2.6]]};function puffy(w,h,puffs2,fine=1){
+rps:{play:rps,ok:()=>!0},catch:{play:snacks,ok:(p,w)=>w.points},sneak:{play:sneak,ok:(p,w)=>w.points&&!!p.pack.hands&&!!p.pack.states.take&&!!p.pack.states.give}};var ASKS2=9e3,NEAR4=420,Games=class{constructor(world,invites=()=>!1){this.world=world,this.invites=invites,this.now=null,this.ended=""}get on(){return this.now?.scene.open?this.now:
+null}has(p){return this.on?.pet===p}list(p){return Object.keys(LIST).filter(id4=>LIST[id4].ok(p,this.world))}start(id4,p){let w=this.world,make3=LIST[id4];return!make3||!p||p.dead||
+p.held||w.still||w.mode()!=="off"||!make3.ok(p,w)?!1:(this.stop("another game"),p.hush(),p.go(async()=>{await p.down(),p.cast=p;let s=p.scene=new Scene(p),g=this.now={id:id4,pet:p,
+scene:s,stop:()=>this.stop(),since:now(),typed:w.typed};this.ended="",s.risks.push(()=>{this.ended||queueMicrotask(()=>this.ended||=`cut off by: ${p.busy||(p.dead?"it left":"an err\
+or")}`)}),s.asked=!0,s.name=id4,p.root.classList.add("pxm-plays"),s.risks.push(()=>p.root.classList.remove("pxm-plays"));let good=await s._(make3.play(s,g));p.looks=null,p.item=null,
+await s._(this.over(g,good)),s.close(),await p.settle()},"group"),!0)}async over({id:id4,pet:p,scene:s,sign:sign4},good){let w=this.world;if(sign4?.off(),this.ended=good===null?"le\
+ft":good?"won":"lost",good===null)return void s.say("Another time, then.",1800);if(w.count(p,"played"),good){w.count(p,"beaten"),w.earn(p,"game"),s.sound("tada",{loud:.6});let day3=dayOf(
+new Date);w.save.purse.won!==day3&&(w.save.purse.won=day3,w.news(p,w.t("game_prize",{what:w.snack(p)}),"care"))}else s.sound("lose",{loud:.5});let{glad,sad}=p.pack.games||{},happy=id4===
+"catch"||!good;id4==="catch"?s.say(good?"That was tasty!":"A few got away.",2200):id4==="sneak"?s.say(good?"Fine. Have it back.":"Mine now!",2200):s.say(good?"You win!":"I win!",2200),
+s.react(good?"notice":"laugh"),await brief2(p,happy?glad||p.pick("party"):sad||p.pick("tickle"),2.6)}stop(why="its ×"){let g=this.on;if(!g)return;this.ended||=why,this.now=null;let p=g.
+pet;p.go(async()=>{await p.away(),await p.back()})}press(e){let g=this.on;!g||now()-g.since<400||e.target.closest?.(".pxm-hand, .pxm-score")||g.pet.root.contains(e.target)||g.id===
+"sneak"&&this.world.layer.contains(e.target)||this.stop("a click elsewhere")}think(){let w=this.world,g=this.on;if(g){let why=w.typed>g.typed?"typing":w.mode()!=="off"?"quiet hours":
+w.still?"holding still":w.state.waiting?"waiting":"";why&&this.stop(why);return}if(!this.invites()||w.settings.surprises==="never"||w.still||w.calm()||w.state.waiting||!w.pointer||
+!w.odds.due("game"))return;let near5=w.pets.filter(p=>!p.busy&&!p.roof&&!p.bubble&&w.free(p)&&now()-w.touched<4e3&&Math.hypot(w.look.x-p.x,w.look.y-p.y)<NEAR4*Math.max(1,w.unit));!near5.
+length||w.pets.some(p=>p.scene)||this.ask(one(near5))}ask(p){let w=this.world,id4=one(this.list(p));w.odds.took("game");let answers=[[w.t("game_yes"),()=>this.start(id4,p)],[w.t("g\
+ame_no"),()=>{}]];id4==="catch"?p.say("I could eat. Help me catch something?",answers,ASKS2):id4==="sneak"?p.say("I have your key. Come and get it!",answers,ASKS2):p.say("Rock, pap\
+er, scissors?",answers,ASKS2),w.sounds.effect(p.pack.sounds?.make?.call?"call":"hm",{by:p,x:p.x,loud:.5})}};var W6=52,H7=38,FINE=2,INK18="#2a2433",SHADE="#dfe4f4",PUFFS3=[[12,13,11],[24,11,11],[38,12,11],[42,23,10],[30,27,11],[14,25,11]],DOTS2={w:12,h:14,puffs:[[7,4,3.4],[3.5,11,2.6]]};function puffy(w,h,puffs2,fine=1){
 let inside5=(x,y,more)=>puffs2.some(([a,b,r])=>(x-a)**2+(y-b)**2<(r+more)**2),px=[];for(let j=0;j<h*fine;j++)for(let i=0;i<w*fine;i++){let x=Math.floor(i/fine),y=Math.floor(j/fine);
 px.push(inside5(x,y,-1)?inside5(x+1,y+2,-1)?"#ffffff":SHADE:inside5(x,y,.3)?INK18:null)}return px}function trim2({w,h,px}){let[x0,x1,y0,y1]=[w,-1,h,-1];px.forEach((c,i)=>{if(!c)return;
 let x=i%w,y=Math.floor(i/w);x0=Math.min(x0,x),x1=Math.max(x1,x),y0=Math.min(y0,y),y1=Math.max(y1,y)});let[W10,H10]=[Math.max(0,x1-x0+1),Math.max(0,y1-y0+1)];return{w:W10,h:H10,px:Array.

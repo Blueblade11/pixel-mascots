@@ -6,6 +6,7 @@ import { clamp, one } from '../../player/rules.js';
 import { hears } from '../../player/beat.js';
 import { hill, lerp, now } from '../../player/util.js';
 import { createTunes } from './tunes.js';
+import { typing } from './typing.js';
 
 const MINUTE = 60000,
   PULL = 2300, // px a second: faster than this and they can't hold on
@@ -33,7 +34,8 @@ export function createLife({ front = () => null, store, desk, own, say, desktop,
     free = p => p.status === 'idle' && !p.busy && !p.held && !p.air && !p.silent && !p.roof && !p.asleep,
     ready = () => world() && !hush() && !world().gone && !world().still && world().mode() === 'off' && !world().calm(),
     may = x => own()[x] !== false,
-    tunes = createTunes();
+    tunes = createTunes(),
+    keys = typing();
   let next = now() + between(1.5, 4) * MINUTE,
     visited = now(),
     stole = now() + between(6, 15) * MINUTE, // when Gus wants the pointer next
@@ -521,7 +523,7 @@ export function createLife({ front = () => null, store, desk, own, say, desktop,
       }
       w.touched = Math.max(w.touched, t - s * 1000);
       /* keys were pressed: the pointer stood still, and yet you did something. On some Linux desktops nobody can tell */
-      if (s < 1 && own().can?.types && t - (w.moved || 0) > 1200) {
+      if (keys(s, t - (w.moved || 0), !!w.games.on) && own().can?.types) {
         const at = front();
         if (at === undefined) w.typed = t;
         else w.types(at);

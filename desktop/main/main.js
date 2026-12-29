@@ -365,14 +365,15 @@ async function start() {
   }
   /* The pointer, while clicks pass through and the page hears nothing of it */
   let point = '';
-  setInterval(() => {
+  const follow = () => {
     if (!shown || solid) return;
     const p = win.cursor(),
       s = scale();
     if (!p || point === `${p.x},${p.y}`) return;
     point = `${p.x},${p.y}`;
     send('pointer', { x: (p.x - shown.x0) / s, y: (p.y - shown.y0) / s });
-  }, 33);
+  };
+  setInterval(follow, 33);
 
   const pointerBusy = () => {
     const why = game ? 'in a game' : win.pointerBusy();
@@ -416,7 +417,10 @@ async function start() {
   setInterval(async () => {
     if (!shown) return;
     const s = (await win.idle?.()) ?? powerMonitor.getSystemIdleTime();
-    if (s < 1) send('front', inFront());
+    if (s < 1) {
+      follow(); // or a pointer that has only just moved looks like a key
+      send('front', inFront());
+    }
     send('idle', s);
   }, 1000);
   /* friends' mascots: only while somebody is out, and only when you have switched it on */
