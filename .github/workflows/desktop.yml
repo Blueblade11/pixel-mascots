@@ -111,8 +111,11 @@ jobs:
         working-directory: desktop
       # the chat that pictures are dragged into runs on Electron itself
       - run: node desktop/node_modules/electron/install.js
+      # in a pull request the packer leaves the signature out by itself. Ours is the free one, so there is no secret in it
       - run: npm run dist:mac
         working-directory: desktop
+        env:
+          CSC_FOR_PULL_REQUEST: true
       - run: codesign --verify --deep --strict desktop/dist/mac*/*.app
       - uses: actions/upload-artifact@v7
         with:
