@@ -31,36 +31,36 @@ g":2,"pxm-shade":0,"pxm-say":6},FIRST={"pxm-pet":2,"pxm-thing":4,"pxm-ball":4,"p
 Style=class{constructor(e){Object.defineProperty(this,"e",{value:e,enumerable:!1})}setProperty(k,v){this[camel(k)]=v}set cssText(text4){for(let s of text4.split(";")){let i=s.indexOf(
 ":");i>0&&(this[camel(s.slice(0,i).trim())]=s.slice(i+1).trim())}}},letters={w:8,h:16,most:30};function lines(text4,most2=letters.most){if(String(text4).includes(`
 `))return text4.split(`
-`).flatMap(l2=>lines(l2,most2+8));let out=[],l="";for(let w of String(text4).split(/\s+/)){for(;w.length>most2;)l&&out.push(l),out.push(w.slice(0,most2)),w=w.slice(most2),l="";l&&l.
-length+1+w.length>most2?(out.push(l),l=w):l=l?`${l} ${w}`:w}return l&&out.push(l),out}var count=0,Element=class{constructor(tag){Object.assign(this,{tagName:tag.toUpperCase(),kids:[],
-parentElement:null,names:new Set,told:{},style:new Style(this),n:++count}),this._text="",this.fades=null,tag==="canvas"&&Object.assign(this,{px:new Uint32Array(300*150),_w:300,_h:150,
-turn:0});let s=this.names;this.classList={add:(...l)=>l.forEach(x=>this.gets(x)),remove:(...l)=>l.forEach(x=>s.delete(x)),contains:x=>s.has(x),toggle:(x,on2=!s.has(x))=>(on2?this.gets(
-x):s.delete(x),on2)}}gets(x){!x||this.names.has(x)||(this.names.add(x),x==="pxm-fade"&&(this.fades={from:this.opacity(),to:0,t0:performance.now(),ms:200}))}get className(){return[...this.
-names].join(" ")}set className(v){this.names.clear();for(let x of v.split(/\s+/))x&&this.names.add(x)}get textContent(){return this._text||this.kids.map(k=>k.textContent).join("")}set textContent(v){
-this.replaceChildren(),this._text=String(v)}get width(){return this._w}set width(v){this._w=v|0,this.blank()}get height(){return this._h}set height(v){this._h=v|0,this.blank()}blank(){
-this.px&&(this.px=new Uint32Array(this._w*this._h),this.turn++)}show(w,h,px){if(this._w=w,this._h=h,!(px instanceof Uint32Array)){let q=inked.get(px);q||inked.set(px,q=Uint32Array.
-from(px,c=>c?ink(c):0)),px=q}this.px!==px&&this.turn++,this.px=this.whole=px}getContext(){return this.pen||=new Paint(this)}put(e,i){e.remove(),this.kids.splice(i,0,e),e.parentElement=
-this}append(...l){for(let e of l)e.remove(),this.put(e,this.kids.length)}prepend(e){this.put(e,0)}before(e){e!==this&&(e.remove(),this.parentElement?.put(e,this.parentElement.kids.
-indexOf(this)))}after(e){e!==this&&(e.remove(),this.parentElement?.put(e,this.parentElement.kids.indexOf(this)+1))}remove(){let l=this.parentElement?.kids;l&&l.splice(l.indexOf(this),
-1),this.parentElement=null}replaceChildren(){for(let k of[...this.kids])k.remove()}get isConnected(){let e=this;for(;e.parentElement;)e=e.parentElement;return!!e.root}contains(e){for(;e;e=
-e.parentElement)if(e===this)return!0;return!1}compareDocumentPosition(e){let p=this.parentElement?.kids||[];return p.indexOf(e)>p.indexOf(this)?4:2}getElementsByTagName(tag){let out=[],
-T2=tag.toUpperCase(),go=e=>{for(let k of e.kids)k.tagName===T2&&out.push(k),go(k)};return go(this),out}matches(){return!1}closest(){return null}setAttribute(k,v){this.told[k]=String(
-v)}getAttribute(k){return this.told[k]??null}get offsetWidth(){if(this.names.has("pxm-say"))return Math.max(...this.said.map(l=>l.length))*letters.w+2*letters.w;if(this._text)return this.
-_text.length*letters.w;let w=parseFloat(this.style.width);return Number.isFinite(w)?w:this.px?this._w:0}get offsetHeight(){if(this.names.has("pxm-say"))return this.said.length*letters.
-h;if(this._text)return letters.h;let h=parseFloat(this.style.height);return Number.isFinite(h)?h:this.px&&this._w?this.offsetWidth*this._h/this._w:0}get said(){return(this.wrapped?.
-text===this.textContent?this.wrapped:this.wrapped={text:this.textContent,l:lines(this.textContent)}).l}get clientWidth(){return this.offsetWidth}get clientHeight(){return this.offsetHeight}get level(){
-let z=this.style.zIndex;if(z!==void 0&&z!=="")return+z;for(let k in LEVELS)if(this.names.has(k))return LEVELS[k];for(let k in FIRST)if(this.names.has(k))return FIRST[k];return 0}matrix(){
-let s=this.style,m=this.motion?.now?.m||matrix(s.transform,this);if(s.scale){let[a,b=a]=String(s.scale).split(" ").map(Number);m=times([a,0,0,b,0,0],m)}if(m!==ONE&&s.transformOrigin&&
-!/^0 0/.test(s.transformOrigin)){let size2=[this.offsetWidth,this.offsetHeight],[x,y]=s.transformOrigin.split(" ").map((v,i)=>v.includes("%")?parseFloat(v)/100*size2[i]:parseFloat(
-v));m=times(times([1,0,0,1,x,y],m),[1,0,0,1,-x,-y])}return m}opacity(t=performance.now()){let s=this.style.opacity,o=s===void 0||s===""?this.names.has("pxm-shade")?0:1:+s;if(this.motion?.
-now?.o!==void 0)return this.motion.now.o;let slow=/opacity ([\d.]+)(ms|s)/.exec(this.style.transition||""),ms=this.names.has("pxm-shade")?700:slow?slow[1]*(slow[2]==="s"?1e3:1):0;this.
-names.has("pxm-fade")?o=0:ms&&this.fades?.to!==o&&(this.fades={from:this.fades?this.shown??o:this.names.has("pxm-shade")?0:1,to:o,t0:t,ms});let f=this.fades;if(f&&(ms||this.names.has(
-"pxm-fade"))){let k=Math.min(1,(t-f.t0)/f.ms);o=f.from+(f.to-f.from)*k}return this.shown=o}getBoundingClientRect(){let w=this.offsetWidth,h=this.offsetHeight,m=this.matrix();for(let p=this.
-parentElement;p;p=p.parentElement)m=times(p.matrix(),m);let xs=[m[4],m[4]+m[0]*w,m[4]+m[2]*h,m[4]+m[0]*w+m[2]*h],ys=[m[5],m[5]+m[1]*w,m[5]+m[3]*h,m[5]+m[1]*w+m[3]*h],left2=Math.min(
-...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);return{left:left2,right,top,bottom,x:left2,y:top,width:right-left2,height:bottom-top}}getClientRects(){return this.
-isConnected?[this.getBoundingClientRect()]:[]}checkVisibility(){return!0}animate(keys2,o){return new Motion(this,keys2,typeof o=="number"?{duration:o}:o)}setPointerCapture(){hand.on=
-this}},layer=new Element("div");layer.root=!0;var under=[],document={hidden:!1,visibilityState:"visible",baseURI:"https://localhost/",body:layer,createElement:tag=>new Element(tag),
-hasFocus:()=>layer.focused!==!1,addEventListener,removeEventListener,elementsFromPoint:(x,y)=>under.filter(e=>x>=e.left&&x<=e.right&&y>=e.top&&y<=e.bottom)},getComputedStyle=()=>({
+`).flatMap(l2=>lines(l2,most+8));let out=[],l="";for(let w of String(text4).split(/\s+/)){for(;w.length>most;)l&&out.push(l),out.push(w.slice(0,most)),w=w.slice(most),l="";l&&l.length+
+1+w.length>most?(out.push(l),l=w):l=l?`${l} ${w}`:w}return l&&out.push(l),out}var count=0,Element=class{constructor(tag){Object.assign(this,{tagName:tag.toUpperCase(),kids:[],parentElement:null,
+names:new Set,told:{},style:new Style(this),n:++count}),this._text="",this.fades=null,tag==="canvas"&&Object.assign(this,{px:new Uint32Array(300*150),_w:300,_h:150,turn:0});let s=this.
+names;this.classList={add:(...l)=>l.forEach(x=>this.gets(x)),remove:(...l)=>l.forEach(x=>s.delete(x)),contains:x=>s.has(x),toggle:(x,on2=!s.has(x))=>(on2?this.gets(x):s.delete(x),on2)}}gets(x){
+!x||this.names.has(x)||(this.names.add(x),x==="pxm-fade"&&(this.fades={from:this.opacity(),to:0,t0:performance.now(),ms:200}))}get className(){return[...this.names].join(" ")}set className(v){
+this.names.clear();for(let x of v.split(/\s+/))x&&this.names.add(x)}get textContent(){return this._text||this.kids.map(k=>k.textContent).join("")}set textContent(v){this.replaceChildren(),
+this._text=String(v)}get width(){return this._w}set width(v){this._w=v|0,this.blank()}get height(){return this._h}set height(v){this._h=v|0,this.blank()}blank(){this.px&&(this.px=new Uint32Array(
+this._w*this._h),this.turn++)}show(w,h,px){if(this._w=w,this._h=h,!(px instanceof Uint32Array)){let q=inked.get(px);q||inked.set(px,q=Uint32Array.from(px,c=>c?ink(c):0)),px=q}this.
+px!==px&&this.turn++,this.px=this.whole=px}getContext(){return this.pen||=new Paint(this)}put(e,i){e.remove(),this.kids.splice(i,0,e),e.parentElement=this}append(...l){for(let e of l)
+e.remove(),this.put(e,this.kids.length)}appendChild(e){return this.append(e),e}prepend(e){this.put(e,0)}before(e){e!==this&&(e.remove(),this.parentElement?.put(e,this.parentElement.
+kids.indexOf(this)))}after(e){e!==this&&(e.remove(),this.parentElement?.put(e,this.parentElement.kids.indexOf(this)+1))}remove(){let l=this.parentElement?.kids;l&&l.splice(l.indexOf(
+this),1),this.parentElement=null}replaceChildren(){for(let k of[...this.kids])k.remove()}get isConnected(){let e=this;for(;e.parentElement;)e=e.parentElement;return!!e.root}contains(e){
+for(;e;e=e.parentElement)if(e===this)return!0;return!1}compareDocumentPosition(e){let p=this.parentElement?.kids||[];return p.indexOf(e)>p.indexOf(this)?4:2}getElementsByTagName(tag){
+let out=[],T2=tag.toUpperCase(),go=e=>{for(let k of e.kids)k.tagName===T2&&out.push(k),go(k)};return go(this),out}matches(){return!1}closest(){return null}setAttribute(k,v){this.told[k]=
+String(v)}getAttribute(k){return this.told[k]??null}get offsetWidth(){if(this.names.has("pxm-say"))return Math.max(...this.said.map(l=>l.length))*letters.w+2*letters.w;if(this._text)
+return this._text.length*letters.w;let w=parseFloat(this.style.width);return Number.isFinite(w)?w:this.px?this._w:0}get offsetHeight(){if(this.names.has("pxm-say"))return this.said.
+length*letters.h;if(this._text)return letters.h;let h=parseFloat(this.style.height);return Number.isFinite(h)?h:this.px&&this._w?this.offsetWidth*this._h/this._w:0}get said(){return(this.
+wrapped?.text===this.textContent?this.wrapped:this.wrapped={text:this.textContent,l:lines(this.textContent)}).l}get clientWidth(){return this.offsetWidth}get clientHeight(){return this.
+offsetHeight}get level(){let z=this.style.zIndex;if(z!==void 0&&z!=="")return+z;for(let k in LEVELS)if(this.names.has(k))return LEVELS[k];for(let k in FIRST)if(this.names.has(k))return FIRST[k];
+return 0}matrix(){let s=this.style,m=this.motion?.now?.m||matrix(s.transform,this);if(s.scale){let[a,b=a]=String(s.scale).split(" ").map(Number);m=times([a,0,0,b,0,0],m)}if(m!==ONE&&
+s.transformOrigin&&!/^0 0/.test(s.transformOrigin)){let size2=[this.offsetWidth,this.offsetHeight],[x,y]=s.transformOrigin.split(" ").map((v,i)=>v.includes("%")?parseFloat(v)/100*size2[i]:
+parseFloat(v));m=times(times([1,0,0,1,x,y],m),[1,0,0,1,-x,-y])}return m}opacity(t=performance.now()){let s=this.style.opacity,o=s===void 0||s===""?this.names.has("pxm-shade")?0:1:+s;
+if(this.motion?.now?.o!==void 0)return this.motion.now.o;let slow=/opacity ([\d.]+)(ms|s)/.exec(this.style.transition||""),ms=this.names.has("pxm-shade")?700:slow?slow[1]*(slow[2]===
+"s"?1e3:1):0;this.names.has("pxm-fade")?o=0:ms&&this.fades?.to!==o&&(this.fades={from:this.fades?this.shown??o:this.names.has("pxm-shade")?0:1,to:o,t0:t,ms});let f=this.fades;if(f&&
+(ms||this.names.has("pxm-fade"))){let k=Math.min(1,(t-f.t0)/f.ms);o=f.from+(f.to-f.from)*k}return this.shown=o}getBoundingClientRect(){let w=this.offsetWidth,h=this.offsetHeight,m=this.
+matrix();for(let p=this.parentElement;p;p=p.parentElement)m=times(p.matrix(),m);let xs=[m[4],m[4]+m[0]*w,m[4]+m[2]*h,m[4]+m[0]*w+m[2]*h],ys=[m[5],m[5]+m[1]*w,m[5]+m[3]*h,m[5]+m[1]*
+w+m[3]*h],left2=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);return{left:left2,right,top,bottom,x:left2,y:top,width:right-left2,height:bottom-top}}getClientRects(){
+return this.isConnected?[this.getBoundingClientRect()]:[]}checkVisibility(){return!0}animate(keys2,o){return new Motion(this,keys2,typeof o=="number"?{duration:o}:o)}setPointerCapture(){
+hand.on=this}},layer=new Element("div");layer.root=!0;var under=[],document={hidden:!1,visibilityState:"visible",baseURI:"https://localhost/",body:layer,createElement:tag=>new Element(
+tag),hasFocus:()=>layer.focused!==!1,addEventListener,removeEventListener,elementsFromPoint:(x,y)=>under.filter(e=>x>=e.left&&x<=e.right&&y>=e.top&&y<=e.bottom)},getComputedStyle=()=>({
 backgroundColor:"transparent",cursor:"auto"}),devicePixelRatio=2,setDensity=n=>{devicePixelRatio=n},matchMedia=void 0,kept=new Map,cupboard={onWrite:null},localStorage={getItem:k=>kept.
 get(k)??null,setItem:(k,v)=>{kept.set(k,v),cupboard.onWrite?.(k,v)},removeItem:k=>kept.delete(k)},hand={on:null,pressed:null},SOLID=["pxm-hit","pxm-more","pxm-thing","pxm-coin","px\
 m-ball","pxm-little","pxm-press"];function grip(e){if(e.style.pointerEvents==="none"||e.style.visibility==="hidden"||e.names.has("pxm-more")&&!e.parentElement.names.has("pxm-near")||
