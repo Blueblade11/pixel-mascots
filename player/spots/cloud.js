@@ -65,9 +65,10 @@ export const CLOUD = {
   wall: 22,
   hop: 26,
   floats: true,
+  bounces: 24, // px, the first time
   seats: [
     { x: 0, up: 15, shared: -17 },
-    { x: 25, up: 19, bounces: 24 },
+    { x: 25, up: 19 },
   ],
   hit: [-38, -27, 37, LOW + 1],
   sound: 'whoosh',

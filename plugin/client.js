@@ -4450,24 +4450,24 @@ MS3,"squeak"]).slice(-1),[5e3,"drip"],[5400,"bubbles"],[6100,"bubbles"],[6480,"p
 whoosh"],[2800,"whoosh"],[3900,"unfold"],[4600,"gulp"]]},loop:LOOP4,calls:(p,k)=>({id:p.pack.spot.unpacks[k],cycles:1}),with:(p,far2)=>({at:[far2-Math.sign(far2)*AT4[0],AT4[1]]}),pic:s=>s.
 k?coming4(s):{far:picture5(p=>inside2(p,HIGH5,1,1,s.f)),near:picture5(p=>{strip(p),rings(p,HIGH5,1),duck(p,-32,-HIGH5-DEEP2+2+bob2(s.f))})}};var AT5=[32,-30],LOOP5=8,MS4=7e3,brick=(t,x,y,w,c)=>{t.rect(x,y,w,5,c),t.rect(x,y,w,1,mix5(c,"#fff0cf",.35)),t.rect(x,y+4,w,1,mix5(c,INK12,.25))},BRICKS=[],GAP3=[-18,17];for(let r2=0;r2<
 6;r2++){let y=-6-r2*6,off2=r2%2?6:0,[a2,b]=GAP3;for(let k=-4;k<4;k++){let x0=k*12+off2,x1=x0+11;if(r2<4&&x1>a2&&x0<b){let d0=Math.max(a2+1,x0),d1=Math.min(b,x1);if(d1-d0>1&&BRICKS.
-push({x:d0,y,w:d1-d0,c:mix5("#6b3f34","#7c4a3c",hash(k*5+r2)),dark:!0}),x0>=a2&&x1<=b)continue;x0<a2?x1=a2:x0=b+1}r2<4&&x0>b&&x0-b<6&&(x0=b+1),!(r2===5&&(k===-4||k>1)||x0<-42||x1>44||
-x1-x0<4)&&BRICKS.push({x:x0,y,w:x1-x0,c:mix5("#c8603f","#e08a68",hash(k*7+r2*3)*.7)})}}var lays=(p,l)=>{for(let dark2 of[!0,!1])p.part(t=>{for(let b of l)!!b.dark===dark2&&t.rect(b.
-x-1,b.y-1,b.w+2,7,dark2?"#5a3a34":"#d8c4b4");for(let b of l)!!b.dark===dark2&&brick(t,b.x,b.y,b.w,b.c)})},trowel=piece3(p=>{p.part(t=>{t.poly([[-8,0],[2,0],[-1,3],[-8,3]],"#b8c0cc"),
-t.rect(-8,0,9,1,"#eef2f8"),t.rect(2,0,5,2,"#a87044")})},12),loose=BRICKS.map(b=>piece3(p=>p.part(t=>brick(t,-(b.w>>1),-2,b.w,b.c)),9)),TROWEL=[30,-40],HANDFULS=Array.from({length:14},
-(_,i)=>.06+i*.062),AIR=.055,EACH=Math.ceil(BRICKS.length/(HANDFULS.length-1)),leaves2=i=>HANDFULS[Math.floor(i/EACH)]+i%EACH*.012,coming5=({t,at:at3})=>{let[x0,y0]=at3||[-60,-20],there=BRICKS.
-filter((b,i)=>t>=leaves2(i)+AIR),n=(t-HANDFULS.at(-1))/AIR;return{far:there.length||n>0?picture5(p=>{lays(p,there),n>=1&&trowel(p,...TROWEL)}):null,near:picture5(p=>{BRICKS.forEach(
-(b,i)=>{let k=(t-leaves2(i))/AIR;if(k<=0||k>=1)return;let x=b.x+(b.w>>1);loose[i](p,lerp2(x0,x,k),lerp2(y0,b.y+2,k)-12*arc(k),(1-k)*-Math.PI*(i%2?2:1))}),n>0&&n<1&&trowel(p,lerp2(x0,
-TROWEL[0],n),lerp2(y0,TROWEL[1],n)-14*arc(n),(1-n)*-Math.PI*2)})}},WALL={ends:[43,44],wall:0,hop:0,walks:!0,side:-1,seats:[{x:0,up:0,own:!0,dir:1},{x:46,beside:!0,dir:-1},{x:-46,beside:!0,
-dir:1}],hit:inside5=>[-43,-38,44,inside5?-25:1],sound:"thump",ms:{in:MS4,out:5e3},cues:{in:HANDFULS.map((a2,i)=>[(a2+AIR)*MS4,i===HANDFULS.length-1?"clink":i%2?"knock":"thump"]),out:HANDFULS.
-map((a2,i)=>[(1-a2-AIR)*5e3,i===HANDFULS.length-1?"clink":"knock"]).reverse()},loop:LOOP5,calls:(p,k)=>({id:p.pack.spot.unpacks[k],cycles:1}),with:(p,far2)=>({at:[far2-Math.sign(far2)*
-AT5[0],AT5[1]]}),pic:s=>s.k?coming5(s):{far:picture5(p=>{lays(p,BRICKS),trowel(p,...TROWEL)})}};var LOW2=-8,AT6=[14,-14],LOOP6=24,MS5=6600,PUFFS3=[[-9,-16,8.5],[4,-17,8.5],[0,-11,8],[-12,-11,7],[12,-11,7],[-21,-18,8],[17,-18,8.5],[-24,-11,6],[24,-11,6],[-31,-14,6],[29,-14,7]],
+push({x:d0,y,w:d1-d0,c:mix5("#6b3f34","#7c4a3c",hash(k*5+r2)),dark:!0}),x0>=a2&&x1<=b)continue;x0<a2?x1=a2:x0=b+1}r2<4&&x0>b&&x0-b<6&&(x0=b+1),r2<4&&x1<a2&&a2-x1<6&&(x1=a2),!(r2===
+5&&(k===-4||k>1)||x0<-42||x1>44||x1-x0<4)&&BRICKS.push({x:x0,y,w:x1-x0,c:mix5("#c8603f","#e08a68",hash(k*7+r2*3)*.7)})}}var lays=(p,l)=>{for(let dark2 of[!0,!1])p.part(t=>{for(let b of l)
+!!b.dark===dark2&&t.rect(b.x-1,b.y-1,b.w+2,7,dark2?"#5a3a34":"#d8c4b4");for(let b of l)!!b.dark===dark2&&brick(t,b.x,b.y,b.w,b.c)})},trowel=piece3(p=>{p.part(t=>{t.poly([[-8,0],[2,
+0],[-1,3],[-8,3]],"#b8c0cc"),t.rect(-8,0,9,1,"#eef2f8"),t.rect(2,0,5,2,"#a87044")})},12),loose=BRICKS.map(b=>piece3(p=>p.part(t=>brick(t,-(b.w>>1),-2,b.w,b.c)),9)),TROWEL=[30,-40],
+HANDFULS=Array.from({length:14},(_,i)=>.06+i*.062),AIR=.055,EACH=Math.ceil(BRICKS.length/(HANDFULS.length-1)),leaves2=i=>HANDFULS[Math.floor(i/EACH)]+i%EACH*.012,coming5=({t,at:at3})=>{
+let[x0,y0]=at3||[-60,-20],there=BRICKS.filter((b,i)=>t>=leaves2(i)+AIR),n=(t-HANDFULS.at(-1))/AIR;return{far:there.length||n>0?picture5(p=>{lays(p,there),n>=1&&trowel(p,...TROWEL)}):
+null,near:picture5(p=>{BRICKS.forEach((b,i)=>{let k=(t-leaves2(i))/AIR;if(k<=0||k>=1)return;let x=b.x+(b.w>>1);loose[i](p,lerp2(x0,x,k),lerp2(y0,b.y+2,k)-12*arc(k),(1-k)*-Math.PI*(i%
+2?2:1))}),n>0&&n<1&&trowel(p,lerp2(x0,TROWEL[0],n),lerp2(y0,TROWEL[1],n)-14*arc(n),(1-n)*-Math.PI*2)})}},WALL={ends:[43,44],wall:0,hop:0,walks:!0,side:-1,seats:[{x:0,up:0,own:!0,dir:1},
+{x:46,beside:!0,dir:-1},{x:-46,beside:!0,dir:1}],hit:inside5=>[-43,-38,44,inside5?-25:1],sound:"thump",ms:{in:MS4,out:5e3},cues:{in:HANDFULS.map((a2,i)=>[(a2+AIR)*MS4,i===HANDFULS.
+length-1?"clink":i%2?"knock":"thump"]),out:HANDFULS.map((a2,i)=>[(1-a2-AIR)*5e3,i===HANDFULS.length-1?"clink":"knock"]).reverse()},loop:LOOP5,calls:(p,k)=>({id:p.pack.spot.unpacks[k],
+cycles:1}),with:(p,far2)=>({at:[far2-Math.sign(far2)*AT5[0],AT5[1]]}),pic:s=>s.k?coming5(s):{far:picture5(p=>{lays(p,BRICKS),trowel(p,...TROWEL)})}};var LOW2=-8,AT6=[14,-14],LOOP6=24,MS5=6600,PUFFS3=[[-9,-16,8.5],[4,-17,8.5],[0,-11,8],[-12,-11,7],[12,-11,7],[-21,-18,8],[17,-18,8.5],[-24,-11,6],[24,-11,6],[-31,-14,6],[29,-14,7]],
 DROPS=[-22,-14,-8,-1,5,11,17,24],body=(p,sinks,big=()=>1)=>{let l=PUFFS3.map(([x,y,r2],i)=>{let k=big(i);return[x*(1+sinks*.012),y+(1-k)*4+sinks*.6,r2*k]}).filter(q=>q[2]>.8);l.length&&
 p.part(t=>puff(t,l,["#ffffff","#f2f4ff","#ccd4f4","#a3addc"],LOW2+sinks,-.35))},rain=(p,f,low2)=>{DROPS.forEach((x,i)=>{if(low2&&i%2)return;let k=(f/LOOP6+hash(i*3))%1,y=LOW2+1+9*k*
 k;y<-2?(p.rect(x,y,1,3,"#6cc4ec"),p.put(x,y+3,"#3f86c0")):(p.put(x-1-(k>.96?1:0),0,"#8edaf4"),p.put(x+1+(k>.96?1:0),0,"#8edaf4"))})},breathes=f=>Math.sin(f/LOOP6*Math.PI*2)>.3?1:0,
 BLOWS=[.1,.27,.44,.61],BLOW=.1,AIR2=.09,leaves3=i=>BLOWS[Math.floor(i/3)]+i%3*.028,coming6=({t,f,at:at3})=>{let[x0,y0]=at3||[-50,-20];return{far:null,near:picture5(p=>{t>.86&&rain(
 p,f,t<.93),body(p,0,i=>{let k=ramp(t,leaves3(i)+AIR2,leaves3(i)+AIR2+.09);return k<=0?0:.45+.55*ease3(k)+.12*arc(k)}),PUFFS3.forEach(([x,y,r2],i)=>{let k=(t-leaves3(i))/AIR2;k>0&&k<
 1&&p.part(q=>puff(q,[[lerp2(x0,x,ease3(k)),lerp2(y0,y+2,k)-5*arc(k),lerp2(1.4,r2*.45,k)]],["#ffffff","#f2f4ff","#ccd4f4","#a3addc"],99,-.35))})})}},CLOUD={ends:[38,37],wall:22,hop:26,
-floats:!0,seats:[{x:0,up:15,shared:-17},{x:25,up:19,bounces:24}],hit:[-38,-27,37,LOW2+1],sound:"whoosh",ms:{in:MS5,out:4600},cues:{in:[...BLOWS.map(a2=>[a2*MS5,"whoosh"]),[.87*MS5,
+floats:!0,bounces:24,seats:[{x:0,up:15,shared:-17},{x:25,up:19}],hit:[-38,-27,37,LOW2+1],sound:"whoosh",ms:{in:MS5,out:4600},cues:{in:[...BLOWS.map(a2=>[a2*MS5,"whoosh"]),[.87*MS5,
 "drip"],[.94*MS5,"drip"]],out:[[300,"drip"],...BLOWS.map(a2=>[(1-a2-BLOW)*4600,"whoosh"]).reverse()]},loop:LOOP6,calls:(p,k)=>({id:p.pack.spot.unpacks[k],cycles:1}),with:(p,far2)=>({
 at:[far2-Math.sign(far2)*AT6[0],AT6[1]]}),pic:s=>s.k?coming6(s):{far:null,near:picture5(p=>{rain(p,s.f,s.low),body(p,s.sinks||breathes(s.f))})}};var LEFT2=-41,RIGHT=41,AT7=[4,-12],LOOP7=24,MS6=6200,FLOWERS=[[-22,"#ff8fa8"],[-16,"#ffd45e"],[20,"#ffd45e"],[32,"#ff8fa8"]],lawn=(p,to)=>p.part(t=>{for(let x=LEFT2;x<=to;x++){let h=4+
 hash(x)*1.4;t.rect(x,-h,1,h+1,hash(x*3)>.6?"#7cc864":"#5fae50")}}),path=(p,to)=>{to<-11||p.part(t=>{for(let x=-11;x<=Math.min(7,to);x++)t.rect(x,-2,1,3,(x+30)%6===0?"#9a94a4":"#c4b\
@@ -4551,100 +4551,100 @@ fade();if(this.held||this.falls){for(let p of this.inside)(p.dead||!p.held)&&(p.
 s.place))this.lost=0,this.ground=s,this.y=s.y,this.x=this.room(this.x,s);else if(this.lost||=w.last,w.last-this.lost>250&&(s||!this.ground?.el?.getClientRects().length)&&!this.loose())
 return;if(this.alt>0&&(this.v+=GRAVITY3*dt,this.alt=Math.max(0,this.alt-this.v*dt),this.alt||(this.v>160&&this.noise(.8),this.v=0)),this.arrives(),this.flying(),!this.on)return;for(let p of[
 ...this.sat.keys()]){let seat=this.seat(p),x=this.spotOf(p);if(p.held||p.air||p.dead||p.gone||p.on!==this.key||seat.beside&&Math.abs(p.x-x)>14*this.u)this.release(p);else if(!seat.
-beside){let step3=45*this.u*dt;p.x=Math.abs(p.x-x)<=Math.max(step3,.5)||w.still?x:p.x+Math.sign(x-p.x)*step3,p.perch=this.lift(p)+(seat.bounces?this.bounces(p,seat):0)}}this.sinks&&
-!this.inside.some(p=>this.seat(p).bounces)&&(this.sinks=0),this.moodTill&&w.last>this.moodTill&&this.settles(),this.hops=this.hops.filter(h=>{let over7=h.p.dead||!(h.p.air||h.p.held)&&
-now()-h.t0>60;return over7&&!this.sat.has(h.p)&&raise(h.p),!over7});let o=this.owner;this.sat.has(o)&&this.def.build&&this.high<this.def.rim&&o.busy==="nest"&&w.last-(this.grew||0)>
-160&&(this.grew=w.last,this.high=this.high<3?3:this.high+1,w.sounds.effect("rustle",{by:o,x:this.x,loud:.4}),o.perch=this.lift(o)),this.show(),this.order(),this.put()}bounces(p,{bounces:high2}){
-let w=this.world,at3=this.sat.get(p),ms=w.last-(at3.t0??=w.last),n=Math.floor(ms/640),k=ms%640/640,round7=n%18;if(w.still||w.calm()||p.busy!=="nest"||p.asleep||round7>6)return this.
-sinks=0,at3.n=n,0;at3.n!==n&&(at3.n=n,w.sounds.effect("boing",{by:p,x:p.x,loud:.5-round7*.06}));let low2=.16,tall=high2*.84**round7;if(this.sinks=k<low2?Math.round(5*.84**round7*4*
-(k/low2)*(1-k/low2)):0,w.stirred=now(),k<low2)return-this.sinks*.6*this.u;let t=(k-low2)/(1-low2);return tall*4*t*(1-t)*this.u}settles(){let o=this.owner,d=this.def;if(this.moodTill=
-0,d.flicks&&this.mood==="lit"&&this.sat.has(o)&&o.asleep&&this.world.free(o,!0)){o.go(async()=>{await this.flicks(o),o.sleep()},"nest");return}this.mood=""}async flicks(p){let{plays,
-ms,off:off2,cue}=this.def.flicks,w=this.world;this.mood="lit",this.flick=w.last,p.player.play(plays,{dir:p.dir,cycles:0,laid:!0}),await p.each(()=>w.last-this.flick>ms*off2||!this.
-on),this.mood="off",this.moodTill=w.last+4e3,w.sounds.effect(cue,{by:p,x:this.x,loud:.8}),await p.each(()=>w.last-this.flick>ms||!this.on),this.flick=0}teases(p){let d=this.def.tease,
-far2=d.x*this.u,[a2,b]=p.range(),reach3=(p.pack.mouth?.[0]??p.pack.body.w/2)*1.35*p.cell,to=[this.x+far2+reach3,this.x+far2-reach3][0];return to<a2||to>b||this.world.crowded(p,to,p.
-ground)?!1:(p.go(async()=>{await p.walk(to);for(let i=0;i<d.times;i++){if(!this.on||this.busy||p.key!==this.key||Math.abs(this.x+far2+reach3-p.x)>8*this.u)return;p.dir=-1;let done2=p.
-player.play(d.plays,{dir:-1});if(await p.each(()=>p.player.id!==d.plays||p.player.f>=d.at),p.player.id!==d.plays||!this.on)return;this.world.sounds.effect(d.cue,{by:p,x:p.x,loud:.7}),
-this.mood=d.mood,this.def.flicks&&(this.moodTill=this.world.last+6e3),await p._(done2)}await p.act("done")},"act"),!0)}arrives(){let{going:g,def:d}=this,w=this.world;if(!g)return;let ms=w.
-last-g.t0;for(let[at3,name]of d.cues[g.k].slice(g.heard)){if(at3>ms)break;g.heard++,w.sounds.effect(name,{by:this.owner,x:this.x,loud:.7})}if(ms<d.ms[g.k])return;this.going=null;let{
-player,dir}=this.owner;player.opts?.brings&&player.id!==d.unpacks?.[g.k]&&(player.play(this.owner.pick("quiet"),{dir,cycles:0}),player.step(now())),g.k==="out"&&this.clear()}loose(){
-let w=this.world,was=this.ground,open4=w.surfaces().filter(s=>!s.hang&&s.key!==this.key&&w.settings.places.includes(s.place)),twin=open4.filter(s=>s.place===was.place),same5=twin.length===
-1&&!twin[0].high&&!twin[0].apart&&twin[0],to=same5||open4.filter(s=>s.y>=was.y-2&&this.x>s.x0&&this.x<s.x1).sort((a2,b)=>a2.y-b.y)[0];return to?(same5?this.x=along(this.x,was,to,this.
-half+5*this.u):w.still||(this.alt+=to.y-was.y),this.key=to.key,this.ground=to,this.y=to.y,this.lost=0,!0):this.fade()}fade(){let l=[this.far,this.near];this.far=this.near=null,this.
-clear();for(let e2 of l)e2.classList.add("pxm-fade"),setTimeout(()=>e2.remove(),300);return!1}release(p){let beside7=this.seat(p).beside;this.leaves(p),beside7||this.hops.push({p,into:!1,
-inside:!0,t0:now()})}leaves(p){this.sat.delete(p)&&(p.perch=0,this.empty())}empty(){let{t}=this.world.odds;this.back=t+some3(NEST.away)*60,this.guest=t+some3(NEST.empty)*60}yield(at3,x,y){
-if(!this.on)return;let near5=at3&&!at3.down&&Math.abs(x-this.x)<this.end(x-this.x)+6&&y>this.y-12*this.u&&y<this.y+2,on2=!!near5&&!!this.world.control(x,y,!0);on2!==this.yields&&(this.
-yields=on2,this.near.classList.toggle("pxm-yield",on2),this.far.classList.toggle("pxm-yield",on2))}parts(p,busy){return this.sat.has(p)&&this.keeps!==p&&!STAYS2.includes(busy)}swap(p,laid){
-p.player.opts={...p.player.opts,laid},p.player.redraw=!0,p.player.step(now())}free(p){let{seats,tools}=this.def;if(p===this.owner)return tools&&this.sitter&&this.sitter!==p?-1:0;let taken=[
-...this.sat.values()].map(q=>q.i),inside5=[...this.inside,...this.hops.filter(h=>h.into&&h.p!==p).map(h=>h.p)],home=inside5.includes(this.owner);return seats.findIndex((q,i)=>{if(taken.
-includes(i)||q.own)return!1;if(!q.beside)return inside5.length===+home&&i===+home;if(q.next&&!taken.includes(q.next))return!1;let x=this.x+this.aside(p,q),[a2,b]=p.range(this.surface);
-return x>=a2&&x<=b&&!this.world.pets.some(o=>o!==p&&!o.gone&&o.key===this.key&&Math.abs(o.bound-x)<(o.half+p.half)*.7)})}async enter(p){if(!this.on||this.held||this.falls||this.going)
-return!1;if(this.sat.has(p))return!0;let i=this.free(p);if(i<0)return!1;let s=this.surface,seat=this.def.seats[i],[a2,b]=p.range(s);if(seat.beside){let x2=this.x+this.aside(p,seat);
-return p.key!==this.key&&await p.jump(s,x2),await p.walk(x2),!this.on||this.held||this.falls||Math.abs(p.x-(this.x+this.aside(p,seat)))>14*this.u||this.free(p)!==i?!1:(this.sits(p,
-i),p.dir=seat.dir,p.loop(p.pick("quiet")),!0)}let gap=k=>this.end(k)+p.half*.75,side2=this.def.side||(p.key===this.key&&p.x<this.x?-1:1),from2=[side2,-side2].map(k=>this.x+k*gap(k)).
-find(x2=>x2>=a2&&x2<=b)??clamp(this.x+side2*gap(side2),a2,b);if(p.key!==this.key?await p.jump(s,from2):await p.walk(from2),!this.on||this.held||this.falls||this.going||this.free(p)<
-0)return!1;if(p.key!==this.key||Math.abs(this.x-p.x)>gap(side2)*1.5)return this.enter(p);if(this.def.walks)return await p.walk(this.x+seat.x*this.u),this.on&&!this.held&&!this.falls&&
-Math.abs(p.x-this.x)<8*this.u&&this.sits(p,i),this.sat.has(p);this.hops.push({p,into:!0,inside:!1,t0:now()});let q=p===this.owner&&[...this.sat.keys()].find(q2=>this.sat.get(q2).i===
-0);q&&(this.sat.get(q).i=1),this.sat.set(p,{i:this.free(p),till:1/0});let{x}=this.seat(p),seated=this.lift(p);return this.sat.delete(p),await p.jump(this.surface,this.x+x*this.u,{high:this.
-def.hop*this.u,seat:seated}),this.sat.has(p)}sits(p,i=this.free(p)){if(!this.on||p.on!==this.key||this.sat.has(p)||i<0)return;let mine=p===this.owner,{t}=this.world.odds;this.hops=
-this.hops.filter(h=>h.p!==p),this.sat.set(p,{i,till:t+some3(mine?NEST.sits:NEST.visits)*60,x:p.x-this.x}),this.notice=t+some3(NEST.notice),this.def.asks&&this.sat.has(this.owner)&&
-(this.guest=t+some3(this.def.asks));let{beside:beside7,dir}=this.seat(p);beside7||(p.perch=this.lift(p),p.x=this.def.seats[i].x*this.u+this.x,p.y=this.y-p.perch,dir&&(p.dir=dir),this.
-noise(.7),!this.world.still&&(this.world.stirred=now()))}async out(p,side2=0){if(!this.sat.has(p))return;if(this.seat(p).beside)return this.leaves(p);let[a2,b]=p.range(),far2=k2=>this.
-end(k2)+p.half+3*this.u,fits3=k2=>this.x+k2*far2(k2)>=a2&&this.x+k2*far2(k2)<=b,free3=k2=>fits3(k2)&&!this.world.crowded(p,this.x+k2*far2(k2),p.ground),by=this.def.side,l=by?[by,-by]:
-side2?[side2,-side2]:[p.dir,-p.dir],k=l.find(free3)??l.find(fits3)??l[0];if(this.sat.delete(p),this.def.walks)return p.perch=0,this.empty(),void await p.walk(this.x+k*far2(k));this.
-hops.push({p,into:!1,inside:!0,t0:now()}),this.empty(),await p.jump(p.ground,this.x+k*far2(k),{high:this.def.hop*this.u,seat:0})}rests(p){return this.sat.has(p)&&p.busy==="nest"&&!this.
-busy&&!this.held}rest(p){if(p===this.owner&&!this.world.still){let[id3]=this.def.sits;p.loop(id3,{at:p.pack.intro(id3),laid:!0})}else p.loop(p.pick("quiet"))}sit(p){let{beside:beside7,
-dir}=this.seat(p);beside7&&(p.dir=dir),p.go(async()=>{for(let n=0;;n++)if(p===this.owner){n%3===1&&await this.treats(p);let id3=this.def.sits[n%this.def.sits.length],round7=(p.pack.
-anims[id3]&&p.pack.total(id3,2)-p.pack.total(id3,1))/p.pack.fps(id3);(n||p.player.id!==id3)&&p.loop(id3,{at:p.pack.intro(id3),laid:!0});let{tends}=this.def;tends?.plays===id3&&this.
-mood?(await p.wait(round7*1e3*tends.at),this.mood="",await p.wait(round7*1e3*(1-tends.at))):await p.wait(round7*1e3*(n%2?2:1))}else p.loop(p.pick(["quiet","idle","asleep"][n%3])),await p.
-wait(9e3+Math.random()*9e3)},"nest")}async treats(p){let{treat:d,treats:id3}=this.def,l=d?[...this.sat.keys()].filter(q=>q!==p&&!q.asleep):[];for(let q of l){if(!this.sat.has(q))continue;
-let done2=p.player.play(id3,{dir:p.dir,laid:!0});if(await p.each(()=>p.player.id!==id3||p.player.f>=d.f),p.player.id!==id3)return;this.tosses(p,q,d),await p._(done2)}}tosses(p,q,d){
-let c=el("canvas","pxm-extra",this.world.layer);paint(c,d.pic.w,d.pic.h,d.pic.px),c.style.width=d.pic.w*this.u+"px",c.style.zIndex=(p.tier??2)+1,this.flies?.el.remove(),this.flies=
-{el:c,q,pic:d.pic,t0:this.world.last,from:[p.x+d.from[0]*this.u,p.y-d.from[1]*this.u]},this.world.sounds.effect("whoosh",{by:p,x:p.x,loud:.4})}flying(){let f=this.flies,w=this.world;
-if(!f)return;let t=(w.last-f.t0)/720,{q,pic:pic3,from:from2}=f,to=mouth(q);if(w.stirred=now(),t<1&&this.sat.has(q)){let x=lerp(from2[0],to[0],t),y=lerp(from2[1],to[1],t)-4*t*(1-t)*
-34*this.u;f.el.style.transform=`translate(${crisp(x-pic3.w/2*this.u)}px,${crisp(y-pic3.h/2*this.u)}px)`;return}f.el.remove(),this.flies=null,!(!this.sat.has(q)||q.busy!=="nest")&&(w.
-sounds.effect("gulp",{by:q,x:q.x,loud:.6}),q.go(async()=>{await q.act("thanks"),q.loop(q.pick("quiet")),await q.wait(1500)},"nest"))}async build(p){let w=this.world,d=defOf(p),s=p.
-ground;if(this.on||!w.spots.room(this)||w.still||p.roof||!this.fits(p))return!1;let x=this.room(p.room(p.x),s,d);if(w.covers(p,x,s)&&(x=this.room(w.clear(p,s,x)??x,s,d)),!d.build)return this.
-bring(p,x);if(Math.abs(x-p.x)>4&&await p.walk(x),this.on||!w.spots.room(this))return!1;let into=p.pack.intro(d.build);return p.seen(d.build),p.player.play(d.build,{dir:p.dir,cycles:0}),
-await p.each(()=>p.player.id!==d.build?!0:p.player.f<into?!1:(this.lay(p,d.rim,p.x),this.sits(p),this.swap(p,!0),!0)),!0}async bring(p,x){let w=this.world,d=defOf(p),from2=this.beside(
-p,x,d);if(from2===void 0||(await p.walk(from2),this.on||!w.spots.room(this)))return!1;p.dir=x>p.x?1:-1,Object.assign(this,{owner:p,x,key:p.ground.key}),this.makeRoom(p.ground);let stands4=q=>q!==
-p&&!q.gone&&q.key===this.key&&Math.abs(q.x-x)<this.end(q.x-x)+q.half*.8;for(let n=0;n<25&&w.pets.some(q=>q.busy==="moment"&&stands4(q));n++)await p.wait(100);return this.on||!w.spots.
-room(this)?!1:(this.lay(p,1,x),this.goes("in",p),await this.watches(p,"in"),await p.wait(300),await this.enter(p),!0)}beside(p,x=this.x,d=this.def){let[a2,b]=p.range(),at3=k=>x+k*(d.
-ends[k<0?0:1]*this.u+p.half+2*this.u);return(d.side?[d.side]:[p.x<x?-1:1,p.x<x?1:-1]).map(at3).find(v=>v>=a2&&v<=b)}goes(k,p){let d=this.def;this.going={k,t0:this.world.last,heard:0,
-...d.with?.(p,(p.x-this.x)/this.u,()=>p.player.opts.brings)},this.show(),this.put()}async watches(p,k){let{id:id3,...o}=this.def.calls(p,k);p.player.play(id3,{dir:p.dir,cycles:0,...o,
-brings:!0}),await p.each(()=>!this.going)}async fold(p){if(this.going)return;for(let q of[...this.sat.keys()])q!==p&&(this.seat(q).beside?this.leaves(q):q.go(()=>this.out(q),"act"));
-let to=this.beside(p);if(await this.out(p),to===void 0)return this.fade();p.key!==this.key&&await p.jump(this.surface,to),await p.walk(to);for(let n=0;this.on&&(this.sat.size||this.
-hops.length)&&n<30;n++)await p.wait(100);!this.on||this.held||this.falls||(p.dir=this.x>p.x?1:-1,this.goes("out",p),await this.watches(p,"out"))}async packUp(p){let{build}=this.def;
-if(!build)return this.fold(p);p.loop(build,{at:p.pack.intro(build),laid:!0}),await p.wait(500),await p.each(()=>(this.clear(),p.player.opts={...p.player.opts,laid:!1},p.player.finish(
-1),p.player.step(now()),!0)),p.player.done&&await p._(new Promise(ok=>p.player.done=ok))}async takeApart(p){if(!this.on)return!1;if(this.sitter===p||!this.def.build)return await this.
-packUp(p),!0;let d=this.def,far2=d.gap*this.u,s=this.surface;p.key!==this.key&&await p.jump(s,this.x+far2*2);let[a2,b]=p.range(),side2=[p.x<this.x?-1:1,p.x<this.x?1:-1].find(k=>this.
-x+k*far2>=a2&&this.x+k*far2<=b);if(!side2)return this.fade();let{x}=this;if(await p.walk(x+side2*far2),!this.on||this.held||this.falls||this.key!==p.key||this.x!==x)return!1;p.x=this.
-x+side2*far2,p.dir=-side2,p.seen(d.apart);let done2=p.player.play(d.apart,{dir:p.dir,laid:!0});return await p.each(()=>{let f=Math.max(0,p.player.f);return!this.on||p.player.id!==d.
-apart?!0:f<d.flat?(this.high=Math.max(3,Math.round(d.torn(f))),this.sitter&&(this.sitter.perch=this.lift(this.sitter)),this.show(),!1):(this.clear(),this.swap(p,!1),!0)}),await p._(
-done2),!0}dropped(p,hard){let d=p.pack.spot,q=p.player;if(!d?.build||this.on||!this.world.spots.room(this)||q.opts.laid||this.world.still||p.roof||p.air||(q.id===d.build?!hard:q.id!==
-d.apart))return;let f=q.opts.undo?q.length-1-q.f:q.f,loop2=p.pack.total(q.id,2)-p.pack.total(q.id,1),into=p.pack.intro(q.id),at3=f<into||!(loop2>0)?f:f<q.length-p.pack.outro(q.id)?
-into:p.pack.total(q.id)-(q.length-f),left=d.left(q.id,at3);left&&this.lay(p,left.high,p.x+p.dir*left.ahead*p.cell)}thinks(p,t){if(!this.on||this.held||this.falls||this.going)return!1;
-let w=this.world,{odds}=w,mine=p===this.owner,idle2=!p.busy&&p.status==="idle";if(mine&&this.wish){let{fn:fn2,soon,till}=this.wish;if(w.last>till)this.wish=null;else if(w.free(p,soon)&&
-!this.busy)return this.call(fn2,soon),!0}if(this.sat.has(p)){if(idle2)return this.sit(p),!0;if(!["nest","sleep"].includes(p.busy)||w.still)return!1;if(t-(this.checked||0)>1500&&(this.
-checked=t,this.hides=!this.placed&&mine&&w.covers(p,this.x,p.ground)?(this.hides||0)+1:0,this.hides>1))return this.hides=0,p.go(()=>mine?this.packUp(p):this.out(p),"nest"),!0;if(p.
-busy==="sleep")return!0;let{sleep}=w.settings;if(sleep&&t-w.touched>sleep*6e4)return mine&&this.def.flicks&&!w.calm()?p.go(async()=>{await this.flicks(p),p.sleep()},"nest"):p.sleep(),
-!0;if(w.calm())return!0;let big=p===w.pets[0]&&(odds.due("egg")||odds.due("fresh")||w.pets.length>1&&odds.due("scene"));return(odds.t>this.sat.get(p).till||big)&&p.go(()=>mine&&(odds.
-t>this.old||Math.random()<NEST.packs)?this.packUp(p):this.out(p),"nest"),!0}if(!idle2||p.roof||w.calm()||w.still||this.hops.length||w.together.hush?.open||w.together.show(p))return!1;
-if(mine){if(!this.reached(p))return!1;if(this.sitter&&this.def.tools)return odds.t<this.notice?!1:(this.notice=odds.t+15,w.together.prank("squatter",p),!!p.busy);let hides=!this.placed&&
-t-(this.checked||0)>3e3&&(this.checked=t,!!w.control(this.x,this.y-6*this.u));return odds.t<this.back&&!hides?!1:(p.go(async()=>{hides||odds.t>this.old||Math.random()<NEST.undoes?await this.
-takeApart(p):await this.enter(p)},"nest"),!0)}let{tease}=this.def;return tease?.by===p.id&&p.key===this.key&&!this.busy&&!this.sat.has(p)&&odds.t>(this.teased??0)&&tease.when({mood:this.
-mood,dark:!!this.owner.asleep&&this.sat.has(this.owner)&&this.mood!=="lit"})&&(this.teased=odds.t+some3(NEST.teases)*60,this.teases(p))?!0:p.key!==this.key||odds.t<this.guest||this.
-free(p)<0||this.def.build&&this.high<this.def.rim||(this.guest=odds.t+some3(NEST.empty)*60,w.settings.wander==="none"||w.covers(p,this.x,p.ground))?!1:(p.go(()=>this.enter(p),"nest"),
-!0)}under(p){return this.on&&!this.held&&!this.falls&&!this.going&&!this.sitter&&this.free(p)>=0&&!this.def.seats[this.free(p)].beside&&!this.world.still&&p.on===this.key&&!p.roof&&
-Math.abs(p.x-this.x)<this.end(p.x-this.x)*1.2}async caught(p){this.hops.push({p,into:!0,inside:!1,t0:now()}),await p.jump(this.surface,this.x,{high:(this.def.hop-2)*this.u,seat:this.
-lift(p)})}},defs=new WeakMap;function defOf(p){let{spot:spot4}=p.pack;if(!spot4)return null;let d=defs.get(spot4);return d||defs.set(spot4,d={...PLAIN,...KINDS2[spot4.kind],...spot4}),
-d}var Spots=class{constructor(world){this.world=world,this.list=new Map}get all(){return[...this.list.values()].filter(n=>n.on)}room(n){return this.all.filter(q=>q!==n).length<MOST2}of(p){
-let n=this.list.get(p.id);return n||this.list.set(p.id,n=new Spot(this.world)),n}under(p){return this.all.find(n=>n.has(p))}get fought(){return this.all.find(n=>n.def.tools)}sits(p){
-let l=this.all.filter(n=>n.key===p.on);(l.find(n=>n.hops.some(h=>h.p===p))||l.sort((a2,b)=>Math.abs(a2.x-p.x)-Math.abs(b.x-p.x))[0])?.sits(p)}async parts(p,busy){let n=this.under(p);
-n?.parts(p,busy)&&await n.out(p)}async out(p,side2){await this.under(p)?.out(p,side2)}dropped(p,hard){p.pack.spot?.build&&this.of(p).dropped(p,hard)}rests(p){return!!this.under(p)?.
-rests(p)}catches(p){return this.all.find(n=>n.under(p))}thinks(p,t){let l=this.all,rank=n=>n.has(p)?0:n.owner===p?1:2;return l.sort((a2,b)=>rank(a2)-rank(b)).some(n=>n.thinks(p,t))}crowds(p,x,s){
-return this.all.some(n=>n.crowds(p,x,s))}taken(key){return this.all.filter(n=>n.key===key&&!n.sitter).reduce((sum2,n)=>sum2+(n.wide()-10*n.u)*.85,0)}slide(key,to){for(let n of this.
-all)n.slide(key,to)}yield(at3,x,y){for(let n of this.all)n.yield(at3,x,y)}ride(){for(let n of this.all)n.ride()}step(dt){for(let n of this.all)n.step(dt)}get moving(){return this.all.
-some(n=>n.hops.length||n.alt>0||n.held||n.falls||n.going)}};var WAIT=550,NEXT=90,WARM=500,Tag=class{constructor(world){this.world=world,this.on=this.done=this.el=null,this.warm=-1e9}all(){let{things:things2,toy,spots:spots3,wishes}=this.world;
+beside){let step3=45*this.u*dt;p.x=Math.abs(p.x-x)<=Math.max(step3,.5)||w.still?x:p.x+Math.sign(x-p.x)*step3,p.perch=this.lift(p)+(this.springs(p)?this.bounces(p):0)}}this.sinks&&!this.
+inside.some(p=>this.springs(p))&&(this.sinks=0),this.moodTill&&w.last>this.moodTill&&this.settles(),this.hops=this.hops.filter(h=>{let over7=h.p.dead||!(h.p.air||h.p.held)&&now()-h.
+t0>60;return over7&&!this.sat.has(h.p)&&raise(h.p),!over7});let o=this.owner;this.sat.has(o)&&this.def.build&&this.high<this.def.rim&&o.busy==="nest"&&w.last-(this.grew||0)>160&&(this.
+grew=w.last,this.high=this.high<3?3:this.high+1,w.sounds.effect("rustle",{by:o,x:this.x,loud:.4}),o.perch=this.lift(o)),this.show(),this.order(),this.put()}springs(p){return this.def.
+bounces&&p!==this.owner&&!this.seat(p).beside}bounces(p){let w=this.world,high2=this.def.bounces,at3=this.sat.get(p),ms=w.last-(at3.t0??=w.last),n=Math.floor(ms/640),k=ms%640/640,round7=n%
+18;if(w.still||w.calm()||p.busy!=="nest"||p.asleep||round7>6)return this.sinks=0,at3.n=n,0;at3.n!==n&&(at3.n=n,w.sounds.effect("boing",{by:p,x:p.x,loud:.5-round7*.06}));let low2=.16,
+tall=high2*.84**round7;if(this.sinks=k<low2?Math.round(5*.84**round7*4*(k/low2)*(1-k/low2)):0,w.stirred=now(),k<low2)return-this.sinks*.6*this.u;let t=(k-low2)/(1-low2);return tall*
+4*t*(1-t)*this.u}settles(){let o=this.owner,d=this.def;if(this.moodTill=0,d.flicks&&this.mood==="lit"&&this.sat.has(o)&&o.asleep&&this.world.free(o,!0)){o.go(async()=>{await this.flicks(
+o),o.sleep()},"nest");return}this.mood=""}async flicks(p){let{plays,ms,off:off2,cue}=this.def.flicks,w=this.world;this.mood="lit",this.flick=w.last,p.player.play(plays,{dir:p.dir,cycles:0,
+laid:!0}),await p.each(()=>w.last-this.flick>ms*off2||!this.on),this.mood="off",this.moodTill=w.last+4e3,w.sounds.effect(cue,{by:p,x:this.x,loud:.8}),await p.each(()=>w.last-this.flick>
+ms||!this.on),this.flick=0}teases(p){let d=this.def.tease,far2=d.x*this.u,[a2,b]=p.range(),reach3=(p.pack.mouth?.[0]??p.pack.body.w/2)*1.35*p.cell,to=this.x+far2+reach3;return to<a2||
+to>b||this.world.crowded(p,to,p.ground)?!1:(p.go(async()=>{await p.walk(to);for(let i=0;i<d.times;i++){if(!this.on||this.busy||p.key!==this.key||Math.abs(this.x+far2+reach3-p.x)>8*
+this.u)return;p.dir=-1;let done2=p.player.play(d.plays,{dir:-1});if(await p.each(()=>p.player.id!==d.plays||p.player.f>=d.at),p.player.id!==d.plays||!this.on)return;this.world.sounds.
+effect(d.cue,{by:p,x:p.x,loud:.7}),this.mood=d.mood,this.def.flicks&&(this.moodTill=this.world.last+6e3),await p._(done2)}await p.act("done")},"act"),!0)}arrives(){let{going:g,def:d}=this,
+w=this.world;if(!g)return;let ms=w.last-g.t0;for(let[at3,name]of d.cues[g.k].slice(g.heard)){if(at3>ms)break;g.heard++,w.sounds.effect(name,{by:this.owner,x:this.x,loud:.7})}if(ms<
+d.ms[g.k])return;this.going=null;let{player,dir}=this.owner;player.opts?.brings&&player.id!==d.unpacks?.[g.k]&&(player.play(this.owner.pick("quiet"),{dir,cycles:0}),player.step(now())),
+g.k==="out"&&this.clear()}loose(){let w=this.world,was=this.ground,open4=w.surfaces().filter(s=>!s.hang&&s.key!==this.key&&w.settings.places.includes(s.place)),twin=open4.filter(s=>s.
+place===was.place),same5=twin.length===1&&!twin[0].high&&!twin[0].apart&&twin[0],to=same5||open4.filter(s=>s.y>=was.y-2&&this.x>s.x0&&this.x<s.x1).sort((a2,b)=>a2.y-b.y)[0];return to?
+(same5?this.x=along(this.x,was,to,this.half+5*this.u):w.still||(this.alt+=to.y-was.y),this.key=to.key,this.ground=to,this.y=to.y,this.lost=0,!0):this.fade()}fade(){let l=[this.far,
+this.near];this.far=this.near=null,this.clear();for(let e2 of l)e2.classList.add("pxm-fade"),setTimeout(()=>e2.remove(),300);return!1}release(p){let beside7=this.seat(p).beside;this.
+leaves(p),beside7||this.hops.push({p,into:!1,inside:!0,t0:now()})}leaves(p){this.sat.delete(p)&&(p.perch=0,this.empty())}empty(){let{t}=this.world.odds;this.back=t+some3(NEST.away)*
+60,this.guest=t+some3(NEST.empty)*60}yield(at3,x,y){if(!this.on)return;let near5=at3&&!at3.down&&Math.abs(x-this.x)<this.end(x-this.x)+6&&y>this.y-12*this.u&&y<this.y+2,on2=!!near5&&
+!!this.world.control(x,y,!0);on2!==this.yields&&(this.yields=on2,this.near.classList.toggle("pxm-yield",on2),this.far.classList.toggle("pxm-yield",on2))}parts(p,busy){return this.sat.
+has(p)&&this.keeps!==p&&!STAYS2.includes(busy)}swap(p,laid){p.player.opts={...p.player.opts,laid},p.player.redraw=!0,p.player.step(now())}free(p){let{seats,tools}=this.def;if(p===this.
+owner)return tools&&this.sitter&&this.sitter!==p?-1:0;let taken=[...this.sat.values()].map(q=>q.i),inside5=[...this.inside,...this.hops.filter(h=>h.into&&h.p!==p).map(h=>h.p)],home=inside5.
+includes(this.owner);return seats.findIndex((q,i)=>{if(taken.includes(i)||q.own)return!1;if(!q.beside)return inside5.length===+home&&i===+home;if(q.next&&!taken.includes(q.next))return!1;
+let x=this.x+this.aside(p,q),[a2,b]=p.range(this.surface);return x>=a2&&x<=b&&!this.world.pets.some(o=>o!==p&&!o.gone&&o.key===this.key&&Math.abs(o.bound-x)<(o.half+p.half)*.7)})}async enter(p){
+if(!this.on||this.held||this.falls||this.going)return!1;if(this.sat.has(p))return!0;let i=this.free(p);if(i<0)return!1;let s=this.surface,seat=this.def.seats[i],[a2,b]=p.range(s);if(seat.
+beside){let x2=this.x+this.aside(p,seat);return p.key!==this.key&&await p.jump(s,x2),await p.walk(x2),!this.on||this.held||this.falls||Math.abs(p.x-(this.x+this.aside(p,seat)))>14*
+this.u||this.free(p)!==i?!1:(this.sits(p,i),p.dir=seat.dir,p.loop(p.pick("quiet")),!0)}let gap=k=>this.end(k)+p.half*.75,side2=this.def.side||(p.key===this.key&&p.x<this.x?-1:1),from2=[
+side2,-side2].map(k=>this.x+k*gap(k)).find(x2=>x2>=a2&&x2<=b)??clamp(this.x+side2*gap(side2),a2,b);if(p.key!==this.key?await p.jump(s,from2):await p.walk(from2),!this.on||this.held||
+this.falls||this.going||this.free(p)<0)return!1;if(p.key!==this.key||Math.abs(this.x-p.x)>gap(side2)*1.5)return this.enter(p);if(this.def.walks)return await p.walk(this.x+seat.x*this.
+u),this.on&&!this.held&&!this.falls&&Math.abs(p.x-this.x)<8*this.u&&this.sits(p,i),this.sat.has(p);this.hops.push({p,into:!0,inside:!1,t0:now()});let q=p===this.owner&&[...this.sat.
+keys()].find(q2=>this.sat.get(q2).i===0);q&&(this.sat.get(q).i=1),this.sat.set(p,{i:this.free(p),till:1/0});let{x}=this.seat(p),seated=this.lift(p);return this.sat.delete(p),await p.
+jump(this.surface,this.x+x*this.u,{high:this.def.hop*this.u,seat:seated}),this.sat.has(p)}sits(p,i=this.free(p)){if(!this.on||p.on!==this.key||this.sat.has(p)||i<0)return;let mine=p===
+this.owner,{t}=this.world.odds;this.hops=this.hops.filter(h=>h.p!==p),this.sat.set(p,{i,till:t+some3(mine?NEST.sits:NEST.visits)*60,x:p.x-this.x}),this.notice=t+some3(NEST.notice),
+this.def.asks&&this.sat.has(this.owner)&&(this.guest=t+some3(this.def.asks));let{beside:beside7,dir}=this.seat(p);beside7||(p.perch=this.lift(p),p.x=this.def.seats[i].x*this.u+this.
+x,p.y=this.y-p.perch,dir&&(p.dir=dir),this.noise(.7),!this.world.still&&(this.world.stirred=now()))}async out(p,side2=0){if(!this.sat.has(p))return;if(this.seat(p).beside)return this.
+leaves(p);let[a2,b]=p.range(),far2=k2=>this.end(k2)+p.half+3*this.u,fits3=k2=>this.x+k2*far2(k2)>=a2&&this.x+k2*far2(k2)<=b,free3=k2=>fits3(k2)&&!this.world.crowded(p,this.x+k2*far2(
+k2),p.ground),by=this.def.side,l=by?[by,-by]:side2?[side2,-side2]:[p.dir,-p.dir],k=l.find(free3)??l.find(fits3)??l[0];if(this.sat.delete(p),this.def.walks)return p.perch=0,this.empty(),
+void await p.walk(this.x+k*far2(k));this.hops.push({p,into:!1,inside:!0,t0:now()}),this.empty(),await p.jump(p.ground,this.x+k*far2(k),{high:this.def.hop*this.u,seat:0})}rests(p){return this.
+sat.has(p)&&p.busy==="nest"&&!this.busy&&!this.held}rest(p){if(p===this.owner&&!this.world.still){let[id3]=this.def.sits;p.loop(id3,{at:p.pack.intro(id3),laid:!0})}else p.loop(p.pick(
+"quiet"))}sit(p){let{beside:beside7,dir}=this.seat(p);beside7&&(p.dir=dir),p.go(async()=>{for(let n=0;;n++)if(p===this.owner){n%3===1&&await this.treats(p);let id3=this.def.sits[n%
+this.def.sits.length],round7=(p.pack.anims[id3]&&p.pack.total(id3,2)-p.pack.total(id3,1))/p.pack.fps(id3);(n||p.player.id!==id3)&&p.loop(id3,{at:p.pack.intro(id3),laid:!0});let{tends}=this.
+def;tends?.plays===id3&&this.mood?(await p.wait(round7*1e3*tends.at),this.mood="",await p.wait(round7*1e3*(1-tends.at))):await p.wait(round7*1e3*(n%2?2:1))}else p.loop(p.pick(["qui\
+et","idle","asleep"][n%3])),await p.wait(9e3+Math.random()*9e3)},"nest")}async treats(p){let{treat:d,treats:id3}=this.def,l=d?[...this.sat.keys()].filter(q=>q!==p&&!q.asleep):[];for(let q of l){
+if(!this.sat.has(q))continue;let done2=p.player.play(id3,{dir:p.dir,laid:!0});if(await p.each(()=>p.player.id!==id3||p.player.f>=d.f),p.player.id!==id3)return;this.tosses(p,q,d),await p.
+_(done2)}}tosses(p,q,d){let c=el("canvas","pxm-extra",this.world.layer);paint(c,d.pic.w,d.pic.h,d.pic.px),c.style.width=d.pic.w*this.u+"px",c.style.zIndex=(p.tier??2)+1,this.flies?.
+el.remove(),this.flies={el:c,q,pic:d.pic,t0:this.world.last,from:[p.x+d.from[0]*this.u,p.y-d.from[1]*this.u]},this.world.sounds.effect("whoosh",{by:p,x:p.x,loud:.4})}flying(){let f=this.
+flies,w=this.world;if(!f)return;let t=(w.last-f.t0)/720,{q,pic:pic3,from:from2}=f,to=mouth(q);if(w.stirred=now(),t<1&&this.sat.has(q)){let x=lerp(from2[0],to[0],t),y=lerp(from2[1],
+to[1],t)-4*t*(1-t)*34*this.u;f.el.style.transform=`translate(${crisp(x-pic3.w/2*this.u)}px,${crisp(y-pic3.h/2*this.u)}px)`;return}f.el.remove(),this.flies=null,!(!this.sat.has(q)||
+q.busy!=="nest")&&(w.sounds.effect("gulp",{by:q,x:q.x,loud:.6}),q.go(async()=>{await q.act("thanks"),q.loop(q.pick("quiet")),await q.wait(1500)},"nest"))}async build(p){let w=this.
+world,d=defOf(p),s=p.ground;if(this.on||!w.spots.room(this)||w.still||p.roof||!this.fits(p))return!1;let x=this.room(p.room(p.x),s,d);if(w.covers(p,x,s)&&(x=this.room(w.clear(p,s,x)??
+x,s,d)),!d.build)return this.bring(p,x);if(Math.abs(x-p.x)>4&&await p.walk(x),this.on||!w.spots.room(this))return!1;let into=p.pack.intro(d.build);return p.seen(d.build),p.player.play(
+d.build,{dir:p.dir,cycles:0}),await p.each(()=>p.player.id!==d.build?!0:p.player.f<into?!1:(this.lay(p,d.rim,p.x),this.sits(p),this.swap(p,!0),!0)),!0}async bring(p,x){let w=this.world,
+d=defOf(p),from2=this.beside(p,x,d);if(from2===void 0||(await p.walk(from2),this.on||!w.spots.room(this)))return!1;p.dir=x>p.x?1:-1,Object.assign(this,{owner:p,x,key:p.ground.key}),
+this.makeRoom(p.ground);let stands4=q=>q!==p&&!q.gone&&q.key===this.key&&Math.abs(q.x-x)<this.end(q.x-x)+q.half*.8;for(let n=0;n<25&&w.pets.some(q=>q.busy==="moment"&&stands4(q));n++)
+await p.wait(100);return this.on||!w.spots.room(this)?!1:(this.lay(p,1,x),this.goes("in",p),await this.watches(p,"in"),await p.wait(300),await this.enter(p),!0)}beside(p,x=this.x,d=this.
+def){let[a2,b]=p.range(),at3=k=>x+k*(d.ends[k<0?0:1]*this.u+p.half+2*this.u);return(d.side?[d.side]:[p.x<x?-1:1,p.x<x?1:-1]).map(at3).find(v=>v>=a2&&v<=b)}goes(k,p){let d=this.def;
+this.going={k,t0:this.world.last,heard:0,...d.with?.(p,(p.x-this.x)/this.u,()=>p.player.opts.brings)},this.show(),this.put()}async watches(p,k){let{id:id3,...o}=this.def.calls(p,k);
+p.player.play(id3,{dir:p.dir,cycles:0,...o,brings:!0}),await p.each(()=>!this.going)}async fold(p){if(this.going)return;for(let q of[...this.sat.keys()])q!==p&&(this.seat(q).beside?
+this.leaves(q):q.go(()=>this.out(q),"act"));let to=this.beside(p);if(await this.out(p),to===void 0)return this.fade();p.key!==this.key&&await p.jump(this.surface,to),await p.walk(to);
+for(let n=0;this.on&&(this.sat.size||this.hops.length)&&n<30;n++)await p.wait(100);!this.on||this.held||this.falls||(p.dir=this.x>p.x?1:-1,this.goes("out",p),await this.watches(p,"\
+out"))}async packUp(p){let{build}=this.def;if(!build)return this.fold(p);p.loop(build,{at:p.pack.intro(build),laid:!0}),await p.wait(500),await p.each(()=>(this.clear(),p.player.opts=
+{...p.player.opts,laid:!1},p.player.finish(1),p.player.step(now()),!0)),p.player.done&&await p._(new Promise(ok=>p.player.done=ok))}async takeApart(p){if(!this.on)return!1;if(this.
+sitter===p||!this.def.build)return await this.packUp(p),!0;let d=this.def,far2=d.gap*this.u,s=this.surface;p.key!==this.key&&await p.jump(s,this.x+far2*2);let[a2,b]=p.range(),side2=[
+p.x<this.x?-1:1,p.x<this.x?1:-1].find(k=>this.x+k*far2>=a2&&this.x+k*far2<=b);if(!side2)return this.fade();let{x}=this;if(await p.walk(x+side2*far2),!this.on||this.held||this.falls||
+this.key!==p.key||this.x!==x)return!1;p.x=this.x+side2*far2,p.dir=-side2,p.seen(d.apart);let done2=p.player.play(d.apart,{dir:p.dir,laid:!0});return await p.each(()=>{let f=Math.max(
+0,p.player.f);return!this.on||p.player.id!==d.apart?!0:f<d.flat?(this.high=Math.max(3,Math.round(d.torn(f))),this.sitter&&(this.sitter.perch=this.lift(this.sitter)),this.show(),!1):
+(this.clear(),this.swap(p,!1),!0)}),await p._(done2),!0}dropped(p,hard){let d=p.pack.spot,q=p.player;if(!d?.build||this.on||!this.world.spots.room(this)||q.opts.laid||this.world.still||
+p.roof||p.air||(q.id===d.build?!hard:q.id!==d.apart))return;let f=q.opts.undo?q.length-1-q.f:q.f,loop2=p.pack.total(q.id,2)-p.pack.total(q.id,1),into=p.pack.intro(q.id),at3=f<into||
+!(loop2>0)?f:f<q.length-p.pack.outro(q.id)?into:p.pack.total(q.id)-(q.length-f),left=d.left(q.id,at3);left&&this.lay(p,left.high,p.x+p.dir*left.ahead*p.cell)}thinks(p,t){if(!this.on||
+this.held||this.falls||this.going)return!1;let w=this.world,{odds}=w,mine=p===this.owner,idle2=!p.busy&&p.status==="idle";if(mine&&this.wish){let{fn:fn2,soon,till}=this.wish;if(w.last>
+till)this.wish=null;else if(w.free(p,soon)&&!this.busy)return this.call(fn2,soon),!0}if(this.sat.has(p)){if(idle2)return this.sit(p),!0;if(!["nest","sleep"].includes(p.busy)||w.still)
+return!1;if(t-(this.checked||0)>1500&&(this.checked=t,this.hides=!this.placed&&mine&&w.covers(p,this.x,p.ground)?(this.hides||0)+1:0,this.hides>1))return this.hides=0,p.go(()=>mine?
+this.packUp(p):this.out(p),"nest"),!0;if(p.busy==="sleep")return!0;let{sleep}=w.settings;if(sleep&&t-w.touched>sleep*6e4)return mine&&this.def.flicks&&!w.calm()?p.go(async()=>{await this.
+flicks(p),p.sleep()},"nest"):p.sleep(),!0;if(w.calm())return!0;let big=p===w.pets[0]&&(odds.due("egg")||odds.due("fresh")||w.pets.length>1&&odds.due("scene"));return(odds.t>this.sat.
+get(p).till||big)&&p.go(()=>mine&&(odds.t>this.old||Math.random()<NEST.packs)?this.packUp(p):this.out(p),"nest"),!0}if(!idle2||p.roof||w.calm()||w.still||this.hops.length||w.together.
+hush?.open||w.together.show(p))return!1;if(mine){if(!this.reached(p))return!1;if(this.sitter&&this.def.tools)return odds.t<this.notice?!1:(this.notice=odds.t+15,w.together.prank("s\
+quatter",p),!!p.busy);let hides=!this.placed&&t-(this.checked||0)>3e3&&(this.checked=t,!!w.control(this.x,this.y-6*this.u));return odds.t<this.back&&!hides?!1:(p.go(async()=>{hides||
+odds.t>this.old||Math.random()<NEST.undoes?await this.takeApart(p):await this.enter(p)},"nest"),!0)}let{tease}=this.def;return tease?.by===p.id&&p.key===this.key&&!this.busy&&!this.
+sat.has(p)&&odds.t>(this.teased??0)&&tease.when({mood:this.mood,dark:!!this.owner.asleep&&this.sat.has(this.owner)&&this.mood!=="lit"})&&(this.teased=odds.t+some3(NEST.teases)*60,this.
+teases(p))?!0:p.key!==this.key||odds.t<this.guest||this.free(p)<0||this.def.build&&this.high<this.def.rim||(this.guest=odds.t+some3(NEST.empty)*60,w.settings.wander==="none"||w.covers(
+p,this.x,p.ground))?!1:(p.go(()=>this.enter(p),"nest"),!0)}under(p){return this.on&&!this.held&&!this.falls&&!this.going&&!this.sitter&&this.free(p)>=0&&!this.def.seats[this.free(p)].
+beside&&!this.world.still&&p.on===this.key&&!p.roof&&Math.abs(p.x-this.x)<this.end(p.x-this.x)*1.2}async caught(p){this.hops.push({p,into:!0,inside:!1,t0:now()}),await p.jump(this.
+surface,this.x,{high:(this.def.hop-2)*this.u,seat:this.lift(p)})}},defs=new WeakMap;function defOf(p){let{spot:spot4}=p.pack;if(!spot4)return null;let d=defs.get(spot4);return d||defs.
+set(spot4,d={...PLAIN,...KINDS2[spot4.kind],...spot4}),d}var Spots=class{constructor(world){this.world=world,this.list=new Map}get all(){return[...this.list.values()].filter(n=>n.on)}room(n){
+return this.all.filter(q=>q!==n).length<MOST2}of(p){let n=this.list.get(p.id);return n||this.list.set(p.id,n=new Spot(this.world)),n}under(p){return this.all.find(n=>n.has(p))}get fought(){
+return this.all.find(n=>n.def.tools)}sits(p){let l=this.all.filter(n=>n.key===p.on);(l.find(n=>n.hops.some(h=>h.p===p))||l.sort((a2,b)=>Math.abs(a2.x-p.x)-Math.abs(b.x-p.x))[0])?.sits(
+p)}async parts(p,busy){let n=this.under(p);n?.parts(p,busy)&&await n.out(p)}async out(p,side2){await this.under(p)?.out(p,side2)}dropped(p,hard){p.pack.spot?.build&&this.of(p).dropped(
+p,hard)}rests(p){return!!this.under(p)?.rests(p)}catches(p){return this.all.find(n=>n.under(p))}thinks(p,t){let l=this.all,rank=n=>n.has(p)?0:n.owner===p?1:2;return l.sort((a2,b)=>rank(
+a2)-rank(b)).some(n=>n.thinks(p,t))}crowds(p,x,s){return this.all.some(n=>n.crowds(p,x,s))}taken(key){return this.all.filter(n=>n.key===key&&!n.sitter).reduce((sum2,n)=>sum2+(n.wide()-
+10*n.u)*.85,0)}slide(key,to){for(let n of this.all)n.slide(key,to)}yield(at3,x,y){for(let n of this.all)n.yield(at3,x,y)}ride(){for(let n of this.all)n.ride()}step(dt){for(let n of this.
+all)n.step(dt)}get moving(){return this.all.some(n=>n.hops.length||n.alt>0||n.held||n.falls||n.going)}};var WAIT=550,NEXT=90,WARM=500,Tag=class{constructor(world){this.world=world,this.on=this.done=this.el=null,this.warm=-1e9}all(){let{things:things2,toy,spots:spots3,wishes}=this.world;
 return[...things2.set,...things2.coins,...things2.kept,...things2.mail?[things2.mail]:[],...toy?[toy]:[],...spots3?.all||[],...wishes?.on?.el?.cloud?[wishes.on]:[]]}word(key,v){let s=this.
 world.t(key,v);return s&&s!==key?s:""}text(t){let w=this.world;if(t instanceof Spot)return[w.line(t.def.name),...t.tips((k,v)=>this.word(k,v))].filter(Boolean).join(`
 `);let[name,more]=t===w.wishes?.on?[t.words,this.word("wishTip")]:t===w.toy?[this.word("ball"),this.word("ballTip")]:w.things.coins.has(t)?[this.word("coin"),this.word("coinTip")]:
@@ -19915,30 +19915,34 @@ Riegel","Little fan":"Kleiner Ventilator","Use every kind of thing you are given
 Unterbrich 10 Nickerchen","Team work":"Teamarbeit","Hat trick":"Hattrick","Photo finish":"Fotofinish","Win a race":"Gewinne ein Rennen","Safe hands":"Sichere Hände","Save a shot a\
 t the goal":"Halte einen Schuss aufs Tor",Encore:"Zugabe","Play in the band":"Spiele in der Band mit","Top heavy":"Kopflastig","Be part of a tower":"Sei Teil eines Turms","To the r\
 escue":"Zur Rettung","Be heroes together":"Seid zusammen Helden","One more page":"Noch eine Seite","Listen to a story together":"Hört zusammen eine Geschichte","Round the fire":"R\
-und ums Feuer","Sit at the campfire with the others":"Sitze mit den anderen am Lagerfeuer","A campfire":"Ein Lagerfeuer","A tub":"Ein Badezuber","Careful. It is lit.":"Vorsicht. Es\
- brennt.","Hey! My tea!":"He! Mein Tee!","Not near the paper.":"Nicht so nah ans Papier.","It is still warm.":"Es ist noch warm.","Mind the water.":"Pass auf das Wasser auf.","A ne\
-st":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort.","I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excuse me?":"Wie bitte?","Mine.":"Me\
-ins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, m\
-eine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","Careful. I live there.":"Vorsicht. Ich wohne da.","Put it down gentl\
-y.":"Schön sanft absetzen.","Moving day. Fine.":"Umzug. Na gut.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","Mm.":"Mm.","Mm-hm.":"Mhm.","Same\
- time tomorrow?":"Morgen, selbe Zeit?","Psst. Now.":"Psst. Jetzt.","I saw nothing.":"Ich hab nichts gesehen.","What goose?":"Welche Gans?","La la la.":"La la la.","What present?":"\
-Welches Geschenk?","Solid.":"Stabil.","Sorry.":"Tut mir leid.","Evening.":"’n Abend.","Psst. Your light.":"Psst. Dein Licht.","It was a small house.":"Es war ein kleines Haus.","\
-I met a dragon once. THIS big.":"Ich hab mal einen Drachen getroffen. SO groß.","Mine was as big as a house.":"Meiner war so groß wie ein Haus.","Mine ate the house.":"Meiner hat\
- das Haus gefressen.","Mine ate yours.":"Meiner hat deinen gefressen.","Rock, paper or scissors?":"Schere, Stein oder Papier?","Rock, paper, scissors?":"Schere, Stein, Papier?","It\
- was that all along.":"Das war es die ganze Zeit.","You point, I run!":"Du zeigst, ich renne!","Look what I have!":"Schau, was ich habe!","Saw you!":"Gesehen!","Another time, then.":"\
-Dann ein andermal.","That was tasty!":"Das war lecker!","A few got away.":"Ein paar sind entwischt.","Fine. Have it back.":"Na gut. Nimm ihn wieder.","Mine now!":"Jetzt meiner!","Y\
-ou win!":"Du gewinnst!","I win!":"Ich gewinne!","I could eat. Help me catch something?":"Ich könnte was essen. Hilfst du mir fangen?","I have your key. Come and get it!":"Ich habe\
- deinen Schlüssel. Hol ihn dir!","Selfie!":"Selfie!","The party":"Die Party",Heroes:"Helden","The race":"Das Rennen","Snowball fight":"Schneeballschlacht","After you!":"Hinterher!",
-"Good morning!":"Guten Morgen!","My fish!":"Mein Fisch!","On the ice":"Auf dem Eis","The lullaby":"Das Schlaflied","The tower":"Der Turm","Around the fire":"Am Feuer","The fountain":"\
-Der Springbrunnen","The hot bath":"Das heiße Bad","Hold on tight":"Gut festhalten","Nice hat!":"Schöner Hut!","Snack attack":"Snackattacke","Getting even":"Die Rache","Bird attac\
-k":"Vogelangriff","The new nest":"Das neue Nest","A bit of magic":"Ein bisschen Magie","Swim away!":"Schwimm davon!","Up it goes":"Hoch damit","Hide and seek":"Verstecken","Goal!":"\
-Tor!",Copycat:"Nachmacher","The band":"Die Band","The carol":"Das Weihnachtslied","A scary story":"Eine Gruselgeschichte","Say cheese!":"Bitte lächeln!","So sleepy":"So müde","Fo\
-r you":"Für dich","Side by side":"Seite an Seite","Not talking":"Funkstille","No way past":"Kein Durchkommen","A bit of rain":"Ein bisschen Regen","Bzzt!":"Bzzt!","It wasn’t me":"\
-Ich war’s nicht","Move along":"Mach mal Platz","Mine now":"Jetzt meins","All together":"Alle zusammen","Honk!":"Honk!","A good stretch":"Mal strecken","Fast asleep":"Tief im Schl\
-af","Snack time":"Snackzeit","In a hurry":"In Eile","Out for a walk":"Beim Spaziergang","Up in the air":"In der Luft",Dancing:"Beim Tanzen","Music!":"Musik!","Hello there":"Hallo d\
-u",Friends:"Freunde","That tickles!":"Das kitzelt!","Achoo!":"Hatschi!","A coin!":"Eine Münze!","With the ball":"Mit dem Ball","In a mood":"Schlechte Laune","Hop!":"Hopp!","Just h\
-anging":"Nur mal abhängen","Gone fishing":"Beim Angeln","A good book":"Ein gutes Buch","Brrr!":"Brrr!","By the fire":"Beim Feuer","Good music":"Gute Musik","Come on in":"Komm rein",
-"That is my nest!":"Das ist mein Nest!","At court":"Am Hof","The knight and the dragon":"Der Ritter und der Drache"}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+und ums Feuer","Sit at the campfire with the others":"Sitze mit den anderen am Lagerfeuer","A campfire":"Ein Lagerfeuer","A tub":"Ein Badezuber","A warm stone":"Ein warmer Stein","\
+Careful with the bulb.":"Vorsicht mit der Birne.","It was so warm.":"Es war so schön warm.","Not into the shade.":"Nicht in den Schatten.","A paddling pool":"Ein Planschbecken","I\
+t spills!":"Es schwappt!","Hold it level.":"Gerade halten.","Off to the sea?":"Geht es ans Meer?","A wall":"Eine Mauer","Walls do not move.":"Mauern bewegen sich nicht.","I am not \
+here.":"Ich bin nicht da.","Mind the mortar.":"Vorsicht, frischer Mörtel.","A small cloud":"Eine kleine Wolke","Migrating the cloud.":"Die Cloud zieht um.","Light rain ahead.":"Le\
+ichter Regen voraus.","Please hold.":"Bitte festhalten.","A front garden":"Ein Vorgarten","My lawn!":"Mein Rasen!","We are moving.":"Wir ziehen um.","Mind the flowers.":"Vorsicht, \
+die Blumen.","Careful. It is lit.":"Vorsicht. Es brennt.","Hey! My tea!":"He! Mein Tee!","Not near the paper.":"Nicht so nah ans Papier.","It is still warm.":"Es ist noch warm.","M\
+ind the water.":"Pass auf das Wasser auf.","A nest":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort.","I built that. Myself.":"Das habe ich gebaut. Gan\
+z allein.","Excuse me?":"Wie bitte?","Mine.":"Meins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann krieg\
+t es keiner.","My nest, my rules.":"Mein Nest, meine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","Careful. I live ther\
+e.":"Vorsicht. Ich wohne da.","Put it down gently.":"Schön sanft absetzen.","Moving day. Fine.":"Umzug. Na gut.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm\
+. Niemand da.","Mm.":"Mm.","Mm-hm.":"Mhm.","Same time tomorrow?":"Morgen, selbe Zeit?","Psst. Now.":"Psst. Jetzt.","I saw nothing.":"Ich hab nichts gesehen.","What goose?":"Welche \
+Gans?","La la la.":"La la la.","What present?":"Welches Geschenk?","Solid.":"Stabil.","Sorry.":"Tut mir leid.","Evening.":"’n Abend.","Psst. Your light.":"Psst. Dein Licht.","It \
+was a small house.":"Es war ein kleines Haus.","I met a dragon once. THIS big.":"Ich hab mal einen Drachen getroffen. SO groß.","Mine was as big as a house.":"Meiner war so groß w\
+ie ein Haus.","Mine ate the house.":"Meiner hat das Haus gefressen.","Mine ate yours.":"Meiner hat deinen gefressen.","Rock, paper or scissors?":"Schere, Stein oder Papier?","Rock,\
+ paper, scissors?":"Schere, Stein, Papier?","It was that all along.":"Das war es die ganze Zeit.","You point, I run!":"Du zeigst, ich renne!","Look what I have!":"Schau, was ich ha\
+be!","Saw you!":"Gesehen!","Another time, then.":"Dann ein andermal.","That was tasty!":"Das war lecker!","A few got away.":"Ein paar sind entwischt.","Fine. Have it back.":"Na gut\
+. Nimm ihn wieder.","Mine now!":"Jetzt meiner!","You win!":"Du gewinnst!","I win!":"Ich gewinne!","I could eat. Help me catch something?":"Ich könnte was essen. Hilfst du mir fange\
+n?","I have your key. Come and get it!":"Ich habe deinen Schlüssel. Hol ihn dir!","Selfie!":"Selfie!","The party":"Die Party",Heroes:"Helden","The race":"Das Rennen","Snowball fig\
+ht":"Schneeballschlacht","After you!":"Hinterher!","Good morning!":"Guten Morgen!","My fish!":"Mein Fisch!","On the ice":"Auf dem Eis","The lullaby":"Das Schlaflied","The tower":"D\
+er Turm","Around the fire":"Am Feuer","The fountain":"Der Springbrunnen","The hot bath":"Das heiße Bad","Hold on tight":"Gut festhalten","Nice hat!":"Schöner Hut!","Snack attack":"\
+Snackattacke","Getting even":"Die Rache","Bird attack":"Vogelangriff","The new nest":"Das neue Nest","A bit of magic":"Ein bisschen Magie","Swim away!":"Schwimm davon!","Up it goes":"\
+Hoch damit","Hide and seek":"Verstecken","Goal!":"Tor!",Copycat:"Nachmacher","The band":"Die Band","The carol":"Das Weihnachtslied","A scary story":"Eine Gruselgeschichte","Say che\
+ese!":"Bitte lächeln!","So sleepy":"So müde","For you":"Für dich","Side by side":"Seite an Seite","Not talking":"Funkstille","No way past":"Kein Durchkommen","A bit of rain":"Ei\
+n bisschen Regen","Bzzt!":"Bzzt!","It wasn’t me":"Ich war’s nicht","Move along":"Mach mal Platz","Mine now":"Jetzt meins","All together":"Alle zusammen","Honk!":"Honk!","A good\
+ stretch":"Mal strecken","Fast asleep":"Tief im Schlaf","Snack time":"Snackzeit","In a hurry":"In Eile","Out for a walk":"Beim Spaziergang","Up in the air":"In der Luft",Dancing:"B\
+eim Tanzen","Music!":"Musik!","Hello there":"Hallo du",Friends:"Freunde","That tickles!":"Das kitzelt!","Achoo!":"Hatschi!","A coin!":"Eine Münze!","With the ball":"Mit dem Ball",
+"In a mood":"Schlechte Laune","Hop!":"Hopp!","Just hanging":"Nur mal abhängen","Gone fishing":"Beim Angeln","A good book":"Ein gutes Buch","Brrr!":"Brrr!","By the fire":"Beim Feue\
+r","Good music":"Gute Musik","Come on in":"Komm rein","That is my nest!":"Das ist mein Nest!","At court":"Am Hof","The knight and the dragon":"Der Ritter und der Drache"}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",wishThanks:"¡Gracias! Esto es para ti.",wishTip:"\
 Haz clic y se cumple. A cambio hay una moneda para ti.",wishPhoto:"Una foto con {name}",wishPhotoAll:"Una foto de todos",wishDance:"Que bailen todos",wishBand:"Hacer música juntos",
 wishHide:"Jugar al escondite",wishGoal:"Jugar al fútbol",wishSit:"Sentarse al lado de {name}",wishRace:"Echar una carrera",wishStory:"Escuchar un cuento de {name}",wishSnack:"Algo\
@@ -20383,29 +20387,33 @@ Haz clic 100 veces","Break off 10 naps":"Interrumpe 10 siestas","Team work":"Tra
  una carrera","Safe hands":"Manos seguras","Save a shot at the goal":"Para un tiro a puerta",Encore:"Otra, otra","Play in the band":"Toca en la banda","Top heavy":"Mucho peso arrib\
 a","Be part of a tower":"Forma parte de una torre","To the rescue":"Al rescate","Be heroes together":"Sed héroes juntos","One more page":"Una página más","Listen to a story toge\
 ther":"Escuchad un cuento juntos","Round the fire":"Alrededor del fuego","Sit at the campfire with the others":"Siéntate junto a la hoguera con los demás","A campfire":"Una hogue\
-ra","A tub":"Una tina","Careful. It is lit.":"Cuidado. Está encendida.","Hey! My tea!":"¡Eh! ¡Mi té!","Not near the paper.":"Cerca del papel no.","It is still warm.":"Aún está \
-caliente.","Mind the water.":"Cuidado con el agua.","A nest":"Un nido","That is MY nest.":"Ese nido es MÍO.","Out. Now.":"Fuera. Ya.","I built that. Myself.":"Lo hice yo. Yo solo.",
-"Excuse me?":"¿Perdona?","Mine.":"Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"Como debe ser.","Then nobody gets it.":"Entonces no es\
- para nadie.","My nest, my rules.":"Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","Careful. I live there.":"Cuidado. Vivo \
-ahí.","Put it down gently.":"Déjalo con suavidad.","Moving day. Fine.":"Mudanza. Vale.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","Mm.":"Mm.","Mm-hm.":"Ajá.",
-"Same time tomorrow?":"¿Mañana a la misma hora?","Psst. Now.":"Psst. Ahora.","I saw nothing.":"Yo no he visto nada.","What goose?":"¿Qué ganso?","La la la.":"La la la.","What p\
-resent?":"¿Qué regalo?","Solid.":"Sólido.","Sorry.":"Perdón.","Evening.":"Buenas noches.","Psst. Your light.":"Psst. Tu luz.","It was a small house.":"Era una casa pequeña.","\
-I met a dragon once. THIS big.":"Una vez vi un dragón. ASÍ de grande.","Mine was as big as a house.":"El mío era como una casa.","Mine ate the house.":"El mío se comió la casa.",
-"Mine ate yours.":"El mío se comió al tuyo.","Rock, paper or scissors?":"¿Piedra, papel o tijera?","Rock, paper, scissors?":"¿Jugamos a piedra, papel o tijera?","It was that al\
-l along.":"Siempre fue eso.","You point, I run!":"¡Tú señalas, yo corro!","Look what I have!":"¡Mira lo que tengo!","Saw you!":"¡Te vi!","Another time, then.":"Otra vez será.",
-"That was tasty!":"¡Qué rico!","A few got away.":"Se escaparon unos cuantos.","Fine. Have it back.":"Está bien. Quédatela.","Mine now!":"¡Ahora es mía!","You win!":"¡Ganas tú\
-!","I win!":"¡Gano yo!","I could eat. Help me catch something?":"Tengo hambre. ¿Me ayudas a atrapar algo?","I have your key. Come and get it!":"Tengo tu llave. ¡Ven por ella!","\
-Selfie!":"¡Selfi!","The party":"La fiesta",Heroes:"Héroes","The race":"La carrera","Snowball fight":"Guerra de nieve","After you!":"¡A por ti!","Good morning!":"¡Buenos días!",
-"My fish!":"¡Mi pez!","On the ice":"Sobre el hielo","The lullaby":"La nana","The tower":"La torre","Around the fire":"Junto al fuego","The fountain":"La fuente","The hot bath":"El\
- baño caliente","Hold on tight":"Agárrate bien","Nice hat!":"¡Bonito sombrero!","Snack attack":"Ataque al bocado","Getting even":"La revancha","Bird attack":"Ataque del pájaro",
-"The new nest":"El nido nuevo","A bit of magic":"Un poco de magia","Swim away!":"¡Nada libre!","Up it goes":"Allá va","Hide and seek":"El escondite","Goal!":"¡Gol!",Copycat:"Cop\
-ión","The band":"La banda","The carol":"El villancico","A scary story":"Un cuento de miedo","Say cheese!":"¡Patata!","So sleepy":"Qué sueño","For you":"Para ti","Side by side":"\
-Codo con codo","Not talking":"Sin hablarse","No way past":"No se pasa","A bit of rain":"Un poco de lluvia","Bzzt!":"¡Bzzt!","It wasn’t me":"No fui yo","Move along":"Hazte a un l\
-ado","Mine now":"Ahora es mío","All together":"Todos juntos","Honk!":"¡Honk!","A good stretch":"Un buen estirón","Fast asleep":"Durmiendo a pierna suelta","Snack time":"Hora de \
-picar","In a hurry":"Con prisa","Out for a walk":"De paseo","Up in the air":"Por los aires",Dancing:"Bailando","Music!":"¡Música!","Hello there":"Hola, hola",Friends:"Amigos","Th\
-at tickles!":"¡Qué cosquillas!","Achoo!":"¡Achís!","A coin!":"¡Una moneda!","With the ball":"Con la pelota","In a mood":"De mal humor","Hop!":"¡Hop!","Just hanging":"Aquí col\
-gado","Gone fishing":"De pesca","A good book":"Un buen libro","Brrr!":"¡Brrr!","By the fire":"Junto a la hoguera","Good music":"Buena música","Come on in":"Pasa, pasa","That is m\
-y nest!":"¡Ese nido es mío!","At court":"En la corte","The knight and the dragon":"El caballero y el dragón"}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
+ra","A tub":"Una tina","A warm stone":"Una piedra caliente","Careful with the bulb.":"Cuidado con la bombilla.","It was so warm.":"Se estaba tan calentito.","Not into the shade.":"\
+A la sombra no.","A paddling pool":"Una piscina hinchable","It spills!":"¡Que se derrama!","Hold it level.":"Sujétala recta.","Off to the sea?":"¿Vamos al mar?","A wall":"Un mur\
+o","Walls do not move.":"Los muros no se mueven.","I am not here.":"No estoy aquí.","Mind the mortar.":"Cuidado con el cemento.","A small cloud":"Una nubecita","Migrating the clou\
+d.":"Migrando la nube.","Light rain ahead.":"Se espera lluvia débil.","Please hold.":"Agárrese, por favor.","A front garden":"Un jardín delantero","My lawn!":"¡Mi césped!","We\
+ are moving.":"Nos mudamos.","Mind the flowers.":"Cuidado con las flores.","Careful. It is lit.":"Cuidado. Está encendida.","Hey! My tea!":"¡Eh! ¡Mi té!","Not near the paper.":"\
+Cerca del papel no.","It is still warm.":"Aún está caliente.","Mind the water.":"Cuidado con el agua.","A nest":"Un nido","That is MY nest.":"Ese nido es MÍO.","Out. Now.":"Fuer\
+a. Ya.","I built that. Myself.":"Lo hice yo. Yo solo.","Excuse me?":"¿Perdona?","Mine.":"Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"\
+Como debe ser.","Then nobody gets it.":"Entonces no es para nadie.","My nest, my rules.":"Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Pu\
+edo esperar.","Careful. I live there.":"Cuidado. Vivo ahí.","Put it down gently.":"Déjalo con suavidad.","Moving day. Fine.":"Mudanza. Vale.","I was just leaving.":"Ya me iba.","\
+Hm. Nobody.":"Mmm. Nadie.","Mm.":"Mm.","Mm-hm.":"Ajá.","Same time tomorrow?":"¿Mañana a la misma hora?","Psst. Now.":"Psst. Ahora.","I saw nothing.":"Yo no he visto nada.","What\
+ goose?":"¿Qué ganso?","La la la.":"La la la.","What present?":"¿Qué regalo?","Solid.":"Sólido.","Sorry.":"Perdón.","Evening.":"Buenas noches.","Psst. Your light.":"Psst. Tu \
+luz.","It was a small house.":"Era una casa pequeña.","I met a dragon once. THIS big.":"Una vez vi un dragón. ASÍ de grande.","Mine was as big as a house.":"El mío era como una \
+casa.","Mine ate the house.":"El mío se comió la casa.","Mine ate yours.":"El mío se comió al tuyo.","Rock, paper or scissors?":"¿Piedra, papel o tijera?","Rock, paper, scisso\
+rs?":"¿Jugamos a piedra, papel o tijera?","It was that all along.":"Siempre fue eso.","You point, I run!":"¡Tú señalas, yo corro!","Look what I have!":"¡Mira lo que tengo!","S\
+aw you!":"¡Te vi!","Another time, then.":"Otra vez será.","That was tasty!":"¡Qué rico!","A few got away.":"Se escaparon unos cuantos.","Fine. Have it back.":"Está bien. Quédat\
+ela.","Mine now!":"¡Ahora es mía!","You win!":"¡Ganas tú!","I win!":"¡Gano yo!","I could eat. Help me catch something?":"Tengo hambre. ¿Me ayudas a atrapar algo?","I have you\
+r key. Come and get it!":"Tengo tu llave. ¡Ven por ella!","Selfie!":"¡Selfi!","The party":"La fiesta",Heroes:"Héroes","The race":"La carrera","Snowball fight":"Guerra de nieve",
+"After you!":"¡A por ti!","Good morning!":"¡Buenos días!","My fish!":"¡Mi pez!","On the ice":"Sobre el hielo","The lullaby":"La nana","The tower":"La torre","Around the fire":"\
+Junto al fuego","The fountain":"La fuente","The hot bath":"El baño caliente","Hold on tight":"Agárrate bien","Nice hat!":"¡Bonito sombrero!","Snack attack":"Ataque al bocado","G\
+etting even":"La revancha","Bird attack":"Ataque del pájaro","The new nest":"El nido nuevo","A bit of magic":"Un poco de magia","Swim away!":"¡Nada libre!","Up it goes":"Allá va",
+"Hide and seek":"El escondite","Goal!":"¡Gol!",Copycat:"Copión","The band":"La banda","The carol":"El villancico","A scary story":"Un cuento de miedo","Say cheese!":"¡Patata!","\
+So sleepy":"Qué sueño","For you":"Para ti","Side by side":"Codo con codo","Not talking":"Sin hablarse","No way past":"No se pasa","A bit of rain":"Un poco de lluvia","Bzzt!":"¡Bz\
+zt!","It wasn’t me":"No fui yo","Move along":"Hazte a un lado","Mine now":"Ahora es mío","All together":"Todos juntos","Honk!":"¡Honk!","A good stretch":"Un buen estirón","Fas\
+t asleep":"Durmiendo a pierna suelta","Snack time":"Hora de picar","In a hurry":"Con prisa","Out for a walk":"De paseo","Up in the air":"Por los aires",Dancing:"Bailando","Music!":"\
+¡Música!","Hello there":"Hola, hola",Friends:"Amigos","That tickles!":"¡Qué cosquillas!","Achoo!":"¡Achís!","A coin!":"¡Una moneda!","With the ball":"Con la pelota","In a mo\
+od":"De mal humor","Hop!":"¡Hop!","Just hanging":"Aquí colgado","Gone fishing":"De pesca","A good book":"Un buen libro","Brrr!":"¡Brrr!","By the fire":"Junto a la hoguera","Good\
+ music":"Buena música","Come on in":"Pasa, pasa","That is my nest!":"¡Ese nido es mío!","At court":"En la corte","The knight and the dragon":"El caballero y el dragón"}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
 ces pour toi : {coins}",coin:"Une pièce",coinTip:"Clique pour la ramasser",coinToday:"Ta pièce du jour",coinFound:"Regarde ce que j’ai trouvé !",wishThanks:"Merci ! C’est pour\
  toi.",wishTip:"Un clic et c’est fait. Il y a une pièce pour toi.",wishPhoto:"Une photo avec {name}",wishPhotoAll:"Une photo de nous tous",wishDance:"Que tout le monde danse",wishBand:"\
 Faire de la musique ensemble",wishHide:"Jouer à cache-cache",wishGoal:"Jouer au foot",wishSit:"S’asseoir à côté de {name}",wishRace:"Faire la course",wishStory:"Écouter une h\
@@ -20869,30 +20877,34 @@ mory stick":"Barrette de RAM","Little fan":"Petit ventilateur","Use every kind o
 Safe hands":"Mains sûres","Save a shot at the goal":"Arrête un tir au but",Encore:"Une autre !","Play in the band":"Joue dans le groupe","Top heavy":"Lourd du haut","Be part of a\
  tower":"Fais partie d’une tour","To the rescue":"À la rescousse","Be heroes together":"Soyez des héros ensemble","One more page":"Encore une page","Listen to a story together":"\
 Écoutez une histoire ensemble","Round the fire":"Autour du feu","Sit at the campfire with the others":"Assieds-toi au feu de camp avec les autres","A campfire":"Un feu de camp","A\
- tub":"Un baquet","Careful. It is lit.":"Doucement. Il est allumé.","Hey! My tea!":"Hé ! Mon thé !","Not near the paper.":"Pas près du papier.","It is still warm.":"C’est encor\
-e chaud.","Mind the water.":"Attention à l’eau.","A nest":"Un nid","That is MY nest.":"C'est MON nid.","Out. Now.":"Dehors. Tout de suite.","I built that. Myself.":"Je l'ai cons\
-truit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting.":"Encore chaud. Dégoûtant.","As it should be.":"Comme il se doit.","Then nobody gets it.":"A\
-lors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have a cushion.":"Très bien. J'ai un coussin.","I can wait.":"Je peux attendre.","Careful. I live t\
-here.":"Doucement. J’habite là.","Put it down gently.":"Pose ça délicatement.","Moving day. Fine.":"Un déménagement. Soit.","I was just leaving.":"J'allais justement partir.",
-"Hm. Nobody.":"Hum. Personne.","Mm.":"Mm.","Mm-hm.":"Mm-hm.","Same time tomorrow?":"Demain, même heure ?","Psst. Now.":"Psst. Maintenant.","I saw nothing.":"Je n’ai rien vu.","W\
-hat goose?":"Quelle oie ?","La la la.":"La la la.","What present?":"Quel cadeau ?","Solid.":"Du solide.","Sorry.":"Pardon.","Evening.":"Bonsoir.","Psst. Your light.":"Psst. Ta lumi\
-ère.","It was a small house.":"C’était une petite maison.","I met a dragon once. THIS big.":"J’ai croisé un dragon, un jour. GRAND comme ça.","Mine was as big as a house.":"\
-Le mien était gros comme une maison.","Mine ate the house.":"Le mien a mangé la maison.","Mine ate yours.":"Le mien a mangé le tien.","Rock, paper or scissors?":"Pierre, feuille\
- ou ciseaux ?","Rock, paper, scissors?":"Un pierre-feuille-ciseaux ?","It was that all along.":"C’était ça depuis le début.","You point, I run!":"Tu montres, je cours !","Look\
- what I have!":"Regarde ce que j’ai !","Saw you!":"Vu !","Another time, then.":"Une autre fois, alors.","That was tasty!":"C’était bon !","A few got away.":"Quelques-uns ont f\
-ilé.","Fine. Have it back.":"Bon, reprends-la.","Mine now!":"À moi maintenant !","You win!":"Tu gagnes !","I win!":"Je gagne !","I could eat. Help me catch something?":"J’ai un p\
-etit creux. Tu m’aides à attraper quelque chose ?","I have your key. Come and get it!":"J’ai ta clé. Viens la chercher !","Selfie!":"Selfie !","The party":"La fête",Heroes:"\
-Des héros","The race":"La course","Snowball fight":"Bataille de neige","After you!":"À tes trousses !","Good morning!":"Bonjour !","My fish!":"Mon poisson !","On the ice":"Sur la\
- glace","The lullaby":"La berceuse","The tower":"La tour","Around the fire":"Autour du feu","The fountain":"La fontaine","The hot bath":"Le bain chaud","Hold on tight":"Accroche-to\
-i","Nice hat!":"Joli chapeau !","Snack attack":"Attaque du goûter","Getting even":"La revanche","Bird attack":"Attaque d’oiseau","The new nest":"Le nouveau nid","A bit of magic":"\
-Un peu de magie","Swim away!":"Nage, tu es libre !","Up it goes":"Et hop, en l’air","Hide and seek":"Cache-cache","Goal!":"But !",Copycat:"Copieur","The band":"Le groupe","The ca\
-rol":"Le chant de Noël","A scary story":"Une histoire qui fait peur","Say cheese!":"Souriez !","So sleepy":"Trop sommeil","For you":"Pour toi","Side by side":"Côte à côte","Not\
- talking":"On ne se parle plus","No way past":"On ne passe pas","A bit of rain":"Un peu de pluie","Bzzt!":"Bzzt !","It wasn’t me":"Ce n’est pas moi","Move along":"Pousse-toi","\
-Mine now":"À moi maintenant","All together":"Tous ensemble","Honk!":"Honk !","A good stretch":"Un bon étirement","Fast asleep":"Profondément endormi","Snack time":"L’heure du go\
-ûter","In a hurry":"Pressé","Out for a walk":"En balade","Up in the air":"Dans les airs",Dancing:"En pleine danse","Music!":"Musique !","Hello there":"Salut, toi",Friends:"Amis",
-"That tickles!":"Ça chatouille !","Achoo!":"Atchoum !","A coin!":"Une pièce !","With the ball":"Avec le ballon","In a mood":"De mauvaise humeur","Hop!":"Hop !","Just hanging":"Su\
-spendu là","Gone fishing":"Parti pêcher","A good book":"Un bon livre","Brrr!":"Brrr !","By the fire":"Près du feu","Good music":"De la bonne musique","Come on in":"Entre donc","\
-That is my nest!":"C’est mon nid !","At court":"À la cour","The knight and the dragon":"Le chevalier et le dragon"}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+ tub":"Un baquet","A warm stone":"Une pierre chaude","Careful with the bulb.":"Attention à l'ampoule.","It was so warm.":"Il faisait si chaud.","Not into the shade.":"Pas à l'ombr\
+e.","A paddling pool":"Une pataugeoire","It spills!":"Ça déborde !","Hold it level.":"Tiens-la bien droite.","Off to the sea?":"On va à la mer ?","A wall":"Un mur","Walls do not\
+ move.":"Les murs ne bougent pas.","I am not here.":"Je ne suis pas là.","Mind the mortar.":"Attention au mortier.","A small cloud":"Un petit nuage","Migrating the cloud.":"Migrat\
+ion du nuage.","Light rain ahead.":"Pluie légère en vue.","Please hold.":"Tenez bon, merci.","A front garden":"Un petit jardin","My lawn!":"Ma pelouse !","We are moving.":"On dém\
+énage.","Mind the flowers.":"Attention aux fleurs.","Careful. It is lit.":"Doucement. Il est allumé.","Hey! My tea!":"Hé ! Mon thé !","Not near the paper.":"Pas près du papier.",
+"It is still warm.":"C’est encore chaud.","Mind the water.":"Attention à l’eau.","A nest":"Un nid","That is MY nest.":"C'est MON nid.","Out. Now.":"Dehors. Tout de suite.","I \
+built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting.":"Encore chaud. Dégoûtant.","As it should be.":"Comme il s\
+e doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have a cushion.":"Très bien. J'ai un coussin.","I can wait.":"Je \
+peux attendre.","Careful. I live there.":"Doucement. J’habite là.","Put it down gently.":"Pose ça délicatement.","Moving day. Fine.":"Un déménagement. Soit.","I was just lea\
+ving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","Mm.":"Mm.","Mm-hm.":"Mm-hm.","Same time tomorrow?":"Demain, même heure ?","Psst. Now.":"Psst. Maintenant.","I s\
+aw nothing.":"Je n’ai rien vu.","What goose?":"Quelle oie ?","La la la.":"La la la.","What present?":"Quel cadeau ?","Solid.":"Du solide.","Sorry.":"Pardon.","Evening.":"Bonsoir.",
+"Psst. Your light.":"Psst. Ta lumière.","It was a small house.":"C’était une petite maison.","I met a dragon once. THIS big.":"J’ai croisé un dragon, un jour. GRAND comme ça.",
+"Mine was as big as a house.":"Le mien était gros comme une maison.","Mine ate the house.":"Le mien a mangé la maison.","Mine ate yours.":"Le mien a mangé le tien.","Rock, paper\
+ or scissors?":"Pierre, feuille ou ciseaux ?","Rock, paper, scissors?":"Un pierre-feuille-ciseaux ?","It was that all along.":"C’était ça depuis le début.","You point, I run!":"\
+Tu montres, je cours !","Look what I have!":"Regarde ce que j’ai !","Saw you!":"Vu !","Another time, then.":"Une autre fois, alors.","That was tasty!":"C’était bon !","A few g\
+ot away.":"Quelques-uns ont filé.","Fine. Have it back.":"Bon, reprends-la.","Mine now!":"À moi maintenant !","You win!":"Tu gagnes !","I win!":"Je gagne !","I could eat. Help me\
+ catch something?":"J’ai un petit creux. Tu m’aides à attraper quelque chose ?","I have your key. Come and get it!":"J’ai ta clé. Viens la chercher !","Selfie!":"Selfie !",
+"The party":"La fête",Heroes:"Des héros","The race":"La course","Snowball fight":"Bataille de neige","After you!":"À tes trousses !","Good morning!":"Bonjour !","My fish!":"Mon \
+poisson !","On the ice":"Sur la glace","The lullaby":"La berceuse","The tower":"La tour","Around the fire":"Autour du feu","The fountain":"La fontaine","The hot bath":"Le bain chau\
+d","Hold on tight":"Accroche-toi","Nice hat!":"Joli chapeau !","Snack attack":"Attaque du goûter","Getting even":"La revanche","Bird attack":"Attaque d’oiseau","The new nest":"L\
+e nouveau nid","A bit of magic":"Un peu de magie","Swim away!":"Nage, tu es libre !","Up it goes":"Et hop, en l’air","Hide and seek":"Cache-cache","Goal!":"But !",Copycat:"Copieu\
+r","The band":"Le groupe","The carol":"Le chant de Noël","A scary story":"Une histoire qui fait peur","Say cheese!":"Souriez !","So sleepy":"Trop sommeil","For you":"Pour toi","Si\
+de by side":"Côte à côte","Not talking":"On ne se parle plus","No way past":"On ne passe pas","A bit of rain":"Un peu de pluie","Bzzt!":"Bzzt !","It wasn’t me":"Ce n’est pas m\
+oi","Move along":"Pousse-toi","Mine now":"À moi maintenant","All together":"Tous ensemble","Honk!":"Honk !","A good stretch":"Un bon étirement","Fast asleep":"Profondément endorm\
+i","Snack time":"L’heure du goûter","In a hurry":"Pressé","Out for a walk":"En balade","Up in the air":"Dans les airs",Dancing:"En pleine danse","Music!":"Musique !","Hello the\
+re":"Salut, toi",Friends:"Amis","That tickles!":"Ça chatouille !","Achoo!":"Atchoum !","A coin!":"Une pièce !","With the ball":"Avec le ballon","In a mood":"De mauvaise humeur","\
+Hop!":"Hop !","Just hanging":"Suspendu là","Gone fishing":"Parti pêcher","A good book":"Un bon livre","Brrr!":"Brrr !","By the fire":"Près du feu","Good music":"De la bonne musi\
+que","Come on in":"Entre donc","That is my nest!":"C’est mon nid !","At court":"À la cour","The knight and the dragon":"Le chevalier et le dragon"}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",wishThanks:"ありがとう！これ、どうぞ。",wishTip:"\
 クリックするとかないます。お礼にコインがもらえます。",wishPhoto:"{name}と写真を撮りたい",wishPhotoAll:"みんなで写真を撮りたい",wishDance:"\
 みんなで踊りたい",wishBand:"いっしょに演奏したい",wishHide:"かくれんぼがしたい",wishGoal:"サッカーがしたい",wishSit:"{name}のとなりに座りたい",
@@ -21354,33 +21366,38 @@ ry kind of thing you are given":"もらえるものを全種類使う","Click 10
 k":"チームワーク","Hat trick":"ハットトリック","Photo finish":"写真判定","Win a race":"レースで優勝する","Safe hands":"頼れる手","Save a shot at the go\
 al":"ゴールへのシュートを止める",Encore:"アンコール","Play in the band":"バンドで演奏する","Top heavy":"頭でっかち","Be part of a tower":"タワーの一員になる",
 "To the rescue":"助けに参上","Be heroes together":"みんなでヒーローになる","One more page":"もう 1 ページ","Listen to a story together":"みんなでお話を聞く",
-"Round the fire":"火を囲んで","Sit at the campfire with the others":"ほかのみんなと焚き火を囲む","A campfire":"焚き火","A tub":"湯桶","Careful. It is lit.":"\
-気をつけて。火がついてる。","Hey! My tea!":"おい！お茶が！","Not near the paper.":"紙のそばはだめ。","It is still warm.":"まだあったかい。","Min\
-d the water.":"お湯に気をつけて。","A nest":"巣","That is MY nest.":"それは、ぼくの巣だ。","Out. Now.":"出てって。今すぐ。","I built that. Myself.":"ぼく\
-が作ったんだ。ひとりで。","Excuse me?":"はあ？","Mine.":"ぼくの。","Still warm. Disgusting.":"まだあったかい。気持ち悪い。","As it should be.":"こうで\
-なくちゃ。","Then nobody gets it.":"じゃあ、だれにもやらない。","My nest, my rules.":"ぼくの巣、ぼくのルール。","Fine. I have a cushion.":"まあいい。クッションが\
-できた。","I can wait.":"待てるよ。","Careful. I live there.":"気をつけて。そこに住んでるんだ。","Put it down gently.":"そっと置いて。","Moving day.\
- Fine.":"引っ越しか。まあいい。","I was just leaving.":"ちょうど帰るところでした。","Hm. Nobody.":"ふむ。だれもいない。","Mm.":"んー。","Mm-hm.":"\
-んーん。","Same time tomorrow?":"明日も同じ時間に？","Psst. Now.":"しーっ。今だ。","I saw nothing.":"何も見てないよ。","What goose?":"ガチョウって？",
-"La la la.":"ラララ。","What present?":"プレゼントって？","Solid.":"びくともしない。","Sorry.":"ごめん。","Evening.":"こんばんは。","Psst. Your light.":"\
-ねえ。電気。","It was a small house.":"小さな家だったけどね。","I met a dragon once. THIS big.":"前に竜に会ったんだ。こーんなに大きいの。","Min\
-e was as big as a house.":"ぼくのは家くらい大きかった。","Mine ate the house.":"ぼくのはその家を食べた。","Mine ate yours.":"ぼくのはきみのを食べた。",
-"Rock, paper or scissors?":"グー、チョキ、パー、どれにする？","Rock, paper, scissors?":"じゃんけんしない？","It was that all along.":"最初からこれだったよ。",
-"You point, I run!":"指したところへ走るよ！","Look what I have!":"いいもの持ってるよ！","Saw you!":"見えたよ！","Another time, then.":"じゃあ、また今度。",
-"That was tasty!":"おいしかった！","A few got away.":"いくつか逃しちゃった。","Fine. Have it back.":"わかったよ、返す。","Mine now!":"もうこっちのもの！",
-"You win!":"あなたの勝ち！","I win!":"わたしの勝ち！","I could eat. Help me catch something?":"お腹すいたな。一緒におやつを捕まえない？","I have y\
-our key. Come and get it!":"鍵はもらったよ。取りにおいで！","Selfie!":"自撮り！","The party":"パーティー",Heroes:"ヒーローたち","The race":"かけっこ",
-"Snowball fight":"雪合戦","After you!":"待てー！","Good morning!":"おはよう！","My fish!":"ぼくの魚！","On the ice":"氷の上で","The lullaby":"子守唄","The t\
-ower":"タワー","Around the fire":"たき火を囲んで","The fountain":"噴水","The hot bath":"あったかいお風呂","Hold on tight":"しっかりつかまって","Nice ha\
-t!":"すてきな帽子！","Snack attack":"おやつ襲撃","Getting even":"おかえし","Bird attack":"鳥の襲撃","The new nest":"新しい巣","A bit of magic":"ちょっとした魔法",
-"Swim away!":"泳いでお行き！","Up it goes":"飛んでった","Hide and seek":"かくれんぼ","Goal!":"ゴール！",Copycat:"まねっこ","The band":"バンド","The caro\
-l":"クリスマスの歌","A scary story":"こわい話","Say cheese!":"はい、チーズ！","So sleepy":"ねむいなあ","For you":"きみに","Side by side":"ならんで","N\
-ot talking":"口きかない","No way past":"通せんぼ","A bit of rain":"ちょっと雨","Bzzt!":"ビリッ！","It wasn’t me":"ぼくじゃないよ","Move along":"どいてどいて",
-"Mine now":"もうぼくの","All together":"みんないっしょ","Honk!":"ホンク！","A good stretch":"のびーっ","Fast asleep":"ぐっすり","Snack time":"おやつの時間",
-"In a hurry":"いそげいそげ","Out for a walk":"おさんぽ","Up in the air":"空の上",Dancing:"ダンス","Music!":"音楽だ！","Hello there":"やあ",Friends:"ともだち",
-"That tickles!":"くすぐったい！","Achoo!":"はくしょん！","A coin!":"コインだ！","With the ball":"ボールといっしょ","In a mood":"ごきげんななめ","Ho\
-p!":"ぴょん！","Just hanging":"ぶらさがり中","Gone fishing":"釣りに行った","A good book":"いい本","Brrr!":"ブルブル！","By the fire":"火のそばで","Good\
- music":"いい音楽","Come on in":"どうぞ入って","That is my nest!":"それ、ぼくの巣だよ！","At court":"お城にて","The knight and the dragon":"騎士とドラゴン"}};var pt_default={words:{found:"Você encontrou um segredo: {name}",badge:"Conquista: {name}",snack:"Tenho um petisco: {name}",level:"Nível {n}!",levelCoins:"Nível {n}! Moedas para \
+"Round the fire":"火を囲んで","Sit at the campfire with the others":"ほかのみんなと焚き火を囲む","A campfire":"焚き火","A tub":"湯桶","A warm stone":"あったかい石",
+"Careful with the bulb.":"電球に気をつけて。","It was so warm.":"あったかかったのに。","Not into the shade.":"日かげはやだ。","A paddling pool":"ビニールプール",
+"It spills!":"こぼれる！","Hold it level.":"まっすぐ持って。","Off to the sea?":"海に行くの？","A wall":"レンガの壁","Walls do not move.":"壁は動かないよ。",
+"I am not here.":"ここにはいないよ。","Mind the mortar.":"まだ乾いてないよ。","A small cloud":"小さな雲","Migrating the cloud.":"クラウドを移行中。",
+"Light rain ahead.":"小雨の予報です。","Please hold.":"つかまっていてください。","A front garden":"小さな前庭","My lawn!":"うちの芝生！","We are movi\
+ng.":"お引っ越しです。","Mind the flowers.":"お花に気をつけて。","Careful. It is lit.":"気をつけて。火がついてる。","Hey! My tea!":"おい！お茶が！",
+"Not near the paper.":"紙のそばはだめ。","It is still warm.":"まだあったかい。","Mind the water.":"お湯に気をつけて。","A nest":"巣","That is MY nest.":"そ\
+れは、ぼくの巣だ。","Out. Now.":"出てって。今すぐ。","I built that. Myself.":"ぼくが作ったんだ。ひとりで。","Excuse me?":"はあ？","Mine.":"ぼくの。",
+"Still warm. Disgusting.":"まだあったかい。気持ち悪い。","As it should be.":"こうでなくちゃ。","Then nobody gets it.":"じゃあ、だれにもやらない。",
+"My nest, my rules.":"ぼくの巣、ぼくのルール。","Fine. I have a cushion.":"まあいい。クッションができた。","I can wait.":"待てるよ。","Careful. I li\
+ve there.":"気をつけて。そこに住んでるんだ。","Put it down gently.":"そっと置いて。","Moving day. Fine.":"引っ越しか。まあいい。","I was just leav\
+ing.":"ちょうど帰るところでした。","Hm. Nobody.":"ふむ。だれもいない。","Mm.":"んー。","Mm-hm.":"んーん。","Same time tomorrow?":"明日も同じ時間に？",
+"Psst. Now.":"しーっ。今だ。","I saw nothing.":"何も見てないよ。","What goose?":"ガチョウって？","La la la.":"ラララ。","What present?":"プレゼントって？",
+"Solid.":"びくともしない。","Sorry.":"ごめん。","Evening.":"こんばんは。","Psst. Your light.":"ねえ。電気。","It was a small house.":"小さな家だったけどね。",
+"I met a dragon once. THIS big.":"前に竜に会ったんだ。こーんなに大きいの。","Mine was as big as a house.":"ぼくのは家くらい大きかった。","Mine ate\
+ the house.":"ぼくのはその家を食べた。","Mine ate yours.":"ぼくのはきみのを食べた。","Rock, paper or scissors?":"グー、チョキ、パー、どれにする？",
+"Rock, paper, scissors?":"じゃんけんしない？","It was that all along.":"最初からこれだったよ。","You point, I run!":"指したところへ走るよ！","Look wh\
+at I have!":"いいもの持ってるよ！","Saw you!":"見えたよ！","Another time, then.":"じゃあ、また今度。","That was tasty!":"おいしかった！","A few got a\
+way.":"いくつか逃しちゃった。","Fine. Have it back.":"わかったよ、返す。","Mine now!":"もうこっちのもの！","You win!":"あなたの勝ち！","I win!":"\
+わたしの勝ち！","I could eat. Help me catch something?":"お腹すいたな。一緒におやつを捕まえない？","I have your key. Come and get it!":"鍵はもらったよ。取りにおいで！",
+"Selfie!":"自撮り！","The party":"パーティー",Heroes:"ヒーローたち","The race":"かけっこ","Snowball fight":"雪合戦","After you!":"待てー！","Good morning!":"\
+おはよう！","My fish!":"ぼくの魚！","On the ice":"氷の上で","The lullaby":"子守唄","The tower":"タワー","Around the fire":"たき火を囲んで","The fountain":"\
+噴水","The hot bath":"あったかいお風呂","Hold on tight":"しっかりつかまって","Nice hat!":"すてきな帽子！","Snack attack":"おやつ襲撃","Getting even":"\
+おかえし","Bird attack":"鳥の襲撃","The new nest":"新しい巣","A bit of magic":"ちょっとした魔法","Swim away!":"泳いでお行き！","Up it goes":"飛んでった",
+"Hide and seek":"かくれんぼ","Goal!":"ゴール！",Copycat:"まねっこ","The band":"バンド","The carol":"クリスマスの歌","A scary story":"こわい話","Say chees\
+e!":"はい、チーズ！","So sleepy":"ねむいなあ","For you":"きみに","Side by side":"ならんで","Not talking":"口きかない","No way past":"通せんぼ","A bit of\
+ rain":"ちょっと雨","Bzzt!":"ビリッ！","It wasn’t me":"ぼくじゃないよ","Move along":"どいてどいて","Mine now":"もうぼくの","All together":"みんないっしょ",
+"Honk!":"ホンク！","A good stretch":"のびーっ","Fast asleep":"ぐっすり","Snack time":"おやつの時間","In a hurry":"いそげいそげ","Out for a walk":"おさんぽ",
+"Up in the air":"空の上",Dancing:"ダンス","Music!":"音楽だ！","Hello there":"やあ",Friends:"ともだち","That tickles!":"くすぐったい！","Achoo!":"はくしょん！",
+"A coin!":"コインだ！","With the ball":"ボールといっしょ","In a mood":"ごきげんななめ","Hop!":"ぴょん！","Just hanging":"ぶらさがり中","Gone fishing":"\
+釣りに行った","A good book":"いい本","Brrr!":"ブルブル！","By the fire":"火のそばで","Good music":"いい音楽","Come on in":"どうぞ入って","That is my ne\
+st!":"それ、ぼくの巣だよ！","At court":"お城にて","The knight and the dragon":"騎士とドラゴン"}};var pt_default={words:{found:"Você encontrou um segredo: {name}",badge:"Conquista: {name}",snack:"Tenho um petisco: {name}",level:"Nível {n}!",levelCoins:"Nível {n}! Moedas para \
 você: {coins}",coin:"Uma moeda",coinTip:"Clique para pegar",coinToday:"Sua moeda de hoje",coinFound:"Olha o que eu achei!",wishThanks:"Obrigado! Isto é para você.",wishTip:"Cliq\
 ue e acontece. Você ganha uma moeda por isso.",wishPhoto:"Uma foto com {name}",wishPhotoAll:"Uma foto de todos nós",wishDance:"Todo mundo dançando",wishBand:"Fazer música juntos",
 wishHide:"Brincar de esconde-esconde",wishGoal:"Jogar futebol",wishSit:"Sentar ao lado de {name}",wishRace:"Apostar uma corrida",wishStory:"Ouvir uma história de {name}",wishSnack:"\
@@ -21821,29 +21838,34 @@ given":"Use cada tipo de coisa que você ganhar","Click 100 times":"Clique 100 v
 que do chapéu","Photo finish":"Foto de chegada","Win a race":"Vença uma corrida","Safe hands":"Mãos seguras","Save a shot at the goal":"Defenda um chute a gol",Encore:"Bis","Pla\
 y in the band":"Toque na banda","Top heavy":"Pesado em cima","Be part of a tower":"Faça parte de uma torre","To the rescue":"Ao resgate","Be heroes together":"Sejam heróis juntos",
 "One more page":"Só mais uma página","Listen to a story together":"Ouçam uma história juntos","Round the fire":"Em volta do fogo","Sit at the campfire with the others":"Sente-s\
-e à fogueira com os outros","A campfire":"Uma fogueira","A tub":"Uma tina","Careful. It is lit.":"Cuidado. Está acesa.","Hey! My tea!":"Ei! Meu chá!","Not near the paper.":"Pert\
-o do papel não.","It is still warm.":"Ainda está quentinha.","Mind the water.":"Cuidado com a água.","A nest":"Um ninho","That is MY nest.":"Esse ninho é MEU.","Out. Now.":"For\
-a. Agora.","I built that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.","Still warm. Disgusting.":"Ainda está quente. Que nojo.","As it should \
-be.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.","Fine. I have a cushion.":"Está bem. Tenho uma almof\
-ada.","I can wait.":"Eu posso esperar.","Careful. I live there.":"Cuidado. Eu moro aí.","Put it down gently.":"Devagar na hora de pousar.","Moving day. Fine.":"Mudança. Tudo bem.",
-"I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","Mm.":"Mm.","Mm-hm.":"Aham.","Same time tomorrow?":"Amanhã à mesma hora?","Psst. Now.":"Psst. Agor\
-a.","I saw nothing.":"Eu não vi nada.","What goose?":"Que ganso?","La la la.":"Lá lá lá.","What present?":"Que presente?","Solid.":"Sólido.","Sorry.":"Desculpa.","Evening.":"B\
-oa noite.","Psst. Your light.":"Psst. A tua luz.","It was a small house.":"Era uma casa pequena.","I met a dragon once. THIS big.":"Uma vez encontrei um dragão. DESTE tamanho.","M\
-ine was as big as a house.":"O meu era do tamanho de uma casa.","Mine ate the house.":"O meu comeu a casa.","Mine ate yours.":"O meu comeu o teu.","Rock, paper or scissors?":"Pedra\
-, papel ou tesoura?","Rock, paper, scissors?":"Vamos de pedra, papel e tesoura?","It was that all along.":"Sempre foi isso.","You point, I run!":"Você aponta, eu corro!","Look wha\
-t I have!":"Olha o que eu tenho!","Saw you!":"Vi você!","Another time, then.":"Fica para outra hora.","That was tasty!":"Que delícia!","A few got away.":"Alguns escaparam.","Fine\
-. Have it back.":"Tá bom. Pode levar.","Mine now!":"Agora é minha!","You win!":"Você venceu!","I win!":"Eu venci!","I could eat. Help me catch something?":"Bateu uma fome. Me aj\
-uda a pegar algo?","I have your key. Come and get it!":"Estou com sua chave. Venha pegar!","Selfie!":"Selfie!","The party":"A festa",Heroes:"Heróis","The race":"A corrida","Snowba\
-ll fight":"Guerra de neve","After you!":"Atrás de você!","Good morning!":"Bom dia!","My fish!":"Meu peixe!","On the ice":"No gelo","The lullaby":"A canção de ninar","The tower":"\
-A torre","Around the fire":"Em volta do fogo","The fountain":"A fonte","The hot bath":"O banho quente","Hold on tight":"Segure firme","Nice hat!":"Belo chapéu!","Snack attack":"At\
-aque ao lanche","Getting even":"A revanche","Bird attack":"Ataque do pássaro","The new nest":"O ninho novo","A bit of magic":"Um pouco de magia","Swim away!":"Nade para longe!","U\
-p it goes":"Lá vai ele","Hide and seek":"Esconde-esconde","Goal!":"Gol!",Copycat:"Imitador","The band":"A banda","The carol":"A canção de Natal","A scary story":"Uma história de\
- terror","Say cheese!":"Digam xis!","So sleepy":"Que sono","For you":"Para você","Side by side":"Lado a lado","Not talking":"De mal","No way past":"Ninguém passa","A bit of rain":"\
-Um pouco de chuva","Bzzt!":"Bzzt!","It wasn’t me":"Não fui eu","Move along":"Chega pra lá","Mine now":"Agora é meu","All together":"Todos juntos","Honk!":"Honk!","A good stret\
-ch":"Uma boa espreguiçada","Fast asleep":"Dormindo fundo","Snack time":"Hora do lanche","In a hurry":"Com pressa","Out for a walk":"Passeando","Up in the air":"No ar",Dancing:"Dan\
-çando","Music!":"Música!","Hello there":"Olá, você",Friends:"Amigos","That tickles!":"Isso faz cócegas!","Achoo!":"Atchim!","A coin!":"Uma moeda!","With the ball":"Com a bola",
-"In a mood":"De mau humor","Hop!":"Hop!","Just hanging":"Só pendurado","Gone fishing":"Pescando","A good book":"Um bom livro","Brrr!":"Brrr!","By the fire":"Perto do fogo","Good m\
-usic":"Música boa","Come on in":"Pode entrar","That is my nest!":"Esse ninho é meu!","At court":"Na corte","The knight and the dragon":"O cavaleiro e o dragão"}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
+e à fogueira com os outros","A campfire":"Uma fogueira","A tub":"Uma tina","A warm stone":"Uma pedra quente","Careful with the bulb.":"Cuidado com a lâmpada.","It was so warm.":"\
+Estava tão quentinho.","Not into the shade.":"Para a sombra não.","A paddling pool":"Uma piscina insuflável","It spills!":"Está a entornar!","Hold it level.":"Segura-a direita.",
+"Off to the sea?":"Vamos para o mar?","A wall":"Um muro","Walls do not move.":"Os muros não se mexem.","I am not here.":"Não estou aqui.","Mind the mortar.":"Cuidado com a argama\
+ssa.","A small cloud":"Uma nuvenzinha","Migrating the cloud.":"A migrar a nuvem.","Light rain ahead.":"Chuva fraca à vista.","Please hold.":"Segure-se, por favor.","A front garden":"\
+Um jardinzinho","My lawn!":"O meu relvado!","We are moving.":"Vamos mudar de casa.","Mind the flowers.":"Cuidado com as flores.","Careful. It is lit.":"Cuidado. Está acesa.","Hey!\
+ My tea!":"Ei! Meu chá!","Not near the paper.":"Perto do papel não.","It is still warm.":"Ainda está quentinha.","Mind the water.":"Cuidado com a água.","A nest":"Um ninho","Th\
+at is MY nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.","Still warm. Disgus\
+ting.":"Ainda está quente. Que nojo.","As it should be.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.",
+"Fine. I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"Eu posso esperar.","Careful. I live there.":"Cuidado. Eu moro aí.","Put it down gently.":"Devagar na hora\
+ de pousar.","Moving day. Fine.":"Mudança. Tudo bem.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","Mm.":"Mm.","Mm-hm.":"Aham.","Same time tomor\
+row?":"Amanhã à mesma hora?","Psst. Now.":"Psst. Agora.","I saw nothing.":"Eu não vi nada.","What goose?":"Que ganso?","La la la.":"Lá lá lá.","What present?":"Que presente?",
+"Solid.":"Sólido.","Sorry.":"Desculpa.","Evening.":"Boa noite.","Psst. Your light.":"Psst. A tua luz.","It was a small house.":"Era uma casa pequena.","I met a dragon once. THIS b\
+ig.":"Uma vez encontrei um dragão. DESTE tamanho.","Mine was as big as a house.":"O meu era do tamanho de uma casa.","Mine ate the house.":"O meu comeu a casa.","Mine ate yours.":"\
+O meu comeu o teu.","Rock, paper or scissors?":"Pedra, papel ou tesoura?","Rock, paper, scissors?":"Vamos de pedra, papel e tesoura?","It was that all along.":"Sempre foi isso.","Y\
+ou point, I run!":"Você aponta, eu corro!","Look what I have!":"Olha o que eu tenho!","Saw you!":"Vi você!","Another time, then.":"Fica para outra hora.","That was tasty!":"Que d\
+elícia!","A few got away.":"Alguns escaparam.","Fine. Have it back.":"Tá bom. Pode levar.","Mine now!":"Agora é minha!","You win!":"Você venceu!","I win!":"Eu venci!","I could \
+eat. Help me catch something?":"Bateu uma fome. Me ajuda a pegar algo?","I have your key. Come and get it!":"Estou com sua chave. Venha pegar!","Selfie!":"Selfie!","The party":"A f\
+esta",Heroes:"Heróis","The race":"A corrida","Snowball fight":"Guerra de neve","After you!":"Atrás de você!","Good morning!":"Bom dia!","My fish!":"Meu peixe!","On the ice":"No \
+gelo","The lullaby":"A canção de ninar","The tower":"A torre","Around the fire":"Em volta do fogo","The fountain":"A fonte","The hot bath":"O banho quente","Hold on tight":"Segur\
+e firme","Nice hat!":"Belo chapéu!","Snack attack":"Ataque ao lanche","Getting even":"A revanche","Bird attack":"Ataque do pássaro","The new nest":"O ninho novo","A bit of magic":"\
+Um pouco de magia","Swim away!":"Nade para longe!","Up it goes":"Lá vai ele","Hide and seek":"Esconde-esconde","Goal!":"Gol!",Copycat:"Imitador","The band":"A banda","The carol":"\
+A canção de Natal","A scary story":"Uma história de terror","Say cheese!":"Digam xis!","So sleepy":"Que sono","For you":"Para você","Side by side":"Lado a lado","Not talking":"\
+De mal","No way past":"Ninguém passa","A bit of rain":"Um pouco de chuva","Bzzt!":"Bzzt!","It wasn’t me":"Não fui eu","Move along":"Chega pra lá","Mine now":"Agora é meu","Al\
+l together":"Todos juntos","Honk!":"Honk!","A good stretch":"Uma boa espreguiçada","Fast asleep":"Dormindo fundo","Snack time":"Hora do lanche","In a hurry":"Com pressa","Out for \
+a walk":"Passeando","Up in the air":"No ar",Dancing:"Dançando","Music!":"Música!","Hello there":"Olá, você",Friends:"Amigos","That tickles!":"Isso faz cócegas!","Achoo!":"Atch\
+im!","A coin!":"Uma moeda!","With the ball":"Com a bola","In a mood":"De mau humor","Hop!":"Hop!","Just hanging":"Só pendurado","Gone fishing":"Pescando","A good book":"Um bom liv\
+ro","Brrr!":"Brrr!","By the fire":"Perto do fogo","Good music":"Música boa","Come on in":"Pode entrar","That is my nest!":"Esse ninho é meu!","At court":"Na corte","The knight an\
+d the dragon":"O cavaleiro e o dragão"}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
 levelCoins:"Уровень {n}! Монеты для тебя: {coins}",coin:"Монета",coinTip:"Нажми, чтобы поднять",coinToday:"Твоя монета за сегодня",
 coinFound:"Смотри, что я нашёл!",wishThanks:"Спасибо! Это тебе.",wishTip:"Нажмите, и желание сбудется. За это будет монета.",
 wishPhoto:"Фото вместе: {name}",wishPhotoAll:"Общее фото",wishDance:"Танцуют все",wishBand:"Сыграть вместе музыку",wishHide:"Поиграт\
@@ -22406,35 +22428,40 @@ Woof!":"Гав!","Shoo!":"Кыш!","That is not my lance.":"Это не моё �
 "Safe hands":"Надёжные руки","Save a shot at the goal":"Отбей удар по воротам",Encore:"На бис","Play in the band":"Сыграй в группе",
 "Top heavy":"Тяжёлый верх","Be part of a tower":"Стань частью башни","To the rescue":"На помощь","Be heroes together":"Побудьте героями вместе",
 "One more page":"Ещё страничку","Listen to a story together":"Послушайте историю вместе","Round the fire":"Вокруг огня","Sit at the cam\
-pfire with the others":"Посиди у костра с другими","A campfire":"Костёр","A tub":"Кадка","Careful. It is lit.":"Осторожно. Он горит.",
-"Hey! My tea!":"Эй! Мой чай!","Not near the paper.":"Только не рядом с бумагой.","It is still warm.":"Ещё тёплая.","Mind the water.":"Осторожн\
-о, вода.","A nest":"Гнездо","That is MY nest.":"Это МОЁ гнездо.","Out. Now.":"Вон. Сейчас же.","I built that. Myself.":"Я сам его построил. Сам.",
-"Excuse me?":"Простите?","Mine.":"Моё.","Still warm. Disgusting.":"Ещё тёплое. Гадость.","As it should be.":"Вот так и надо.","Then nobody get\
-s it.":"Тогда никому не достанется.","My nest, my rules.":"Моё гнездо, мои правила.","Fine. I have a cushion.":"Ладно. Зато есть подушка.",
-"I can wait.":"Я подожду.","Careful. I live there.":"Осторожно. Я тут живу.","Put it down gently.":"Ставь помягче.","Moving day. Fine.":"Переез\
-д. Ладно.","I was just leaving.":"Я как раз собирался уходить.","Hm. Nobody.":"Хм. Никого.","Mm.":"Мм.","Mm-hm.":"Угу.","Same time tomorro\
-w?":"Завтра в то же время?","Psst. Now.":"Псс. Давай.","I saw nothing.":"Я ничего не видел.","What goose?":"Какой гусь?","La la la.":"\
-Ля-ля-ля.","What present?":"Какой подарок?","Solid.":"Крепко.","Sorry.":"Извините.","Evening.":"Добрый вечер.","Psst. Your light.":"Псс. \
-Свет.","It was a small house.":"Домик был маленький.","I met a dragon once. THIS big.":"Я однажды встретил дракона. ВОТ такого.",
-"Mine was as big as a house.":"Мой был с дом.","Mine ate the house.":"Мой этот дом съел.","Mine ate yours.":"Мой съел твоего.","Rock, paper or \
-scissors?":"Камень, ножницы или бумага?","Rock, paper, scissors?":"Сыграем в камень, ножницы, бумагу?","It was that all along.":"Та\
-к и было с самого начала.","You point, I run!":"Ты показываешь, я бегу!","Look what I have!":"Смотри, что у меня есть!","Saw \
-you!":"Вижу тебя!","Another time, then.":"Тогда в другой раз.","That was tasty!":"Вкусно было!","A few got away.":"Кое-что убежало.","\
-Fine. Have it back.":"Ладно. Забирай.","Mine now!":"Теперь мой!","You win!":"Победа твоя!","I win!":"Победа за мной!","I could eat. Help \
-me catch something?":"Хочу перекусить. Поможешь поймать?","I have your key. Come and get it!":"Твой ключ у меня. Приди и забери!",
-"Selfie!":"Селфи!","The party":"Вечеринка",Heroes:"Герои","The race":"Гонка","Snowball fight":"Снежки","After you!":"Догоню!","Good morning!":"Д\
-оброе утро!","My fish!":"Моя рыба!","On the ice":"На льду","The lullaby":"Колыбельная","The tower":"Башня","Around the fire":"У костра",
-"The fountain":"Фонтан","The hot bath":"Горячая ванна","Hold on tight":"Держись крепче","Nice hat!":"Классная шляпа!","Snack attack":"Ат\
-ака на еду","Getting even":"Месть","Bird attack":"Атака птицы","The new nest":"Новое гнездо","A bit of magic":"Немного магии","Swim aw\
-ay!":"Плыви!","Up it goes":"Полетела","Hide and seek":"Прятки","Goal!":"Гол!",Copycat:"Повторюшка","The band":"Оркестр","The carol":"Рождеств\
-енская песня","A scary story":"Страшилка","Say cheese!":"Улыбочку!","So sleepy":"Так хочется спать","For you":"Для тебя","Side by \
-side":"Бок о бок","Not talking":"Не разговаривают","No way past":"Не пройти","A bit of rain":"Небольшой дождик","Bzzt!":"Бзз!","It w\
-asn’t me":"Это не я","Move along":"Подвинься","Mine now":"Теперь моё","All together":"Все вместе","Honk!":"Га!","A good stretch":"Потянуться",
-"Fast asleep":"Крепкий сон","Snack time":"Время перекусить","In a hurry":"В спешке","Out for a walk":"На прогулке","Up in the air":"В возд\
-ухе",Dancing:"Танцы","Music!":"Музыка!","Hello there":"Приветик",Friends:"Друзья","That tickles!":"Щекотно!","Achoo!":"Апчхи!","A coin!":"Мо\
-нетка!","With the ball":"С мячом","In a mood":"Не в духе","Hop!":"Гоп!","Just hanging":"Просто вишу","Gone fishing":"На рыбалке","A good boo\
-k":"Хорошая книга","Brrr!":"Брр!","By the fire":"У огня","Good music":"Хорошая музыка","Come on in":"Заходи","That is my nest!":"Это моё гнез\
-до!","At court":"При дворе","The knight and the dragon":"Рыцарь и дракон"}};var zh_default={words:{found:"你发现了一个秘密：{name}",badge:"成就：{name}",snack:"我有零食：{name}",level:"{n} 级！",levelCoins:"{n} 级！送你金币：{coins}",
+pfire with the others":"Посиди у костра с другими","A campfire":"Костёр","A tub":"Кадка","A warm stone":"Тёплый камень","Careful with th\
+e bulb.":"Осторожно, лампочка.","It was so warm.":"Было так тепло.","Not into the shade.":"Только не в тень.","A paddling pool":"Надувной \
+бассейн","It spills!":"Расплескается!","Hold it level.":"Держи ровно.","Off to the sea?":"Едем на море?","A wall":"Стена","Walls do not\
+ move.":"Стены не двигаются.","I am not here.":"Меня здесь нет.","Mind the mortar.":"Осторожно, раствор.","A small cloud":"Маленькая туч\
+ка","Migrating the cloud.":"Переносим облако.","Light rain ahead.":"Ожидается лёгкий дождь.","Please hold.":"Держитесь, пожалуйста.",
+"A front garden":"Палисадник","My lawn!":"Мой газон!","We are moving.":"Мы переезжаем.","Mind the flowers.":"Осторожно, цветы.","Careful\
+. It is lit.":"Осторожно. Он горит.","Hey! My tea!":"Эй! Мой чай!","Not near the paper.":"Только не рядом с бумагой.","It is still warm\
+.":"Ещё тёплая.","Mind the water.":"Осторожно, вода.","A nest":"Гнездо","That is MY nest.":"Это МОЁ гнездо.","Out. Now.":"Вон. Сейчас же.",
+"I built that. Myself.":"Я сам его построил. Сам.","Excuse me?":"Простите?","Mine.":"Моё.","Still warm. Disgusting.":"Ещё тёплое. Гадость.",
+"As it should be.":"Вот так и надо.","Then nobody gets it.":"Тогда никому не достанется.","My nest, my rules.":"Моё гнездо, мои правила.",
+"Fine. I have a cushion.":"Ладно. Зато есть подушка.","I can wait.":"Я подожду.","Careful. I live there.":"Осторожно. Я тут живу.","Put\
+ it down gently.":"Ставь помягче.","Moving day. Fine.":"Переезд. Ладно.","I was just leaving.":"Я как раз собирался уходить.","Hm. No\
+body.":"Хм. Никого.","Mm.":"Мм.","Mm-hm.":"Угу.","Same time tomorrow?":"Завтра в то же время?","Psst. Now.":"Псс. Давай.","I saw nothing.":"Я н\
+ичего не видел.","What goose?":"Какой гусь?","La la la.":"Ля-ля-ля.","What present?":"Какой подарок?","Solid.":"Крепко.","Sorry.":"Изви\
+ните.","Evening.":"Добрый вечер.","Psst. Your light.":"Псс. Свет.","It was a small house.":"Домик был маленький.","I met a dragon once. THIS \
+big.":"Я однажды встретил дракона. ВОТ такого.","Mine was as big as a house.":"Мой был с дом.","Mine ate the house.":"Мой этот дом съел.",
+"Mine ate yours.":"Мой съел твоего.","Rock, paper or scissors?":"Камень, ножницы или бумага?","Rock, paper, scissors?":"Сыграем в камень, ножницы\
+, бумагу?","It was that all along.":"Так и было с самого начала.","You point, I run!":"Ты показываешь, я бегу!","Look what I have!":"См\
+отри, что у меня есть!","Saw you!":"Вижу тебя!","Another time, then.":"Тогда в другой раз.","That was tasty!":"Вкусно было!","A few\
+ got away.":"Кое-что убежало.","Fine. Have it back.":"Ладно. Забирай.","Mine now!":"Теперь мой!","You win!":"Победа твоя!","I win!":"Поб\
+еда за мной!","I could eat. Help me catch something?":"Хочу перекусить. Поможешь поймать?","I have your key. Come and get it!":"Твой ключ у ме\
+ня. Приди и забери!","Selfie!":"Селфи!","The party":"Вечеринка",Heroes:"Герои","The race":"Гонка","Snowball fight":"Снежки","After you!":"\
+Догоню!","Good morning!":"Доброе утро!","My fish!":"Моя рыба!","On the ice":"На льду","The lullaby":"Колыбельная","The tower":"Башня","\
+Around the fire":"У костра","The fountain":"Фонтан","The hot bath":"Горячая ванна","Hold on tight":"Держись крепче","Nice hat!":"Классная шляп\
+а!","Snack attack":"Атака на еду","Getting even":"Месть","Bird attack":"Атака птицы","The new nest":"Новое гнездо","A bit of magic":"Немного ма\
+гии","Swim away!":"Плыви!","Up it goes":"Полетела","Hide and seek":"Прятки","Goal!":"Гол!",Copycat:"Повторюшка","The band":"Оркестр","The \
+carol":"Рождественская песня","A scary story":"Страшилка","Say cheese!":"Улыбочку!","So sleepy":"Так хочется спать","For you":"Дл\
+я тебя","Side by side":"Бок о бок","Not talking":"Не разговаривают","No way past":"Не пройти","A bit of rain":"Небольшой дождик","\
+Bzzt!":"Бзз!","It wasn’t me":"Это не я","Move along":"Подвинься","Mine now":"Теперь моё","All together":"Все вместе","Honk!":"Га!","A good s\
+tretch":"Потянуться","Fast asleep":"Крепкий сон","Snack time":"Время перекусить","In a hurry":"В спешке","Out for a walk":"На прогулке",
+"Up in the air":"В воздухе",Dancing:"Танцы","Music!":"Музыка!","Hello there":"Приветик",Friends:"Друзья","That tickles!":"Щекотно!","Achoo!":"\
+Апчхи!","A coin!":"Монетка!","With the ball":"С мячом","In a mood":"Не в духе","Hop!":"Гоп!","Just hanging":"Просто вишу","Gone fishing":"На р\
+ыбалке","A good book":"Хорошая книга","Brrr!":"Брр!","By the fire":"У огня","Good music":"Хорошая музыка","Come on in":"Заходи","That i\
+s my nest!":"Это моё гнездо!","At court":"При дворе","The knight and the dragon":"Рыцарь и дракон"}};var zh_default={words:{found:"你发现了一个秘密：{name}",badge:"成就：{name}",snack:"我有零食：{name}",level:"{n} 级！",levelCoins:"{n} 级！送你金币：{coins}",
 coin:"金币",coinTip:"点击捡起",coinToday:"今天的金币",coinFound:"看我找到了什么！",wishThanks:"谢谢！这个给你。",wishTip:"点一下就能实现，还会送你一枚硬币。",
 wishPhoto:"和{name}合影",wishPhotoAll:"大家一起合影",wishDance:"大家一起跳舞",wishBand:"一起演奏音乐",wishHide:"玩捉迷藏",wishGoal:"踢足球",wishSit:"坐在{\
 name}旁边",wishRace:"来一场赛跑",wishStory:"听{name}讲故事",wishSnack:"想吃零食：{what}",wishWear:"想穿上：{what}",wishStroke:"想被摸摸头",wishQuiet:"安静五分钟",
@@ -22830,10 +22857,14 @@ on! Stand behind me!":"有龙！都站到我身后！","Woof!":"汪！","Shoo!":
 Click 100 times":"点击 100 次","Break off 10 naps":"打断 10 次小睡","Team work":"团队合作","Hat trick":"帽子戏法","Photo finish":"冲线瞬间","Win a race":"赢得一场比赛",
 "Safe hands":"稳稳接住","Save a shot at the goal":"扑出一次射门",Encore:"返场","Play in the band":"在乐队里演奏","Top heavy":"头重脚轻","Be part of a tower":"\
 参与叠一座塔","To the rescue":"前来救援","Be heroes together":"一起当英雄","One more page":"再读一页","Listen to a story together":"一起听一个故事","Round\
- the fire":"围着火堆","Sit at the campfire with the others":"和其他伙伴一起坐在篝火旁","A campfire":"一堆篝火","A tub":"一只木桶","Careful. It is lit.":"小心，\
-火还燃着呢。","Hey! My tea!":"喂！我的茶！","Not near the paper.":"别靠近纸。","It is still warm.":"还是热的。","Mind the water.":"小心水。","A nest":"一个窝",
-"That is MY nest.":"那是我的窝。","Out. Now.":"出去。马上。","I built that. Myself.":"那是我搭的。亲自搭的。","Excuse me?":"你说什么？","Mine.":"我的。",
-"Still warm. Disgusting.":"还是热的。真恶心。","As it should be.":"这才对嘛。","Then nobody gets it.":"那谁也别想要。","My nest, my rules.":"我的窝，我说了算。",
+ the fire":"围着火堆","Sit at the campfire with the others":"和其他伙伴一起坐在篝火旁","A campfire":"一堆篝火","A tub":"一只木桶","A warm stone":"一块暖石头",
+"Careful with the bulb.":"小心灯泡。","It was so warm.":"刚才好暖和。","Not into the shade.":"别放到阴凉处。","A paddling pool":"充气小泳池","It spills!":"要洒\
+了！","Hold it level.":"端平了。","Off to the sea?":"去海边吗？","A wall":"一堵墙","Walls do not move.":"墙是不会动的。","I am not here.":"我不在这儿。",
+"Mind the mortar.":"当心灰浆。","A small cloud":"一朵小云","Migrating the cloud.":"正在迁移云端。","Light rain ahead.":"前方有小雨。","Please hold.":"请扶稳。",
+"A front garden":"一个小前院","My lawn!":"我的草坪！","We are moving.":"我们搬家啦。","Mind the flowers.":"小心花。","Careful. It is lit.":"小心，火还燃着呢。",
+"Hey! My tea!":"喂！我的茶！","Not near the paper.":"别靠近纸。","It is still warm.":"还是热的。","Mind the water.":"小心水。","A nest":"一个窝","That is MY \
+nest.":"那是我的窝。","Out. Now.":"出去。马上。","I built that. Myself.":"那是我搭的。亲自搭的。","Excuse me?":"你说什么？","Mine.":"我的。","Still w\
+arm. Disgusting.":"还是热的。真恶心。","As it should be.":"这才对嘛。","Then nobody gets it.":"那谁也别想要。","My nest, my rules.":"我的窝，我说了算。",
 "Fine. I have a cushion.":"行吧。我有坐垫了。","I can wait.":"我可以等。","Careful. I live there.":"小心。我住在里面。","Put it down gently.":"轻轻放下。",
 "Moving day. Fine.":"搬家。行吧。","I was just leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。","Mm.":"嗯。","Mm-hm.":"嗯哼。","Same time tomorrow?":"明天老时间\
 ？","Psst. Now.":"嘘。就是现在。","I saw nothing.":"我什么都没看见。","What goose?":"什么鹅？","La la la.":"啦啦啦。","What present?":"什么礼物？","Sol\

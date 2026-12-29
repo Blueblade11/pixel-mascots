@@ -30,6 +30,7 @@ for (let r = 0; r < 6; r++) {
     }
     /* a sliver beside the gap belongs to the brick next to it */
     if (r < 4 && x0 > b && x0 - b < 6) x0 = b + 1;
+    if (r < 4 && x1 < a && a - x1 < 6) x1 = a;
     if ((r === 5 && (k === -4 || k > 1)) || x0 < -42 || x1 > 44 || x1 - x0 < 4) continue;
     BRICKS.push({ x: x0, y, w: x1 - x0, c: mix('#c8603f', '#e08a68', hash(k * 7 + r * 3) * 0.7) });
   }

@@ -583,10 +583,10 @@ export class Spot {
         /* they move up for each other */
         const step = 45 * this.u * dt;
         p.x = Math.abs(p.x - x) <= Math.max(step, 0.5) || w.still ? x : p.x + Math.sign(x - p.x) * step;
-        p.perch = this.lift(p) + (seat.bounces ? this.bounces(p, seat) : 0);
+        p.perch = this.lift(p) + (this.springs(p) ? this.bounces(p) : 0);
       }
     }
-    if (this.sinks && !this.inside.some(p => this.seat(p).bounces)) this.sinks = 0;
+    if (this.sinks && !this.inside.some(p => this.springs(p))) this.sinks = 0;
     if (this.moodTill && w.last > this.moodTill) this.settles();
     this.hops = this.hops.filter(h => {
       const over = h.p.dead || (!(h.p.air || h.p.held) && now() - h.t0 > 60);
@@ -605,9 +605,14 @@ export class Spot {
     this.order();
     this.put();
   }
+  /* everybody but whoever it belongs to, on one that gives */
+  springs(p) {
+    return this.def.bounces && p !== this.owner && !this.seat(p).beside;
+  }
   /* He jumps up and down on it, each time a little lower, and after a while once more. How high he is, and it gives under him */
-  bounces(p, { bounces: high }) {
+  bounces(p) {
     const w = this.world,
+      high = this.def.bounces,
       at = this.sat.get(p),
       ms = w.last - (at.t0 ??= w.last),
       n = Math.floor(ms / 640),
@@ -664,7 +669,7 @@ export class Spot {
       far = d.x * this.u,
       [a, b] = p.range(),
       reach = (p.pack.mouth?.[0] ?? p.pack.body.w / 2) * 1.35 * p.cell,
-      to = [this.x + far + reach, this.x + far - reach][0];
+      to = this.x + far + reach;
     if (to < a || to > b || this.world.crowded(p, to, p.ground)) return false;
     p.go(async () => {
       await p.walk(to);
