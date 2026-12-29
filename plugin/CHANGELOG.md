@@ -21,6 +21,7 @@
 - Fixed: in wide views, pieces of a window or a sliding door no longer turn up on the wrong side of the wall. This was in the rooms of Rollo, Bruno, Gus, Nimbo and Nook.
 - **Scenes behind easter eggs.** 35 of them are played in front of a framed picture now, which rises out of the floor and sinks again: Bruno's sunrise over the savanna, Gus on top of the skyscraper, Moby in a stormy sea, Salty in the old mine, Brick under the northern lights, Nimbo as he paints a starry night, Nook in the birch wood, and many more. When Gus, Nimbo or Bruno fly, the land goes by far below. In a terminal they stay as they were, so nothing you want to read is hidden.
 - Fixed: Brick and Nook no longer start a campfire. They have no fire, so everybody sat down around nothing.
+- Fixed: in Brick's pyramid the helpers and the mummy walked inside the message box instead of on its edge, and the pyramid's dark door stayed behind when the rest had sunk into the ground. The hamster from behind Nimbo's screen and Rollo's egg stood too low as well.
 
 ## 1.5.0 — 2026-12-29
 

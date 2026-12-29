@@ -42,6 +42,7 @@
 - **A newspaper for every month.** On the last day of a month **The Monthly Pixel** comes out and lies in the book: the best picture on the front page, the new clothes, how long you were together, how many easter eggs you saw, and a second page with the best of the rest. Click it to share it as a picture or a film, or to put another picture on the front page. Months you already have in the book get one too, only their hours and new clothes nobody had written down yet.
 - **Share their singing.** Beside **Still** and **Moving** there is **With sound** now, for every moment in which they sang, played or made a noise. It makes a short video that plays right inside a chat such as Discord. Only the mascots' own sounds are in it, never what else plays on your computer. If you have switched their sounds off they are in the video all the same, and a line tells you so before you share it.
 - **They walk over to the other screen.** Whoever wanted to be on the other screen used to take one jump there, across the whole screen and through the taskbar. Now they walk to where the two screens meet and hop across there. It is the same with a window further away: they walk until they are under it and jump up. Only those who can fly still fly.
+- Fixed: in Brick's pyramid the helpers and the mummy walked inside the taskbar instead of on its edge, and the pyramid's dark door stayed behind when the rest had sunk into the ground. The hamster from behind Nimbo's screen and Rollo's egg stood too low as well.
 
 ## 0.3.0
 
