@@ -5,6 +5,7 @@
 - New: Dunk, a mallard with manners and the cousin of Gus. He bows, he knocks, he has tea, plays the violin, and gives back what Gus took. He has 32 secrets, 41 looks (one of them a real devil), a river and a parlour to stand in, and three scenes against Gus: a duel with a glove, a slice of bread that is to be shared fairly, and a shoe that finds its way home. Gus wins most of them. Dunk stays polite.
 - New: Lump, a fat cat who has never walked a step, and the three mice who carry the cushion. Lump lies on everything that was ever lost, pays the staff in cheese, plays the triangle when the time has come, and has 29 secrets and 43 looks, with something for each of the mice in most of them. Whoever has a warm back can be a lap: Lump is set down on it and falls asleep, and then nobody dares to move.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
+- Fixed: whoever sat in Gus's nest stayed up in quiet hours. Now they get out of it and hide like everybody else.
 
 ## 1.5.0 — 2026-12-29
 
