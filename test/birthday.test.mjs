@@ -78,10 +78,12 @@ for (const p of packs) {
     }
   });
   test(`${p.id}'s cake hat stays whole in everything it does`, () => {
+    const still = look => [...p.draw(p.states.idle[0], 0, look)];
+    assert.notDeepEqual(still({ outfit: HATS[2] }), still({}), 'it is on');
     for (const id of Object.keys(p.anims)) {
       const n = p.total(id);
       for (const f of new Set([0, Math.floor(n / 2), n - 1]))
-        assert.doesNotThrow(() => p.draw(id, f, p.dress(HATS[2], p.colours[0]?.id)), `${id} ${f}`);
+        assert.doesNotThrow(() => p.draw(id, f, { outfit: HATS[2] }), `${id} ${f}`);
     }
   });
 }
