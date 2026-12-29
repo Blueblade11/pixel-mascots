@@ -73,7 +73,7 @@ export function framed(r, cut, most = 200) {
     q('#8a5a1c', EDGE - 2, EDGE + h + 1, w + 4);
     q(D, EDGE - 1, EDGE - 1, w + 2, h + 2);
     const [see, v] = make(w, h);
-    v.drawImage(backdrop({ w, h, feet, ...lookOf(r) }), 0, 0);
+    v.drawImage(backdrop({ w, h, feet, ...lookOf(r), aside: Math.round(w / 2 - (a + c) / 2) }), 0, 0);
     dim(v, cut, w, h);
     v.drawImage(cut, Math.round(w / 2 - (a + c) / 2), feet - r.ground);
     /* the light on the glass */

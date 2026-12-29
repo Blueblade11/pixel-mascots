@@ -2,7 +2,29 @@
    cast: who is there, from left to right. before: how long they just stand there first. */
 const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'moby', 'gus'],
   together = id => `film.world.together.play('${id}', null, true)`;
+/* several of a kind: the first lives here, and the others visit, each in a colour of its own */
+const several = (pack, colours, at, seconds, id, more) => ({
+  cast: [pack],
+  at: { [pack]: at[0] },
+  friends: colours.map((colour, i) => ({ id: `${pack}@${i + 1}`, pack, colour, at: at[i + 1] })),
+  before: 1,
+  seconds,
+  start: `film.world.together.play('${id}', film.pet('${pack}'), true)`,
+  ...more,
+});
 export const TAKES = {
+  tilt: several('gus', ['grey'], [0.25, 0.75], 26, 'tilt'),
+  vee: several('gus', ['grey', 'night'], [0.5, 0.3, 0.7], 27, 'vee'),
+  heist: several('gus', ['grey', 'night', 'gold'], [0.2, 0.4, 0.6, 0.8], 34, 'heist'),
+  wall: several('brick', ['sand', 'moss', 'berry', 'slate', 'china'], [0.5, 0.2, 0.32, 0.65, 0.8, 0.9], 23, 'wall'),
+  shimmer: several('rollo', ['teal', 'pink', 'coral'], [0.4, 0.15, 0.65, 0.88], 20, 'shimmer'),
+  street: several('nook', ['oak', 'barn', 'harbour', 'plum'], [0.5, 0.2, 0.35, 0.65, 0.8], 24, 'street'),
+  tempest: several('nimbo', ['dusk', 'mint'], [0.5, 0.25, 0.75], 20, 'tempest'),
+  fountains: several('moby', ['orca', 'coral', 'mint'], [0.4, 0.15, 0.65, 0.9], 30, 'fountains'),
+  taller: several('cobble', ['blue', 'green'], [0.5, 0.25, 0.75], 24, 'taller'),
+  standoff: several('bruno', ['cocoa'], [0.3, 0.7], 27, 'standoff'),
+  bathhouse: several('bruno', ['sand', 'rose'], [0.2, 0.5, 0.8], 27, 'bathhouse'),
+  pile: several('bruno', ['cocoa', 'slate', 'sand'], [0.4, 0.15, 0.65, 0.88], 40, 'pile'),
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
   wire: {
     cast: LINE,
@@ -127,6 +149,25 @@ export const TAKES = {
   },
   listen: { cast: LINE, seconds: 34, start: together('listen') },
   band: { cast: LINE, seconds: 34, start: together('band') },
+  /* little wishes: a cloud, the pointer on it, a click, and the coin at the end: --height 320. Before it there is the coin of the day */
+  ...Object.fromEntries(
+    [
+      ['photo', 'bruno', 'photo', 33],
+      ['wear', 'cobble', 'wear', 14],
+      ['snack', 'moby', 'feed', 22],
+      ['bath', 'bruno', 'bruno', 28],
+    ].map(([id, who, wish, seconds]) => [
+      `wish-${id}`,
+      {
+        cast: id === 'photo' ? ['bruno', 'gus'] : ['rollo', who, 'gus'],
+        settings: { wishes: true, unlocked: false },
+        words: true,
+        before: 9,
+        seconds,
+        start: `film.wish('${who}', '${wish}')`,
+      },
+    ]),
+  ),
   /* only this one was made for the film. It has nothing behind it, to be laid over the others */
   title: { page: 'title.html', clear: true, cast: [], before: 0.1, seconds: 1.2, start: `document.body.className = 'go'` },
 };

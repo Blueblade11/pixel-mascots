@@ -35,6 +35,11 @@ export function aim(m, only) {
     box: [Math.max(0, a - left), Math.max(0, b - up), Math.min(SHEET.w, c - left), Math.min(tall, d - up)].map(Math.round),
   };
 }
+/* the scene of an easter egg behind them, if there is one */
+export function stageIn(l, at, lead) {
+  const all = l.flatMap(m => m.stages || []).filter(s => at.who.includes(s.by));
+  return all.find(s => s.by === lead) || all[0];
+}
 export function cutOut(m, at, only) {
   const [c, x] = make(SHEET.w, at.tall),
     seen = frame(m, only);
@@ -42,14 +47,22 @@ export function cutOut(m, at, only) {
   const parts = seen?.parts.filter(p => !p.pet || at.who.includes(p.pet));
   if (parts) print(x, parts, -at.left, -at.up);
   if (m.dark) c.dark = m.dark;
+  const on = stageIn([m], at, only)?.on;
+  if (on !== undefined) c.on = on;
   return c;
 }
-/* What a moving picture of one of them shows, and which of them it is: all of a scene, from its beginning to its end */
-export function round(list, i) {
+/* n of them, evenly, and `here` in any case */
+const some = (l, n, here) => {
+  const k = l.length / Math.max(1, n);
+  return k <= 1 ? l : l.filter((x, q) => x === here || !q || Math.floor(q / k) !== Math.floor((q - 1) / k)).slice(0, n);
+};
+/* What a moving picture of one of them shows, and which of them it is: all of a scene, from its beginning to its end.
+   from: when the music begins. What comes before it gets only a few pictures, because a video leaves it out */
+export function round(list, i, from = 0) {
   const { t, on } = list[i],
     all = list.filter(m => (on ? m.on?.run === on.run : Math.abs(m.t - t) <= SIDE)),
-    here = all.indexOf(list[i]),
-    k = Math.max(1, all.length / MOST),
-    l = k === 1 ? all : all.filter((_, q) => q === here || Math.floor(q / k) !== Math.floor((q - 1) / k)).slice(0, MOST);
+    before = all.filter(m => m.t < from),
+    few = Math.min(before.length, MOST / 6),
+    l = all.length <= MOST ? all : [...some(before, few, list[i]), ...some(all.slice(before.length), MOST - few, list[i])];
   return { l, still: Math.max(0, l.indexOf(list[i])) };
 }

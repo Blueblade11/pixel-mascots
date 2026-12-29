@@ -69,7 +69,7 @@ const picture = (pack, f, { fly, card, up = 0, blow }) => {
 
 export class Referee {
   /* watch: gives the x it keeps looking at from its post */
-  constructor(s, pack, watch) {
+  constructor(s, pack, watch, cast) {
     this.s = s;
     this.pack = pack;
     this.cell = s.u;
@@ -80,8 +80,8 @@ export class Referee {
     this.el = el('canvas', 'pxm-extra pxm-top', s.world.layer);
     this.el.style.width = W * this.cell + 'px';
     s.parts.add(this.el);
-    /* the one on Bruno is this one: while it works, he has nobody on his back */
-    this.home = s.world.pets.find(p => p.id === 'bruno' && p.on === s.pet.key) || null;
+    /* the one on Bruno is this one: while it works, he has nobody on his back. With friends it is the same Bruno on all screens */
+    this.home = (s.shared ? cast : s.world.pets).find(p => p.pack.id === 'bruno' && p.on === s.pet.key) || null;
     if (this.home) this.lone(true);
     s.risks.push(() => this.home && this.lone(false));
     let last = '';
@@ -140,12 +140,12 @@ export class Referee {
   async foul(p, tell) {
     const { s } = this,
       book = s.world.together.book,
-      red = (book.get(p.id) || 0) > 0,
+      /* friends' screens don't know what happened here before */
+      red = s.shared ? s.luck('red card') < 0.3 : (book.get(p.id) || 0) > 0,
       card = red ? 'red' : 'yellow',
       side = p.x > (p.view.x0 + p.view.x1) / 2 ? -1 : 1,
       sound = (name, o) => s.world.sounds.effect(name, { x: p.x, scene: s, ...o });
-    if (red) book.delete(p.id);
-    else book.set(p.id, 1);
+    if (!s.shared) red ? book.delete(p.id) : book.set(p.id, 1);
     await this.whistle();
     this.busy++;
     tell(p, async x => {
@@ -161,7 +161,7 @@ export class Referee {
     if (p.pack.sounds?.make?.protest) setTimeout(() => s.open && s.world.sounds.cue(p, 'protest'), red ? 1100 : 550);
     if (red) setTimeout(() => s.open && s.world.sounds.effect('boo', { loud: 0.5, scene: s }), 700);
     /* it lives on Bruno, so he gets his card with a kiss */
-    const kind = p.id === 'bruno';
+    const kind = p.pack.id === 'bruno';
     if (kind) s.burst(p.x, p.y - p.high, ['#ff7d9c', '#ffb3c4'], 10, 40 * s.u, 2 * s.u);
     const upset = tell(p, x => x.act(kind ? 'tap' : 'failed', { rate: 1.4 }), 4000);
     await s.wait(1500);
@@ -186,11 +186,16 @@ export class Referee {
 }
 /* somebody who might cheat this time, or nobody: those who are known for it a little more often */
 export const cheater = (all, s) =>
-  s.world.odds.rare('cheat', s.asked) ? one(all.flatMap(p => (p.pack.cheats ? [p, p, p] : [p]))) : null;
+  s.rare('cheat')
+    ? s.pickOne(
+        'who cheats',
+        all.flatMap(p => (p.pack.cheats ? [p, p, p] : [p])),
+      )
+    : null;
 /* how somebody looks who has to sit it out */
 export const sulks = p => ['sulk', 'grumpy'].find(id => p.pack.anims[id]) || p.pick('quiet');
 /* null when there is no bird to be had */
-export const referee = (s, watch) => {
+export const referee = (s, watch, cast) => {
   const pack = s.world.packs.find(p => p.id === 'bruno');
-  return pack && !s.still ? new Referee(s, pack, watch) : null;
+  return pack && !s.still ? new Referee(s, pack, watch, cast) : null;
 };

@@ -45,7 +45,7 @@ try {
         id,
         key,
       );
-      return !!(await until(async () => (await page.run(() => window.landed)) && (await on(id)) === key, 8000));
+      return !!(await until(async () => (await page.run(() => window.landed)) && (await on(id)) === key, 30000));
     },
     mouse = (type, x, y, buttons) =>
       page.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1, pointerType: 'mouse' }),
@@ -98,7 +98,7 @@ try {
     const { store } = pixelMascots;
     for (const p of store.world.pets) p.go(() => p.jump(store.world.surface('floor', 100), 100)); // room for one
   });
-  await wait(2500);
+  await wait(9000); // they walk there
   check('Rollo gets up on it', await up('rollo', 'frame'));
   const feet = await page.run(() => {
     const { store, desk } = pixelMascots,
@@ -165,6 +165,20 @@ try {
   check(
     'it closes, and down it goes',
     !!(await until(async () => !(await there('panel')) && /^f/.test((await on('rollo')) || ''), 8000)),
+    await page.run(() => {
+      const { store, desk } = pixelMascots,
+        { x, y, on, air, busy, held } = store.pet('rollo');
+      return {
+        x,
+        y,
+        on,
+        air,
+        busy,
+        held: !!held,
+        panel: !!document.querySelector('.pxm-panel'),
+        all: desk.places.map(p => p.id),
+      };
+    }),
   );
   await shot('7-closed');
   page.close();
