@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **They have birthdays.** Each mascot's counts from the day it moved in, which stands under **Care**. After a month it fetches a cupcake and blows out the candle. Every year the others roll in a cake on a trolley, everybody with a cake of their own, bring a present and sing. In it is a hat nobody can buy: a cake with a candle for every year. When four or more have theirs on the same day they share a big one. A party only begins while you are there, never during a film, the focus timer or quiet hours, and what was missed waits. Nobody wrote the day down until now, so for those who live with you already it is a guess: their first achievement, or the first of your days in a row.
+- **The website has moved** to [mascots.dumiflex.dev](https://mascots.dumiflex.dev/). Old links bring you there, and what your mascots learnt there and what you made in the workshop can come along with one click.
 - **They stand on the picture frame.** With **A picture frame on the desktop** on, they get up on it, walk along it and sit there, and somebody comes to see it when it is new. Carry it about and they hold on, unless you yank it. It rocks a little when somebody heavy jumps on it, and when you put it away they fall.
 - **Nothing comes out of thin air any more.** Everybody's movements were gone through picture by picture. Gus pulls his megaphone and his laptop out from under the wing again instead of just having them, and puts his sunglasses on with his beak. Rollo's hats, helmet and headphones come from behind his back, Nimbo's things slide out from behind him, Salty's golden glove and diamond come from behind the hat. Bruno's chick fetches what it carries, Brick's bricks and pigeon come from above, and snow, ice and flowers go one by one.
 - **And on the panel.** They can get up on its upper edge while it is open, beside the book, and come down when it closes. Both are one place under **Where they may go**.
@@ -24,6 +25,13 @@
 - Fixed: in the window of a picture everything jumped each time you pressed **Copy**, **Share** or **Save**, and **Discard this picture** was gone for a moment. What it says has a place of its own now, and nothing moves.
 - Fixed: somebody took a picture, stood there and waited, and no question came. It comes now also when they had a long way to the camera, when whoever took it has gone in somewhere, when you had the panel open, and while a hat lies upside down on the ground. When they are called away before they press the button, somebody else or the bird takes the picture.
 - Fixed: on wide pictures and in wide views, pieces of a window or a sliding door no longer turn up on the wrong side of the wall. This was in the rooms of Rollo, Bruno, Gus, Nimbo and Nook.
+- **Pictures show what happened.** Many of them were taken a moment too early or too late, so you saw somebody running and not how they fell. The best part of a scene decides now, whatever belongs to it is in the picture (the goal, the gate, the ice, the bridge), and what is far apart moves closer together.
+- **Light and effects are in.** When a scene makes it dark, puts somebody in a spotlight, floods the room or lets lights go round, the picture and the film have it too.
+- **Films show all of it,** from the first moment of a scene to its last.
+- **Whoever joins in belongs to it.** When Bruno walks over Brick's bridge, he is in the picture, in its text and in the list of who was there.
+- **Nobody stands behind somebody else.** With all of them out there isn't room for everybody side by side. Whoever fits is in the picture with their whole face, and the text names the others too. A tower of them fits from top to bottom.
+- Fixed: in some pictures everybody stood below the ground or hung in the air above it, when they were on a window or in the middle of a jump.
+- Fixed: Brick and Nook no longer start a campfire. They have no fire, so everybody sat down around nothing.
 - **Easter eggs fit two screens of different height.** What marches, flies, falls or floats through them keeps to the floor, the edges and the top of the screen it is on. In Brick's "One of them moved" the bricks on the lower side of two screens used to stand below the edge, where nobody could see them. The same is fixed in about 25 other easter eggs and scenes, and water stands on the floor of each screen now.
 
 ## 0.3.0

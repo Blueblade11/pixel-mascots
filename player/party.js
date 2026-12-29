@@ -174,11 +174,13 @@ export class Party {
     const c = s.prop(pics[1], at, base + 3 * u, '', { of: p, behind: true }),
       lights = () => pics[1].lights.map(([a, b]) => [at + (a - 38) * u, base - (80 - b) * u]),
       out = this.burn(s, k => c.show(pics[k].px));
+    s.shot([p], c);
     p.dir = Math.sign(at - p.x) || p.dir;
     s.set(p.pick('quiet'));
     await s.wait(900);
     s.says(p, one(['One month already!', 'Make a wish …']), 1700);
     await s.play(p.pick('nod'));
+    s.best([p], c);
     await this.blow(s, p, lights, teller(s, []));
     out();
     this.held(x);
@@ -197,6 +199,7 @@ export class Party {
       stick.at(lerp(a, p.x, e), lerp(b + 9 * u, p.y - p.pack.body.h * p.cell * 0.3, e) - 22 * u * hill(k));
       if (k > 0.6) stick.el.classList.add('pxm-back');
     });
+    s.endShot();
     stick.away(0);
     c.away(0);
     await this.eats(s, p, at);
@@ -482,7 +485,7 @@ export class Party {
     /* ---- they sing ---- */
     for (const q of [me, ...guests]) tell(q, async p => void faces(p));
     await s.wait(500);
-    s.shot?.(me, car, top);
+    s.shot(stars, car, top);
     const names = stars.length > 2 ? '' : stars.map(q => q.name).join(' & '),
       tune = s.music('birthday', { loud: 0.6 });
     s.each(l, p => p.loop(p.pick(stars.includes(p) ? 'happy' : 'sing')));
@@ -507,6 +510,7 @@ export class Party {
     });
     await s.wait(500);
     /* ---- and out ---- */
+    s.best(stars, car, top);
     await s.all(stars.map(p => this.blow(s, p, lights, tell)));
     out();
     tune.stop();
@@ -541,6 +545,7 @@ export class Party {
     );
     /* ---- and everybody dances ---- */
     await this.dance(s, l, crew, tell);
+    s.endShot();
     /* the little ones take it away. The candle is out, nobody holds the handle any more */
     for (const q of [me, ...guests]) tell(q, async p => void (p.looks = null));
     if (!crew.length) crew = pushers(way);
