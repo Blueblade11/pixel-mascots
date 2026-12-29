@@ -112,7 +112,7 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 <p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="Три мыши несут Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="Пугается огурца"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="Лапка на удачу"></p>
 
-Анимаций: 141, каждая есть и в виде GIF в [`mascots/lump/gifs/`](../../mascots/lump/gifs).
+Анимаций: 145, каждая есть и в виде GIF в [`mascots/lump/gifs/`](../../mascots/lump/gifs).
 
 ## Свои маскоты
 

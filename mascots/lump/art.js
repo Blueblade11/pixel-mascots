@@ -214,6 +214,8 @@ const MOUSE = ['......KKKK...', '.....KPPLLK..', '..KKKKPPMMKK.', '.KLLLLPMMMMMK
 /* under the cushion there is no room for a hat: it is pushed down over the ears, and springs up again outside */
 const pressed = (rows, o) => (o.low ? [rows[Math.max(0, rows.length - 2)], rows.at(-1)] : rows);
 const mouse = (d, x, y, o = {}, look = LOOK) => still(() => {
+  /* a bow, seen from the side: the front of it goes down, the feet stay */
+  if (o.side && o.bow) { const t = layer(), k = o.side < 0 ? -1 : 1, X = Math.round(x), fl = (Math.round(y) + OY) * W + W; mouse(t, x, y, { ...o, bow: 0 }, look); for (let i = t.length - 1; i >= 0; i--) if (t[i]) { const n = Math.round(4 * o.bow * clamp(k * (X + k * 3 - (i % W - OX)) / 9)), j = i + n * W; if (i >= fl - 2 * W) { d[i] = d[i] || t[i]; } else if (j < fl) d[j] = t[i]; } return; }
   x = Math.round(x); y = Math.round(y); const R = o.ramp || suitOf(look)?.m || toneOf(look)[3], [dk, md, hi] = R, FD = mix(dk, INK, .25), q = Math.max(0, Math.round(o.sq || 0)), suit = suitOf(look), hat = o.bare ? null : wears(look).map(k => MINI[k]).find(Boolean);
   suit?.mouse?.(d, x, y, o, 'back');
   if (o.side) {
@@ -292,7 +294,7 @@ const head = (d, P, o, C) => {
     if (!suit?.plain) dyed(t, s, F, l => { for (const [i, j, w, h] of [[-1, -7, 2, 5], [-5, -7, 2, 4], [4, -7, 2, 4], [-13, 2, 4, 1], [-13, 5, 4, 1], [9, 2, 4, 1], [9, 5, 4, 1]]) rect(l, x + i + (h > 1 ? Math.round(P.fx * .6) : 0), y + j, w, h); }, C[1]);
     suit?.face?.(t, S, s); const Q = suit?.own ? COLOURS[o.colour] || COLOURS.cream : C; if (suit?.own) face(t, x, y - 2, P, o, Q); else face(t, x, y - 2, P, o, C[5] ? [C[5], ...C.slice(1)] : C); suit?.mask?.(t, S);
     if (P.shades) { const y0 = y - Math.round(P.shadesUp || 0); row(t, x + P.fx, y0 - 3, INK, [-9, 0, 19, 1], [-8, 1, 7, 3], [2, 1, 7, 3], [-7, 4, 5], [3, 4, 5]); row(t, x + P.fx, y0 - 3, '#8f8bb8', [-7, 1, 2], [3, 1, 2]); }
-    const hat = P.nohat ? 0 : on.find(k => HATS[k]); if (hat) { const h = HATS[hat]; if (typeof h === 'function') h(t, x, y, S); else { const [rows, c, pal, down = 0] = h; inked(t, x - c, y - 4 - rows.length + down, rows, pal); } } suit?.hat?.(t, x, y, S);
+    const hat = P.nohat ? 0 : on.find(k => HATS[k]); if (hat) { const h = HATS[hat]; if (typeof h === 'function') h(t, x, y, S); else { const [rows, c, pal, down = 0] = h; inked(t, x - c, y - 4 - rows.length + down, rows, pal); } } if (!P.nohat) suit?.hat?.(t, x, y, S);
     o.onHead?.(t, x, y);
   });
   /* a tilted head: its rows step to the side, so the face keeps every pixel */
@@ -536,10 +538,41 @@ Object.assign(SUITS, {
   /* the star postie: a cap, and the bag at the side */
   postie: { hat: (t, x, y) => { part(t, l => blob(l, [[x - 11, y - 6], [x - 13, y - 12], [x - 4, y - 16], [x + 6, y - 16], [x + 13, y - 12], [x + 11, y - 6]]), [POST.s, POST.b, POST.h], { n: 2 }); rim(t, x, y - 8, 11, 3, [POST.q, POST.r, '#ff8a86']); part(t, l => blob(l, [[x - 13, y - 5], [x, y - 6], [x + 10, y - 5], [x + 6, y - 3.4], [x - 11, y - 3]]), [POST.k], { n: 1 }); badge(t, x, y - 11, 1); }, on: (d, S) => { if (S.P.sit > .5) { part(d, l => curve(l, [[28, 26], [34, 32], [42, 36], [50, 42]], 2, 2), [POST.q], { tidy: false }); satchel(d, 49, 34, 12, 9); return; } const q = S.P.sq - S.P.puff, n = S.P.nap; part(d, l => curve(l, [[45 - n * 2, 23.6 + n * 4 + q], [49, 28 + n * 2], [49, 32], [48, 36]], 2, 2), [POST.q], { tidy: false }); satchel(d, 49, 33 + Math.round(q * .5), 14, 10); }, mouse: (d, x, y, o, w) => { if (w === 'front') mini(d, x, y, o, ['.bbbbb.', 'bbyybbb', '.rrrrr.', 'kkk....'], POST, 1); } },
   /* the king: velvet and ermine, and the crown goes with it */
-  court: { hat: (t, x, y) => { part(t, l => ell(l, x, y - 10, 9, 6), VELVET, { n: 1 }); part(t, l => poly(l, [[x - 10, y - 5], [x - 12, y - 16], [x - 6, y - 11], [x, y - 19], [x + 6, y - 11], [x + 12, y - 16], [x + 10, y - 5]]), GOLD, { n: 2 }); rim(t, x, y - 7, 11, 3, FLUFF); for (const i of [-7, -1, 5, 9]) rect(t, x + i, y - 6, 1, 1, INK); for (const [i, j, c] of [[-12, -17, SKY[1]], [0, -20, REDS[1]], [12, -17, SKY[1]]]) part(t, l => ell(l, x + i, y + j, 1.6, 1.6), [c], { tidy: false }); rect(t, x - 1, y - 11, 3, 3, REDS[1]); rect(t, x - 1, y - 11, 1, 1, '#ffb0b8'); }, on: (d, S) => { const q = S.P.sq - S.P.puff, n = S.P.nap * 4; if (S.P.sit > .5) { part(d, l => { blob(l, [[28, 22], [21, 34], [18, 46], [27, 46], [29, 34]]); blob(l, [[48, 22], [55, 34], [58, 46], [49, 46], [47, 34]]); }, VELVET, { n: 2 }); return; } part(d, l => blob(l, [[33, 26 + q + n], [44, 22 + q + n], [55, 26 + q + n], [61, 34 + q], [64, 47], [57, 49], [46, 44], [36, 45]]), VELVET, { n: 3 }); part(d, l => curve(l, [[36, 44], [46, 43], [56, 50], [64, 47]], 4, 4), FLUFF, { n: 1 }); for (const [x, y] of [[40, 43], [46, 44], [52, 46], [58, 48]]) rect(d, x, y, 1, 2, INK); star(d, 50, 33 + Math.round(q), 2, GOLD[1]); }, collar: (d, S) => { part(d, l => poly(l, nape(S, -1.4, 2.3, 5, 1.2)), FLUFF, { n: 1 }); const e = nape(S, -1.2, 2.2, 5, 1.12); for (const i of [1, 5, 9, 12, 15]) rect(d, e[i][0], e[i][1] - 2, 1, 2, INK); const [x, y] = chin(S); part(d, l => ell(l, x, y, 2.4, 2.4), GOLD, { tidy: false }); }, mouse: (d, x, y, o, w) => { if (w === 'front') mini(d, x, y, o, ['.bbb.', 'bbbbb'], { b: VELVET[1] }, 1); } },
+  king: { hat: (t, x, y) => { part(t, l => ell(l, x, y - 10, 9, 6), VELVET, { n: 1 }); part(t, l => poly(l, [[x - 10, y - 5], [x - 12, y - 16], [x - 6, y - 11], [x, y - 19], [x + 6, y - 11], [x + 12, y - 16], [x + 10, y - 5]]), GOLD, { n: 2 }); rim(t, x, y - 7, 11, 3, FLUFF); for (const i of [-7, -1, 5, 9]) rect(t, x + i, y - 6, 1, 1, INK); for (const [i, j, c] of [[-12, -17, SKY[1]], [0, -20, REDS[1]], [12, -17, SKY[1]]]) part(t, l => ell(l, x + i, y + j, 1.6, 1.6), [c], { tidy: false }); rect(t, x - 1, y - 11, 3, 3, REDS[1]); rect(t, x - 1, y - 11, 1, 1, '#ffb0b8'); }, on: (d, S) => { const q = S.P.sq - S.P.puff, n = S.P.nap * 4; if (S.P.sit > .5) { part(d, l => { blob(l, [[28, 22], [21, 34], [18, 46], [27, 46], [29, 34]]); blob(l, [[48, 22], [55, 34], [58, 46], [49, 46], [47, 34]]); }, VELVET, { n: 2 }); return; } part(d, l => blob(l, [[33, 26 + q + n], [44, 22 + q + n], [55, 26 + q + n], [61, 34 + q], [64, 47], [57, 49], [46, 44], [36, 45]]), VELVET, { n: 3 }); part(d, l => curve(l, [[36, 44], [46, 43], [56, 50], [64, 47]], 4, 4), FLUFF, { n: 1 }); for (const [x, y] of [[40, 43], [46, 44], [52, 46], [58, 48]]) rect(d, x, y, 1, 2, INK); star(d, 50, 33 + Math.round(q), 2, GOLD[1]); }, collar: (d, S) => { part(d, l => poly(l, nape(S, -1.4, 2.3, 5, 1.2)), FLUFF, { n: 1 }); const e = nape(S, -1.2, 2.2, 5, 1.12); for (const i of [1, 5, 9, 12, 15]) rect(d, e[i][0], e[i][1] - 2, 1, 2, INK); const [x, y] = chin(S); part(d, l => ell(l, x, y, 2.4, 2.4), GOLD, { tidy: false }); }, mouse: (d, x, y, o, w) => { if (w === 'front') mini(d, x, y, o, ['.bbb.', 'bbbbb'], { b: VELVET[1] }, 1); } },
 });
 SLOTS.head = Object.keys(HATS); SLOTS.neck = Object.keys(NECKS); SLOTS.full = Object.keys(SUITS);
 const OUTFITS = ['plain', ...SLOTS.neck, ...SLOTS.head, ...SLOTS.full];
+/* ---- his place at court ---- */
+{
+const LILA = ['#6a4aa0', '#9a78d0', '#cdb4f2'], WINE = ['#5c1626', '#96283e', '#c9506a'], SILV = ['#7d86a5', '#c3cbe0', '#ffffff'], TEAL2 = ['#14555f', '#1f8390', '#6cc8cc'];
+/* a mantle over the back, or over both shoulders when he sits up */
+const mantle = (d, S, C, E) => { const q = S.P.sq - S.P.puff, n = S.P.nap * 4; if (S.P.sit > .5) { part(d, l => { blob(l, [[28, 22], [21, 34], [18, 46], [27, 46], [29, 34]]); blob(l, [[48, 22], [55, 34], [58, 46], [49, 46], [47, 34]]); }, C, { n: 2 }); return; } part(d, l => blob(l, [[33, 26 + q + n], [44, 22 + q + n], [55, 26 + q + n], [61, 34 + q], [63, 46], [56, 48], [46, 45], [36, 45]]), C, { n: 3 }); if (E) part(d, l => curve(l, [[36, 45], [46, 44], [56, 49], [63, 46]], 2.6, 2.6), E, { n: 1 }); };
+Object.assign(SUITS, {
+  /* keeper of the treasure. He sleeps on it */
+  court: {
+    on: (d, S) => { const q = S.P.sq - S.P.puff, n = S.P.nap * 4, B = d.slice(); mantle(d, S, TEAL2, null); const s = d.map((c, i) => (c !== B[i] && c !== INK ? 1 : null));
+      if (S.P.sit > .5) { inside(d, s, l => { for (const m of [-1, 1]) { line(l, 38 + m * 11, 24, 38 + m * 18, 45, 1, 1); } }, GOLD[1]); inside(d, s, l => rect(l, 14, 44, 50, 2), GOLD[1]); return; }
+      /* folds that run from the neck to the hem, and a brocade of keys and stars */
+      inside(d, s, l => { for (const [a, b, c, e] of [[43, 24, 41, 45], [49, 25, 50, 46], [55, 29, 58, 46]]) line(l, a, b + q + n, c, e, 1); }, TEAL2[0]); inside(d, s, l => { for (const [a, b, c, e] of [[44, 24, 42, 45], [50, 26, 51, 46]]) line(l, a, b + q + n, c, e, 1); }, mix(TEAL2[1], TEAL2[2], .4));
+      for (const [x, y] of [[46.4, 30], [53.6, 34], [46, 38], [54.6, 41]]) { const v = Math.round(y + q + n * .7); rect(d, x, v - 1, 1, 3, GOLD[1]); rect(d, x - 1, v, 3, 1, GOLD[1]); rect(d, x, v, 1, 1, GOLD[2]); }
+      part(d, l => curve(l, [[36, 45], [46, 44], [56, 49], [63.6, 45.6]], 3.2, 3.2), WINE, { n: 1 }); for (const [x, y] of [[41, 44], [46, 45], [51, 46], [56, 47], [60, 47]]) rect(d, x, y, 2, 1, GOLD[1]); },
+    collar: (d, S) => { part(d, l => poly(l, nape(S, -1.3, 2.2, 3.4, 1.1)), GOLD, { n: 1, tidy: false }); nape(S, -1.3, 2.2, 3, 1.1).slice(0, 17).forEach(([x, y], i) => { if (i % 2) rect(d, x, y - 1, 1, 2, GOLD[0]); }); },
+    over: (d, S) => { const [x, y] = chin(S), k = S.P.sit > .5 ? 1 : -3, key = (a, b, C) => { part(d, l => { ell(l, a, b, 2.4, 2.2); rect(l, a - 1, b + 2, 2, 5); rect(l, a + 1, b + 4, 2, 1); rect(l, a + 1, b + 6, 2, 1); }, C, { tidy: false }); rect(d, a - 1, b - 1, 2, 2, INK); }; key(x + 3, y + k + 1, GOLD); key(x - 1, y + k + 1, SILV); },
+    mask: (t, { x, y }) => { const R = '#7a4c08'; for (const [i, j] of [[3, -4], [4, -4], [5, -4], [6, -4], [7, -4], [2, -3], [8, -3], [2, 2], [8, 2], [3, 3], [4, 3], [5, 3], [6, 3], [7, 3]]) rect(t, x + i, y + j, 1, 1, R); for (let j = -2; j < 2; j++) { rect(t, x + 1, y + j, 1, 1, R); rect(t, x + 9, y + j, 1, 1, R); } rect(t, x + 3, y - 4, 2, 1, GOLD[1]); rect(t, x + 1, y - 2, 1, 2, GOLD[1]); for (const [i, j] of [[9, 3], [10, 5], [10, 7], [9, 9]]) { rect(t, x + i, y + j, 1, 1, GOLD[1]); rect(t, x + i, y + j + 1, 1, 1, R); } },
+    hat: (t, x, y) => { const s = part(t, l => { ell(l, x + 1, y - 10, 12.6, 5); ell(l, x + 10, y - 7, 4.6, 3.6); }, WINE, { n: 2 }); inside(t, s, l => { for (const [a, b] of [[-6, -8], [0, 0], [6, 8]]) line(l, x + a * .4 + 1, y - 14, x + b, y - 7, 1); }, WINE[0]); rim(t, x, y - 7, 10, 2, GOLD);
+      part(t, l => ell(l, x + 1, y - 15, 1.6, 1.4), GOLD, { tidy: false }); line(t, x + 3, y - 15, x + 13, y - 10, GOLD[1]); line(t, x + 13, y - 10, x + 14, y - 5, GOLD[1]); part(t, l => poly(l, [[x + 13, y - 6], [x + 15.6, y - 6], [x + 16.6, y], [x + 12, y]]), GOLD, { tidy: false }); rect(t, x + 14, y - 3, 1, 3, GOLD[0]); },
+    cushion: (d, dent) => { /* a heap: one gold mass, coins lying on it as bright rims, a few standing out of the edge */
+      const D = ['#a86d12', '#e0a02c', '#ffd766'], s = part(d, l => { blob(l, [[9.6, 51.4], [12, 47.6], [17, 45], [26, 43.2], [40, 43.6], [54, 43], [61, 44.6], [66, 47.6], [68, 51.4], [54, 52], [38, 52], [22, 52]]); for (const x of [15, 21, 28, 35, 42, 49, 56, 62]) ell(l, x, 51.2, 3, 1.4); }, D, { n: 1 }), t = layer();
+      const c3 = (x, y, e = 0) => { part(d, l => ell(l, x, y, 2.9, e ? 2.4 : 1.9), GOLD, { tidy: false, ink: '#7d4f0a' }); rect(d, x - 1, y - 1, 2, 1, D[2]); rect(d, x, y, 2, 1, e ? GOLD[0] : GOLD[1]); };
+      for (const [x, y, e] of [[18, 45.4], [25, 44.6, 1], [32, 45], [46, 45], [53, 44.4, 1], [60, 46], [14, 48, 1], [22, 47.6], [36, 47.6, 1], [43, 48], [56, 48.4], [65, 49.4], [11.6, 51], [18, 50.8, 1], [25, 51], [32, 50.6], [39, 51, 1], [46, 50.8], [53, 51, 1], [60, 50.8]]) c3(x, y, e);
+      for (const [x, y, C] of [[29, 48, REDS], [50, 48, SKY], [16, 49, LILA], [60, 48.4, LEAF]]) { part(d, l => poly(l, [[x - 2.4, y - .6], [x - 1, y - 2], [x + 1.4, y - 2], [x + 2.8, y - .6], [x, y + 2.4]]), C, { tidy: false }); }
+      /* a goblet on its side of the heap, and pearls that hang over the edge */
+      part(d, l => { poly(l, [[9, 38], [16, 38], [15, 42.4], [13.4, 43.6], [11.6, 43.6], [10, 42.4]]); rect(l, 12, 43, 1.4, 3); rect(l, 10, 46, 6, 1.4); }, GOLD, { tidy: false }); rect(d, 10, 38, 6, 1, WINE[1]); rect(d, 12, 40, 2, 2, REDS[1]);
+      for (let i = 0; i <= 8; i++) { const x = 38 + i * 1.8, y = 50 + 2.4 * Math.sin(i / 8 * Math.PI); rect(d, x, y, 2, 2, i % 2 ? '#d9d4ec' : WHITE); } },
+    mouse: (d, x, y, o, w) => { if (w === 'front') mini(d, x, y, o, ['.ggg.', 'yyyyy'], { y: GOLD[1], g: TEAL2[1] }, 1); } },
+});
+}
+for (const all of [SLOTS.full, OUTFITS]) if (!all.includes('court')) all.push('court');
 
 /* ---- the animations ----
    pose(f)       numbers from REST to change, plus an eye, a mouth (say) and the mice (m)
@@ -960,6 +993,41 @@ Object.assign(EXTRA_, { kitten, KITTENS, mouse: (d, x, y, f, o = {}) => mouse(d,
 /* the wire of the spy: that one is for the staff. One of them walks up to it and has three bites */
 add('steal-wire', 'part', 'Has somebody for that', { len: 96, once: 1, keep: 1, pose: f => { const x = f < 40 ? lerp(24, 5, ramp(f, 4, 16)) : lerp(5, 24, ramp(f, 72, 86)), mv = f > 4 && f < 16 || f > 72 && f < 86, b = [24, 40, 56].some(t => f >= t - 2 && f < t + 3), c = f >= 60 && f < 72; return { ...twoLeft(bump(f, 0, 8, 82, 92)), lx: -1, ly: .6, eye: f > 34 && f < 37 ? 'shut' : f > 58 ? 'slit' : 'calm', say: f > 60 ? 'smug' : '', tail: Math.round(wave(f, 2)), m0x: x - 24 - (b ? 1 : 0), m: [mv ? { ...legs(f, 6, 1.6, 2), side: f < 40 ? 1 : -1, z: 2 } : f >= 16 && f <= 72 ? { side: 1, a: [-2, b ? -2 : 0], b: [3, 0], shut: b, z: 2, wide: c } : {}, { up: f > 14 && f < 64, gx: -1 }, { up: f > 14 && f < 64, gx: -1 }] }; } });
 const EXTRA = EXTRA_;
+/* ---- at court ---- */
+/* He counts it every evening. It is always one short, and it is always the same mouse */
+const coins6 = (d, x, y, n, tip = 0) => { for (let i = 0; i < n; i++) part(d, l => ell(l, x + (i % 2 ? .5 : -.3) + (i === n - 1 ? tip : 0), y - 1 - i * 2.6, 4, 1.6), GOLD, { tidy: false }); };
+/* one coin after the other goes from the heap onto the stack: where his paw is while it does, and whether it has one */
+const COUNT = f => { const n = clamp(Math.floor((f - 32) / 15), 0, 4), t = clamp(f - 32 - 15 * n, 0, 15), top = 52.6 - 2.6 * n, u = t < 9 ? go(t, 1, 8) : 1 - go(t, 10, 15); return { n: f < 32 ? 0 : n + (t >= 9 ? 1 : 0), x: lerp(18, 5, u), y: lerp(47, top - 4, u) - 7 * arc(u), has: t < 9 && f >= 32 && f < 107 }; };
+add('audit', EGG, 'One is missing', { len: 264, once: 1, keep: 1, reward: 'tip', pose: f => {
+  const g = f > 240 ? 263 - f : f, S = setDown(g, 2, 26, [-14, 68, 80]), c = COUNT(f), pat = f > 176, k = pat ? bump(f, 180, 190, 206, 216) : bump(f, 26, 33, 106, 112), arm = part2(reach(pat ? 5 : c.x, pat ? 36 + (f % 12 < 6 ? 0 : 2) : c.y, { cy: 9 }), k), mad = f > 144 && f < 178;
+  return { ...S, ...arm, eye: mad ? 'mad' : f > 110 ? (f < 145 ? 'slit' : f > 214 && f < 238 ? 'shut' : 'calm') : 'calm', say: f > 184 && f < 214 ? 'smug' : '', lx: f > 112 && f < 144 ? (f % 32 < 16 ? 1 : -1) : -1, ly: f > 32 && f < 106 ? 1 : 0,
+    m: S.m.map((m, i) => (f > 26 && f < 240 ? (i ? { gx: f > 112 && f < 144 ? (i === 1 ? 1 : -1) : -1, wide: mad, happy: f > 186 && f < 236 } : { gx: f < 144 ? -1 : 1, shut: f > 172 && f < 182, wide: f > 150 && f < 166, arms: f > 150 && f < 172 ? 'up' : 0, up: f > 112 && f < 144 && f % 16 < 4 }) : m)) }; },
+  near: (d, f, P) => { const c = COUNT(f); if (c.has) { const [x, y] = hand(P); coins6(d, x, y + 3.4, 1); } },
+  bg: (d, f) => { const N = f < 170 ? COUNT(f).n : 6, down = go(f, 230, 242); if (N && down < 1) sunk(d, 1 - down, 20, l => coins6(l, 5, 55, N)); },
+  fx: (d, f) => { if (f > 148 && f < 170) { const u = ramp(f, 158, 169), r = go(f, 148, 154); coins6(d, lerp(-14, 5, u), lerp(lerp(56, 47, r), 42, u) - 9 * arc(u), 1); }
+    const b = Math.min(ramp(f, 110, 115), 1 - ramp(f, 138, 144)); if (b > 0) bubble(d, -2, -2, 22, 15, (x, y, l) => { ITEMS.coin(l, x + 8, y + 12); word(l, x + 16, y + 5, '?'); }, b);
+    if (f > 170 && f < 206) twinkle(d, f + 6, [[-3, 36, 0], [12, 44, 20]]); if (f > 214 && f < 238) zz(d, f, 12, 30); } });
+/* ---- the other king ----
+   He out-stares him. The staff has made up its mind: it goes over and bows, and nobody is left to carry the cushion. The bird takes the crown at frame TAKEN */
+const TAKEN = 104;
+add('outranked', OTHERS, 'There can only be one', { len: 216, once: 1, keep: 1, pose: f => {
+  const t = clamp((f - 26) / 5), fall = t * t, hit = bump(f, 30, 32, 36, 48), out = [-21, -8, 5], P = { cy: Math.round(9 * fall), by: f > 26 && f < 31 ? -2 : 0, sq: Math.round(5 * hit), dent: hit, ch: hit > .3 ? 2 : 0, noshadow: 0 };
+  out.forEach((x, i) => { P[`m${i}x`] = (x - SLOT[i]) * ramp(f, 16 + i, 32 + i * 3); });
+  const b = f > 44 ? Math.max(0, Math.sin((f - 44) * TAU / 30 - .6)) : 0;
+  return { ...P, eye: f < 28 ? 'mad' : f < 58 ? 'wide' : f < TAKEN - 6 ? 'calm' : f < TAKEN + 22 ? 'wide' : f < 160 ? 'slit' : 'shut', lx: -1, ly: f > TAKEN - 14 && f < TAKEN + 24 ? -1 : 0, back: hit > .3 ? .8 : 0, nohat: f >= TAKEN ? 1 : 0, nap: go(f, 156, 176), puff: f > 176 ? (wave(f, 1) > .3 ? 1 : 0) : 0, lift: hit, say: '',
+    m: out.map((x, i) => (f < 16 ? { gx: -1, up: i === 1 } : f < 32 + i * 3 ? { ...legs(f, 5, 2, 2), side: 1 } : { side: 1, shut: b > .2, bow: clamp(b * 1.6) })) }; },
+  fx: (d, f) => { if (f > 29 && f < 42) { const k = ramp(f, 29, 42); for (const [m, x] of [[-1, 12], [1, 66]]) for (const [i, j, r] of [[0, 0, 2.4], [5, -3, 1.8], [9, 0, 1.4]]) { const q = r * (1 - k); if (q > .5) ell(d, x + m * (i + 8 * k), 55 + j - 3 * k, q, q, '#b9b3cf'); } } if (f > 180) zz(d, f, 12, 30); } });
+/* Without a crown and without staff: he sleeps, until somebody sees to it (player/kings.js brings both back) */
+add('crownless', OTHERS, 'Is a cat for a moment', { len: 48, pose: f => ({ cy: 9, eye: 'shut', lx: -1, nap: 1, nohat: 1, puff: wave(f, 1) > .3 ? 1 : 0, m: [0, 1, 2].map(() => ({ gone: 1 })) }), fx: (d, f) => zz(d, f, 12, 30) });
+/* It lands on his head, the staff cheers, goes back to its places and lifts him up. Nothing has happened */
+add('recrowned', OTHERS, 'As if nothing had happened', { len: 120, once: 1, keep: 1, pose: f => {
+  const hit = bump(f, 0, 2, 5, 14), out = [-21, -8, 5], up = go(f, 54, 66), P = { cy: Math.round(9 * (1 - up)), sq: Math.round(3 * hit), ch: hit > .3 ? 2 : 0, nap: 1 - go(f, 12, 28), lift: 0, dent: bump(f, 62, 66, 68, 76) };
+  out.forEach((x, i) => { P[`m${i}x`] = (x - SLOT[i]) * (1 - ramp(f, 34 + (2 - i) * 2, 50 + (2 - i) * 2)); });
+  return { ...P, eye: f < 6 ? 'shut' : f < 26 ? 'wide' : f < 70 ? 'calm' : 'slit', lx: -1, ly: f < 26 ? -1 : 0, back: hit > .3 ? .8 : 0, say: f > 74 && f < 112 ? 'smug' : '',
+    m: out.map((x, i) => { const a = 34 + (2 - i) * 2; return f < a ? { arms: 'up', happy: f > 8, up: f > 4 && (f + i * 4) % 12 < 6 } : f < a + 16 ? { ...legs(f, 5, 2, 2), side: -1 } : { gx: f > 100 ? 0 : -1, happy: f > 70 && f < 100 }; }) }; },
+  fx: (d, f) => { if (f < 14) twinkle(d, f, [[16, 20, 0], [40, 16, 4], [28, 10, 8]]); } });
+/* for the stage: the crown alone, standing on (x, y), and the mice */
+Object.assign(EXTRA_, { crown: (d, x, y) => SUITS.king.hat(d, x, y + 4, {}), crew: (d, x, y, o, look) => mouse(d, x, y, o, look) });
 /* with a tool or a thing in the paw the hero's claws stay in (suit `hero`) */
 for (const k of ['tunes', 'teach', 'fishbowl', 'menu', 'cup']) { const p = A[k].pose; A[k].pose = (...a) => ({ ...p(...a), sheath: 1 }); }
 

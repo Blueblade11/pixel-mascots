@@ -135,6 +135,7 @@ const BEST = {
     flake: ['flake', 40],
     snowcat: ['snowcat', 94],
     fanfare: ['fanfare', 57],
+    audit: ['audit', 80],
     wall: ['knead', 20],
     space: ['blimp', 92],
   },

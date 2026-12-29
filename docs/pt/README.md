@@ -112,7 +112,7 @@ Um gato que nunca deu um passo. Três ratos carregam Lump numa almofada, e Lump 
 
 <p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="Três ratos carregam Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="Assusta-se com um pepino"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="Uma pata para dar sorte"></p>
 
-São 141 animações, cada uma também em GIF em [`mascots/lump/gifs/`](../../mascots/lump/gifs).
+São 145 animações, cada uma também em GIF em [`mascots/lump/gifs/`](../../mascots/lump/gifs).
 
 ## Os seus
 

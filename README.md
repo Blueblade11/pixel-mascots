@@ -112,7 +112,7 @@ A cat who has never walked a step. Three mice carry Lump around on a cushion, an
 
 <p><img src="mascots/lump/gifs/walk.gif" width="190" alt="Three mice carry Lump"> <img src="mascots/lump/gifs/cucumber.gif" width="240" alt="Jumping at a cucumber"> <img src="mascots/lump/gifs/maneki.gif" width="240" alt="A paw for luck"></p>
 
-There are 141 animations, each also a GIF in [`mascots/lump/gifs/`](mascots/lump/gifs).
+There are 145 animations, each also a GIF in [`mascots/lump/gifs/`](mascots/lump/gifs).
 
 ## Your own
 

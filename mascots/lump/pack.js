@@ -31,6 +31,9 @@ Object.assign(own, {
     { id: 'saucer', name: 'Saucer of milk', use: 'drink', quick: true }, { id: 'yarn', name: 'Ball of wool', use: 'yarn', quick: true }, { id: 'box', name: 'Cardboard box', use: 'fits', quick: true }, { id: 'bowl', name: 'Fish channel', use: 'fishbowl', quick: true }, { id: 'ball', name: 'Ball', use: 'ball', quick: true },
     { id: 'bell', name: 'Bell for the staff', use: 'call', quick: true, says: true }, { id: 'book', name: 'Book', use: 'story', quick: true }, { id: 'gift', name: 'Present', use: 'party', gives: 'snack' }, { id: 'basket', name: 'Basket', gives: 'friend' },
   ],
+  /* for player/kings.js: his crown, and the mice without him. at: where each of them is, from the middle of the picture */
+  crown: () => kit.crop(l => kit.crown(l, 38, 40)),
+  crew: (at, { f, runs, dir, arms, low }, look) => kit.picture(52, 18, l => at.forEach(({ x, i }) => kit.crew(l, x, 0, runs ? { ...kit.legs(f + i * 2, 6, 1.8, 2), side: -dir } : { arms: arms ? 'up' : 0, sq: low ? 1.5 : 0, happy: 0, up: arms && !low && (f + i * 5) % 14 < 5 }, look))),
   thing: id => kit.crop(l => kit.ITEMS[id](l, 30, 50)),
   costume: 'hero', // what Lump wears among the heroes
   wear: [
@@ -39,7 +42,7 @@ Object.assign(own, {
     look('cheesehat', 'Cheese hat', 'uncommon'), look('chef', 'Chef', 'uncommon'), look('cowboy', 'Cowboy hat', 'uncommon'), look('lei', 'Garland of flowers', 'uncommon'), look('ruff', 'Ruff', 'uncommon'), look('medal', 'Medal for lying down', 'uncommon'), look('santa', 'Santa hats', 'uncommon', { season: 'christmas' }), look('witch', 'Witch hat', 'uncommon', { season: 'halloween' }), look('glitter', 'Glitter for midnight', 'uncommon', { season: 'newyear' }), look('hearts', 'Hearts', 'uncommon', { season: 'valentine' }),
     look('tophat', 'Top hats', 'uncommon'), look('flowers', 'Flowers', 'rare'), look('pirate', 'Pirates', 'rare'), look('crown', 'Crown', 'rare'), look('goldchain', 'Gold chain', 'rare'),
     look('maneki', 'Lucky cat', 'epic', { season: 'newyear' }), look('cupcake', 'Cupcake', 'epic', { season: 'valentine' }), look('chick', 'The last to hatch', 'epic', { season: 'easter' }), look('bee', 'Bumblebee', 'epic', { season: 'spring' }), look('flamingo', 'Pool party', 'epic', { season: 'summer' }), look('mushroom', 'Toadstool', 'epic', { season: 'autumn' }), look('pumpkin', 'Pumpkin', 'epic', { season: 'halloween' }), look('sleigh', 'Santa, delivered', 'epic', { season: 'christmas' }),
-    look('sushi', 'Salmon on rice', 'epic'), look('bread', 'Loaf', 'epic'), look('pharaoh', 'As in the old days', 'legendary'), look('hero', 'Weapon Zzz', 'legendary'), look('postie', 'Post, lying down', 'legendary', { reward: 'shared' }), look('court', 'His Majesty', 'legendary', { reward: 'tip' }),
+    look('sushi', 'Salmon on rice', 'epic'), look('bread', 'Loaf', 'epic'), look('pharaoh', 'As in the old days', 'legendary'), look('hero', 'Weapon Zzz', 'legendary'), look('postie', 'Post, lying down', 'legendary', { reward: 'shared' }), look('king', 'His Majesty', 'legendary'), look('court', 'Lord of the change', 'legendary', { reward: 'tip' }),
   ],
   colours: [{ id: 'cream', name: 'Cream' }, { id: 'ginger', name: 'Ginger', rarity: 'common' }, { id: 'smoke', name: 'Smoke', rarity: 'common' }, { id: 'night', name: 'Night', rarity: 'uncommon' }, { id: 'seal', name: 'Dipped in cocoa', rarity: 'uncommon' }, { id: 'mint', name: 'Mint', rarity: 'rare' }, { id: 'gold', name: 'Gold', rarity: 'epic' }].map(c => ({ swatch: FURS[c.id][0][1], ...c })),
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -5], hook: [4, 1] }, // what the paw can carry, how a thing is drawn, and where the grip is from the spot things are drawn at
@@ -62,8 +65,9 @@ Object.assign(own, {
     { id: 'fourth', name: 'There were four of them', hint: 'Somebody took a holiday. Catch them', play: SCENES.fourth, byHand: true },
     { id: 'wall', name: 'Lies on that as well', hint: 'Throw Lump at the side of the window, hard', on: 'wall', play: SCENES.wall }, { id: 'space', name: 'Nobody had to carry', hint: 'Throw Lump straight up, out of sight', on: 'space', play: SCENES.space },
     { id: 'flake', name: 'An outrage', hint: 'Something warm to wear, and something cold on the nose', wear: SNOWY }, { id: 'snowcat', name: 'Under all that snow', hint: 'Dress Lump for a whole day in the snow', wear: SNOWY },
+    { id: 'fanfare', name: 'Announced twice', hint: 'The staff has practised. The king has not', wear: ['king'] },
     /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
-    { id: 'fanfare', name: 'Announced twice', hint: 'The staff has practised. The king has not', wear: ['court'], reward: 'tip' },
+    { id: 'audit', name: 'One is missing', hint: 'He counts it every evening. So does somebody else', wear: ['court'], reward: 'tip' },
   ],
   achievements: [
     { id: 'cheese-10', name: 'Fair wages', how: 'Give Lump 10 pieces of cheese', when: { count: 'feed:cheese', of: 10 } }, { id: 'bell-10', name: 'You rang', how: 'Ring for the staff 10 times', when: { count: 'item:bell', of: 10 } }, { id: 'boxes-5', name: 'If it fits', how: 'Give Lump 5 boxes', when: { count: 'item:box', of: 5 } }, { id: 'kittens-5', name: 'Next generation', how: 'Open 5 baskets', when: { count: 'item:basket', of: 5 } },

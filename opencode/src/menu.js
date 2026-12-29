@@ -40,6 +40,7 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'yawn',
     'setfree',
     'court',
+    'kings',
     'dragon',
   ];
 

@@ -155,6 +155,7 @@ export const WORDS = {
   all_shove: 'Shove somebody along',
   all_steal: 'Steal the show',
   all_court: 'Spend a day at court',
+  all_kings: 'Introduce the two kings',
   all_dragon: 'Meet the dragon',
   friendsWith: 'Friends with {names}.',
   rivalsWith: 'Not on speaking terms with {names}.',
