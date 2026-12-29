@@ -1,5 +1,5 @@
 /* Films scenes of the real player, frame by frame, with their sound, so that nothing is ever dropped or blurred.
-   node tools/film/film.mjs out-folder [take ...] [--fps 30] [--width 1040] [--height 246] [--scale 4] [--seed 2]
+   node tools/film/film.mjs out-folder [take ...] [--fps 30] [--width 1160] [--height 246] [--scale 4] [--seed 2]
    Gives a folder of pictures and a .wav for every take in takes.mjs. Needs playwright with chromium. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -16,7 +16,7 @@ const { chromium } = createRequire(import.meta.url)('playwright'),
     return i < 0 ? or : +args.splice(i, 2)[1];
   };
 const fps = opt('fps', 30),
-  width = opt('width', 1040),
+  width = opt('width', 1160),
   height = opt('height', 246),
   deviceScaleFactor = opt('scale', 4),
   seed = opt('seed', 2),
@@ -75,10 +75,10 @@ async function film(name) {
   const from = await page.evaluate(() => performance.now());
   for (let i = 0; i < frames; i++) {
     if (i === began) await page.evaluate(take.start);
-    await on(1040 / fps);
+    await on(1000 / fps);
     await page.screenshot({ path: join(dir, String(i).padStart(5, '0') + '.png'), omitBackground: !!take.clear });
   }
-  const sound = await page.evaluate(([a, b]) => window.tape(a, b), [from, from + (frames / fps) * 1040]);
+  const sound = await page.evaluate(([a, b]) => window.tape(a, b), [from, from + (frames / fps) * 1000]);
   writeFileSync(join(out, `${name}.wav`), wav(Buffer.from(sound, 'base64')));
   await page.close();
 }
