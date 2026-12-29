@@ -304,9 +304,9 @@ function mending() {
   hint.textContent = left
     ? `${nameOf(me)} doesn’t get this one.`
     : !some
-      ? `Draw it here, on ${nameOf(me)}. The others get theirs from that at once, each in his size. Leave out the dark line round it: every mascot puts his own there.`
+      ? `Draw it here, on ${nameOf(me)}. The others get theirs from that at once, each in its size. Leave out the dark line round it: every mascot puts its own there.`
       : mine
-        ? `You drew this one yourself. ${Object.keys(part().own).length > 1 ? '' : 'All the others are made from it.'}`
+        ? `This one is drawn by hand. ${Object.keys(part().own).length > 1 ? '' : 'All the others are made from it.'}`
         : `Made from what you drew for ${nameOf(from)}. Draw over it, and it stays as you leave it.`;
   mend.replaceChildren(
     ...(mine && Object.keys(part().own).length > 1 ? [press('Suggest it again', () => {
@@ -478,9 +478,9 @@ function everybody() {
     ...who.map(id => {
       const left = it.left.includes(id),
         some = draws() && drawn(part()),
-        words = left ? 'Not for him' : !some ? '' : part().own[id] ? 'Drawn by you' : 'Suggested',
+        words = left ? 'Not for this one' : !some ? '' : part().own[id] ? 'Drawn by hand' : 'Suggested',
         b = press(lookOf(id), () => pickOne(id), { className: `gait${left ? ' left' : ''}`, value: id, ariaPressed: String(id === me) });
-      b.append(make('b', { textContent: nameOf(id) }), make('small', { textContent: words.replace('Not for him', 'Doesn’t get it') }));
+      b.append(make('b', { textContent: nameOf(id) }), make('small', { textContent: words.replace('Not for this one', 'Doesn’t get it') }));
       return b;
     }),
   );
@@ -577,7 +577,7 @@ function others() {
 }
 
 /* ---- all of it ---- */
-$('bench').append(before, kinds, drawing, colouring, make('h3', { textContent: 'On everybody' }), make('p', { className: 'hint', textContent: 'Press one to see or change his size.' }), all, home.el, pickFile); // prettier-ignore
+$('bench').append(before, kinds, drawing, colouring, make('h3', { textContent: 'On everybody' }), make('p', { className: 'hint', textContent: 'Press one to see or change the size.' }), all, home.el, pickFile); // prettier-ignore
 const marks = () => {
   $('back').disabled = !past.length;
   $('again').disabled = !future.length;
