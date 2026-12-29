@@ -107,12 +107,13 @@ try {
   if (only.includes('rps')) {
     check('rock, paper, scissors begins', (await play('gus', 'Rock', 'rps')) === 'rps');
     const free = '.pxm-hand.pxm-on button';
+    /* Gus shows what would have beaten you the last time. One after the other would be the same as his every time, this way round you win */
     for (let i = 0; i < 9; i++) {
       await until(async () => (await spot(free)) || !(await on()), 12000);
       if (!(await on())) break;
       if (!i) await shot('rps-hands');
       await wait(500);
-      await page.run((free, i) => (document.querySelectorAll(free)[i % 3].id = `choice${i}`), free, i);
+      await page.run((free, i) => (document.querySelectorAll(free)[(i * 2) % 3].id = `choice${i}`), free, i);
       await click(`#choice${i}`);
       await wait(900);
       if (!i) await shot('rps-shown');
