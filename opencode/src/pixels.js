@@ -16,6 +16,7 @@ export function createPixels(ctx) {
     images = new Map();
   let letters = { key: '', at: new Map() }; // those built out of blocks, by cell
   let clean = null; // clean background snapshot taken in draw() before pieces are stamped (#11)
+  let cached = { key: '', back: null }; // whole pixels.under() result, by key (#12)
   const cell = () => {
     const r = renderer.resolution;
     return r && r.width > 0 && r.height > 0 ? [r.width / renderer.terminalWidth, r.height / renderer.terminalHeight] : null;
@@ -54,6 +55,7 @@ export function createPixels(ctx) {
        It is read off the screen as it was drawn last. Under a picture the colour is still there, but no letter is, so those
        are kept in mind for as long as `key` stays the same */
     under(x0, y0, w, h, base, key) {
+      if (cached.key === key && cached.back) return cached.back;
       if (letters.key !== key) letters = { key, at: new Map() };
       const { at: known } = letters,
         seen = new Map();
@@ -91,7 +93,7 @@ export function createPixels(ctx) {
       } catch {
         /* then it is the colour of the theme */
       }
-      return (x, y, i = 0, j = 0) => {
+      const back = (x, y, i = 0, j = 0) => {
         const n = (y0 < 0 ? y + y0 : y) * wide + x + x0;
         if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return base;
         const block = known.get(n);
@@ -99,6 +101,8 @@ export function createPixels(ctx) {
         if (!seen.has(n)) seen.set(n, colour(bg, n) || base);
         return seen.get(n);
       };
+      cached = { key, back };
+      return back;
     },
     /* Cuts a sheet into pictures. under: from above. What comes back goes to show() */
     cut(sheet, k, top, under, wall) {
