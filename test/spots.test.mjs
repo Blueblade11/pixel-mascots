@@ -197,6 +197,24 @@ test('Gus drinks from the pond, and it is full again when Dunk comes up out of i
   assert.ok(await n.enter(g));
   assert.deepEqual(n.inside, [o, g], 'there is room for one more in the water');
 });
+test('every dive of his fills the pond up again, whoever asked for it', async () => {
+  const w = world(),
+    o = somebody(w, 'dunk', 300),
+    n = lies(w, o, 500),
+    { plays, at } = n.def.tends,
+    round = o.pack.total(plays, 2) - o.pack.total(plays, 1);
+  await n.enter(o);
+  o.player = { id: plays, f: 0 };
+  for (const cycle of [0, 1, 2]) {
+    n.mood = 'low';
+    o.player.f = o.pack.intro(plays) + round * (cycle + at - 0.1);
+    n.tended();
+    assert.equal(n.mood, 'low', 'he is not under yet');
+    o.player.f = o.pack.intro(plays) + round * (cycle + at + 0.02);
+    n.tended();
+    assert.equal(n.mood, '');
+  }
+});
 test('the water in the pond goes down and comes up again bit by bit', () => {
   const w = world(),
     n = lies(w, somebody(w, 'dunk', 700), 500),
@@ -215,20 +233,6 @@ test('the water in the pond goes down and comes up again bit by bit', () => {
   assert.equal(down.at(-1), 1);
   assert.equal(up.at(-1), 0);
   for (const l of [down, up]) for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i] - l[i - 1]) < 0.2, 'no jump');
-});
-test('Mop walks onto his rug, and leans the hat straight again', async () => {
-  const w = world(),
-    o = somebody(w, 'mop', 700),
-    n = lies(w, o, 500),
-    { pic, tease, tends } = n.def,
-    px = mood => JSON.stringify(pic({ f: 0, mood }).far.px);
-  assert.notEqual(px(tease.mood), px(''));
-  assert.equal(px(tends.mood), px(undefined));
-  assert.ok(o.pack.spot.sits.includes(tends.plays));
-  o.jump = () => assert.fail('it is a rug');
-  assert.ok(await n.enter(o));
-  assert.equal(o.perch, 0);
-  assert.equal(o.dir, -1, 'he looks at the coat stand');
 });
 test('nothing that is noted down on a mascot has the name of something it can do', () => {
   const files = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)].filter(

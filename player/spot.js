@@ -610,6 +610,7 @@ export class Spot {
     }
     if (this.sinks && !this.inside.some(p => this.springs(p))) this.sinks = 0;
     if (this.moodTill && w.last > this.moodTill) this.settles();
+    this.tended();
     this.hops = this.hops.filter(h => {
       const over = h.p.dead || (!(h.p.air || h.p.held) && now() - h.t0 > 60);
       if (over && !this.sat.has(h.p)) raise(h.p);
@@ -656,6 +657,15 @@ export class Spot {
     if (k < low) return -this.sinks * 0.6 * this.u;
     const t = (k - low) / (1 - low);
     return tall * 4 * t * (1 - t) * this.u;
+  }
+  /* He puts right what somebody did to it, whenever he does what does that, on his own account or because you asked for it */
+  tended() {
+    const { tends } = this.def,
+      { player, pack } = this.owner;
+    if (!tends || !this.mood || player.id !== tends.plays || !this.sat.has(this.owner)) return;
+    const round = pack.total(tends.plays, 2) - pack.total(tends.plays, 1) || pack.total(tends.plays),
+      done = ((player.f - pack.intro(tends.plays)) % round) / round;
+    if (done >= tends.at && done < tends.at + 0.1) this.mood = tends.mood;
   }
   /* what somebody did to it is over */
   settles() {
@@ -925,12 +935,7 @@ export class Spot {
           const id = this.def.sits[n % this.def.sits.length],
             round = (p.pack.anims[id] && p.pack.total(id, 2) - p.pack.total(id, 1)) / p.pack.fps(id);
           if (n || p.player.id !== id) p.loop(id, { at: p.pack.intro(id), laid: true });
-          const { tends } = this.def;
-          if (tends?.plays === id && this.mood) {
-            await p.wait(round * 1000 * tends.at);
-            this.mood = '';
-            await p.wait(round * 1000 * (1 - tends.at));
-          } else await p.wait(round * 1000 * (n % 2 ? 2 : 1));
+          await p.wait(round * 1000 * (n % 2 ? 2 : 1));
         } else {
           p.loop(p.pick(['quiet', 'idle', 'asleep'][n % 3]));
           await p.wait(9000 + Math.random() * 9000);
