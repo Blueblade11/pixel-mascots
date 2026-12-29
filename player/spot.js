@@ -596,6 +596,12 @@ export class Spot {
     }
     if (ms < d.ms[g.k]) return;
     this.going = null;
+    /* in the same moment he has it back what worked for him, like Bruno's bird */
+    const { player, dir } = this.owner;
+    if (player.opts?.brings && player.id !== d.unpacks?.[g.k]) {
+      player.play(this.owner.pick('quiet'), { dir, cycles: 0 });
+      player.step(now());
+    }
     if (g.k === 'out') this.clear();
   }
   /* what it lay on is gone: it falls onto the first edge below it, and with nothing there it goes too */
