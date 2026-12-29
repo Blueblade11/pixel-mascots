@@ -1131,10 +1131,10 @@ name:"Fez",rarity:"uncommon"},{id:"chef",name:"Chef's hat",rarity:"uncommon"},{i
 {id:"santa",name:"Santa hat",rarity:"uncommon",season:"christmas",auto:!1},{id:"party",name:"Party hat",rarity:"common",season:"newyear"},{id:"hearts",name:"Hearts on springs",rarity:"\
 uncommon",season:"valentine"},{id:"wreath",name:"Flowers",rarity:"uncommon",season:"spring"},{id:"bunny",name:"Even more ears",rarity:"uncommon",season:"easter"},{id:"pith",name:"D\
 esert hat",rarity:"uncommon",season:"summer"},{id:"leaf",name:"A leaf",rarity:"uncommon",season:"autumn"},{id:"witch",name:"Witch hat",rarity:"uncommon",season:"halloween"},{id:"ca\
-ke",name:"Birthday cake",rarity:"epic",season:"newyear"},{id:"rose",name:"Rose",rarity:"epic",season:"valentine"},{id:"sunflower",name:"Sunflower",rarity:"epic",season:"spring"},{id:"\
-chick",name:"Chick",rarity:"epic",season:"easter"},{id:"cactus",name:"Cactus",rarity:"epic",season:"summer"},{id:"scarecrow",name:"Scarecrow",rarity:"epic",season:"autumn"},{id:"ba\
-t",name:"Bat, no changes needed",rarity:"epic",season:"halloween"},{id:"reindeer",name:"Reindeer",rarity:"legendary",season:"christmas"},{id:"duvet",name:"Not getting up",rarity:"l\
-egendary"},{id:"pyjamas",name:"Pyjamas",rarity:"epic"},{id:"noise",name:"Step one of twenty",rarity:"legendary"},{id:"node",name:"A box with wires",rarity:"legendary"},{id:"sushi",
+ke",name:"Cake with ears",rarity:"epic",season:"newyear"},{id:"rose",name:"Rose",rarity:"epic",season:"valentine"},{id:"sunflower",name:"Sunflower",rarity:"epic",season:"spring"},{
+id:"chick",name:"Chick",rarity:"epic",season:"easter"},{id:"cactus",name:"Cactus",rarity:"epic",season:"summer"},{id:"scarecrow",name:"Scarecrow",rarity:"epic",season:"autumn"},{id:"\
+bat",name:"Bat, no changes needed",rarity:"epic",season:"halloween"},{id:"reindeer",name:"Reindeer",rarity:"legendary",season:"christmas"},{id:"duvet",name:"Not getting up",rarity:"\
+legendary"},{id:"pyjamas",name:"Pyjamas",rarity:"epic"},{id:"noise",name:"Step one of twenty",rarity:"legendary"},{id:"node",name:"A box with wires",rarity:"legendary"},{id:"sushi",
 name:"Sushi",rarity:"epic"},{id:"dino",name:"Dinosaur",rarity:"epic"},{id:"pharaoh",name:"Pharaoh",rarity:"legendary"},{id:"hero",name:"The Ears Without Fear",rarity:"legendary"},{
 id:"postie",name:"Star postie",rarity:"legendary",reward:"shared"}],colours:[{id:"sand",name:"Sand"},{id:"snow",name:"Snow",rarity:"common"},{id:"red",name:"Red fox",rarity:"common"},
 {id:"ash",name:"Ash",rarity:"common"},{id:"coal",name:"Coal",rarity:"uncommon"},{id:"galaxy",name:"Galaxy in a bottle",rarity:"epic"},{id:"undecoded",name:"Not decoded yet",rarity:"\
