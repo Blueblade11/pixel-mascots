@@ -20,12 +20,23 @@ import { WALL } from './spots/wall.js';
 import { CLOUD } from './spots/cloud.js';
 import { GARDEN } from './spots/garden.js';
 import { POND } from './spots/pond.js';
+import { COATS } from './spots/coats.js';
 
 const GRAVITY = 2600;
 /* what doesn't get anybody out of it: he does that sitting down */
 const STAYS = ['nest', 'tap', 'sleep', 'thrown', 'held', 'leave'];
 /* the ones that are drawn here. Gus has his nest among his own drawings: he builds it by hand */
-const KINDS = { tub: TUB, camp: CAMP, lamp: LAMP, pool: POOL, wall: WALL, cloud: CLOUD, garden: GARDEN, pond: POND };
+const KINDS = {
+  tub: TUB,
+  camp: CAMP,
+  lamp: LAMP,
+  pool: POOL,
+  wall: WALL,
+  cloud: CLOUD,
+  garden: GARDEN,
+  pond: POND,
+  coats: COATS,
+};
 const MOST = 2,
   PACE = 150; // ms a picture stays while it only stands there
 /* what a nest measures, in drawn pixels. ends: how far it reaches to each side of its middle; wall: how high its near side is;
@@ -226,6 +237,7 @@ export class Spot {
         at: g.at,
         mood: this.mood,
         bird: g.bird?.(),
+        ...g.more?.(),
       });
       return this.paint(far, near);
     }
@@ -669,16 +681,17 @@ export class Spot {
   teases(p) {
     const d = this.def.tease,
       far = d.x * this.u,
+      side = d.side || 1, // which side of it he does that from
       [a, b] = p.range(),
-      reach = (p.pack.mouth?.[0] ?? p.pack.body.w / 2) * 1.35 * p.cell,
+      reach = (p.pack.mouth?.[0] ?? p.pack.body.w / 2) * 1.35 * p.cell * side,
       to = this.x + far + reach;
     if (to < a || to > b || this.world.crowded(p, to, p.ground)) return false;
     p.go(async () => {
       await p.walk(to);
       for (let i = 0; i < d.times; i++) {
         if (!this.on || this.busy || p.key !== this.key || Math.abs(this.x + far + reach - p.x) > 8 * this.u) return;
-        p.dir = -1;
-        const done = p.player.play(d.plays, { dir: -1, laid: true });
+        p.dir = -side;
+        const done = p.player.play(d.plays, { dir: -side, laid: true });
         await p.each(() => p.player.id !== d.plays || p.player.f >= d.at);
         if (p.player.id !== d.plays || !this.on) return;
         this.world.sounds.effect(d.cue, { by: p, x: p.x, loud: 0.7 });
@@ -830,7 +843,7 @@ export class Spot {
     if (p.key !== this.key || Math.abs(this.x - p.x) > gap(side) * 1.5) return this.enter(p); // you moved it meanwhile
     if (this.def.walks) {
       await p.walk(this.x + seat.x * this.u);
-      if (this.on && !this.held && !this.falls && Math.abs(p.x - this.x) < 8 * this.u) this.sits(p, i);
+      if (this.on && !this.held && !this.falls && Math.abs(p.x - this.x - seat.x * this.u) < 8 * this.u) this.sits(p, i);
       return this.sat.has(p);
     }
     this.hops.push({ p, into: true, inside: false, t0: now() });
@@ -995,8 +1008,15 @@ export class Spot {
      meanwhile it comes all the same, and waits for him */
   async bring(p, x) {
     const w = this.world,
-      d = defOf(p),
+      d = defOf(p);
+    let from = this.beside(p, x, d);
+    if (from === undefined && d.side) {
+      /* he has to stand at that end of it: then it lies a little further away from the edge */
+      const [a, b] = p.range(),
+        far = d.ends[d.side < 0 ? 0 : 1] * this.u + p.half + 2 * this.u;
+      x = this.room(d.side < 0 ? a + far : b - far, p.ground, d);
       from = this.beside(p, x, d);
+    }
     if (from === undefined) return false;
     await p.walk(from);
     if (this.on || !w.spots.room(this)) return false;

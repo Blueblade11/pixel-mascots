@@ -29,6 +29,7 @@ Object.assign(own, {
   thing: id => kit.crop(l => kit.ITEMS[id](l, 30, 50)),
   stages: { abbey: { scene: 'crossing', up: [2, 18], down: [150, 166] }, selfie: { scene: 'citadel', up: [2, 18], down: [142, 158] }, noon: { scene: 'western', up: [2, 16], down: [166, 182] }, circle: { scene: 'savanna', up: [2, 16], down: [166, 182], moves: [40, 84] } }, // the scenes behind his easter eggs (player/staged.js)
   copies: { 'cobble:saber': 'steal-saber', 'nimbo:captcha': 'steal-captcha', 'nook:matrix': 'steal-matrix', 'rollo:juggle': 'steal-juggle' }, // whose easter egg he has a version of his own of, after he has watched it
+  spot: { kind: 'coats', sits: ['confide', 'confide', 'loaf'], leads: ['confide'], unpacks: { in: 'furnish', out: 'unfurnish' }, lips: kit.lipsAt, name: 'A coat stand on a rug', moved: ['Hold on to him!', 'Is it windy in here?', 'He gets sick in cars.'] },
   costume: 'super', // what he wears among the heroes
   wear: [
     { id: 'plain', name: 'Just wool' }, { id: 'bell', name: 'Bell', rarity: 'common' }, { id: 'bandana', name: 'Bandana', rarity: 'common' }, { id: 'tie', name: 'Tie', rarity: 'common' }, { id: 'scarf', name: 'Scarf', rarity: 'common', season: 'winter' }, { id: 'pompoms', name: 'Pompoms', rarity: 'uncommon' },

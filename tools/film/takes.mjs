@@ -247,6 +247,21 @@ export const TAKES = {
       n.call(q => n.takeApart(q), true);
     })()`,
   },
+  /* Mop rolls out his rug, and tells his best friend everything. Gus isn't impressed */
+  coats: {
+    cast: ['gus', 'mop'],
+    at: { gus: 0.06, mop: 0.9 },
+    before: 1,
+    seconds: 55,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('mop'), n = w.spots.of(o);
+      o.go(() => o.play('confide'), 'act');
+      await wait(21000);
+      n.teases(film.pet('gus'));
+      await wait(24000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
   /* both on one page, and your hand moves them, with whoever sits in them */
   carried: {
     cast: ['cobble', 'bruno', 'gus'],
