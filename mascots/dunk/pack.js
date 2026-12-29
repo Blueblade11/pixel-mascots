@@ -27,6 +27,7 @@ Object.assign(own, {
   ],
   thing: id => kit.crop(l => kit.ITEMS[id](l, 30, 50)),
   copies: { 'gus:knife': 'steal-knife', 'gus:door': 'steal-door', 'cobble:sword': 'steal-sword', 'gus:mirror': 'steal-mirror' }, // whose easter egg he has a version of his own of, after he has watched it
+  spot: { kind: 'pond', sits: ['paddle', 'dabble', 'float'], leads: ['puddle', 'dabble'], unpacks: { in: 'pond', out: 'unpond' }, name: 'A pond with reeds', moved: ['Mind the reeds, please.', 'It is spilling, if I may say so.', 'No running near the edge!'] },
   costume: 'hero', // what he wears among the heroes
   wear: [
     { id: 'plain', name: 'Just feathers' }, { id: 'bowtie', name: 'Bow tie', rarity: 'common' }, { id: 'cravat', name: 'Cravat', rarity: 'common' }, { id: 'pearls', name: 'Pearls', rarity: 'uncommon' }, { id: 'medal', name: 'Medal', rarity: 'uncommon' }, { id: 'scarf', name: 'Scarf', rarity: 'common', season: 'winter' },

@@ -180,6 +180,20 @@ test('Rollo turns his lamp off for bed, and Gus turns it on again', () => {
   assert.ok(flicks.off > 0 && flicks.off < 1);
 });
 
+test('Gus drinks from the pond, and it is full again when Dunk comes up out of it', async () => {
+  const w = world(),
+    o = somebody(w, 'dunk', 300),
+    g = somebody(w, 'bruno', 900),
+    n = lies(w, o, 500),
+    { pic, tease, tends } = n.def,
+    px = mood => JSON.stringify([pic({ f: 0, mood }).far?.px, pic({ f: 0, mood }).near?.px]);
+  assert.notEqual(px(tease.mood), px(''));
+  assert.equal(px(tends.mood), px(undefined));
+  assert.ok(o.pack.spot.sits.includes(tends.plays));
+  assert.ok(await n.enter(o));
+  assert.ok(await n.enter(g));
+  assert.deepEqual(n.inside, [o, g], 'there is room for one more in the water');
+});
 test('nothing that is noted down on a mascot has the name of something it can do', () => {
   const files = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)].filter(
     f => f.endsWith('.js') && f !== 'odds.js',

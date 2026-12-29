@@ -19,12 +19,13 @@ import { POOL } from './spots/pool.js';
 import { WALL } from './spots/wall.js';
 import { CLOUD } from './spots/cloud.js';
 import { GARDEN } from './spots/garden.js';
+import { POND } from './spots/pond.js';
 
 const GRAVITY = 2600;
 /* what doesn't get anybody out of it: he does that sitting down */
 const STAYS = ['nest', 'tap', 'sleep', 'thrown', 'held', 'leave'];
 /* the ones that are drawn here. Gus has his nest among his own drawings: he builds it by hand */
-const KINDS = { tub: TUB, camp: CAMP, lamp: LAMP, pool: POOL, wall: WALL, cloud: CLOUD, garden: GARDEN };
+const KINDS = { tub: TUB, camp: CAMP, lamp: LAMP, pool: POOL, wall: WALL, cloud: CLOUD, garden: GARDEN, pond: POND };
 const MOST = 2,
   PACE = 150; // ms a picture stays while it only stands there
 /* what a nest measures, in drawn pixels. ends: how far it reaches to each side of its middle; wall: how high its near side is;
@@ -223,6 +224,7 @@ export class Spot {
         t: g.k === 'in' ? t : 1 - t,
         f: Math.floor((w.last - g.t0) / 62),
         at: g.at,
+        mood: this.mood,
         bird: g.bird?.(),
       });
       return this.paint(far, near);
@@ -676,7 +678,7 @@ export class Spot {
       for (let i = 0; i < d.times; i++) {
         if (!this.on || this.busy || p.key !== this.key || Math.abs(this.x + far + reach - p.x) > 8 * this.u) return;
         p.dir = -1;
-        const done = p.player.play(d.plays, { dir: -1 });
+        const done = p.player.play(d.plays, { dir: -1, laid: true });
         await p.each(() => p.player.id !== d.plays || p.player.f >= d.at);
         if (p.player.id !== d.plays || !this.on) return;
         this.world.sounds.effect(d.cue, { by: p, x: p.x, loud: 0.7 });
