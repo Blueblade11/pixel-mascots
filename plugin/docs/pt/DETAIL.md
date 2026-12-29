@@ -11,6 +11,7 @@ Pequenos mascotes de pixel que vivem na sua janela. Eles ficam na caixa de mensa
 - **Nimbo**, a nossa versão do ChatGPT: uma nuvem com um rosto em uma tela, e um tempo que combina com o humor dele
 - **Nook**, a nossa versão do OpenCode: uma casinha com duas pernas, e quem mora nela
 - **Dunk**, um pato-real com ótimos modos, que devolve o que o Gus pegou
+- **Fringe**, uma lhama com lã nos olhos, que cumprimenta o cabideiro e chama todo mundo pelo nome errado
 
 Comece com um, acabe com todos de uma vez.
 

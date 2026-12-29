@@ -11,6 +11,7 @@ Little pixel mascots that live in your window. They stand on the message box, sh
 - **Nimbo**, our take on ChatGPT: a cloud with a face on a screen, and weather to match his mood
 - **Nook**, our take on OpenCode: a small house on two legs, and the fellow who lives in it
 - **Dunk**, a mallard with very good manners, who brings back what Gus took
+- **Fringe**, a llama with his wool in his eyes, who greets the coat stand and knows everybody by the wrong name
 
 Start with one, end up with all of them at once.
 

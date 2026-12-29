@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="九只吉祥物排成一排，正打着坏主意"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="十只吉祥物排成一排，正打着坏主意"></a>
 
 # DeepSeek Harness 的像素吉祥物
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · **中文** · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-九只住在消息框上的小吉祥物。它们会显示你的对话在做什么，有对话需要你时告诉你，其余时间就吃东西、成长、玩耍、捣蛋。
+十只住在消息框上的小吉祥物。它们会显示你的对话在做什么，有对话需要你时告诉你，其余时间就吃东西、成长、玩耍、捣蛋。
 
 ## 安装
 
@@ -38,6 +38,7 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # 桌面应用版
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | 我们版本的 ChatGPT：一朵屏幕上有脸的云                    |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | 我们版本的 OpenCode：一座小房子，而且有人在家             |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | 一只彬彬有礼的绿头鸭，会归还 Gus 拿走的东西               |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/fringe.svg" width="40" alt="">   | [**Fringe**](https://dumiflex.github.io/pixel-mascots/fringe.html)   | 毛遮住眼睛的羊驼，谁都认识，就是名字全叫错               |
 
 第一只由你来选。它升级后，其他伙伴会陆续搬来，也可以在设置里让大家一次到齐。
 

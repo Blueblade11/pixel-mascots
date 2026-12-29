@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Alle neun Maskottchen in einer Reihe, sie führen nichts Gutes im Schilde"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Alle zehn Maskottchen in einer Reihe, sie führen nichts Gutes im Schilde"></a>
 
 # Pixel-Maskottchen für DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · **Deutsch** · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Neun kleine Maskottchen, die auf deinem Nachrichtenfeld leben. Sie zeigen, was deine Chats tun, sagen dir, wenn einer dich braucht, und zwischendurch essen, wachsen und spielen sie und stellen Unfug an.
+Zehn kleine Maskottchen, die auf deinem Nachrichtenfeld leben. Sie zeigen, was deine Chats tun, sagen dir, wenn einer dich braucht, und zwischendurch essen, wachsen und spielen sie und stellen Unfug an.
 
 ## Installation
 
@@ -38,6 +38,7 @@ Du brauchst DSH 0.2.2 oder neuer. Gibt es eine neue Version, bringt dir ein Mask
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm                      |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | unsere Version von OpenCode: ein kleines Haus, und es ist jemand zu Hause                          |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | eine Stockente mit Manieren, die zurückbringt, was Gus genommen hat                                |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/fringe.svg" width="40" alt="">   | [**Fringe**](https://dumiflex.github.io/pixel-mascots/fringe.html)   | ein Lama mit Wolle in den Augen, das alle kennt, nur beim falschen Namen                                |
 
 Das erste suchst du aus. Die anderen folgen, wenn es Level aufsteigt, oder mit einer Einstellung alle auf einmal.
 
