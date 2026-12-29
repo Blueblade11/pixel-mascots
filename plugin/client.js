@@ -5046,21 +5046,22 @@ let a2=w+more*(more<0?5:2),b=DEEP3*k+more;for(let y=Math.ceil(-b);y<=b;y++){if(h
 LINE5+y,r2*2,1,typeof c=="function"?c(y):c)}};p.part(t=>part6(t,1,"#7a9a4a"),"#3f5a2a"),low2&&part6(p,0,"#8a6a48"),part6(p,-2*low2,y=>y<-2?"#3478b8":y<1?"#4a96d0":"#5fb8e0");let wide5=w-
 5-9*low2,deep3=DEEP3-2*low2;for(let i=0;i<12*k;i++){let u=hash(i*3+5)*2-1,v=half2*(i%3)*deep3/3.4,s=Math.round(1.5*Math.sin((f/LOOP8+hash(i))*Math.PI*2)),long2=3+Math.round(hash(i*
 7)*6);Math.abs(u)*wide5+long2<wide5*Math.sqrt(Math.max(0,1-(v/deep3)**2))&&p.rect(mid+u*wide5+s,LINE5+v,long2,1,i%4?"#8edaf4":"#e2f8ff")}},drops3=(p,x,y,k)=>{if(!(k<=0||k>=1))for(let i=0;i<
-6;i++){let a2=(i/5-.5)*2;p.rect(x+a2*(3+11*k),y-(9+5*(i%2))*arc(k),1,2,i%2?"#7cc7ff":"#d8f0ff")}},hop3=(since2,high2=3)=>since2>0&&since2<.03?high2*arc(since2/.03):0,coming8=({t,f,
-at:at3,mood})=>{let[x0,y0]=at3||[60,-2],side2=Math.sign(x0)||1,grown2=TAPS.reduce((n,a3)=>n+ease3(ramp(t,at0(a3),at0(a3+7)))/TAPS.length,0),low2=mood==="low"?1:0,edge4=side2*WIDE5,
-to=edge4-side2*2*WIDE5*grown2,a2=Math.min(edge4,to),b=Math.max(edge4,to),flight3=(n,x,y,high2,late2=0)=>{let from2=at0(LETS[n]+late2),k=ramp(t,from2,from2+at0(FLIES));if(t<from2)return null;
-let s=x0-side2*(n<2?FROM[0]+10:FROM[0]+3),h=y0+FROM[1]-(n<2?14:0);return{x:lerp2(s,x,k),y:lerp2(h,y,k*k)-high2*arc(k),k,since:t-from2-at0(FLIES)}},order2=[0,1].map(i=>flight3(i,STANDS3[i][0],
-STANDS3[i][1],16)),up=i=>ease3(ramp(t,.89+i*.03,.94+i*.03));return{far:picture5(p=>{grown2>0&&water(p,a2,b,-1,f,low2),order2.forEach((q,i)=>{if(!q)return;let turn4=q.k<1?-side2*lerp2(
-.62,Math.PI*2,ease3(q.k)):0;reeds[i](p,q.x,q.y-hop3(q.since),turn4),drops3(p,STANDS3[i][0],LINE5,ramp(q.since,0,.05))})}),near:picture5(p=>{grown2>0&&water(p,a2,b,1,f,low2);for(let n of TAPS)
-drops3(p,x0,0,ramp(t,at0(n),at0(n+9)));for(let n of LETS)drops3(p,x0,0,ramp(t,at0(n-21),at0(n-12))),drops3(p,x0,0,ramp(t,at0(n-11),at0(n-2)));LILIES.forEach((l,i)=>lily(p,l,up(i))),
-flower2(p,ease3(ramp(t,.96,1))),STONES2.forEach((x,i)=>{let q=flight3(2,x,1,14+i*3,i*1.5);q&&pebble(p,q.x,q.y-hop3(q.since))})})}},POND={ends:[47,47],wall:2,hop:24,seats:[{x:0,up:3,
-shared:-14},{x:22,up:1},{x:-47,beside:!0,dir:1},{x:47,beside:!0,dir:-1}],hit:[-46,-9,46,1],sound:"splash",ms:{in:MS7,out:GOES2},cues:{in:[...TAPS.map(f=>[f,"drip"]),...LETS.flatMap(
-(f,i)=>[[f-20,"splash"],[f,"whoosh"],...i<2?[[f+FLIES,"rustle"]]:[0,1,2,3].map(n=>[f+FLIES+n*1.5,"step"])]),[116,"bubbles"],[124,"pop"]].sort((a2,b)=>a2[0]-b[0]).map(([f,c])=>[f*MS7/
-LEN,c]),out:[[300,"pop"],...[...LETS].reverse().map(f=>[(LEN-f)*GOES2/LEN,"rustle"]),...[...LETS].reverse().map(f=>[(LEN-f+20)*GOES2/LEN,"splash"]),...[...TAPS].reverse().map(f=>[(LEN-
-f-6)*GOES2/LEN,"slurp"])].sort((a2,b)=>a2[0]-b[0])},loop:LOOP8,tease:{by:"gus",plays:"drink",times:2,at:40,x:41,when:s=>s.mood!=="low",mood:"low",cue:"slurp"},tends:{plays:"dabble",
-at:.4,mood:""},calls:(p,k)=>({id:p.pack.spot.unpacks[k],cycles:1}),with:(p,far3)=>({at:[far3-Math.sign(far3)*BILL,-1]}),pic:s=>{if(s.k)return coming8(s);let low2=s.mood==="low"?1:0;
-return{far:picture5(p=>{water(p,-WIDE5,WIDE5,-1,s.f,low2),reeds.forEach((r2,i)=>r2(p,...STANDS3[i],s.low?0:.015*Math.round(Math.sin(s.f/LOOP8*Math.PI*2+i))))}),near:picture5(p=>{water(
-p,-WIDE5,WIDE5,1,s.f,low2),LILIES.forEach(l=>lily(p,l,1)),flower2(p,1);for(let x of STONES2)pebble(p,x,1)})}}};var WIDE6=46,STAND3=-25,LOOP9=24,LEN2=144,MS8=LEN2/16*1e3,GOES3=108/16*1e3,LETS2=[38,88,126],ROLLS=[46,62],FLIES2=9,RED3="#c84a58",TEAL="#3f7f8c",GOLD5="#ffc83d",CREAM="#f1e3c4",WOOD3="\
+6;i++){let a2=(i/5-.5)*2;p.rect(x+a2*(3+11*k),y-(9+5*(i%2))*arc(k),1,2,i%2?"#7cc7ff":"#d8f0ff")}},wells=(p,f)=>{for(let i=0;i<5;i++){let k=(f/LOOP8*3+i/5)%1;p.rect(-16+i*11%26,LINE5+
+2-5*k,1+(k>.5),1+(k>.5),k>.5?"#e2f8ff":"#8edaf4")}},hop3=(since2,high2=3)=>since2>0&&since2<.03?high2*arc(since2/.03):0,coming8=({t,f,at:at3,level=0})=>{let[x0,y0]=at3||[60,-2],side2=Math.
+sign(x0)||1,grown2=TAPS.reduce((n,a3)=>n+ease3(ramp(t,at0(a3),at0(a3+7)))/TAPS.length,0),low2=level,edge4=side2*WIDE5,to=edge4-side2*2*WIDE5*grown2,a2=Math.min(edge4,to),b=Math.max(
+edge4,to),flight3=(n,x,y,high2,late2=0)=>{let from2=at0(LETS[n]+late2),k=ramp(t,from2,from2+at0(FLIES));if(t<from2)return null;let s=x0-side2*(n<2?FROM[0]+10:FROM[0]+3),h=y0+FROM[1]-
+(n<2?14:0);return{x:lerp2(s,x,k),y:lerp2(h,y,k*k)-high2*arc(k),k,since:t-from2-at0(FLIES)}},order2=[0,1].map(i=>flight3(i,STANDS3[i][0],STANDS3[i][1],16)),up=i=>ease3(ramp(t,.89+i*
+.03,.94+i*.03));return{far:picture5(p=>{grown2>0&&water(p,a2,b,-1,f,low2),order2.forEach((q,i)=>{if(!q)return;let turn4=q.k<1?-side2*lerp2(.62,Math.PI*2,ease3(q.k)):0;reeds[i](p,q.
+x,q.y-hop3(q.since),turn4),drops3(p,STANDS3[i][0],LINE5,ramp(q.since,0,.05))})}),near:picture5(p=>{grown2>0&&water(p,a2,b,1,f,low2);for(let n of TAPS)drops3(p,x0,0,ramp(t,at0(n),at0(
+n+9)));for(let n of LETS)drops3(p,x0,0,ramp(t,at0(n-21),at0(n-12))),drops3(p,x0,0,ramp(t,at0(n-11),at0(n-2)));LILIES.forEach((l,i)=>lily(p,l,up(i))),flower2(p,ease3(ramp(t,.96,1))),
+STONES2.forEach((x,i)=>{let q=flight3(2,x,1,14+i*3,i*1.5);q&&pebble(p,q.x,q.y-hop3(q.since))})})}},POND={ends:[47,47],wall:2,hop:24,seats:[{x:0,up:3,shared:-14},{x:22,up:1},{x:-47,
+beside:!0,dir:1},{x:47,beside:!0,dir:-1}],hit:[-46,-9,46,1],sound:"splash",ms:{in:MS7,out:GOES2},cues:{in:[...TAPS.map(f=>[f,"drip"]),...LETS.flatMap((f,i)=>[[f-20,"splash"],[f,"wh\
+oosh"],...i<2?[[f+FLIES,"rustle"]]:[0,1,2,3].map(n=>[f+FLIES+n*1.5,"step"])]),[116,"bubbles"],[124,"pop"]].sort((a2,b)=>a2[0]-b[0]).map(([f,c])=>[f*MS7/LEN,c]),out:[[300,"pop"],...[
+...LETS].reverse().map(f=>[(LEN-f)*GOES2/LEN,"rustle"]),...[...LETS].reverse().map(f=>[(LEN-f+20)*GOES2/LEN,"splash"]),...[...TAPS].reverse().map(f=>[(LEN-f-6)*GOES2/LEN,"slurp"])].
+sort((a2,b)=>a2[0]-b[0])},loop:LOOP8,tease:{by:"gus",plays:"drink",times:1,at:12,x:41,when:s=>s.mood!=="low",mood:"low",cue:"slurp"},flows:{low:"low",down:2400,up:2400,steps:8},tends:{
+plays:"dabble",at:.4,mood:""},calls:(p,k)=>({id:p.pack.spot.unpacks[k],cycles:1}),with:(p,far3)=>({at:[far3-Math.sign(far3)*BILL,-1]}),pic:s=>{if(s.k)return coming8(s);let low2=s.level||
+0;return{far:picture5(p=>{water(p,-WIDE5,WIDE5,-1,s.f,low2),reeds.forEach((r2,i)=>r2(p,...STANDS3[i],s.low?0:.015*Math.round(Math.sin(s.f/LOOP8*Math.PI*2+i))))}),near:picture5(p=>{
+water(p,-WIDE5,WIDE5,1,s.f,low2),low2&&s.mood!=="low"&&wells(p,s.f),LILIES.forEach(l=>lily(p,l,1)),flower2(p,1);for(let x of STONES2)pebble(p,x,1)})}}};var WIDE6=46,STAND3=-25,LOOP9=24,LEN2=144,MS8=LEN2/16*1e3,GOES3=108/16*1e3,LETS2=[38,88,126],ROLLS=[46,62],FLIES2=9,RED3="#c84a58",TEAL="#3f7f8c",GOLD5="#ffc83d",CREAM="#f1e3c4",WOOD3="\
 #8a5f3c",rug=(p,from2=-WIDE6)=>{p.part(t=>{for(let j=0;j<=4;j++){let w=40+j*1.5;for(let x=Math.max(-w,from2);x<=w;x++){let k=Math.abs(x)%14;t.put(x,-3+j,Math.abs(x)>w-4?CREAM:k<3?GOLD5:
 k<7?RED3:TEAL)}}for(let j=0;j<=4;j+=2)from2<=-WIDE6&&t.rect(-44-j,-3+j,3,1,CREAM),t.rect(41+j,-3+j,3,1,CREAM)})},roll3=(p,x,y,r2,turn4)=>p.part(t=>{for(let j=-r2;j<=r2;j++)for(let i=-r2;i<=
 r2;i++){let d=Math.hypot(i,j);if(d>r2+.3)continue;let ring=((d+(Math.atan2(j,i)+turn4)/Math.PI*1.5)%3+3)%3;t.put(x+i,y+j,ring<1?CREAM:ring<2?RED3:TEAL)}}),MID2=25,pole3=(p,x,y)=>{y+=
@@ -5085,30 +5086,32 @@ pic:s=>s.k?coming9(s):{far:picture5(p=>{rug(p),bare(p,STAND3,-MID2),coat(p,STAND
 PACE=150,PLAIN={ends:[22,22],wall:high2=>high2,hop:16,seats:[{x:0}],sound:"rustle"},NONE={w:1,h:1,px:new Uint32Array(1),x:0,y:0},arch=t=>t>0&&t<1?Math.min(1,6*t*(1-t)):0,some5=([a2,
 b])=>a2+Math.random()*(b-a2),raise=(p,z="")=>{p.inFront=z,p.root&&(p.root.style.zIndex=z)},Spot=class{constructor(world){this.world=world,this.clear()}clear(){this.far?.remove(),this.
 near?.remove(),this.flies?.el.remove();let l=[...this.sat?.keys()||[]],mid=this.held||this.falls;for(let{p}of this.hops||[])raise(p);Object.assign(this,{on:!1,owner:null,sat:new Map,
-hops:[],going:null,flies:null,mood:"",moodTill:0,flick:0,sinks:0,keeps:null,far:null,near:null,alt:0,v:0,yields:!1,held:!1,falls:null,placed:!1,wish:null});for(let p of l)p.perch=0,
-raise(p),mid&&p.held&&this.spill(p)}get el(){return this.near}get c(){return this.front}get def(){return defOf(this.owner)}get inside(){return[...this.sat.keys()].filter(p=>!this.seat(
-p).beside)}get sitter(){let l=this.inside;return l.includes(this.owner)?this.owner:l[0]||null}get hop(){return this.hops[0]||null}has(p){return this.sat.has(p)}seat(p){return this.
-def.seats[this.sat.get(p)?.i??0]}spotOf(p){let s=this.seat(p);return s.beside?this.x+(this.sat.get(p)?.x??this.aside(p,s)):this.x+(s.shared!==void 0&&this.inside.length>1?s.shared:
-s.x)*this.u}aside(p,s){let k=Math.sign(s.x),q=s.next&&[...this.sat].find(([,at3])=>at3.i===s.next);return(q?q[1].x+k*q[0].half*1.3:s.x*this.u)+k*p.half*(q?1.05:.9)}get u(){return this.
-world.unit}get half(){return Math.max(...this.def.ends)*this.u}end(side2){return this.def.ends[side2<0?0:1]*this.u}wide(d=this.def){return(d.ends[0]+d.ends[1]+10)*this.u}get surface(){
-return this.world.surface(this.key)}room(x,s,d=this.def){let[l,r2]=s.pad||[0,0],[m,n]=d.ends,a2=s.x0+l+(m+5)*this.u,b=s.x1-r2-(n+5)*this.u;return a2<b?clamp2(x,a2,b):(s.x0+s.x1)/2}fits(p){
-let s=p.ground,l=this.world.pets.filter(q=>!q.gone&&(q.heading||q.on)===s.key);return!s.hang&&l.reduce((n,q)=>n+q.half*1.7,this.wide(defOf(p)))<=s.x1-s.x0}crowds(p,x,s){return this.
-on&&!this.sat.has(p)&&p!==this.owner&&this.key===s.key&&Math.abs(x-this.x)<(this.end(x-this.x)+p.half)*.8}lift(p){let{up,beside:beside7}=this.seat(p);return beside7?0:up!==void 0?up*
-this.u:Math.min(p.pack.body.seat??6,this.high)*p.cell}lay(p,high2,x){let w=this.world;this.clear();let near5=el("button","pxm-thing pxm-nest",w.layer);Object.assign(this,{on:!0,owner:p,
-key:p.on||p.ground.key,high:high2,near:near5,x:this.room(x,p.ground,defOf(p)),place:p.ground.place}),this.ground=p.ground,this.front=el("canvas","pxm-art",near5),this.far=el("canva\
-s","pxm-extra pxm-nest",w.layer),this.far.ariaHidden="true",near5.ariaLabel=w.line(this.def.name),near5.onclick=()=>this.press(),near5.oncontextmenu=e2=>{e2.preventDefault(),!this.
-held&&!this.falls&&this.call(q=>this.takeApart(q),!0)},carry(near5,{from:()=>!this.busy&&{x:this.x,y:this.y-this.alt},up:()=>this.lifted(),move:(x2,y)=>this.moved(x2,y),down:()=>this.
+hops:[],going:null,flies:null,mood:"",moodTill:0,level:0,flowed:0,flick:0,sinks:0,keeps:null,far:null,near:null,alt:0,v:0,yields:!1,held:!1,falls:null,placed:!1,wish:null});for(let p of l)
+p.perch=0,raise(p),mid&&p.held&&this.spill(p)}get el(){return this.near}get c(){return this.front}get def(){return defOf(this.owner)}get inside(){return[...this.sat.keys()].filter(
+p=>!this.seat(p).beside)}get sitter(){let l=this.inside;return l.includes(this.owner)?this.owner:l[0]||null}get hop(){return this.hops[0]||null}has(p){return this.sat.has(p)}seat(p){
+return this.def.seats[this.sat.get(p)?.i??0]}spotOf(p){let s=this.seat(p);return s.beside?this.x+(this.sat.get(p)?.x??this.aside(p,s)):this.x+(s.shared!==void 0&&this.inside.length>
+1?s.shared:s.x)*this.u}aside(p,s){let k=Math.sign(s.x),q=s.next&&[...this.sat].find(([,at3])=>at3.i===s.next);return(q?q[1].x+k*q[0].half*1.3:s.x*this.u)+k*p.half*(q?1.05:.9)}get u(){
+return this.world.unit}get half(){return Math.max(...this.def.ends)*this.u}end(side2){return this.def.ends[side2<0?0:1]*this.u}wide(d=this.def){return(d.ends[0]+d.ends[1]+10)*this.
+u}get surface(){return this.world.surface(this.key)}room(x,s,d=this.def){let[l,r2]=s.pad||[0,0],[m,n]=d.ends,a2=s.x0+l+(m+5)*this.u,b=s.x1-r2-(n+5)*this.u;return a2<b?clamp2(x,a2,b):
+(s.x0+s.x1)/2}fits(p){let s=p.ground,l=this.world.pets.filter(q=>!q.gone&&(q.heading||q.on)===s.key);return!s.hang&&l.reduce((n,q)=>n+q.half*1.7,this.wide(defOf(p)))<=s.x1-s.x0}crowds(p,x,s){
+return this.on&&!this.sat.has(p)&&p!==this.owner&&this.key===s.key&&Math.abs(x-this.x)<(this.end(x-this.x)+p.half)*.8}lift(p){let{up,beside:beside7}=this.seat(p);return beside7?0:up!==
+void 0?up*this.u:Math.min(p.pack.body.seat??6,this.high)*p.cell}lay(p,high2,x){let w=this.world;this.clear();let near5=el("button","pxm-thing pxm-nest",w.layer);Object.assign(this,
+{on:!0,owner:p,key:p.on||p.ground.key,high:high2,near:near5,x:this.room(x,p.ground,defOf(p)),place:p.ground.place}),this.ground=p.ground,this.front=el("canvas","pxm-art",near5),this.
+far=el("canvas","pxm-extra pxm-nest",w.layer),this.far.ariaHidden="true",near5.ariaLabel=w.line(this.def.name),near5.onclick=()=>this.press(),near5.oncontextmenu=e2=>{e2.preventDefault(),
+!this.held&&!this.falls&&this.call(q=>this.takeApart(q),!0)},carry(near5,{from:()=>!this.busy&&{x:this.x,y:this.y-this.alt},up:()=>this.lifted(),move:(x2,y)=>this.moved(x2,y),down:()=>this.
 letGo()}),this.old=w.odds.t+NEST.old*60,this.back=w.odds.t+some5(NEST.away)*60,this.guest=w.odds.t+some5(NEST.empty)*60,this.shown=this.at=this.drawn="",this.firm=null,this.show(),
 this.order()}show(){let d=this.def,w=this.world,{going:g}=this;if(d.build){if(this.shown===this.high)return;this.shown=this.high;let{far:far4,near:near6}=d.pic(this.high);return this.
 paint({...d,...far4},{...d,...near6})}if(g){let t=Math.min(1,(w.last-g.t0)/d.ms[g.k]);this.shown="";let{far:far4,near:near6}=d.pic({k:g.k,t:g.k==="in"?t:1-t,f:Math.floor((w.last-g.
-t0)/62),at:g.at,mood:this.mood,bird:g.bird?.(),...g.more?.()});return this.paint(far4,near6)}let low2=!!w.calm()||this.owner.asleep,f=w.still?0:Math.floor(w.last/PACE)%d.loop,flick=this.
-flick&&d.flicks?Math.round(6*arch((w.last-this.flick)/d.flicks.ms))/6:0,asleep2=!!this.owner.asleep,{mood,sinks}=this,key=[low2,f,mood,sinks,flick,asleep2].join();if(this.shown===key)
-return;this.shown=key;let kept4=d.kept??={},{far:far3,near:near5}=kept4[key]??=d.pic({f,low:low2,mood,sinks,flick,asleep:asleep2});this.paint(far3,near5,!0)}paint(far3,near5,idles){
-far3||=NONE,near5||=NONE,this.pics=[far3,near5],paint(this.far,far3.w,far3.h,far3.px),paint(this.front,near5.w,near5.h,near5.px),this.drawn="",idles||(this.world.stirred=now())}press(){
-let p=this.sitter;this.held||this.falls||(p===this.owner?this.call(q=>this.out(q),!0):!p||!this.def.tools?this.call(q=>this.enter(q)):this.call(null))}call(fn2,soon=!1){let p=this.
-owner,w=this.world;if(w.touched=now(),this.wish=null,!(this.busy||!this.on)){if(!this.reached(p)){fn2&&soon&&this.fade();return}if(!w.free(p,soon)){this.wish={fn:fn2,soon,till:w.last+
-2e4};return}if(!fn2){this.sitter&&this.sitter!==p&&w.together.prank("squatter",p);return}p.go(()=>fn2(p),"nest"),p.asked=!0}}get busy(){let{owner:o,sitter:p}=this;return!!(this.hops.
-length||this.keeps||this.falls||this.going||o.busy&&this.def.apart&&o.player.id===this.def.apart||p&&this.inside.some(p2=>p2.gone||p2.side||p2.leaving||["secret","group"].includes(
+t0)/62),at:g.at,mood:this.mood,level:this.flow(),bird:g.bird?.(),...g.more?.()});return this.paint(far4,near6)}let low2=!!w.calm()||this.owner.asleep,f=w.still?0:Math.floor(w.last/
+PACE)%d.loop,flick=this.flick&&d.flicks?Math.round(6*arch((w.last-this.flick)/d.flicks.ms))/6:0,asleep2=!!this.owner.asleep,{mood,sinks}=this,level=this.flow(),key=[low2,f,mood,sinks,
+flick,asleep2,level].join();if(this.shown===key)return;this.shown=key;let kept4=d.kept??={},{far:far3,near:near5}=kept4[key]??=d.pic({f,low:low2,mood,sinks,flick,asleep:asleep2,level});
+this.paint(far3,near5,!0)}flow(){let{flows}=this.def,{last,still:still3}=this.world;if(!flows)return 0;let to=this.mood===flows.low?1:0,up=to<this.level,step3=(up?flows.up:flows.down)/
+flows.steps;return still3?this.level=to:to===this.level?this.flowed=last:last-this.flowed>=step3&&(this.flowed=last,this.level=Math.round(this.level*flows.steps+(up?-1:1))/flows.steps),
+this.level}paint(far3,near5,idles){far3||=NONE,near5||=NONE,this.pics=[far3,near5],paint(this.far,far3.w,far3.h,far3.px),paint(this.front,near5.w,near5.h,near5.px),this.drawn="",idles||
+(this.world.stirred=now())}press(){let p=this.sitter;this.held||this.falls||(p===this.owner?this.call(q=>this.out(q),!0):!p||!this.def.tools?this.call(q=>this.enter(q)):this.call(null))}call(fn2,soon=!1){
+let p=this.owner,w=this.world;if(w.touched=now(),this.wish=null,!(this.busy||!this.on)){if(!this.reached(p)){fn2&&soon&&this.fade();return}if(!w.free(p,soon)){this.wish={fn:fn2,soon,
+till:w.last+2e4};return}if(!fn2){this.sitter&&this.sitter!==p&&w.together.prank("squatter",p);return}p.go(()=>fn2(p),"nest"),p.asked=!0}}get busy(){let{owner:o,sitter:p}=this;return!!(this.
+hops.length||this.keeps||this.falls||this.going||o.busy&&this.def.apart&&o.player.id===this.def.apart||p&&this.inside.some(p2=>p2.gone||p2.side||p2.leaving||["secret","group"].includes(
 p2.busy)))}tips(word5){let{name}=this.owner.pack,p=this.sitter;return[word5(p===this.owner?"nestOut":p&&this.def.tools?"nestBack":"nestIn",{name}),word5("nestPack",{name}),word5("n\
 estDrag")]}box(){let r2=this.near.getBoundingClientRect(),l=this.inside;return l.length?{left:r2.left,right:r2.right,bottom:r2.bottom,top:Math.min(r2.top,...l.map(p=>r2.bottom-p.perch-
 p.high))}:r2}lifted(){let w=this.world,o=this.owner,l=this.inside;w.touched=now();for(let p of[...this.sat.keys()])l.includes(p)||this.leaves(p);this.y-=this.alt,Object.assign(this,

@@ -187,13 +187,34 @@ test('Gus drinks from the pond, and it is full again when Dunk comes up out of i
     g = somebody(w, 'bruno', 900),
     n = lies(w, o, 500),
     { pic, tease, tends } = n.def,
-    px = mood => JSON.stringify([pic({ f: 0, mood }).far?.px, pic({ f: 0, mood }).near?.px]);
-  assert.notEqual(px(tease.mood), px(''));
-  assert.equal(px(tends.mood), px(undefined));
+    px = level => JSON.stringify([pic({ f: 0, level }).far?.px, pic({ f: 0, level }).near?.px]);
+  assert.notEqual(px(1), px(0));
+  assert.equal(px(0), px(undefined));
+  assert.equal(n.def.flows.low, tease.mood);
+  assert.notEqual(n.def.flows.low, tends.mood);
   assert.ok(o.pack.spot.sits.includes(tends.plays));
   assert.ok(await n.enter(o));
   assert.ok(await n.enter(g));
   assert.deepEqual(n.inside, [o, g], 'there is room for one more in the water');
+});
+test('the water in the pond goes down and comes up again bit by bit', () => {
+  const w = world(),
+    n = lies(w, somebody(w, 'dunk', 700), 500),
+    run = () => {
+      const seen = [n.flow()];
+      for (let i = 0; i < 100; i++) {
+        w.last += 50;
+        seen.push(n.flow());
+      }
+      return seen;
+    };
+  n.mood = 'low';
+  const down = run();
+  n.mood = '';
+  const up = run();
+  assert.equal(down.at(-1), 1);
+  assert.equal(up.at(-1), 0);
+  for (const l of [down, up]) for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i] - l[i - 1]) < 0.2, 'no jump');
 });
 test('Mop walks onto his rug, and leans the hat straight again', async () => {
   const w = world(),
