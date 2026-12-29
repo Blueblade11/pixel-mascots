@@ -77,6 +77,15 @@ const shot = name => tell(`shot ${path.join(out, `games-${++n}-${name}.png`)}`),
     await click('.pxm-quick button', 'Play');
     await wait(400);
     if (face) await shot(`${face}-games`);
+    check(
+      'every game can be read and pressed',
+      await page.run(() => {
+        const e = document.querySelector('.pxm-quick'),
+          c = e.getBoundingClientRect(),
+          l = [...e.querySelectorAll('.pxm-tiles button')].map(b => b.getBoundingClientRect());
+        return l.length === 3 && l.every(r => r.left >= c.left && r.right <= c.right && r.top >= c.top && r.bottom <= c.bottom);
+      }),
+    );
     await click('.pxm-quick button', name);
     return until(on, 10000);
   };
