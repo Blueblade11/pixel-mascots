@@ -16,7 +16,11 @@ export const album = new Album(ink);
 const drawn = new WeakMap(); // what is on a canvas, and how many times as large it is painted there
 export const onCanvas = canvas => drawn.get(canvas); // { w, h, px }, for whoever wants to draw it somewhere else
 export function paint(canvas, w, h, px) {
-  if (canvas.show) return canvas.show(w, h, px); // a canvas that isn't one of a browser takes the picture as it is
+  /* a canvas that isn't one of a browser takes the picture as it is */
+  if (canvas.show) {
+    drawn.set(canvas, { w, h, px, n: 1 });
+    return canvas.show(w, h, px);
+  }
   const n = drawn.get(canvas)?.n || 1,
     W = w * n;
   drawn.set(canvas, { w, h, px, n });
@@ -45,7 +49,7 @@ export function paint(canvas, w, h, px) {
 export function sharp(canvas, cell) {
   const d = drawn.get(canvas),
     size = cell * density();
-  if (!d || !(size > 0)) return;
+  if (!d || !(size > 0) || canvas.show) return;
   const even = Math.abs(size - Math.round(size)) < 0.01,
     n = even || size < 1 ? 1 : Math.abs(size * 2 - Math.round(size * 2)) < 0.02 ? Math.round(size * 2) : Math.ceil(size) * 2;
   canvas.style.imageRendering = even ? '' : 'auto';
@@ -246,6 +250,7 @@ export class Animator {
     const { W, H } = this.pack;
     if (this.canvas.show) {
       this.pic = this.pack.draw(this.id, f, o);
+      this.shown = [this.id, f, o];
       return paint(this.canvas, W, H, this.pic);
     }
     const { drawn: px, kept } = album.get(this.pack, this.id, f, o);

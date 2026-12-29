@@ -35,34 +35,35 @@ for(let k in SIZES)if(n=Math.max(n+1,Math.round(SIZES[k]*dpr)),k===size2)break;r
 unit*scale*dpr))/dpr};function cutAt({left,wide:wide2,side:side2,edge:edge3,flip,low=0}){if(!side2)return low?`inset(-40px -40px ${low}px)`:"";let out=Math.max(0,side2>0?left+wide2-
 edge3:edge3-left),right=side2>0!=!!flip;return`inset(-40px ${right?out:-40}px ${low}px ${right?-40:out}px)`}var drop=(l,x)=>{let i=l?l.indexOf(x):-1;i>=0&&l.splice(i,1)},alone=px=>px?.
 own||px;var inks=new Map,ink=c=>{let v=inks.get(c);if(v===void 0){let h=c.length<6?"#"+[...c.slice(1)].map(x=>x+x).join(""):c,at4=i=>parseInt(h.slice(i,i+2)||"ff",16);inks.set(c,v=(at4(7)<<
-24|at4(5)<<16|at4(3)<<8|at4(1))>>>0)}return v},album=new Album(ink),drawn=new WeakMap,onCanvas=canvas=>drawn.get(canvas);function paint(canvas,w,h,px){if(canvas.show)return canvas.
-show(w,h,px);let n=drawn.get(canvas)?.n||1,W6=w*n;drawn.set(canvas,{w,h,px,n}),(canvas.width!==W6||canvas.height!==h*n)&&(canvas.width=W6,canvas.height=h*n);let x=canvas.getContext(
-"2d"),img=x.createImageData(W6,h*n),q=new Uint32Array(img.data.buffer),to=n===1?q:new Uint32Array(w*h);if(isKept(px))px.fill(to);else for(let i=0;i<to.length;i++)to[i]=px[i]?ink(px[i]):
-0;if(n>1)for(let b=0,i=0;b<h;b++){let from=b*W6*n;for(let a=0;a<w;a++,i++)to[i]&&q.fill(to[i],from+a*n,from+a*n+n);for(let k=1;k<n;k++)q.copyWithin(from+k*W6,from,from+W6)}x.putImageData(
-img,0,0)}function sharp(canvas,cell){let d=drawn.get(canvas),size2=cell*density();if(!d||!(size2>0))return;let even=Math.abs(size2-Math.round(size2))<.01,n=even||size2<1?1:Math.abs(
-size2*2-Math.round(size2*2))<.02?Math.round(size2*2):Math.ceil(size2)*2;canvas.style.imageRendering=even?"":"auto",n!==d.n&&(d.n=n,paint(canvas,d.w,d.h,d.px))}function sharpen(layer2){
-for(let c of layer2.getElementsByTagName("canvas")){let d=drawn.get(c);d&&sharp(c,parseFloat(c.style.width)/d.w)}}var STEPS=5,ON_AND_ON=1e6,Animator=class{constructor(pack2,canvas,still3=()=>!1){
-Object.assign(this,{pack:pack2,canvas,holds:still3,dress:{},id:"",opts:{},cycles:0,rate:1,f:-1,t0:0,mix:1,pic:null,from:null,done:null}),canvas.addEventListener?.("contextrestored",
-()=>{drawn.delete(canvas),this.redraw=!0})}get still(){return this.holds()}get pic(){return this.picture||=this.shown&&this.pack.draw(...this.shown)}set pic(px){this.picture=px,this.
-shown=null}play(id,{cycles=1,rate=1,skip=!1,on:on2=!1,stay=null,at:at4=0,...opts}={},now3=performance.now()){return this.settle(!1),this.pack.anims[id]||(id=this.pack.states.idle[0]),
-this.from=this.pic,this.mix=this.pic&&!this.still?0:1,skip&&(opts.lying=!0),Object.assign(this,{id,opts,on:on2,stay,rate,cycles:cycles||ON_AND_ON,f:at4-1,t0:now3-(skip?this.pack.intro(
-id):at4)/this.pack.fps(id)/rate*1e3}),this.begun?.(),new Promise(ok2=>{this.done=ok2})}go(f,now3=performance.now()){this.stay=null,f!==void 0&&(this.f=f-1,this.t0=now3-f/this.pack.
-fps(this.id)/this.rate*1e3,this.redraw=!0)}forget(){this.pic=this.from=null,this.mix=1}pace(rate,now3=performance.now()){rate===this.rate||!this.id||(this.t0=now3-(now3-this.t0)*this.
-rate/rate,this.rate=rate)}settle(ok2){let d=this.done;this.done=null,d?.(ok2)}get length(){return this.pack.total(this.id,this.cycles)-(this.on?this.pack.outro(this.id):0)}finish(rate=2,now3=performance.
-now()){if(!this.id||this.opts.laid)return!1;let p=this.pack,[into,last,thrown=1/0]=p.hold?.(this.id)||[0,1/0],round5=p.total(this.id)-p.intro(this.id)-p.outro(this.id),gets=p.intro(
-this.id)+(this.opts.lying?0:into),out=this.on?0:p.outro(this.id)+Math.max(0,round5-last),f=Math.max(0,this.f),end=this.length-out;if(this.still||f>=end||this.opts.undo||!out&&!p.undo)
-return!1;if(p.undo&&f<gets)return this.opts={...this.opts,undo:!0},this.cycles=1,this.on=!1,this.stay=null,this.f=this.length-f-1,this.rate=Math.max(this.rate,rate),this.t0=now3-(this.
-f+1)/p.fps(this.id)/this.rate*1e3,!0;if(!out)return!1;if(f-p.intro(this.id)>=thrown)return this.stay=null,this.cycles=Math.min(this.cycles,Math.floor((f-p.intro(this.id))/round5)+1),
-this.rate=Math.max(this.rate,rate),this.t0=now3-(f+1)/p.fps(this.id)/this.rate*1e3,!0;let k=Math.min(1,f/(gets||out));return f>=(gets||out)&&round5>0&&(this.opts={...this.opts,cut:(f-
-p.intro(this.id))%round5}),this.cycles=1,this.stay=null,this.f=this.length-Math.max(1,Math.round(out*k))-1,this.rate=Math.max(this.rate,rate),this.t0=now3-(this.f+1)/p.fps(this.id)/
-this.rate*1e3,!0}step(now3,look2){let fps=this.pack.fps(this.id)*this.rate,f=Math.floor((now3-this.t0)/1e3*fps);if(this.stay&&f>=this.stay[1]){let[a,b]=this.stay,back6=Math.ceil((f-
-b+1)/(b-a))*(b-a);this.t0+=back6/fps*1e3,this.f-=back6,f-=back6}let open=this.says?.(now3)||0;if(open!==this.open&&(this.redraw=!0),this.open=open,f<=this.f&&!this.redraw)return 0;
-this.redraw=!1;let n=this.f<0?1:Math.max(0,f-this.f),len=this.length;if(f>this.f&&this.heard?.(this.f+1,Math.min(f,len-1)),this.open=this.says?.(now3)||0,this.f=f,f>=len){let id=this.
-id;if(this.settle(!0),this.id!==id||this.f!==f)return 0}return this.draw(this.still?Math.min(len-1,this.pack.intro(this.id)+(this.pack.states?.over?.includes(this.id)?this.up:20)):
-f<len?f:this.pack.anims[this.id].once||this.pack.outro(this.id)?len-1:f%len,look2),n}get up(){let p=this.pack,id=this.id;return Math.round((p.total(id)-p.intro(id)-p.outro(id))*.55)}draw(f,look2){
-let o={...this.dress,...this.opts,...this.bare,...look2,cycles:this.cycles};this.open&&(o.talk=this.open),this.mix<1&&(this.mix=Math.min(1,this.mix+1/STEPS),o.from=this.from,o.mix=
-this.mix);let{W:W6,H:H7}=this.pack;if(this.canvas.show)return this.pic=this.pack.draw(this.id,f,o),paint(this.canvas,W6,H7,this.pic);let{drawn:px,kept:kept3}=album.get(this.pack,this.
-id,f,o);this.pic=px,this.shown=[this.id,f,o],(!kept3||drawn.get(this.canvas)?.px!==kept3)&&paint(this.canvas,W6,H7,kept3||px)}};var asleep=p=>!p.moves.length&&!p.held&&!p.air&&!p.scene&&!p.shake&&!p.side&&!p.leaving&&!p.turning&&!(p.heed&&!p.heed.steady)&&!(p.part&&p.part.open)&&p.busy!=="group"&&!(p.gaze&&
+24|at4(5)<<16|at4(3)<<8|at4(1))>>>0)}return v},album=new Album(ink),drawn=new WeakMap,onCanvas=canvas=>drawn.get(canvas);function paint(canvas,w,h,px){if(canvas.show)return drawn.set(
+canvas,{w,h,px,n:1}),canvas.show(w,h,px);let n=drawn.get(canvas)?.n||1,W6=w*n;drawn.set(canvas,{w,h,px,n}),(canvas.width!==W6||canvas.height!==h*n)&&(canvas.width=W6,canvas.height=
+h*n);let x=canvas.getContext("2d"),img=x.createImageData(W6,h*n),q=new Uint32Array(img.data.buffer),to=n===1?q:new Uint32Array(w*h);if(isKept(px))px.fill(to);else for(let i=0;i<to.
+length;i++)to[i]=px[i]?ink(px[i]):0;if(n>1)for(let b=0,i=0;b<h;b++){let from=b*W6*n;for(let a=0;a<w;a++,i++)to[i]&&q.fill(to[i],from+a*n,from+a*n+n);for(let k=1;k<n;k++)q.copyWithin(
+from+k*W6,from,from+W6)}x.putImageData(img,0,0)}function sharp(canvas,cell){let d=drawn.get(canvas),size2=cell*density();if(!d||!(size2>0)||canvas.show)return;let even=Math.abs(size2-
+Math.round(size2))<.01,n=even||size2<1?1:Math.abs(size2*2-Math.round(size2*2))<.02?Math.round(size2*2):Math.ceil(size2)*2;canvas.style.imageRendering=even?"":"auto",n!==d.n&&(d.n=n,
+paint(canvas,d.w,d.h,d.px))}function sharpen(layer2){for(let c of layer2.getElementsByTagName("canvas")){let d=drawn.get(c);d&&sharp(c,parseFloat(c.style.width)/d.w)}}var STEPS=5,ON_AND_ON=1e6,
+Animator=class{constructor(pack2,canvas,still3=()=>!1){Object.assign(this,{pack:pack2,canvas,holds:still3,dress:{},id:"",opts:{},cycles:0,rate:1,f:-1,t0:0,mix:1,pic:null,from:null,
+done:null}),canvas.addEventListener?.("contextrestored",()=>{drawn.delete(canvas),this.redraw=!0})}get still(){return this.holds()}get pic(){return this.picture||=this.shown&&this.
+pack.draw(...this.shown)}set pic(px){this.picture=px,this.shown=null}play(id,{cycles=1,rate=1,skip=!1,on:on2=!1,stay=null,at:at4=0,...opts}={},now3=performance.now()){return this.settle(
+!1),this.pack.anims[id]||(id=this.pack.states.idle[0]),this.from=this.pic,this.mix=this.pic&&!this.still?0:1,skip&&(opts.lying=!0),Object.assign(this,{id,opts,on:on2,stay,rate,cycles:cycles||
+ON_AND_ON,f:at4-1,t0:now3-(skip?this.pack.intro(id):at4)/this.pack.fps(id)/rate*1e3}),this.begun?.(),new Promise(ok2=>{this.done=ok2})}go(f,now3=performance.now()){this.stay=null,f!==
+void 0&&(this.f=f-1,this.t0=now3-f/this.pack.fps(this.id)/this.rate*1e3,this.redraw=!0)}forget(){this.pic=this.from=null,this.mix=1}pace(rate,now3=performance.now()){rate===this.rate||
+!this.id||(this.t0=now3-(now3-this.t0)*this.rate/rate,this.rate=rate)}settle(ok2){let d=this.done;this.done=null,d?.(ok2)}get length(){return this.pack.total(this.id,this.cycles)-(this.
+on?this.pack.outro(this.id):0)}finish(rate=2,now3=performance.now()){if(!this.id||this.opts.laid)return!1;let p=this.pack,[into,last,thrown=1/0]=p.hold?.(this.id)||[0,1/0],round5=p.
+total(this.id)-p.intro(this.id)-p.outro(this.id),gets=p.intro(this.id)+(this.opts.lying?0:into),out=this.on?0:p.outro(this.id)+Math.max(0,round5-last),f=Math.max(0,this.f),end=this.
+length-out;if(this.still||f>=end||this.opts.undo||!out&&!p.undo)return!1;if(p.undo&&f<gets)return this.opts={...this.opts,undo:!0},this.cycles=1,this.on=!1,this.stay=null,this.f=this.
+length-f-1,this.rate=Math.max(this.rate,rate),this.t0=now3-(this.f+1)/p.fps(this.id)/this.rate*1e3,!0;if(!out)return!1;if(f-p.intro(this.id)>=thrown)return this.stay=null,this.cycles=
+Math.min(this.cycles,Math.floor((f-p.intro(this.id))/round5)+1),this.rate=Math.max(this.rate,rate),this.t0=now3-(f+1)/p.fps(this.id)/this.rate*1e3,!0;let k=Math.min(1,f/(gets||out));
+return f>=(gets||out)&&round5>0&&(this.opts={...this.opts,cut:(f-p.intro(this.id))%round5}),this.cycles=1,this.stay=null,this.f=this.length-Math.max(1,Math.round(out*k))-1,this.rate=
+Math.max(this.rate,rate),this.t0=now3-(this.f+1)/p.fps(this.id)/this.rate*1e3,!0}step(now3,look2){let fps=this.pack.fps(this.id)*this.rate,f=Math.floor((now3-this.t0)/1e3*fps);if(this.
+stay&&f>=this.stay[1]){let[a,b]=this.stay,back6=Math.ceil((f-b+1)/(b-a))*(b-a);this.t0+=back6/fps*1e3,this.f-=back6,f-=back6}let open=this.says?.(now3)||0;if(open!==this.open&&(this.
+redraw=!0),this.open=open,f<=this.f&&!this.redraw)return 0;this.redraw=!1;let n=this.f<0?1:Math.max(0,f-this.f),len=this.length;if(f>this.f&&this.heard?.(this.f+1,Math.min(f,len-1)),
+this.open=this.says?.(now3)||0,this.f=f,f>=len){let id=this.id;if(this.settle(!0),this.id!==id||this.f!==f)return 0}return this.draw(this.still?Math.min(len-1,this.pack.intro(this.
+id)+(this.pack.states?.over?.includes(this.id)?this.up:20)):f<len?f:this.pack.anims[this.id].once||this.pack.outro(this.id)?len-1:f%len,look2),n}get up(){let p=this.pack,id=this.id;
+return Math.round((p.total(id)-p.intro(id)-p.outro(id))*.55)}draw(f,look2){let o={...this.dress,...this.opts,...this.bare,...look2,cycles:this.cycles};this.open&&(o.talk=this.open),
+this.mix<1&&(this.mix=Math.min(1,this.mix+1/STEPS),o.from=this.from,o.mix=this.mix);let{W:W6,H:H7}=this.pack;if(this.canvas.show)return this.pic=this.pack.draw(this.id,f,o),this.shown=
+[this.id,f,o],paint(this.canvas,W6,H7,this.pic);let{drawn:px,kept:kept3}=album.get(this.pack,this.id,f,o);this.pic=px,this.shown=[this.id,f,o],(!kept3||drawn.get(this.canvas)?.px!==
+kept3)&&paint(this.canvas,W6,H7,kept3||px)}};var asleep=p=>!p.moves.length&&!p.held&&!p.air&&!p.scene&&!p.shake&&!p.side&&!p.leaving&&!p.turning&&!(p.heed&&!p.heed.steady)&&!(p.part&&p.part.open)&&p.busy!=="group"&&!(p.gaze&&
 (p.gaze.k>.001||p.gaze.qk>.001||p.gaze.mid.k>.001));function calm2(w,t){return t-w.stirred>300&&!w.parting.size&&!w.littles.size&&!w.toy&&!w.spots?.moving&&!w.snailpost?.moving&&!w.
 water&&!w.tag.on&&!w.together.dangers.size&&!w.together.ice.list.size&&w.things.all.every(q=>!q.by&&!q.vx&&!(q.alt>0))&&w.pets.every(asleep)}function nap(w,t){if(!calm2(w,t))return 0;
 let next=t+100;for(let{player:q}of w.pets){let each=1e3/(q.pack.fps(q.id)*q.rate),due3=q.t0+(q.f+1)*each,on2=Math.ceil(due3/each-.01)*each;on2-due3>1&&(q.t0+=on2-due3),next=Math.min(

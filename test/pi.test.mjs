@@ -83,6 +83,15 @@ test('what scrolls gets what the rest leaves over, and never scrolls past its en
   assert.equal(all.under(1, 2)[0], l[5]);
 });
 
+test('a box can be made higher later on: in a tall window the panel is', () => {
+  const b = box({ height: 5 });
+  b.arrange(10);
+  assert.equal(b.height, 5);
+  b.height = 12;
+  b.arrange(10);
+  assert.equal(b.height, 12);
+});
+
 test('the colour behind each column is read off a line of text', () => {
   const { grounds, text } = screen.groundOf('\x1b[48;2;1;2;3mab\x1b[1mc\x1b[49m d\x1b[44me\x1b[0m\x1b]8;;x\x07f漢\x1b[7mg');
   assert.equal(text, 'abc def漢g');
@@ -348,6 +357,18 @@ test('Sixel: clear stays clear, and as many colours as a terminal has', () => {
     30,
   );
   assert.ok(new Set(many.match(/#\d+;2;/g)).size <= 256);
+});
+
+test('a photo with too many colours keeps its own: each is shown as one close to it', () => {
+  /* a soft sky over cream paper: as coarse steps both would turn into other colours */
+  const px = Uint32Array.from({ length: 3000 }, (_, i) =>
+      i < 1000 ? 0xfff5fafe : (0xff000000 | ((90 + (i % 100)) << 16) | ((60 + (i % 37)) << 8) | (120 + (i % 61))) >>> 0,
+    ),
+    [colours, numbers] = pictures.fewer(px),
+    off = (a, b) => Math.max(...[0, 8, 16].map(n => Math.abs(((a >>> n) & 255) - ((b >>> n) & 255))));
+  assert.ok(colours.length <= 256);
+  assert.equal(colours[numbers.get(0xfff5fafe)], 0xfff5fafe, 'the paper is the same');
+  for (const v of new Set(px)) assert.ok(off(v, colours[numbers.get(v)]) <= 12);
 });
 
 test('Sixel: where a picture was, the lines come back as Pi had them', async () => {

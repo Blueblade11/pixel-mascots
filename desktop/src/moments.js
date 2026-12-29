@@ -118,6 +118,10 @@ function boxed(e, g, to, u, more, within) {
   ];
 }
 
+/* Somebody as they stood there. Where drawing takes long the mascots may keep a picture for a while (reuse.js of Claude and OpenCode),
+   but in a photo it has to be the right one */
+export const poseOf = ({ pack, shown }) => (pack.exact ? pack.exact(...shown) : pack.draw(...shown));
+
 /* everything on the layer as it is now */
 export function look(w, now) {
   const u = w.unit,

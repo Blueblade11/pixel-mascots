@@ -3,6 +3,9 @@
    keeps its pixels, and a clock somebody else moves on. view.js says what is to be seen on it.
    Nothing here touches the real globals, which belong to OpenCode. build.mjs puts what is exported here in the place of the
    globals instead, in the player too (`inject`). */
+import { Picture, blobOf, looksOf, mark, matrices } from '../../desktop/src/flat/page.js';
+import { ONE, Pen, ink, times } from '../../desktop/src/flat/pen.js';
+
 /* ---- the clock: run(now) does what is due ---- */
 const timers = new Map(),
   frames = new Map();
@@ -11,7 +14,8 @@ const later = (fn, ms = 0, every = 0) => {
   timers.set(++ids, { fn, at: performance.now() + (+ms || 0), every });
   return ids;
 };
-export const setTimeout = (fn, ms) => later(fn, ms);
+/* without a time it is only a short pause in long work, which doesn't have to wait for the next beat */
+export const setTimeout = (fn, ms) => (ms === undefined ? void setImmediate(fn) : later(fn, ms));
 export const setInterval = (fn, ms) => later(fn, ms, Math.max(4, ms || 0));
 export const clearTimeout = id => {
   timers.delete(id);
@@ -92,15 +96,7 @@ class Motion {
 }
 
 /* ---- where a transform puts things: [a, b, c, d, x, y], as in CSS ---- */
-export const times = (p, q) => [
-  p[0] * q[0] + p[2] * q[1],
-  p[1] * q[0] + p[3] * q[1],
-  p[0] * q[2] + p[2] * q[3],
-  p[1] * q[2] + p[3] * q[3],
-  p[0] * q[4] + p[2] * q[5] + p[4],
-  p[1] * q[4] + p[3] * q[5] + p[5],
-];
-export const ONE = [1, 0, 0, 1, 0, 0];
+export { ONE, ink, times };
 const known = new Map();
 function matrix(text, e) {
   if (!text) return ONE;
@@ -130,7 +126,9 @@ function matrix(text, e) {
                     ? [1, 0, 0, v[0], 0, 0]
                     : name === 'skewX'
                       ? [1, 0, Math.tan(turn), 1, 0, 0]
-                      : ONE,
+                      : name === 'matrix'
+                        ? v
+                        : ONE,
     );
   }
   if (known.size > 4000) known.clear();
@@ -138,80 +136,12 @@ function matrix(text, e) {
   return m;
 }
 
-/* ---- the canvas: pixels, and the few ways the player fills them ---- */
-const inks = new Map();
-/* #rgb to #rrggbbaa as the number a pixel is kept as */
-export const ink = c => {
-  let v = inks.get(c);
-  if (v === undefined) {
-    const h = c.length < 6 ? '#' + [...c.slice(1)].map(x => x + x).join('') : c,
-      at = i => parseInt(h.slice(i, i + 2) || 'ff', 16);
-    inks.set(c, (v = ((at(7) << 24) | (at(5) << 16) | (at(3) << 8) | at(1)) >>> 0));
-  }
-  return v;
-};
-const over = (a, b) => {
-  const k = (a >>> 24) / 255;
-  if (k === 1 || !b) return a;
-  if (!k) return b;
-  const kb = (b >>> 24) / 255,
-    o = k + kb * (1 - k),
-    ch = s => Math.round((((a >>> s) & 255) * k + ((b >>> s) & 255) * kb * (1 - k)) / o) << s;
-  return ((Math.round(o * 255) << 24) | ch(16) | ch(8) | ch(0)) >>> 0;
-};
-const inked = new WeakMap();
-class Paint {
-  constructor(c) {
-    Object.assign(this, { c, m: ONE, box: null, stack: [], fillStyle: '#000' });
-  }
-  createImageData(w, h) {
-    return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) };
-  }
-  putImageData(img) {
-    const q = new Uint32Array(img.data.buffer);
-    this.c.px = q.slice();
-    this.c.turn++;
-  }
-  save() {
-    this.stack.push([this.m, this.box]);
-  }
-  restore() {
-    [this.m, this.box] = this.stack.pop() || [ONE, null];
-  }
-  translate(x, y) {
-    this.m = times(this.m, [1, 0, 0, 1, x, y]);
-  }
-  scale(x, y) {
-    this.m = times(this.m, [x, 0, 0, y, 0, 0]);
-  }
-  beginPath() {}
-  rect(...r) {
-    this.path = r;
-  }
-  clip() {
-    this.box = this.path;
-  }
-  dot(x, y, v) {
-    const { c, box: b } = this;
-    if (x < 0 || y < 0 || x >= c.width || y >= c.height || (b && (x < b[0] || y < b[1] || x >= b[0] + b[2] || y >= b[1] + b[3])))
-      return;
-    const i = y * c.width + x;
-    c.px[i] = over(v, c.px[i]);
-  }
-  fillRect(x, y, w, h) {
-    const v = ink(this.fillStyle);
-    for (let b = y; b < y + h; b++) for (let a = x; a < x + w; a++) this.dot(a + this.m[4], b + this.m[5], v);
-    this.c.turn++;
-  }
-  drawImage(from, x, y, w = from.width, h = from.height) {
-    const n = from.width / w;
-    for (let b = 0; b < h; b++)
-      for (let a = 0; a < w; a++) {
-        const v = from.px[Math.floor(b * n) * from.width + Math.floor(a * n)],
-          X = x + a;
-        if (v) this.dot(this.m[0] < 0 ? this.m[4] - X - 1 : this.m[4] + X, this.m[5] + y + b, v);
-      }
-    this.c.turn++;
+/* for the book of moments, see desktop/src/flat */
+export const DOMMatrix = matrices(matrix, times);
+export const Image = Picture;
+export class ImageData {
+  constructor(data, w, h = data.length / 4 / w) {
+    Object.assign(this, { width: w, height: h, data });
   }
 }
 
@@ -264,6 +194,7 @@ export function lines(text, most = letters.most) {
   if (l) out.push(l);
   return out;
 }
+const inked = new WeakMap();
 let count = 0;
 export class Element {
   constructor(tag) {
@@ -328,6 +259,7 @@ export class Element {
   blank() {
     if (!this.px) return;
     this.px = new Uint32Array(this._w * this._h);
+    this.pen?.fresh();
     this.turn++;
   }
   /* a whole picture at once, colours as numbers or as the player writes them (player/animator.js, paint) */
@@ -341,9 +273,22 @@ export class Element {
     }
     if (this.px !== px) this.turn++;
     this.px = this.whole = px; // nobody paints on it any more, so it can be told apart by what it is
+    this.pen?.fresh();
   }
   getContext() {
-    return (this.pen ||= new Paint(this));
+    /* a picture that was put on it belongs to somebody else, so it is painted on a copy */
+    if (this.whole && this.px === this.whole) this.px = this.px.slice();
+    return (this.pen ||= new Pen(this));
+  }
+  /* it is its own address: there is nobody here who would load it from anywhere */
+  toDataURL() {
+    return this;
+  }
+  mark() {
+    return mark(this);
+  }
+  toBlob(fn) {
+    blobOf(this).then(fn, () => fn(null));
   }
   /* ---- the tree ---- */
   put(e, i) {
@@ -407,6 +352,12 @@ export class Element {
     go(this);
     return out;
   }
+  get children() {
+    return this.kids;
+  }
+  querySelector(tag) {
+    return this.getElementsByTagName(tag)[0] || null;
+  }
   matches() {
     return false;
   }
@@ -438,6 +389,12 @@ export class Element {
         ? this.wrapped
         : (this.wrapped = { text: this.textContent, l: lines(this.textContent) })
     ).l;
+  }
+  get offsetLeft() {
+    return parseFloat(this.style.left) || 0;
+  }
+  get offsetTop() {
+    return parseFloat(this.style.top) || 0;
   }
   get clientWidth() {
     return this.offsetWidth;
@@ -521,19 +478,23 @@ export const document = {
   visibilityState: 'visible',
   baseURI: 'https://localhost/',
   body: layer,
+  fonts: { load: async () => [] }, // they are in the pen
   createElement: tag => new Element(tag),
   hasFocus: () => layer.focused !== false,
   addEventListener,
   removeEventListener,
   elementsFromPoint: (x, y) => under.filter(e => x >= e.left && x <= e.right && y >= e.top && y <= e.bottom),
 };
-export const getComputedStyle = () => ({ backgroundColor: 'transparent', cursor: 'auto' });
+export const getComputedStyle = looksOf;
 export let devicePixelRatio = 2;
 export const setDensity = n => {
   devicePixelRatio = n;
 };
 /* the surface says whether somebody wants less motion */
 export const matchMedia = undefined;
+/* in a terminal a word about a fault would stand in the middle of what is drawn there (slides.js) */
+export const talk = { on: true };
+export const console = { ...globalThis.console, error: (...a) => talk.on && globalThis.console.error(...a) };
 const kept = new Map();
 export const cupboard = { onWrite: null };
 export const localStorage = {

@@ -211,7 +211,7 @@ var withDay = (days, day, value) => cleanDays({ ...days, [day]: { ...days[day], 
 var over = (m, now) => m.waits && !m.first && now - m.at > WEEK;
 
 // desktop/main/journal.js
-function journal(dir, now = Date.now()) {
+function journal(dir, now = Date.now(), clean = cleanFilm) {
   const own = files(dir), film = files(path2.join(dir, "moments"));
   let moments = cleanList(own.read("moments")), days = cleanDays(own.read("days"));
   const list0 = path2.join(dir, "moments.json"), stamp = () => {
@@ -242,10 +242,10 @@ function journal(dir, now = Date.now()) {
       days = cleanDays(own.read("days"));
       return { moments, days };
     },
-    film: (id) => ID.test(id) ? cleanFilm(film.read(id)) : null,
+    film: (id) => ID.test(id) ? clean(film.read(id)) : null,
     /* false when it can't be kept: there is no room, or something is wrong with it */
     add(raw) {
-      const m = cleanMoment(raw), f = cleanFilm(raw);
+      const m = cleanMoment(raw), f = clean(raw);
       fresh();
       if (!m || !f || moments.length >= MOST || moments.some((x) => x.id === m.id)) return false;
       film.write(m.id, f);
@@ -272,12 +272,10 @@ function journal(dir, now = Date.now()) {
       own.write("days", days);
     },
     /* everything, for the backup, and everything from one */
-    pack: () => ({ moments: moments.map((m) => ({ ...m, ...cleanFilm(film.read(m.id)) })).filter((m) => m.cuts), days }),
+    pack: () => ({ moments: moments.map((m) => ({ ...m, ...clean(film.read(m.id)) })).filter((m) => m.cuts), days }),
     unpack(raw) {
-      const l = unique(
-        (Array.isArray(raw?.moments) ? raw.moments.slice(0, MOST) : []).filter((x) => cleanMoment(x) && cleanFilm(x))
-      ), old2 = moments;
-      for (const m of l) film.write(m.id, cleanFilm(m));
+      const l = unique((Array.isArray(raw?.moments) ? raw.moments.slice(0, MOST) : []).filter((x) => cleanMoment(x) && clean(x))), old2 = moments;
+      for (const m of l) film.write(m.id, clean(m));
       moments = l.map(cleanMoment);
       days = cleanDays(raw?.days);
       write();
