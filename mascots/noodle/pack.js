@@ -2,7 +2,7 @@
 const own = PIXEL_MASCOTS.noodle, { kit, COLOURS: FURS, FLOOR: GROUND, OX: LEFT, OY: TOP, FPS: RATE, A: ANIM } = own;
 const WARM = ['beanie', 'scarf', 'earmuffs', 'santa', 'duvet', 'reindeer'], LOOKS = own.SLOTS, KIDS = ['sand', 'snow', 'red', 'ash', 'coal'];
 Object.assign(own, {
-  about: 'A fennec who is about to lie down', basedOn: { what: 'ComfyUI, and on the fennec its users are fond of', owner: 'Comfy Org' }, feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 46, h: 40, over: 8, reach: 30, back: 18 }, turn: 'flip', faces: -1,
+  about: 'Our take on ComfyUI: a fennec who is about to lie down', basedOn: { what: 'ComfyUI, and on the fennec its users are fond of', owner: 'Comfy Org' }, feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 46, h: 40, over: 8, reach: 30, back: 18 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => kit.frame(id, f, o), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 4, patience: 14 }, // the ears turn to it first, see player/gaze.js
   peeks: .2, // how far his feet stay behind the edge of the page when he looks round the corner, in body widths

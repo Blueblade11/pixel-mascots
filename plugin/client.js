@@ -15887,15 +15887,15 @@ t even me.",3600),await s.play("dizzy"),await s.play("shake"),s.say("I have neve
 play("ears"),s.set("leap"),s.say("Oh. Not again.",1500),await s.soar("glide",{up:86,along:70,ms:2600}),s.say("Big ears. No brakes.",1900);let x0=p.x,y0=p.y;await s.carry(2100,t=>{p.
 x=x0+9*u*Math.sin(t*9),p.y=y0+5*u*Math.sin(t*12)*smooth2(Math.min(1,t*3))}),s.sound("sneeze"),s.set("fall"),await s.descend(null,{fast:190}),s.sound("thump"),s.burst(p.x,p.y,["#f3c\
 f86","#ffe9b8","#d9a85a"],12,34,2*u),await s.play("land"),s.say("I fold them up now.",2600),await s.play("gaveup")},own3=PIXEL_MASCOTS.noodle,{kit:kit2,COLOURS:FURS,FLOOR:GROUND2,OX:LEFT2,
-OY:TOP3,FPS:RATE2,A:ANIM}=own3,WARM2=["beanie","scarf","earmuffs","santa","duvet","reindeer"],LOOKS3=own3.SLOTS,KIDS=["sand","snow","red","ash","coal"];Object.assign(own3,{about:"A\
- fennec who is about to lie down",basedOn:{what:"ComfyUI, and on the fennec its users are fond of",owner:"Comfy Org"},feet:{x:38+LEFT2,y:GROUND2+1+TOP3},body:{seat:5,w:46,h:40,over:8,
-reach:30,back:18},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].
-at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:4,patience:14},peeks:.2,states:{idle:["idle","idle","doze","ears","tailrest","queue"],quiet:["quiet","roof"],bedtime:["off"],peek:[
-"peek"],over:["over"],moment:["jump","drink","shake","yawn","unfinished","wire","gaveup","chase","scratch","fly","plump","listen","sneeze","dig","develop","stack","sunbath","shadow\
-s","skid"],snowy:["flakes","snowfox","muff"],thinking:["think","pace","ponder"],writing:["work","rush","scribe","boxes"],tool:["read","connect","mend","sift"],subagents:["tailrest",
-"connect","boxes"],calling:["wave"],thanks:["proud"],compacting:["load","pack"],waiting:["wave","ask","knock","ring","sign"],done:["party","dance","proud","drop"],failed:["red","so\
-rry","dizzy","faint","tangle","bonk"],asleep:["sleep","sit","belly","chew"],waking:["wake","stretch","snooze"],tap:["hearts","nuzzle","paw"],tickle:["tickle","hide"],hungry:["hungr\
-y","tummy","plate","beg"],full:["full"],kick:["shake"],growing:["grow"],hello:["greet","wave"],coin:["coin"],meet:["greet","who"],give:["give"],take:["take"],drag:["drag"],shaken:[
+OY:TOP3,FPS:RATE2,A:ANIM}=own3,WARM2=["beanie","scarf","earmuffs","santa","duvet","reindeer"],LOOKS3=own3.SLOTS,KIDS=["sand","snow","red","ash","coal"];Object.assign(own3,{about:"O\
+ur take on ComfyUI: a fennec who is about to lie down",basedOn:{what:"ComfyUI, and on the fennec its users are fond of",owner:"Comfy Org"},feet:{x:38+LEFT2,y:GROUND2+1+TOP3},body:{
+seat:5,w:46,h:40,over:8,reach:30,back:18},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.
+at&&38-ANIM[id3].at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:4,patience:14},peeks:.2,states:{idle:["idle","idle","doze","ears","tailrest","queue"],quiet:["quiet","roof"],bedtime:[
+"off"],peek:["peek"],over:["over"],moment:["jump","drink","shake","yawn","unfinished","wire","gaveup","chase","scratch","fly","plump","listen","sneeze","dig","develop","stack","sun\
+bath","shadows","skid"],snowy:["flakes","snowfox","muff"],thinking:["think","pace","ponder"],writing:["work","rush","scribe","boxes"],tool:["read","connect","mend","sift"],subagents:[
+"tailrest","connect","boxes"],calling:["wave"],thanks:["proud"],compacting:["load","pack"],waiting:["wave","ask","knock","ring","sign"],done:["party","dance","proud","drop"],failed:[
+"red","sorry","dizzy","faint","tangle","bonk"],asleep:["sleep","sit","belly","chew"],waking:["wake","stretch","snooze"],tap:["hearts","nuzzle","paw"],tickle:["tickle","hide"],hungry:[
+"hungry","tummy","plate","beg"],full:["full"],kick:["shake"],growing:["grow"],hello:["greet","wave"],coin:["coin"],meet:["greet","who"],give:["give"],take:["take"],drag:["drag"],shaken:[
 "shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["harp"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["harp-wait"],scared:["scared"],slip:[
 "slip"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],unmoved:["barrier"],block:["barrier"],snubbed:["spat"],leap:["leap"],party:["cheer"],hero:["hero"]},
 glide:[18,56],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak"],["sleepwalk",{level:2}],["skate",{wear:WARM2,
@@ -18347,58 +18347,58 @@ e","Listen to a story together":"Hört zusammen eine Geschichte","Round the fire
 st":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort.","I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excuse me?":"Wie bitte?","Mine.":"Me\
 ins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, m\
 eine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","Careful. I live there.":"Vorsicht. Ich wohne da.","Put it down gentl\
-y.":"Schön sanft absetzen.","Moving day. Fine.":"Umzug. Na gut.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","A fennec who is about to lie dow\
-n":"Ein Fennek, der sich gleich hinlegen wird","ComfyUI, and on the fennec its users are fond of":"ComfyUI und der Fennek, den seine Nutzer gern haben","Comfy Org":"Comfy Org","I f\
-ell asleep in the bath again.":"Ich bin wieder in der Badewanne eingeschlafen.",Date:"Dattel",Noodles:"Nudeln",Pancakes:"Pfannkuchen",Cricket:"Grille",Melon:"Melone",Popcorn:"Popco\
-rn","Prickly pear":"Kaktusfeige","Music box":"Spieluhr","Jigsaw piece":"Puzzleteil","Bedtime story":"Gutenachtgeschichte","Spool of wire":"Drahtrolle","Bucket of sand":"Eimer Sand",
-"Lucky number":"Glückszahl",Harp:"Harfe","Alarm clock":"Wecker","Just ears":"Nur Ohren","Snoozing Beauty":"Dornnickerchen","Travel pillow":"Reisekissen",Bow:"Schleife",Bell:"Glöck\
-chen",Headphones:"Kopfhörer","Number 407":"Nummer 407",Wires:"Drähte","Heart locket":"Herzmedaillon","Flower chain":"Blumenkette",Nightcap:"Schlafmütze","Sleep mask":"Schlafmask\
-e","Noodle bowl":"Nudelschüssel",Fez:"Fes","Chef's hat":"Kochmütze","Sand goggles":"Sandbrille","Still loading":"Lädt noch","Earmuffs, extra large":"Ohrenschützer, extra groß",
-"Hearts on springs":"Herzen auf Federn","Even more ears":"Noch mehr Ohren","Desert hat":"Wüstenhut","A leaf":"Ein Blatt","Birthday cake":"Geburtstagstorte",Sunflower:"Sonnenblume",
-Chick:"Küken",Scarecrow:"Vogelscheuche","Bat, no changes needed":"Fledermaus, keine Änderung nötig","Not getting up":"Steht nicht auf",Pyjamas:"Schlafanzug","Step one of twenty":"\
-Schritt eins von zwanzig","A box with wires":"Ein Kasten mit Drähten",Dinosaur:"Dinosaurier",Pharaoh:"Pharao","The Ears Without Fear":"Die Ohren ohne Furcht","Red fox":"Rotfuchs",
-Ash:"Asche",Coal:"Kohle","Galaxy in a bottle":"Galaxie in der Flasche","Not decoded yet":"Noch nicht dekodiert","Play the harp":"Spiel Harfe","Eat a wire":"Iss einen Draht","Dig a \
-hole":"Grab ein Loch","Show us your tail":"Zeig uns deinen Schwanz","Build a castle":"Bau eine Burg","Take a nap":"Mach ein Nickerchen","Connect everybody":"Verbinde alle","Share t\
-he pillow":"Teil das Kissen","Listen to somebody":"Hör jemandem zu","Tame me":"Zähme mich","A small prince met one like him, and was told a secret":"Ein kleiner Prinz traf einmal\
- so einen und erfuhr ein Geheimnis","Sour, probably":"Wahrscheinlich sauer","There is an old fable about somebody who couldn't reach":"Es gibt eine alte Fabel über jemanden, der ni\
-cht hinkam","Three wishes":"Drei Wünsche","Rub it. He only ever wants one thing":"Reib daran. Er will immer nur das eine","It has to be the feather":"Es muss die Feder sein","An e\
-lephant with ears like that once held one":"Ein Elefant mit solchen Ohren hielt einmal eine","Is this thing on?":"Ist das Ding an?","In 1977 something was heard for 72 seconds":"19\
-77 war 72 Sekunden lang etwas zu hören","There was water":"Da war Wasser","It gets very hot where he comes from":"Wo er herkommt, wird es sehr heiß","A good year for it":"Ein gut\
-es Jahr dafür","It was on television on the first of April, in 1957":"Es kam am ersten April 1957 im Fernsehen","Count them again":"Zähl noch mal nach","Pictures made by a comput\
-er used to have this trouble with hands":"Bilder aus dem Computer hatten damit früher bei Händen ihre Mühe","What was that one for?":"Wofür war der denn?","There is one wire to\
-o many. He is quite sure":"Es ist ein Draht zu viel. Er ist sich ganz sicher","In the shape of an avocado":"In Form einer Avocado","One of the first things anybody asked a computer\
- to draw":"Eines der ersten Dinge, die jemand einen Computer malen ließ","A photo of an astronaut":"Ein Foto von einem Astronauten","On what, though?":"Aber worauf?","You are earl\
-y":"Du bist früh dran","Somebody comes by every evening, with a sack":"Jeden Abend kommt jemand vorbei, mit einem Sack","One level down":"Eine Ebene tiefer","He dreams that he is \
-asleep":"Er träumt, dass er schläft","Nine of them":"Neun Stück","In Japan a fox gets another one every hundred years":"In Japan bekommt ein Fuchs alle hundert Jahre einen dazu",
-"Two is enough to fly":"Zwei reichen zum Fliegen","He is somebody's best friend, and never as fast":"Er ist jemandes bester Freund und nie so schnell","Once round, before bed":"Ein\
-mal herum, dann ins Bett","A fox on a ball. You may have seen that before":"Ein Fuchs auf einer Kugel. Vielleicht hast du das schon mal gesehen","And what do you say?":"Und was sag\
-st du?","The cow goes moo. Everybody knows that one":"Die Kuh macht muh. Das weiß doch jeder","A cousin of the family":"Eine Cousine der Familie","Somebody with the same ears was \
-put away three thousand years ago":"Jemand mit denselben Ohren wurde vor dreitausend Jahren weggelegt","Five more minutes":"Noch fünf Minuten","It is seven o'clock":"Es ist sieben\
- Uhr","You could hear it drop":"Man hätte sie fallen hören","It has to be very, very quiet":"Es muss sehr, sehr still sein","Without touching it":"Ohne es zu berühren","It is an\
- instrument, and nobody lays a hand on it":"Es ist ein Instrument, und niemand legt Hand daran","It is only sand":"Es ist nur Sand","He would be on time, if he weren't so comfortab\
-le":"Er wäre pünktlich, wenn er nicht so bequem läge","He sat for that one":"Dafür hat er Modell gesessen","By the door of a temple there is always somebody lying about":"Vor d\
-er Tür eines Tempels liegt immer jemand herum","It is louder than it looks":"Sie ist lauter, als sie aussieht","Not a sound":"Kein Ton","It landed on an ear":"Sie ist auf einem Oh\
-r gelandet","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","A very small winter":"Ein sehr kleiner Winter","Something warm \
-to wear. And then somebody shakes it":"Etwas Warmes zum Anziehen. Und dann schüttelt jemand","With both ears":"Mit beiden Ohren","Dress him for the snow, and look up":"Zieh ihn fü\
-r den Schnee an und schau nach oben","A hundred years":"Hundert Jahre","Do not touch the needle":"Fass die Nadel nicht an","He was named after it":"Danach wurde er benannt","Feed h\
-im noodles 10 times":"Gib ihm 10 Mal Nudeln","He will hold it against you":"Das trägt er dir nach","Give him an alarm clock 5 times":"Gib ihm 5 Mal einen Wecker","It was only a wi\
-re":"Es war nur ein Draht","See him eat 10 wires":"Sieh zu, wie er 10 Drähte frisst","Forty-seven strings":"Siebenundvierzig Saiten","Have him play the harp 10 times":"Lass ihn 10\
- Mal Harfe spielen","What a noise":"So ein Lärm","Somebody typed it":"Das hat jemand eingetippt","See the armchair, the astronaut and the wrong number of ears":"Sieh den Sessel, d\
-en Astronauten und die falsche Zahl Ohren","It doesn't fit over the ears":"Passt nicht über die Ohren","Another seed":"Ein anderer Seed","I got to page two. It was a very good pag\
-e two.":"Ich bin bis Seite zwei gekommen. Es war eine sehr gute Seite zwei.","It is about somebody who can't sleep. I don't understand it.":"Es geht um jemanden, der nicht schlafen\
- kann. Ich verstehe es nicht.","The best part is the end. So I am told.":"Das Beste ist der Schluss. Hat man mir gesagt.","A quiet book. I could still hear it.":"Ein leises Buch. I\
-ch konnte es trotzdem hören.","I used it as a pillow. Very moving.":"Ich habe es als Kissen benutzt. Sehr bewegend.","Everybody lives happily ever after, lying down.":"Alle leben \
-glücklich bis ans Ende, im Liegen.","Here. I kept it warm for you.":"Hier. Ich habe es dir warm gehalten.","It is under your pillow. It was under mine.":"Es liegt unter deinem Kis\
-sen. Es lag unter meinem.","I heard that.":"Das habe ich gehört.","Something is coming!":"Da kommt etwas!","That was loud.":"Das war laut.","I was asleep.":"Ich habe geschlafen.",
-"I heard you coming.":"Ich habe dich kommen hören.","Stand still, please. I have to connect you.":"Bitte stillhalten. Ich muss dich anschließen.","And I am the output. I just hav\
-e to wait.":"Und ich bin der Ausgang. Ich muss nur warten.","Four hundred and seven tries. This is the one.":"Vierhundertsieben Versuche. Der hier ist es.","Is it done? I heard not\
-hing.":"Ist es fertig? Ich habe nichts gehört.","Is anybody else tired? There is room.":"Ist sonst noch jemand müde? Es ist Platz.","Why is everybody up? Did something happen?":"\
-Warum sind alle auf? Ist etwas passiert?","You had soup.":"Du hattest Suppe.","Left foot.":"Linker Fuß.","Right foot. That is the heavy one.":"Rechter Fuß. Das ist der schwere.",
-"Now you have stopped.":"Jetzt bist du stehen geblieben.","You are holding your breath. Don't, that is loud.":"Du hältst die Luft an. Lass das, das ist laut.","And that is your he\
-art. It is a good one.":"Und das ist dein Herz. Es ist ein gutes.","The wall is louder than it looks.":"Die Wand ist lauter, als sie aussieht.","There is somebody typing behind it.":"\
-Dahinter tippt jemand.","Nobody can hear you up there. Not even me.":"Da oben hört dich niemand. Nicht einmal ich.","I have never slept so well.":"Ich habe noch nie so gut geschla\
-fen.","Oh. Not again.":"Oh. Nicht schon wieder.","Big ears. No brakes.":"Große Ohren. Keine Bremsen.","I fold them up now.":"Ich klappe sie jetzt ein.","That was a good one.":"Das\
- war ein guter."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+y.":"Schön sanft absetzen.","Moving day. Fine.":"Umzug. Na gut.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","Our take on ComfyUI: a fennec wh\
+o is about to lie down":"Unsere Version von ComfyUI: ein Fennek, der sich gleich hinlegen wird","ComfyUI, and on the fennec its users are fond of":"ComfyUI und der Fennek, den sein\
+e Nutzer gern haben","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Ich bin wieder in der Badewanne eingeschlafen.",Date:"Dattel",Noodles:"Nudeln",Pancakes:"Pfannkuche\
+n",Cricket:"Grille",Melon:"Melone",Popcorn:"Popcorn","Prickly pear":"Kaktusfeige","Music box":"Spieluhr","Jigsaw piece":"Puzzleteil","Bedtime story":"Gutenachtgeschichte","Spool of\
+ wire":"Drahtrolle","Bucket of sand":"Eimer Sand","Lucky number":"Glückszahl",Harp:"Harfe","Alarm clock":"Wecker","Just ears":"Nur Ohren","Snoozing Beauty":"Dornnickerchen","Trave\
+l pillow":"Reisekissen",Bow:"Schleife",Bell:"Glöckchen",Headphones:"Kopfhörer","Number 407":"Nummer 407",Wires:"Drähte","Heart locket":"Herzmedaillon","Flower chain":"Blumenkett\
+e",Nightcap:"Schlafmütze","Sleep mask":"Schlafmaske","Noodle bowl":"Nudelschüssel",Fez:"Fes","Chef's hat":"Kochmütze","Sand goggles":"Sandbrille","Still loading":"Lädt noch","E\
+armuffs, extra large":"Ohrenschützer, extra groß","Hearts on springs":"Herzen auf Federn","Even more ears":"Noch mehr Ohren","Desert hat":"Wüstenhut","A leaf":"Ein Blatt","Birth\
+day cake":"Geburtstagstorte",Sunflower:"Sonnenblume",Chick:"Küken",Scarecrow:"Vogelscheuche","Bat, no changes needed":"Fledermaus, keine Änderung nötig","Not getting up":"Steht \
+nicht auf",Pyjamas:"Schlafanzug","Step one of twenty":"Schritt eins von zwanzig","A box with wires":"Ein Kasten mit Drähten",Dinosaur:"Dinosaurier",Pharaoh:"Pharao","The Ears With\
+out Fear":"Die Ohren ohne Furcht","Red fox":"Rotfuchs",Ash:"Asche",Coal:"Kohle","Galaxy in a bottle":"Galaxie in der Flasche","Not decoded yet":"Noch nicht dekodiert","Play the har\
+p":"Spiel Harfe","Eat a wire":"Iss einen Draht","Dig a hole":"Grab ein Loch","Show us your tail":"Zeig uns deinen Schwanz","Build a castle":"Bau eine Burg","Take a nap":"Mach ein N\
+ickerchen","Connect everybody":"Verbinde alle","Share the pillow":"Teil das Kissen","Listen to somebody":"Hör jemandem zu","Tame me":"Zähme mich","A small prince met one like him\
+, and was told a secret":"Ein kleiner Prinz traf einmal so einen und erfuhr ein Geheimnis","Sour, probably":"Wahrscheinlich sauer","There is an old fable about somebody who couldn'\
+t reach":"Es gibt eine alte Fabel über jemanden, der nicht hinkam","Three wishes":"Drei Wünsche","Rub it. He only ever wants one thing":"Reib daran. Er will immer nur das eine","\
+It has to be the feather":"Es muss die Feder sein","An elephant with ears like that once held one":"Ein Elefant mit solchen Ohren hielt einmal eine","Is this thing on?":"Ist das Di\
+ng an?","In 1977 something was heard for 72 seconds":"1977 war 72 Sekunden lang etwas zu hören","There was water":"Da war Wasser","It gets very hot where he comes from":"Wo er her\
+kommt, wird es sehr heiß","A good year for it":"Ein gutes Jahr dafür","It was on television on the first of April, in 1957":"Es kam am ersten April 1957 im Fernsehen","Count them\
+ again":"Zähl noch mal nach","Pictures made by a computer used to have this trouble with hands":"Bilder aus dem Computer hatten damit früher bei Händen ihre Mühe","What was tha\
+t one for?":"Wofür war der denn?","There is one wire too many. He is quite sure":"Es ist ein Draht zu viel. Er ist sich ganz sicher","In the shape of an avocado":"In Form einer Av\
+ocado","One of the first things anybody asked a computer to draw":"Eines der ersten Dinge, die jemand einen Computer malen ließ","A photo of an astronaut":"Ein Foto von einem Astr\
+onauten","On what, though?":"Aber worauf?","You are early":"Du bist früh dran","Somebody comes by every evening, with a sack":"Jeden Abend kommt jemand vorbei, mit einem Sack","On\
+e level down":"Eine Ebene tiefer","He dreams that he is asleep":"Er träumt, dass er schläft","Nine of them":"Neun Stück","In Japan a fox gets another one every hundred years":"I\
+n Japan bekommt ein Fuchs alle hundert Jahre einen dazu","Two is enough to fly":"Zwei reichen zum Fliegen","He is somebody's best friend, and never as fast":"Er ist jemandes bester\
+ Freund und nie so schnell","Once round, before bed":"Einmal herum, dann ins Bett","A fox on a ball. You may have seen that before":"Ein Fuchs auf einer Kugel. Vielleicht hast du d\
+as schon mal gesehen","And what do you say?":"Und was sagst du?","The cow goes moo. Everybody knows that one":"Die Kuh macht muh. Das weiß doch jeder","A cousin of the family":"Ei\
+ne Cousine der Familie","Somebody with the same ears was put away three thousand years ago":"Jemand mit denselben Ohren wurde vor dreitausend Jahren weggelegt","Five more minutes":"\
+Noch fünf Minuten","It is seven o'clock":"Es ist sieben Uhr","You could hear it drop":"Man hätte sie fallen hören","It has to be very, very quiet":"Es muss sehr, sehr still sein",
+"Without touching it":"Ohne es zu berühren","It is an instrument, and nobody lays a hand on it":"Es ist ein Instrument, und niemand legt Hand daran","It is only sand":"Es ist nur \
+Sand","He would be on time, if he weren't so comfortable":"Er wäre pünktlich, wenn er nicht so bequem läge","He sat for that one":"Dafür hat er Modell gesessen","By the door of\
+ a temple there is always somebody lying about":"Vor der Tür eines Tempels liegt immer jemand herum","It is louder than it looks":"Sie ist lauter, als sie aussieht","Not a sound":"\
+Kein Ton","It landed on an ear":"Sie ist auf einem Ohr gelandet","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","A very sma\
+ll winter":"Ein sehr kleiner Winter","Something warm to wear. And then somebody shakes it":"Etwas Warmes zum Anziehen. Und dann schüttelt jemand","With both ears":"Mit beiden Ohre\
+n","Dress him for the snow, and look up":"Zieh ihn für den Schnee an und schau nach oben","A hundred years":"Hundert Jahre","Do not touch the needle":"Fass die Nadel nicht an","He\
+ was named after it":"Danach wurde er benannt","Feed him noodles 10 times":"Gib ihm 10 Mal Nudeln","He will hold it against you":"Das trägt er dir nach","Give him an alarm clock 5\
+ times":"Gib ihm 5 Mal einen Wecker","It was only a wire":"Es war nur ein Draht","See him eat 10 wires":"Sieh zu, wie er 10 Drähte frisst","Forty-seven strings":"Siebenundvierzig \
+Saiten","Have him play the harp 10 times":"Lass ihn 10 Mal Harfe spielen","What a noise":"So ein Lärm","Somebody typed it":"Das hat jemand eingetippt","See the armchair, the astro\
+naut and the wrong number of ears":"Sieh den Sessel, den Astronauten und die falsche Zahl Ohren","It doesn't fit over the ears":"Passt nicht über die Ohren","Another seed":"Ein an\
+derer Seed","I got to page two. It was a very good page two.":"Ich bin bis Seite zwei gekommen. Es war eine sehr gute Seite zwei.","It is about somebody who can't sleep. I don't un\
+derstand it.":"Es geht um jemanden, der nicht schlafen kann. Ich verstehe es nicht.","The best part is the end. So I am told.":"Das Beste ist der Schluss. Hat man mir gesagt.","A q\
+uiet book. I could still hear it.":"Ein leises Buch. Ich konnte es trotzdem hören.","I used it as a pillow. Very moving.":"Ich habe es als Kissen benutzt. Sehr bewegend.","Everybo\
+dy lives happily ever after, lying down.":"Alle leben glücklich bis ans Ende, im Liegen.","Here. I kept it warm for you.":"Hier. Ich habe es dir warm gehalten.","It is under your \
+pillow. It was under mine.":"Es liegt unter deinem Kissen. Es lag unter meinem.","I heard that.":"Das habe ich gehört.","Something is coming!":"Da kommt etwas!","That was loud.":"\
+Das war laut.","I was asleep.":"Ich habe geschlafen.","I heard you coming.":"Ich habe dich kommen hören.","Stand still, please. I have to connect you.":"Bitte stillhalten. Ich mus\
+s dich anschließen.","And I am the output. I just have to wait.":"Und ich bin der Ausgang. Ich muss nur warten.","Four hundred and seven tries. This is the one.":"Vierhundertsiebe\
+n Versuche. Der hier ist es.","Is it done? I heard nothing.":"Ist es fertig? Ich habe nichts gehört.","Is anybody else tired? There is room.":"Ist sonst noch jemand müde? Es ist P\
+latz.","Why is everybody up? Did something happen?":"Warum sind alle auf? Ist etwas passiert?","You had soup.":"Du hattest Suppe.","Left foot.":"Linker Fuß.","Right foot. That is \
+the heavy one.":"Rechter Fuß. Das ist der schwere.","Now you have stopped.":"Jetzt bist du stehen geblieben.","You are holding your breath. Don't, that is loud.":"Du hältst die Lu\
+ft an. Lass das, das ist laut.","And that is your heart. It is a good one.":"Und das ist dein Herz. Es ist ein gutes.","The wall is louder than it looks.":"Die Wand ist lauter, als\
+ sie aussieht.","There is somebody typing behind it.":"Dahinter tippt jemand.","Nobody can hear you up there. Not even me.":"Da oben hört dich niemand. Nicht einmal ich.","I have \
+never slept so well.":"Ich habe noch nie so gut geschlafen.","Oh. Not again.":"Oh. Nicht schon wieder.","Big ears. No brakes.":"Große Ohren. Keine Bremsen.","I fold them up now.":"\
+Ich klappe sie jetzt ein.","That was a good one.":"Das war ein guter."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",snailParcel:"Un hatillo del correo caracol: áb\
 relo",snailHere:"¡El correo caracol!",snailBrought:"Del correo caracol: {what}",snailKept:"Nuevo entre los atuendos: {what}. Haz clic aquí para ponérselo.",seasonNew:"Nuevo para\
  la temporada: {what}",rewardNew:"Un regalo para ti: {what}",coins:"Monedas: {n}",coinsHelp:"Cada nivel nuevo trae una moneda, y el primer hatillo del correo caracol de cada día, t\
@@ -18815,57 +18815,57 @@ juntos","One more page":"Una página más","Listen to a story together":"Escucha
 éntate junto a la hoguera con los demás","A nest":"Un nido","That is MY nest.":"Ese nido es MÍO.","Out. Now.":"Fuera. Ya.","I built that. Myself.":"Lo hice yo. Yo solo.","Excuse\
  me?":"¿Perdona?","Mine.":"Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"Como debe ser.","Then nobody gets it.":"Entonces no es para n\
 adie.","My nest, my rules.":"Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","Careful. I live there.":"Cuidado. Vivo ahí.",
-"Put it down gently.":"Déjalo con suavidad.","Moving day. Fine.":"Mudanza. Vale.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","A fennec who is about to lie down":"\
-Un fénec que está a punto de tumbarse","ComfyUI, and on the fennec its users are fond of":"ComfyUI, y el fénec al que tienen cariño quienes lo usan","Comfy Org":"Comfy Org","I \
-fell asleep in the bath again.":"Me he vuelto a dormir en la bañera.",Date:"Dátil",Noodles:"Fideos",Pancakes:"Tortitas",Cricket:"Grillo",Melon:"Melón",Popcorn:"Palomitas","Prick\
-ly pear":"Higo chumbo","Music box":"Caja de música","Jigsaw piece":"Pieza de puzle","Bedtime story":"Cuento para dormir","Spool of wire":"Carrete de cable","Bucket of sand":"Cubo \
-de arena","Lucky number":"Número de la suerte",Harp:"Arpa","Alarm clock":"Despertador","Just ears":"Solo orejas","Snoozing Beauty":"La bella roncante","Travel pillow":"Almohada de\
- viaje",Bow:"Lazo",Bell:"Cascabel",Headphones:"Auriculares","Number 407":"Número 407",Wires:"Cables","Heart locket":"Medallón de corazón","Flower chain":"Collar de flores",Nightcap:"\
-Gorro de dormir","Sleep mask":"Antifaz para dormir","Noodle bowl":"Cuenco de fideos",Fez:"Fez","Chef's hat":"Gorro de cocinero","Sand goggles":"Gafas para la arena","Still loading":"\
-Aún cargando","Earmuffs, extra large":"Orejeras extragrandes","Hearts on springs":"Corazones con muelle","Even more ears":"Todavía más orejas","Desert hat":"Sombrero del desiert\
-o","A leaf":"Una hoja","Birthday cake":"Tarta de cumpleaños",Sunflower:"Girasol",Chick:"Pollito",Scarecrow:"Espantapájaros","Bat, no changes needed":"Murciélago, sin cambios","N\
-ot getting up":"No se levanta",Pyjamas:"Pijama","Step one of twenty":"Paso uno de veinte","A box with wires":"Una caja con cables",Dinosaur:"Dinosaurio",Pharaoh:"Faraón","The Ears\
- Without Fear":"Las orejas sin miedo","Red fox":"Zorro rojo",Ash:"Ceniza",Coal:"Carbón","Galaxy in a bottle":"Galaxia en una botella","Not decoded yet":"Aún sin decodificar","Pla\
-y the harp":"Toca el arpa","Eat a wire":"Cómete un cable","Dig a hole":"Cava un hoyo","Show us your tail":"Enséñanos la cola","Build a castle":"Haz un castillo","Take a nap":"Éc\
-hate una siesta","Connect everybody":"Conecta a todos","Share the pillow":"Comparte la almohada","Listen to somebody":"Escucha a alguien","Tame me":"Domestícame","A small prince m\
-et one like him, and was told a secret":"Un pequeño príncipe conoció a uno como él, y le contaron un secreto","Sour, probably":"Estarán verdes","There is an old fable about so\
-mebody who couldn't reach":"Hay una vieja fábula sobre alguien que no llegaba","Three wishes":"Tres deseos","Rub it. He only ever wants one thing":"Frótala. Él siempre quiere lo m\
-ismo","It has to be the feather":"Tiene que ser la pluma","An elephant with ears like that once held one":"Un elefante con orejas así sujetó una vez una","Is this thing on?":"¿Es\
-tá encendido esto?","In 1977 something was heard for 72 seconds":"En 1977 se oyó algo durante 72 segundos","There was water":"Había agua","It gets very hot where he comes from":"\
-De donde viene hace muchísimo calor","A good year for it":"Un buen año para eso","It was on television on the first of April, in 1957":"Salió en la tele el primero de abril de 19\
-57","Count them again":"Vuelve a contarlas","Pictures made by a computer used to have this trouble with hands":"A las imágenes hechas por ordenador les pasaba esto con las manos",
-"What was that one for?":"¿Para qué era ese?","There is one wire too many. He is quite sure":"Sobra un cable. Está bastante seguro","In the shape of an avocado":"Con forma de ag\
-uacate","One of the first things anybody asked a computer to draw":"Una de las primeras cosas que alguien pidió dibujar a un ordenador","A photo of an astronaut":"Una foto de un a\
-stronauta","On what, though?":"Pero ¿montado en qué?","You are early":"Llegas pronto","Somebody comes by every evening, with a sack":"Alguien pasa todas las noches, con un saco",
-"One level down":"Un nivel más abajo","He dreams that he is asleep":"Sueña que está dormido","Nine of them":"Nueve","In Japan a fox gets another one every hundred years":"En Jap\
-ón, a un zorro le sale otra cada cien años","Two is enough to fly":"Con dos basta para volar","He is somebody's best friend, and never as fast":"Es el mejor amigo de alguien, y n\
-unca tan rápido","Once round, before bed":"Una vuelta y a la cama","A fox on a ball. You may have seen that before":"Un zorro sobre una bola. Puede que ya lo hayas visto","And wha\
-t do you say?":"¿Y tú qué dices?","The cow goes moo. Everybody knows that one":"La vaca hace mu. Eso lo sabe cualquiera","A cousin of the family":"Una prima de la familia","Some\
-body with the same ears was put away three thousand years ago":"A alguien con las mismas orejas lo guardaron hace tres mil años","Five more minutes":"Cinco minutos más","It is se\
-ven o'clock":"Son las siete","You could hear it drop":"Se oiría caer un alfiler","It has to be very, very quiet":"Tiene que haber mucho, mucho silencio","Without touching it":"Sin\
- tocarlo","It is an instrument, and nobody lays a hand on it":"Es un instrumento, y nadie le pone la mano encima","It is only sand":"Solo es arena","He would be on time, if he were\
-n't so comfortable":"Llegaría a tiempo si no estuviera tan a gusto","He sat for that one":"Posó para esa","By the door of a temple there is always somebody lying about":"A la pue\
-rta de un templo siempre hay alguien tumbado","It is louder than it looks":"Suena más de lo que parece","Not a sound":"Ni un ruido","It landed on an ear":"Le ha caído en una oreja",
-"He needs something warm to wear, and a moment":"Necesita algo de abrigo y un momento","A very small winter":"Un invierno muy pequeño","Something warm to wear. And then somebody s\
-hakes it":"Algo de abrigo. Y luego alguien la agita","With both ears":"Con las dos orejas","Dress him for the snow, and look up":"Vístelo para la nieve y mira hacia arriba","A hun\
-dred years":"Cien años","Do not touch the needle":"No toques la aguja","He was named after it":"Le pusieron ese nombre por ellos","Feed him noodles 10 times":"Dale fideos 10 veces",
-"He will hold it against you":"Te lo guardará","Give him an alarm clock 5 times":"Dale un despertador 5 veces","It was only a wire":"Solo era un cable","See him eat 10 wires":"Mir\
-a cómo se come 10 cables","Forty-seven strings":"Cuarenta y siete cuerdas","Have him play the harp 10 times":"Haz que toque el arpa 10 veces","What a noise":"Qué escándalo","Som\
-ebody typed it":"Alguien lo ha escrito","See the armchair, the astronaut and the wrong number of ears":"Mira el sillón, el astronauta y el número equivocado de orejas","It doesn'\
-t fit over the ears":"No le entra por las orejas","Another seed":"Otra semilla","I got to page two. It was a very good page two.":"Llegué a la página dos. Una página dos buenísima.",
-"It is about somebody who can't sleep. I don't understand it.":"Va de alguien que no puede dormir. No lo entiendo.","The best part is the end. So I am told.":"Lo mejor es el final.\
- Eso me han dicho.","A quiet book. I could still hear it.":"Un libro silencioso. Aun así lo oía.","I used it as a pillow. Very moving.":"Lo usé de almohada. Muy conmovedor.","Ev\
-erybody lives happily ever after, lying down.":"Todos viven felices para siempre, tumbados.","Here. I kept it warm for you.":"Toma. Te lo he guardado calentito.","It is under your \
-pillow. It was under mine.":"Está debajo de tu almohada. Estaba debajo de la mía.","I heard that.":"Lo he oído.","Something is coming!":"¡Viene algo!","That was loud.":"Qué rui\
-do.","I was asleep.":"Estaba durmiendo.","I heard you coming.":"Te he oído llegar.","Stand still, please. I have to connect you.":"No te muevas, por favor. Tengo que conectarte.",
-"And I am the output. I just have to wait.":"Y yo soy la salida. Solo tengo que esperar.","Four hundred and seven tries. This is the one.":"Cuatrocientos siete intentos. Este es el\
- bueno.","Is it done? I heard nothing.":"¿Ya está? No he oído nada.","Is anybody else tired? There is room.":"¿Alguien más tiene sueño? Hay sitio.","Why is everybody up? Did \
-something happen?":"¿Por qué están todos despiertos? ¿Ha pasado algo?","You had soup.":"Has comido sopa.","Left foot.":"Pie izquierdo.","Right foot. That is the heavy one.":"Pi\
-e derecho. Ese es el que pesa.","Now you have stopped.":"Ahora te has parado.","You are holding your breath. Don't, that is loud.":"Estás aguantando la respiración. No lo hagas, ha\
-ce ruido.","And that is your heart. It is a good one.":"Y ese es tu corazón. Es de los buenos.","The wall is louder than it looks.":"La pared suena más de lo que parece.","There \
-is somebody typing behind it.":"Hay alguien tecleando detrás.","Nobody can hear you up there. Not even me.":"Ahí arriba no te oye nadie. Ni siquiera yo.","I have never slept so w\
-ell.":"Nunca he dormido tan bien.","Oh. Not again.":"Oh. Otra vez no.","Big ears. No brakes.":"Orejas grandes. Sin frenos.","I fold them up now.":"Ahora las pliego.","That was a go\
-od one.":"Esa ha sido buena."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
+"Put it down gently.":"Déjalo con suavidad.","Moving day. Fine.":"Mudanza. Vale.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","Our take on ComfyUI: a fennec who\
+ is about to lie down":"Nuestra versión de ComfyUI: un fénec que está a punto de tumbarse","ComfyUI, and on the fennec its users are fond of":"ComfyUI, y el fénec al que tienen \
+cariño quienes lo usan","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Me he vuelto a dormir en la bañera.",Date:"Dátil",Noodles:"Fideos",Pancakes:"Tortitas",Cricket:"\
+Grillo",Melon:"Melón",Popcorn:"Palomitas","Prickly pear":"Higo chumbo","Music box":"Caja de música","Jigsaw piece":"Pieza de puzle","Bedtime story":"Cuento para dormir","Spool of\
+ wire":"Carrete de cable","Bucket of sand":"Cubo de arena","Lucky number":"Número de la suerte",Harp:"Arpa","Alarm clock":"Despertador","Just ears":"Solo orejas","Snoozing Beauty":"\
+La bella roncante","Travel pillow":"Almohada de viaje",Bow:"Lazo",Bell:"Cascabel",Headphones:"Auriculares","Number 407":"Número 407",Wires:"Cables","Heart locket":"Medallón de cor\
+azón","Flower chain":"Collar de flores",Nightcap:"Gorro de dormir","Sleep mask":"Antifaz para dormir","Noodle bowl":"Cuenco de fideos",Fez:"Fez","Chef's hat":"Gorro de cocinero","\
+Sand goggles":"Gafas para la arena","Still loading":"Aún cargando","Earmuffs, extra large":"Orejeras extragrandes","Hearts on springs":"Corazones con muelle","Even more ears":"Tod\
+avía más orejas","Desert hat":"Sombrero del desierto","A leaf":"Una hoja","Birthday cake":"Tarta de cumpleaños",Sunflower:"Girasol",Chick:"Pollito",Scarecrow:"Espantapájaros","\
+Bat, no changes needed":"Murciélago, sin cambios","Not getting up":"No se levanta",Pyjamas:"Pijama","Step one of twenty":"Paso uno de veinte","A box with wires":"Una caja con cabl\
+es",Dinosaur:"Dinosaurio",Pharaoh:"Faraón","The Ears Without Fear":"Las orejas sin miedo","Red fox":"Zorro rojo",Ash:"Ceniza",Coal:"Carbón","Galaxy in a bottle":"Galaxia en una b\
+otella","Not decoded yet":"Aún sin decodificar","Play the harp":"Toca el arpa","Eat a wire":"Cómete un cable","Dig a hole":"Cava un hoyo","Show us your tail":"Enséñanos la cola",
+"Build a castle":"Haz un castillo","Take a nap":"Échate una siesta","Connect everybody":"Conecta a todos","Share the pillow":"Comparte la almohada","Listen to somebody":"Escucha a\
+ alguien","Tame me":"Domestícame","A small prince met one like him, and was told a secret":"Un pequeño príncipe conoció a uno como él, y le contaron un secreto","Sour, probabl\
+y":"Estarán verdes","There is an old fable about somebody who couldn't reach":"Hay una vieja fábula sobre alguien que no llegaba","Three wishes":"Tres deseos","Rub it. He only ev\
+er wants one thing":"Frótala. Él siempre quiere lo mismo","It has to be the feather":"Tiene que ser la pluma","An elephant with ears like that once held one":"Un elefante con ore\
+jas así sujetó una vez una","Is this thing on?":"¿Está encendido esto?","In 1977 something was heard for 72 seconds":"En 1977 se oyó algo durante 72 segundos","There was water":"\
+Había agua","It gets very hot where he comes from":"De donde viene hace muchísimo calor","A good year for it":"Un buen año para eso","It was on television on the first of April,\
+ in 1957":"Salió en la tele el primero de abril de 1957","Count them again":"Vuelve a contarlas","Pictures made by a computer used to have this trouble with hands":"A las imágenes\
+ hechas por ordenador les pasaba esto con las manos","What was that one for?":"¿Para qué era ese?","There is one wire too many. He is quite sure":"Sobra un cable. Está bastante s\
+eguro","In the shape of an avocado":"Con forma de aguacate","One of the first things anybody asked a computer to draw":"Una de las primeras cosas que alguien pidió dibujar a un ord\
+enador","A photo of an astronaut":"Una foto de un astronauta","On what, though?":"Pero ¿montado en qué?","You are early":"Llegas pronto","Somebody comes by every evening, with a \
+sack":"Alguien pasa todas las noches, con un saco","One level down":"Un nivel más abajo","He dreams that he is asleep":"Sueña que está dormido","Nine of them":"Nueve","In Japan \
+a fox gets another one every hundred years":"En Japón, a un zorro le sale otra cada cien años","Two is enough to fly":"Con dos basta para volar","He is somebody's best friend, an\
+d never as fast":"Es el mejor amigo de alguien, y nunca tan rápido","Once round, before bed":"Una vuelta y a la cama","A fox on a ball. You may have seen that before":"Un zorro so\
+bre una bola. Puede que ya lo hayas visto","And what do you say?":"¿Y tú qué dices?","The cow goes moo. Everybody knows that one":"La vaca hace mu. Eso lo sabe cualquiera","A co\
+usin of the family":"Una prima de la familia","Somebody with the same ears was put away three thousand years ago":"A alguien con las mismas orejas lo guardaron hace tres mil años",
+"Five more minutes":"Cinco minutos más","It is seven o'clock":"Son las siete","You could hear it drop":"Se oiría caer un alfiler","It has to be very, very quiet":"Tiene que haber\
+ mucho, mucho silencio","Without touching it":"Sin tocarlo","It is an instrument, and nobody lays a hand on it":"Es un instrumento, y nadie le pone la mano encima","It is only sand":"\
+Solo es arena","He would be on time, if he weren't so comfortable":"Llegaría a tiempo si no estuviera tan a gusto","He sat for that one":"Posó para esa","By the door of a temple \
+there is always somebody lying about":"A la puerta de un templo siempre hay alguien tumbado","It is louder than it looks":"Suena más de lo que parece","Not a sound":"Ni un ruido",
+"It landed on an ear":"Le ha caído en una oreja","He needs something warm to wear, and a moment":"Necesita algo de abrigo y un momento","A very small winter":"Un invierno muy pequ\
+eño","Something warm to wear. And then somebody shakes it":"Algo de abrigo. Y luego alguien la agita","With both ears":"Con las dos orejas","Dress him for the snow, and look up":"\
+Vístelo para la nieve y mira hacia arriba","A hundred years":"Cien años","Do not touch the needle":"No toques la aguja","He was named after it":"Le pusieron ese nombre por ellos",
+"Feed him noodles 10 times":"Dale fideos 10 veces","He will hold it against you":"Te lo guardará","Give him an alarm clock 5 times":"Dale un despertador 5 veces","It was only a wi\
+re":"Solo era un cable","See him eat 10 wires":"Mira cómo se come 10 cables","Forty-seven strings":"Cuarenta y siete cuerdas","Have him play the harp 10 times":"Haz que toque el a\
+rpa 10 veces","What a noise":"Qué escándalo","Somebody typed it":"Alguien lo ha escrito","See the armchair, the astronaut and the wrong number of ears":"Mira el sillón, el astron\
+auta y el número equivocado de orejas","It doesn't fit over the ears":"No le entra por las orejas","Another seed":"Otra semilla","I got to page two. It was a very good page two.":"\
+Llegué a la página dos. Una página dos buenísima.","It is about somebody who can't sleep. I don't understand it.":"Va de alguien que no puede dormir. No lo entiendo.","The best\
+ part is the end. So I am told.":"Lo mejor es el final. Eso me han dicho.","A quiet book. I could still hear it.":"Un libro silencioso. Aun así lo oía.","I used it as a pillow. V\
+ery moving.":"Lo usé de almohada. Muy conmovedor.","Everybody lives happily ever after, lying down.":"Todos viven felices para siempre, tumbados.","Here. I kept it warm for you.":"\
+Toma. Te lo he guardado calentito.","It is under your pillow. It was under mine.":"Está debajo de tu almohada. Estaba debajo de la mía.","I heard that.":"Lo he oído.","Something\
+ is coming!":"¡Viene algo!","That was loud.":"Qué ruido.","I was asleep.":"Estaba durmiendo.","I heard you coming.":"Te he oído llegar.","Stand still, please. I have to connect \
+you.":"No te muevas, por favor. Tengo que conectarte.","And I am the output. I just have to wait.":"Y yo soy la salida. Solo tengo que esperar.","Four hundred and seven tries. This\
+ is the one.":"Cuatrocientos siete intentos. Este es el bueno.","Is it done? I heard nothing.":"¿Ya está? No he oído nada.","Is anybody else tired? There is room.":"¿Alguien más\
+ tiene sueño? Hay sitio.","Why is everybody up? Did something happen?":"¿Por qué están todos despiertos? ¿Ha pasado algo?","You had soup.":"Has comido sopa.","Left foot.":"Pie\
+ izquierdo.","Right foot. That is the heavy one.":"Pie derecho. Ese es el que pesa.","Now you have stopped.":"Ahora te has parado.","You are holding your breath. Don't, that is lou\
+d.":"Estás aguantando la respiración. No lo hagas, hace ruido.","And that is your heart. It is a good one.":"Y ese es tu corazón. Es de los buenos.","The wall is louder than it \
+looks.":"La pared suena más de lo que parece.","There is somebody typing behind it.":"Hay alguien tecleando detrás.","Nobody can hear you up there. Not even me.":"Ahí arriba no t\
+e oye nadie. Ni siquiera yo.","I have never slept so well.":"Nunca he dormido tan bien.","Oh. Not again.":"Oh. Otra vez no.","Big ears. No brakes.":"Orejas grandes. Sin frenos.","I\
+ fold them up now.":"Ahora las pliego.","That was a good one.":"Esa ha sido buena."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
 ces pour toi : {coins}",coin:"Une pièce",coinTip:"Clique pour la ramasser",coinToday:"Ta pièce du jour",coinFound:"Regarde ce que j’ai trouvé !",snailParcel:"Un baluchon de la\
  poste escargot : ouvre-le",snailHere:"La poste escargot !",snailBrought:"De la poste escargot : {what}",snailKept:"Nouveau parmi les tenues : {what}. Clique ici pour le mettre.",seasonNew:"\
 Nouveau pour la saison : {what}",rewardNew:"Un cadeau pour toi : {what}",coins:"Pièces : {n}",coinsHelp:"Chaque nouveau niveau rapporte une pièce, et le premier baluchon de la pos\
@@ -19299,59 +19299,59 @@ Safe hands":"Mains sûres","Save a shot at the goal":"Arrête un tir au but",Enc
 st.":"C'est MON nid.","Out. Now.":"Dehors. Tout de suite.","I built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting\
 .":"Encore chaud. Dégoûtant.","As it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have\
  a cushion.":"Très bien. J'ai un coussin.","I can wait.":"Je peux attendre.","Careful. I live there.":"Doucement. J’habite là.","Put it down gently.":"Pose ça délicatement.",
-"Moving day. Fine.":"Un déménagement. Soit.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A fennec who is about to lie down":"Un fennec sur \
-le point de s'allonger","ComfyUI, and on the fennec its users are fond of":"ComfyUI et le fennec que ses utilisateurs aiment bien","Comfy Org":"Comfy Org","I fell asleep in the bat\
-h again.":"Je me suis encore endormi dans le bain.",Date:"Datte",Noodles:"Nouilles",Pancakes:"Pancakes",Cricket:"Grillon",Melon:"Melon",Popcorn:"Pop-corn","Prickly pear":"Figue de \
-Barbarie","Music box":"Boîte à musique","Jigsaw piece":"Pièce de puzzle","Bedtime story":"Histoire du soir","Spool of wire":"Bobine de fil","Bucket of sand":"Seau de sable","Luc\
-ky number":"Numéro porte-bonheur",Harp:"Harpe","Alarm clock":"Réveil","Just ears":"Rien que les oreilles","Snoozing Beauty":"La belle au bois ronflant","Travel pillow":"Oreiller \
-de voyage",Bow:"Nœud",Bell:"Grelot",Headphones:"Casque audio","Number 407":"Numéro 407",Wires:"Câbles","Heart locket":"Médaillon en cœur","Flower chain":"Collier de fleurs",Nightcap:"\
-Bonnet de nuit","Sleep mask":"Masque de nuit","Noodle bowl":"Bol de nouilles",Fez:"Fez","Chef's hat":"Toque de chef","Sand goggles":"Lunettes anti-sable","Still loading":"Chargemen\
-t en cours","Earmuffs, extra large":"Cache-oreilles, très grands","Hearts on springs":"Cœurs à ressort","Even more ears":"Encore plus d'oreilles","Desert hat":"Chapeau du désert",
-"A leaf":"Une feuille","Birthday cake":"Gâteau d'anniversaire",Sunflower:"Tournesol",Chick:"Poussin",Scarecrow:"Épouvantail","Bat, no changes needed":"Chauve-souris, sans retouch\
-e","Not getting up":"Ne se lève pas",Pyjamas:"Pyjama","Step one of twenty":"Étape un sur vingt","A box with wires":"Une boîte à câbles",Dinosaur:"Dinosaure",Pharaoh:"Pharaon",
-"The Ears Without Fear":"Les oreilles sans peur","Red fox":"Renard roux",Ash:"Cendre",Coal:"Charbon","Galaxy in a bottle":"Galaxie en bouteille","Not decoded yet":"Pas encore décod\
-é","Play the harp":"Joue de la harpe","Eat a wire":"Mange un câble","Dig a hole":"Creuse un trou","Show us your tail":"Montre-nous ta queue","Build a castle":"Fais un château","\
-Take a nap":"Fais une sieste","Connect everybody":"Relie tout le monde","Share the pillow":"Partage l'oreiller","Listen to somebody":"Écoute quelqu'un","Tame me":"Apprivoise-moi",
-"A small prince met one like him, and was told a secret":"Un petit prince en a rencontré un comme lui, et a appris un secret","Sour, probably":"Trop verts, sans doute","There is a\
-n old fable about somebody who couldn't reach":"Il y a une vieille fable sur quelqu'un qui n'arrivait pas à les attraper","Three wishes":"Trois vœux","Rub it. He only ever wants \
-one thing":"Frotte-la. Il ne veut jamais qu'une seule chose","It has to be the feather":"Il faut que ce soit la plume","An elephant with ears like that once held one":"Un éléphant \
-avec des oreilles pareilles en a tenu une, un jour","Is this thing on?":"Ça marche, ce truc ?","In 1977 something was heard for 72 seconds":"En 1977, on a entendu quelque chose pe\
-ndant 72 secondes","There was water":"Il y avait de l'eau","It gets very hot where he comes from":"Il fait très chaud là d'où il vient","A good year for it":"Une bonne année pou\
-r ça","It was on television on the first of April, in 1957":"C'est passé à la télévision un premier avril, en 1957","Count them again":"Recompte-les","Pictures made by a compu\
-ter used to have this trouble with hands":"Les images faites par ordinateur avaient ce souci avec les mains","What was that one for?":"Il servait à quoi, celui-là ?","There is on\
-e wire too many. He is quite sure":"Il y a un câble de trop. Il en est tout à fait sûr","In the shape of an avocado":"En forme d'avocat","One of the first things anybody asked a\
- computer to draw":"Une des premières choses qu'on ait demandé à un ordinateur de dessiner","A photo of an astronaut":"Une photo d'un astronaute","On what, though?":"Oui, mais s\
-ur quoi ?","You are early":"Tu es en avance","Somebody comes by every evening, with a sack":"Quelqu'un passe chaque soir, avec un sac","One level down":"Un niveau plus bas","He dre\
-ams that he is asleep":"Il rêve qu'il dort","Nine of them":"Il y en a neuf","In Japan a fox gets another one every hundred years":"Au Japon, un renard en gagne une de plus tous le\
-s cent ans","Two is enough to fly":"Deux suffisent pour voler","He is somebody's best friend, and never as fast":"C'est le meilleur ami de quelqu'un, et il est toujours moins rapid\
-e","Once round, before bed":"Un tour, puis au lit","A fox on a ball. You may have seen that before":"Un renard sur une boule. Tu as peut-être déjà vu ça","And what do you say?":"\
-Et toi, tu dis quoi ?","The cow goes moo. Everybody knows that one":"La vache fait meuh. Tout le monde sait ça","A cousin of the family":"Une cousine de la famille","Somebody with\
- the same ears was put away three thousand years ago":"Quelqu'un avec les mêmes oreilles a été rangé il y a trois mille ans","Five more minutes":"Encore cinq minutes","It is se\
-ven o'clock":"Il est sept heures","You could hear it drop":"On l'entendrait tomber","It has to be very, very quiet":"Il faut un très, très grand silence","Without touching it":"S\
-ans y toucher","It is an instrument, and nobody lays a hand on it":"C'est un instrument, et personne ne pose la main dessus","It is only sand":"Ce n'est que du sable","He would be \
-on time, if he weren't so comfortable":"Il serait à l'heure s'il n'était pas si bien installé","He sat for that one":"Il a posé pour celle-là","By the door of a temple there i\
-s always somebody lying about":"À la porte d'un temple, il y a toujours quelqu'un de couché","It is louder than it looks":"Plus bruyant qu'il n'y paraît","Not a sound":"Pas un b\
-ruit","It landed on an ear":"Il s'est posé sur une oreille","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud à porter, et un moment","A very sm\
-all winter":"Un tout petit hiver","Something warm to wear. And then somebody shakes it":"Quelque chose de chaud à porter. Puis quelqu'un la secoue","With both ears":"Avec les deux\
- oreilles","Dress him for the snow, and look up":"Habille-le pour la neige et regarde en l'air","A hundred years":"Cent ans","Do not touch the needle":"Ne touche pas l'aiguille","H\
-e was named after it":"Son nom vient de là","Feed him noodles 10 times":"Donne-lui des nouilles 10 fois","He will hold it against you":"Il s'en souviendra","Give him an alarm cloc\
-k 5 times":"Donne-lui un réveil 5 fois","It was only a wire":"Ce n'était qu'un câble","See him eat 10 wires":"Regarde-le manger 10 câbles","Forty-seven strings":"Quarante-sept \
-cordes","Have him play the harp 10 times":"Fais-le jouer de la harpe 10 fois","What a noise":"Quel vacarme","Somebody typed it":"Quelqu'un l'a tapé","See the armchair, the astrona\
-ut and the wrong number of ears":"Vois le fauteuil, l'astronaute et le mauvais nombre d'oreilles","It doesn't fit over the ears":"Ça ne passe pas les oreilles","Another seed":"Une\
- autre graine","I got to page two. It was a very good page two.":"Je suis arrivé à la page deux. Une excellente page deux.","It is about somebody who can't sleep. I don't underst\
-and it.":"Ça parle de quelqu'un qui ne dort pas. Je ne comprends pas.","The best part is the end. So I am told.":"Le meilleur, c'est la fin. À ce qu'on m'a dit.","A quiet book. I\
- could still hear it.":"Un livre silencieux. Je l'entendais quand même.","I used it as a pillow. Very moving.":"Je m'en suis servi d'oreiller. Très émouvant.","Everybody lives h\
-appily ever after, lying down.":"Ils vécurent tous heureux, allongés.","Here. I kept it warm for you.":"Tiens. Je te l'ai gardé au chaud.","It is under your pillow. It was under\
- mine.":"C'est sous ton oreiller. C'était sous le mien.","I heard that.":"J'ai entendu.","Something is coming!":"Quelque chose arrive !","That was loud.":"C'était fort.","I was a\
-sleep.":"Je dormais.","I heard you coming.":"Je t'ai entendu venir.","Stand still, please. I have to connect you.":"Ne bouge pas, s'il te plaît. Je dois te brancher.","And I am th\
-e output. I just have to wait.":"Et moi, je suis la sortie. Je n'ai qu'à attendre.","Four hundred and seven tries. This is the one.":"Quatre cent sept essais. C'est le bon.","Is i\
-t done? I heard nothing.":"C'est fini ? Je n'ai rien entendu.","Is anybody else tired? There is room.":"Quelqu'un d'autre a sommeil ? Il y a de la place.","Why is everybody up? Did\
- something happen?":"Pourquoi tout le monde est debout ? Il s'est passé quelque chose ?","You had soup.":"Tu as mangé de la soupe.","Left foot.":"Pied gauche.","Right foot. That \
-is the heavy one.":"Pied droit. C'est le lourd.","Now you have stopped.":"Là, tu t'es arrêté.","You are holding your breath. Don't, that is loud.":"Tu retiens ton souffle. Arrêt\
-e, ça fait du bruit.","And that is your heart. It is a good one.":"Et ça, c'est ton cœur. C'en est un bon.","The wall is louder than it looks.":"Le mur est plus bruyant qu'il n'\
-y paraît.","There is somebody typing behind it.":"Quelqu'un tape au clavier derrière.","Nobody can hear you up there. Not even me.":"Personne ne t'entend là-haut. Même pas moi.",
-"I have never slept so well.":"Je n'ai jamais aussi bien dormi.","Oh. Not again.":"Oh. Encore.","Big ears. No brakes.":"Grandes oreilles. Pas de freins.","I fold them up now.":"Je \
-les replie maintenant.","That was a good one.":"C'était un bon."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+"Moving day. Fine.":"Un déménagement. Soit.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","Our take on ComfyUI: a fennec who is about to lie \
+down":"Notre version de ComfyUI : un fennec sur le point de s'allonger","ComfyUI, and on the fennec its users are fond of":"ComfyUI et le fennec que ses utilisateurs aiment bien","\
+Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Je me suis encore endormi dans le bain.",Date:"Datte",Noodles:"Nouilles",Pancakes:"Pancakes",Cricket:"Grillon",Melon:"Mel\
+on",Popcorn:"Pop-corn","Prickly pear":"Figue de Barbarie","Music box":"Boîte à musique","Jigsaw piece":"Pièce de puzzle","Bedtime story":"Histoire du soir","Spool of wire":"Bobi\
+ne de fil","Bucket of sand":"Seau de sable","Lucky number":"Numéro porte-bonheur",Harp:"Harpe","Alarm clock":"Réveil","Just ears":"Rien que les oreilles","Snoozing Beauty":"La be\
+lle au bois ronflant","Travel pillow":"Oreiller de voyage",Bow:"Nœud",Bell:"Grelot",Headphones:"Casque audio","Number 407":"Numéro 407",Wires:"Câbles","Heart locket":"Médaillon \
+en cœur","Flower chain":"Collier de fleurs",Nightcap:"Bonnet de nuit","Sleep mask":"Masque de nuit","Noodle bowl":"Bol de nouilles",Fez:"Fez","Chef's hat":"Toque de chef","Sand go\
+ggles":"Lunettes anti-sable","Still loading":"Chargement en cours","Earmuffs, extra large":"Cache-oreilles, très grands","Hearts on springs":"Cœurs à ressort","Even more ears":"\
+Encore plus d'oreilles","Desert hat":"Chapeau du désert","A leaf":"Une feuille","Birthday cake":"Gâteau d'anniversaire",Sunflower:"Tournesol",Chick:"Poussin",Scarecrow:"Épouvanta\
+il","Bat, no changes needed":"Chauve-souris, sans retouche","Not getting up":"Ne se lève pas",Pyjamas:"Pyjama","Step one of twenty":"Étape un sur vingt","A box with wires":"Une b\
+oîte à câbles",Dinosaur:"Dinosaure",Pharaoh:"Pharaon","The Ears Without Fear":"Les oreilles sans peur","Red fox":"Renard roux",Ash:"Cendre",Coal:"Charbon","Galaxy in a bottle":"\
+Galaxie en bouteille","Not decoded yet":"Pas encore décodé","Play the harp":"Joue de la harpe","Eat a wire":"Mange un câble","Dig a hole":"Creuse un trou","Show us your tail":"M\
+ontre-nous ta queue","Build a castle":"Fais un château","Take a nap":"Fais une sieste","Connect everybody":"Relie tout le monde","Share the pillow":"Partage l'oreiller","Listen to\
+ somebody":"Écoute quelqu'un","Tame me":"Apprivoise-moi","A small prince met one like him, and was told a secret":"Un petit prince en a rencontré un comme lui, et a appris un secr\
+et","Sour, probably":"Trop verts, sans doute","There is an old fable about somebody who couldn't reach":"Il y a une vieille fable sur quelqu'un qui n'arrivait pas à les attraper",
+"Three wishes":"Trois vœux","Rub it. He only ever wants one thing":"Frotte-la. Il ne veut jamais qu'une seule chose","It has to be the feather":"Il faut que ce soit la plume","An \
+elephant with ears like that once held one":"Un éléphant avec des oreilles pareilles en a tenu une, un jour","Is this thing on?":"Ça marche, ce truc ?","In 1977 something was he\
+ard for 72 seconds":"En 1977, on a entendu quelque chose pendant 72 secondes","There was water":"Il y avait de l'eau","It gets very hot where he comes from":"Il fait très chaud là \
+d'où il vient","A good year for it":"Une bonne année pour ça","It was on television on the first of April, in 1957":"C'est passé à la télévision un premier avril, en 1957","\
+Count them again":"Recompte-les","Pictures made by a computer used to have this trouble with hands":"Les images faites par ordinateur avaient ce souci avec les mains","What was tha\
+t one for?":"Il servait à quoi, celui-là ?","There is one wire too many. He is quite sure":"Il y a un câble de trop. Il en est tout à fait sûr","In the shape of an avocado":"E\
+n forme d'avocat","One of the first things anybody asked a computer to draw":"Une des premières choses qu'on ait demandé à un ordinateur de dessiner","A photo of an astronaut":"\
+Une photo d'un astronaute","On what, though?":"Oui, mais sur quoi ?","You are early":"Tu es en avance","Somebody comes by every evening, with a sack":"Quelqu'un passe chaque soir, \
+avec un sac","One level down":"Un niveau plus bas","He dreams that he is asleep":"Il rêve qu'il dort","Nine of them":"Il y en a neuf","In Japan a fox gets another one every hundre\
+d years":"Au Japon, un renard en gagne une de plus tous les cent ans","Two is enough to fly":"Deux suffisent pour voler","He is somebody's best friend, and never as fast":"C'est le\
+ meilleur ami de quelqu'un, et il est toujours moins rapide","Once round, before bed":"Un tour, puis au lit","A fox on a ball. You may have seen that before":"Un renard sur une bou\
+le. Tu as peut-être déjà vu ça","And what do you say?":"Et toi, tu dis quoi ?","The cow goes moo. Everybody knows that one":"La vache fait meuh. Tout le monde sait ça","A cous\
+in of the family":"Une cousine de la famille","Somebody with the same ears was put away three thousand years ago":"Quelqu'un avec les mêmes oreilles a été rangé il y a trois mille \
+ans","Five more minutes":"Encore cinq minutes","It is seven o'clock":"Il est sept heures","You could hear it drop":"On l'entendrait tomber","It has to be very, very quiet":"Il faut\
+ un très, très grand silence","Without touching it":"Sans y toucher","It is an instrument, and nobody lays a hand on it":"C'est un instrument, et personne ne pose la main dessus",
+"It is only sand":"Ce n'est que du sable","He would be on time, if he weren't so comfortable":"Il serait à l'heure s'il n'était pas si bien installé","He sat for that one":"Il a\
+ posé pour celle-là","By the door of a temple there is always somebody lying about":"À la porte d'un temple, il y a toujours quelqu'un de couché","It is louder than it looks":"\
+Plus bruyant qu'il n'y paraît","Not a sound":"Pas un bruit","It landed on an ear":"Il s'est posé sur une oreille","He needs something warm to wear, and a moment":"Il lui faut que\
+lque chose de chaud à porter, et un moment","A very small winter":"Un tout petit hiver","Something warm to wear. And then somebody shakes it":"Quelque chose de chaud à porter. Pui\
+s quelqu'un la secoue","With both ears":"Avec les deux oreilles","Dress him for the snow, and look up":"Habille-le pour la neige et regarde en l'air","A hundred years":"Cent ans","\
+Do not touch the needle":"Ne touche pas l'aiguille","He was named after it":"Son nom vient de là","Feed him noodles 10 times":"Donne-lui des nouilles 10 fois","He will hold it aga\
+inst you":"Il s'en souviendra","Give him an alarm clock 5 times":"Donne-lui un réveil 5 fois","It was only a wire":"Ce n'était qu'un câble","See him eat 10 wires":"Regarde-le ma\
+nger 10 câbles","Forty-seven strings":"Quarante-sept cordes","Have him play the harp 10 times":"Fais-le jouer de la harpe 10 fois","What a noise":"Quel vacarme","Somebody typed it":"\
+Quelqu'un l'a tapé","See the armchair, the astronaut and the wrong number of ears":"Vois le fauteuil, l'astronaute et le mauvais nombre d'oreilles","It doesn't fit over the ears":"\
+Ça ne passe pas les oreilles","Another seed":"Une autre graine","I got to page two. It was a very good page two.":"Je suis arrivé à la page deux. Une excellente page deux.","It \
+is about somebody who can't sleep. I don't understand it.":"Ça parle de quelqu'un qui ne dort pas. Je ne comprends pas.","The best part is the end. So I am told.":"Le meilleur, c'\
+est la fin. À ce qu'on m'a dit.","A quiet book. I could still hear it.":"Un livre silencieux. Je l'entendais quand même.","I used it as a pillow. Very moving.":"Je m'en suis serv\
+i d'oreiller. Très émouvant.","Everybody lives happily ever after, lying down.":"Ils vécurent tous heureux, allongés.","Here. I kept it warm for you.":"Tiens. Je te l'ai gardé \
+au chaud.","It is under your pillow. It was under mine.":"C'est sous ton oreiller. C'était sous le mien.","I heard that.":"J'ai entendu.","Something is coming!":"Quelque chose arr\
+ive !","That was loud.":"C'était fort.","I was asleep.":"Je dormais.","I heard you coming.":"Je t'ai entendu venir.","Stand still, please. I have to connect you.":"Ne bouge pas, s\
+'il te plaît. Je dois te brancher.","And I am the output. I just have to wait.":"Et moi, je suis la sortie. Je n'ai qu'à attendre.","Four hundred and seven tries. This is the one\
+.":"Quatre cent sept essais. C'est le bon.","Is it done? I heard nothing.":"C'est fini ? Je n'ai rien entendu.","Is anybody else tired? There is room.":"Quelqu'un d'autre a sommeil\
+ ? Il y a de la place.","Why is everybody up? Did something happen?":"Pourquoi tout le monde est debout ? Il s'est passé quelque chose ?","You had soup.":"Tu as mangé de la soupe.",
+"Left foot.":"Pied gauche.","Right foot. That is the heavy one.":"Pied droit. C'est le lourd.","Now you have stopped.":"Là, tu t'es arrêté.","You are holding your breath. Don't,\
+ that is loud.":"Tu retiens ton souffle. Arrête, ça fait du bruit.","And that is your heart. It is a good one.":"Et ça, c'est ton cœur. C'en est un bon.","The wall is louder th\
+an it looks.":"Le mur est plus bruyant qu'il n'y paraît.","There is somebody typing behind it.":"Quelqu'un tape au clavier derrière.","Nobody can hear you up there. Not even me.":"\
+Personne ne t'entend là-haut. Même pas moi.","I have never slept so well.":"Je n'ai jamais aussi bien dormi.","Oh. Not again.":"Oh. Encore.","Big ears. No brakes.":"Grandes oreil\
+les. Pas de freins.","I fold them up now.":"Je les replie maintenant.","That was a good one.":"C'était un bon."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",snailParcel:"かたつむり便の包み：開ける",snailHere:"\
 かたつむり便だ！",snailBrought:"かたつむり便から：{what}",snailKept:"新しい衣装：{what}。ここをクリックすると着せられます。",seasonNew:"季節の\
 新作：{what}",rewardNew:"プレゼントです：{what}",coins:"コイン：{n}",coinsHelp:"レベルが上がるたびに、そして毎日最初のかたつむり便の包みから、コインが1枚もらえます。珍しいものほど高くなります。季節の衣装は、その季節になると無料です。",
@@ -19781,33 +19781,33 @@ al":"ゴールへのシュートを止める",Encore:"アンコール","Play in 
 ng.":"まだあったかい。気持ち悪い。","As it should be.":"こうでなくちゃ。","Then nobody gets it.":"じゃあ、だれにもやらない。","My nest, my rules.":"\
 ぼくの巣、ぼくのルール。","Fine. I have a cushion.":"まあいい。クッションができた。","I can wait.":"待てるよ。","Careful. I live there.":"気をつけて。そこに住\
 んでるんだ。","Put it down gently.":"そっと置いて。","Moving day. Fine.":"引っ越しか。まあいい。","I was just leaving.":"ちょうど帰るところでした。",
-"Hm. Nobody.":"ふむ。だれもいない。","A fennec who is about to lie down":"いまにも横になりそうなフェネック","ComfyUI, and on the fennec its users are fond\
- of":"ComfyUIと、それを使う人たちに愛されているフェネック","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"またおふろで寝ちゃった。",Date:"\
-デーツ",Noodles:"めん",Pancakes:"パンケーキ",Cricket:"コオロギ",Melon:"メロン",Popcorn:"ポップコーン","Prickly pear":"ウチワサボテンの実","Music box":"\
-オルゴール","Jigsaw piece":"パズルのピース","Bedtime story":"おやすみ前のお話","Spool of wire":"ワイヤーの糸巻き","Bucket of sand":"バケツの砂","Lu\
-cky number":"ラッキーナンバー",Harp:"ハープ","Alarm clock":"目覚まし時計","Just ears":"耳だけ","Snoozing Beauty":"いびきの森の美女","Travel pillow":"トラベ\
-ルピロー",Bow:"リボン",Bell:"鈴",Headphones:"ヘッドホン","Number 407":"407番",Wires:"ワイヤー","Heart locket":"ハートのロケット","Flower chain":"花の首飾り",
-Nightcap:"ナイトキャップ","Sleep mask":"アイマスク","Noodle bowl":"めんのどんぶり",Fez:"トルコ帽","Chef's hat":"コック帽","Sand goggles":"砂よけゴーグル",
-"Still loading":"まだ読み込み中","Earmuffs, extra large":"特大のイヤーマフ","Hearts on springs":"ばねつきハート","Even more ears":"もっとたくさんの耳",
-"Desert hat":"砂漠の帽子","A leaf":"はっぱ","Birthday cake":"誕生日ケーキ",Sunflower:"ひまわり",Chick:"ひよこ",Scarecrow:"かかし","Bat, no changes needed":"\
-コウモリ、手直し不要","Not getting up":"起きない",Pyjamas:"パジャマ","Step one of twenty":"20ステップ中の1","A box with wires":"ワイヤーつきの箱",Dinosaur:"\
-恐竜",Pharaoh:"ファラオ","The Ears Without Fear":"恐れを知らない耳","Red fox":"アカギツネ",Ash:"灰",Coal:"石炭","Galaxy in a bottle":"びんの中の銀河","\
-Not decoded yet":"まだデコード前","Play the harp":"ハープをひいて","Eat a wire":"ワイヤーを食べて","Dig a hole":"穴をほって","Show us your tail":"しっぽを見せて",
-"Build a castle":"お城を作って","Take a nap":"ひと眠りして","Connect everybody":"みんなをつないで","Share the pillow":"枕を分けて","Listen to somebody":"だれ\
-かの話を聞いて","Tame me":"なつかせて","A small prince met one like him, and was told a secret":"小さな王子さまが同じようなのに出会って、秘密を教わった",
-"Sour, probably":"きっとすっぱい","There is an old fable about somebody who couldn't reach":"手が届かなかっただれかの、古いおとぎ話がある","Three wishe\
-s":"三つの願い","Rub it. He only ever wants one thing":"こすってみて。ほしいものはいつもひとつだけ","It has to be the feather":"その羽根じゃないとだめ",
-"An elephant with ears like that once held one":"あんな耳のゾウが、前に一本持っていた","Is this thing on?":"これ、入ってる？","In 1977 something was heard\
- for 72 seconds":"1977年に、72秒だけ何かが聞こえた","There was water":"水があったのに","It gets very hot where he comes from":"ふるさとはとても暑い","\
-A good year for it":"今年は豊作","It was on television on the first of April, in 1957":"1957年の4月1日にテレビでやっていた","Count them again":"もう一度数えて",
-"Pictures made by a computer used to have this trouble with hands":"コンピューターの絵は、昔は手でこうなりがちだった","What was that one for?":"それ、何の線だったの？",
-"There is one wire too many. He is quite sure":"ワイヤーが一本多い。まちがいない","In the shape of an avocado":"アボカドの形の","One of the first things anyb\
-ody asked a computer to draw":"コンピューターにかいてもらった、いちばん初めのもののひとつ","A photo of an astronaut":"宇宙飛行士の写真","On wha\
-t, though?":"でも、何に乗って？","You are early":"早かったね","Somebody comes by every evening, with a sack":"毎晩だれかが袋を持ってやってくる","One l\
-evel down":"もう一段下","He dreams that he is asleep":"眠っている夢を見ている","Nine of them":"ぜんぶで九本","In Japan a fox gets another one every hundred ye\
-ars":"日本では、キツネは百年ごとに一本ふえる","Two is enough to fly":"二本あれば飛べる","He is somebody's best friend, and never as fast":"だれかの親友で、いつもちょっ\
-と遅い","Once round, before bed":"寝る前にひとまわり","A fox on a ball. You may have seen that before":"球の上のキツネ。見たことがあるかもね","And wha\
-t do you say?":"で、きみは何て鳴くの？","The cow goes moo. Everybody knows that one":"牛はモー。だれでも知っている","A cousin of the family":"遠い親戚",
+"Hm. Nobody.":"ふむ。だれもいない。","Our take on ComfyUI: a fennec who is about to lie down":"私たちが考えた ComfyUI。いまにも横になりそうなフェネック",
+"ComfyUI, and on the fennec its users are fond of":"ComfyUIと、それを使う人たちに愛されているフェネック","Comfy Org":"Comfy Org","I fell asleep in the bath ag\
+ain.":"またおふろで寝ちゃった。",Date:"デーツ",Noodles:"めん",Pancakes:"パンケーキ",Cricket:"コオロギ",Melon:"メロン",Popcorn:"ポップコーン","Pri\
+ckly pear":"ウチワサボテンの実","Music box":"オルゴール","Jigsaw piece":"パズルのピース","Bedtime story":"おやすみ前のお話","Spool of wire":"ワイヤーの糸巻き",
+"Bucket of sand":"バケツの砂","Lucky number":"ラッキーナンバー",Harp:"ハープ","Alarm clock":"目覚まし時計","Just ears":"耳だけ","Snoozing Beauty":"いびきの森の美女",
+"Travel pillow":"トラベルピロー",Bow:"リボン",Bell:"鈴",Headphones:"ヘッドホン","Number 407":"407番",Wires:"ワイヤー","Heart locket":"ハートのロケット",
+"Flower chain":"花の首飾り",Nightcap:"ナイトキャップ","Sleep mask":"アイマスク","Noodle bowl":"めんのどんぶり",Fez:"トルコ帽","Chef's hat":"コック帽",
+"Sand goggles":"砂よけゴーグル","Still loading":"まだ読み込み中","Earmuffs, extra large":"特大のイヤーマフ","Hearts on springs":"ばねつきハート","Even \
+more ears":"もっとたくさんの耳","Desert hat":"砂漠の帽子","A leaf":"はっぱ","Birthday cake":"誕生日ケーキ",Sunflower:"ひまわり",Chick:"ひよこ",Scarecrow:"\
+かかし","Bat, no changes needed":"コウモリ、手直し不要","Not getting up":"起きない",Pyjamas:"パジャマ","Step one of twenty":"20ステップ中の1","A box with\
+ wires":"ワイヤーつきの箱",Dinosaur:"恐竜",Pharaoh:"ファラオ","The Ears Without Fear":"恐れを知らない耳","Red fox":"アカギツネ",Ash:"灰",Coal:"石炭","\
+Galaxy in a bottle":"びんの中の銀河","Not decoded yet":"まだデコード前","Play the harp":"ハープをひいて","Eat a wire":"ワイヤーを食べて","Dig a hole":"\
+穴をほって","Show us your tail":"しっぽを見せて","Build a castle":"お城を作って","Take a nap":"ひと眠りして","Connect everybody":"みんなをつないで",
+"Share the pillow":"枕を分けて","Listen to somebody":"だれかの話を聞いて","Tame me":"なつかせて","A small prince met one like him, and was told a secret":"小さな王子さ\
+まが同じようなのに出会って、秘密を教わった","Sour, probably":"きっとすっぱい","There is an old fable about somebody who couldn't reach":"手が届かなかっただれかの、古い\
+おとぎ話がある","Three wishes":"三つの願い","Rub it. He only ever wants one thing":"こすってみて。ほしいものはいつもひとつだけ","It has to be the f\
+eather":"その羽根じゃないとだめ","An elephant with ears like that once held one":"あんな耳のゾウが、前に一本持っていた","Is this thing on?":"これ、入ってる？",
+"In 1977 something was heard for 72 seconds":"1977年に、72秒だけ何かが聞こえた","There was water":"水があったのに","It gets very hot where he comes from":"ふるさとは\
+とても暑い","A good year for it":"今年は豊作","It was on television on the first of April, in 1957":"1957年の4月1日にテレビでやっていた","Count them again":"\
+もう一度数えて","Pictures made by a computer used to have this trouble with hands":"コンピューターの絵は、昔は手でこうなりがちだった","What was that \
+one for?":"それ、何の線だったの？","There is one wire too many. He is quite sure":"ワイヤーが一本多い。まちがいない","In the shape of an avocado":"アボカドの形\
+の","One of the first things anybody asked a computer to draw":"コンピューターにかいてもらった、いちばん初めのもののひとつ","A photo of an astronaut":"\
+宇宙飛行士の写真","On what, though?":"でも、何に乗って？","You are early":"早かったね","Somebody comes by every evening, with a sack":"毎晩だれかが袋を持ってやってくる",
+"One level down":"もう一段下","He dreams that he is asleep":"眠っている夢を見ている","Nine of them":"ぜんぶで九本","In Japan a fox gets another one every hund\
+red years":"日本では、キツネは百年ごとに一本ふえる","Two is enough to fly":"二本あれば飛べる","He is somebody's best friend, and never as fast":"だれかの親友で、\
+いつもちょっと遅い","Once round, before bed":"寝る前にひとまわり","A fox on a ball. You may have seen that before":"球の上のキツネ。見たことがあるかもね",
+"And what do you say?":"で、きみは何て鳴くの？","The cow goes moo. Everybody knows that one":"牛はモー。だれでも知っている","A cousin of the family":"遠い親戚",
 "Somebody with the same ears was put away three thousand years ago":"同じ耳のだれかが、三千年前にしまわれた","Five more minutes":"あと五分","It is seven o'cl\
 ock":"七時です","You could hear it drop":"落ちた音まで聞こえる","It has to be very, very quiet":"とてもとても静かじゃないと","Without touching it":"さわらずに",
 "It is an instrument, and nobody lays a hand on it":"楽器なのに、だれも手をふれない","It is only sand":"ただの砂だよ","He would be on time, if he weren't so co\
@@ -20246,57 +20246,57 @@ ogether":"Ouçam uma história juntos","Round the fire":"Em volta do fogo","Sit 
 Y nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.","Still warm. Disgusting.":"\
 Ainda está quente. Que nojo.","As it should be.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.","Fine. \
 I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"Eu posso esperar.","Careful. I live there.":"Cuidado. Eu moro aí.","Put it down gently.":"Devagar na hora de pou\
-sar.","Moving day. Fine.":"Mudança. Tudo bem.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","A fennec who is about to lie down":"Um feneco prest\
-es a se deitar","ComfyUI, and on the fennec its users are fond of":"ComfyUI e o feneco de que gosta quem o usa","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Dormi na\
- banheira de novo.",Date:"Tâmara",Noodles:"Macarrão",Pancakes:"Panquecas",Cricket:"Grilo",Melon:"Melão",Popcorn:"Pipoca","Prickly pear":"Figo-da-índia","Music box":"Caixinha de\
- música","Jigsaw piece":"Peça de quebra-cabeça","Bedtime story":"História de ninar","Spool of wire":"Carretel de fio","Bucket of sand":"Balde de areia","Lucky number":"Número d\
-a sorte",Harp:"Harpa","Alarm clock":"Despertador","Just ears":"Só orelhas","Snoozing Beauty":"A Bela Roncadora","Travel pillow":"Travesseiro de viagem",Bow:"Laço",Bell:"Sininho",
-Headphones:"Fones de ouvido","Number 407":"Número 407",Wires:"Fios","Heart locket":"Medalhão de coração","Flower chain":"Colar de flores",Nightcap:"Touca de dormir","Sleep mask":"\
-Máscara de dormir","Noodle bowl":"Tigela de macarrão",Fez:"Fez","Chef's hat":"Chapéu de chef","Sand goggles":"Óculos para areia","Still loading":"Ainda carregando","Earmuffs, e\
-xtra large":"Protetores de orelha extragrandes","Hearts on springs":"Corações de mola","Even more ears":"Ainda mais orelhas","Desert hat":"Chapéu do deserto","A leaf":"Uma folha",
-"Birthday cake":"Bolo de aniversário",Sunflower:"Girassol",Chick:"Pintinho",Scarecrow:"Espantalho","Bat, no changes needed":"Morcego, sem mudanças","Not getting up":"Não vai leva\
-ntar",Pyjamas:"Pijama","Step one of twenty":"Passo um de vinte","A box with wires":"Uma caixa com fios",Dinosaur:"Dinossauro",Pharaoh:"Faraó","The Ears Without Fear":"As Orelhas S\
-em Medo","Red fox":"Raposa-vermelha",Ash:"Cinza",Coal:"Carvão","Galaxy in a bottle":"Galáxia na garrafa","Not decoded yet":"Ainda não decodificado","Play the harp":"Toque harpa",
-"Eat a wire":"Coma um fio","Dig a hole":"Cave um buraco","Show us your tail":"Mostre a cauda","Build a castle":"Faça um castelo","Take a nap":"Tire uma soneca","Connect everybody":"\
-Conecte todo mundo","Share the pillow":"Divida o travesseiro","Listen to somebody":"Escute alguém","Tame me":"Cative-me","A small prince met one like him, and was told a secret":"\
-Um pequeno príncipe conheceu um como ele e ouviu um segredo","Sour, probably":"Devem estar verdes","There is an old fable about somebody who couldn't reach":"Há uma velha fábula s\
-obre alguém que não alcançava","Three wishes":"Três desejos","Rub it. He only ever wants one thing":"Esfregue. Ele só quer sempre a mesma coisa","It has to be the feather":"Te\
-m que ser a pena","An elephant with ears like that once held one":"Um elefante com orelhas assim segurou uma, certa vez","Is this thing on?":"Isto está ligado?","In 1977 something\
- was heard for 72 seconds":"Em 1977 ouviu-se algo por 72 segundos","There was water":"Tinha água ali","It gets very hot where he comes from":"Faz muito calor de onde ele vem","A g\
-ood year for it":"Um bom ano para isso","It was on television on the first of April, in 1957":"Passou na televisão no primeiro de abril de 1957","Count them again":"Conte de novo",
-"Pictures made by a computer used to have this trouble with hands":"As imagens feitas por computador tinham esse problema com as mãos","What was that one for?":"Para que servia aq\
-uele?","There is one wire too many. He is quite sure":"Tem um fio sobrando. Ele tem certeza","In the shape of an avocado":"Em forma de abacate","One of the first things anybody ask\
-ed a computer to draw":"Uma das primeiras coisas que alguém pediu a um computador para desenhar","A photo of an astronaut":"Uma foto de um astronauta","On what, though?":"Mas mont\
-ado em quê?","You are early":"Você chegou cedo","Somebody comes by every evening, with a sack":"Alguém passa toda noite, com um saco","One level down":"Um nível abaixo","He dre\
-ams that he is asleep":"Ele sonha que está dormindo","Nine of them":"Nove delas","In Japan a fox gets another one every hundred years":"No Japão, uma raposa ganha mais uma a cada \
-cem anos","Two is enough to fly":"Duas bastam para voar","He is somebody's best friend, and never as fast":"Ele é o melhor amigo de alguém, e nunca tão rápido","Once round, bef\
-ore bed":"Uma volta e cama","A fox on a ball. You may have seen that before":"Uma raposa numa bola. Talvez você já tenha visto isso","And what do you say?":"E você, o que diz?",
-"The cow goes moo. Everybody knows that one":"A vaca faz mu. Todo mundo sabe disso","A cousin of the family":"Uma prima da família","Somebody with the same ears was put away three\
- thousand years ago":"Alguém com as mesmas orelhas foi guardado há três mil anos","Five more minutes":"Só mais cinco minutos","It is seven o'clock":"São sete horas","You could\
- hear it drop":"Dava para ouvir cair","It has to be very, very quiet":"Precisa de muito, muito silêncio","Without touching it":"Sem encostar","It is an instrument, and nobody lays\
- a hand on it":"É um instrumento, e ninguém põe a mão nele","It is only sand":"É só areia","He would be on time, if he weren't so comfortable":"Ele chegaria na hora se não es\
-tivesse tão confortável","He sat for that one":"Ele posou para essa","By the door of a temple there is always somebody lying about":"Na porta de um templo sempre tem alguém deita\
-do","It is louder than it looks":"É mais barulhento do que parece","Not a sound":"Nem um som","It landed on an ear":"Caiu numa orelha","He needs something warm to wear, and a mome\
-nt":"Ele precisa de uma roupa quente e de um momento","A very small winter":"Um inverno bem pequeno","Something warm to wear. And then somebody shakes it":"Uma roupa quente. E aí a\
-lguém sacode","With both ears":"Com as duas orelhas","Dress him for the snow, and look up":"Vista-o para a neve e olhe para cima","A hundred years":"Cem anos","Do not touch the ne\
-edle":"Não encoste na agulha","He was named after it":"O nome dele veio daí","Feed him noodles 10 times":"Dê macarrão a ele 10 vezes","He will hold it against you":"Ele não vai\
- esquecer","Give him an alarm clock 5 times":"Dê um despertador a ele 5 vezes","It was only a wire":"Era só um fio","See him eat 10 wires":"Veja-o comer 10 fios","Forty-seven str\
-ings":"Quarenta e sete cordas","Have him play the harp 10 times":"Faça-o tocar harpa 10 vezes","What a noise":"Que barulho","Somebody typed it":"Alguém digitou isso","See the arm\
-chair, the astronaut and the wrong number of ears":"Veja a poltrona, o astronauta e o número errado de orelhas","It doesn't fit over the ears":"Não passa pelas orelhas","Another \
-seed":"Outra seed","I got to page two. It was a very good page two.":"Cheguei à página dois. Uma página dois muito boa.","It is about somebody who can't sleep. I don't understan\
-d it.":"É sobre alguém que não consegue dormir. Não entendo.","The best part is the end. So I am told.":"A melhor parte é o fim. Foi o que me disseram.","A quiet book. I could\
- still hear it.":"Um livro silencioso. Mesmo assim eu ouvia.","I used it as a pillow. Very moving.":"Usei como travesseiro. Muito comovente.","Everybody lives happily ever after, l\
-ying down.":"Todos vivem felizes para sempre, deitados.","Here. I kept it warm for you.":"Toma. Deixei quentinho para você.","It is under your pillow. It was under mine.":"Está de\
-baixo do seu travesseiro. Estava debaixo do meu.","I heard that.":"Eu ouvi isso.","Something is coming!":"Vem vindo alguma coisa!","That was loud.":"Que barulhão.","I was asleep.":"\
-Eu estava dormindo.","I heard you coming.":"Ouvi você chegando.","Stand still, please. I have to connect you.":"Fique parado, por favor. Preciso conectar você.","And I am the out\
-put. I just have to wait.":"E eu sou a saída. Só preciso esperar.","Four hundred and seven tries. This is the one.":"Quatrocentas e sete tentativas. É esta.","Is it done? I hear\
-d nothing.":"Já acabou? Não ouvi nada.","Is anybody else tired? There is room.":"Mais alguém com sono? Tem lugar.","Why is everybody up? Did something happen?":"Por que está tod\
-o mundo de pé? Aconteceu alguma coisa?","You had soup.":"Você tomou sopa.","Left foot.":"Pé esquerdo.","Right foot. That is the heavy one.":"Pé direito. Esse é o pesado.","Now\
- you have stopped.":"Agora você parou.","You are holding your breath. Don't, that is loud.":"Você está prendendo a respiração. Não faça isso, é barulhento.","And that is yo\
-ur heart. It is a good one.":"E esse é o seu coração. É dos bons.","The wall is louder than it looks.":"A parede é mais barulhenta do que parece.","There is somebody typing be\
-hind it.":"Tem alguém digitando atrás dela.","Nobody can hear you up there. Not even me.":"Ninguém ouve você lá em cima. Nem eu.","I have never slept so well.":"Nunca dormi tã\
-o bem.","Oh. Not again.":"Ah. De novo não.","Big ears. No brakes.":"Orelhas grandes. Sem freios.","I fold them up now.":"Agora eu dobro as orelhas.","That was a good one.":"Essa f\
-oi boa."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
+sar.","Moving day. Fine.":"Mudança. Tudo bem.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","Our take on ComfyUI: a fennec who is about to lie d\
+own":"Nossa versão do ComfyUI: um feneco prestes a se deitar","ComfyUI, and on the fennec its users are fond of":"ComfyUI e o feneco de que gosta quem o usa","Comfy Org":"Comfy Or\
+g","I fell asleep in the bath again.":"Dormi na banheira de novo.",Date:"Tâmara",Noodles:"Macarrão",Pancakes:"Panquecas",Cricket:"Grilo",Melon:"Melão",Popcorn:"Pipoca","Prickly \
+pear":"Figo-da-índia","Music box":"Caixinha de música","Jigsaw piece":"Peça de quebra-cabeça","Bedtime story":"História de ninar","Spool of wire":"Carretel de fio","Bucket of \
+sand":"Balde de areia","Lucky number":"Número da sorte",Harp:"Harpa","Alarm clock":"Despertador","Just ears":"Só orelhas","Snoozing Beauty":"A Bela Roncadora","Travel pillow":"Tr\
+avesseiro de viagem",Bow:"Laço",Bell:"Sininho",Headphones:"Fones de ouvido","Number 407":"Número 407",Wires:"Fios","Heart locket":"Medalhão de coração","Flower chain":"Colar d\
+e flores",Nightcap:"Touca de dormir","Sleep mask":"Máscara de dormir","Noodle bowl":"Tigela de macarrão",Fez:"Fez","Chef's hat":"Chapéu de chef","Sand goggles":"Óculos para arei\
+a","Still loading":"Ainda carregando","Earmuffs, extra large":"Protetores de orelha extragrandes","Hearts on springs":"Corações de mola","Even more ears":"Ainda mais orelhas","De\
+sert hat":"Chapéu do deserto","A leaf":"Uma folha","Birthday cake":"Bolo de aniversário",Sunflower:"Girassol",Chick:"Pintinho",Scarecrow:"Espantalho","Bat, no changes needed":"Mo\
+rcego, sem mudanças","Not getting up":"Não vai levantar",Pyjamas:"Pijama","Step one of twenty":"Passo um de vinte","A box with wires":"Uma caixa com fios",Dinosaur:"Dinossauro",Pharaoh:"\
+Faraó","The Ears Without Fear":"As Orelhas Sem Medo","Red fox":"Raposa-vermelha",Ash:"Cinza",Coal:"Carvão","Galaxy in a bottle":"Galáxia na garrafa","Not decoded yet":"Ainda não\
+ decodificado","Play the harp":"Toque harpa","Eat a wire":"Coma um fio","Dig a hole":"Cave um buraco","Show us your tail":"Mostre a cauda","Build a castle":"Faça um castelo","Take\
+ a nap":"Tire uma soneca","Connect everybody":"Conecte todo mundo","Share the pillow":"Divida o travesseiro","Listen to somebody":"Escute alguém","Tame me":"Cative-me","A small pr\
+ince met one like him, and was told a secret":"Um pequeno príncipe conheceu um como ele e ouviu um segredo","Sour, probably":"Devem estar verdes","There is an old fable about some\
+body who couldn't reach":"Há uma velha fábula sobre alguém que não alcançava","Three wishes":"Três desejos","Rub it. He only ever wants one thing":"Esfregue. Ele só quer semp\
+re a mesma coisa","It has to be the feather":"Tem que ser a pena","An elephant with ears like that once held one":"Um elefante com orelhas assim segurou uma, certa vez","Is this th\
+ing on?":"Isto está ligado?","In 1977 something was heard for 72 seconds":"Em 1977 ouviu-se algo por 72 segundos","There was water":"Tinha água ali","It gets very hot where he co\
+mes from":"Faz muito calor de onde ele vem","A good year for it":"Um bom ano para isso","It was on television on the first of April, in 1957":"Passou na televisão no primeiro de ab\
+ril de 1957","Count them again":"Conte de novo","Pictures made by a computer used to have this trouble with hands":"As imagens feitas por computador tinham esse problema com as mão\
+s","What was that one for?":"Para que servia aquele?","There is one wire too many. He is quite sure":"Tem um fio sobrando. Ele tem certeza","In the shape of an avocado":"Em forma d\
+e abacate","One of the first things anybody asked a computer to draw":"Uma das primeiras coisas que alguém pediu a um computador para desenhar","A photo of an astronaut":"Uma foto\
+ de um astronauta","On what, though?":"Mas montado em quê?","You are early":"Você chegou cedo","Somebody comes by every evening, with a sack":"Alguém passa toda noite, com um sac\
+o","One level down":"Um nível abaixo","He dreams that he is asleep":"Ele sonha que está dormindo","Nine of them":"Nove delas","In Japan a fox gets another one every hundred years":"\
+No Japão, uma raposa ganha mais uma a cada cem anos","Two is enough to fly":"Duas bastam para voar","He is somebody's best friend, and never as fast":"Ele é o melhor amigo de algu\
+ém, e nunca tão rápido","Once round, before bed":"Uma volta e cama","A fox on a ball. You may have seen that before":"Uma raposa numa bola. Talvez você já tenha visto isso","A\
+nd what do you say?":"E você, o que diz?","The cow goes moo. Everybody knows that one":"A vaca faz mu. Todo mundo sabe disso","A cousin of the family":"Uma prima da família","Som\
+ebody with the same ears was put away three thousand years ago":"Alguém com as mesmas orelhas foi guardado há três mil anos","Five more minutes":"Só mais cinco minutos","It is \
+seven o'clock":"São sete horas","You could hear it drop":"Dava para ouvir cair","It has to be very, very quiet":"Precisa de muito, muito silêncio","Without touching it":"Sem enco\
+star","It is an instrument, and nobody lays a hand on it":"É um instrumento, e ninguém põe a mão nele","It is only sand":"É só areia","He would be on time, if he weren't so c\
+omfortable":"Ele chegaria na hora se não estivesse tão confortável","He sat for that one":"Ele posou para essa","By the door of a temple there is always somebody lying about":"N\
+a porta de um templo sempre tem alguém deitado","It is louder than it looks":"É mais barulhento do que parece","Not a sound":"Nem um som","It landed on an ear":"Caiu numa orelha",
+"He needs something warm to wear, and a moment":"Ele precisa de uma roupa quente e de um momento","A very small winter":"Um inverno bem pequeno","Something warm to wear. And then s\
+omebody shakes it":"Uma roupa quente. E aí alguém sacode","With both ears":"Com as duas orelhas","Dress him for the snow, and look up":"Vista-o para a neve e olhe para cima","A h\
+undred years":"Cem anos","Do not touch the needle":"Não encoste na agulha","He was named after it":"O nome dele veio daí","Feed him noodles 10 times":"Dê macarrão a ele 10 vezes",
+"He will hold it against you":"Ele não vai esquecer","Give him an alarm clock 5 times":"Dê um despertador a ele 5 vezes","It was only a wire":"Era só um fio","See him eat 10 wir\
+es":"Veja-o comer 10 fios","Forty-seven strings":"Quarenta e sete cordas","Have him play the harp 10 times":"Faça-o tocar harpa 10 vezes","What a noise":"Que barulho","Somebody ty\
+ped it":"Alguém digitou isso","See the armchair, the astronaut and the wrong number of ears":"Veja a poltrona, o astronauta e o número errado de orelhas","It doesn't fit over the\
+ ears":"Não passa pelas orelhas","Another seed":"Outra seed","I got to page two. It was a very good page two.":"Cheguei à página dois. Uma página dois muito boa.","It is about \
+somebody who can't sleep. I don't understand it.":"É sobre alguém que não consegue dormir. Não entendo.","The best part is the end. So I am told.":"A melhor parte é o fim. Foi \
+o que me disseram.","A quiet book. I could still hear it.":"Um livro silencioso. Mesmo assim eu ouvia.","I used it as a pillow. Very moving.":"Usei como travesseiro. Muito comovent\
+e.","Everybody lives happily ever after, lying down.":"Todos vivem felizes para sempre, deitados.","Here. I kept it warm for you.":"Toma. Deixei quentinho para você.","It is under\
+ your pillow. It was under mine.":"Está debaixo do seu travesseiro. Estava debaixo do meu.","I heard that.":"Eu ouvi isso.","Something is coming!":"Vem vindo alguma coisa!","That \
+was loud.":"Que barulhão.","I was asleep.":"Eu estava dormindo.","I heard you coming.":"Ouvi você chegando.","Stand still, please. I have to connect you.":"Fique parado, por favo\
+r. Preciso conectar você.","And I am the output. I just have to wait.":"E eu sou a saída. Só preciso esperar.","Four hundred and seven tries. This is the one.":"Quatrocentas e s\
+ete tentativas. É esta.","Is it done? I heard nothing.":"Já acabou? Não ouvi nada.","Is anybody else tired? There is room.":"Mais alguém com sono? Tem lugar.","Why is everybody\
+ up? Did something happen?":"Por que está todo mundo de pé? Aconteceu alguma coisa?","You had soup.":"Você tomou sopa.","Left foot.":"Pé esquerdo.","Right foot. That is the hea\
+vy one.":"Pé direito. Esse é o pesado.","Now you have stopped.":"Agora você parou.","You are holding your breath. Don't, that is loud.":"Você está prendendo a respiração. Não fa\
+ça isso, é barulhento.","And that is your heart. It is a good one.":"E esse é o seu coração. É dos bons.","The wall is louder than it looks.":"A parede é mais barulhenta do q\
+ue parece.","There is somebody typing behind it.":"Tem alguém digitando atrás dela.","Nobody can hear you up there. Not even me.":"Ninguém ouve você lá em cima. Nem eu.","I ha\
+ve never slept so well.":"Nunca dormi tão bem.","Oh. Not again.":"Ah. De novo não.","Big ears. No brakes.":"Orelhas grandes. Sem freios.","I fold them up now.":"Agora eu dobro as\
+ orelhas.","That was a good one.":"Essa foi boa."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
 levelCoins:"Уровень {n}! Монеты для тебя: {coins}",coin:"Монета",coinTip:"Нажми, чтобы поднять",coinToday:"Твоя монета за сегодня",
 coinFound:"Смотри, что я нашёл!",snailParcel:"Узелок от улиточной почты: открыть",snailHere:"Улиточная почта!",snailBrought:"\
 От улиточной почты: {what}",snailKept:"Новое среди нарядов: {what}. Нажми сюда, чтобы надеть.",seasonNew:"Новое к сезону: {what\
@@ -20824,39 +20824,39 @@ pfire with the others":"Посиди у костра с другими","A nest"
 "As it should be.":"Вот так и надо.","Then nobody gets it.":"Тогда никому не достанется.","My nest, my rules.":"Моё гнездо, мои правила.",
 "Fine. I have a cushion.":"Ладно. Зато есть подушка.","I can wait.":"Я подожду.","Careful. I live there.":"Осторожно. Я тут живу.","Put\
  it down gently.":"Ставь помягче.","Moving day. Fine.":"Переезд. Ладно.","I was just leaving.":"Я как раз собирался уходить.","Hm. No\
-body.":"Хм. Никого.","A fennec who is about to lie down":"Фенек, который вот-вот приляжет","ComfyUI, and on the fennec its users are fond of":"Com\
-fyUI и фенек, которого любят его пользователи","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"Я опять уснул в ванне.",
-Date:"Финик",Noodles:"Лапша",Pancakes:"Блинчики",Cricket:"Сверчок",Melon:"Дыня",Popcorn:"Попкорн","Prickly pear":"Опунция","Music box":"М\
-узыкальная шкатулка","Jigsaw piece":"Кусочек пазла","Bedtime story":"Сказка на ночь","Spool of wire":"Катушка провода","Buck\
-et of sand":"Ведёрко песка","Lucky number":"Счастливый номер",Harp:"Арфа","Alarm clock":"Будильник","Just ears":"Просто уши","Snooz\
-ing Beauty":"Сопящая красавица","Travel pillow":"Дорожная подушка",Bow:"Бант",Bell:"Бубенчик",Headphones:"Наушники","Number 407":"\
-Номер 407",Wires:"Провода","Heart locket":"Медальон-сердечко","Flower chain":"Цветочная гирлянда",Nightcap:"Ночной колпак",
-"Sleep mask":"Маска для сна","Noodle bowl":"Миска лапши",Fez:"Феска","Chef's hat":"Поварской колпак","Sand goggles":"Очки от песка",
-"Still loading":"Всё ещё грузится","Earmuffs, extra large":"Меховые наушники, очень большие","Hearts on springs":"Сердечки на пружинках",
-"Even more ears":"Ещё больше ушей","Desert hat":"Шляпа для пустыни","A leaf":"Листок","Birthday cake":"Праздничный торт",Sunflower:"\
-Подсолнух",Chick:"Цыплёнок",Scarecrow:"Пугало","Bat, no changes needed":"Летучая мышь, без изменений","Not getting up":"Не встаёт",
-Pyjamas:"Пижама","Step one of twenty":"Шаг один из двадцати","A box with wires":"Коробка с проводами",Dinosaur:"Динозавр",Pharaoh:"Ф\
-араон","The Ears Without Fear":"Уши без страха","Red fox":"Рыжая лиса",Ash:"Пепел",Coal:"Уголь","Galaxy in a bottle":"Галактика в бутылке",
-"Not decoded yet":"Ещё не декодировано","Play the harp":"Сыграй на арфе","Eat a wire":"Съешь провод","Dig a hole":"Вырой ямку","Sho\
-w us your tail":"Покажи хвост","Build a castle":"Построй замок","Take a nap":"Вздремни","Connect everybody":"Соедини всех","Share the pill\
-ow":"Поделись подушкой","Listen to somebody":"Послушай кого-нибудь","Tame me":"Приручи меня","A small prince met one like him, and was \
-told a secret":"Маленький принц встретил такого же и узнал секрет","Sour, probably":"Наверное, кислый","There is an old fabl\
-e about somebody who couldn't reach":"Есть старая басня о том, кто не мог дотянуться","Three wishes":"Три желания","Rub it. He only e\
-ver wants one thing":"Потри её. Ему всегда нужно только одно","It has to be the feather":"Это должно быть перо","An elephant with ea\
-rs like that once held one":"Слон с такими ушами однажды держал одно","Is this thing on?":"Эта штука включена?","In 1977 something \
-was heard for 72 seconds":"В 1977 году что-то было слышно 72 секунды","There was water":"Там была вода","It gets very hot where he comes from":"\
-Там, откуда он родом, очень жарко","A good year for it":"Хороший год для этого","It was on television on the first of April, in 1957":"Э\
-то показали по телевизору первого апреля 1957 года","Count them again":"Пересчитай","Pictures made by a computer used to have this \
-trouble with hands":"У картинок с компьютера раньше была такая беда с руками","What was that one for?":"А этот зачем был?",
-"There is one wire too many. He is quite sure":"Один провод лишний. Он совершенно уверен","In the shape of an avocado":"В форме авокадо",
-"One of the first things anybody asked a computer to draw":"Одно из первых, что кто-то попросил компьютер нарисовать","A photo of an \
-astronaut":"Фото космонавта","On what, though?":"Но на чём?","You are early":"Ты рано","Somebody comes by every evening, with a sack":"Каждый вечер кто-т\
-о заходит с мешком","One level down":"Уровнем ниже","He dreams that he is asleep":"Ему снится, что он спит","Nine of them":"Их девять",
-"In Japan a fox gets another one every hundred years":"В Японии у лисы каждые сто лет появляется ещё один","Two is enough to fly":"Двух хва\
-тит, чтобы летать","He is somebody's best friend, and never as fast":"Он чей-то лучший друг, но никогда не такой быстрый","Onc\
-e round, before bed":"Один круг, и спать","A fox on a ball. You may have seen that before":"Лиса на шаре. Возможно, ты это уже видел","\
-And what do you say?":"А ты что говоришь?","The cow goes moo. Everybody knows that one":"Корова говорит «му». Это знает каждый","A cous\
-in of the family":"Родня по ушам","Somebody with the same ears was put away three thousand years ago":"Кого-то с такими же ушами убрали три тысячи лет назад",
+body.":"Хм. Никого.","Our take on ComfyUI: a fennec who is about to lie down":"Наша версия ComfyUI: фенек, который вот-вот приляжет","Co\
+mfyUI, and on the fennec its users are fond of":"ComfyUI и фенек, которого любят его пользователи","Comfy Org":"Comfy Org","I fell asleep in the b\
+ath again.":"Я опять уснул в ванне.",Date:"Финик",Noodles:"Лапша",Pancakes:"Блинчики",Cricket:"Сверчок",Melon:"Дыня",Popcorn:"Попкорн",
+"Prickly pear":"Опунция","Music box":"Музыкальная шкатулка","Jigsaw piece":"Кусочек пазла","Bedtime story":"Сказка на ночь","Spool\
+ of wire":"Катушка провода","Bucket of sand":"Ведёрко песка","Lucky number":"Счастливый номер",Harp:"Арфа","Alarm clock":"Будильник",
+"Just ears":"Просто уши","Snoozing Beauty":"Сопящая красавица","Travel pillow":"Дорожная подушка",Bow:"Бант",Bell:"Бубенчик",Headphones:"\
+Наушники","Number 407":"Номер 407",Wires:"Провода","Heart locket":"Медальон-сердечко","Flower chain":"Цветочная гирлянда",Nightcap:"\
+Ночной колпак","Sleep mask":"Маска для сна","Noodle bowl":"Миска лапши",Fez:"Феска","Chef's hat":"Поварской колпак","Sand goggl\
+es":"Очки от песка","Still loading":"Всё ещё грузится","Earmuffs, extra large":"Меховые наушники, очень большие","Hearts on spri\
+ngs":"Сердечки на пружинках","Even more ears":"Ещё больше ушей","Desert hat":"Шляпа для пустыни","A leaf":"Листок","Birthday ca\
+ke":"Праздничный торт",Sunflower:"Подсолнух",Chick:"Цыплёнок",Scarecrow:"Пугало","Bat, no changes needed":"Летучая мышь, без изменений",
+"Not getting up":"Не встаёт",Pyjamas:"Пижама","Step one of twenty":"Шаг один из двадцати","A box with wires":"Коробка с проводами",Dinosaur:"\
+Динозавр",Pharaoh:"Фараон","The Ears Without Fear":"Уши без страха","Red fox":"Рыжая лиса",Ash:"Пепел",Coal:"Уголь","Galaxy in a bottle":"\
+Галактика в бутылке","Not decoded yet":"Ещё не декодировано","Play the harp":"Сыграй на арфе","Eat a wire":"Съешь провод","\
+Dig a hole":"Вырой ямку","Show us your tail":"Покажи хвост","Build a castle":"Построй замок","Take a nap":"Вздремни","Connect everybody":"Со\
+едини всех","Share the pillow":"Поделись подушкой","Listen to somebody":"Послушай кого-нибудь","Tame me":"Приручи меня","A sma\
+ll prince met one like him, and was told a secret":"Маленький принц встретил такого же и узнал секрет","Sour, probably":"Наверное, кислый",
+"There is an old fable about somebody who couldn't reach":"Есть старая басня о том, кто не мог дотянуться","Three wishes":"Три желания",
+"Rub it. He only ever wants one thing":"Потри её. Ему всегда нужно только одно","It has to be the feather":"Это должно быть перо","A\
+n elephant with ears like that once held one":"Слон с такими ушами однажды держал одно","Is this thing on?":"Эта штука включена?","\
+In 1977 something was heard for 72 seconds":"В 1977 году что-то было слышно 72 секунды","There was water":"Там была вода","It gets very hot wh\
+ere he comes from":"Там, откуда он родом, очень жарко","A good year for it":"Хороший год для этого","It was on television on the first o\
+f April, in 1957":"Это показали по телевизору первого апреля 1957 года","Count them again":"Пересчитай","Pictures made by a comput\
+er used to have this trouble with hands":"У картинок с компьютера раньше была такая беда с руками","What was that one for?":"А этот за\
+чем был?","There is one wire too many. He is quite sure":"Один провод лишний. Он совершенно уверен","In the shape of an avocado":"В форме ав\
+окадо","One of the first things anybody asked a computer to draw":"Одно из первых, что кто-то попросил компьютер нарисовать","A \
+photo of an astronaut":"Фото космонавта","On what, though?":"Но на чём?","You are early":"Ты рано","Somebody comes by every evening, with a sack":"Каждый\
+ вечер кто-то заходит с мешком","One level down":"Уровнем ниже","He dreams that he is asleep":"Ему снится, что он спит","Nine o\
+f them":"Их девять","In Japan a fox gets another one every hundred years":"В Японии у лисы каждые сто лет появляется ещё один","Two\
+ is enough to fly":"Двух хватит, чтобы летать","He is somebody's best friend, and never as fast":"Он чей-то лучший друг, но никогда не такой быстрый",
+"Once round, before bed":"Один круг, и спать","A fox on a ball. You may have seen that before":"Лиса на шаре. Возможно, ты это уже видел",
+"And what do you say?":"А ты что говоришь?","The cow goes moo. Everybody knows that one":"Корова говорит «му». Это знает каждый","A cou\
+sin of the family":"Родня по ушам","Somebody with the same ears was put away three thousand years ago":"Кого-то с такими же ушами убрали три тысячи лет назад",
 "Five more minutes":"Ещё пять минут","It is seven o'clock":"Семь часов","You could hear it drop":"Слышно, как она падает","It has to be very,\
  very quiet":"Должно быть очень, очень тихо","Without touching it":"Не прикасаясь","It is an instrument, and nobody lays a hand on it":"Это инст\
 румент, и никто его не трогает","It is only sand":"Это всего лишь песок","He would be on time, if he weren't so comfortable":"Он бы успел, \
@@ -21259,34 +21259,34 @@ Click 100 times":"点击 100 次","Break off 10 naps":"打断 10 次小睡","Tea
 马上。","I built that. Myself.":"那是我搭的。亲自搭的。","Excuse me?":"你说什么？","Mine.":"我的。","Still warm. Disgusting.":"还是热的。真恶心。","A\
 s it should be.":"这才对嘛。","Then nobody gets it.":"那谁也别想要。","My nest, my rules.":"我的窝，我说了算。","Fine. I have a cushion.":"行吧。我有坐垫了。",
 "I can wait.":"我可以等。","Careful. I live there.":"小心。我住在里面。","Put it down gently.":"轻轻放下。","Moving day. Fine.":"搬家。行吧。","I was just \
-leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。","A fennec who is about to lie down":"一只正要躺下的耳廓狐","ComfyUI, and on the fennec its users are fond o\
-f":"ComfyUI 和它的用户喜爱的那只耳廓狐","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"我又在浴缸里睡着了。",Date:"椰枣",Noodles:"面条",Pancakes:"\
-松饼",Cricket:"蟋蟀",Melon:"甜瓜",Popcorn:"爆米花","Prickly pear":"仙人掌果","Music box":"八音盒","Jigsaw piece":"拼图块","Bedtime story":"睡前故事","Spool o\
-f wire":"一卷电线","Bucket of sand":"一桶沙子","Lucky number":"幸运号码",Harp:"竖琴","Alarm clock":"闹钟","Just ears":"只有耳朵","Snoozing Beauty":"打呼噜的睡美人",
-"Travel pillow":"旅行枕",Bow:"蝴蝶结",Bell:"铃铛",Headphones:"头戴耳机","Number 407":"407 号",Wires:"电线","Heart locket":"心形吊坠","Flower chain":"花环项链",
-Nightcap:"睡帽","Sleep mask":"眼罩","Noodle bowl":"面碗",Fez:"菲斯帽","Chef's hat":"厨师帽","Sand goggles":"防沙护目镜","Still loading":"还在加载","Earmuffs, e\
-xtra large":"特大号耳罩","Hearts on springs":"弹簧爱心","Even more ears":"更多耳朵","Desert hat":"沙漠帽","A leaf":"一片叶子","Birthday cake":"生日蛋糕",Sunflower:"\
-向日葵",Chick:"小鸡",Scarecrow:"稻草人","Bat, no changes needed":"蝙蝠，无需改动","Not getting up":"不起床",Pyjamas:"睡衣","Step one of twenty":"第一步，共二十步",
-"A box with wires":"装着电线的盒子",Dinosaur:"恐龙",Pharaoh:"法老","The Ears Without Fear":"无畏之耳","Red fox":"赤狐",Ash:"灰烬",Coal:"煤炭","Galaxy in a bott\
-le":"瓶中银河","Not decoded yet":"尚未解码","Play the harp":"弹竖琴","Eat a wire":"吃一根电线","Dig a hole":"挖个洞","Show us your tail":"让我们看看尾巴",
-"Build a castle":"堆座城堡","Take a nap":"打个盹","Connect everybody":"把大家连起来","Share the pillow":"分享枕头","Listen to somebody":"听听别人","Tame me":"驯\
-养我","A small prince met one like him, and was told a secret":"一位小王子遇见过像他这样的，还听到了一个秘密","Sour, probably":"大概是酸的","There is a\
-n old fable about somebody who couldn't reach":"有个古老的寓言，讲的是谁怎么也够不着","Three wishes":"三个愿望","Rub it. He only ever wants one thing":"擦一擦。他永\
-远只想要一样东西","It has to be the feather":"非得是那根羽毛","An elephant with ears like that once held one":"有头耳朵这么大的大象曾经拿过一根","Is \
-this thing on?":"这东西开着吗？","In 1977 something was heard for 72 seconds":"1977 年，有个声音响了 72 秒","There was water":"刚才那儿有水","It gets very hot\
- where he comes from":"他老家那边热得很","A good year for it":"今年收成不错","It was on television on the first of April, in 1957":"1957 年愚人节那天，电视上播过",
-"Count them again":"再数一遍","Pictures made by a computer used to have this trouble with hands":"电脑画的图，以前画手就有这个毛病","What was that one for?":"那根\
-是干什么用的？","There is one wire too many. He is quite sure":"多了一根电线。他很确定","In the shape of an avocado":"牛油果形状的","One of the first things\
- anybody asked a computer to draw":"最早有人让电脑画的东西之一","A photo of an astronaut":"一张宇航员的照片","On what, though?":"可他骑着什么呢？","You\
- are early":"你来早了","Somebody comes by every evening, with a sack":"每天晚上都有人背着袋子来","One level down":"再下一层","He dreams that he is asleep":"他梦见自\
-己睡着了","Nine of them":"一共九条","In Japan a fox gets another one every hundred years":"在日本，狐狸每过一百年就多一条","Two is enough to fly":"两条就够飞了",
-"He is somebody's best friend, and never as fast":"他是某人最好的朋友，从来没有那么快","Once round, before bed":"转一圈就睡","A fox on a ball. You may have se\
-en that before":"球上的狐狸。你也许见过","And what do you say?":"那你怎么叫？","The cow goes moo. Everybody knows that one":"牛叫哞。这个谁都知道","A cou\
-sin of the family":"家里的一位亲戚","Somebody with the same ears was put away three thousand years ago":"三千年前，有位长着同样耳朵的被收了起来","Five mor\
-e minutes":"再睡五分钟","It is seven o'clock":"七点了","You could hear it drop":"掉根针都听得见","It has to be very, very quiet":"必须非常非常安静","Without \
-touching it":"不用碰它","It is an instrument, and nobody lays a hand on it":"这是一件乐器，可谁也不把手放上去","It is only sand":"只是沙子而已","He would \
-be on time, if he weren't so comfortable":"要不是躺得这么舒服，他会准时的","He sat for that one":"那是照着他做的","By the door of a temple there is always som\
-ebody lying about":"神庙门口总有谁躺着","It is louder than it looks":"比看上去响","Not a sound":"一点声音都没有","It landed on an ear":"它落在耳朵上了",
+leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。","Our take on ComfyUI: a fennec who is about to lie down":"我们版本的 ComfyUI：一只正要躺下的耳廓狐","\
+ComfyUI, and on the fennec its users are fond of":"ComfyUI 和它的用户喜爱的那只耳廓狐","Comfy Org":"Comfy Org","I fell asleep in the bath again.":"我又在浴缸里睡着了。",
+Date:"椰枣",Noodles:"面条",Pancakes:"松饼",Cricket:"蟋蟀",Melon:"甜瓜",Popcorn:"爆米花","Prickly pear":"仙人掌果","Music box":"八音盒","Jigsaw piece":"拼图块",
+"Bedtime story":"睡前故事","Spool of wire":"一卷电线","Bucket of sand":"一桶沙子","Lucky number":"幸运号码",Harp:"竖琴","Alarm clock":"闹钟","Just ears":"只有耳朵",
+"Snoozing Beauty":"打呼噜的睡美人","Travel pillow":"旅行枕",Bow:"蝴蝶结",Bell:"铃铛",Headphones:"头戴耳机","Number 407":"407 号",Wires:"电线","Heart locket":"\
+心形吊坠","Flower chain":"花环项链",Nightcap:"睡帽","Sleep mask":"眼罩","Noodle bowl":"面碗",Fez:"菲斯帽","Chef's hat":"厨师帽","Sand goggles":"防沙护目镜",
+"Still loading":"还在加载","Earmuffs, extra large":"特大号耳罩","Hearts on springs":"弹簧爱心","Even more ears":"更多耳朵","Desert hat":"沙漠帽","A leaf":"一片叶子",
+"Birthday cake":"生日蛋糕",Sunflower:"向日葵",Chick:"小鸡",Scarecrow:"稻草人","Bat, no changes needed":"蝙蝠，无需改动","Not getting up":"不起床",Pyjamas:"睡衣",
+"Step one of twenty":"第一步，共二十步","A box with wires":"装着电线的盒子",Dinosaur:"恐龙",Pharaoh:"法老","The Ears Without Fear":"无畏之耳","Red fox":"赤狐",
+Ash:"灰烬",Coal:"煤炭","Galaxy in a bottle":"瓶中银河","Not decoded yet":"尚未解码","Play the harp":"弹竖琴","Eat a wire":"吃一根电线","Dig a hole":"挖个洞",
+"Show us your tail":"让我们看看尾巴","Build a castle":"堆座城堡","Take a nap":"打个盹","Connect everybody":"把大家连起来","Share the pillow":"分享枕头","Lis\
+ten to somebody":"听听别人","Tame me":"驯养我","A small prince met one like him, and was told a secret":"一位小王子遇见过像他这样的，还听到了一个秘密",
+"Sour, probably":"大概是酸的","There is an old fable about somebody who couldn't reach":"有个古老的寓言，讲的是谁怎么也够不着","Three wishes":"三个愿望",
+"Rub it. He only ever wants one thing":"擦一擦。他永远只想要一样东西","It has to be the feather":"非得是那根羽毛","An elephant with ears like that once held on\
+e":"有头耳朵这么大的大象曾经拿过一根","Is this thing on?":"这东西开着吗？","In 1977 something was heard for 72 seconds":"1977 年，有个声音响了 72 秒",
+"There was water":"刚才那儿有水","It gets very hot where he comes from":"他老家那边热得很","A good year for it":"今年收成不错","It was on television on the firs\
+t of April, in 1957":"1957 年愚人节那天，电视上播过","Count them again":"再数一遍","Pictures made by a computer used to have this trouble with hands":"电脑画的图，以前画手就有这\
+个毛病","What was that one for?":"那根是干什么用的？","There is one wire too many. He is quite sure":"多了一根电线。他很确定","In the shape of an avocado":"牛\
+油果形状的","One of the first things anybody asked a computer to draw":"最早有人让电脑画的东西之一","A photo of an astronaut":"一张宇航员的照片","On what,\
+ though?":"可他骑着什么呢？","You are early":"你来早了","Somebody comes by every evening, with a sack":"每天晚上都有人背着袋子来","One level down":"再下一层",
+"He dreams that he is asleep":"他梦见自己睡着了","Nine of them":"一共九条","In Japan a fox gets another one every hundred years":"在日本，狐狸每过一百年就多一条",
+"Two is enough to fly":"两条就够飞了","He is somebody's best friend, and never as fast":"他是某人最好的朋友，从来没有那么快","Once round, before bed":"转一圈就睡",
+"A fox on a ball. You may have seen that before":"球上的狐狸。你也许见过","And what do you say?":"那你怎么叫？","The cow goes moo. Everybody knows that one":"牛叫哞。这\
+个谁都知道","A cousin of the family":"家里的一位亲戚","Somebody with the same ears was put away three thousand years ago":"三千年前，有位长着同样耳朵的被收了起来",
+"Five more minutes":"再睡五分钟","It is seven o'clock":"七点了","You could hear it drop":"掉根针都听得见","It has to be very, very quiet":"必须非常非常安静",
+"Without touching it":"不用碰它","It is an instrument, and nobody lays a hand on it":"这是一件乐器，可谁也不把手放上去","It is only sand":"只是沙子而已","\
+He would be on time, if he weren't so comfortable":"要不是躺得这么舒服，他会准时的","He sat for that one":"那是照着他做的","By the door of a temple there is a\
+lways somebody lying about":"神庙门口总有谁躺着","It is louder than it looks":"比看上去响","Not a sound":"一点声音都没有","It landed on an ear":"它落在耳朵上了",
 "He needs something warm to wear, and a moment":"他得穿点暖和的，再等一会儿","A very small winter":"很小很小的冬天","Something warm to wear. And then somebody s\
 hakes it":"穿点暖和的。然后有人摇一摇","With both ears":"用两只耳朵","Dress him for the snow, and look up":"给他穿上雪天的衣服，然后往上看","A hund\
 red years":"一百年","Do not touch the needle":"别碰那根针","He was named after it":"他的名字就是这么来的","Feed him noodles 10 times":"喂他吃 10 次面条","He\
