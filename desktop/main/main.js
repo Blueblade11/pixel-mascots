@@ -16,6 +16,7 @@ import {
   nativeImage,
   net,
   powerMonitor,
+  safeStorage,
   screen,
   shell,
   systemPreferences,
@@ -30,6 +31,7 @@ import * as backups from './backup.js';
 import { choose, cleanOwn, files, staysOff } from './files.js';
 import { createFriends } from './friends.js';
 import { cleanEar, createEar } from './ear.js';
+import { createEars, createKeys, pretended } from './ears.js';
 import { createHooks } from './hooks.js';
 import { journal } from './journal.js';
 import { gallery } from './gallery.js';
@@ -163,7 +165,22 @@ async function start() {
       icon: picture,
       hush: !!process.env.PIXEL_MASCOTS_NO_KEYS,
     }),
-    ours = () => [hwnd, ...onAir.windows.map(idOf)];
+    ours = () => [hwnd, ...onAir.windows.map(idOf)],
+    /* what happens on the stream: Twitch or Streamer.bot tell us, see ears.js */
+    ears = createEars({
+      cheers: () => own.stream.cheers,
+      keys: createKeys({
+        store,
+        safe: {
+          can: () => safeStorage.isEncryptionAvailable() && !(linux && safeStorage.getSelectedStorageBackend() === 'basic_text'),
+          hide: x => safeStorage.encryptString(x).toString('base64'),
+          show: x => safeStorage.decryptString(Buffer.from(x, 'base64')),
+        },
+      }),
+      tell: note => onAir.hear({ heard: note }),
+      changed: () => send('own', about()),
+    }),
+    hears = () => ears.turn(out && own.stream.on && own.stream.who.length > 0);
 
   /* ---- the window ---- */
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
@@ -559,6 +576,7 @@ async function start() {
   const about = () => ({
     ...own,
     can: { ...win.can, share: !!sharing?.can() },
+    ears: ears.state, // who tells us about the stream
     startup: !app.isPackaged ? null : win.startup ? win.startup.get() : app.getLoginItemSettings().openAtLogin,
     still: systemPreferences.getAnimationSettings().prefersReducedMotion,
     version: app.getVersion(),
@@ -594,6 +612,7 @@ async function start() {
       if (out) sleep(false);
       there();
       onAir.turn(out);
+      hears();
       menu();
     }),
   );
@@ -674,6 +693,7 @@ async function start() {
     }
     overlay?.setContentProtection(own.private);
     onAir.turn(out);
+    hears();
     listen();
     shortcuts();
     said = '';
@@ -705,6 +725,12 @@ async function start() {
     mine((what, value) => {
       if (what === 'set') set({ stream: { ...own.stream, ...value } });
       else if (what === 'find') onAir.find(value === 'lines');
+      else if (what === 'try') {
+        const heard = pretended(value);
+        if (heard) onAir.hear({ heard });
+      } else if (what === 'password') ears.password(value);
+      else if (['sign', 'leave', 'forget'].includes(what)) ears[what]();
+      else if (what === 'twitch' && ears.state.url) shell.openExternal(ears.state.url);
       else if (['save', 'looks', 'does'].includes(what)) onAir.hear({ [what]: value });
     }),
   );
@@ -1073,12 +1099,14 @@ async function start() {
     shakes.stop();
     friends.stop();
     onAir.stop();
+    ears.stop();
     win.end?.();
   });
   app.on('window-all-closed', () => rest || app.quit());
   shortcuts();
   open();
   onAir.turn(out);
+  hears();
   listen();
   turn();
 }
