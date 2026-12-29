@@ -160,7 +160,7 @@ async function start() {
         send(kind, value);
       },
       kept: () => ({ settings: store.read('settings'), save: store.read('save') }),
-      icon: icon(linux ? 'app.png' : 'app.ico'),
+      icon: picture,
       hush: !!process.env.PIXEL_MASCOTS_NO_KEYS,
     }),
     ours = () => [hwnd, ...onAir.windows.map(idOf)];
