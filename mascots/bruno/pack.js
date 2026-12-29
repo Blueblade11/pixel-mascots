@@ -9,6 +9,7 @@ const SOLO = {
   yuzu: (f, o = {}) => middle(l => (o.gold ? kit.part(l, q => kit.ell(q, 36, 20, 4.4, 4.2), ['#c98a1b', '#ffe066', '#ffffff']) : kit.ITEMS.yuzu(l, 36, 23))),
 };
 Object.assign(own, {
+  wish: { act: 'bath', pic: 'baths-10' }, // what only he wishes for
   about: 'A capybara, and the bird that lives on him', feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 8, back: 29, w: 50, h: 38, over: 12, reach: 34 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => (SOLO[id] ? SOLO[id](f, o) : kit.frame(id, f, o)), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 2.4, patience: 24 }, // how it looks at the pointer, see player/gaze.js
@@ -42,10 +43,12 @@ Object.assign(own, {
   mouth: [22, 19],
   swim: { id: 'float', deep: 9 },                                                                    // when the page is under water (player/water.js)
   watches: { notice: ['chirp'], warn: ['chirp', 'Hey!'], ouch: ['oops'], blame: ['stare', 'Hm.'], gotcha: ['butterfly', 'Oh.'], laugh: ['giggle'] }, // what it does while others are on stage
+  games: { hand: 'stays', bite: [20, 8, 7] }, // when it plays with you, see mascots/README.md
   onlooker: { wakes: 1.5, nosy: 0.2, shy: 0, own: ['preen', 'scratch', 'leaf', 'yawn'] }, // while others are on stage: it would take more than that
   crowd: { ripple: 'scared', boom: 'scared', fine: 'scared', duel: 'scared', flood: 'scared', wig: 'laugh', cub: 'laugh', space: 'scared' }, // how the others take his easter eggs
   slots: LOOKS,
   dress: (outfit, colour) => ({ outfit, colour }),
+  stages: { cub: { scene: 'savanna', up: [0, 14], down: [128, 142], moves: [16, 48] }, bow: { scene: 'sunsea', up: [2, 16], down: [112, 126] }, stop: { scene: 'rainwood', up: [0, 14], down: [158, 174] }, sphinx: { scene: 'dunes', up: [2, 18], down: [156, 172] }, wig: { scene: 'boardwalk', up: [2, 16], down: [126, 142] }, duel: { scene: 'canyon', up: [2, 16], down: [158, 174] }, balloons: { scene: 'north', up: [2, 16], down: [158, 174], moves: [58, 90, 122, 148] } },   // the scenes behind his easter eggs (player/staged.js)
   copies:    { 'cobble:boulder': 'steal-boulder', 'rollo:spider': 'steal-spider', 'gus:ballet': 'steal-ballet', 'moby:caught': 'steal-caught' },   // whose easter egg he has a version of his own of, after he has watched it
   secrets: [
     { id: 'stop', name: 'The bus is late', hint: 'Two of them wait in the rain' }, { id: 'bench', name: 'A box of chocolates', hint: 'You never know what you are going to get' }, { id: 'surf', name: 'The big one', hint: 'He has waited for this wave all his life' }, { id: 'mona', name: 'What is he thinking', hint: 'Everybody comes to Paris to see him' },

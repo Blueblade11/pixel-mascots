@@ -71,6 +71,7 @@ PIXEL_MASCOTS.pip = {
   secrets,
   achievements,
   sayings,
+  wish, // optional, see below
   little,
 };
 ```
@@ -141,10 +142,19 @@ A mascot that can hang from the top has `hang: { feet, up, walk, states }` as we
 - `swim` (optional): for when the page is under water. `{ id, deep }` is the animation it swims in and how many drawn pixels of it stay under the surface; `{ sinks: true, after }` stays at the bottom and does `after` when it is dry. `say` is what it says. Without it, it swims in its walk
 - `crowd` (optional): how the others take its secrets when they stand near, `{ flood: 'scared', cub: 'laugh' }`, or `'dance'`. Without it they just watch
 - `watches` (optional): what it does by itself while others are on stage, `{ notice, warn, ouch, blame, gotcha, laugh }`, each `[animation, words]`. The words may be left out, and a `$` in them becomes the name of whoever it is about. A scene asks for them with `s.react('ouch')`; what a pack leaves out is a plain look for everybody
+- `games` (optional): how it plays the small games with you (`player/games.js`), `{ hand, cheats, glad, sad, bite }`. `hand` is its habit in rock, paper, scissors, so somebody who pays attention can win: `turns`, `copies`, `stays`, `late`, `rock`, `counts` or `changes`, see `HABITS` there. `cheats: true` changes its hand once when it would lose. `glad` and `sad` are the animations after it has won or lost. `bite` is where a snack goes in while it runs, `[forward, up, frame]`: drawn pixels from its feet to its mouth, and the picture of its meal with the mouth open. Without it a mascot has one of the habits, and plays the same three games
 - `onlooker` (optional): what it is like while a scene goes on that it has no part in, `{ wakes, nosy, shy, own }`. `wakes` is about how many seconds it takes to notice (0.7), `nosy` from 0 to 1 how much it wants to see (0.55): a nosy one comes closer and stays, one that isn't looks up now and then. `shy` is how easily it is frightened and backs off (0.4). `own` lists small animations it goes on with meanwhile, without their sound. See `player/crowd.js`
 - `rider` (optional): `{ id, without }`, somebody small who lives on it and can fly off: its item, and the option of the drawing that leaves it out
 - `spell` (optional): `{ play, f, at, side }`, how it does magic on somebody's snack in the scene `spell`: the animation, the frame in which the magic leaves, the art pixel it leaves from, and the side it can only turn to
 - `brings` (optional): `{ hat: hand }`, what it holds with a hat when nothing else is picked for the hand. It keeps that when somebody takes the hat
+- `stages` (optional): the scenes behind its easter eggs, like `{ cub: { scene: 'savanna', up: [0, 14], down: [128, 142] } }`. A
+  framed picture rises out of the floor between the frames `up` and sinks again between `down`, counted from when the prop is
+  out. `sides: [left, right]` and `high` make it smaller than the whole drawing. `moves: [from, to]`
+  is when something in the scene goes its way, like the sun that rises, and with two more frames it goes back again. The scenes
+  are in `player/backgrounds/stages.js` and `scenery.js`, drawn with the brushes of the backgrounds, so they also fill a photo in the book. Your drawing
+  holds only what stands in front: no sky, no sun, no water. What it needs where there is no scene, in a terminal, goes behind
+  `if (o.plain)`. Words in a scene are drawn backwards when `flip` is set, because the page turns the whole picture round. A new
+  scene needs a name for the cards in the book, `stage_…` in `desktop/src/words.js`. See `player/staged.js`
 - `copies` (optional): `{ 'rollo:magic': 'steal-magic' }`, its own version of somebody else's secret, which it may play after watching
 - `lifts` (optional): for a take-off that starts with a run, `{ run, at }`: the frames where it starts to run and where its feet leave the ground
 - `props` (optional): what others take from it in `player/twists.js`, as pictures made by the same functions that draw the easter egg, with `from` (the bottom middle, from its feet) and `grip`. `hands: { items, rect, at }` lets it carry what it takes from somebody else: its list of items, how it draws a rectangle, and where its grip is from the spot its items are drawn at. `up: true` is for a hand (a sword is held upright), and then `whole` and `cell` of its art go with it, so the fingers close round the hilt. Things others brought (`player/hands.js`) are given to it the same way, standing on their bottom middle like its own. Without `hands` the picture follows its mouth
@@ -185,6 +195,16 @@ PIXEL_MASCOTS.gus.sounds = {
 - Every animation needs a sound in `cues` or `soft`. One that is silent on purpose is named in `QUIET` in `test/sound.test.mjs`; the tests fail for any other
 - No footsteps: walking, running, carrying and pacing make no step sound, for anybody. It gets annoying within minutes. Running may have a voice (a honk, a grunt), which is heard once when it sets off by itself. Feet are only heard in a story: `sneak` (silent outside of a scene), `flee`, or a gag of its own
 - Leave out what goes on for long, such as working
+
+### `wish`
+
+What it would like now and then that nobody else would ([`player/wishes.js`](../player/wishes.js)), shown in a cloud over its head. `pic` is the drawing of one of its achievements. One of these:
+
+| `wish`                                        | It wishes for                                            |
+| --------------------------------------------- | -------------------------------------------------------- |
+| `{ act: 'bath', pic: 'baths-10' }`            | one of its `acts`, called what that is called            |
+| `{ scene: 'tower', words: 'wishTower', pic }` | a scene only it can start, with words from the word list |
+| `{ colour: true, pic }`                       | another one of the colours it has                        |
 
 ### `secrets`
 

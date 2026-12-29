@@ -28,12 +28,13 @@ const SCENES = {
     await s.all(spots.map(lay)); const top = y - (N - 1) * 10 * u; s.set('proud'); await s.wait(700); await leap(s, c, top, 34 * u); s.shake(4); s.burst(c, top, DUST, 12, 50, 2 * u); s.set('proud'); s.say('And I am the last stone.', 2600); await s.wait(2500);
     /* there is a knock from inside */
     s.set('stare'); for (let i = 0; i < 3; i++) { s.shake(3); await s.wait(330); }
-    const door = built[Math.floor(N / 2) - (N % 2 ? 0 : 1)], dx = door[1]; door[0].away(0); s.box(dx - 8 * u, y - 10 * u, 16 * u, 10 * u, 'background:#2a2230').el.classList.add('pxm-back'); s.burst(dx, y - 5 * u, ['#b98f55', '#e3bd80', '#f6dcaa'], 18, 60, 2 * u);
-    s.each(all, x => x.act('scared')); s.set('scared'); const out = c - side * (half + 16 * u); await s.actor('mummy', 1700, t => ({ x: lerp(dx, out, t), y: y - 9 * u, flip: out > dx, size: Math.min(1, .7 + t) }));
+    const door = built[Math.floor(N / 2) - (N % 2 ? 0 : 1)], dx = door[1]; door[0].away(0); const gate = s.box(dx - 8 * u, y - 10 * u, 16 * u, 10 * u, 'background:#2a2230'); gate.el.classList.add('pxm-back'); s.burst(dx, y - 5 * u, ['#b98f55', '#e3bd80', '#f6dcaa'], 18, 60, 2 * u);
+    s.each(all, x => x.act('scared')); s.set('scared'); const out = c - side * (half + 16 * u); await s.actor('mummy', 1700, t => ({ x: lerp(dx, out, t), y: y - 10 * u, flip: out > dx, size: Math.min(1, .7 + t) }));
     s.say('Nobody told me that it was taken.', 2600); const flees = (async () => { await leap(s, c + side * (half + 30 * u), y, 26 * u, 460); s.land(on, p.x); await s.walk(s.inside(p.x + side * 50 * u, p.half + 4), 'flee'); p.dir = -side; s.set('scared'); })();
-    await s.actor('mummy', 700, t => ({ x: lerp(out, c, t), y: lerp(y - 9 * u, top - 9 * u, t) - 30 * u * 4 * t * (1 - t), flip: out < c })); const king = s.prop(thing('throne'), c, top); s.shake(3); await flees; await s.wait(1500);
+    await s.actor('mummy', 700, t => ({ x: lerp(out, c, t), y: lerp(y - 10 * u, top - 10 * u, t) - 30 * u * 4 * t * (1 - t), flip: out < c })); const king = s.prop(thing('throne'), c, top); s.shake(3); await flees; await s.wait(1500);
     /* and down it goes again, for another four thousand years */
-    s.set('stare'); s.quake(.5); const H = (N - 1) * 10 * u + 20 * u; let low = 0; await s.carry(2200, t => { low = H * t; for (const [q, x, foot] of built) q.at(x, foot + low, Math.max(0, foot + low - y)); king.at(c, top + low, Math.max(0, top + low - y)); }); s.say('Four thousand years, and he still pays no rent.', 3200); await s.play('stare');
+    s.set('stare'); s.quake(.5); const H = (N - 1) * 10 * u + 20 * u; const sinks = (q, x, foot) => q.at(x, Math.min(foot, y), Math.max(0, foot - y));
+    await s.carry(2200, t => { const low = H * t; for (const [q, x, foot] of built) sinks(q, x, foot + low); sinks(king, c, top + low); gate.at(dx - 8 * u, y - 10 * u + low); gate.el.style.clipPath = `inset(0 0 ${low}px)`; }); s.say('Four thousand years, and he still pays no rent.', 3200); await s.play('stare');
   },
   /* click, and it comes down where it is. It also comes down by itself */
   claw: async s => {
@@ -63,7 +64,7 @@ const SCENES = {
     const p = s.pet, u = s.u, on = s.ground, y = on.y, W = on.x1 - on.x0, side = s.side(60 * u); s.shade(.55); let lit = true; const H = Math.min(y - s.screen.y0, 230 * u), hues = ['#ff3d9a', '#4de3ff', '#ffe14d', '#7dff5b'];
     const beams = hues.map((c, i) => { const b = s.box(0, 0, 46 * u, H * 1.15, `background:linear-gradient(${c}aa,${c}00);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen;opacity:0;transition:opacity .4s`); b.el.classList.add('pxm-back'); return b; }), t0 = performance.now();
     s.tick(t => { beams.forEach((b, i) => { b.el.style.opacity = lit && Math.floor((t - t0) / 480 + i) % 4 !== 3 ? 1 : 0; b.el.style.transform = `translate(${on.x0 + ((i + .5) / 4) * W - 23 * u}px,${y - H}px) rotate(${.5 * Math.sin((t - t0) / 700 + i * 1.7)}rad)`; }); return true; });
-    const guests = s.invite(), n = Math.max(2, Math.min(7, Math.floor(W / (46 * u)))), small = []; for (let i = 0; i < n; i++) { const x = on.x0 + ((i + .5) / n) * W; if (Math.abs(x - p.x) > 38 * u && !guests.some(g => Math.abs(g.pet.x - x) < g.pet.half + 12 * u)) small.push(s.little({ x, look: i, watch: () => p.x })); }
+    const guests = s.invite(), n = Math.max(2, Math.min(7, Math.floor(W / (46 * u)))), small = []; for (let i = 0; i < n; i++) { const x = on.x0 + ((i + .5) / n) * W; if (Math.abs(x - p.x) > 68 * u && !guests.some(g => Math.abs(g.pet.x - x) < g.pet.half + 12 * u)) small.push(s.little({ x, look: i, watch: () => p.x })); }
     s.each(guests, x => x.loop(x.pick('party'))); s.all(small.map(async (l, i) => { await s.wait(i * 160); await s._(l.rise()); l.set('happy'); })); await s.play('rave');
     /* and then the plug comes out */
     lit = false; s.shade(.3); s.each(guests, x => x.loop(x.idle())); const last = small.sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x))[0]; for (const l of small) if (l !== last) l.set('resting'); if (!last) return s.play('sulk'); s.set('stare'); p.dir = last.x < p.x ? -1 : 1; const spot = s.box(last.x - 24 * u, y - 70 * u, 48 * u, 70 * u, 'background:linear-gradient(#fff6c800,#fff6c866);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)');

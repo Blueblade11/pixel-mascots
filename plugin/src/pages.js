@@ -47,7 +47,7 @@ export function createPages(kit) {
     invite,
     picked,
   } = kit;
-  const free = (s, pack) => !!s.pet(pack.id) && s.world.mode() !== 'hidden';
+  const free = (s, pack) => !!s.hand(pack.id) && s.world.mode() !== 'hidden';
   const source = x => x.from && t('fromPlugin', x.from);
   const about = x => [source(x), rarity(x), x.season && t(`free_${x.season}`)].filter(Boolean).join('. ');
 
@@ -78,7 +78,7 @@ export function createPages(kit) {
   function Snacks({ pack }) {
     const s = useStore(),
       own = s.save.pets[pack.id],
-      pet = s.pet(pack.id),
+      pet = s.hand(pack.id),
       [sel, setSel] = React.useState(null),
       has = f => bought('foods', f, own, s.settings),
       want = pack.foods.find(f => f.id === sel && !has(f));
@@ -154,7 +154,7 @@ export function createPages(kit) {
       [now, setNow] = React.useState(picked.together),
       w = s.world?.together,
       pet = s.pet(pack.id),
-      ok = free(s, pack);
+      ok = !!pet && free(s, pack);
     if (!w || s.settings.pets.length < 2) return null;
     const all = w.scenes(s.settings.pets),
       kindOf = k => (w.nameOf(k) ? 'yours' : GAMES.includes(k) ? 'games' : COSY.includes(k) ? 'cosy' : 'pranks'),
@@ -191,10 +191,42 @@ export function createPages(kit) {
     );
   }
 
+  /* the small games you play with it, see player/games.js */
+  function Games({ pack }) {
+    const s = useStore(),
+      pet = s.pet(pack.id),
+      list = (pet && s.world?.games.list(pet)) || [];
+    if (!list.length) return null;
+    return h(
+      'section',
+      null,
+      h('div', { className: 'pxm-title' }, h('h3', null, t('game')), h('small', null, t('gameHelp'))),
+      h(
+        'div',
+        { className: 'pxm-row' },
+        list.map(id =>
+          h(
+            'button',
+            {
+              key: id,
+              type: 'button',
+              disabled: !free(s, pack),
+              onClick: () => {
+                s.world.games.start(id, pet);
+                kit.acted?.(pack.id);
+              },
+            },
+            t(`game_${id}`),
+          ),
+        ),
+      ),
+    );
+  }
+
   function Care({ pack }) {
     const s = useStore(),
       own = s.save.pets[pack.id],
-      pet = s.pet(pack.id),
+      pet = s.hand(pack.id),
       ok = free(s, pack),
       count = k => own.n[k] || 0;
     const does = (name, fn, { x = {}, ...more } = {}) =>
@@ -234,7 +266,8 @@ export function createPages(kit) {
           /* last, so nothing moves when it says something else */
           does(t(s.world?.toy ? 'ballAway' : 'playBall'), () => {
             if (!s.world.toy) act(pack, 'kick');
-            s.world.ball(pet);
+            if (pet.far) pet.ball();
+            else s.world.ball(pet);
             s.tell();
           }),
         ),
@@ -245,6 +278,7 @@ export function createPages(kit) {
           t('stats', { fed: count('feed'), played: count('play'), days: own.days || 1 }),
         ),
       ),
+      h(Games, { pack }),
       h(Together, { pack }),
       kit.extra?.care && h(kit.extra.care, { off: !s.writable }),
     );
@@ -287,7 +321,7 @@ export function createPages(kit) {
                 disabled: !ok,
                 'aria-label': t('replay', { name: x.name }),
                 onClick: () => {
-                  s.pet(pack.id).secret(x.id);
+                  s.hand(pack.id).secret(x.id);
                   act(pack, typeof x.play === 'string' ? x.play : x.id, { wear: x.wear?.[0] });
                 },
               },
