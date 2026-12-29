@@ -43,6 +43,7 @@
 - **Share their singing.** Beside **Still** and **Moving** there is **With sound** now, for every moment in which they sang, played or made a noise. It makes a short video that plays right inside a chat such as Discord. Only the mascots' own sounds are in it, never what else plays on your computer. If you have switched their sounds off they are in the video all the same, and a line tells you so before you share it.
 - **They walk over to the other screen.** Whoever wanted to be on the other screen used to take one jump there, across the whole screen and through the taskbar. Now they walk to where the two screens meet and hop across there. It is the same with a window further away: they walk until they are under it and jump up. Only those who can fly still fly.
 - Fixed: in Brick's pyramid the helpers and the mummy walked inside the taskbar instead of on its edge, and the pyramid's dark door stayed behind when the rest had sunk into the ground. The hamster from behind Nimbo's screen and Rollo's egg stood too low as well.
+- **New easter eggs are rarer.** The mascots show you about one new one a day now, in eight hours on screen and all of them together. The first few come sooner. It used to be dozens on the first day. What you have found stays found and still plays now and then, and what you set off yourself, such as a throw at the wall, counts at any time. **Secrets happen** in the settings makes it more or fewer.
 
 ## 0.3.0
 

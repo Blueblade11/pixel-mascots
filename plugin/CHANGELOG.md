@@ -22,6 +22,7 @@
 - **Scenes behind easter eggs.** 35 of them are played in front of a framed picture now, which rises out of the floor and sinks again: Bruno's sunrise over the savanna, Gus on top of the skyscraper, Moby in a stormy sea, Salty in the old mine, Brick under the northern lights, Nimbo as he paints a starry night, Nook in the birch wood, and many more. When Gus, Nimbo or Bruno fly, the land goes by far below. In a terminal they stay as they were, so nothing you want to read is hidden.
 - Fixed: Brick and Nook no longer start a campfire. They have no fire, so everybody sat down around nothing.
 - Fixed: in Brick's pyramid the helpers and the mummy walked inside the message box instead of on its edge, and the pyramid's dark door stayed behind when the rest had sunk into the ground. The hamster from behind Nimbo's screen and Rollo's egg stood too low as well.
+- **New easter eggs are rarer.** The mascots show you about one new one a day now, in eight hours on screen and all of them together. The first few come sooner. It used to be dozens on the first day. What you have found stays found and still plays now and then, and what you set off yourself, such as a throw at the wall, counts at any time. **Secrets happen** in the settings makes it more or fewer.
 
 ## 1.5.0 — 2026-12-29
 
