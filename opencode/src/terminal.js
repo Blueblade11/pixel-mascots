@@ -16,6 +16,7 @@ import {
   createGround,
   depths,
   dragTop,
+  mergeClean,
   messagesOf,
   pageOf,
   sidebarOf,
@@ -261,6 +262,10 @@ export default Plugin.define({
       const [r, g, b] = ctx.theme.background.base.toInts();
       return ((b << 16) | (g << 8) | r | 0xff000000) >>> 0;
     };
+    /* theme identity for invalidation: a theme switch changes the default bg (and the palette behind the band)
+       but nothing in the old geometry/visual key moves on picture-covered cells (#10 skips them), so include the
+       theme mode + base bg so the sheet and glyph-fg cache re-bake immediately on theme change (#13) */
+    const themeKey = () => `${ctx.themeMode ?? ''}:${behind()}`;
     /* the strip of the page that is theirs, from the top of the message box up to their height. unitOf knows no 'tiny' —
        it would fall through to huge — so tiny keeps small's unit and its band shrinks with its own grain (#4) */
     const strip = () => bandOf(page, place, grain(), HEAD * (size() === 'tiny' ? 1 : unitOf(size())), bar()?.x || 0);
@@ -289,25 +294,29 @@ export default Plugin.define({
         band = paintedBand; // the band of the sheet as it was built, not of what lies there now, so its edges do not flicker (#3)
       if (!band) return;
       try {
-        const b = buf;
-        let src = b;
-        if (b && typeof b.withBuffers === 'function') {
-          let inner = null;
-          try {
-            b.withBuffers(x => {
-              inner = x;
-            });
-          } catch {}
-          if (inner) src = inner;
-        }
-        if (src && src.width) {
-          pixels.clean = {
-            width: src.width,
-            char: src.char?.slice?.() ?? src.char,
-            bg: src.bg?.slice?.() ?? src.bg,
-            fg: src.fg?.slice?.() ?? src.fg,
-          };
-        }
+        /* #13: the renderAfter host buffer is the host box's own partial buffer - its bg misses the
+           terminal theme background and the sidebar/log content (dark/zero cells, and no sidebar
+           glyphs), so baking transparent sprite pixels from it stamped an opaque dark rect and lost
+           the text behind them. Read the full composed screen from renderer.currentRenderBuffer for
+           bg + cells (real theme bg, sidebar and log text); the host buf stays as the pre-stamp /
+           framed-box source (#11) and the fallback. This runs before pixels.show() below, so any
+           PICTURE cells here are only stale from an earlier frame; pixels.under() zeroes/ignores
+           those instead of baking our own colours (#11 self-feedback). */
+        const unwrap = target => {
+          let src = target;
+          if (src && typeof src.withBuffers === 'function') {
+            let inner = null;
+            try {
+              src.withBuffers(b => {
+                inner = b;
+              });
+            } catch {}
+            if (inner) src = inner;
+          }
+          return src && src.width ? src : null;
+        };
+        const clean = mergeClean(unwrap(renderer.currentRenderBuffer), unwrap(buf));
+        if (clean) pixels.clean = clean;
       } catch {}
       const [cw, ch] = grain().map(v => v * steps()),
         wall = band.wall ? x + band.wall / grain()[0] : 0,
@@ -457,7 +466,7 @@ export default Plugin.define({
         behind(),
         /* what lies under them: the messages scrolled, the sidebar moved, a window opened over all of it, and what
            was drawn behind the band — a highlight that changed recuts from fresh glyph-fg decisions (#6, #8) */
-        underKey({ page, place, scrollTop: list.list?.scrollTop, covered: covered(), side: bar(), visual }),
+        underKey({ page, place, scrollTop: list.list?.scrollTop, covered: covered(), side: bar(), visual, theme: themeKey() }),
       );
       const band = paintedBand; // the band of the sheet being cut, as it was built (#3)
       if (!band) return [];
@@ -544,6 +553,7 @@ export default Plugin.define({
           scrollTop: msgs.list?.scrollTop,
           side: bar(),
           visual,
+          theme: themeKey(), // a theme/default-bg change re-bakes immediately even where picture cells hide it (#10, #13)
         });
         if (now !== seen) {
           seen = now;

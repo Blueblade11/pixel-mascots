@@ -14,6 +14,7 @@ import {
   createGround,
   depths,
   dragTop,
+  mergeClean,
   messagesOf,
   pageOf,
   sidebarOf,
@@ -1071,6 +1072,7 @@ test('the invalidation key covers the geometry that moves band and scene (#6)', 
     scrollTop: 0,
     side: { y: 1, scrollTop: 0 },
     visual: 'sig-a',
+    theme: 'dark:4281294366',
   };
   /* a static scene keeps its key, so nothing is built anew for it */
   assert.equal(bandKey(base), bandKey({ ...base, page: { ...base.page }, place: { ...base.place }, band: { ...base.band } }));
@@ -1091,8 +1093,9 @@ test('the invalidation key covers the geometry that moves band and scene (#6)', 
     ['the sidebar gone', { side: null }],
     ['the background highlight changed, as on hover', { visual: 'sig-b' }],
     ['the background gone', { visual: '' }],
+    ['the terminal theme switched (mode or base background)', { theme: 'light:4294967295' }],
   ])
-    assert.notEqual(bandKey({ ...base, ...over }), bandKey(base), `${what} must invalidate the sheet (#6, #8)`);
+    assert.notEqual(bandKey({ ...base, ...over }), bandKey(base), `${what} must invalidate the sheet (#6, #8, #13)`);
 });
 test('the visual signature follows what is drawn behind the band, sampled at a fixed stride (#8)', () => {
   const page = { x: 0, y: 1, w: 32, h: 12 },
@@ -1183,6 +1186,7 @@ test('pixels.under keeps its glyph-fg decisions by the visual signature too (#8)
     covered: false,
     side: { y: 1, scrollTop: 0 },
     visual: 'sig-a',
+    theme: 'dark:4281294366',
   };
   assert.equal(
     underKey(base),
@@ -1198,8 +1202,41 @@ test('pixels.under keeps its glyph-fg decisions by the visual signature too (#8)
     ['the sidebar scrolled', { side: { ...base.side, scrollTop: 8 } }],
     ['the background changed, as on hover', { visual: 'sig-b' }],
     ['the background gone', { visual: '' }],
+    ['the terminal theme switched (mode or base background)', { theme: 'light:4294967295' }],
   ])
-    assert.notEqual(underKey({ ...base, ...over }), underKey(base), `${what} must drop stale glyph-fg decisions (#6, #8)`);
+    assert.notEqual(underKey({ ...base, ...over }), underKey(base), `${what} must drop stale glyph-fg decisions (#6, #8, #13)`);
+});
+test('the clean backdrop is read from the full composed screen, with the host buffer only as fallback (#11, #13)', () => {
+  const buf = (w, h, fill) => ({
+    width: w,
+    char: new Uint32Array(w * h).fill(65),
+    bg: new Uint8Array(w * h * 4).fill(fill),
+    fg: new Uint8Array(w * h * 4).fill(200),
+  });
+  /* the renderAfter host box buffer: partial (one row), dark/zero bg, no sidebar content */
+  const host = buf(40, 1, 0);
+  /* the full composed screen: real theme background bytes + sidebar/log cells */
+  const full = buf(40, 12, 46);
+  const clean = mergeClean(full, host);
+  assert.equal(clean.width, 40, 'the full screen width is used');
+  assert.equal(clean.bg.length, 40 * 12 * 4, 'full-screen bg length');
+  assert.equal(clean.bg[0], 46, 'bg comes from the full composed buffer (real theme), not the dark host');
+  assert.equal(clean.char.length, 40 * 12, 'full-screen char/fg cells are kept so sidebar/log text restores');
+  assert.ok(clean.bg !== full.bg, 'the snapshot is a copy, not the live buffer');
+  /* a width-mismatched (partial) host does not override the full-width snapshot */
+  const narrow = buf(1, 1, 9);
+  const wide = mergeClean(full, narrow);
+  assert.equal(wide.bg[0], 46, 'a width-mismatched host does not override full bg');
+  /* no full buffer: the host renderAfter buffer is the fallback (pre-#13 / #11 behaviour) */
+  const onlyHost = mergeClean(null, host);
+  assert.equal(onlyHost.width, 40);
+  assert.equal(onlyHost.bg[0], 0, 'host fallback used when the full buffer cannot be read');
+  /* a same-width host array backs an array the full buffer does not expose (#11 pre-stamp/framed-box) */
+  const missingBg = { width: 40, char: full.char, fg: full.fg };
+  const backed = mergeClean(missingBg, host);
+  assert.equal(backed.bg[0], 0, 'same-width host bg backs a missing full bg array');
+  /* nothing readable: null, so pixels.under falls back to the theme base colour */
+  assert.equal(mergeClean(null, null), null);
 });
 test('a mascot dragged or airborne above the band renders whole (#7, #9)', () => {
   const page = { x: 0, y: 1, w: 252, h: 60 },

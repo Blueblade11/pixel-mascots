@@ -167,15 +167,15 @@ export function bandOf(page, place, [cw, ch] = [2, 4], head = 54, wall = 0) {
    band itself speaks for the sidebar's column and the box's place; these are the rest. visual: what is drawn
    behind the band, as visualSig() reads it — a hover that only changes a highlight moves nothing else, and
    left out it leaves the stale pieces stamped over the new highlight (#8). */
-export function bandKey({ sign, page, place, look, covered, cells, band, scrollTop, side, visual = '' }) {
-  return `${sign} ${Object.values(page)} ${place.x} ${place.y} ${place.w} ${place.h} ${look} ${covered} ${cells} ${band.top} ${band.low} ${band.bottom} ${band.wall} ${scrollTop} ${side?.y} ${side?.scrollTop} ${visual}`;
+export function bandKey({ sign, page, place, look, covered, cells, band, scrollTop, side, visual = '', theme = '' }) {
+  return `${sign} ${Object.values(page)} ${place.x} ${place.y} ${place.w} ${place.h} ${look} ${covered} ${cells} ${band.top} ${band.low} ${band.bottom} ${band.wall} ${scrollTop} ${side?.y} ${side?.scrollTop} ${visual} ${theme}`;
 }
 
 /* the key pixels.under() keeps its glyph-fg decisions by (#8): what lies under the mascots — the messages scrolled,
    the sidebar moved, a window opened over all of it — and the visual signature of the band, so a recut after a
    highlight changed does not reuse what the old colours had there */
-export function underKey({ page, place, scrollTop, covered, side, visual = '' }) {
-  return `${page.w} ${page.y} ${place.y} ${scrollTop} ${covered} ${side?.y} ${side?.scrollTop} ${visual}`;
+export function underKey({ page, place, scrollTop, covered, side, visual = '', theme = '' }) {
+  return `${page.w} ${page.y} ${place.y} ${scrollTop} ${covered} ${side?.y} ${side?.scrollTop} ${visual} ${theme}`;
 }
 
 /* from here on a character on the screen is not a letter but a piece of a picture (pixels.js) — ours, not something
@@ -243,4 +243,36 @@ export function visualSig(buf, page, band, top, wall = 0) {
 export function dragTop(band, ch, tops = []) {
   if (!tops.length) return band.top;
   return Math.min(band.top, ...tops.map(y => Math.max(0, Math.floor(y / ch))));
+}
+
+/* The clean background snapshot pixels.under() bakes transparent sprite pixels from (#11/#13).
+   The full composed render buffer carries the real terminal theme background and the sidebar/log
+   cells; the renderAfter host box buffer is the pre-stamp / framed-box source (#11) but is partial -
+   its own bg misses the theme and sidebar content (dark/zero cells), so reading it alone stamped an
+   opaque dark rect and lost the text behind the sprites. Prefer the full buffer, falling back to the
+   host (same-width arrays only) and then the host snapshot alone. Returns a fresh
+   { width, char, bg, fg } copy, or null when neither buffer is readable. */
+export function mergeClean(full, host) {
+  const copy = (primary, fallback) => {
+    const data = primary && primary.length ? primary : fallback;
+    return data && data.slice ? data.slice() : data;
+  };
+  if (full && full.width) {
+    const same = host && host.width === full.width ? host : null;
+    return {
+      width: full.width,
+      char: copy(full.char, same?.char),
+      bg: copy(full.bg, same?.bg),
+      fg: copy(full.fg, same?.fg),
+    };
+  }
+  if (host && host.width) {
+    return {
+      width: host.width,
+      char: host.char?.slice?.() ?? host.char,
+      bg: host.bg?.slice?.() ?? host.bg,
+      fg: host.fg?.slice?.() ?? host.fg,
+    };
+  }
+  return null;
 }
