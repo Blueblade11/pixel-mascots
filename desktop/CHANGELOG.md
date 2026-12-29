@@ -4,6 +4,7 @@
 
 - **They stand on the picture frame.** With **A picture frame on the desktop** on, they get up on it, walk along it and sit there, and somebody comes to see it when it is new. Carry it about and they hold on, unless you yank it. It rocks a little when somebody heavy jumps on it, and when you put it away they fall.
 - **And on the panel.** They can get up on its upper edge while it is open, beside the book, and come down when it closes. Both are one place under **Where they may go**.
+- Fixed: nobody came to see a new picture frame when they were all busy at that moment. Somebody comes a little later now.
 - Fixed: whoever was still running out from behind the panel could fall off the floor there.
 - Fixed: when a window closed, what lay on it could turn up on another one. It falls down now.
 - **A small menu at the three dots.** The three dots beside a mascot, or a right-click on it, now open a small card right there: **Photo**, **Snack**, **Outfit**, **Book**, **Quiet** and **Send away**. **Open the panel** at the bottom takes you to everything else. Enter opens it too, and the arrow keys walk through it.
