@@ -528,17 +528,17 @@ s)/11;t>0&&t<1&&flown(d,t,2-i)}),spilt(d,f,BACK)}}),add("think","Thinking","Thin
 [27,13-5*ramp(f%24,2,18),6*ramp(f%24,0,16)*(1-ramp(f%24,18,22))+1,5*ramp(f%24,0,16)*(1-ramp(f%24,18,22))+1]],eye:f>30&&f<33?"shut":"open"}),fx:(d,f,P,o)=>{const S=SUITS[wears(o)[0]]?.
 skin||(COLOURS[o?.colour]||Object.values(COLOURS)[0]).skin,t=ramp((f+4)%24,0,16);t<1&&part(d,l=>ell(l,lerp2(25,6,t),lerp2(6,4,t)-4*arc(t),3.6-1.8*t,3.2-1.6*t),S,{tidy:!1}),dots(d,f)}}),
 add("ponder","Thinking","Buffers",{len:72,pose:f=>({...breathe(f),lean:2*wave(f/1.5,1),face:0,fat:-.08,a1x:7,a2x:-7,a1y:2,a2y:2,z1:1,z2:1,show:(l,q,G)=>loader(l,q,G,f)}),bg:(d,f,P,o)=>orbit(
-d,f,o,0),fx:(d,f,P,o)=>orbit(d,f,o,1)}),add("storm","Thinking","Has a brainstorm",{len:96,pose:f=>{const k=.75-.2*wave(f,1),z=[20,25,62].some(s=>f>=s&&f<s+3);return{gloom:z?0:k,dy:Math.
-round(-3+wave(f,2)),tint:void 0,eye:z?"wide":"mad",ly:-1,a1y:-3,a2y:-3,...feet(0,1),dx:z?1:0}},fx:(d,f,P)=>{for(const[s,x]of[[20,10],[25,60],[62,4]]){const k=f-s;k>=0&&k<5&&bolt(d,
-x,4-(x>30?6:0),17)}}}),ITEMS.tome=(d,x,y)=>book(d,x-6,y+1,0,0);const PAGE={lean:5,face:.6,lx:-1,ly:1,z1:1,...H1(11,47)},SCAN=f=>f<20?f/20:f<48?clamp((f-28)/16):clamp((f-52)/12),flap=k=>{
-const a=Math.PI*ease(k);return[Math.cos(a)*12,52-Math.sin(a)*9]};add("read","Using tools","Scans it, and sums it up",{len:96,item:"tome",at:[6,55],high:7,intro:{len:16,bg:(d,f)=>book(
-d,0,56,keys(f,[5,0],[13,1]),20),pose:f=>{const on=k=>{const[x,y]=flap(k);return{...PAGE,...H1(x+3,Math.min(49,y-1))}};return f<5?glide(f,[0,{z1:1}],[5,on(0)]):f<13?on(keys(f,[5,0],
-[13,1])):glide(f,[13,on(1)],[16,PAGE])}},bg:(d,f)=>{book(d,0,56,1,f>20&&f<29?f-20:f>44&&f<53?f-44:20);const k=SCAN(f);if(k>0&&k<1){const x=lerp2(-11,11,k);rect(d,x,47,2,10,"#9ff3ff"),
-rect(d,x+1,47,1,10,WHITE)}},pose:f=>{const t=f>20&&f<29?f-20:f>44&&f<53?f-44:-1,u=t<0?0:arc(t/9),sum=f>66&&f<90,w=f<66&&t<0;return{...PAGE,...sum?{lean:0,face:0}:{},a1x:PAGE.a1x-9*
-u,a1y:PAGE.a1y-5*u,lean:5*(1-bump(f,62,68,88,95)),face:.6*(1-bump(f,62,68,88,95)),eye:f>89?"happy":"open",show:w?(l,q,G)=>{const n=Math.round(9*SCAN(f));for(let i=0;i<5;i++)for(let j=0;j<
-9;j++)if(j<n&&(i*5+j*3)%7){const[a,b]=q(-11+j*2.6,-6+i*3);box(l,Math.round(a),Math.round(b),2,1,j===n-1?G[0]:G[2])}}:sum?text("TLDR",0,0,"#ffd84d"):void 0}},fx:(d,f)=>twinkle(d,f-66,
-[[66,8,0]])});const keysAt=(d,x,y,f,n)=>{part(d,l=>poly(l,[[x-11,y-3],[x+11,y-3],[x+14,y+.9],[x-14,y+.9]]),["#8a90a8","#dfe3f0","#ffffff"],{tidy:!1});for(let i=0;i<8;i++)rect(d,x-10+
-i*2.7,y-2+(i%2,0),2,1,Math.floor(f/n)*5%8===i?"#6fd3ea":"#8a90a8");for(let i=0;i<4;i++)rect(d,x-8+i*4.4,y-0,3,1,"#8a90a8")};ITEMS.keyboard=(d,x,y)=>keysAt(d,x,y,1e3,4);const DESK={
+d,f,o,0),fx:(d,f,P,o)=>orbit(d,f,o,1)}),add("storm","Thinking","Has a brainstorm",{len:96,pose:(f,o)=>{const k=.75-.2*wave(f,1),z=[20,25,62].some(s=>f>=s&&f<s+3);return{noshadow:o?.
+high?1:0,gloom:z?0:k,dy:Math.round(-3+wave(f,2)),tint:void 0,eye:z?"wide":"mad",ly:-1,a1y:-3,a2y:-3,...feet(0,1),dx:z?1:0}},fx:(d,f,P)=>{for(const[s,x]of[[20,10],[25,60],[62,4]]){const k=f-
+s;k>=0&&k<5&&bolt(d,x,4-(x>30?6:0),17)}}}),ITEMS.tome=(d,x,y)=>book(d,x-6,y+1,0,0);const PAGE={lean:5,face:.6,lx:-1,ly:1,z1:1,...H1(11,47)},SCAN=f=>f<20?f/20:f<48?clamp((f-28)/16):
+clamp((f-52)/12),flap=k=>{const a=Math.PI*ease(k);return[Math.cos(a)*12,52-Math.sin(a)*9]};add("read","Using tools","Scans it, and sums it up",{len:96,item:"tome",at:[6,55],high:7,
+intro:{len:16,bg:(d,f)=>book(d,0,56,keys(f,[5,0],[13,1]),20),pose:f=>{const on=k=>{const[x,y]=flap(k);return{...PAGE,...H1(x+3,Math.min(49,y-1))}};return f<5?glide(f,[0,{z1:1}],[5,
+on(0)]):f<13?on(keys(f,[5,0],[13,1])):glide(f,[13,on(1)],[16,PAGE])}},bg:(d,f)=>{book(d,0,56,1,f>20&&f<29?f-20:f>44&&f<53?f-44:20);const k=SCAN(f);if(k>0&&k<1){const x=lerp2(-11,11,
+k);rect(d,x,47,2,10,"#9ff3ff"),rect(d,x+1,47,1,10,WHITE)}},pose:f=>{const t=f>20&&f<29?f-20:f>44&&f<53?f-44:-1,u=t<0?0:arc(t/9),sum=f>66&&f<90,w=f<66&&t<0;return{...PAGE,...sum?{lean:0,
+face:0}:{},a1x:PAGE.a1x-9*u,a1y:PAGE.a1y-5*u,lean:5*(1-bump(f,62,68,88,95)),face:.6*(1-bump(f,62,68,88,95)),eye:f>89?"happy":"open",show:w?(l,q,G)=>{const n=Math.round(9*SCAN(f));for(let i=0;i<
+5;i++)for(let j=0;j<9;j++)if(j<n&&(i*5+j*3)%7){const[a,b]=q(-11+j*2.6,-6+i*3);box(l,Math.round(a),Math.round(b),2,1,j===n-1?G[0]:G[2])}}:sum?text("TLDR",0,0,"#ffd84d"):void 0}},fx:(d,f)=>twinkle(
+d,f-66,[[66,8,0]])});const keysAt=(d,x,y,f,n)=>{part(d,l=>poly(l,[[x-11,y-3],[x+11,y-3],[x+14,y+.9],[x-14,y+.9]]),["#8a90a8","#dfe3f0","#ffffff"],{tidy:!1});for(let i=0;i<8;i++)rect(
+d,x-10+i*2.7,y-2+(i%2,0),2,1,Math.floor(f/n)*5%8===i?"#6fd3ea":"#8a90a8");for(let i=0;i<4;i++)rect(d,x-8+i*4.4,y-0,3,1,"#8a90a8")};ITEMS.keyboard=(d,x,y)=>keysAt(d,x,y,1e3,4);const DESK={
 item:"keyboard",at:[26,56],high:5,intro:{len:14,pose:f=>glide(f,[0,{z1:1,z2:1}],[9,{...keying(3,8),face:.2,ly:1}],[14,{...keying(3,8),face:.2}]),fx:d=>keysAt(d,26,56,1e3,4)}},LINES=[
 [9,6,11],[5,12,7],[13,4,8],[7,10,9]],typed=(l,q,G,f,n=3)=>{const t=f/48*9;for(let r=0;r<4;r++){const row=Math.floor(t/3)+r-3,w=LINES[(row%4+4)%4],k=r===3?t%3/3:1,[u,v]=q(-11,-6+r*3-
 0);let x=0;w.slice(0,2).forEach((m,i)=>{const len=Math.round(Math.min(m,Math.max(0,k*18-x)));len>0&&box(l,Math.round(u)+x,Math.round(v),len,2,G[i?2:1]),x+=m+2}),r===3&&f%8<5&&box(l,

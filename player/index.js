@@ -4,6 +4,8 @@ export { Sounds } from './sound.js';
 export { speaker } from './speaker.js';
 export { onCanvas, paint, sharp } from './animator.js';
 export { waterOn } from './water.js';
+/* taking pictures of each other */
+export { beside, selfie, snap } from './snap.js';
 export { tidy } from './tidy.js';
 export { achievementsFor, achievementsOf, medalDay, secretsOf } from './book.js';
 export { COIN, coinIcon } from './coin.js';
