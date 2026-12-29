@@ -6,7 +6,7 @@ export { onCanvas, paint, sharp } from './animator.js';
 export { waterOn } from './water.js';
 /* taking pictures of each other */
 export { beside, selfie, snap } from './snap.js';
-export { tidy } from './tidy.js';
+export { still, tidy } from './tidy.js';
 export { achievementsFor, achievementsOf, medalDay, secretsOf } from './book.js';
 export { COIN, coinIcon } from './coin.js';
 export { badge, hasIcon, icon } from './icons.js';
