@@ -232,6 +232,152 @@ export function blinds(s, q) {
       s.rect(s.w * x, 0, 1, s.h * Math.min(1, shut(q) * 2), '#f1dcb8');
     }
 }
+/* reeds stand up from the water, with the thick brown heads they have */
+const REED = [['#a9c76a', '#6f9a4c', '#416b3d'], ['#8db45c', '#557f45', '#30563a'], ['#c3cf7e', '#86a556', '#527444']]; // prettier-ignore
+export function reeds(s, q, t) {
+  const n = 5;
+  for (let k = 0; k < n; k++) {
+    const late = (k / n) * 0.4,
+      z = q <= 1 ? out(clamp((q - late) / 0.6, 0, 1)) : 1 - ease(clamp((q - 1 - (0.4 - late)) / 0.6, 0, 1));
+    if (z <= 0) continue;
+    const top = lerp(s.h + 60, (k * s.h) / n - 6, z);
+    /* what is between them is dark, and darker further back */
+    for (let x = 0; x < s.w; x++)
+      s.rect(x, top + 26 + luck(x + k * 90) * 12, 1, s.h, ['#1f4438', '#214b3b', '#24523d', '#285a40', '#2c6243'][k]);
+    for (let i = -2; i < s.w / 5 + 2; i++) {
+      const m = i * 5 + k * 71,
+        c = REED[Math.floor(luck(m) * 3)],
+        foot = i * 5 + luck(m + 1) * 4,
+        y0 = top + luck(m + 2) * 30,
+        lean = (luck(m + 3) - 0.5) * 16 + Math.sin(t * 4 + i * 0.4 + k) * 2.5,
+        high = s.h / n + 70;
+      for (let j = 0; j < high; j++) {
+        const u = 1 - j / high,
+          x = foot + lean * u * u,
+          wide = u > 0.8 ? 1 : u > 0.45 ? 2 : 3;
+        s.rect(x, y0 + j, wide, 1, c[1]);
+        s.rect(x, y0 + j, 1, 1, c[0]);
+        if (wide > 1) s.rect(x + wide - 1, y0 + j, 1, 1, c[2]);
+      }
+      if (luck(m + 4) > 0.72) {
+        const x = Math.round(foot + lean * 0.94);
+        s.rect(x - 2, y0 + 4, 5, 15, '#2f1a18');
+        s.rect(x - 1, y0 + 3, 3, 17, '#2f1a18');
+        s.rect(x - 1, y0 + 4, 3, 15, '#8a5230');
+        s.rect(x - 1, y0 + 5, 1, 12, '#c18350');
+        s.rect(x + 1, y0 + 5, 1, 13, '#643620');
+      }
+    }
+  }
+}
+/* wool falls over everything, lock by lock, as it does over his eyes */
+export function wool(s, q, t) {
+  const n = 5,
+    C = ['#ffc48a', '#f4a062', '#e08148', '#b85a32', '#7c3322'].map(ink);
+  for (let k = n - 1; k >= 0; k--) {
+    const late = ((n - 1 - k) / n) * 0.35,
+      z = q <= 1 ? out(clamp((q - late) / 0.65, 0, 1)) : 1 - ease(clamp((q - 1 - (0.35 - late)) / 0.65, 0, 1));
+    if (z <= 0) continue;
+    const wide = 17,
+      low = ((k + 1) * s.h) / n + 14;
+    for (let i = -1; i <= s.w / wide + 1; i++) {
+      const m = i * 3 + k * 47,
+        mid = i * wide + (k % 2) * (wide / 2) + 4,
+        end = low * z + (luck(m) - 0.5) * 16 - 12;
+      for (let y = 0; y < end; y++) {
+        const tip = clamp((end - y) / 16, 0, 1),
+          half = (wide / 2 + 3) * Math.sqrt(tip),
+          x = mid + Math.sin(y / 9 + luck(m + 1) * 6 + Math.sin(t * 5 + i) * 0.25) * 3.4;
+        for (let u = -Math.round(half); u <= half; u++) {
+          const X = Math.round(x + u);
+          if (X < 0 || X >= s.w || y >= s.h) continue;
+          /* every lock is twisted, so light goes round it */
+          const f = u / (half + 0.5),
+            curl = (y + f * 7 + luck(m + 2) * 11) % 11,
+            v =
+              Math.abs(f) > 0.95 || tip < 0.05 ? 3 : curl < 1.2 ? (f > 0.2 ? 3 : 2) : curl < 5 && f < 0.3 ? 0 : f > 0.55 ? 2 : 1;
+          s.px[y * s.w + X] = C[v];
+        }
+      }
+    }
+  }
+}
+/* a quilt is pulled up over everything, and falls down again */
+const PATCH = [['#e8909a', '#c9606f'], ['#f3dcae', '#d9b67c'], ['#8fb6d8', '#5f8ab4'], ['#c3d59a', '#92ab68'], ['#e9b27a', '#c78649'], ['#c4a5d8', '#9576b0']]; // prettier-ignore
+export function quilt(s, q, t) {
+  const z = q <= 1 ? out(q) : 1 - ease(q - 1),
+    top = lerp(s.h + 16, -16, z),
+    size = 27;
+  for (let x = 0; x < s.w; x++) {
+    const fold = Math.sin(x / 23 + t * 4) * 4 + Math.sin(x / 9 - t * 3) * 1.6,
+      y0 = Math.round(top + fold);
+    for (let y = Math.max(0, y0); y < s.h; y++) {
+      const v = y - y0;
+      let c;
+      if (v < 9) c = v < 1 || v > 7 ? '#6d2836' : v < 3 ? '#ffb0b8' : (x + v) % 6 < 3 ? '#d84a5c' : '#c33a4e';
+      else {
+        const [i, j] = [Math.floor((x + 6) / size), Math.floor(v / size)],
+          [a, b] = [(x + 6) % size, v % size],
+          m = i * 5 + j * 3 + ((i * j) % 4),
+          p = PATCH[m % 6];
+        c =
+          a === 0 || b === 0
+            ? '#5a3040'
+            : (a === 2 || b === 2 || a === size - 2 || b === size - 2) && (a + b) % 5 < 3
+              ? '#fff6e4'
+              : p[0];
+        if (c === p[0]) {
+          const [u, w] = [a - size / 2, b - size / 2];
+          if (m % 3 === 0 && (a + b) % 8 < 2) c = p[1];
+          else if (m % 3 === 1 && (u + 40) % 7 < 2 && (w + 40) % 7 < 2) c = '#fff6e4';
+          else if (m % 3 === 2 && Math.abs(Math.hypot(u, w) - 7) < 1) c = p[1];
+          else if (a > size - 5 || b > size - 5) c = mix(p[0], p[1], 0.5);
+        }
+        const shade = Math.sin(x / 23 + t * 4 + v / 60);
+        if (shade < -0.55) c = mix(c, '#5a3040', 0.16);
+      }
+      s.dot(x, y, ink(c));
+    }
+  }
+}
+/* one dune after the other blows across, with the ripples the wind makes */
+const SAND = [['#8a5a9c', '#6f4588', '#573572'], ['#b06a98', '#8f5288', '#713f74'], ['#d5868a', '#b0687e', '#8b4e6c'], ['#eda780', '#cf8374', '#a86469'], ['#ffc98c', '#eda67c', '#cb8069']]; // prettier-ignore
+export function dunes(s, q, t) {
+  const n = SAND.length;
+  for (let k = 0; k < n; k++) {
+    const late = (k / n) * 0.4,
+      z = q <= 1 ? out(clamp((q - late) / 0.6, 0, 1)) : 1 - ease(clamp((q - 1 - (0.4 - late)) / 0.6, 0, 1));
+    if (z <= 0) continue;
+    const c = SAND[k].map(ink),
+      top = lerp(s.h + 20, k ? (k * s.h) / n : -24, z),
+      way = (1 - z) * (k % 2 ? -140 : 140) + t * 7 * (k % 2 ? 1 : -1);
+    for (let x = 0; x < s.w; x++) {
+      const u = (x + way + k * 61) / 46,
+        crest = Math.sin(u) * 8 + Math.sin(u * 0.43 + k) * 7,
+        steep = Math.max(0, Math.cos(u)) * (16 + Math.sin(u * 2) * 6),
+        y0 = Math.round(top + crest);
+      for (let y = Math.max(0, y0); y < s.h; y++) {
+        const v = y - y0,
+          odd = (x + y) & 1,
+          wave = (v + Math.sin((x + way) / 7 + v / 15) * 2.2 + 400) % (9 + v / 14);
+        s.px[y * s.w + x] =
+          v < 2
+            ? c[0]
+            : v < steep + odd * 3 && steep > 2
+              ? c[2]
+              : wave < 1.3
+                ? c[2]
+                : wave < 2.6 || v < 8 + odd * 3
+                  ? c[0]
+                  : c[1];
+      }
+    }
+    for (let i = 0; i < 16; i++) {
+      const g = (t * (0.9 + luck(i)) + luck(i + k * 9)) % 1;
+      s.rect(g * s.w, top - 8 + luck(i * 3 + k) * 24 - Math.sin(g * 6) * 5, 3, 1, '#ffdcae', 0.8);
+    }
+  }
+}
 export const dim = (s, k, c = '#0d0b26') => {
   if (k > 0) for (let i = 0; i < s.px.length; i++) if (s.px[i]) s.px[i] = mix(s.px[i], c, k);
 };

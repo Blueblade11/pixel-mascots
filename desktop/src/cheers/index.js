@@ -1,6 +1,6 @@
 /* What they do when something happens on your stream. The notes come from the app (main/heard.js), main/cheers.js says which
    celebration belongs to them, and here they are played, one after the other */
-import { chosen, queued } from '../../main/cheers.js';
+import { ANY, SMALL as KINDS, chosen, queued } from '../../main/cheers.js';
 import { unitOf } from '../../../player/util.js';
 import { actOf } from './acts.js';
 import { createGuests } from './guests.js';
@@ -25,12 +25,23 @@ export const lineOf = (say, { what, n = 1, more = 0, title = '' }, own = '') => 
   );
 };
 
+/* one of the small ones, and none of the last few */
+export function another(lately, dice = Math.random) {
+  const l = KINDS.filter(k => !lately.includes(k)),
+    k = l[Math.floor(dice() * l.length)];
+  lately.push(k);
+  while (lately.length > KINDS.length / 2) lately.shift();
+  return k;
+}
+
 export function createCheers({ store, layer, canvas, letters, say, rules }) {
   const world = () => store.world,
     guests = createGuests({ world, layer, letters }),
     waiting = [];
   let busy = null, // the note that is being celebrated
-    last = '';
+    last = '',
+    tint = Math.floor(Math.random() * 6);
+  const lately = []; // these small ones don't come again at once
   const here = () => store.settings.pets.map(id => store.pet(id)).filter(p => p && p.pack && !p.dead);
   /* another one each time */
   const lead = l => {
@@ -103,7 +114,8 @@ export function createCheers({ store, layer, canvas, letters, say, rules }) {
     if (!p) return;
     const food = p.pack.foods?.[Math.floor(Math.random() * p.pack.foods.length)],
       treat = kind === 'treat' && food && p.pack.thing(food.id, p.player.dress),
-      facts = () => ({ name, line, x: p.x / u, y: p.y / u, high: p.high / u, treat });
+      colours = (tint = (tint + 1 + Math.floor(Math.random() * 4)) % 6),
+      facts = () => ({ name, line, tint: colours, x: p.x / u, y: p.y / u, high: p.high / u, treat });
     let tail = null;
     if (k.all) for (const q of l) keep(q, k.all, ms - 200);
     else if (k.walks) tail = follow(p, ms);
@@ -214,7 +226,8 @@ export function createCheers({ store, layer, canvas, letters, say, rules }) {
     if (busy || !waiting.length || !world()) return;
     const note = (busy = waiting.shift()),
       { cheers } = rules(),
-      kind = note.play || chosen(cheers, note);
+      wanted = note.play || chosen(cheers, note),
+      kind = wanted === ANY ? another(lately) : wanted;
     try {
       if (kind && here().length) {
         const name = (cheers.names && note.who) || say('heardNobody'),

@@ -22,37 +22,39 @@ var ASKS = {
 var SCOPES = [...new Set(Object.values(ASKS).flatMap((a) => a.scope || []))];
 
 // desktop/main/cheers.js
-var SMALL = ["hello", "balloon", "ride", "treat", "cheer"];
+var ANY = "any";
+var SMALL = ["hello", "balloon", "rocket", "bubbles", "flowers", "plane", "ride", "treat", "gift", "disco", "cheer"];
 var BIG = ["move", "act", "show"];
 var PLAYS = [...SMALL, ...BIG];
+var CHOICES = [ANY, ...PLAYS];
 var steps = (...l) => l.map(([play, from = 1, tier = 0]) => ({ from, tier, play }));
 var MIXES = {
   calm: {
     follow: steps(["hello"]),
-    sub: steps(["balloon"], ["cheer", 6]),
-    gift: steps(["ride"], ["cheer", 5]),
+    sub: steps(["balloon"], ["flowers", 6]),
+    gift: steps(["gift"], ["disco", 5]),
     bits: steps(["treat", 100]),
-    tip: steps(["treat"]),
-    raid: steps(["cheer", 2]),
+    tip: steps(["bubbles"]),
+    raid: steps(["plane", 2]),
     points: []
   },
   lively: {
-    follow: steps(["hello"]),
-    sub: steps(["cheer"], ["move", 3], ["act", 12], ["act", 1, 3]),
-    gift: steps(["ride"], ["move", 3], ["act", 5], ["show", 20]),
-    bits: steps(["treat", 100], ["act", 1e3]),
-    tip: steps(["treat"], ["act", 20]),
+    follow: steps(["any"]),
+    sub: steps(["plane"], ["move", 3], ["act", 12], ["act", 1, 3]),
+    gift: steps(["gift"], ["move", 3], ["act", 5], ["show", 20]),
+    bits: steps(["treat", 100], ["disco", 500], ["act", 1e3]),
+    tip: steps(["flowers"], ["act", 20]),
     raid: steps(["cheer", 2], ["move", 5]),
-    points: steps(["treat"])
+    points: steps(["any"])
   },
   show: {
-    follow: steps(["balloon"]),
+    follow: steps(["any"]),
     sub: steps(["move"], ["act", 3], ["show", 12], ["show", 1, 3]),
     gift: steps(["move"], ["act", 3], ["show", 10]),
-    bits: steps(["treat", 1], ["act", 100], ["show", 1e3]),
+    bits: steps(["any", 1], ["act", 100], ["show", 1e3]),
     tip: steps(["act"], ["show", 20]),
     raid: steps(["move", 2]),
-    points: steps(["treat"])
+    points: steps(["any"])
   }
 };
 

@@ -3,47 +3,11 @@
    the mascot, everywhere, so nothing looks blown up. The stream lies behind the picture: it can be covered, but never moved */
 import { basalt, blinds, brickAt, clouds, dim, leaves, steam, wall } from './covers.js';
 import { cut } from './letters.js';
+import { LEAVES, LONG, each, framed, layout } from './frame.js';
+import { cheese, flock, graph, knit } from './newer.js';
 import { bounce, clamp, ease, ink, lerp, luck, mix, out, upTo } from './stage.js';
 import { RED, ribbon, room, title } from './title.js';
 
-const LONG = 6.6,
-  LEAVES = 5.3; // when it starts to go
-/* the cover comes, opens to the place, comes again and is gone. What is played there gets its own time, from 0 on */
-const framed = (cover, scene, play) =>
-  Object.assign(
-    (s, t, a) => {
-      const there = t > 0.65 && t < LEAVES + 0.65;
-      if (there) {
-        s.place(scene, t);
-        play(s, t - 0.9, a, layout(s, a));
-      }
-      if (t < 1.3) cover(s, t / 0.65, t);
-      else if (t > LEAVES) cover(s, (t - LEAVES) / 0.65, t);
-    },
-    { scene },
-  );
-/* where the name, the line and the one who acts are, so that none is in front of another */
-const layout = (s, { name, line }) => {
-  const { w, h, ground } = s,
-    low = h < 130, // a strip: they stand beside the name instead of below it
-    free = low ? h - 4 : ground - 50,
-    k = room(s, name, w * (low ? 0.64 : 0.88), Math.max(10, (free - (line ? 24 : 0)) * (low ? 0.75 : 0.62)), 5),
-    all = k * 10 + (line ? 24 : 0),
-    y = Math.round(low ? Math.max(3 + k, (free - all) * 0.5) : clamp((free - all) * 0.5, 4 + k, h * 0.2));
-  return {
-    k,
-    y,
-    low,
-    under: y + k * 10 + Math.min(4, k) + 5,
-    mid: w * (low ? 0.62 : 0.5),
-    at: low ? Math.max(36, w * 0.13) : w / 2,
-    w,
-    h,
-    ground,
-  };
-};
-/* so many seconds between two letters that the last one is there in time */
-const each = (l, all, most = 0.16) => Math.min(most, all / Math.max(1, l));
 const drops = (s, t, x, y, n, seed, c, force = 1) => {
   if (t < 0 || t > 1.1) return;
   for (let i = 0; i < n; i++) {
@@ -710,6 +674,10 @@ export const ACTS = {
   brick: act(site, [0.1, 'thump'], [0.4, 'thump'], [0.7, 'crumble'], [2.5, 'thump'], [3.1, 'thump'], [3.3, 'tada']),
   nook: act(street, [0.1, 'slide'], [1.5, 'startup'], [3.1, 'levelup'], [3.6, 'boom'], [4.4, 'crackle'], [5.3, 'slide']),
   cobble: act(lava, [0, 'crumble'], [1.3, 'boom'], [2.1, 'magic'], [3, 'tada'], [5.3, 'crumble']),
+  dunk: act(flock, [0.1, 'waves'], [1.3, 'whoosh'], [2.6, 'pop'], [3.1, 'fanfare'], [5.3, 'waves']),
+  mop: act(knit, [0.1, 'whoosh'], [1.2, 'patter'], [2.2, 'patter'], [3.4, 'tada'], [5.3, 'whoosh']),
+  lump: act(cheese, [0.1, 'slide'], [1, 'thump'], [1.5, 'patter'], [2.4, 'patter'], [3.4, 'tada'], [5.3, 'slide']),
+  noodle: act(graph, [0.1, 'wind'], [1.3, 'startup'], [2, 'pop'], [2.4, 'pop'], [3.3, 'levelup'], [5.3, 'wind']),
 };
 export const OTHER = act(fireworks, [0.1, 'wind'], [1.5, 'boom'], [2.2, 'crackle'], [2.6, 'tada'], [3.6, 'boom']);
 export const actOf = id => (Object.hasOwn(ACTS, id) ? ACTS[id] : OTHER);

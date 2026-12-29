@@ -1,10 +1,14 @@
-/* What they do when something happens on your stream, in the settings: who tells them, and for every event from how much on
-   which celebration plays */
-import { MIXES, PLAYS, STEPS, copied, stepsOf } from '../main/cheers.js';
+/* What they do when something happens on your stream, three pages of the stream's own window (stream-settings.js): who tells
+   them, how much happens, and for every event from how much on which celebration plays */
+import { ANY, CHOICES, MIXES, PLAYS, SMALL, STEPS, copied, stepsOf } from '../main/cheers.js';
 import { WHAT } from '../main/heard.js';
+import { lineOf } from './cheers/index.js';
+import { letters } from './cheers/letters.js';
+import { sample } from './cheers/sample.js';
+import { Stage } from './cheers/stage.js';
 import { thumb } from './cheers/thumb.js';
 
-const MARK = {
+export const MARK = {
   follow: '#74d06a',
   sub: '#ff5f8f',
   gift: '#d08b45',
@@ -15,6 +19,10 @@ const MARK = {
 };
 /* of these there is no more or less */
 const PLAIN = ['follow', 'points'];
+const NAME = 'NightOwl',
+  FRAME = 1000 / 30,
+  UNIT = 2; // px of the window for one of the preview
+let write = null;
 const SAID = {
   follow: 'heardFollow',
   sub: 'heardSubs',
@@ -30,11 +38,12 @@ export function nextStep(l) {
   return { from: last ? last.from * 2 : 1, tier: 0, play: PLAYS[Math.min(PLAYS.length - 1, i + 1)] };
 }
 
-export const cheerSettings = (kit, { own, desktop }) => {
+export const cheerPages = (kit, { own, desktop }) => {
   const { React, h, t, useStore, Field, Switch, OneOf } = kit,
     say = (what, x) => desktop.say('stream', what, x);
+  const called = (play, raid) => t(raid && play === 'move' ? 'play_moveRaid' : `play_${play}`);
   /* A picture that was made already is copied, so the same one can be there twice */
-  const Thumb = ({ play, raid, one, line, off, click }) => {
+  const Thumb = ({ play, raid, one, line, off, click, on, name, children }) => {
     const ref = React.useRef();
     React.useEffect(() => {
       if (!one) return;
@@ -44,12 +53,66 @@ export const cheerSettings = (kit, { own, desktop }) => {
       c.height = p.height;
       c.getContext('2d').drawImage(p, 0, 0);
     }, [play, raid, one?.pack.id, JSON.stringify(one?.dress)]);
-    const name = t('tryStep', { play: t(raid && play === 'move' ? 'play_moveRaid' : `play_${play}`) });
+    name ||= t('tryStep', { play: called(play, raid) });
     return h(
       'button',
-      { type: 'button', className: 'pxm-thumb', disabled: off, title: name, 'aria-label': name, onClick: click },
+      {
+        type: 'button',
+        className: 'pxm-thumb',
+        disabled: off,
+        title: name,
+        'aria-label': name,
+        'aria-pressed': on,
+        onClick: click,
+      },
       h('canvas', { ref, 'aria-hidden': true }),
+      children,
     );
+  };
+  /* The celebration itself, over and over: as it is, only smaller. Without moving it is one picture */
+  const Preview = ({ play, raid, one, cast, note, own: words }) => {
+    const ref = React.useRef();
+    React.useEffect(() => {
+      const c = ref.current;
+      if (!one || !c) return undefined;
+      write ||= letters("'Pixel Mascots', system-ui, sans-serif");
+      const w = Math.max(120, Math.floor(c.parentElement.clientWidth / UNIT)),
+        s = new Stage(w, Math.round((w * 9) / 16), write),
+        ctx = c.getContext('2d'),
+        image = new ImageData(new Uint8ClampedArray(s.px.buffer), s.w, s.h),
+        still = matchMedia('(prefers-reduced-motion: reduce)').matches,
+        line = lineOf(t, note, words);
+      c.width = s.w;
+      c.height = s.h;
+      let raf = 0,
+        n = 0,
+        now = null,
+        from = 0,
+        last = 0;
+      const next = at => {
+        const kind = play === ANY ? SMALL[(n * 3 + 2) % SMALL.length] : play;
+        now = sample(kind, raid, { one: cast[n % cast.length] || one, cast, name: NAME, line, tint: n });
+        n++;
+        from = at;
+      };
+      const paint = sec => {
+        s.clear();
+        now.draw(s, sec);
+        ctx.putImageData(image, 0, 0);
+      };
+      const step = at => {
+        raf = requestAnimationFrame(step);
+        if (at - last < FRAME - 4) return;
+        last = at;
+        if (at - from > now.long * 1000 + 700) next(at);
+        paint(Math.min(now.long, (at - from) / 1000));
+      };
+      next(performance.now());
+      if (still) paint(now.still);
+      else raf = requestAnimationFrame(step);
+      return () => cancelAnimationFrame(raf);
+    }, [play, raid, words, JSON.stringify(note), cast.map(x => x.pack.id + JSON.stringify(x.dress)).join()]);
+    return h('div', { className: 'pxm-preview' }, h('canvas', { ref, 'aria-hidden': true }));
   };
   /* written down when you are done with it, not after every letter */
   const Write = ({ now, set, number, ...more }) =>
@@ -76,12 +139,16 @@ export const cheerSettings = (kit, { own, desktop }) => {
       list.map(([id, name]) => h('option', { key: id, value: id }, name)),
     );
 
-  function Ears({ off, c, set }) {
+  const change = x => say('set', { cheers: { ...own().stream.cheers, ...x } });
+  function Ears({ off }) {
+    useStore();
     const e = own().ears,
+      c = own().stream.cheers,
+      set = change,
       word = (k, x) => t(`ear_${x}`, { code: e.code, name: e.name });
     return h(
-      React.Fragment,
-      null,
+      'div',
+      { className: 'pxm-ears' },
       e.can &&
         h(Switch, {
           label: t('ear_twitch'),
@@ -132,42 +199,61 @@ export const cheerSettings = (kit, { own, desktop }) => {
     );
   }
 
-  function Event({ what, off, c, set, one }) {
-    const l = stepsOf(c, what),
+  function Event({ what, off, one, cast }) {
+    const [at, look] = React.useState(0);
+    useStore();
+    const c = own().stream.cheers,
+      set = change,
+      l = stepsOf(c, what),
       on = !c.off.includes(what),
-      turn = React.useRef(0),
       raid = what === 'raid',
-      name = p => t(raid && p === 'move' ? 'play_moveRaid' : `play_${p}`),
-      change = steps => set({ mix: 'own', own: { ...copied(c), [what]: steps } }),
-      edit = (i, x) => change(l.map((s, j) => (j === i ? { ...s, ...x } : s))),
-      play = s => s && say('try', { what, n: s.from, play: s.play, title: what === 'points' ? t('what_points') : '' }),
+      now = l[Math.min(at, l.length - 1)],
+      write = steps => set({ mix: 'own', own: { ...copied(c), [what]: steps } }),
+      edit = (i, x) => write(l.map((s, j) => (j === i ? { ...s, ...x } : s))),
+      title = what === 'points' ? t('what_points') : '',
       line = SAID[what] ? t(SAID[what], { n: '{n}' }) : '';
     return h(
       'section',
-      { className: 'pxm-event', style: { '--mark': MARK[what] } },
-      h(
-        'header',
-        null,
-        h('i', { 'aria-hidden': true }),
-        h('b', null, t(`what_${what}`)),
-        on &&
-          l.length > 0 &&
-          h('button', { type: 'button', disabled: off, onClick: () => play(l[turn.current++ % l.length]) }, t('tryIt')),
-        h('input', {
-          type: 'checkbox',
-          role: 'switch',
-          className: 'pxm-switch',
-          'aria-label': t(`what_${what}`),
-          disabled: off,
-          checked: on,
-          onChange: e => set({ off: e.target.checked ? c.off.filter(x => x !== what) : [...c.off, what] }),
-        }),
-      ),
+      { className: 'pxm-event' },
+      h(Switch, {
+        label: t('eventOn'),
+        help: what === 'tip' && c.twitch && !c.bot ? t('tipsBot') : '',
+        off,
+        on,
+        set: yes => set({ off: yes ? c.off.filter(x => x !== what) : [...c.off, what] }),
+      }),
+      on &&
+        now &&
+        h(
+          'div',
+          { className: 'pxm-shows' },
+          h(Preview, { play: now.play, raid, one, cast, note: { what, n: now.from, title }, own: c.says[what] || '' }),
+          h(
+            'div',
+            null,
+            h(
+              'button',
+              {
+                type: 'button',
+                className: 'pxm-go',
+                disabled: off || !own().stream.on,
+                onClick: () => say('try', { what, n: now.from, play: now.play, title }),
+              },
+              t('tryIt'),
+            ),
+            h('small', null, t('tryStream')),
+          ),
+        ),
       on &&
         l.map((s, i) =>
           h(
             'div',
-            { key: `${s.tier} ${s.from}`, className: 'pxm-step' },
+            {
+              key: `${s.tier} ${s.from}`,
+              className: `pxm-step${s === now && l.length > 1 ? ' pxm-now' : ''}`,
+              onFocus: () => look(i),
+            },
+            h(Thumb, { play: s.play, raid, one, line: '', off, on: s === now, name: called(s.play, raid), click: () => look(i) }),
             h(
               'span',
               { className: 'pxm-when' },
@@ -196,12 +282,11 @@ export const cheerSettings = (kit, { own, desktop }) => {
                       : h('span', { key: 4 }, t(`unit_${what}`)),
                   ],
             ),
-            h(Thumb, { play: s.play, raid, one, line: '', off, click: () => play(s) }),
             h(Pick, {
               now: s.play,
               disabled: off,
               'aria-label': t('play_'),
-              list: PLAYS.map(p => [p, name(p)]),
+              list: CHOICES.map(p => [p, called(p, raid)]),
               set: p => edit(i, { play: p }),
             }),
             h(
@@ -212,19 +297,18 @@ export const cheerSettings = (kit, { own, desktop }) => {
                 disabled: off,
                 title: t('stepOff'),
                 'aria-label': t('stepOff'),
-                onClick: () => change(l.filter((_, j) => j !== i)),
+                onClick: () => write(l.filter((_, j) => j !== i)),
               },
               '×',
             ),
           ),
         ),
       on && !l.length && h('small', null, t('stepsNone')),
-      on && what === 'tip' && c.twitch && !c.bot && h('small', null, t('tipsBot')),
       on &&
         l.length < (PLAIN.includes(what) ? 1 : STEPS) &&
         h(
           'button',
-          { type: 'button', className: 'pxm-more', disabled: off, onClick: () => change([...l, nextStep(l)]) },
+          { type: 'button', className: 'pxm-more', disabled: off, onClick: () => (look(l.length), write([...l, nextStep(l)])) },
           `+ ${t('stepAdd')}`,
         ),
       on &&
@@ -232,53 +316,64 @@ export const cheerSettings = (kit, { own, desktop }) => {
         what !== 'points' &&
         h(
           'label',
-          { className: 'pxm-says' },
-          h('span', null, t('says')),
+          { className: 'pxm-field' },
+          h('span', null, t('says'), h('small', null, t('saysHelp', { n: '{n}' }))),
           h(Write, {
             now: c.says[what] || '',
             disabled: off,
             maxLength: 60,
             placeholder: line,
-            title: t('saysHelp', { n: '{n}' }),
             set: x => set({ says: { ...c.says, [what]: x } }),
           }),
         ),
     );
   }
 
-  return function Cheers({ off, lead }) {
-    const s = useStore(),
-      c = own().stream.cheers,
-      set = x => say('set', { cheers: { ...c, ...x } }),
-      one = lead && { pack: lead, dress: lead.dress(s.wears(lead), s.save.pets[lead.id].colour) };
+  /* how much happens at all, and everything there is to see */
+  function Mixes({ off, one }) {
+    useStore();
+    const c = own().stream.cheers;
     return h(
       React.Fragment,
       null,
-      h(Switch, { label: t('cheers'), help: t('cheersHelp'), off, on: c.on, set: on => set({ on }) }),
+      h(Switch, { label: t('cheers'), help: t('cheersHelp'), off, on: c.on, set: on => change({ on }) }),
       c.on &&
         h(
-          'div',
-          { className: 'pxm-cheers' },
-          h(Field, { label: h('b', null, t('cheersFrom')) }),
-          h(Ears, { off, c, set }),
+          React.Fragment,
+          null,
           h(OneOf, {
             label: t('mix'),
             help: t('mixHelp'),
             off,
             now: c.mix,
             list: [...Object.keys(MIXES), 'own'].map(x => [x, t(`mix_${x}`)]),
-            set: mix => set({ mix }),
+            set: mix => change({ mix }),
           }),
-          WHAT.map(what => h(Event, { key: what, what, off, c, set, one })),
+          h(
+            Field,
+            { label: t('allPlays'), help: t('allPlaysHelp'), tall: true },
+            h(
+              'div',
+              { className: 'pxm-plays' },
+              PLAYS.map(play =>
+                h(
+                  Thumb,
+                  { key: play, play, one, off, line: '', click: () => say('try', { what: 'follow', n: 1, play }) },
+                  h('span', null, called(play)),
+                ),
+              ),
+            ),
+          ),
           h(Switch, {
             label: t('cheerNames'),
             help: t('cheerNamesHelp'),
             off,
             on: c.names,
-            set: names => set({ names }),
+            set: names => change({ names }),
           }),
-          h(Switch, { label: t('cheerChat'), help: t('cheerChatHelp'), off, on: c.chat, set: chat => set({ chat }) }),
+          h(Switch, { label: t('cheerChat'), help: t('cheerChatHelp'), off, on: c.chat, set: chat => change({ chat }) }),
         ),
     );
-  };
+  }
+  return { Ears, Event, Mixes };
 };

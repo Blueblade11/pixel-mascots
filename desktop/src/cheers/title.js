@@ -79,8 +79,9 @@ export function cutOut(g, k) {
   return r;
 }
 /* look: { face: [from the top down], light, shade, side, edge }. at(i): where letter i has gone and how it looks there,
-   { x, y, look, a } or nothing. glint: how far a light has run over all of them */
-export function title(s, text, x, y, k, look, { at = () => ({}), glint = -1, gap = 0 } = {}) {
+   { x, y, look, a } or nothing. glint: how far a light has run over all of them.
+   show(x, y, i): whether that pixel is there yet */
+export function title(s, text, x, y, k, look, { at = () => ({}), glint = -1, gap = 0, show } = {}) {
   const l = s.spread(text, x, k),
     wide = l.length ? l.at(-1).x + l.at(-1).wide - l[0].x : 0,
     from = l[0]?.x || 0,
@@ -106,6 +107,7 @@ export function title(s, text, x, y, k, look, { at = () => ({}), glint = -1, gap
           const z = c.px[v * c.w + u];
           if (!z || z > SHADE !== back || (z > SHADE && o.bare)) continue;
           const [px, py] = [X + c.dx + u, Y + c.dy + v];
+          if (show && !show(px, py, i)) continue;
           let p;
           if (z === EDGE) p = ink(o.edge);
           else if (z === SIDE) p = ink(o.side);

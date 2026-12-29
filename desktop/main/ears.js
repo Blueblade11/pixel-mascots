@@ -2,7 +2,7 @@
    what they need to sign in. That is encrypted with a key of your computer account, in a file of its own that no backup has */
 import { streamerBot, twitch } from './live.js';
 import { WHAT, plain } from './heard.js';
-import { MOST, PLAYS } from './cheers.js';
+import { CHOICES, MOST } from './cheers.js';
 
 /* The number of this app at Twitch. It is public, everybody who signs in sees it in the address. Without it there is no Twitch */
 export const TWITCH_APP = 'jfu1s528jlsq62qwk6dk0ewceee58b';
@@ -107,7 +107,7 @@ export function createEars({ cheers, keys, tell, changed, app = TWITCH_APP, bot 
 }
 /* "Try it" in the settings: as if it had happened */
 export const pretended = x => {
-  if (!x || !WHAT.includes(x.what) || !PLAYS.includes(x.play)) return null;
+  if (!x || !WHAT.includes(x.what) || !CHOICES.includes(x.play)) return null;
   const n = Number.isFinite(x.n) ? Math.min(MOST, Math.max(1, Math.round(x.n))) : 1;
   return { what: x.what, who: plain(x.who) || 'Mira', n, tier: 1, title: plain(x.title, 60), play: x.play, test: true };
 };

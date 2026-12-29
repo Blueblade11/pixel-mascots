@@ -2,7 +2,8 @@
    there is to stand on, and stay as long as the window is open. After a raid a whole airship full of them comes by; those
    have no names and go home after a while */
 import { Little } from '../../../player/little.js';
-import { SHIP, airship, parachute } from './show.js';
+import { SHIP, airship } from './ship.js';
+import { parachute } from './show.js';
 import { Stage, clamp, ease, lerp, luck, out, upTo } from './stage.js';
 
 const HOMES = 24, // so many can live here, then the first one leaves
@@ -203,13 +204,14 @@ export function createGuests({ world, layer, letters }) {
           : q < 0.72
             ? mid + (q - 0.25) * 60
             : lerp(mid + 28, innerWidth + 10, upTo(0.72, 1, q) ** 2);
-    put(ship.p, x, ship.y + Math.sin(t / 480) * 4 * ship.k, ship.k);
-    if (Math.floor(t / 90) !== ship.f) ship.p.paint((ship.f = Math.floor(t / 90)) / 9);
+    put(ship.p, x, ship.y + (Math.sin(t / 620) * 3 + Math.sin(t / 270)) * ship.k, ship.k);
+    if (Math.floor(t / 60) !== ship.f) ship.p.paint((ship.f = Math.floor(t / 60)) * 0.06);
     ship.x = x + wide / 2;
   }
   function raid(packs, name, n) {
     if (ship || !packs.length) return Promise.resolve();
     const u = unit(),
+      tint = Math.floor(Math.random() * 6),
       many = clamp(Math.round(n / 2), 5, RAIDERS),
       floor = Math.max(...w().surfaces().map(s => s.y)); // prettier-ignore
     if (w().still) {
@@ -224,7 +226,12 @@ export function createGuests({ world, layer, letters }) {
         y: Math.max(2, innerHeight * 0.03),
         at: now(),
         done,
-        p: picture(SHIP.w * size, SHIP.h * size + 4, (s, t) => airship(s, t, name, 134 * size, SHIP.mid * size, size), 'ship'),
+        p: picture(
+          SHIP.w * size,
+          SHIP.h * size + 4,
+          (s, t) => airship(s, t, name, SHIP.w * 0.51 * size, SHIP.mid * size, size, { kids: packs, tint }),
+          'ship',
+        ),
       };
       w().sounds.effect('engine', { x: innerWidth / 2, loud: 0.5 });
       run();

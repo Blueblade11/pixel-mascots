@@ -1,7 +1,10 @@
-/* The stream window in the settings: who is in it, what shape it has and what is behind them */
+/* The stream window has a window of its own for its settings, like the book: the panel is too narrow for all of it. On the left
+   what there is, on the right one page of it. In the panel only the switch and the way there are left */
+import { CROSS } from '../../plugin/src/pieces.js';
+import { WHAT } from '../main/heard.js';
 import { nameOf } from '../../player/backgrounds/list.js';
 import { SHAPES, SIZES } from '../main/streams.js';
-import { cheerSettings } from './cheer-settings.js';
+import { MARK, cheerPages } from './cheer-settings.js';
 
 export const COLOURS = [
   ['#00ff00', 'green'],
@@ -20,29 +23,51 @@ export const placesOf = (store, who) => {
 /* a strip has nothing behind it and a small picture a place, until you choose something else */
 export const shaped = shape => ({ shape, behind: shape === 'picture' ? 'place' : 'nothing' });
 
-export const streamSettings = (kit, { own, desktop }) => {
-  const { React, h, t, useStore, Field, Switch, OneOf, Portrait, View } = kit;
-  const Cheers = cheerSettings(kit, { own, desktop });
-  return function Stream({ off }) {
+/* menu: { page, open(page), close() }, what page.js does with it */
+export const streamSettings = (kit, { own, desktop, menu }) => {
+  const { React, h, t, useStore, Field, Switch, OneOf, Portrait, View } = kit,
+    { Ears, Event, Mixes } = cheerPages(kit, { own, desktop }),
+    set = x => desktop.say('stream', 'set', x),
+    /* who lives here, and which of them are in the window */
+    crew = s => {
+      const here = s.packs.filter(p => s.met.includes(p.id));
+      return { here, who: own().stream.who.filter(id => here.some(p => p.id === id)) };
+    };
+  const OnOff = ({ off }) => {
+    const s = useStore(),
+      { here, who } = crew(s),
+      now = own().stream;
+    return h(Switch, {
+      label: t('stream'),
+      help: t(now.on ? 'streamOn' : 'streamHelp'),
+      off: off || !here.length,
+      on: now.on,
+      set: on => set({ on, ...(!who.length && { who: [s.settings.pets[0] || here[0]?.id].filter(Boolean) }) }),
+    });
+  };
+  /* in the panel */
+  const Row = ({ off }) =>
+    h(
+      React.Fragment,
+      null,
+      h(OnOff, { off }),
+      h(
+        Field,
+        { label: t('streamSet'), help: t('streamSetHelp') },
+        h('button', { type: 'button', disabled: off, onClick: () => menu.open() }, t('streamOpen')),
+      ),
+    );
+  const Window = ({ off }) => {
     const s = useStore(),
       now = own().stream,
-      set = x => desktop.say('stream', 'set', x),
-      here = s.packs.filter(p => s.met.includes(p.id)),
-      who = now.who.filter(id => here.some(p => p.id === id)),
+      { here, who } = crew(s),
       whole = now.shape === 'whole',
       scenes = placesOf(s, who),
       scene = scenes.includes(now.scene) ? now.scene : scenes[0];
-    const turn = on => set({ on, ...(!who.length && { who: [s.settings.pets[0] || here[0]?.id].filter(Boolean) }) });
     return h(
       React.Fragment,
       null,
-      h(Switch, {
-        label: t('stream'),
-        help: t(now.on ? 'streamOn' : 'streamHelp'),
-        off: off || !here.length,
-        on: now.on,
-        set: turn,
-      }),
+      h(OnOff, { off }),
       now.on &&
         h(
           'div',
@@ -147,8 +172,112 @@ export const streamSettings = (kit, { own, desktop }) => {
                 }),
               ),
             ),
-          h(Cheers, { off, lead: s.pack(who[0]) }),
         ),
     );
   };
+
+  const PAGES = ['window', 'cheers', 'ears', ...WHAT];
+  function Menu() {
+    const s = useStore(),
+      ref = React.useRef(),
+      page = menu.page;
+    React.useEffect(() => {
+      if (!page) return undefined;
+      const back = document.activeElement;
+      ref.current?.querySelector('[aria-selected=true]')?.focus();
+      return () => back?.isConnected && back.focus?.();
+    }, [!page]);
+    if (!page) return null;
+    const off = !s.settings.on,
+      { cheers } = own().stream,
+      l = PAGES.slice(0, !own().stream.on ? 1 : cheers.on ? PAGES.length : 2),
+      at = l.includes(page) ? page : l.at(-1),
+      cast = crew(s)
+        .who.map(id => s.pack(id))
+        .map(p => ({ pack: p, dress: p.dress(s.wears(p), s.save.pets[p.id].colour) })),
+      name = x => t(WHAT.includes(x) ? `what_${x}` : `menu_${x}`),
+      go = x => {
+        menu.open(x);
+        requestAnimationFrame(() => ref.current?.querySelector('[aria-selected=true]')?.focus());
+      };
+    return h(
+      'div',
+      {
+        ref,
+        className: 'pxm-menu pxm-ui',
+        role: 'dialog',
+        'aria-label': t('streamSet'),
+        onKeyDown: e => {
+          if (e.key === 'Escape') menu.close();
+          e.stopPropagation();
+        },
+      },
+      h(
+        'nav',
+        {
+          role: 'tablist',
+          'aria-orientation': 'vertical',
+          'aria-label': t('streamSet'),
+          onKeyDown: e => {
+            const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+            if (d) (e.preventDefault(), go(l[(l.indexOf(at) + d + l.length) % l.length]));
+          },
+        },
+        h('h3', null, t('stream')),
+        l.map(x =>
+          h(
+            'button',
+            {
+              key: x,
+              type: 'button',
+              role: 'tab',
+              id: `pxm-menu-${x}`,
+              'aria-selected': x === at,
+              'aria-controls': 'pxm-menu-page',
+              tabIndex: x === at ? 0 : -1,
+              className: MARK[x] && cheers.off.includes(x) ? 'pxm-not' : '',
+              style: MARK[x] && { '--mark': MARK[x] },
+              onClick: () => go(x),
+            },
+            MARK[x] && h('i', { 'aria-hidden': true }),
+            name(x),
+          ),
+        ),
+      ),
+      h(
+        'div',
+        { className: 'pxm-page', role: 'tabpanel', id: 'pxm-menu-page', 'aria-labelledby': `pxm-menu-${at}` },
+        h(
+          'header',
+          null,
+          h('h3', null, name(at)),
+          h(
+            'button',
+            { type: 'button', className: 'pxm-key', 'aria-label': t('close'), title: t('close'), onClick: () => menu.close() },
+            h(
+              'svg',
+              { viewBox: '0 0 7 7', width: 14, height: 14, shapeRendering: 'crispEdges', 'aria-hidden': true },
+              h('path', { fill: 'currentColor', d: CROSS }),
+            ),
+          ),
+        ),
+        h(
+          'div',
+          { key: at, className: 'pxm-body' },
+          h(
+            'div',
+            null,
+            at === 'window'
+              ? h(Window, { off })
+              : at === 'cheers'
+                ? h(Mixes, { off, one: cast[0] })
+                : at === 'ears'
+                  ? h(Ears, { off })
+                  : h(Event, { what: at, off, one: cast[0], cast }),
+          ),
+        ),
+      ),
+    );
+  }
+  return { Row, Menu };
 };

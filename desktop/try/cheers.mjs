@@ -160,7 +160,17 @@ try {
   await wait(400);
   await page.run(() => [...document.querySelectorAll('.pxm-top [role=tab]')].at(-1).click());
   await wait(400);
-  await page.run(() => document.querySelector('.pxm-event:nth-of-type(2)').scrollIntoView());
+  await page.run(() =>
+    [...document.querySelectorAll('.pxm-panel .pxm-field button')].find(b => b.innerText === 'Open …').click(),
+  );
+  await wait(400);
+  await page.run(() => document.querySelector('#pxm-menu-sub').click());
+  await wait(1500);
+  check('the preview moves', await page.run(async () => {
+    const c = document.querySelector('.pxm-preview canvas'), a = c.toDataURL();
+    await new Promise(ok => setTimeout(ok, 700));
+    return c.toDataURL() !== a;
+  })); // prettier-ignore
   await wait(600);
   await shot(page, '6-settings');
   await say('set', { cheers: { ...cheers, on: false, bot: true, port } });

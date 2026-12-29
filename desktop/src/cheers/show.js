@@ -1,4 +1,4 @@
-/* What is the same for everybody: the show with all who are in the window, and the airship a raid comes with */
+/* What is the same for everybody: the show with all who are in the window, and the parachutes of those who move in */
 import { bounce, clamp, ease, ink, lerp, luck, out, upTo } from './stage.js';
 import { RED, ribbon, room, title } from './title.js';
 
@@ -242,83 +242,6 @@ export const SHOW = {
   sounds: [[0.1, 'slide'], [0.5, 'thump'], [1.5, 'drumroll'], [2.4, 'sting'], [3.7, 'tada'], [4.2, 'crowd'], [7.3, 'crowd'], [8.3, 'slide']], // prettier-ignore
 };
 
-/* ---- the airship: SHIP.w wide and SHIP.h high at size 1, x and y are the middle of the balloon. A smaller one is drawn with
-   the same pixels, only fewer of them ---- */
-export const SHIP = { w: 256, h: 118, mid: 42 };
-const HULL = ['#ffd0da', '#ff8aa2', '#f0567c', '#cf3560', '#9c1f48', '#6d1438'],
-  CREAM = ['#fffdf0', '#fff0d0', '#ffe0b0', '#f4bd8c', '#d58d72', '#a05a58'];
-export function airship(s, t, name, x, y, k = 1) {
-  x = Math.round(x);
-  y = Math.round(y);
-  const [rx, ry] = [Math.round(108 * k), Math.round(35 * k)],
-    box = (a, b, w, h, c) => {
-      s.rect(x + a - 1, y + b - 1, w + 2, h + 2, '#2b1226');
-      s.rect(x + a, y + b, w, h, c);
-    };
-  /* fins at the back */
-  for (const d of [-1, 0, 1])
-    for (let i = 0; i < 26 * k; i++) {
-      const q = i / (26 * k),
-        a = Math.round(x - rx * 0.72 - i),
-        half = d ? (5 + q * 15) * k : 4 * k,
-        mid = y + d * (16 + q * 9) * k;
-      s.rect(a, mid - half - 1, 1, half * 2 + 2, '#2b1226');
-      if (i < 25 * k) s.rect(a, mid - half, 1, half * 2, d < 0 ? CREAM[2] : d ? CREAM[4] : CREAM[3]);
-      if (i < 25 * k) s.rect(a, mid - half, 1, 1, CREAM[0]);
-    }
-  /* the balloon: panels in two colours, light from above */
-  for (let j = -ry - 1; j <= ry + 1; j++)
-    for (let i = -rx - 1; i <= rx + 1; i++) {
-      const d = Math.hypot(i / (rx + 1.2), j / (ry + 1.2));
-      if (d > 1) continue;
-      const X = x + i,
-        Y = y + j;
-      if (
-        Math.hypot((Math.abs(i) + 1) / (rx + 1.2), j / (ry + 1.2)) > 1 ||
-        Math.hypot(i / (rx + 1.2), (Math.abs(j) + 1) / (ry + 1.2)) > 1
-      ) {
-        s.dot(X, Y, ink('#2b1226'));
-        continue;
-      }
-      const curve = Math.sqrt(1 - (j / (ry + 1.2)) ** 2),
-        u = (i / curve / rx + 1) * 4.5,
-        v = ((j / ry + 0.75) / 1.75) * 5 + (BAYER[(Y & 1) * 2 + (X & 1)] - 1.5) * 0.24 + Math.abs(i / rx) ** 3 * 0.8;
-      s.dot(X, Y, ink((Math.floor(u) % 2 ? CREAM : HULL)[clamp(Math.round(v), 0, 5)]));
-    }
-  /* a band with the name */
-  const size = room(s, name, rx * 1.5, ry * 0.9, 3),
-    half = Math.min(rx * 0.86, s.wide(name, size) / 2 + 9),
-    high = size * Math.max(10, ...s.letters(name).map(g => g.top + g.rows.length)) + 9,
-    by = Math.round(-high / 2);
-  box(-half, by, half * 2, high, '#4a1c5e');
-  s.rect(x - half, y + by, half * 2, 1, '#8a4aa6');
-  s.rect(x - half, y + by + high - 2, half * 2, 2, '#ffd257');
-  s.rect(x - half, y + by + 1, half * 2, 1, '#ffd257');
-  title(s, name, x + size / 2, y + by + 4, size, { face: ['#ffffff', '#fff6da', '#ffe3a0'], light: '#ffffff', shade: '#e8b84a', side: '#a3305e', edge: '#2b1226' }, { glint: (t * 0.35) % 1.6 }); // prettier-ignore
-  /* the cabin, with somebody at the windows */
-  const c = Math.round(50 * k),
-    cy = Math.round(50 * k),
-    ch = Math.round(20 * k) + 2;
-  for (const q of [-0.8, -0.3, 0.3, 0.8]) s.line(x + q * c * 1.25, y + ry * 0.93, x + q * c, y + cy, 1, '#2b1226');
-  for (let j = 0; j < ch; j++) {
-    const e = Math.round(j > ch - 5 ? (j - ch + 5) ** 1.6 : 0);
-    s.rect(x - c - 1 + e, y + cy + j, (c + 1 - e) * 2, 1, '#2b1226');
-    if (j && j < ch - 1) s.rect(x - c + e, y + cy + j, (c - e) * 2, 1, j < 3 ? '#e8b070' : j > ch - 6 ? '#7d4426' : '#b8703f');
-  }
-  s.rect(x - c, y + cy + 3, c * 2, 1, '#ffd257');
-  const n = Math.max(2, Math.floor((c * 2 - 6) / 14));
-  for (let i = 0; i < n; i++) {
-    const a = Math.round(-c + 6 + (i * (c * 2 - 21)) / Math.max(1, n - 1));
-    box(a, cy + 6, 9, Math.max(4, ch - 13), '#ffe9a0');
-    s.rect(x + a, y + cy + 6, 4, 2, '#ffffff');
-  }
-  /* the propeller */
-  const f = Math.floor(t * 14) % 3,
-    p = -c - 9;
-  box(p + 3, cy + 8, 7, 3, '#8d86a6');
-  s.rect(x + p + 1, y + cy + 9 - [11, 7, 3][f], 2, [23, 15, 7][f], '#e4e0f4');
-  s.rect(x + p, y + cy - 2, 1, 23, '#e4e0f4', 0.35);
-}
 /* a parachute; its lines meet at x, y */
 const SILK = [['#ffb3cb', '#ff5f8f', '#c92e68'], ['#b5d8ff', '#4b9bff', '#2566c4'], ['#ffe08a', '#ffb52e', '#d07a14'], ['#c5f59a', '#6fd35f', '#358f43'], ['#dcc6ff', '#a77bff', '#6c46c9']], // prettier-ignore
   WHITE = ['#ffffff', '#f3eef8', '#c9c0da'];

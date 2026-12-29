@@ -1,14 +1,15 @@
 /* What they do when something happens on a stream: which celebration plays, who tells, and that every one of them can be drawn */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MIXES, PLAYS, STEPS, chosen, cleanCheers, copied, queued } from '../desktop/main/cheers.js';
+import { ANY, MIXES, PLAYS, STEPS, chosen, cleanCheers, copied, queued } from '../desktop/main/cheers.js';
 import { createEars, createKeys, pretended } from '../desktop/main/ears.js';
 import { WHAT, fromStreamerBot, fromTwitch } from '../desktop/main/heard.js';
 import { cleanStream } from '../desktop/main/streams.js';
 import { nextStep } from '../desktop/src/cheer-settings.js';
 import { ACTS, actOf } from '../desktop/src/cheers/acts.js';
-import { lineOf } from '../desktop/src/cheers/index.js';
+import { another, lineOf } from '../desktop/src/cheers/index.js';
 import { glyphOf, cut } from '../desktop/src/cheers/letters.js';
+import { sample } from '../desktop/src/cheers/sample.js';
 import { SHOW } from '../desktop/src/cheers/show.js';
 import { SMALL } from '../desktop/src/cheers/small.js';
 import { Stage } from '../desktop/src/cheers/stage.js';
@@ -86,6 +87,16 @@ test('of the chat only the three words come through', () => {
   assert.equal(bot({ message: { message: 'my secret' } }), null);
   assert.equal(fromTwitch('channel.subscription.message', { user_name: 'M', tier: '3000', cumulative_months: 2 }).tier, 3);
   assert.equal(fromStreamerBot('Twitch', 'Sub', { user: { name: 'M' }, sub_tier: 'prime' }).tier, 1);
+});
+
+test('a surprise is another one each time, and it can be tried', () => {
+  const lately = [],
+    l = Array.from({ length: 60 }, (_, i) => another(lately, () => (i * 0.37) % 1));
+  l.forEach((k, i) => assert.ok(SMALL[k] && !l.slice(Math.max(0, i - 4), i).includes(k), k));
+  assert.equal(new Set(l).size, Object.keys(SMALL).length, 'none is left out');
+  assert.equal(cleanCheers({ own: { follow: [{ play: ANY }] } }).own.follow[0].play, ANY);
+  assert.equal(pretended({ what: 'follow', play: ANY }).play, ANY);
+  assert.equal(pretended({ what: 'follow', play: 'toString' }), null);
 });
 
 /* ---- who tells ---- */
@@ -202,7 +213,22 @@ test('every celebration can be drawn with everybody, in a strip and in a whole s
     }
     assert.ok(run(SHOW, { name, line, cast: packs.map(who) }) > (w * h) / 2);
   }
-  assert.deepEqual(Object.keys(ACTS).sort(), packs.map(p => p.id).sort(), 'everybody has one of their own');
+  /* and as the settings show them */
+  const s = new Stage(240, 135, letter),
+    cast = packs.map(who);
+  for (const play of PLAYS)
+    for (const raid of [false, true]) {
+      const x = sample(play, raid, { one: cast[0], cast, name: 'Mira', line: 'x', tint: 2 });
+      for (const t of [0, x.still, x.long]) {
+        s.clear();
+        x.draw(s, t);
+        assert.ok(
+          s.px.every(c => c >>> 24 > 250),
+          `${play} at ${t}`,
+        );
+      }
+    }
+  assert.deepEqual(packs.filter(p => !ACTS[p.id]).map(p => p.id), [], 'everybody has one of their own'); // prettier-ignore
   assert.deepEqual([...Object.keys(SMALL), 'move', 'act', 'show'].sort(), [...PLAYS].sort());
 });
 
@@ -245,11 +271,23 @@ test('nothing flashes faster than three times a second', () => {
     ...packs.map(p => [p.id, actOf(p.id), p]),
     ['mine', actOf('mine'), packs[0]],
     ['show', SHOW, packs[0]],
+    ...Object.entries(SMALL).map(([id, a]) => [id, a, packs[0]]),
+    ['ship', sample('move', true, { one: who(packs[0]), cast: packs.slice(0, 3).map(who), name: 'Mira', line: 'x' }), packs[0]],
   ]) {
     const l = [];
     for (let t = 0; t < a.long; t += 1 / 30) {
       s.clear();
-      a.draw(s, t, { who: who(p), name: 'Mira', line: 'x', cast: packs.slice(0, 4).map(who) });
+      a.draw(s, t, {
+        who: who(p),
+        name: 'Mira',
+        line: 'x',
+        tint: 1,
+        x: 120,
+        y: h - 8,
+        high: 30,
+        treat: p.thing(p.foods[0].id, p.dress('', '')),
+        cast: packs.slice(0, 4).map(who),
+      });
       l.push(light());
     }
     for (let part = 0; part < 6; part++) {

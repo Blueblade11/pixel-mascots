@@ -3,9 +3,11 @@
 import { WHAT } from './heard.js';
 
 /* the small ones stay on the ground, the big ones lie over the whole window for some seconds */
-export const SMALL = ['hello', 'balloon', 'ride', 'treat', 'cheer'],
+export const ANY = 'any', // always another one of the small ones
+  SMALL = ['hello', 'balloon', 'rocket', 'bubbles', 'flowers', 'plane', 'ride', 'treat', 'gift', 'disco', 'cheer'],
   BIG = ['move', 'act', 'show'],
-  PLAYS = [...SMALL, ...BIG];
+  PLAYS = [...SMALL, ...BIG],
+  CHOICES = [ANY, ...PLAYS];
 export const STEPS = 8, // so many steps are enough for any event
   MOST = 1e6;
 
@@ -14,30 +16,30 @@ const steps = (...l) => l.map(([play, from = 1, tier = 0]) => ({ from, tier, pla
 export const MIXES = {
   calm: {
     follow: steps(['hello']),
-    sub: steps(['balloon'], ['cheer', 6]),
-    gift: steps(['ride'], ['cheer', 5]),
+    sub: steps(['balloon'], ['flowers', 6]),
+    gift: steps(['gift'], ['disco', 5]),
     bits: steps(['treat', 100]),
-    tip: steps(['treat']),
-    raid: steps(['cheer', 2]),
+    tip: steps(['bubbles']),
+    raid: steps(['plane', 2]),
     points: [],
   },
   lively: {
-    follow: steps(['hello']),
-    sub: steps(['cheer'], ['move', 3], ['act', 12], ['act', 1, 3]),
-    gift: steps(['ride'], ['move', 3], ['act', 5], ['show', 20]),
-    bits: steps(['treat', 100], ['act', 1000]),
-    tip: steps(['treat'], ['act', 20]),
+    follow: steps(['any']),
+    sub: steps(['plane'], ['move', 3], ['act', 12], ['act', 1, 3]),
+    gift: steps(['gift'], ['move', 3], ['act', 5], ['show', 20]),
+    bits: steps(['treat', 100], ['disco', 500], ['act', 1000]),
+    tip: steps(['flowers'], ['act', 20]),
     raid: steps(['cheer', 2], ['move', 5]),
-    points: steps(['treat']),
+    points: steps(['any']),
   },
   show: {
-    follow: steps(['balloon']),
+    follow: steps(['any']),
     sub: steps(['move'], ['act', 3], ['show', 12], ['show', 1, 3]),
     gift: steps(['move'], ['act', 3], ['show', 10]),
-    bits: steps(['treat', 1], ['act', 100], ['show', 1000]),
+    bits: steps(['any', 1], ['act', 100], ['show', 1000]),
     tip: steps(['act'], ['show', 20]),
     raid: steps(['move', 2]),
-    points: steps(['treat']),
+    points: steps(['any']),
   },
 };
 export const MIX = 'lively';
@@ -47,7 +49,7 @@ const whole = (v, a, b, usual) => (Number.isFinite(v) ? Math.min(b, Math.max(a, 
 const cleanSteps = l => {
   const out = new Map();
   for (const s of Array.isArray(l) ? l.slice(0, STEPS) : []) {
-    if (!s || !PLAYS.includes(s.play)) continue;
+    if (!s || !CHOICES.includes(s.play)) continue;
     const x = { from: whole(s.from, 1, MOST, 1), tier: whole(s.tier, 0, 3, 0), play: s.play };
     out.set(`${x.tier} ${x.from}`, x);
   }
