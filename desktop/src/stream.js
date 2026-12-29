@@ -18,12 +18,14 @@ Object.assign(WORDS, MINE);
 
 /* Your settings, as they are in a stream: they walk about more, nobody hides at night or sends for parcels there, and who, where and how large is
    chosen for this window alone */
-export const inStream = (settings, s) => ({
+/* over the whole stream they are seen from afar, so they are larger the larger it is */
+const fits = high => (high < 480 ? 'medium' : high < 900 ? 'large' : 'huge');
+export const inStream = (settings, s, high = 0) => ({
   ...settings,
   on: true,
   pets: s.who,
   places: [s.shape === 'whole' && s.lines.length ? 'lines' : 'floor'],
-  size: s.size || settings?.size || 'medium',
+  size: s.size || (s.shape === 'whole' && high ? fits(high) : settings?.size) || 'medium',
   side: 'middle',
   wander: 'lots', // the whole window is theirs
   quiet: 'off',
@@ -77,7 +79,7 @@ async function begin() {
           for (const id in l) if (v.pets[id]) Object.assign(v.pets[id], l[id]);
         });
     },
-    tune = () => store.receive('settings', inStream(settings, s));
+    tune = () => store.receive('settings', inStream(settings, s, innerHeight));
   if (save) store.receive('save', save);
   store.link({ write: (kind, value) => kind === 'save' && stream.say('save', JSON.parse(JSON.stringify(value))) });
   const shelf = createShelf({ store, name: 'pixel-mascots-desktop' });
@@ -137,7 +139,7 @@ async function begin() {
       moves();
     }, 1000 / SPEED);
   setInterval(place, 600000); // the day goes by
-  addEventListener('resize', place);
+  addEventListener('resize', () => (tune(), place()));
 
   /* ---- from the app ---- */
   stream.on('stream', x => {

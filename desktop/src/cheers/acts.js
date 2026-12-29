@@ -425,7 +425,8 @@ const bath = framed(steam, 'spring', (s, t, a, p) => {
       s,
       cut(a.name)[i],
       X + swing + k / 2,
-      Y + ((high - g.rows.length * k) >> 1) - g.top * k,
+      /* in the middle of it, only a line or a dot is where it is in a word */
+      Y + (g.rows.length > 3 ? ((high - g.rows.length * k) >> 1) - g.top * k : (high - 10 * k) >> 1),
       k,
       lit ? INKED : { ...INKED, face: ['#2f141d'] },
     );

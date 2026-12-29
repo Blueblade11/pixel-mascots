@@ -98,7 +98,7 @@ export const streamSettings = (kit, { own, desktop }) => {
             label: t('size'),
             off,
             now: now.size,
-            list: SIZES.map(x => [x, x ? t(`size_${x}`) : t('streamSize')]),
+            list: SIZES.map(x => [x, x ? t(`size_${x}`) : t(whole ? 'streamFits' : 'streamSize')]),
             set: size => set({ size }),
           }),
           h(OneOf, {

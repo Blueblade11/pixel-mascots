@@ -393,6 +393,7 @@ export const WORDS = {
   streamLinesHelp: 'Without a line they walk along the bottom. Clicks go through this window.',
   streamLines: 'Draw lines',
   streamSize: 'As here',
+  streamFits: 'To fit',
   streamBehind: 'Behind them',
   streamBehindHelp: 'A colour is for programs that can’t do see-through. Take it out there with a colour key.',
   behind_nothing: 'Nothing',

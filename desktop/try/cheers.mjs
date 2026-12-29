@@ -134,7 +134,7 @@ try {
   const hops = await live.run(
     () =>
       new Promise(ok => {
-        const up = () => pixelStream.store.world.littles.some(l => l.lift > 6);
+        const up = () => [...pixelStream.store.world.littles].some(l => l.lift > 6);
         setTimeout(() => ok(false), 5000);
         const look = () => (up() ? ok(true) : requestAnimationFrame(look));
         look();

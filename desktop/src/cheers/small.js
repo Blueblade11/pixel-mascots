@@ -5,7 +5,7 @@ import { RED, ribbon, title } from './title.js';
 
 /* room for so many letters beside x, without leaving the picture */
 const about = (s, x, wide) => (wide > s.w ? s.w / 2 : clamp(x, wide / 2 + 5, s.w - wide / 2 - 5));
-const size = (s, text, room, top) => s.fits(text, s.w * 0.92, Math.max(10, room), top);
+const size = (s, text, room, top) => s.fits(text, s.w * 0.92, Math.max(10, room), Math.max(top, Math.floor(s.h / 120)));
 
 export const PINK = {
   face: ['#ffffff', '#fff0f5', '#ffc6da', '#ff8fb8'],
