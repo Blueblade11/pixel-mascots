@@ -9,9 +9,10 @@ So bekommst du die Maskottchen, eine Anleitung für jeden Ort, an dem sie leben 
 - [ChatGPT](chatgpt.md), ein schwebendes Pet für die Desktop-App
 - [OpenCode](opencode.md), ein Plugin für die Desktop-App und das Terminal
 - [Pi](pi.md), eine Erweiterung für das Terminal
+- [ComfyUI](comfyui.md), eine Erweiterung für die Arbeitsfläche und den App-Modus
 - [Windows](windows.md), eine App für den Desktop selbst
 - [Linux](linux.md), eine App für den Desktop selbst
 
 Jeder Ort hat seine eigenen Maskottchen. Level, Münzen und Kleidung wandern nicht mit.
 
-Ein eigenes Maskottchen funktioniert in DeepSeek Harness: [mach eines](https://dumiflex.github.io/pixel-mascots/make.html).
+Ein eigenes Maskottchen funktioniert in DeepSeek Harness: [mach eines](https://mascots.dumiflex.dev/make.html).

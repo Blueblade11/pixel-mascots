@@ -76,3 +76,5 @@ export const drop = (l, x) => {
   const i = l ? l.indexOf(x) : -1;
   if (i >= 0) l.splice(i, 1);
 };
+/* a drawing without the scene behind it (staged.js): for whoever measures one */
+export const alone = px => px?.own || px;

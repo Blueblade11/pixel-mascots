@@ -3,6 +3,10 @@
 export const TITLE = 'Pixel Mascots', // Jersey 10, the font of the panel
   SMALL = 'Pixel Mascots Small', // Nunito
   DARK = '#2b2433';
+const SMALLS = `'${SMALL}', system-ui, sans-serif`,
+  /* Jersey has no letters of these languages. A title in them is in the other font, about as tall */
+  FOREIGN = /[^\u0000-\u024f\u1e00-\u206f\u20ac]/,
+  TALL = 14;
 const JERSEY = 1400 / 75; // px: the size at which one of its dots is one pixel
 
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
@@ -34,6 +38,13 @@ export function make(w, h) {
 export const box = (x, colour, a, b, w = 1, h = 1) => {
   x.fillStyle = colour;
   x.fillRect(Math.round(a), Math.round(b), w, h);
+};
+/* How dark it is behind them, in the middle of something with a spotlight. It is the same dark as on the screen (player/style.css) */
+export const dim = (x, cut, w, h) => {
+  if (!cut?.dark) return;
+  x.globalAlpha = cut.dark;
+  box(x, '#07060f', 0, 0, w, h);
+  x.globalAlpha = 1;
 };
 export const line = (x, colour, a, b, w, h) => {
   box(x, colour, a, b, w, 1);
@@ -75,7 +86,13 @@ function ink(text) {
   inks.set(text, got);
   return got;
 }
-export const wide = text => ink(text).w;
+/* how wide small words are */
+export function measure(text, size) {
+  const [, x] = make(1, 1);
+  x.font = `700 ${size}px ${SMALLS}`;
+  return x.measureText(text).width;
+}
+export const wide = text => (FOREIGN.test(text) ? measure(text, TALL) : ink(text).w);
 const ALIGN = { left: 0, center: 0.5, right: 1 };
 /* a title. y is the line it stands on; edge: a colour all around it */
 export function title(x, text, a, y, { colour = DARK, align = 'left', edge } = {}) {
@@ -122,6 +139,10 @@ export class Print {
   title(text, x, y, { most = Infinity, lines = 2, align = 'left', step = 16, ...o } = {}) {
     const l = [1, 2].slice(0, lines).map(n => split(text, n, wide));
     const fits = l.find(q => q.every(t => wide(t) <= most));
+    if (fits && FOREIGN.test(text)) {
+      fits.forEach((t, i) => this.small(t, x, y + i * step, { ...o, align, size: TALL }));
+      return fits.length;
+    }
     if (fits) {
       fits.forEach((t, i) => title(this.x, t, x, y + i * step, { ...o, align }));
       return fits.length;
@@ -135,6 +156,25 @@ export class Print {
     this.hole = { x, y, w: under.width, h: under.height, under, over };
   }
 }
+/* small words on a picture that is k times the size */
+export function letter(x, words, k) {
+  x.textBaseline = 'alphabetic';
+  for (const w of words) {
+    x.textAlign = w.align;
+    let { size } = w;
+    x.font = `700 ${size * k}px ${SMALLS}`;
+    const is = x.measureText(w.text).width / k;
+    if (w.most && is > w.most) x.font = `700 ${(size *= w.most / is) * k}px ${SMALLS}`;
+    if (w.edge) {
+      x.strokeStyle = w.edge;
+      x.lineWidth = 2 * k;
+      x.lineJoin = 'round';
+      x.strokeText(w.text, w.x * k, w.y * k);
+    }
+    x.fillStyle = w.colour;
+    x.fillText(w.text, w.x * k, w.y * k);
+  }
+}
 /* All of it at k times the size. cut: the mascots themselves, dx, dy: where they go in the window. to: draw on this
    again */
 export function develop(print, k, cut, dx, dy, to) {
@@ -146,26 +186,12 @@ export function develop(print, k, cut, dx, dy, to) {
     const see = make(hole.w, hole.h),
       f = k / (print.far || 1); // the window of a small card may look from further away
     see[1].drawImage(hole.under, 0, 0);
+    dim(see[1], cut, hole.w, hole.h);
     if (cut) see[1].drawImage(cut, dx, dy);
     if (hole.over) see[1].drawImage(hole.over, 0, 0);
     x.imageSmoothingEnabled = f % 1 > 0;
     x.drawImage(see[0], hole.x * k, hole.y * k, hole.w * f, hole.h * f);
   }
-  x.textBaseline = 'alphabetic';
-  for (const w of print.words) {
-    x.textAlign = w.align;
-    let { size } = w;
-    x.font = `700 ${size * k}px '${SMALL}', system-ui, sans-serif`;
-    const is = x.measureText(w.text).width / k;
-    if (w.most && is > w.most) x.font = `700 ${(size *= w.most / is) * k}px '${SMALL}', system-ui, sans-serif`;
-    if (w.edge) {
-      x.strokeStyle = w.edge;
-      x.lineWidth = 2 * k;
-      x.lineJoin = 'round';
-      x.strokeText(w.text, w.x * k, w.y * k);
-    }
-    x.fillStyle = w.colour;
-    x.fillText(w.text, w.x * k, w.y * k);
-  }
+  letter(x, print.words, k);
   return [c, x];
 }

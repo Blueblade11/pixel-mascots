@@ -9,9 +9,10 @@
 - [ChatGPT](chatgpt.md), парящий питомец для приложения на компьютере
 - [OpenCode](opencode.md), плагин для приложения и терминала
 - [Pi](pi.md), расширение для терминала
+- [ComfyUI](comfyui.md), расширение для холста и режима приложения
 - [Windows](windows.md), приложение для самого рабочего стола
 - [Linux](linux.md), приложение для самого рабочего стола
 
 В каждом месте свои маскоты. Уровни, монеты и одежда между ними не переносятся.
 
-Свой маскот работает в DeepSeek Harness: [сделай его](https://dumiflex.github.io/pixel-mascots/make.html).
+Свой маскот работает в DeepSeek Harness: [сделай его](https://mascots.dumiflex.dev/make.html).

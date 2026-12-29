@@ -447,7 +447,7 @@ export class Nest {
       was = this.ground,
       open = w.surfaces().filter(s => !s.hang && s.key !== this.key && w.settings.places.includes(s.place)),
       twin = open.filter(s => s.place === was.place),
-      same = twin.length === 1 && !twin[0].high && twin[0],
+      same = twin.length === 1 && !twin[0].high && !twin[0].apart && twin[0],
       to = same || open.filter(s => s.y >= was.y - 2 && this.x > s.x0 && this.x < s.x1).sort((a, b) => a.y - b.y)[0];
     if (!to) return this.fade();
     if (same) this.x = along(this.x, was, to, 27 * this.u);
@@ -704,7 +704,7 @@ export class Nest {
       }
       if (w.calm()) return true;
       /* an easter egg or something with the others: that is worth getting up for */
-      const big = p === w.pets[0] && (odds.due('egg') || (w.pets.length > 1 && odds.due('scene')));
+      const big = p === w.pets[0] && (odds.due('egg') || odds.due('fresh') || (w.pets.length > 1 && odds.due('scene')));
       if (odds.t > this.until || big)
         p.go(() => (mine && (odds.t > this.old || Math.random() < NEST.packs) ? this.packUp(p) : this.out(p)), 'nest');
       return true;
@@ -905,7 +905,11 @@ export const NESTS = {
       else if (Math.random() < NEST.spite) return spite(s, p, g, side);
       else {
         if (kind === 'stomp') await stomped(s, p, g, side);
-        if (g.here && n.sitter === q) await TOOLS[tool](s, p, g, side, d.tools[tool]);
+        if (g.here && n.sitter === q) {
+          s.shot([p, q], n.front);
+          await TOOLS[tool](s, p, g, side, d.tools[tool]);
+          s.endShot();
+        }
       }
       n.keeps = null;
       if (n.sitter === q && g.here) await s._(g.do(x => yields(x, -side)));
@@ -956,7 +960,9 @@ async function cushion(s, p, g, side) {
   p.loop(p.pick('quiet'));
   s.says(p, one(d.top), 2200);
   s.react('laugh');
+  s.shot([p, q], n.front);
   await s.wait(5200);
+  s.endShot();
   /* that is enough. It gets up, and he comes down where he wanted to be all along */
   s.says(q, '…', 900);
   await s.wait(900);
@@ -986,6 +992,8 @@ async function vanished(s, p, g, side) {
   await s._(p.walk(n.x + side * (n.half + p.half * 0.75)));
   await s._(p.jump(n.surface, n.x, { high: 40 * s.u, seat: n.lift(q) + q.pack.body.h * q.cell * 0.5, on: q }));
   s.sound('squeak', { by: q, x: q.x });
+  s.shot([p, q], n.front);
+  s.wait(900).then(() => s.endShot());
   s.react('laugh');
   g.do(x => x.act('tickle', { rate: 1.2 }));
   await s._(flung(p, side, 1));
@@ -994,12 +1002,13 @@ async function vanished(s, p, g, side) {
   await s._(g.do(x => yields(x, -side)));
 }
 /* if he can't have it, nobody can */
-async function spite(s, p, g, side) {
+export async function spite(s, p, g, side) {
   const n = s.world.nest;
   s.says(p, one(p.pack.nest.spite), 1800);
   g.do(x => (face(x, p), x.loop(x.pick('scared'))));
   await s.wait(700);
   await s._(p.walk(n.x + side * (p.pack.nest.gap + 4) * s.u));
+  s.shot([p, g.pet], n.front);
   const apart = n.takeApart(p);
   /* the second pull, and there is nothing left to sit in */
   g.do(async x => {
@@ -1010,6 +1019,7 @@ async function spite(s, p, g, side) {
     x.loop(x.pick('scared'));
   });
   await s._(apart);
+  s.endShot();
   g.do(async x => {
     await x.act('failed', { rate: 1.3 });
     await x.walk(x.room(x.x - side * 60 * s.u));

@@ -18,11 +18,12 @@ Empieza con una y acaba con todas a la vez.
 
 - **Estado.** Piensan, escriben y usan herramientas a la vez que la respuesta. Los subagentes aparecen como pequeños ayudantes. Cuando un chat te necesita, una mascota lo dice, y al hacer clic en ella se abre ese chat.
 - **Cuidados.** Las respuestas terminadas dan bocaditos. Dar de comer y jugar da experiencia. Nadie pasa hambre y nunca se pierde nada.
-- **Jugar.** Lánzalas, hazles cosquillas, pásales el balón. Lo que te traen hace algo cuando haces clic.
+- **El libro de los momentos.** De vez en cuando uno de ellos hace una foto de algo especial, y cada secreto tiene la suya la primera vez. Van a un libro con una página para cada día y una carta para cada secreto, y esperan ahí una semana si no las guardas. Copia una foto o guárdala como foto, postal o carta, fija o en movimiento. Solo salen las mascotas, nunca tu pantalla. Las fotos están en `pixel-mascots/book`, en tu carpeta de DSH, y no van a ningún otro sitio.
+- **Jugar.** Lánzalas, hazles cosquillas, pásales el balón. Lo que te traen hace algo cuando haces clic. O juega con una de ellas: piedra, papel o tijera, atrapar snacks o recuperar tu llave mientras no mira.
 - **Juntas.** Hacen fiestas y carreras, se disfrazan de héroes, huyen de la roca de Salty, se roban el protagonismo y a veces un pez.
 - **Monedas y temporadas.** Los niveles dan monedas para atuendos, colores y bocaditos, y también el correo caracol, que pasa hasta dos veces al día mientras trabajas. Cada temporada tiene su propia ropa, gratis cuando llega.
 - **Hallazgos.** Cada mascota tiene sus propios secretos y logros. Los logros son medallas: la mayoría empieza en bronce y sigue con plata y oro.
-- **Las tuyas.** En los ajustes puedes añadir una mascota desde un archivo, un pet de Codex o una hoja de Aseprite, o [hacer una](https://dumiflex.github.io/pixel-mascots/make.html) sin programar.
+- **Las tuyas.** En los ajustes puedes añadir una mascota desde un archivo, un pet de Codex o una hoja de Aseprite, o [hacer una](https://mascots.dumiflex.dev/make.html) sin programar.
 - **Sonido.** Activado desde el principio, a medio volumen: Gus grazna, Moby canta y el pájaro de Bruno pía, como en una consola portátil antigua. Elige una mascota y te saluda. El altavoz de la parte superior del panel lo apaga, y el control de debajo ajusta el volumen. Suenan igual en los dos oídos. Si quieres oírlas desde el lado donde están, elige estéreo en los ajustes. Cada animación tiene sus sonidos, los easter eggs tienen melodías propias, y juntas cantan un villancico, cada una con su voz y su parte. No se oye nada mientras escribes, en modo silencioso o cuando la página está oculta.
 - **Calma.** Déjalas sentadas, solo asomadas por el borde, o escondidas, siempre o entre dos horas. De serie se quedan quietas mientras escribes.
 

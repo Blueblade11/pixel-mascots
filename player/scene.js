@@ -9,6 +9,8 @@ import { Visitor } from './visitor.js';
 import { GROUP } from './together.js';
 import { Water } from './water.js';
 import { aside } from './pranks.js';
+import { RARE } from './odds.js';
+import { luckOf } from './rules.js';
 
 /* how anybody at all takes it: what it does (a state), and a word */
 export const WATCHES = {
@@ -34,9 +36,32 @@ export class Scene {
     this.thief = null; // who steals the show
     this.eyes = () => pet.x; // where they look
     this.apart = null; // who is part of it, but from further off
+    this.key = null; // what makes the picture of it, see shot()
     this.risks = [];
     this.steps = new Set();
     this.timers = new Set();
+    this.shared = this.world.together.sharing(pet); // played on friends' screens as well
+    this.drawn = {}; // how often luck was asked for what
+  }
+  /* 0 to 1, for what decides how a scene goes: who wins, falls, or is picked. What only sparkles takes Math.random(). On every
+     screen that plays this scene the same comes out, so say what it is for, and for whom where they all ask at once */
+  luck(what, p = null) {
+    if (!this.shared) return Math.random();
+    const k = `${what}:${p ? this.shared.cast.indexOf((p.pet || p).id) : ''}`;
+    this.drawn[k] = (this.drawn[k] || 0) + 1;
+    return luckOf(this.shared.luck, `${k}:${this.drawn[k]}`);
+  }
+  between(a, b, what, p) {
+    return a + this.luck(what, p) * (b - a);
+  }
+  /* one of these mascots or guests, whatever order they happen to stand in here */
+  pickOne(what, list) {
+    const at = x => this.shared.cast.indexOf((x.pet || x).id),
+      l = this.shared ? [...list].sort((a, b) => at(a) - at(b)) : list;
+    return l[Math.floor(this.luck(what) * l.length)];
+  }
+  rare(id) {
+    return this.shared ? this.luck(id) < RARE[id].chance : this.world.odds.rare(id, this.asked);
   }
   get still() {
     return this.world.still;
@@ -52,6 +77,64 @@ export class Scene {
   }
   get ground() {
     return this.pet.ground;
+  }
+  /* This is it, the moment somebody who missed it has to see: whoever keeps a picture of the scene takes it from here until
+     endShot(). who, things: what has to be in it, or nobody would know what happened. Whoever else is there gets what room is left */
+  shot(who = [], ...things) {
+    this.key = { who: [who].flat().filter(Boolean), things: things.flat().filter(Boolean).map(x => x.el || x) }; // prettier-ignore
+    this.shown = true;
+  }
+  endShot() {
+    this.key = null;
+  }
+  /* The high point, when there is one: it doesn't come every time, so shot() is for when it doesn't */
+  best(who, ...things) {
+    this.shot(who, ...things);
+    this.key.best = true;
+  }
+  /* the same for as long as ok() says so, whenever that is */
+  shotWhile(ok, ...what) {
+    let on = false;
+    this.tick(() => {
+      const is = !!ok();
+      if (is && !on) this.shot(...what);
+      if (!is && on) this.endShot();
+      on = is;
+      return true;
+    });
+  }
+  /* ---- how far it can go: `w` and `h` are all screens together, and those need not be as high as each other ---- */
+  /* the one screen the mascot is on, all of the page when it is a page */
+  get screen() {
+    return this.world.screen(this.pet.x, this.ground.y - 1);
+  }
+  /* From where to where something can fly past at this height, as far as you see it: x0 and x1. Ask before the
+     mascot leaves. half: how far it reaches up and down, for something so large that it would be cut off on the next screen */
+  sky(y, half) {
+    const { y0, y1 } = this.screen;
+    return this.world.view(this.pet.x, clamp(y, y0 + 1, y1 - 1), half);
+  }
+  /* so far down from the top of its screen to its feet, 0 to 1 */
+  down(k) {
+    return lerp(this.screen.y0, this.ground.y, k);
+  }
+  /* somewhere to drop something from: { x, y }, at the top of any of the screens */
+  above() {
+    const x = Math.random() * this.w,
+      s = this.world.screen(x, this.ground.y - 1);
+    return { x: clamp(x, s.x0, s.x1), y: s.y0 };
+  }
+  /* where a crowd can stand: the floor of every screen, each at its own height, or only the edge it is on when that is up on a window */
+  get grounds() {
+    const w = this.world,
+      s = this.ground;
+    if (!w.screens?.()?.length) return [{ x0: 0, x1: this.w, y: s.y }];
+    return s.place === 'floor' ? w.surfaces().filter(q => q.place === 'floor') : [s];
+  }
+  /* which side of what you see it is nearer to: -1 for the left one */
+  get wall() {
+    const { x0, x1 } = this.pet.view;
+    return this.pet.x < (x0 + x1) / 2 ? -1 : 1;
   }
   /* is there anything on the stage besides the mascot? */
   get busy() {
@@ -386,7 +469,7 @@ export class Scene {
     const w = this.world,
       pack = [...w.packs, ...w.cast].find(p => p.id === id),
       me = this.pet;
-    if (!pack || w.pets.some(p => p.id === id)) return null;
+    if (!pack || w.pets.some(p => p.pack.id === id)) return null;
     const bodies = 2 * me.half + pack.body.w * this.u,
       s = w.together.stage(me, bodies + free * 3 * this.u);
     free = clamp((s.x1 - s.x0 - bodies) / 3 / this.u, 4, free); // as much beside them as between them, for their arms
@@ -433,19 +516,21 @@ export class Scene {
     this.world.water?.end();
     return (this.sea = this.world.water = new Water(this.world, this.pet));
   }
-  /* the mascot itself, while the water carries it */
+  /* the mascot itself, while the water carries it, no further than the water goes */
   swim(x, speed = 30) {
     const p = this.pet,
       a = p.x,
-      b = clamp(x, p.half, this.w - p.half);
+      { x0, x1 } = this.sea ? this.sea.basin(p.x, p.y) : { x0: 0, x1: this.w },
+      b = clamp(x, x0 + p.half, Math.max(x0 + p.half, x1 - p.half));
     p.dir = b < a ? -1 : 1;
     this.set(p.pack.swim?.id || p.pack.moves.walk.id, { shadow: false });
     return this.carry((Math.abs(b - a) / (speed * this.u)) * 1000, t => {
       p.x = lerp(a, b, t);
     });
   }
-  /* A drawing of the pack's own that follows a path: path(t) gives { x, y, turn, flip, size, fade, o, cut: [left, right] }, x and y its middle. */
-  actor(id, ms, path, { onclick, behind, ...o } = {}, scale = 1) {
+  /* A drawing of the pack's own that follows a path: path(t) gives { x, y, turn, flip, size, fade, o, cut: [left, right] }, x and y its middle.
+     near: it is what the scene is about, so the picture is taken while it is no further than that from the mascot, see shot() */
+  actor(id, ms, path, { onclick, behind, near = 0, ...o } = {}, scale = 1) {
     if (this.still) return this.wait(200);
     const pack = this.pet.pack,
       c = el('canvas', 'pxm-extra', this.world.layer),
@@ -457,7 +542,8 @@ export class Scene {
     c.style.width = W + 'px';
     this.parts.add(c);
     let hit = false,
-      at = null;
+      at = null,
+      by = null;
     if (behind) c.classList.add('pxm-back'); // it passes behind everybody
     if (onclick) {
       c.classList.add('pxm-press');
@@ -487,7 +573,17 @@ export class Scene {
             if (p.flip) [a, b] = [b, a];
             s.clipPath = `inset(0 ${b}px 0 ${a}px)`;
           }
-          if (q < 1 && !hit) return true;
+          const on = q < 1 && !hit,
+            is = on && near && p.x > 0 && p.x < this.w && Math.abs(p.x - this.pet.x) < near * this.u;
+          if (is && !this.key) {
+            this.shot(this.pet, c);
+            by = this.key;
+          }
+          if (!is && by) {
+            if (this.key === by) this.endShot();
+            by = null;
+          }
+          if (on) return true;
           this.drop(c, 0);
           ok();
           return false;
@@ -581,6 +677,7 @@ export class Scene {
       return true;
     };
     if (step()) this.steps.add(step);
+    return e;
   }
   /* ---- effects ---- */
   bit(x, y, { color = '#fff', size = 6, to = [[0, 40, 0]], ms = 700, delay = 0, text, easing = 'linear' } = {}) {

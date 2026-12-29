@@ -9,9 +9,10 @@ Comment avoir les mascottes, un guide pour chaque endroit où elles peuvent vivr
 - [ChatGPT](chatgpt.md), un pet flottant pour l'app de bureau
 - [OpenCode](opencode.md), un plugin pour l'app de bureau et le terminal
 - [Pi](pi.md), une extension pour le terminal
+- [ComfyUI](comfyui.md), une extension pour le canevas et le mode App
 - [Windows](windows.md), une app pour le bureau lui-même
 - [Linux](linux.md), une app pour le bureau lui-même
 
 Chaque endroit a ses propres mascottes. Niveaux, pièces et vêtements ne voyagent pas de l'un à l'autre.
 
-Une mascotte à toi marche dans DeepSeek Harness : [crée-en une](https://dumiflex.github.io/pixel-mascots/make.html).
+Une mascotte à toi marche dans DeepSeek Harness : [crée-en une](https://mascots.dumiflex.dev/make.html).

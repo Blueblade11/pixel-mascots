@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Alle neun Maskottchen in einer Reihe. Rollo kommt an einem Draht herunter, um einen Keks zu holen, Brick schneidet ihn durch, Gus bekommt die Schuld und isst den Keks. Ein Felsbrocken überrollt die meisten, und am Ende gibt es ein Gruppenfoto."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Alle neun Maskottchen in einer Reihe. Rollo kommt an einem Draht herunter, um einen Keks zu holen, Brick schneidet ihn durch, Gus bekommt die Schuld und isst den Keks. Ein Felsbrocken überrollt die meisten, und am Ende gibt es ein Gruppenfoto."></a>
 
 # Pixel-Maskottchen
 
@@ -12,11 +12,12 @@ Kleine lebendige Maskottchen, in Code gezeichnet. Keine Bilder, keine Bibliothek
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Sieh dir **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** und **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** live an, oder **[alle auf einmal](https://dumiflex.github.io/pixel-mascots/together.html)**: klicken, werfen, eine Nachricht schicken, anklicken, was sie dir bringen, oder sie einfach machen lassen und zuschauen.
+Sieh dir **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)** und **[Dunk](https://mascots.dumiflex.dev/dunk.html)** live an, oder **[alle auf einmal](https://mascots.dumiflex.dev/together.html)**: klicken, werfen, eine Nachricht schicken, anklicken, was sie dir bringen, oder sie einfach machen lassen und zuschauen.
 
 ## Wo sie leben
 
@@ -27,6 +28,7 @@ Sieh dir **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Ro
 | <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | Eines von ihnen, von dir angezogen, schwebt über deinen Fenstern und reagiert auf deine Chats                | Fertig, wird auf der Website gemacht | [Anleitung](guides/chatgpt.md)          |
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | Auf dem Nachrichtenfeld, in der Desktop-App und im Terminal                                                  | Fertig, auf npm                      | [Anleitung](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Auf dem Nachrichtenfeld, in jedem Terminal. Sie folgen deinen Chats                                          | Fertig, auf npm                      | [Anleitung](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Auf deinen Nodes und an den Rändern der Arbeitsfläche. Sie gehen zu dem Node, der gerade arbeitet            | Fertig, im Manager                   | [Anleitung](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Auf der Taskleiste und den Kanten deiner Fenster, mit jedem Programm                                         | Testversion zum Herunterladen        | [Anleitung](guides/windows.md)          |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | Am unteren Bildschirmrand und, wo der Desktop es erlaubt, auf den Kanten deiner Fenster                      | Testversion zum Herunterladen        | [Anleitung](guides/linux.md)            |
 
@@ -110,7 +112,7 @@ Es gibt 152 Animationen, jede auch als GIF in [`mascots/dunk/gifs/`](../../masco
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus hüpft auf Morel, einem Pilz aus der Startdatei"></p>
 
-Zeichne mindestens zwei Animationen, schreib auf, was es kann, und es lebt mit den anderen: **[mach dein eigenes](https://dumiflex.github.io/pixel-mascots/make.html)**. Ganz ohne Programmieren. Die Startdatei liegt in [`starter/`](../../starter), mit [jedem Feld](../../starter/FORMAT.md). Codex-Pets und Sheets aus Aseprite gehen auch.
+Zeichne mindestens zwei Animationen, schreib auf, was es kann, und es lebt mit den anderen: **[mach dein eigenes](https://mascots.dumiflex.dev/make.html)**. Ganz ohne Programmieren. Die Startdatei liegt in [`starter/`](../../starter), mit [jedem Feld](../../starter/FORMAT.md). Codex-Pets und Sheets aus Aseprite gehen auch. Zeig es allen an der **[Pinnwand](https://mascots.dumiflex.dev/board.html)**, oder nimm eines mit, das jemand anderes gemacht hat.
 
 ## Emojis
 
@@ -153,7 +155,9 @@ Du brauchst nur [`mascots/cobble/art.js`](../../mascots/cobble/art.js).
 | [`claude/`](../../claude)     | Das Plugin für Claude, für den Code-Tab der Desktop-App                                                                                                                |
 | [`opencode/`](../../opencode) | Das Plugin für OpenCode, für die Desktop-App und das Terminal                                                                                                          |
 | [`pi/`](../../pi)             | Die Erweiterung für Pi, für das Terminal                                                                                                                               |
+| [`comfyui/`](../../comfyui)   | Die Erweiterung für ComfyUI, für die Arbeitsfläche und den App-Modus                                                                                                   |
 | [`desktop/`](../../desktop)   | Die App für den Windows-Desktop                                                                                                                                        |
+| [`relay/`](../../relay)       | Der kleine Server, über den sich die Maskottchen von Freunden besuchen                                                                                                 |
 | [`docs/`](..)                 | [Anleitungen](guides/README.md) für jeden Ort, an dem sie leben, [der Standard für unsere Maskottchen](../MASCOTS.md) (Englisch), und wie Releases ablaufen            |
 | [`starter/`](../../starter)   | Ein Maskottchen aus Bildern, mit dem du dein eigenes anfangen kannst, und jedes Feld des Formats                                                                       |
 | [`dist/`](../../dist)         | Der Player und alle Maskottchen in einer Datei, erzeugt mit `npm run build`                                                                                            |

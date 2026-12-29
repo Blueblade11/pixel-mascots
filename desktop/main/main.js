@@ -23,18 +23,22 @@ import {
 } from 'electron';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as backups from './backup.js';
 import { choose, cleanOwn, files, staysOff } from './files.js';
+import { createFriends } from './friends.js';
 import { cleanEar, createEar } from './ear.js';
 import { createHooks } from './hooks.js';
 import { journal } from './journal.js';
+import { gallery } from './gallery.js';
 import { newest } from './newest.js';
 import { fileName, kindOf } from './pictures.js';
 import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
 import { thief } from './thief.js';
+import { createStream } from './stream.js';
 import * as clocks from './timer.js';
 import { TOOLS, createTools } from './tools.js';
 
@@ -70,6 +74,8 @@ const X11 = '--ozone-platform=x11',
 
 app.setAppUserModelId?.('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+/* or Chromium stops drawing the stream window as soon as a game covers it, and it stands still in the stream */
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 if (process.env.PIXEL_MASCOTS_DATA) app.setPath('userData', process.env.PIXEL_MASCOTS_DATA); // for tests
 const data = path.join(app.getPath('userData'), 'mascots'),
   store = files(data);
@@ -141,6 +147,22 @@ async function start() {
     else if (['panel', 'out'].includes(kind)) waiting.set(kind, value);
   };
 
+  /* ---- the window for streams, see stream.js ---- */
+  const ids = new WeakMap(),
+    idOf = w => ids.get(w) || (ids.set(w, win.handleOf(w)), ids.get(w)),
+    onAir = createStream({
+      own: () => own,
+      keep: change => set({ stream: { ...own.stream, ...change } }),
+      tell: (kind, value) => {
+        if (kind === 'panel') sleep(false);
+        send(kind, value);
+      },
+      kept: () => ({ settings: store.read('settings'), save: store.read('save') }),
+      icon: icon(linux ? 'app.png' : 'app.ico'),
+      hush: !!process.env.PIXEL_MASCOTS_NO_KEYS,
+    }),
+    ours = () => [hwnd, ...onAir.windows.map(idOf)];
+
   /* ---- the window ---- */
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
   const scale = () => screen.getPrimaryDisplay().scaleFactor,
@@ -176,7 +198,8 @@ async function start() {
     overlay.setContentProtection(own.private);
     const { webContents: page } = overlay;
     page.setWindowOpenHandler(({ url }) => {
-      if (/^https:\/\/(dumiflex\.github\.io|github\.com)\//.test(url) || TIP.test(url)) shell.openExternal(url);
+      if (/^https:\/\/(mascots\.dumiflex\.dev|dumiflex\.github\.io|github\.com)\//.test(url) || TIP.test(url))
+        shell.openExternal(url);
       return { action: 'deny' };
     });
     page.on('will-navigate', e => e.preventDefault());
@@ -190,7 +213,9 @@ async function start() {
       if (!app.quitting) e.preventDefault(); // Alt+F4 in the panel closes nothing but the panel
       send('panel', false);
     });
-    overlay.on('blur', () => panel && !app.quitting && typing(false));
+    /* Letting go of the keyboard also pushes whatever lies behind us to the front. While Windows is asked for its share window
+       that would take the front from the one who asks, and nothing would open. So that waits (see `share`) */
+    overlay.on('blur', () => panel && !app.quitting && !sharing?.busy() && typing(false));
     overlay.loadFile(path.join(here, '../page/index.html'));
   }
   /* Nobody is out: the page goes too, and gives back what it took. It is read again when you open the panel or call them */
@@ -244,7 +269,7 @@ async function start() {
   function look(fresh) {
     if (!ready) return false;
     if (fresh) {
-      cached = win.windows([hwnd]).map(shakes.still);
+      cached = win.windows(ours()).map(shakes.still);
       playing = win.playing();
       if (shown) win.above(hwnd);
     } else {
@@ -352,7 +377,7 @@ async function start() {
      is in it. null is our own */
   function inFront() {
     const id = win.front(),
-      r = id && id !== hwnd && win.rectOf(id);
+      r = id && !ours().includes(id) && win.rectOf(id);
     if (!r) return null;
     const s = scale(),
       o = all(),
@@ -367,6 +392,14 @@ async function start() {
     if (s < 1) send('front', inFront());
     send('idle', s);
   }, 1000);
+  /* friends' mascots: only while somebody is out, and only when you have switched it on */
+  const friends = createFriends({
+      read: () => store.read('friends'),
+      write: x => store.write('friends', x),
+      tell: x => send('friends', x),
+      hear: x => send('friend', x),
+    }),
+    there = () => friends.out(out && !rest && ready);
   const lock = on => () => {
     locked = on;
     send('locked', on);
@@ -376,6 +409,7 @@ async function start() {
   powerMonitor.on('unlock-screen', lock(false));
   powerMonitor.on('suspend', lock(true));
   powerMonitor.on('resume', lock(false));
+  powerMonitor.on('resume', friends.woke);
   let plays = false;
   win.music?.(on => {
     plays = on;
@@ -530,6 +564,8 @@ async function start() {
       said = '';
       send('music', music);
       send('time', time);
+      send('friends', friends.state());
+      there();
       spread(true);
       look(true); // where everything is comes first
       for (const [kind, value] of waiting) send(kind, value);
@@ -541,9 +577,12 @@ async function start() {
     mine((kind, value) => {
       if (done || !['settings', 'save'].includes(kind) || !value || typeof value !== 'object') return;
       store.write(kind, value);
+      onAir.hear({ [kind]: value });
       if (kind !== 'settings' || out === (value.on !== false)) return;
       out = !out;
       if (out) sleep(false);
+      there();
+      onAir.turn(out);
       menu();
     }),
   );
@@ -553,6 +592,7 @@ async function start() {
     rest = on;
     said = '';
     listen();
+    there();
     if (rest) return shut();
     lastAll = lastScreens = 0;
     open();
@@ -581,8 +621,10 @@ async function start() {
   );
   /* The panel has a name to type in, so it takes the keyboard when it opens and when you click into it, and leaves it again
      as soon as you go on in another window */
+  let keys = false; // could it have the keyboard?
   const typing = on => {
     if (process.env.PIXEL_MASCOTS_NO_KEYS) return; // for trying it out beside somebody who is typing or playing
+    keys = on;
     overlay.setFocusable(on);
     overlay.setSkipTaskbar(true);
     if (on) overlay.focus();
@@ -594,6 +636,7 @@ async function start() {
       if (panel === !!on) return;
       panel = !!on;
       if (panel) sleep(false);
+      if (!panel && sharing?.busy()) return; // Windows' share window has it, or is about to
       typing(panel);
       if (panel || process.env.PIXEL_MASCOTS_NO_KEYS) return;
       if (!win.back) overlay.blur();
@@ -617,7 +660,8 @@ async function start() {
       app.quit();
       return;
     }
-    overlay.setContentProtection(own.private);
+    overlay?.setContentProtection(own.private);
+    onAir.turn(out);
     listen();
     shortcuts();
     said = '';
@@ -636,6 +680,21 @@ async function start() {
   ipcMain.on(
     'time',
     mine((what, value) => asked(what, value)),
+  );
+  ipcMain.on(
+    'friends',
+    mine((what, value) => {
+      if (what === 'copy') clipboard.writeText(friends.state().code);
+      else friends.say(what, value);
+    }),
+  );
+  ipcMain.on(
+    'stream',
+    mine((what, value) => {
+      if (what === 'set') set({ stream: { ...own.stream, ...value } });
+      else if (what === 'find') onAir.find(value === 'lines');
+      else if (['save', 'looks', 'does'].includes(what)) onAir.hear({ [what]: value });
+    }),
   );
   ipcMain.on(
     'tools',
@@ -661,6 +720,8 @@ async function start() {
         )
       : null,
   );
+  /* who is in the gallery of the book. The same once a day, with the same switch */
+  ipcMain.handle('gallery', e => (e.sender === overlay?.webContents ? gallery((...a) => net.fetch(...a)) : null));
   /* the programs that are open, and the ones you have chosen something for */
   const icons = new Map();
   ipcMain.handle('programs', async e => {
@@ -736,7 +797,7 @@ async function start() {
   };
   answer('save', (bytes, name) => {
     const id = kindOf(bytes);
-    return id ? saveAs(bytes, fileName(name), { id, name: id === 'gif' ? 'GIF' : 'PNG' }, 'pictures') : false;
+    return id ? saveAs(bytes, fileName(name), { id, name: id.toUpperCase() }, 'pictures') : false;
   });
   /* A still picture is copied as a picture. A moving one would stand still like that, so it is copied as a file, the way a
      file manager does it. That file stays until the next one is copied, because it is only read when it is pasted */
@@ -753,11 +814,46 @@ async function start() {
     if (!id) return false;
     try {
       let what = { 'image/png': new Blob([bytes], { type: 'image/png' }) };
-      if (id === 'gif') {
+      if (id !== 'png') {
         what = { 'text/uri-list': pathToFileURL(alone(COPIED, bytes, name, id)).href };
       }
       await clipboard.write([new ClipboardItem(what)]);
       return await clipboard.has(Object.keys(what)[0]);
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+      return false;
+    }
+  });
+  /* A card by airmail comes in: the picture you copied, or one you choose. Its bytes, null when you changed your mind, false when
+     there is none */
+  const CARD = 20e6; // bytes a picture of a card has at most
+  const opened = async file => {
+    const { size } = await stat(file);
+    return size < CARD && /\.(png|jpe?g|webp)$/i.test(file) && new Uint8Array(await readFile(file));
+  };
+  answer('mail', async how => {
+    try {
+      if (how === 'open') {
+        const { filePaths: [file] = [] } = await question(dialog.showOpenDialog, {
+          defaultPath: app.getPath('downloads'),
+          filters: [{ name: 'PNG, JPEG, WebP', extensions: ['png', 'jpg', 'jpeg', 'webp'] }],
+          properties: ['openFile'],
+        });
+        return file ? await opened(file) : null;
+      }
+      for (const item of await clipboard.read()) {
+        const type = ['image/png', 'image/jpeg', 'image/webp'].find(x => item.types.includes(x));
+        if (type) {
+          const blob = await item.getType(type);
+          return blob.size < CARD && new Uint8Array(await blob.arrayBuffer());
+        }
+        if (item.types.includes('text/uri-list')) {
+          const l = await item.getType('text/uri-list'),
+            at = (typeof l === 'string' ? l : await l.text()).split(/\r?\n/).find(x => x.startsWith('file:'));
+          if (at) return await opened(fileURLToPath(at));
+        }
+      }
+      return false;
     } catch (e) {
       console.error('pixel mascots:', e.message);
       return false;
@@ -802,7 +898,9 @@ async function start() {
     if (!sharing || !id || !shown || ![x, y].every(Number.isFinite)) return false;
     try {
       const file = alone(path.join(data, 'shared'), bytes, name, id);
-      await sharing.share(file, fileName(name), shown.x0 + x * scale(), shown.y0 + y * scale());
+      await sharing.share(file, fileName(name), shown.x0 + x * scale(), shown.y0 + y * scale(), () => {
+        if (keys && !app.quitting && !overlay.isDestroyed() && !overlay.isFocused()) typing(false);
+      });
       return true;
     } catch (e) {
       console.error('pixel mascots:', e.message);
@@ -916,11 +1014,14 @@ async function start() {
     app.quitting = true;
     globalShortcut.unregisterAll();
     shakes.stop();
+    friends.stop();
+    onAir.stop();
     win.end?.();
   });
   app.on('window-all-closed', () => rest || app.quit());
   shortcuts();
   open();
+  onAir.turn(out);
   listen();
   turn();
 }

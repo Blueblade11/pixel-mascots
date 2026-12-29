@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Все девять маскотов в ряд. Rollo спускается на тросе за печеньем, Brick перерезает трос, виноватым считают Gus, и он съедает печенье. Валун прокатывается почти по всем, а в конце общая фотография."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Все девять маскотов в ряд. Rollo спускается на тросе за печеньем, Brick перерезает трос, виноватым считают Gus, и он съедает печенье. Валун прокатывается почти по всем, а в конце общая фотография."></a>
 
 # Пиксельные маскоты
 
@@ -12,11 +12,12 @@
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Посмотри на **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** и **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** вживую или на **[всех сразу](https://dumiflex.github.io/pixel-mascots/together.html)**: нажимай, бросай, отправь сообщение, нажми на то, что тебе принесли, или оставь их в покое и наблюдай.
+Посмотри на **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)** и **[Dunk](https://mascots.dumiflex.dev/dunk.html)** вживую или на **[всех сразу](https://mascots.dumiflex.dev/together.html)**: нажимай, бросай, отправь сообщение, нажми на то, что тебе принесли, или оставь их в покое и наблюдай.
 
 ## Где они живут
 
@@ -27,6 +28,7 @@
 | <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | Один из них, одетый тобой, парит над окнами и реагирует на твои чаты                                | Готово, делается на сайте       | [Руководство](guides/chatgpt.md)          |
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | На поле сообщения, в приложении для компьютера и в терминале                                        | Готово, в npm                   | [Руководство](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | На поле сообщения, в любом терминале. Они следят за твоими чатами                                   | Готово, в npm                   | [Руководство](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | На твоих узлах и по краям холста. Идут к узлу, который сейчас работает                              | Готово, в Manager               | [Руководство](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Вдоль панели задач и краёв твоих окон, с любой программой                                           | Тестовая версия, можно скачать  | [Руководство](guides/windows.md)          |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | По нижнему краю экрана и, где рабочий стол позволяет, по краям твоих окон                           | Тестовая версия, можно скачать  | [Руководство](guides/linux.md)            |
 
@@ -110,7 +112,7 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus прыгает на Morel, грибе из файла-заготовки"></p>
 
-Нарисуй хотя бы две анимации, запиши, что он умеет, и он будет жить с остальными: **[сделай своего](https://dumiflex.github.io/pixel-mascots/make.html)**. Без программирования. Заготовка лежит в [`starter/`](../../starter), там же [все поля](../../starter/FORMAT.md). Подойдут и питомцы Codex, и листы из Aseprite.
+Нарисуй хотя бы две анимации, запиши, что он умеет, и он будет жить с остальными: **[сделай своего](https://mascots.dumiflex.dev/make.html)**. Без программирования. Заготовка лежит в [`starter/`](../../starter), там же [все поля](../../starter/FORMAT.md). Подойдут и питомцы Codex, и листы из Aseprite. Покажи его всем на **[доске](https://mascots.dumiflex.dev/board.html)** или забери себе того, кого сделал кто-то другой.
 
 ## Эмодзи
 
@@ -153,7 +155,9 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 | [`claude/`](../../claude)     | Плагин для Claude, для вкладки Code в приложении                                                                                                           |
 | [`opencode/`](../../opencode) | Плагин для OpenCode, для приложения и терминала                                                                                                            |
 | [`pi/`](../../pi)             | Расширение для Pi, для терминала                                                                                                                           |
+| [`comfyui/`](../../comfyui)   | Расширение для ComfyUI, для холста и режима приложения                                                                                                     |
 | [`desktop/`](../../desktop)   | Приложение для рабочего стола Windows                                                                                                                      |
+| [`relay/`](../../relay)       | Небольшой сервер, через который маскоты друзей ходят друг к другу в гости                                                                                  |
 | [`docs/`](..)                 | [Руководства](guides/README.md) для каждого места, где они живут, [стандарт для наших маскотов](../MASCOTS.md) (на английском) и как выходят версии        |
 | [`starter/`](../../starter)   | Маскот из картинок, с которого можно начать своего, и все поля формата                                                                                     |
 | [`dist/`](../../dist)         | Проигрыватель и все маскоты в одном файле, его создаёт `npm run build`                                                                                     |
