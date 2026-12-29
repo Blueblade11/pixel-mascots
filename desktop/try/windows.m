@@ -152,7 +152,8 @@ static NSString *obey(NSArray<NSString *> *c, NSString *dir) {
   else if ([what isEqual:@"close"]) { [f close]; [forms removeObjectForKey:c[1]]; }
   else if ([what isEqual:@"mouse"]) {
     CGPoint was = pointer(), p = CGPointMake(n(1), n(2));
-    mouse(held ? kCGEventLeftMouseDragged : kCGEventMouseMoved, p, p.x - was.x, p.y - was.y);
+    /* a hand that holds still sends nothing, and it would look like typing */
+    if (held || hypot(p.x - was.x, p.y - was.y) >= 0.5) mouse(held ? kCGEventLeftMouseDragged : kCGEventMouseMoved, p, p.x - was.x, p.y - was.y);
   } else if ([what isEqual:@"pull"]) { /* dx dy times: the way a hand moves the mouse, a bit at each tick */
     int dx = n(1), dy = n(2);
     for (int i = 0; i < n(3); i++) [steps addObject:^{
