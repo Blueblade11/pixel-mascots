@@ -61,7 +61,6 @@ for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); 
   const PARTS = { scenes: 'player/backgrounds/index.js' };
   const files = await build({
     ...small,
-    minifyIdentifiers: true, // what they share is close to the 1 MB otherwise
     banner: { js: banner },
     bundle: true,
     splitting: true,

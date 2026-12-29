@@ -1146,9 +1146,9 @@ hide:{13:"colours",30:"colours"},"fish-show":{13:"glad"},revive:{9:"eek",26:"coo
 ad"},"steal-fine":{5:"fire",21:"crackle",29:"coo",36:"fire",50:"crackle",63:"sad"},"steal-saber":{6:"saber",27:"tongue",49:"saber",79:"giggle"},"steal-snap":{11:"twinkle",25:"pop",
 46:"wind",66:"splat",85:"giggle"},"hang-dangle":{9:"creak",19:"creak",30:"creak",41:"eek"},"egg-spider":{4:"temple",6:"whoosh",30:"hello"},"egg-spin":{5:"whoosh"},"hang-shiver":{4:"\
 eek",16:"tick",30:"tick",42:"tick"},"egg-run":{1:"chase",2:"eek",24:"step"},"egg-hit":{3:"splat",14:"snow",25:"sad"},"egg-nose":{13:"coo",30:"gulp"},"egg-lick":{13:"slurp"},lamp:{70:"\
-happy"},unlamp:{},flick:{1:"whoosh"},"egg-ew":{8:"splat",20:"eek",34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"\
-snow",13:"thump",30:"eek"},"egg-fin":{2:"tiptoe"},"egg-land":{9:"boom",25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"fire",33:"glad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"eg\
-g-saucer":{4:"space",5:"ufo"},"egg-chute":{2:"wind",4:"romance",30:"glad"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleigh":{2:"snowtune",5:"bell",28:"bell",36:"glad"},"egg-firefly":{
+glad"},unlamp:{},flick:{1:"whoosh"},"egg-ew":{8:"splat",20:"eek",34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"s\
+now",13:"thump",30:"eek"},"egg-fin":{2:"tiptoe"},"egg-land":{9:"boom",25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"fire",33:"glad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"egg\
+-saucer":{4:"space",5:"ufo"},"egg-chute":{2:"wind",4:"romance",30:"glad"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleigh":{2:"snowtune",5:"bell",28:"bell",36:"glad"},"egg-firefly":{
 5:"buzz",25:"tongue",39:"twinkle"},"egg-rein":{2:"snowtune",4:"bell",28:"bell"},"egg-bubble":{1:"bubbles",4:"musicbox",36:"pop"},"egg-ghost":{7:"ufo",24:"giggle",38:"giggle"},"egg-\
 magic":{1:"drum",2:"magicshow",25:"pop",37:"twinkle"},"egg-hat":{1:"magicshow",22:"pop",36:"eek"},"egg-dodge":{6:"dojo",7:"whoosh",20:"whoosh",33:"giggle"},"egg-bullet":{1:"space",
 4:"whoosh"},"egg-pipe":{4:"slide"},"egg-coin":{4:"coin"},"egg-chomp":{1:"munch",2:"arcade",16:"munch",32:"munch"},"egg-spook":{2:"tiptoe"},"egg-runner":{2:"arcade",30:"hop"},"egg-o\

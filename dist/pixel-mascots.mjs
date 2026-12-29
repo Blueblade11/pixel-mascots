@@ -4091,8 +4091,8 @@ return!!(this.roof?this.pack.hang?.states[state]:this.pack.states[state])}pick(s
 idle)[0]:one(this.roof&&this.pack.hang?.states[state]||this.pack.states[state]||this.pack.states.idle)}idle(){return this.pick(this.world.calm()||this.world.together?.hush?.open?"q\
 uiet":"idle")}quietly(){return!!this.world.calm()&&!(this.scene||this.cast||this.part)}rest(){if(this.world.gone)return;let under2=this.world.spots.under(this);under2?under2.rest(this):
 this.loop(this.idle())}loop(id4,o={}){let had=o.item&&o.item===this.item;this.player.play(id4,{dir:this.dir,...had&&{had,steady:!0},...this.empty(id4===this.pack.moves.carry?.id,o),
-cycles:0})}empty(holds2,o={}){return holds2&&!o.item&&this.pack.hands?{...o,item:lend2(this.pack,"nothing")}:o}async play(id4,o={}){this.settles(id4,o)&&await this.nests(o)||(this.
-pack.chains?.[this.player.id]?.includes(id4)||await this.away(),this.seen(id4),await this._(this.player.play(id4,{dir:this.dir,...o})))}settles(id4,o){let{spot:spot2}=this.pack;return!!spot2&&
+cycles:0})}empty(holds2,o={}){return holds2&&!o.item&&this.pack.hands?{...o,item:lend2(this.pack,"nothing")}:o}async play(id4,o={}){this.nestles(id4,o)&&await this.nests(o)||(this.
+pack.chains?.[this.player.id]?.includes(id4)||await this.away(),this.seen(id4),await this._(this.player.play(id4,{dir:this.dir,...o})))}nestles(id4,o){let{spot:spot2}=this.pack;return!!spot2&&
 (id4===spot2.build||!!spot2.leads?.includes(id4)&&!o.skip&&!o.item&&!["secret","group"].includes(this.busy))}async nests(o){let n=this.world.spots.of(this);if(n.on&&(n.def.tools&&n.
 sitter?n.sitter===this:n.reached(this)))await n.enter(this);else if(!await n.build(this))return o.cycles??=4,!1;return o.cycles&&await this.wait(4e3),!0}away(){return this.player.finish()?
 this._(new Promise(ok2=>{this.player.done=ok2})):this._()}reaction(on2,q,what2){let l=this.pack.reacts?.filter(x=>x.on===on2&&(!x.of||x.of===q?.id||x.of===`${q?.id}:${what2}`)&&Math.
@@ -9216,19 +9216,19 @@ urs",37:"scribble"},"hang-music":{1:"lofi"},"hang-wave":{6:"hello"},slide:{6:"ic
 ek",26:"coo"},edge:{17:"eek",34:"coo"},"steal-mirror":{14:"accordion",25:"coo",44:"twinkle",68:"colours",90:"glad"},"steal-fine":{5:"fire",21:"crackle",29:"coo",36:"fire",50:"crack\
 le",63:"sad"},"steal-saber":{6:"saber",27:"tongue",49:"saber",79:"giggle"},"steal-snap":{11:"twinkle",25:"pop",46:"wind",66:"splat",85:"giggle"},"hang-dangle":{9:"creak",19:"creak",
 30:"creak",41:"eek"},"egg-spider":{4:"temple",6:"whoosh",30:"hello"},"egg-spin":{5:"whoosh"},"hang-shiver":{4:"eek",16:"tick",30:"tick",42:"tick"},"egg-run":{1:"chase",2:"eek",24:"\
-step"},"egg-hit":{3:"splat",14:"snow",25:"sad"},"egg-nose":{13:"coo",30:"gulp"},"egg-lick":{13:"slurp"},lamp:{70:"happy"},unlamp:{},flick:{1:"whoosh"},"egg-ew":{8:"splat",20:"eek",
-34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"snow",13:"thump",30:"eek"},"egg-fin":{2:"tiptoe"},"egg-land":{9:"b\
-oom",25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"fire",33:"glad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"egg-saucer":{4:"space",5:"ufo"},"egg-chute":{2:"wind",4:"romance",30:"\
-glad"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleigh":{2:"snowtune",5:"bell",28:"bell",36:"glad"},"egg-firefly":{5:"buzz",25:"tongue",39:"twinkle"},"egg-rein":{2:"snowtune",4:"be\
-ll",28:"bell"},"egg-bubble":{1:"bubbles",4:"musicbox",36:"pop"},"egg-ghost":{7:"ufo",24:"giggle",38:"giggle"},"egg-magic":{1:"drum",2:"magicshow",25:"pop",37:"twinkle"},"egg-hat":{
-1:"magicshow",22:"pop",36:"eek"},"egg-dodge":{6:"dojo",7:"whoosh",20:"whoosh",33:"giggle"},"egg-bullet":{1:"space",4:"whoosh"},"egg-pipe":{4:"slide"},"egg-coin":{4:"coin"},"egg-cho\
-mp":{1:"munch",2:"arcade",16:"munch",32:"munch"},"egg-spook":{2:"tiptoe"},"egg-runner":{2:"arcade",30:"hop"},"egg-over":{5:"lose",28:"sad"},"egg-cut":{1:"eek"},"egg-cut-end":{1:"sp\
-lat",17:"sad",38:"colours"},"egg-wire":{1:"spy",30:"tick"},"egg-disco":{1:"disco"},"egg-plane":{2:"romance",4:"whoosh"},"egg-eyes":{2:"tiptoe",42:"eek"}},soft:{types:{1:"tongue",9:"\
-tongue",17:"tongue",25:"tongue",33:"tongue",41:"tongue"},"idle-calm":{13:"coo"},"idle-sway":{13:"coo"},"idle-front":{13:"hello"},look:{13:"coo",30:"coo"},"think-slots":{7:"tick",25:"\
-tick"},"think-eyes":{13:"coo"},"work-laptop":{3:"keys",13:"keys",24:"keys",34:"keys",43:"keys"},"work-pencil":{1:"scribble",13:"scribble",25:"scribble",37:"scribble",47:"scribble"},
-"search-glass":{13:"coo"},"search-book":{13:"page",25:"page",37:"page"},"sleep-flat":{10:"snore"},"sleep-cap":{10:"snore"},sneak:{8:"step",20:"step",32:"step"},hang:{22:"coo"},"han\
-g-sleep":{10:"snore"},hold:{13:"coo"},"hang-front":{13:"hello"},"hang-read":{13:"page",37:"page"}}}}})(HOME);(function(globalThis2,module){(root=>{let INK20="#17131f",WHITE2="#ffff\
-ff",PAPER2="#fbf5ea",layer=()=>new Array(8320).fill(null),M=[1,0,0,1,0,0],at3=(x,y)=>[M[0]*x+M[2]*y+M[4],M[1]*x+M[3]*y+M[5]],inFrame=(dx,dy,a2,cx2,cy2,fn2)=>{let o=M,c=Math.cos(a2),
+step"},"egg-hit":{3:"splat",14:"snow",25:"sad"},"egg-nose":{13:"coo",30:"gulp"},"egg-lick":{13:"slurp"},lamp:{70:"glad"},unlamp:{},flick:{1:"whoosh"},"egg-ew":{8:"splat",20:"eek",34:"\
+sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"snow",13:"thump",30:"eek"},"egg-fin":{2:"tiptoe"},"egg-land":{9:"boom",
+25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"fire",33:"glad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"egg-saucer":{4:"space",5:"ufo"},"egg-chute":{2:"wind",4:"romance",30:"gla\
+d"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleigh":{2:"snowtune",5:"bell",28:"bell",36:"glad"},"egg-firefly":{5:"buzz",25:"tongue",39:"twinkle"},"egg-rein":{2:"snowtune",4:"bell",
+28:"bell"},"egg-bubble":{1:"bubbles",4:"musicbox",36:"pop"},"egg-ghost":{7:"ufo",24:"giggle",38:"giggle"},"egg-magic":{1:"drum",2:"magicshow",25:"pop",37:"twinkle"},"egg-hat":{1:"m\
+agicshow",22:"pop",36:"eek"},"egg-dodge":{6:"dojo",7:"whoosh",20:"whoosh",33:"giggle"},"egg-bullet":{1:"space",4:"whoosh"},"egg-pipe":{4:"slide"},"egg-coin":{4:"coin"},"egg-chomp":{
+1:"munch",2:"arcade",16:"munch",32:"munch"},"egg-spook":{2:"tiptoe"},"egg-runner":{2:"arcade",30:"hop"},"egg-over":{5:"lose",28:"sad"},"egg-cut":{1:"eek"},"egg-cut-end":{1:"splat",
+17:"sad",38:"colours"},"egg-wire":{1:"spy",30:"tick"},"egg-disco":{1:"disco"},"egg-plane":{2:"romance",4:"whoosh"},"egg-eyes":{2:"tiptoe",42:"eek"}},soft:{types:{1:"tongue",9:"tong\
+ue",17:"tongue",25:"tongue",33:"tongue",41:"tongue"},"idle-calm":{13:"coo"},"idle-sway":{13:"coo"},"idle-front":{13:"hello"},look:{13:"coo",30:"coo"},"think-slots":{7:"tick",25:"ti\
+ck"},"think-eyes":{13:"coo"},"work-laptop":{3:"keys",13:"keys",24:"keys",34:"keys",43:"keys"},"work-pencil":{1:"scribble",13:"scribble",25:"scribble",37:"scribble",47:"scribble"},"\
+search-glass":{13:"coo"},"search-book":{13:"page",25:"page",37:"page"},"sleep-flat":{10:"snore"},"sleep-cap":{10:"snore"},sneak:{8:"step",20:"step",32:"step"},hang:{22:"coo"},"hang\
+-sleep":{10:"snore"},hold:{13:"coo"},"hang-front":{13:"hello"},"hang-read":{13:"page",37:"page"}}}}})(HOME);(function(globalThis2,module){(root=>{let INK20="#17131f",WHITE2="#fffff\
+f",PAPER2="#fbf5ea",layer=()=>new Array(8320).fill(null),M=[1,0,0,1,0,0],at3=(x,y)=>[M[0]*x+M[2]*y+M[4],M[1]*x+M[3]*y+M[5]],inFrame=(dx,dy,a2,cx2,cy2,fn2)=>{let o=M,c=Math.cos(a2),
 s=Math.sin(a2),e2=cx2+dx-c*cx2+s*cy2,f=cy2+dy-s*cx2-c*cy2;M=[o[0]*c+o[2]*s,o[1]*c+o[3]*s,-o[0]*s+o[2]*c,-o[1]*s+o[3]*c,o[0]*e2+o[2]*f+o[4],o[1]*e2+o[3]*f+o[5]],fn2(),M=o},planted=(x,y,fn2)=>{
 let o=M,a2=Math.round(x),b=Math.round(y),[u,v]=at3(x,y);M=[...o.slice(0,4),Math.round(u)-o[0]*a2-o[2]*b,Math.round(v)-o[1]*a2-o[3]*b];try{return fn2(a2,b)}finally{M=o}},still3=fn2=>{
 let o=M;M=[1,0,0,1,0,0],fn2(),M=o},level=(x,y,fn2)=>{let o=M,[u,v]=at3(x,y),k=Math.round(Math.atan2(o[1],o[0])/Math.PI*2)*Math.PI/2,c=Math.round(Math.cos(k)),s=Math.round(Math.sin(

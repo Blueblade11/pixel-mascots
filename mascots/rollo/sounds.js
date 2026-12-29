@@ -305,7 +305,7 @@
       'egg-hit': { 3: 'splat', 14: 'snow', 25: 'sad' },
       'egg-nose': { 13: 'coo', 30: 'gulp' },
       'egg-lick': { 13: 'slurp' },
-      lamp: { 70: 'happy' },
+      lamp: { 70: 'glad' },
       unlamp: {},
       flick: { 1: 'whoosh' },
       'egg-ew': { 8: 'splat', 20: 'eek', 34: 'sad' },
