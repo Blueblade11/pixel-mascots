@@ -66,19 +66,24 @@ const shot = name => tell(`shot ${path.join(out, `games-${++n}-${name}.png`)}`),
   /* over its head and through the small menu, the way you would */
   play = async (id, name, face) => {
     /* nobody stands in front of it, or the click is theirs, and both are where they mean to be */
-    const p = await until(
-      () =>
-        page.run(id => {
-          const { store } = pixelMascots,
-            p = store.pet(id),
-            q = store.world.pets.find(q => q !== p);
-          if (p.busy || q?.busy) return null;
-          if (!q || Math.abs(q.x - p.x) > q.half + p.half + 60) return [p.x, p.y - p.high / 2];
-          q.go(() => q.walk(innerWidth * (p.x > innerWidth / 2 ? 0.15 : 0.85))); // there is room, on a small screen too
-          return null;
-        }, id),
-      30000,
-    );
+    const t0 = Date.now(), // a small Mac's Dock has no room for that: after a while they stand as far apart as they can
+      p = await until(
+        () =>
+          page.run(
+            (id, tight) => {
+              const { store } = pixelMascots,
+                p = store.pet(id),
+                q = store.world.pets.find(q => q !== p);
+              if (p.busy || q?.busy) return null;
+              if (!q || tight || Math.abs(q.x - p.x) > q.half + p.half + 60) return [p.x, p.y - p.high / 2];
+              q.go(() => q.walk(innerWidth * (p.x > innerWidth / 2 ? 0.15 : 0.85))); // there is room, on a small screen too
+              return null;
+            },
+            id,
+            Date.now() - t0 > 8000,
+          ),
+        30000,
+      );
     if (!p) {
       const at = () => pixelMascots.store.world.pets.map(q => [q.id, Math.round(q.x), Math.round(q.half), q.busy, q.status]);
       return check(`${id} is free, with nobody in front`, false, await page.run(at));
