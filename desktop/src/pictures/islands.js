@@ -1,5 +1,7 @@
 /* The islands of the stories, one for each: what is land, what the way goes past, and what stands there */
+import { deep } from './deep.js';
 import { box, dots } from './grid.js';
+import { ice } from './ice.js';
 import {
   CROSS,
   HUT,
@@ -15,6 +17,8 @@ import {
   SNAKE,
   SNAKEI,
   afloat,
+  PLANK,
+  bridge,
   built,
   hill,
   mount,
@@ -23,6 +27,8 @@ import {
   tree,
   volcano,
 } from './land.js';
+import { sand } from './sand.js';
+import { sky } from './sky.js';
 
 const W = 640,
   H = 344;
@@ -64,18 +70,6 @@ const field = (x, a, b, w, h, [c, d]) => {
     const l = a - (w >> 1) + Math.round((h - j) * 0.6);
     box(x, '#7a5a38', l - 1, b + j, w + 2, 1);
     if (j && j < h - 1) for (let i = 0; i < w; i++) box(x, (i + Math.round(j * 0.6)) % 5 < 3 ? c : d, l + i, b + j);
-  }
-};
-const PLANK = ['#d9a566', '#b17c45', '#6b452b'];
-const bridge = (x, a, b) => {
-  shadow(x, a + 1, b + 2, 11, 2, '#2c4a6a66');
-  for (let i = -11; i <= 11; i++) {
-    const y = b - 5 - Math.round(3 * Math.cos((i / 11) * 1.5));
-    box(x, INK, a + i, y - 1, 1, 9);
-    box(x, i % 3 ? PLANK[0] : PLANK[1], a + i, y, 1, 6);
-    box(x, PLANK[2], a + i, y + 6);
-    if (Math.abs(i) % 5 === 0) box(x, INK, a + i, y - 4, 1, 4);
-    if (Math.abs(i) < 11) box(x, PLANK[1], a + i, y - 4);
   }
 };
 /* planks out into the bay, on posts, and a boat that is tied to them */
@@ -256,4 +250,4 @@ const torn = {
   },
 };
 
-export const ISLANDS = { map: torn };
+export const ISLANDS = { map: torn, ice, sand, deep, sky };

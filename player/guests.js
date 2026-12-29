@@ -5,6 +5,8 @@
    spot that sits on the mascot (docs/other-plugins.md), `front` the same thing for when it looks at you, where that differs.
    They are drawn looking to the left, as the mascots are. What they wear has no outline: every mascot draws its own round what it wears. */
 
+import { STORY_HATS } from './story-hats.js';
+
 /* ---- a small canvas ---- */
 const { round, abs, sqrt, atan2, asin, PI } = Math;
 const sheet = (w, h) => {
@@ -45,6 +47,12 @@ const done = ({ w, h, px }, pin) => {
 const sloped = (p, by) => {
   const s = sheet(p.w, p.h + 12);
   p.px.forEach((c, i) => c && s.put(i % p.w, ((i / p.w) | 0) + 6 + round(((i % p.w) - p.pin[0]) * by), c));
+  // where it steps, a round top is left with a single pixel
+  const at = (x, y) => s.px[y * s.w + x];
+  for (let x = 1; x < s.w - 1; x++) {
+    const y = [...Array(s.h).keys()].find(y => at(x, y));
+    if (y !== undefined && !at(x - 1, y) && !at(x + 1, y)) s.px[y * s.w + x] = null;
+  }
   return done(s, [p.pin[0], p.pin[1] + 6]);
 };
 
@@ -515,6 +523,7 @@ const PIECES = {
     dunk: () => pirate({ w: 16, h: 10, deep: 2 }),
     lump: () => pirate({ w: 23, h: 14, deep: -1 }),
   },
+  ...STORY_HATS,
   'comfy-chat:camera': {
     rollo: () =>
       camera({
@@ -736,8 +745,8 @@ export function fitted(thing, mascot) {
     const own = Object.hasOwn(PIECES, thing) && PIECES[thing][mascot],
       bite = Object.hasOwn(SNACKS, thing) && Object.hasOwn(MOUTH, mascot) && SNACKS[thing],
       p = own ? own() : bite ? rows(bite[MOUTH[mascot]], bite[3]) : null,
-      head = /propeller|beret|pirate|hat$/.test(thing);
-    made.set(key, p && head && !p.flat && SLOPE[mascot] ? { ...sloped(p, SLOPE[mascot]), front: p } : p);
+      head = /propeller|beret|story:|hat$/.test(thing);
+    made.set(key, p && head && !p.flat && SLOPE[mascot] ? { ...sloped(p, SLOPE[mascot]), front: p.front || p } : p);
   }
   return made.get(key);
 }

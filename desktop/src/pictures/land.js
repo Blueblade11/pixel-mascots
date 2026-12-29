@@ -51,6 +51,18 @@ export function footing(x, a, b, w, bulge, seed, { grass = GRASS, stone = ['#f2e
     else dots(x, PEBBLE, { l: stone[0], s: stone[1] }, Math.round(a + u * w), Math.round(y - 1));
   }
 }
+/* what lies on the ground has blown up against it: snow, sand or silt over its lowest rows, w wide to both sides.
+   c: where the light is on it, the rest of it */
+export function drift(x, a, b, w, c, { tall = 4, seed = a, low = 3 } = {}) {
+  const n = noise(seed);
+  for (let i = -w - 2; i <= w + 2; i++) {
+    const u = Math.min(1, Math.abs(i) / (w + 2)),
+      t = Math.round(tall * (0.25 + 0.75 * n(i / 4, 3)) * (1 - u ** 6)),
+      X = Math.round(a + i);
+    for (let j = -t; j <= low; j++)
+      if (j <= 0 || (1 - j / (low + 1)) * (1 - u ** 4) > grain(X, b + j)) box(x, j === -t ? c[0] : c[1], X, b + j);
+  }
+}
 /* back and forth between -1 and 1 */
 const zig = (t, n) => Math.abs(((((t / n) % 1) + 1) % 1) * 4 - 2) - 1;
 
@@ -63,7 +75,7 @@ export function mount(x, a, b, h, snow = 1, c = ['#e9cf9c', '#c39a63', '#8f6844'
     turn = r() * 9,
     wide = j => [j * 0.92 + 0.6 + n(j / 4, 1) * 2.4 - 1, j * 1.02 + 0.6 + n(j / 4, 9) * 2.4 - 1],
     [wl, wr] = wide(h);
-  shadow(x, a + h * 0.34, b + 1, wr + h * 0.22, bulge + 1);
+  shadow(x, a + h * 0.34, b + 1, wr + h * 0.22, bulge + 1, ground.shade);
   for (let j = 0; j < h + bulge; j++) {
     const [l, q] = wide(Math.min(j, h)).map(Math.round),
       ridge = Math.round(j * 0.1 + zig(j + turn, 11) * Math.min(2.6, j * 0.3));
@@ -77,7 +89,7 @@ export function mount(x, a, b, h, snow = 1, c = ['#e9cf9c', '#c39a63', '#8f6844'
         cap = snow && j < h * 0.4 + zig(i + turn, 6) * h * 0.09,
         edge = (i === -l || i === q || !j) && end > 3;
       const col = edge
-        ? L
+        ? ground.ink || L
         : cap
           ? lit
             ? '#fffdf6'
@@ -194,7 +206,7 @@ export function tree(x, a, b, k = 0, s = (a * 7 + b * 3) % 3) {
   dots(x, TUFT, { g: '#6f9145' }, a + 3, b - 1);
 }
 /* a soft hill, with nothing on it but grass */
-export function hill(x, a, b, w, c = ['#d9dc96', '#b9c878', '#8fa858']) {
+export function hill(x, a, b, w, c = ['#d9dc96', '#b9c878', '#8fa858'], edge = '#6d7d42') {
   const h = Math.round(w * 0.5);
   for (let j = 0; j < h + 3; j++)
     for (let i = -w; i <= w; i++) {
@@ -204,15 +216,16 @@ export function hill(x, a, b, w, c = ['#d9dc96', '#b9c878', '#8fa858']) {
         end = h + 3 * (1 - u * u) - 1 - j;
       if (y < 0 || end < 0 || (end < 3 && (end + 1) / 4 < grain(a + i, b + j))) continue;
       const v = u * 1.2 + (y / h) * 0.5;
-      box(x, y < 1 ? '#6d7d42' : v < -0.35 + grain(a + i, b + j) * 0.3 ? c[0] : v < 0.45 + grain(a + i, b + j) * 0.3 ? c[1] : c[2], a + i, b - h + j);
+      box(x, y < 1 ? edge : v < -0.35 + grain(a + i, b + j) * 0.3 ? c[0] : v < 0.45 + grain(a + i, b + j) * 0.3 ? c[1] : c[2], a + i, b - h + j);
     } // prettier-ignore
 }
 /* a house or a lighthouse from rows: with its shadow, and grass at the wall */
-export function built(x, rows, ink, a, b, w = rows[0].length / 2) {
-  shadow(x, a + w * 0.7, b - 0.5, w + 1, 3);
+export function built(x, rows, ink, a, b, w = rows[0].length / 2, { shade, grass = GRASS } = {}) {
+  shadow(x, a + w * 0.7, b - 0.5, w + 1, 3, shade);
   S(x, rows, ink, a, b);
-  dots(x, TUFT, { g: '#6f9145' }, Math.round(a - w - 1), b - 1);
-  dots(x, TUFT, { g: '#8aa552' }, Math.round(a + w * 0.4), b);
+  if (!grass) return;
+  dots(x, TUFT, { g: grass[1] }, Math.round(a - w - 1), b - 1);
+  dots(x, TUFT, { g: grass[0] }, Math.round(a + w * 0.4), b);
 }
 /* the water closes around whatever swims in it: w wide, with its middle on a and the water at b */
 export function afloat(x, a, b, w, { foam = '#ffffff', deep = '#3f7f94' } = {}) {
@@ -446,4 +459,17 @@ export const round = (put, a, b, rx, ry, fn) => {
         v = (j - b) / ry;
       if (u * u + v * v <= 1) put(typeof fn === 'function' ? fn(u, v, i, j) : fn, i, j);
     }
+};
+
+export const PLANK = ['#d9a566', '#b17c45', '#6b452b'];
+export const bridge = (x, a, b) => {
+  shadow(x, a + 1, b + 2, 11, 2, '#2c4a6a66');
+  for (let i = -11; i <= 11; i++) {
+    const y = b - 5 - Math.round(3 * Math.cos((i / 11) * 1.5));
+    box(x, L, a + i, y - 1, 1, 9);
+    box(x, i % 3 ? PLANK[0] : PLANK[1], a + i, y, 1, 6);
+    box(x, PLANK[2], a + i, y + 6);
+    if (Math.abs(i) % 5 === 0) box(x, L, a + i, y - 4, 1, 4);
+    if (Math.abs(i) < 11) box(x, PLANK[1], a + i, y - 4);
+  }
 };
