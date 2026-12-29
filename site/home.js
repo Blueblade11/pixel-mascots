@@ -89,7 +89,7 @@ const FIRST = {
     nimbo: 'wave',
     nook: 'wave',
     dunk: 'bow',
-    fringe: 'greet',
+    mop: 'greet',
   },
   pets = () => [...worlds.values()].map(w => w.world?.pets[0]).filter(Boolean);
 function moveIn(e, { createMascots, packs }) {
@@ -164,7 +164,7 @@ const ANSWERS = {
     nimbo: 'Hello, hello!',
     nook: 'Password?',
     dunk: 'Do come in!',
-    fringe: 'Who said that?',
+    mop: 'Who said that?',
   },
   bell = $('bell'),
   calm = matchMedia('(prefers-reduced-motion: reduce)');

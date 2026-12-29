@@ -16,7 +16,7 @@ Small living mascots, drawn in code. No images, no libraries. They live in the t
 <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-See **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**, **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** and **[Fringe](https://dumiflex.github.io/pixel-mascots/fringe.html)** live, or **[everybody at once](https://dumiflex.github.io/pixel-mascots/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
+See **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**, **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** and **[Mop](https://dumiflex.github.io/pixel-mascots/mop.html)** live, or **[everybody at once](https://dumiflex.github.io/pixel-mascots/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
 
 ## Where they live
 
@@ -106,13 +106,13 @@ A mallard with manners, and the cousin of Gus. What Gus takes, Dunk brings back,
 
 There are 152 animations, each also a GIF in [`mascots/dunk/gifs/`](mascots/dunk/gifs).
 
-## Fringe
+## Mop
 
 A llama for people who run their models at home. The wool hangs in his eyes, so he has never seen any of this. He is sure he has.
 
-<p><img src="mascots/fringe/gifs/flute.gif" width="200" alt="Playing the pan pipes"> <img src="mascots/fringe/gifs/greet.gif" width="170" alt="Saying hello to somebody he knows"> <img src="mascots/fringe/gifs/carpet.gif" width="260" alt="There is a flying carpet under his fringe"></p>
+<p><img src="mascots/mop/gifs/flute.gif" width="200" alt="Playing the pan pipes"> <img src="mascots/mop/gifs/greet.gif" width="170" alt="Saying hello to somebody he knows"> <img src="mascots/mop/gifs/carpet.gif" width="260" alt="There is a flying carpet under his fringe"></p>
 
-There are 148 animations, each also a GIF in [`mascots/fringe/gifs/`](mascots/fringe/gifs).
+There are 148 animations, each also a GIF in [`mascots/mop/gifs/`](mascots/mop/gifs).
 
 ## Your own
 
@@ -126,7 +126,7 @@ Every animation is there as a GIF in `gifs/`, and once more in `gifs/emoji/` for
 
 There are also stickers, 128 x 128 pixels, 22 for each mascot. The pages have them one by one or as a zip.
 
-<p><img src="mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty with his staff, letting nobody pass"> <img src="mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty as a stone head"> <img src="mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo amazed"> <img src="mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo in rainbow colours, laughing"> <img src="mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno thinking"> <img src="mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno with a yuzu on his head"> <img src="mascots/gus/emojis/gus_knife.png" width="64" alt="Gus with a knife"> <img src="mascots/gus/emojis/gus_honk.png" width="64" alt="Gus honking"> <img src="mascots/moby/emojis/moby_cry.png" width="64" alt="Moby crying"> <img src="mascots/moby/emojis/moby_fine.png" width="64" alt="Moby with a mug, surrounded by fire"> <img src="mascots/brick/emojis/brick_snap.png" width="64" alt="Brick snapping his pincers"> <img src="mascots/brick/emojis/brick_wall.png" width="64" alt="Brick in front of a brick wall"> <img src="mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo raining"> <img src="mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo with a crashed screen"> <img src="mascots/nook/emojis/nook_home.png" width="64" alt="Nook with the blinds down"> <img src="mascots/nook/emojis/nook_move.png" width="64" alt="Nook running off with his suitcase"> <img src="mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk wishes you a good day"> <img src="mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk as a small devil"> <img src="mascots/fringe/emojis/fringe_bonk.png" width="64" alt="Fringe has found the wall"> <img src="mascots/fringe/emojis/fringe_spit.png" width="64" alt="Fringe spits"></p>
+<p><img src="mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty with his staff, letting nobody pass"> <img src="mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty as a stone head"> <img src="mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo amazed"> <img src="mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo in rainbow colours, laughing"> <img src="mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno thinking"> <img src="mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno with a yuzu on his head"> <img src="mascots/gus/emojis/gus_knife.png" width="64" alt="Gus with a knife"> <img src="mascots/gus/emojis/gus_honk.png" width="64" alt="Gus honking"> <img src="mascots/moby/emojis/moby_cry.png" width="64" alt="Moby crying"> <img src="mascots/moby/emojis/moby_fine.png" width="64" alt="Moby with a mug, surrounded by fire"> <img src="mascots/brick/emojis/brick_snap.png" width="64" alt="Brick snapping his pincers"> <img src="mascots/brick/emojis/brick_wall.png" width="64" alt="Brick in front of a brick wall"> <img src="mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo raining"> <img src="mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo with a crashed screen"> <img src="mascots/nook/emojis/nook_home.png" width="64" alt="Nook with the blinds down"> <img src="mascots/nook/emojis/nook_move.png" width="64" alt="Nook running off with his suitcase"> <img src="mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk wishes you a good day"> <img src="mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk as a small devil"> <img src="mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop has found the wall"> <img src="mascots/mop/emojis/mop_spit.png" width="64" alt="Mop spits"></p>
 
 ## Use one on a page
 

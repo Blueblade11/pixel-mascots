@@ -214,8 +214,8 @@ const SURPRISES = (() => {
         box(cx - Math.cos(a) * r * 1.3, foot - 6 - Math.sin(a) * r * 0.9 + p.pop * p.pop * 0.12, 2, 2, ['#e6b06a', '#ffe0a8', '#c98f4e'][i % 3]);
       }
   };
-  /* Fringe: somebody he greets every morning. She is a cactus. Come close and she lifts her hat, and a click makes her bloom */
-  const fringe = p => {
+  /* Mop: somebody he greets every morning. She is a cactus. Come close and she lifts her hat, and a click makes her bloom */
+  const mop = p => {
     const { w, h, box } = p,
       up = Math.round(4 * p.up),
       s = p.wig > 0 ? Math.round(Math.sin(p.wig * 1.4)) : 0,
@@ -259,7 +259,7 @@ const SURPRISES = (() => {
     for (let j = 0; j < h - foot - 5; j++) { const a = 11 - (j >> 2); box(cx - a - 1, foot + 5 + j, a * 2 + 2, 1, INK); if (j < h - foot - 6) { box(cx - a, foot + 5 + j, a * 2, 1, j === 3 || j === 4 ? '#f8e4bc' : '#c8602f'); box(cx + a - 3, foot + 5 + j, 3, 1, j === 3 || j === 4 ? '#c8a878' : '#98401f'); } }
     sparks(p, ['#f47aa8', '#ffe48a', '#ffffff'], cx, foot - 14);
   };
-  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, fringe };
+  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop };
   return { draw };
 })();
 /* press: what a click does. still: no movement for people who asked for none. who: whose page this is */

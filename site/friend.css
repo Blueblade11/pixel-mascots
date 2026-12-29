@@ -226,7 +226,7 @@
   --lava: #f2c14e;
   --on: #2a6e58;
 }
-.friend[data-mascot='fringe'] {
+.friend[data-mascot='mop'] {
   --bg: #2a1d24;
   --s1: #38272c;
   --s2: #503a38;
@@ -650,7 +650,7 @@
     -3px 0 #1b3336,
     0 -3px #1b3336;
 }
-.surprise.fringe span {
+.surprise.mop span {
   top: 84px;
   text-shadow:
     3px 0 #38272c,

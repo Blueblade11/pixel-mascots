@@ -127,7 +127,7 @@ export const PLAYS = {
   gus: 'microphone',
   nook: 'accordion',
   dunk: 'violin',
-  fringe: 'panpipes',
+  mop: 'panpipes',
 };
 export const INSTRUMENTS = Object.keys(WITH);
 /* `who` is everywhere one of our mascots, or an instrument */

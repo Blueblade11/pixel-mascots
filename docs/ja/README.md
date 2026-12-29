@@ -16,7 +16,7 @@
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-**[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**、**[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**、**[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**、**[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**、**[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**、**[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**、**[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**、**[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**、**[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)**、**[Fringe](https://dumiflex.github.io/pixel-mascots/fringe.html)** を実際に見るか、**[全員をまとめて](https://dumiflex.github.io/pixel-mascots/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
+**[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**、**[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**、**[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**、**[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**、**[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**、**[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**、**[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**、**[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**、**[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)**、**[Mop](https://dumiflex.github.io/pixel-mascots/mop.html)** を実際に見るか、**[全員をまとめて](https://dumiflex.github.io/pixel-mascots/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
 
 ## どこで暮らすか
 
@@ -106,13 +106,13 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 アニメーションは 152 種類あり、どれも [`mascots/dunk/gifs/`](../../mascots/dunk/gifs) に GIF があります。
 
-## Fringe
+## Mop
 
 自宅でモデルを動かす人のためのラマ。毛が目にかかっているので、ここにあるものを一度も見たことがありません。本人は見たつもりです。
 
-<p><img src="../../mascots/fringe/gifs/flute.gif" width="200" alt="パンフルートを吹く"> <img src="../../mascots/fringe/gifs/greet.gif" width="170" alt="知り合いにあいさつする"> <img src="../../mascots/fringe/gifs/carpet.gif" width="260" alt="前髪の下に空飛ぶじゅうたん"></p>
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="パンフルートを吹く"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="知り合いにあいさつする"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="前髪の下に空飛ぶじゅうたん"></p>
 
-アニメーションは 148 種類あり、どれも [`mascots/fringe/gifs/`](../../mascots/fringe/gifs) に GIF があります。
+アニメーションは 148 種類あり、どれも [`mascots/mop/gifs/`](../../mascots/mop/gifs) に GIF があります。
 
 ## 自分のマスコット
 
@@ -126,7 +126,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 ステッカーもあります。128 x 128 ピクセルで、1体につき22枚。各ページから1枚ずつ、または zip でまとめて入手できます。
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="杖を持ち、だれも通さない Salty"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="石の頭になった Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="驚く Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="虹色で笑う Rollo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="考える Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="頭にゆずをのせた Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="ナイフを持つ Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="ガーと鳴く Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="泣く Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="炎に囲まれ、マグカップを持つ Moby"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="はさみをカチカチさせる Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="れんがの壁の前の Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="雨を降らせる Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="画面がクラッシュした Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="ブラインドを下ろした Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="スーツケースを持って走る Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="ごきげんようと言う Dunk"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="小さな悪魔の Dunk"> <img src="../../mascots/fringe/emojis/fringe_bonk.png" width="64" alt="壁を見つけた Fringe"> <img src="../../mascots/fringe/emojis/fringe_spit.png" width="64" alt="つばを吐く Fringe"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="杖を持ち、だれも通さない Salty"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="石の頭になった Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="驚く Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="虹色で笑う Rollo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="考える Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="頭にゆずをのせた Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="ナイフを持つ Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="ガーと鳴く Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="泣く Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="炎に囲まれ、マグカップを持つ Moby"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="はさみをカチカチさせる Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="れんがの壁の前の Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="雨を降らせる Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="画面がクラッシュした Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="ブラインドを下ろした Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="スーツケースを持って走る Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="ごきげんようと言う Dunk"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="小さな悪魔の Dunk"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="壁を見つけた Mop"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="つばを吐く Mop"></p>
 
 ## ページで使う
 

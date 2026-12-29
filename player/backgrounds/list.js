@@ -10,7 +10,7 @@ export const OWN = {
   nimbo: 'clouds',
   nook: 'street',
   dunk: 'river',
-  fringe: 'pasture',
+  mop: 'pasture',
 };
 /* what they are called, by what is drawn; `room:<id>` is a room */
 export const NAMES = {

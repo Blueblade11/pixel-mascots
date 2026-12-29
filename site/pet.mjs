@@ -126,7 +126,7 @@ export const PLAYS = {
     jumping: 'hearts',
     waving: 'wave',
   },
-  fringe: {
+  mop: {
     rest: 'idle',
     tricks: ['quiff', 'sneeze', 'sway'],
     running: 'work',
@@ -148,7 +148,7 @@ const TALKS = {
   nimbo: ['think', 'ask', 'ping', 'thunder', 'tick'],
   nook: ['think', 'ask', 'sign'],
   dunk: ['think', 'ponder', 'ask', 'card'],
-  fringe: ['think', 'ponder', 'ask'],
+  mop: ['think', 'ponder', 'ask'],
 };
 
 /* ---- the signs: all of one size, and in one place for as long as an animation is on ---- */

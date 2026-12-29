@@ -166,10 +166,10 @@ const LEADS = {
   glove: 'dunk',
   halves: 'dunk',
   returns: 'dunk',
-  lead: 'fringe',
-  mistaken: 'fringe',
-  stray: 'fringe',
-  buff: 'fringe',
+  lead: 'mop',
+  mistaken: 'mop',
+  stray: 'mop',
+  buff: 'mop',
 };
 async function start(id, secret) {
   const lead = LEADS[id],
@@ -230,7 +230,7 @@ const WHO = {
     nimbo: ['nimbo.html', 'Our take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
     nook: ['nook.html', 'Our take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
     dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
-    fringe: ['fringe.html', 'A llama with his wool in his eyes. He knows everybody here, only not which one is which.'],
+    mop: ['mop.html', 'A llama with his wool in his eyes. He knows everybody here, only not which one is which.'],
   },
   TIES = [
     ['Gus chases people', 'Rollo turns invisible, Salty stomps, and Bruno does not move at all.', 'chase'],
@@ -274,10 +274,10 @@ const WHO = {
     ['Dunk throws down his glove', 'He challenges Gus to a duel, with all the rules. Gus eats the glove.', 'glove'],
     ['Dunk shares fairly', 'Half for him, half for Gus. Gus has never heard of halves.', 'halves'],
     ['Dunk brings it back', 'What Gus took yesterday is at your door today, with a bow.', 'returns'],
-    ['Fringe knows the way', 'He goes first and everybody follows him. Then there is a wall.', 'lead'],
-    ['Fringe meets an old friend', 'He greets them warmly, by the name of somebody else.', 'mistaken'],
-    ['Fringe has had enough', 'He spits, and he never misses. It is only never the one he meant.', 'stray'],
-    ['Everybody hides from Fringe', 'Blind man’s buff. He didn’t need the blindfold.', 'buff'],
+    ['Mop knows the way', 'He goes first and everybody follows him. Then there is a wall.', 'lead'],
+    ['Mop meets an old friend', 'He greets them warmly, by the name of somebody else.', 'mistaken'],
+    ['Mop has had enough', 'He spits, and he never misses. It is only never the one he meant.', 'stray'],
+    ['Everybody hides from Mop', 'Blind man’s buff. He didn’t need the blindfold.', 'buff'],
     ['The boulder is loose', 'They run, jump over it, or get knocked flat.', 'boulder', true],
   ];
 const movers = [];

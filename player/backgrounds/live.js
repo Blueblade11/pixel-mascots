@@ -663,7 +663,7 @@ const inside = {
       p.rect(148, 65, 1, 2, '#ffffff');
     }
   },
-  fringe(p, f) {
+  mop(p, f) {
     /* the fans of the computer and its lights */
     const spin = mod(f, 4);
     for (const [cx, cy] of FANS)

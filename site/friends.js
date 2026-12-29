@@ -361,7 +361,7 @@ const dunk = p => {
   }
 };
 /* high up in the mountains, on a clear morning. He has never seen it */
-const fringe = p => {
+const mop = p => {
   sky(p, ['#4a86c4', '#6aa2d4', '#8cbcde', '#b4d4e4', '#dce4dc']);
   /* clouds, the lowest ones below the tops */
   for (let i = 0; i < p.w / 52; i++) {
@@ -547,8 +547,8 @@ export const FRIENDS = {
       'I beg your pardon, that took a while. There was a queue, and I let everybody go first.',
     ],
   },
-  fringe: {
-    scene: fringe,
+  mop: {
+    scene: mop,
     hello: 'Hello! Lovely to see you. You are over there, are you not?',
     helpers: 'Asking the small ones what it looks like',
     answers: [

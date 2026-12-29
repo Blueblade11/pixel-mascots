@@ -351,4 +351,4 @@ drew("box");let gap=draft?12:4,at=now();return ui.row({w:"full",h:0,mb:-8,justif
 panel.button({dark:view.dark})||null)}),task.delay(1,barAnew),task.spawn(async()=>{for(await task.wait(15);!gone;)news=ownEntry(await service("Plugins").ListAsync()),await task.wait(
 news?1800:60)}),ctx.AddCommand({id:"feed",title:"Feed the mascots",description:"Everybody who is here gets a snack",keywords:"mascot pet snack",slash:{name:"feed"},run:()=>asks.push(
 ["feedAll"])}),ctx.AddCommand({id:"panel",title:"Pixel mascots",description:"Feed them, dress them up, and their settings",keywords:"mascot pet cobble rollo bruno gus moby brick ni\
-mbo nook dunk fringe",slash:{name:"mascots"},run:()=>panel.toggle()})});
+mbo nook dunk mop",slash:{name:"mascots"},run:()=>panel.toggle()})});

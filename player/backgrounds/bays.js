@@ -317,7 +317,7 @@ const UP = {
       p.part(t => t.art(x - 2, y, ['..y..', '.yyy.', 'yyyyy', '.yyy.', '.y.y.'], { y: '#ffe27a' }), '#2c2858');
     }
   },
-  fringe(p) {
+  mop(p) {
     /* skeins of wool hang to dry, straight from the pot */
     p.wood(-52, -40, 104, 3, '#8f5f3c');
     [
@@ -737,7 +737,7 @@ const BAYS = {
       rack(p, 27, 52);
     },
   ],
-  fringe: [
+  mop: [
     p => {
       pane(p, -40, 13, 32, 26, '#8f5f3c', hills);
       curtains(p, -44, 11, 40, 32, '#c04e3c');

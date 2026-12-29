@@ -349,11 +349,11 @@ const PIECES = {
     nook: () => propeller({ w: 23, h: 9, blade: 10, band: '#1f8a40', deep: 2 }),
     /* green would be lost on him as well */
     dunk: () => propeller({ w: 13, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 1 }),
-    fringe: () =>
+    mop: () =>
       propeller({
-        w: 17,
+        w: 11,
         h: 7,
-        blade: 8,
+        blade: 6,
         panels: ['#2f9a9a', '#fff3d6'],
         blades: ['#e2495b', '#ffd45e'],
         band: '#20757a',
@@ -417,7 +417,7 @@ const PIECES = {
     nook: () => beret({ w: 23, h: 9, deep: 2 }),
     /* straight, as one wears it */
     dunk: () => beret({ w: 14, h: 6, deep: 1 }),
-    fringe: () => beret({ w: 18, h: 7, hang: 1.5, deep: 2 }),
+    mop: () => beret({ w: 11, h: 5, hang: 0.5, deep: 1 }),
   },
   'clean-paste:hat': {
     rollo: () => paper({ w: 14, h: 8, out: 1 }),
@@ -430,7 +430,7 @@ const PIECES = {
     nimbo: () => paper({ w: 27, h: 12, brim: 5, news: '#e2495b', deep: 6 }),
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
     dunk: () => paper({ w: 13, h: 7, out: 1, deep: 1 }),
-    fringe: () => paper({ w: 17, h: 9, out: 1, brim: 3, news: '#6b7690', deep: 2 }),
+    mop: () => paper({ w: 10, h: 8, out: 0, brim: 3, news: '#6b7690', deep: 2 }),
   },
   'comfy-chat:camera': {
     rollo: () =>
@@ -464,7 +464,7 @@ const PIECES = {
     /* one that watches the street */
     nook: () => camera({ w: 11, h: 7, lens: 2, pin: [0, -1] }),
     dunk: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
-    fringe: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
+    mop: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
   },
   'hwmon:fan': {
     rollo: () =>
@@ -489,7 +489,7 @@ const PIECES = {
     nook: () => fan({ size: 11, pin: [-14, 7] }),
     dunk: () => ({ ...fan({ size: 11, pin: [0, 2] }), cord: { colours: ['#e2495b', '#a82c47'] } }),
     /* he has two of these at home, and they are never off */
-    fringe: () => ({ ...fan({ size: 11 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
+    mop: () => ({ ...fan({ size: 11 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
   },
   'clean-paste:clip': {
     rollo: () =>
@@ -518,7 +518,7 @@ const PIECES = {
     nimbo: () => clip({ w: 12, h: 10, long: 7, strap: V(16, 2, 5, 1), pin: [0, 3] }),
     nook: () => clip({ w: 10, h: 8, long: 6, pin: [0, -2] }),
     dunk: () => ({ ...clip({ w: 9, h: 9, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
-    fringe: () => ({ ...clip({ w: 10, h: 10 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
+    mop: () => ({ ...clip({ w: 10, h: 10 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
 };
 
@@ -621,7 +621,7 @@ const SNACKS = {
     COOKIE,
   ],
 };
-const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, dunk: 1, fringe: 1 };
+const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, dunk: 1, mop: 1 };
 
 /* how much a head slopes when it looks to the side */
 const SLOPE = { bruno: -0.14, rollo: 0.12 };

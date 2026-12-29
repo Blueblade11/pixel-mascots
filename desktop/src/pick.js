@@ -108,7 +108,7 @@ const BEST = {
     midnight: ['midnight', 122],
     minuet: ['minuet', 52],
   },
-  fringe: {
+  mop: {
     wall: ['dizzy', 20],
     cousin: ['cousin', 72],
     emperor: ['emperor', 148],

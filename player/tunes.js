@@ -41,7 +41,7 @@ export const tunesOf = ({ chip, mix, note, TRI, DOWN, FADE, SWELL }) => {
     'enter-nimbo': () => song(0.08, 'C5 E5 G5 B5 E6 B5 G5 B5 D6 F#6 A6:2 G6:6', 'C3:5 D3:5 G3:7', { duty: 0.125, loud: 0.55, echo: [0.12, 0.35] }), // prettier-ignore
     'enter-nook': () => song(0.1, 'E5 C5 - E5 C5 - G4 C5 E5 G5:2 F5 E5:4', 'C3:3 C3:3 E3:2 G2:4 C3:3', { duty: 0.25, drums: 'k.kk.k.s.s.h', loud: 0.6 }), // prettier-ignore
     'enter-dunk': () => song(0.13, 'G4 C5:2 E5 D5 E5 F5 E5:2 D5 G5:2 - C6:5', 'C3:3 G3:3 F3:3 G2:3 C3:5', { duty: 0.25, vib: [5.5, 0.3], short: 0.9, loud: 0.6, echo: [0.13, 0.3] }), // prettier-ignore
-    'enter-fringe': () => song(0.14, 'A4:2 C5 D5 E5:3 - G5 E5 D5 C5 D5:2 C5 A4:5', 'A2:2 E3:2 A2:2 E3:2 G2:2 D3:2 A2:2 E3 A2:4', { w: TRI, vib: [5, 0.35], drums: 'k..kk.k.k..kk.k.k', loud: 0.6, echo: [0.14, 0.35] }), // prettier-ignore
+    'enter-mop': () => song(0.14, 'A4:2 C5 D5 E5:3 - G5 E5 D5 C5 D5:2 C5 A4:5', 'A2:2 E3:2 A2:2 E3:2 G2:2 D3:2 A2:2 E3 A2:4', { w: TRI, vib: [5, 0.35], drums: 'k..kk.k.k..kk.k.k', loud: 0.6, echo: [0.14, 0.35] }), // prettier-ignore
     /* the piano of a spy who is not very good at it */
     spy: () => song(0.13, 'E4 G4 -:2 Bb4 A4 -:2 E4 G4 -:2 C5:2 B4:2 Bb4 -:3 E5 -:3 E4:4', 'E2:2 E3:2 F2:2 F3:2 F#2:2 F#3:2 F2:2 F3:2 E2:2 E3:2 F2:2 F3:2 E2:4', { duty: 0.125, drums: 'h.hhh.hhh.hhh.hhh.hhh.hh' }), // prettier-ignore
     /* somebody in black walks in */

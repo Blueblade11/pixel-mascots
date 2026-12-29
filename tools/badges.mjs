@@ -55,7 +55,7 @@ const ENAMEL = {
   nimbo: '#3f4c94',
   nook: '#55525e',
   dunk: '#356a62',
-  fringe: '#6f7a3a',
+  mop: '#6f7a3a',
 };
 /* what everybody can earn. '*' is gold from the start */
 const SHARED = {
@@ -276,7 +276,7 @@ const OWN = {
     feathers:
       'e 9 11 4.6 4.8 n; E 10.6 13 3 3 N; r 6 15 12 20 W; r 6 15 11 16 w; r 13 11 17 12 y; R 13 12 17 12 Y; r 10 9 11 11 k; D 10 9 w; o; e 21 9.6 4.4 4.6 b; E 22.4 11.4 3 3 B; r 18 14 23 19 w; r 25 10 28 11 o; r 22 8 23 10 k; D 22 8 w; o; e 15.6 19 4.8 5 v; E 17.2 21 3.2 3.2 V; r 12 24 19 28 w; R 17 24 19 28 W; r 20 19 25 20 y; R 20 20 25 20 Y; r 17 17 18 19 k; D 17 17 w; o',
   },
-  fringe: {
+  mop: {
     'combs-5':
       'r 5 6 26 12 b; R 5 6 26 7 a; R 24 6 26 12 B; r 5 12 7 21 b; r 9 12 11 21 b; r 13 12 15 21 b; r 17 12 18 16 b; r 20 12 22 21 b; r 24 12 26 21 B; o; l 8 24 12 26 17 24 22 26 25 23 o; l 9 25 12 27 17 25 22 27 O; o',
     'cactus-10':

@@ -11,7 +11,7 @@ Kleine Pixel-Maskottchen, die in deinem Fenster leben. Sie stehen auf dem Nachri
 - **Nimbo**, unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm und dem Wetter zur Laune
 - **Nook**, unsere Version von OpenCode: ein kleines Haus auf zwei Beinen und der Kerl, der darin wohnt
 - **Dunk**, eine Stockente mit sehr guten Manieren, die zurückbringt, was Gus genommen hat
-- **Fringe**, ein Lama mit Wolle in den Augen, das den Kleiderständer grüßt und alle beim falschen Namen nennt
+- **Mop**, ein Lama mit Wolle in den Augen, das den Kleiderständer grüßt und alle beim falschen Namen nennt
 
 Fang mit einem an, am Ende sind alle auf einmal da.
 

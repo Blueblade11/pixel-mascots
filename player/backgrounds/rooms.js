@@ -1179,7 +1179,7 @@ function nook(p) {
   dim(p, 0.36);
 }
 
-/* ---- Fringe: a hut full of wool, where the computer keeps everything warm ---- */
+/* ---- Mop: a hut full of wool, where the computer keeps everything warm ---- */
 /* where its fans turn, see live.js */
 export const FANS = [
   [121, 63],
@@ -1187,8 +1187,8 @@ export const FANS = [
 ];
 /* a band as they weave it: steps and diamonds */
 const BAND = ['r..r..r.', 'rr.r.rr.', '.y.w.y..', 'y.www.y.', '.y.w.y..', 'rr.r.rr.', 'r..r..r.'];
-function fringe(p) {
-  shell(p, 'fringe', {
+function mop(p) {
+  shell(p, 'mop', {
     tile: 24,
     wall: [
       '#e2bd92',
@@ -1536,7 +1536,7 @@ const EXTRA = {
     p.rect(149, 65, 1, 2, '#ffe27a');
     p.glow(149, 60, 20, 20, '#b8c8ff', 0.4);
   },
-  fringe(p) {
+  mop(p) {
     /* a spinning wheel */
     under(p, -28, 85, 27);
     p.part(t => {
@@ -1666,7 +1666,7 @@ const EXTRA = {
     });
   },
 };
-const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, fringe };
+const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop };
 export const rooms = Object.fromEntries(
   Object.entries(ROOMS).map(([id, draw]) => [
     id,

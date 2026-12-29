@@ -1370,9 +1370,9 @@ function dunk(p) {
   dim(p, 0.4);
 }
 
-/* ---- Fringe: a hut from the mountains, and a computer that answers from down there on the floor ---- */
+/* ---- Mop: a hut from the mountains, and a computer that answers from down there on the floor ---- */
 const WOVEN = ['r..r..r.', 'rr.r.rr.', '.y.w.y..', 'y.www.y.', '.y.w.y..', 'rr.r.rr.', 'r..r..r.'];
-function fringe(p) {
+function mop(p) {
   shell(p, {
     wall: [
       '#e2bd92',
@@ -1539,7 +1539,7 @@ function fringe(p) {
   dim(p, 0.36);
 }
 
-export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, fringe };
+export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop };
 export function room(id) {
   const p = new Picture(W, H);
   ROOMS[id](p);

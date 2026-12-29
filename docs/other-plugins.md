@@ -82,7 +82,7 @@ Something wrong in it breaks neither your plugin nor the mascots. The console sa
 | `animations` | `id`, `name`, `frames` (pictures), `for`, `feet`, `fps`, `once`, `moments`                                                                                                                                               | 40      |
 | `mascots`    | Addresses of `.mascot` files, or their bytes                                                                                                                                                                             | 4       |
 
-Outfits, colours, snacks and tricks are for everybody. With `for: ['gus', 'moby']` only those get them. The mascots are `cobble`, `rollo`, `bruno`, `gus`, `moby`, `brick`, `nimbo`, `nook`, `dunk` and `fringe`.
+Outfits, colours, snacks and tricks are for everybody. With `for: ['gus', 'moby']` only those get them. The mascots are `cobble`, `rollo`, `bruno`, `gus`, `moby`, `brick`, `nimbo`, `nook`, `dunk` and `mop`.
 
 `rarity` sets the price: `common` 1 coin, `uncommon` 2, `rare` 3, `epic` 6, `legendary` 10. Without it, it is `common`. The snail post never brings what is yours while your plugin is there.
 
@@ -126,9 +126,9 @@ const hat = {
 };
 ```
 
-| Mascot                          | Rollo | Salty (`cobble`) | Bruno | Gus | Moby | Brick | Nimbo | Nook | Dunk | Fringe |
-| ------------------------------- | ----- | ---------------- | ----- | --- | ---- | ----- | ----- | ---- | ---- | ------ |
-| Hat without its brim, in pixels | 14    | 26               | 19    | 11  | 20   | 28    | 27    | 26   | 13   | 17     |
+| Mascot                          | Rollo | Salty (`cobble`) | Bruno | Gus | Moby | Brick | Nimbo | Nook | Dunk | Mop |
+| ------------------------------- | ----- | ---------------- | ----- | --- | ---- | ----- | ----- | ---- | ---- | --- |
+| Hat without its brim, in pixels | 14    | 26               | 19    | 11  | 20   | 28    | 27    | 26   | 13   | 17  |
 
 A hat sits well when it is one pixel wider than the head on each side, only its brim sticks out, and its lower edge is just above the eyes. The things of Hardware Monitor, Comfy Chat and Clean Paste are drawn for each of them in [player/guests.js](../player/guests.js).
 

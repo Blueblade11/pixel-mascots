@@ -61,7 +61,7 @@ const STAND = {
   brick: [6, 16],
   bruno: [2, 0],
   dunk: [14, 0],
-  fringe: [8, 0],
+  mop: [8, 0],
 };
 /* Where the band stands: whoever sings in the middle, the others in the order they are in, everybody turned to the middle
    and with room for what they play. Closer together where there is little room */

@@ -16,7 +16,7 @@
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Посмотри на **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**, **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** и **[Fringe](https://dumiflex.github.io/pixel-mascots/fringe.html)** вживую или на **[всех сразу](https://dumiflex.github.io/pixel-mascots/together.html)**: нажимай, бросай, отправь сообщение, нажми на то, что тебе принесли, или оставь их в покое и наблюдай.
+Посмотри на **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)**, **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)**, **[Dunk](https://dumiflex.github.io/pixel-mascots/dunk.html)** и **[Mop](https://dumiflex.github.io/pixel-mascots/mop.html)** вживую или на **[всех сразу](https://dumiflex.github.io/pixel-mascots/together.html)**: нажимай, бросай, отправь сообщение, нажми на то, что тебе принесли, или оставь их в покое и наблюдай.
 
 ## Где они живут
 
@@ -106,13 +106,13 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 Анимаций: 152, каждая есть и в виде GIF в [`mascots/dunk/gifs/`](../../mascots/dunk/gifs).
 
-## Fringe
+## Mop
 
 Лама для тех, кто запускает модели у себя дома. Шерсть падает ему на глаза, поэтому он ничего этого никогда не видел. Он уверен, что видел.
 
-<p><img src="../../mascots/fringe/gifs/flute.gif" width="200" alt="Играет на флейте Пана"> <img src="../../mascots/fringe/gifs/greet.gif" width="170" alt="Здоровается со знакомым"> <img src="../../mascots/fringe/gifs/carpet.gif" width="260" alt="Под чёлкой у него ковёр-самолёт"></p>
+<p><img src="../../mascots/mop/gifs/flute.gif" width="200" alt="Играет на флейте Пана"> <img src="../../mascots/mop/gifs/greet.gif" width="170" alt="Здоровается со знакомым"> <img src="../../mascots/mop/gifs/carpet.gif" width="260" alt="Под чёлкой у него ковёр-самолёт"></p>
 
-Анимаций: 148, каждая есть и в виде GIF в [`mascots/fringe/gifs/`](../../mascots/fringe/gifs).
+Анимаций: 148, каждая есть и в виде GIF в [`mascots/mop/gifs/`](../../mascots/mop/gifs).
 
 ## Свои маскоты
 
@@ -126,7 +126,7 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 Есть и стикеры, 128 x 128 пикселей, по 22 на каждого маскота. На страницах они лежат по одному или в zip.
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty с посохом, никого не пропускает"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty в виде каменной головы"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo поражён"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo в цветах радуги, смеётся"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno думает"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno с юдзу на голове"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus с ножом"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus гогочет"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby плачет"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby с кружкой, вокруг огонь"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick щёлкает клешнями"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick перед кирпичной стеной"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo льёт дождь"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo с зависшим экраном"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook с опущенными жалюзи"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook убегает с чемоданом"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk желает доброго дня"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk в виде чертёнка"> <img src="../../mascots/fringe/emojis/fringe_bonk.png" width="64" alt="Fringe нашёл стену"> <img src="../../mascots/fringe/emojis/fringe_spit.png" width="64" alt="Fringe плюётся"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty с посохом, никого не пропускает"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty в виде каменной головы"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo поражён"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo в цветах радуги, смеётся"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno думает"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno с юдзу на голове"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus с ножом"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus гогочет"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby плачет"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby с кружкой, вокруг огонь"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick щёлкает клешнями"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick перед кирпичной стеной"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo льёт дождь"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo с зависшим экраном"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook с опущенными жалюзи"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook убегает с чемоданом"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk желает доброго дня"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk в виде чертёнка"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop нашёл стену"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop плюётся"></p>
 
 ## Маскот на странице
 

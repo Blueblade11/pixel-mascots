@@ -34,7 +34,7 @@ Every mascot has **one place of his own** where his things come from and go back
 | Nimbo  | Pulled out of his fluff                                          |
 | Nook   | Through the window or the door. Nobody else does that            |
 | Dunk   | Out of a puddle, or he knows where Gus has hidden it and gets it |
-| Fringe | Out of his wool, once he has felt about for it                   |
+| Mop    | Out of his wool, once he has felt about for it                   |
 
 **A thing keeps its size, its shape and its look** from the moment it is seen until it is gone:
 
@@ -126,7 +126,7 @@ Give rarities by what the others have: the same thing is equally rare for all of
 - The band: an instrument nobody else has (`player/band.js`, its picture in `player/pictures.js`) that he plays while the others play theirs, and a turn to begin the carol (`player/carol.js`).
 - Whom he gets on with from the start (`BORN` in `player/rules.js`), and his lines in `site/together.js`.
 - His own things others can take (`props`), and how he holds theirs (`hands`).
-- At least one scene only he can start, and one of his secrets that others join (`player/together.js`, `player/twists.js`; Nook's are in `player/neighbours.js`, Dunk's in `player/gentleman.js`, Fringe's in `player/blind.js`).
+- At least one scene only he can start, and one of his secrets that others join (`player/together.js`, `player/twists.js`; Nook's are in `player/neighbours.js`, Dunk's in `player/gentleman.js`, Mop's in `player/blind.js`).
 - Who comes by in a scene is the real mascot, and walks in from the side.
 - Those who watch react the way they are: `crowd`, `watches`, `onlooker`, `insulated`, `heavy`, `unmoved`. Nobody has to stand there and stare: everybody notices in their own time and looks first, and only whoever is in the way moves. In a scene use `s.aside(a, b)` for that, and `s.each(guests, …)` when several of them do the same, so they don't do it at the very same instant.
 - Not everything is Gus's fault. A joke that blames him needs an ending for when he isn't there.
