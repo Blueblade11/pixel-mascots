@@ -3793,55 +3793,56 @@ THROW):0;this.held=!1,this.shake=null,q.shake?.calm(),this.root.classList.remove
 this).filter(s=>s.hang&&this.x>=s.x0&&this.x<=s.x1&&above(s)>-160&&above(s)<80).sort((a3,b)=>Math.abs(above(a3))-Math.abs(above(b)))[0],y=this.y,x=this.x;this.go(async()=>{if(this.
 met=null,up)await this.jump(up,x);else{this.y=y;let deep=w.behind(this.x,y);deep&&(this.air=this.pulled=!0,await this.over(120,t=>{this.y=y-deep*ease(t)}),this.pulled=!1);let r2=this.
 flies&&!q.shake?.dizzy&&this.pack.recalls;await this.fall(v(0),v(1),null,r2&&Math.random()<r2.odds?150+Math.random()*350:1/0)}w.nest.under(this)&&await w.nest.caught(this),this.stay();
-let s=this.met;s?.play&&(this.scene=new Scene(this),await this.scene._(s.play(this.scene))),q.shake?.dizzy&&!up&&await q.shake.after(),await this.back()},"drop")};h.onpointerup=drop2,
-h.onpointercancel=drop2,h.onkeydown=e2=>{(e2.key==="Enter"||e2.key===" ")&&(e2.preventDefault(),w.onPanel(this.id))},h.oncontextmenu=e2=>{e2.preventDefault(),w.onPanel(this.id)},this.
-more.onclick=()=>w.onPanel(this.id)}tap(){let w=this.world;if(this.asking){w.answer();return}if(clearTimeout(this.tapT),this.taps++,this.tapT=setTimeout(()=>{this.taps=0},900),w.count(
-this,"tap"),this.air||this.busy==="secret"||this.busy==="moment"||this.busy==="tap"&&this.taps<4)return;let woke=this.asleep;woke&&w.count(this,"wake"),!(this.taps>=4&&w.manners.dub(
-this))&&this.go(async()=>{await this.act(woke?"waking":this.taps>=4?"tickle":"tap"),await this.back()},"tap")}step(t,dt,look2){let seen3=this.looks?.();seen3&&(look2=seen3);let minds=this.
-world.company?.look(this,dt),eyes=look2&&this.busy!=="mind"&&!this.asleep&&this.pack.gaze?.eyes?{lx:clamp((look2.x-this.x)/160,-1.4,1.4)*(this.pack.turn==="flip"&&this.flip?-1:1),ly:clamp(
-(look2.y-this.y+this.pack.body.h*this.cell*.6)/160,-1,1)}:void 0,flip=this.swung(t,this.mirrored),gaze=this.watch(dt,look2);flip!==this.flip&&(this.player.redraw=!0),this.flip=flip,
-!this.part||this.part.open||this.busy!=="group"?this.late=0:t-(this.late||=t)>9e3&&this.go(()=>this.back());let n=this.player.step(t,{...eyes,gaze:gaze&&gaze.view(flip),...minds,flip,
-room:this.margins}),from=this.x+this.behind(t),strode=!1;if(this.moves.length){let l=this.moves,r2=this.run;this.moves=[];let keep2=[];for(let m of l){let over4;if(m.fn){let k=Math.
-min(1,(t-m.t0)/Math.max(1,m.ms));m.fn(k),over4=k>=1}else m.tick?over4=m.tick(dt):n>0&&(over4=m.frames(n),strode=!0);over4?m.ok():keep2.push(m)}r2===this.run&&(this.moves=[...keep2,
-...this.moves]),strode&&(this.trail=this.follow(t,from-this.x))}if(!this.held&&!this.air){let s=this.world.surface(this.on);if(s){this.y=s.y-this.perch;let[a2,b]=this.range(s);this.
-stood===s.key&&Math.abs(s.y-this.wasY)>70&&!this.gone&&!this.side&&!this.world.still&&!s.hang?(this.y=this.wasY-this.perch,this.stood="",this.go(async()=>{s.y>this.y?await this.fall():
-(this.air=!0,await this.jump(s,this.x)),await this.back()},"drop")):this.stood=s.key,this.wasY=s.y,!this.side&&!this.leaving&&(this.x<a2||this.x>b)&&(s.cut&&!this.gone&&!this.world.
-still&&(this.x<s.x0-this.half||this.x>s.x1+this.half)?(this.stood="",this.go(async()=>{await this.fall(0,-240,!1),await this.back()},"thrown")):this.x=clamp(this.x,a2,b))}}this.shake?.
-step(),this.scene?.step(t),this.put(dt)}follow(t,off2){return!this.world.glides||this.world.still||!off2||Math.abs(off2)>FAR2*this.cell?null:{off:off2,since:t,ms:1e3/(this.pack.fps(
-this.player.id)*this.player.rate)}}behind(t){let q=this.trail;if(!q)return 0;let left=1-(t-q.since)/q.ms;return left>0&&!this.held?q.off*Math.min(1,left):(this.trail=null,0)}watch(dt,look2){
-let{pack}=this;if(pack.gaze===!1)return;let g=this.gaze||=new Gaze(pack.gaze),stands2=!this.held&&!this.air&&!this.asleep&&!this.roof&&!this.gone&&!this.world.still&&STANDS2.some(s=>pack.
-states[s]?.includes(this.player.id)),scene=stands2&&this.looks?.();if(scene)return g.rest=g.spent=0,g.step(dt,{dx:clamp(scene.x-this.x,-240,240),dy:clamp(scene.y-(this.y-pack.body.
-h*this.cell*.75),-160,160)},1),g;if(stands2&&this.busy&&(g.k>.01||g.qk>.01))return g.step(dt,null,1),g;if(!(!this.busy&&!this.scene&&!this.item&&!this.held&&!this.air&&!this.asleep&&
-!this.roof&&!this.gone&&!this.side&&this.status==="idle"&&pack.states.idle.includes(this.player.id)&&!this.world.still&&!this.world.calm())){g.stop();return}return g.step(dt,look2&&
-{dx:look2.x-this.x,dy:look2.y-(this.y-pack.body.h*this.cell*.75)},this.half/45),g}get margins(){if(this.roof)return;let c=this.cell,{x0,y0,x1}=this.view,l=Math.max(this.x-x0,this.half)/
-c,r2=Math.max(x1-this.x,this.half)/c;return[...this.mirrored?[r2,l]:[l,r2],(this.y-y0)/c].map(Math.floor)}swung(t,flip){let{pack:P}=this,id3=this.player.id,q=this.turning;if(this.flip===
-void 0||this.pack.turn!=="flip")return flip;if(q?q.to!==flip:this.flip!==flip){if(!(!this.world.still&&!this.item&&!this.held&&!this.air&&!this.gone&&!this.roof&&!this.scene?.busy&&
-(P.moves.walk.id===id3||P.moves.run?.id===id3||STANDS2.some(s=>P.states[s]?.includes(id3)))))return this.turning=null,flip;this.turning={to:flip,since:q?t-Math.max(0,TURN-(t-q.since)):
-t,thin:1}}let w=this.turning;if(!w)return flip;let k=(t-w.since)/TURN;return k>=1?(this.turning=null,flip):(w.thin=Math.round((.55+.45*Math.abs(2*k-1))*20)/20,k<.5?!w.to:w.to)}get mirrored(){
-return this.pack.turn==="flip"&&this.dir*this.pack.faces<0}put(dt){let p=this.pack,w=this.world,c=this.cell,roof2=this.roof,feet=roof2?p.hang.feet:p.feet,flat=this.flat??1,lane=this.
-lane||0,over4=this.busy==="over",peek=w.mode()==="peek"&&this.status!=="waiting"&&!this.held&&!this.air&&(roof2||!p.states.over)?.55:0;this.low=(this.low??peek)+(peek-(this.low??peek))*
-Math.min(1,dt*6),Math.abs(peek-this.low)<.01&&(this.low=peek);let sink=Math.max(ease(this.sink),this.low),off2=sink*(roof2?p.H-feet.y:feet.y)*c*(this.low===sink&&sink?p.body.h/feet.
-y:1),flip=this.flip,side=this.side,edge4=side&&(side>0?this.ground.x1:this.ground.x0),deep=this.air&&!this.held&&!this.pulled?w.behind(this.x,this.y):0,hide=this.gone||w.mode()==="\
-hidden",thin=this.turning?this.turning.thin:1,lag=this.lag=this.behind(w.last),at3=this.x+lag;dt>0&&(this.going=Math.hypot(at3-(this.was?.[0]??at3),this.y-(this.was?.[1]??this.y))/
-dt),this.was=[at3,this.y];let key=[this.close,crisp(at3),crisp(this.y),c,this.high,hide,flip,off2,deep,roof2,side,edge4,flat,lane,this.row,over4,thin].join();if(key!==this.drawn){this.
-drawn=key,w.stirred=now();let s=this.canvas.style,h=this.hit.style,bw=p.body.w*c,seen3=over4?p.body.h*c*.5:off2,bh=Math.max(0,this.high-seen3),top=roof2?this.y:this.y-bh;this.root.
-style.visibility=hide?"hidden":"",this.root.style.zIndex=this.row||"",s.width=p.W*c+"px",s.height=p.H*c+"px",s.transform=`translate(${crisp(at3-feet.x*c)}px,${crisp(this.y-feet.y*c+
-(roof2?-off2:off2)+lane)}px)${flip?` translateX(${2*feet.x*c}px) scaleX(-1)`:""}${thin===1?"":` translateX(${feet.x*c}px) scaleX(${thin}) translateX(${-feet.x*c}px)`}${flat===1?"":
-` translate(${feet.x*c}px,${feet.y*c}px) scale(${1+(1-flat)*.45},${flat}) translate(${-feet.x*c}px,${-feet.y*c}px)`}`,s.clipPath=roof2&&off2>=1?`inset(${feet.y*c+off2}px -40px -40p\
-x)`:cutAt({left:at3-(flip?p.W-feet.x:feet.x)*c,wide:p.W*c,side,edge:edge4,flip,low:off2+deep<1?0:Math.max(0,(p.H-feet.y)*c+off2+deep)});let x0=side<0?Math.max(at3-bw/2,edge4):at3-bw/
-2,x1=side>0?Math.min(at3+bw/2,edge4):at3+bw/2;h.width=Math.max(0,x1-x0)+"px",h.height=Math.max(14,bh)+"px",h.transform=`translate(${crisp(x0)}px,${crisp(top)}px)`,this.close&&this.
-dots(seen3,lane)}this.bubble&&this.silent?this.hush():this.bubble&&this.placeBubble()}get rim(){let{dress}=this.player,p=this.pack,roof2=this.roof&&!!p.hang;if(this.rims?.dress!==dress||
-this.rims.roof!==roof2){let far=new Array(p.W).fill(0),feet=roof2?p.hang.feet:p.feet;for(let id3 of roof2?[p.hang.states.idle[0]]:[p.states.idle[0],p.moves.walk.id])for(let f=0;f<Math.
-min(p.total(id3),96);f+=3)p.draw(id3,f,dress).forEach((on2,i)=>{if(!on2)return;let x=i%p.W,y=(i-x)/p.W;far[x]=Math.max(far[x],roof2?y-feet.y+1:feet.y-y)});this.rims={dress,roof:roof2,
-far,x:feet.x}}return this.rims}dots(off2,lane){let c=this.cell,{roof:roof2,far,x:mid}=this.rim,v=this.view,size2=2*Math.round(7+1.75*c),r2=size2/2,box=size2+8,turned2=this.mirrored?
--1:1,spot2=side=>{let x2=side*this.half*.85,up=0;for(let dx=-r2;dx<=r2;dx++){let n=far[Math.floor(mid+turned2*(x2+dx)/c)]||0;up=Math.max(up,n*c+Math.sqrt(r2*r2-dx*dx))}return{side,
-x:this.x+x2,up:up+2}},fits2=s2=>s2.x>v.x0+box/2&&s2.x<v.x1-box/2,both=[-1,1].map(spot2),s=both.find(q=>q.side===this.dotted);if(!s||!fits2(s)){let back3=this.pack.turn==="flip"?-this.
-dir:both[0].up<both[1].up?-1:1;s=both.find(q=>q.side===back3),fits2(s)||(s=both.find(fits2)||s),this.dotted=s.side}let e2=this.more.style,[lo,hi]=[v.x0+box/2,Math.max(v.x0,v.x1-box)+
-box/2],x=clamp(s.x,lo,hi),y=roof2?this.y+s.up-off2:this.y-s.up+off2+lane,out=0;if(y<v.y0+box/2)for(y=v.y0+box/2;far.some((n,i)=>n&&Math.abs(turned2*(i-mid)*c-(x+s.side*out-this.x))<
-r2+2);)out+=c;e2.setProperty("--dots",size2+"px"),e2.transform=`translate(${crisp(clamp(x+s.side*out,lo,hi)-box/2)}px,${crisp(y-box/2)}px)`}leave(){if(this.world.still||this.world.
-mode()!=="off"||this.gone||this.dead||document.hidden)return this.remove();this.hush(),this.status="idle",this.parting=!0,this.hit.style.pointerEvents="none",this.go(async()=>{await this.
-down();let{nest}=this.world;nest.owner===this&&nest.key===this.on?await nest.takeApart(this):await nest.out(this),this.has("goodbye")&&Math.random()<.5?await this.act("goodbye"):await this.
-exit(),this.remove()},"leave")}remove(){this.world.parting.delete(this),this.dead=!0,this.run++,this.moves=[],this.scene?.close(!0),this.hush(),this.root.remove()}};var LINE="#2b1b33",NEAR3=[-2,-1,0,1,2];function islands(px,W5){let near3=NEAR3.flatMap(y=>NEAR3.map(x=>y*W5+x)),seen3=new Set,out=[];return px.forEach((c,i)=>{if(!c||seen3.has(i))return;
+let s=this.met;s?.play&&(this.scene=new Scene(this),this.scene.secret=s,await this.scene._(s.play(this.scene))),q.shake?.dizzy&&!up&&await q.shake.after(),await this.back()},"drop")};
+h.onpointerup=drop2,h.onpointercancel=drop2,h.onkeydown=e2=>{(e2.key==="Enter"||e2.key===" ")&&(e2.preventDefault(),w.onPanel(this.id))},h.oncontextmenu=e2=>{e2.preventDefault(),w.
+onPanel(this.id)},this.more.onclick=()=>w.onPanel(this.id)}tap(){let w=this.world;if(this.asking){w.answer();return}if(clearTimeout(this.tapT),this.taps++,this.tapT=setTimeout(()=>{
+this.taps=0},900),w.count(this,"tap"),this.air||this.busy==="secret"||this.busy==="moment"||this.busy==="tap"&&this.taps<4)return;let woke=this.asleep;woke&&w.count(this,"wake"),!(this.
+taps>=4&&w.manners.dub(this))&&this.go(async()=>{await this.act(woke?"waking":this.taps>=4?"tickle":"tap"),await this.back()},"tap")}step(t,dt,look2){let seen3=this.looks?.();seen3&&
+(look2=seen3);let minds=this.world.company?.look(this,dt),eyes=look2&&this.busy!=="mind"&&!this.asleep&&this.pack.gaze?.eyes?{lx:clamp((look2.x-this.x)/160,-1.4,1.4)*(this.pack.turn===
+"flip"&&this.flip?-1:1),ly:clamp((look2.y-this.y+this.pack.body.h*this.cell*.6)/160,-1,1)}:void 0,flip=this.swung(t,this.mirrored),gaze=this.watch(dt,look2);flip!==this.flip&&(this.
+player.redraw=!0),this.flip=flip,!this.part||this.part.open||this.busy!=="group"?this.late=0:t-(this.late||=t)>9e3&&this.go(()=>this.back());let n=this.player.step(t,{...eyes,gaze:gaze&&
+gaze.view(flip),...minds,flip,room:this.margins}),from=this.x+this.behind(t),strode=!1;if(this.moves.length){let l=this.moves,r2=this.run;this.moves=[];let keep2=[];for(let m of l){
+let over4;if(m.fn){let k=Math.min(1,(t-m.t0)/Math.max(1,m.ms));m.fn(k),over4=k>=1}else m.tick?over4=m.tick(dt):n>0&&(over4=m.frames(n),strode=!0);over4?m.ok():keep2.push(m)}r2===this.
+run&&(this.moves=[...keep2,...this.moves]),strode&&(this.trail=this.follow(t,from-this.x))}if(!this.held&&!this.air){let s=this.world.surface(this.on);if(s){this.y=s.y-this.perch;let[
+a2,b]=this.range(s);this.stood===s.key&&Math.abs(s.y-this.wasY)>70&&!this.gone&&!this.side&&!this.world.still&&!s.hang?(this.y=this.wasY-this.perch,this.stood="",this.go(async()=>{
+s.y>this.y?await this.fall():(this.air=!0,await this.jump(s,this.x)),await this.back()},"drop")):this.stood=s.key,this.wasY=s.y,!this.side&&!this.leaving&&(this.x<a2||this.x>b)&&(s.
+cut&&!this.gone&&!this.world.still&&(this.x<s.x0-this.half||this.x>s.x1+this.half)?(this.stood="",this.go(async()=>{await this.fall(0,-240,!1),await this.back()},"thrown")):this.x=
+clamp(this.x,a2,b))}}this.shake?.step(),this.scene?.step(t),this.put(dt)}follow(t,off2){return!this.world.glides||this.world.still||!off2||Math.abs(off2)>FAR2*this.cell?null:{off:off2,
+since:t,ms:1e3/(this.pack.fps(this.player.id)*this.player.rate)}}behind(t){let q=this.trail;if(!q)return 0;let left=1-(t-q.since)/q.ms;return left>0&&!this.held?q.off*Math.min(1,left):
+(this.trail=null,0)}watch(dt,look2){let{pack}=this;if(pack.gaze===!1)return;let g=this.gaze||=new Gaze(pack.gaze),stands2=!this.held&&!this.air&&!this.asleep&&!this.roof&&!this.gone&&
+!this.world.still&&STANDS2.some(s=>pack.states[s]?.includes(this.player.id)),scene=stands2&&this.looks?.();if(scene)return g.rest=g.spent=0,g.step(dt,{dx:clamp(scene.x-this.x,-240,
+240),dy:clamp(scene.y-(this.y-pack.body.h*this.cell*.75),-160,160)},1),g;if(stands2&&this.busy&&(g.k>.01||g.qk>.01))return g.step(dt,null,1),g;if(!(!this.busy&&!this.scene&&!this.item&&
+!this.held&&!this.air&&!this.asleep&&!this.roof&&!this.gone&&!this.side&&this.status==="idle"&&pack.states.idle.includes(this.player.id)&&!this.world.still&&!this.world.calm())){g.
+stop();return}return g.step(dt,look2&&{dx:look2.x-this.x,dy:look2.y-(this.y-pack.body.h*this.cell*.75)},this.half/45),g}get margins(){if(this.roof)return;let c=this.cell,{x0,y0,x1}=this.
+view,l=Math.max(this.x-x0,this.half)/c,r2=Math.max(x1-this.x,this.half)/c;return[...this.mirrored?[r2,l]:[l,r2],(this.y-y0)/c].map(Math.floor)}swung(t,flip){let{pack:P}=this,id3=this.
+player.id,q=this.turning;if(this.flip===void 0||this.pack.turn!=="flip")return flip;if(q?q.to!==flip:this.flip!==flip){if(!(!this.world.still&&!this.item&&!this.held&&!this.air&&!this.
+gone&&!this.roof&&!this.scene?.busy&&(P.moves.walk.id===id3||P.moves.run?.id===id3||STANDS2.some(s=>P.states[s]?.includes(id3)))))return this.turning=null,flip;this.turning={to:flip,
+since:q?t-Math.max(0,TURN-(t-q.since)):t,thin:1}}let w=this.turning;if(!w)return flip;let k=(t-w.since)/TURN;return k>=1?(this.turning=null,flip):(w.thin=Math.round((.55+.45*Math.abs(
+2*k-1))*20)/20,k<.5?!w.to:w.to)}get mirrored(){return this.pack.turn==="flip"&&this.dir*this.pack.faces<0}put(dt){let p=this.pack,w=this.world,c=this.cell,roof2=this.roof,feet=roof2?
+p.hang.feet:p.feet,flat=this.flat??1,lane=this.lane||0,over4=this.busy==="over",peek=w.mode()==="peek"&&this.status!=="waiting"&&!this.held&&!this.air&&(roof2||!p.states.over)?.55:
+0;this.low=(this.low??peek)+(peek-(this.low??peek))*Math.min(1,dt*6),Math.abs(peek-this.low)<.01&&(this.low=peek);let sink=Math.max(ease(this.sink),this.low),off2=sink*(roof2?p.H-feet.
+y:feet.y)*c*(this.low===sink&&sink?p.body.h/feet.y:1),flip=this.flip,side=this.side,edge4=side&&(side>0?this.ground.x1:this.ground.x0),deep=this.air&&!this.held&&!this.pulled?w.behind(
+this.x,this.y):0,hide=this.gone||w.mode()==="hidden",thin=this.turning?this.turning.thin:1,lag=this.lag=this.behind(w.last),at3=this.x+lag;dt>0&&(this.going=Math.hypot(at3-(this.was?.[0]??
+at3),this.y-(this.was?.[1]??this.y))/dt),this.was=[at3,this.y];let key=[this.close,crisp(at3),crisp(this.y),c,this.high,hide,flip,off2,deep,roof2,side,edge4,flat,lane,this.row,over4,
+thin].join();if(key!==this.drawn){this.drawn=key,w.stirred=now();let s=this.canvas.style,h=this.hit.style,bw=p.body.w*c,seen3=over4?p.body.h*c*.5:off2,bh=Math.max(0,this.high-seen3),
+top=roof2?this.y:this.y-bh;this.root.style.visibility=hide?"hidden":"",this.root.style.zIndex=this.row||"",s.width=p.W*c+"px",s.height=p.H*c+"px",s.transform=`translate(${crisp(at3-
+feet.x*c)}px,${crisp(this.y-feet.y*c+(roof2?-off2:off2)+lane)}px)${flip?` translateX(${2*feet.x*c}px) scaleX(-1)`:""}${thin===1?"":` translateX(${feet.x*c}px) scaleX(${thin}) trans\
+lateX(${-feet.x*c}px)`}${flat===1?"":` translate(${feet.x*c}px,${feet.y*c}px) scale(${1+(1-flat)*.45},${flat}) translate(${-feet.x*c}px,${-feet.y*c}px)`}`,s.clipPath=roof2&&off2>=1?
+`inset(${feet.y*c+off2}px -40px -40px)`:cutAt({left:at3-(flip?p.W-feet.x:feet.x)*c,wide:p.W*c,side,edge:edge4,flip,low:off2+deep<1?0:Math.max(0,(p.H-feet.y)*c+off2+deep)});let x0=side<
+0?Math.max(at3-bw/2,edge4):at3-bw/2,x1=side>0?Math.min(at3+bw/2,edge4):at3+bw/2;h.width=Math.max(0,x1-x0)+"px",h.height=Math.max(14,bh)+"px",h.transform=`translate(${crisp(x0)}px,${crisp(
+top)}px)`,this.close&&this.dots(seen3,lane)}this.bubble&&this.silent?this.hush():this.bubble&&this.placeBubble()}get rim(){let{dress}=this.player,p=this.pack,roof2=this.roof&&!!p.hang;
+if(this.rims?.dress!==dress||this.rims.roof!==roof2){let far=new Array(p.W).fill(0),feet=roof2?p.hang.feet:p.feet;for(let id3 of roof2?[p.hang.states.idle[0]]:[p.states.idle[0],p.moves.
+walk.id])for(let f=0;f<Math.min(p.total(id3),96);f+=3)p.draw(id3,f,dress).forEach((on2,i)=>{if(!on2)return;let x=i%p.W,y=(i-x)/p.W;far[x]=Math.max(far[x],roof2?y-feet.y+1:feet.y-y)});
+this.rims={dress,roof:roof2,far,x:feet.x}}return this.rims}dots(off2,lane){let c=this.cell,{roof:roof2,far,x:mid}=this.rim,v=this.view,size2=2*Math.round(7+1.75*c),r2=size2/2,box=size2+
+8,turned2=this.mirrored?-1:1,spot2=side=>{let x2=side*this.half*.85,up=0;for(let dx=-r2;dx<=r2;dx++){let n=far[Math.floor(mid+turned2*(x2+dx)/c)]||0;up=Math.max(up,n*c+Math.sqrt(r2*
+r2-dx*dx))}return{side,x:this.x+x2,up:up+2}},fits2=s2=>s2.x>v.x0+box/2&&s2.x<v.x1-box/2,both=[-1,1].map(spot2),s=both.find(q=>q.side===this.dotted);if(!s||!fits2(s)){let back3=this.
+pack.turn==="flip"?-this.dir:both[0].up<both[1].up?-1:1;s=both.find(q=>q.side===back3),fits2(s)||(s=both.find(fits2)||s),this.dotted=s.side}let e2=this.more.style,[lo,hi]=[v.x0+box/
+2,Math.max(v.x0,v.x1-box)+box/2],x=clamp(s.x,lo,hi),y=roof2?this.y+s.up-off2:this.y-s.up+off2+lane,out=0;if(y<v.y0+box/2)for(y=v.y0+box/2;far.some((n,i)=>n&&Math.abs(turned2*(i-mid)*
+c-(x+s.side*out-this.x))<r2+2);)out+=c;e2.setProperty("--dots",size2+"px"),e2.transform=`translate(${crisp(clamp(x+s.side*out,lo,hi)-box/2)}px,${crisp(y-box/2)}px)`}leave(){if(this.
+world.still||this.world.mode()!=="off"||this.gone||this.dead||document.hidden)return this.remove();this.hush(),this.status="idle",this.parting=!0,this.hit.style.pointerEvents="none",
+this.go(async()=>{await this.down();let{nest}=this.world;nest.owner===this&&nest.key===this.on?await nest.takeApart(this):await nest.out(this),this.has("goodbye")&&Math.random()<.5?
+await this.act("goodbye"):await this.exit(),this.remove()},"leave")}remove(){this.world.parting.delete(this),this.dead=!0,this.run++,this.moves=[],this.scene?.close(!0),this.hush(),
+this.root.remove()}};var LINE="#2b1b33",NEAR3=[-2,-1,0,1,2];function islands(px,W5){let near3=NEAR3.flatMap(y=>NEAR3.map(x=>y*W5+x)),seen3=new Set,out=[];return px.forEach((c,i)=>{if(!c||seen3.has(i))return;
 let l=[],next2=[i];for(seen3.add(i);next2.length;){let j=next2.pop();l.push(j);for(let d of near3)px[j+d]&&!seen3.has(j+d)&&(seen3.add(j+d),next2.push(j+d))}out.push(l)}),out.sort(
 (a2,b)=>b.length-a2.length)}function change(pack,wear,colour3){let id3=pack.states.idle[0],draw3=w=>pack.draw(id3,0,{...pack.dress(w,colour3),shadow:!1,steady:!0,nobird:1,dir:pack.
 faces}),bare=draw3(pack.wear[0].id);return draw3(wear).map((c,i)=>c&&c!==bare[i]?c:null)}function worn(pack,wear){let{W:W5,feet}=pack,px=change(pack,wear,pack.colours[0]?.id||""),l=islands(
@@ -14984,640 +14985,639 @@ let k=Math.min(ramp(f,44,52),1-ramp(f,98,106));if(k>0){let[x,y]=hand(P);grow(d,k
 stone",at:[14,55],bg:(d,f)=>{let k=Math.min(ramp(f,4,12),1-ramp(f,82,94));k>0&&(ell(d,-2,56,13*k,1.8*k,"#2f62b8"),ell(d,-2,55.7,11*k,1.1*k,"#6cb6f2"))},back:"gone",pose:f=>({...glide(
 f,[0,{}],[8,DOWN4(15,52)],[12,DOWN4(15,52)],[22,{hx:3,hy:-2,ha:18,lean:6,eye:"half"}],[27,{hx:3,hy:-1,ha:18,lean:7,eye:"half"}],[30,{hx:-6,hy:5,ha:-12,lean:-9}],[40,{hx:-3,hy:1}],[
 70,{hy:0}],[96,{}]),eye:f>30&&f<58?"open":f>58&&f<80?"happy":"calm",tail:f>58&&f<78?f%4<2?1:-1:0}),held:(d,f,P)=>{if(f>9&&f<30){let[x,y]=tip2(P);ITEMS.stone(d,x-1,y+2)}},fx:(d,f)=>{
-f<10&&ITEMS.stone(d,14,55);let H6=[[30,38,14,4,34],[38,45,4,-3,8],[45,51,-3,-8,5],[51,55,-8,-11,3]];for(let[a2,b,u,v,h]of H6)if(f>=a2&&f<b){let t=(f-a2)/(b-a2);ITEMS.stone(d,lerp2(
-u,v,t),a2===30?lerp2(36,54,t*t):54-h*arc(t))}for(let[s,x]of[[38,4],[45,-3],[51,-8],[55,-11]]){let k=f-s;k>=0&&k<10&&splash2(d,k+2,x,4)}}}),add("boat","Toys and hobbies","Launches a\
- paper boat",{len:128,item:"boat",at:[4,55],intro:{len:16,pose:f=>({...pose(DOWN4(14,48),bump3(f,0,4,6,14))}),bg:(d,f)=>{pondOf(d,go(f,0,12)),ITEMS.boat(d,4,55)}},bg:(d,f)=>{pondOf(
-d,1,f);let w=Math.round(Math.sin(TAU4*f/32));ITEMS.boat(d,Math.round(1+6*Math.cos(TAU4*f/128)-3),54+(w>0?1:0))},pose:f=>{let b=bump3(f,40,48,60,68),c=bump3(f,88,94,106,114);return{
-hx:-4*b,hy:7*b+2,ha:-10*b-8,lean:-5*b,beak:b>.8?.5:0,ly:1,arm:.9*c,eye:b>.6?"shut":c>.3?"happy":"calm",lx:-1}},fx:(d,f,P)=>{if(f>48&&f<62)for(let o of[0,4,8]){let k=(f+o)%12;raw(d,
-10-k,42+o*.4,"#e6f4ff"),raw(d,9-k,42+o*.4,"#e6f4ff")}}});let pondOf=(d,k,f=0)=>{k<.06||(ell(d,1,56,15*k,2*Math.min(1,k*1.4),"#2f62b8"),ell(d,1,55.8,13*k,1.2*k,"#6cb6f2"),k>.8&&(rect(
-d,-7+(f>>3)%3,55,3,1,"#d8f0ff"),rect(d,7-(f>>3)%3,56,2,1,"#d8f0ff")))};add("polish","Toys and hobbies","Shines your shoe",{len:80,item:"shoe",at:[15,55],bg:d=>ITEMS.shoe(d,15,55),pose:f=>{
-let k=bump3(f,4,12,54,62),s=Math.sin(f*.8);return{hy:5+2*k,hx:-3,ha:-20,lean:-6,arm:k>.1?.78+.07*s:.1*k,ly:1,tail:k>.8?Math.sign(s):0,eye:f>62&&f<78?"happy":"half"}},fx:(d,f,P)=>{if(bump3(
-f,4,12,54,62)>.5){let[x,y]=hand(P);part3(d,l=>ell(l,x-1,y-1,3,2),["#d9a23a","#ffd34d","#fff0a0"],{tidy:!1})}if(f>58)for(let[x,y,o]of[[11,50,0],[19,46,6]])f>58+o&&f<72+o&&star(d,x,y,
-f<68+o?2:1,WHITE2)}}),add("keyback","Toys and hobbies","Has your key, and a label for it",{len:80,item:"key",at:[8,55],pose:f=>{let k=bump3(f,4,14,62,74);return{...glide(f,[0,{}],[
-8,DOWN4(13,47)],[16,{hy:1,ha:4}],[62,{hy:1,ha:4}],[72,DOWN4(13,47)],[80,{}]),arm:.9*bump3(f,24,32,48,56),face:f>22&&f<58?.2:1,tail:f>28&&f<52?f%4<2?1:-1:0,eye:f>26&&f<54?"happy":"c\
-alm"}},held:(d,f,P)=>{if(f<10||f>71)return;let[x,y]=tip2(P),u=P.face>.5?x+1:29+P.hx,v=P.face>.5?y:36+P.hy;line3(d,u,v,u,v+2,"#8f8bb8"),ITEMS.key(d,u,v+11),part3(d,l=>rect(l,u+2,v+2,
-7,5),["#d9cfae",PAPER2,WHITE2],{tidy:!1}),rect(d,u+4,v+4,4,1,REDS2[1])},fx:(d,f)=>{(f<10||f>71)&&ITEMS.key(d,8,55)}}),add("puddle","Toys and hobbies","Hops in a puddle when nobody \
-looks",{len:112,once:1,noundo:1,bg:(d,f)=>{let k=Math.min(ramp(f,0,10),1-ramp(f,100,111));k>0&&(ell(d,38,56,24*k,2.2*k,"#2f62b8"),ell(d,38,55.7,21*k,1.3*k,"#6cb6f2"))},pose:f=>{let j=[
-[40,50],[54,64],[68,78]].reduce((n,[a2,b])=>n+(f>a2&&f<b?arc((f-a2)/(b-a2)):0),0),l=[50,64,78].some(t=>f>=t&&f<t+3);return{dy:-9*j,by:l||f>37&&f<41?2:0,wing:j>0?.4+.5*j:0,face:f>10&&
-f<22?-1:f>86&&f<98?0:1,hy:-2*j,l1y:3*j,l2y:3*j,eye:f>8&&f<12||f>21&&f<24?"shut":j>0||l?"happy":f>86&&f<98?"wide":"calm",tail:j>0?1:0,noshadow:f>6&&f<104?1:0}},fx:(d,f)=>{for(let s of[
-50,64,78])for(let x of[24,52])splash2(d,f-s,x,6)}}),add("tea","Toys and hobbies","Has tea at four",{len:128,item:"cup",at:[16,55],pose:f=>{let k=bump3(f,4,18,96,110),s=bump3(f,26,32,
-42,48)+bump3(f,66,72,80,86);return{arm:.8*bump3(f,0,6,108,116)+.42*k,ha:8*s,hy:1-2*s,beak:0,ly:k>.2&&k<.9?1:0,eye:s>.3?"shut":f>50&&f<64||f>88&&f<98?"happy":"calm",tail:f>50&&f<62?
-f%4<2?1:-1:0}},fx:(d,f,P)=>{let k=bump3(f,4,18,96,110),s=bump3(f,26,32,42,48)+bump3(f,66,72,80,86),[x,y]=hand(P),u=lerp2(16,x-6-s,k),v=lerp2(55,y+4-2*s,k);ITEMS.cup(d,u,v),s<.2&&steam4(
-d,f,u,v-8,1,4)}}),ITEMS.stove=(d,x,y)=>{part3(d,l=>{rect(l,x-6,y-4,13,1),rect(l,x-6,y-3,1,4),rect(l,x+6,y-3,1,4)},GOLD4,{tidy:!1}),ITEMS.kettle(d,x,y-5)},add("load","Loading a mode\
-l","Waits for the kettle",{item:"stove",at:[2,55],len:96,bg:(d,f)=>{let h=ramp(f,40,70),j=f>56&&f<88?f%2:0;if(flame2(d,f,2,56,3,3),part3(d,l=>{rect(l,-4,51,13,1),rect(l,-4,52,1,4),
-rect(l,8,52,1,4)},GOLD4,{tidy:!1}),ITEMS.kettle(d,2+j,50),f>24&&f<92&&steam4(d,f,-5,42,1,4),h>.5&&f<90)for(let o of[0,4]){let k=(f+o)%8;raw(d,-8-k,42-k*.4,"#dcd8f0"),raw(d,-8-k,44+
-k*.1,"#dcd8f0")}},pose:f=>({...breathe(f),hx:-1,hy:f<52?2:0,ha:f<52?-8:0,ly:f<52?1:0,l1y:f<50&&f%8<3?-2:0,eye:f>56&&f<64?"wide":f>64&&f<88?"happy":f>26&&f<29?"shut":"half",tail:f>62&&
-f<88?f%4<2?1:-1:0})});let PAPERS=[[-6,52],[0,40],[4,46]];add("pack","Loading a model","Folds it all into one trunk",{len:112,item:"trunk",at:[2,55],bg:(d,f)=>{let o=1-go(f,60,66)+go(
-f,104,112);if(o>.2)for(let i=0;i<3;i++)ramp(f,6+i*16,14+i*16)>0&&rect(d,-5+i*2,45-i*(1-go(f,54,64)),13,1,i%2?"#d9cfae":PAPER2);ITEMS.trunk(d,2,55,clamp2(o))},pose:f=>{let n=[0,1,2].
-reduce((q,i)=>q+bump3(f,2+i*16,8+i*16,10+i*16,15+i*16),0),p=bump3(f,56,62,90,100),s=f>64&&f<90&&f%8<3?1:0;return{...pose(DOWN4(13,41,-24),n),...p>0?pose({...reach3(11,40+s,-70),lean:-14},
-p):{},eye:p>.5?"shut":f>94?"happy":"calm",wing:p>.5?.2+.3*s:0,tail:s}},held:(d,f,P)=>{for(let i=0;i<3;i++){let g=f-i*16;if(f<50&&g>-6&&g<10){let[x,y]=tip2(P);ITEMS.note(d,x,y+8)}}},
-fx:0});let PIPE=(d,x,y)=>{part3(d,l=>{rect(l,x-6,y-1,7,1),rect(l,x-8,y-3,3,4)},WOOD3,{tidy:!1})};ITEMS.pipe=(d,x,y)=>{x=Math.round(x)+2,y=Math.round(y),part3(d,l=>{rect(l,x-6,y-1,9,
-1),rect(l,x-8,y-4,4,5)},WOOD3,{tidy:!1})},add("think","Thinking","Smokes a bubble pipe",{len:96,item:"pipe",at:[10,55],pose:f=>({...breathe(f),hx:0,ha:6+3*wave2(f/2),eye:f%48>28&&f%
-48<34?"shut":"half",arm:.3*bump3(f,40,50,80,90),ly:-1}),held:(d,f,P)=>{let[x,y]=tip2(P);PIPE(d,x+2,y+1)},fx:(d,f,P)=>{let[x,y]=tip2(P);for(let i=0;i<4;i++){let k=(f+i*24)%96;if(k>60){
-if(k<63)for(let[u2,v2]of[[-3,0],[3,0],[0,-3],[0,3]])raw(d,8+6*Math.sin(60/9+i)+u2,y-6-36+v2,"#d8f0ff");continue}let r2=Math.min(3.2,.8+k*.07),u=lerp2(x-5,8+6*Math.sin(k/9+i),Math.min(
-1,k/20)),v=y-4-k*.6;part3(d,l=>ell(l,u,v,r2,r2),["#a9d8f8","#d8f0ff",WHITE2],{ink:"#5b9bec",tidy:!1})}}}),add("pace","Thinking","Walks up and down, wings behind his back",{len:96,speed:.9,
-pose:f=>({...step3(f,.9,16,3),hy:3+(f%8<2?1:0),by:f%8<2?1:0,ha:-10,hx:-1,wing:-.05,eye:f%48>40?"shut":"half",tail:f%16<8?0:1})}),add("ponder","Thinking","Asks the duck in the puddl\
-e",{len:128,intro:{len:14,pose:f=>pose({hx:-7,hy:12,ha:-30,lean:-9},go(f,2,13)),bg:(d,f)=>puddle(d,1.3*go(f,0,12),f,5)},bg:(d,f)=>puddle(d,1.3,f,5),pose:f=>{let n=[56,66].reduce((q,s)=>q+
-bump3(f,s,s+3,s+4,s+8),0),t=bump3(f,20,26,40,46);return{hx:-7,hy:12+3*n,ha:-30+14*t,lean:-9,ly:1,eye:f>76&&f<100?"happy":f>104&&f<107?"shut":"calm",tail:f>78&&f<96?f%4<2?1:-1:0,beak:f>
-8&&f<18&&f%4<2?.4:0}},fx:(d,f,P)=>{let s=f>60&&f<78?1:0;for(let i=0;i<9;i++)(i+(f>>2))%5&&rect(d,1+i,55,1,1,i<3?"#f0c04a":"#3fae86");if(f>46&&f<56||s)for(let r2 of[1,2])rect(d,5-r2*
-4-f%4,55,2,1,"#d8f0ff"),rect(d,5+r2*4+f%4,55,2,1,"#d8f0ff");bubble(d,-6,12,11,11,(x,y)=>word3(d,x+4,y+3,f<56?"?":"!","#5b55a0"),f<56?bump3(f,10,14,44,48):bump3(f,76,80,100,106))}}),
-add("read","Using tools","Looks it up through a glass",{len:112,item:"tome",at:[7,55],bg:(d,f)=>book(d,3,56,1,f<60?20:f),pose:f=>{let x=keys2(f,[0,0],[30,5],[36,0],[56,4],[112,0]),
-a2=bump3(f,58,64,92,102);return{hx:-4+x*.4+3*a2,hy:7-6*a2,ha:-28+26*a2,lean:-6+4*a2,ly:1,arm:.92,eye:a2>.4?f<78?"wide":"happy":"half"}},fx:(d,f,P)=>{let[x,y]=hand(P),u=Math.round(x-
-1-4*wave2(f/3)),v=Math.round(y+3);ITEMS.lens(d,u-2,v),f>64&&f<92&&bubble(d,-4,12,11,11,(a2,b)=>word3(d,a2+5,b+3,"!","#5b55a0"),bump3(f,64,68,88,92))}});let drawer2=(d,x,y,n,out)=>{
-part3(d,l=>rect(l,x-9,y-9,19,10),WOOD3,{tidy:!1});for(let i=0;i<6;i++){let q=i===n?Math.round(4*out):0;part3(d,l=>rect(l,x-7+i*2,y-12-q+i%2,4,4+q),["#d9cfae",PAPER2,WHITE2],{tidy:!1}),
-rect(d,x-6+i*2,y-11-q+i%2,2,1,[REDS2[1],PINE[1],"#5b9bec"][i%3])}part3(d,l=>rect(l,x-9,y-7,19,8),WOOD3,{tidy:!1}),rect(d,x-1,y-4,4,2,GOLD4[1])};ITEMS.drawer=(d,x,y)=>drawer2(d,Math.
-round(x),Math.round(y),-1,0),add("sort","Using tools","Keeps a card for everything",{len:96,item:"drawer",at:[3,55],bg:(d,f)=>{let i=Math.min(5,f>>3);drawer2(d,3,55,f<48?i:f>88?-1:
-5,f<48?bump3(f%8,0,3,4,7):0)},pose:f=>{let n=f<48?bump3(f%8,0,3,4,7):0,k=bump3(f,50,58,80,90);return{...glide(f,[0,DOWN4(6,42,-20)],[46,DOWN4(15,41,-20)],[54,{hy:2,ha:-4}],[82,{hy:2,
-ha:-4}],[96,DOWN4(6,42,-20)]),...f<48?{hy:DOWN4(6,42,-20).hy+1.5*n}:{},arm:1*k,ly:1,eye:k>.6?f<66?"half":"happy":"calm",tail:f>66&&f<80?f%4<2?1:-1:0}},fx:(d,f,P)=>{let k=bump3(f,52,
-58,82,88);if(k>0){let[x,y]=hand(P);grow(d,k,x,y,l=>ITEMS.card(l,x-3,y+3))}}}),add("mend","Using tools","Darns a sock, stitch by stitch",{len:96,item:"sock",at:[12,55],bg:d=>ITEMS.sock(
-d,12,55),pose:f=>{let g=f%24,u=bump3(g,4,11,12,18);return f<72?{...glide(u,[0,DOWN4(15,50,-30)],[1,{hx:1,hy:0,ha:10}]),eye:u>.6?"half":"calm",ly:1}:{...glide(f,[72,DOWN4(15,50,-30)],
-[80,{hy:3,ha:-12}],[90,{hy:3,ha:-12}],[96,DOWN4(15,50,-30)]),eye:f>78&&f<92?"happy":"calm"}},fx:(d,f,P)=>{let n=Math.min(3,Math.floor((f+12)/24));for(let i=0;i<n;i++)f<94&&line3(d,
-11+i,48,11+i,50,REDS2[1]);if(f<74){let[x,y]=tip2(P);line3(d,x,y,13,49,REDS2[2]),rect(d,x-1,y,1,3,SILVER[2])}}});let LINES=[51,53],page=(d,x,l,sign=0)=>{part3(d,t=>poly(t,[[x-9,55.9],
-[x+10,55.9],[x+13,49],[x-6,49]]),["#d9cfae",PAPER2,WHITE2],{tidy:!1}),l.forEach((n,i)=>{n>.1&&rect(d,x-4+(2-i),50+i*2-(i>1,0),Math.round(12*n),1,"#5b55a0")}),sign&&rect(d,x+6,53,3,
-2,REDS2[1])};ITEMS.sheet=(d,x,y)=>page(d,Math.round(x),[]);let PEN=(d,P)=>{let[x,y]=tip2(P);inFrame(x,y,.5,0,0,()=>ITEMS.pen(d,0,6))};add("work","Writing the answer","Writes it out\
- in his best hand",{len:96,item:"sheet",at:[3,55],bg:(d,f)=>{let L2=f<84?[0,1,2].map(i=>clamp2((f-i*24)/20)):[0,1,2].map(i=>1-go(f,84,94));page(d,3,L2)},pose:f=>{let i=Math.min(2,f/
-24|0),g=f-i*24,x=g<20?lerp2(2,13,g/20):lerp2(13,2,ease3((g-20)/4)),w=f%4<2?0:1;return f<72?{...DOWN4(x+1-i,45+i*2-w-(g>20?2:0),-22),ly:1,eye:"half"}:{...glide(f,[72,DOWN4(12,47,-22)],
-[79,{hy:1,ha:4}],[88,{hy:1,ha:4}],[96,DOWN4(3,45,-22)]),eye:"happy"}},held:(d,f,P)=>PEN(d,P)});let post3=(d,x,y,s)=>{part3(d,l=>rect(l,x-5,y-2,11,3),["#d9cfae",PAPER2,WHITE2],{tidy:!1}),
-s&&rect(d,x-1,y-2,3,2,REDS2[1])};add("rush","Writing the answer","Stamps them as fast as they come",{len:48,bg:(d,f)=>{for(let i=0;i<4;i++){let k=(f+i*12)%48,x=27-k*1;climb(d,x-2,8,
-(l,a2)=>post3(l,Math.round(a2),55,k>20),1)}},pose:f=>{let g=f%12,k=bump3(g,4,7,8,11);return{...DOWN4(7,44+6*k,-50-6*k),lean:-8-3*k,eye:k>.5?"shut":"open",ly:1,tail:k>.5?1:-1,wing:.2*
-k}},held:(d,f,P)=>{let[x,y]=tip2(P);ITEMS.stamp(d,x-1,y+4)},fx:(d,f)=>{let g=f%12-8;if(g>=0&&g<3)for(let s of[-1,1])raw(d,6+s*(6+g),51-g,"#ffb0b8")}}),add("scribe","Writing the ans\
-wer","Signs it with his foot",{len:96,item:"sheet",at:[6,55],bg:(d,f)=>{page(d,6,[1,1]),f>46&&f<90&&art(d,6,52,["#.#.#",".###.","..#.."],{"#":f<56?"#2f62b8":"#5b55a0"})},pose:f=>{let a2=bump3(
-f,8,16,28,36),b=bump3(f,36,43,46,54);return{l1x:-8*a2-20*b,l1y:-3*bump3(f,8,12,14,18)-3*bump3(f,26,30,36,40)-2*bump3(f,44,48,50,54),hx:2*b,lean:6*b,wing:.35*(a2+b),hy:2,ly:1,ha:-8,
-eye:f>58&&f<84?"happy":"calm",tail:f>60&&f<78?f%4<2?1:-1:0}}});let wag=(f,a2,b,n=1)=>f>a2&&f<b?f%4<2?n:-n:0,blink=(f,...at4)=>at4.some(t=>f>=t&&f<t+3),BROOD=[[56,1],[67,0],[78,2]],
-mirrored2=(d,x,on2,fn2)=>{if(!on2)return fn2(d);let t=layer(),c=Math.round(x)+16;fn2(t),t.forEach((v,i)=>{if(!v)return;let u=2*c-i%104;u>=0&&u<104&&(d[(i/104|0)*104+u]=v)})},quack=(f,...at4)=>+at4.
-some(s=>f>=s&&f<s+7),ticks=(d,P,f)=>{let[x,y]=tip2(P),n=f%6<3?0:1;for(let[i,j,r2]of[[-5,-6,["#.",".#"]],[-7,0,["##"]],[-5,5,[".#","#."]]])art(d,x+i-n,y+j,r2,{"#":"#cfc8ff"})};add("\
-call","Using subagents","Calls the ducklings",{len:64,once:1,keep:1,pose:f=>f<26?{hy:-2*bump3(f,0,5,20,26),ha:8*bump3(f,0,5,20,26),beak:quack(f,5,14),arm:1.2*bump3(f,2,7,20,26),eye:"\
-calm"}:{face:f<29||f>61?0:-1,hy:3*bump3(f,28,34,54,62),eye:"happy",tail:wag(f,40,56)},bg:(d,f)=>BROOD.forEach(([x,k],i)=>{let t=ramp(f,22+(2-i)*4,44+i*5),u=lerp2(40,x,t);t>0&&mirrored2(
-d,u,t<1,l=>duckling(l,u,55,f+i*3,{kind:k,walk:t<1}))}),fx:(d,f,P)=>{P.beak>.5&&ticks(d,P,f)}}),add("crew","Using subagents","Goes ahead, and they follow in a line",{len:48,speed:1,
-keep:1,pose:f=>({...step3(f,1,16,3),by:f%8<2?1:0,hy:-1,hx:f%8<4?-1:0,tail:f%16<8?-1:1,face:f>17&&f<31?-1:f>14&&f<34?0:1,eye:f>17&&f<31?"happy":"calm"}),fx:(d,f)=>BROOD.forEach(([x,
-k],i)=>duckling(d,x+(i===2?Math.round(2*bump3(f,6,14,30,42)):0),55,f+i*3,{kind:k,walk:1}))}),add("teach","Using subagents","Counts them, and counts them again",{len:96,keep:1,pose:f=>{
-let i=Math.min(2,Math.floor(f%48/12)),n=f%48<36?bump3(f%12,0,3,5,9):0;return{face:-1,hx:2+i,hy:3+2*n,ha:10*n+4,beak:n>.7?.5:0,eye:f>84?"happy":f>36&&f<48?"wide":"calm",tail:wag(f,84,
-95)}},fx:(d,f)=>BROOD.forEach(([x,k],i)=>{let t=i*12+2,g=f%48,on2=g>t&&g<t+8;duckling(d,x,55,0,{kind:k,open:on2,up:on2?1:0}),on2&&word3(d,x-2,37,"123"[i],"#fff3d6")})}),add("thanks",
-"Using subagents","Has a pea for each of them",{len:72,once:1,keep:1,pose:f=>{let i=Math.floor((f-10)/14),g=(f-10)%14,k=f>10&&f<52?bump3(g,0,5,6,12):0;return{face:f<5||f>66?1:f<9||
-f>62?0:-1,hx:3*k,hy:4*k,ha:(k>.9?-14:12)*k,lean:2*k,eye:f>50&&f<62?"happy":"calm",beak:k>.9?.4:0}},fx:(d,f,P)=>{BROOD.forEach(([x,k],i2)=>{let s=17+i2*14,ate=f>=s&&f<s+10;duckling(
-d,x,55,f,{kind:k,up:f<s&&f>s-7?2:ate&&f%4<2?1:0,open:f<s&&f>s-7,flap:f>s+9})});let i=Math.floor((f-10)/14),g=(f-10)%14;if(f>10&&f<52&&g<9){let[x,y]=tip2(P),t=ramp(g,4,9);pea(d,lerp2(
-x,BROOD[i][0]-3,t),lerp2(y,47,t)-9*arc(t))}}});let pea=(d,x,y)=>part3(d,l=>rect(l,x-1,y-1,2,2),["#4f9a3a","#7ccf58","#c4f19a"],{tidy:!1});add("wave","Needs you","Waves, not too wil\
-dly",{pose:f=>({face:0,wing:.86+.2*Math.sin(TAU4*f/12),lean:3,hy:-1,eye:f<30?"happy":"calm"})}),add("cough","Needs you","Clears his throat",{len:80,pose:f=>{let n=[8,20].reduce((q,s)=>q+
-bump3(f,s,s+2,s+4,s+7),0);return{...breathe(f),hx:-2*n,hy:3*n,ha:-14*n,arm:1.22*bump3(f,2,7,28,36),beak:.5*n,face:f>38&&f<72?0:1,eye:n>.2?"shut":f>40&&f<70?"open":"calm"}},fx:(d,f)=>{
-shout3(d,-4,18,"EHEM",Math.min(ramp(f,8,12),1-ramp(f,30,36)),"#fff3d6")}}),add("ask","Needs you","Has a question, if you have a moment",{pose:f=>({...breathe(f),ha:9*flip(f,24,6),arm:1,
-eye:"open"}),fx:(d,f)=>bubble(d,-4,8,11,11,(x,y)=>word3(d,x+4,y+3,"?","#5b55a0"),1)}),add("knock","Needs you","Knocks on the glass, and steps back",{len:80,pose:f=>{let n=[6,14,22].
-some(s=>f>=s&&f<s+3)?1:0,b=bump3(f,28,36,66,78);return{face:0,arm:b>.4?.1*(1-b):.92+.12*n,hy:1+n-b,sq:n,eye:f>40&&f<66?"open":"calm",lx:f>44&&f<62?Math.round(flip(f,9)):0,dx:0}},fx:(d,f)=>{
-for(let s of[6,14,22]){let k=f-s;if(k>=0&&k<5)for(let[i,j]of[[-6,-4],[-8,0],[-6,4],[-2,-6],[-2,6]])raw(d,18+i*(1+k*.1),43+j*(1+k*.1),WHITE2)}}}),add("card","Needs you","Leaves his \
-card",{len:96,pose:f=>{let k=bump3(f,6,16,74,88);return{...pose({hx:-3,hy:5,ha:-16,lean:-5},bump3(f,14,22,30,40)),arm:1*k,face:f>42&&f<74?0:1,eye:f>18&&f<34?"shut":f>46&&f<70?"open":
-"calm",tail:wag(f,50,64)}},fx:(d,f,P)=>{let k=Math.min(ramp(f,8,15),1-ramp(f,76,82));if(k>0){let[x,y]=hand(P);grow(d,k,x,y,l=>ITEMS.card(l,x-4,y+3))}}}),add("party","Done","Raises \
-a glass to you",{len:72,once:1,pose:f=>{let k=bump3(f,4,14,52,64),t=bump3(f,22,26,30,36);return{arm:(1.05+.22*t)*k,hy:-2*t,ha:6*t,face:f>14&&f<38?0:1,eye:f>40&&f<54?"shut":k>.4?"ha\
-ppy":"calm",tail:wag(f,24,48)}},fx:(d,f,P)=>{let k=Math.min(ramp(f,5,12),1-ramp(f,58,66));if(k>0){let[x,y]=hand(P);grow(d,k,x,y,l=>glass2(l,x-3,y+2,f))}confetti(d,f,6,14,24),confetti(
-d,f,58,12,32)}});let glass2=(d,x,y,f=0)=>{x=Math.round(x),y=Math.round(y),part3(d,l=>{rect(l,x-1,y-10,3,6),rect(l,x,y-4,1,3),rect(l,x-1,y,3,1)},["#a9c8e8","#dff0ff",WHITE2],{tidy:!1}),
-rect(d,x-1,y-8,3,4,"#ffd76a"),put2(d,x-1+(f>>2)%3,y-7+(f>>1)%3,WHITE2)};ITEMS.glass=(d,x,y)=>glass2(d,x,y),add("dance","Done","Dances a quiet two-step",{len:64,pose:f=>{let s=wave2(
-f,3),g=f%16,r2=f<32;return{l1y:r2?-3*bump3(g,0,3,4,7):0,l2y:r2?0:-3*bump3(g,0,3,4,7),l1x:r2?-3*bump3(g,1,4,10,15):0,l2x:r2?0:3*bump3(g,1,4,10,15),hx:Math.round(1.5*Math.sin(TAU4*f/
-16)),by:g%8<3?1:0,arm:.95+.1*Math.sin(TAU4*f/16),face:f>26&&f<32||f>58?0:f<32?1:-1,eye:"happy",tail:g<8?1:-1}},fx:(d,f)=>{for(let[x,o]of[[2,0],[62,32]]){let k=(f+o)%64;k<36&&art(d,
-x+2*Math.sin(k/5),24-k/2,[".##",".#.",".#.","##.","##."],{"#":o?"#b496f5":"#ffd166"})}}});let medal=(d,x,y)=>{part3(d,l=>poly(l,[[x-2,y-5],[x+3,y-5],[x+1,y],[x,y]]),BLUE2,{tidy:!1}),
-part3(d,l=>ell(l,x+.5,y+2.4,2.6,2.6),GOLD4,{tidy:!1})};add("proud","Done","Got a medal, and is a little embarrassed",{len:96,pose:f=>{let s=bump3(f,40,48,76,88);return{hy:lerp2(-3,
-2,s),sq:s>.5?0:-1,lean:4*(1-s),face:1-(f>44&&f<80?2:f>41&&f<84?1:0),eye:f>10&&f<36?"happy":s>.5?"shut":"calm",l1x:f>52&&f<76?Math.round(1.4*Math.sin(f/3)):0,l1y:s>.6?-1:0}},neck:(d,f,P)=>medal(
-d,26+P.hx*.3,42+P.by),fx:(d,f)=>twinkle2(d,f%48,[[16,40,4]])}),add("count","Something failed","Turns round and counts to three",{len:112,pose:f=>{let n=Math.floor((f-18)/18),g=(f-18)%
-18,c=f>18&&f<72;return{face:f<6||f>90?1:f<10||f>84?0:-1,hy:c?1+bump3(g,0,3,6,12):-2*bump3(f,74,80,88,98),sq:f>72&&f<84?-1:0,eye:f>12&&f<84?"shut":f>100?"happy":"half",beak:c&&g<6?.4:
-0,tail:f>96?wag(f,96,111):0}},fx:(d,f)=>{for(let i=0;i<3;i++){let k=f-18-i*18;k>=0&&k<17&&bubble(d,50,8,11,11,(x,y)=>word3(d,x+4,y+3,"123"[i],"#5b55a0"),Math.min(1,(k+1)/4,(17-k)/4),
--1)}}}),add("sorry","Something failed","Is terribly sorry",{len:96,pose:f=>{let k=bump3(f,4,14,80,92),n=bump3(f,40,46,54,62);return{...pose({hx:-4,hy:7,ha:-22,lean:-5},k),hy:7*k+3*
-n,face:1,arm:.8*bump3(f,24,32,68,78),eye:n>.3||blink(f,16)?"shut":"sad",tail:0}},fx:(d,f)=>{if(bump3(f,28,34,66,74)>.1)for(let o of[0,16]){let q=(f+o)%32;q<14&&drop2(d,21,37+q*.9)}}}),
-add("dizzy","Something failed","Sees stars",{pose:f=>({by:6,hx:Math.round(2*wave2(f,2)),hy:4+Math.round(wave2(f,4)),ha:8*wave2(f,2,.2),beak:.4,eye:"x"}),fx:(d,f,P)=>stars3(d,f,29+P.
-hx,24+P.hy)}),add("faint","Something failed","Faints, wing to his brow",{len:80,once:1,pose:f=>{let a2=bump3(f,2,10,14,20),k=go(f,18,27),b=go(f,64,76),q=k*(1-b);return{arm:1.36*a2,
-ha:12*a2,rot:176*DEG*q,dy:2*q-8*arc(ramp(f,18,27))-9*arc(b),hy:4*q,hx:1*q,wing:.4*q,l1y:-3*bump3(f,38,41,42,46),eye:f<18?"sad":f<66?"x":f<74?"wide":"calm",beak:.5*q,noshadow:0}},fx:(d,f)=>dust(
-d,f-26,38,16)});let cloudlet=(d,x,y)=>part3(d,l=>{ell(l,x-6,y,5,3.4),ell(l,x+1,y-2,6,4.4),ell(l,x+8,y,4.6,3.2),rect(l,x-8,y,18,3)},["#5d5967","#8a8797","#b9b6c6"],{tidy:!1}),brolly=(d,x,y,k=1)=>{
-let w=Math.round(17*k);if(w<4)return ITEMS.umbrella(d,x,y);line3(d,x,y-24,x,y,INK13,3),line3(d,x+1,y-24,x+1,y,WOOD3[2]),part3(d,l=>{for(let i=-w;i<=w;i++){let h=Math.round(9*Math.sqrt(
-1-(i/(w+1))**2));rect(l,x+1+i,y-24-h,1,h+(Math.abs(i%9)<5?1:0))}},NAVY,{tidy:!1}),line3(d,x-Math.round(w*.3),y-31,x-Math.round(w*.45),y-25,NAVY[2]),line3(d,x+2+Math.round(w*.3),y-31,
-x+2+Math.round(w*.45),y-25,NAVY[0]),rect(d,x,y-36,2,2,INK13)};add("rain","Something failed","It rains on him alone",{len:96,pose:f=>({hy:3*(1-go(f,34,42)*(1-go(f,84,94))),ha:f<30?-6:
-0,arm:1.12*bump3(f,28,36,86,95),eye:f<30?"half":f>50&&f<80?"happy":"calm",ly:0}),bg:(d,f)=>{let k=Math.min(ramp(f,0,8),1-ramp(f,86,95));grow(d,k,32,0,l=>cloudlet(l,30,-8))},fx:(d,f,P)=>{
-let u=bump3(f,32,42,82,92);if(f>5&&f<86)for(let i=0;i<9;i++){let q=(f*3+i*17)%60,x=20+i*3,y=-4+q,top=u>.7?-2:x<36?21:36;y<top?(raw(d,x,y,"#7cc7ff"),raw(d,x,y+1,"#5b9bec")):y<top+3&&
-raw(d,x+(i%2?2:-2),top-2,"#d8f0ff")}if(u>.05){let[x,y]=hand(P);brolly(d,Math.round(x)+4,Math.round(y)+2,u)}}});let LIE={by:6,hx:1,hy:3},snore=(d,f,x,y,L2=160)=>{for(let a2 of[0,26]){
-let k=(f+a2)%52;k<40&&art(d,x-k/8+Math.sin(k/6)*1.4,y-k/3,k>18?["####","..#.",".#..","####"]:["###",".#.","###"],{"#":k>32?"#8d8ab4":"#cfc8ff"},MIRROR)}};add("sleep","Asleep","Slee\
-ps with one eye on Gus",{len:156,pose:f=>{let q=Math.sin(TAU4*f/78)>.1?1:0,p=f>=96&&f<124;return{...LIE,hy:3+q,sq:q,eye:p?"calm":"shut",lx:p&&f<110?-1:0}},fx:(d,f)=>snore(d,f,18,24)}),
-add("float","Asleep","Drifts off, on his own puddle",{len:144,intro:{len:16,pose:f=>pose({by:6,hy:2},go(f,6,15)),bg:(d,f)=>pool3(d,go(f,0,12),f)},bg:(d,f)=>pool3(d,1,f),pose:f=>({by:7+
-(Math.round(Math.sin(TAU4*f/72))>0?1:0),dx:Math.round(2*Math.sin(TAU4*f/144)),hx:9,hy:5,ha:26,face:-1,eye:"shut",wing:0,noshadow:1}),fx:(d,f,P)=>{let x=38+P.dx;rect(d,x-14,56,27,1,
-"#6cb6f2"),rect(d,x-11,57,20,1,"#2f62b8"),rect(d,x-18-(f>>3)%3,56,3,1,"#d8f0ff"),rect(d,x+16+(f>>3)%3,56,3,1,"#d8f0ff"),snore(d,f%144,30,22)}});let pool3=(d,k,f=0)=>{k<.06||(ell(d,
-38,56,30*k,2.4*Math.min(1,k*1.4),"#2f62b8"),ell(d,38,55.7,27*k,1.4*k,"#6cb6f2"))};add("wake","Waking up","Is awake, he was only resting his eyes",{len:56,once:1,pose:f=>{let k=1-go(
-f,4,10),j=f>5&&f<15?arc((f-5)/10):0;return{...pose(LIE,k),dy:-5*j,wing:.6*j,face:f>20&&f<32?-1:f>17&&f<35?0:1,eye:f<4?"shut":f<30?"wide":f>40&&f<52?"happy":"calm",tail:wag(f,40,54),
-hy:3*k-2*bump3(f,8,12,34,42)}}}),add("stretch","Waking up","Stretches one leg, then the wing over it",{len:72,once:1,pose:f=>{let k=1-go(f,2,14),a2=bump3(f,18,28,38,46),b=bump3(f,46,
-54,58,68);return{...pose(LIE,k),l2x:7*a2,l2y:-3*a2,wing:.16*a2+.95*b,lean:-4*a2+4*b,hy:3*k+2*a2-3*b,hx:-2*a2,ha:10*b,beak:.8*b,eye:f<12||a2>.4||b>.3?"shut":"calm"}}}),add("hearts",
-"You click","Blushes",{len:56,once:1,pose:f=>{let k=bump3(f,2,8,40,52);return{face:f>4&&f<46?0:1,hy:2*k,arm:1.1*bump3(f,12,20,34,44),eye:k>.5?f%24<14?"happy":"shut":"calm",tail:wag(
-f,8,40)}},onHead:(d,X2,f)=>{if(f>7&&f<45)for(let x of[24,33])rect(d,x,30,2,1,"#ff8fb0")},fx:(d,f)=>hearts(d,f,29,16)}),add("kiss","You click","Bows over your pointer",{len:56,once:1,
-pose:f=>{let k=bump3(f,4,14,26,36);return{...pose({...reach3(8,42,-26),lean:-10},k),l1x:-4*k,eye:k>.3?"shut":f>34?"happy":"calm",tail:wag(f,34,50)}},fx:(d,f)=>{if(heart(d,4,34-Math.
-max(0,f-22)*.7,"#ff6b8a",f>26&&f<40),f<18)for(let i=0;i<9;i++)for(let j=0;j<6;j++)d[(34+j+20)*104+2+i+16]?.startsWith?.("#ff6b")&&(d[(34+j+20)*104+2+i+16]=null)}}),add("ruffle","Yo\
-u keep clicking","Straightens every feather again",{len:72,once:1,pose:f=>{let k=bump3(f,0,4,18,26),s=f%4<2?1:-1,c=bump3(f,32,38,56,64);return{hx:s*k+5*c,hy:6*c,ha:22*c+6*s*k,wing:.3*
-k,tail:2*s*k,sq:-Math.round(k),face:f>30&&f<62?-1:f>27&&f<66?0:1,eye:k>.3?"wide":c>.3?"shut":"half"}},fx:(d,f,P,o)=>{for(let i=0;i<3;i++)plume(d,f-4-i*4,44+i*3,30+i%2*4,1,o)}}),add(
-"duck","You keep clicking","Ducks",{len:72,once:1,pose:f=>{let k=bump3(f,2,5,34,40),b=bump3(f,40,44,54,60);return{by:7*k,hx:-2*k,hy:8*k+(k>.9?3:0)-6*b*0,ha:-6*k,sq:Math.round(2*k),
-wing:0,eye:f>16&&f<22?"wide":k>.3?"shut":f>40&&f<56?"wide":"calm",lx:f>44&&f<50?-1:f>49&&f<56?1:0,l1y:0,l2y:0}},fx:(d,f)=>{let k=f-5;if(k>=0&&k<6)for(let y of[16,21,26])rect(d,44-k*
-8+y%3*3,y,6,1,"#cfc8ff")}}),add("drag","You pick it up","Hangs there with dignity",{pose:f=>({dy:-8,rot:4*DEG*wave2(f,1),wing:.1,l1x:wave2(f,2),l2x:-wave2(f,2),l1y:3,l2y:3,hy:-2,eye:f>
-30&&f<34?"shut":f<24?"open":"half",ly:f<24?1:0,tail:f%8<4?1:0,noshadow:1})}),add("fall","You pick it up","Falls, and remembers his wings late",{pose:f=>({dy:-8,rot:-12*DEG,wing:f%4<
-2?1.05:.5,l1y:2,l2y:3,l1x:2,beak:.8,eye:"wide",hy:-1,noshadow:1})}),add("land","You pick it up","Lands, and looks if anybody saw",{len:56,once:1,pose:f=>{let k=1-go(f,12,20);return{
-dy:f<2?-4:0,by:6*k,hy:6*k,hx:-2*k,wing:.5*(1-go(f,2,10)),eye:f<12?"x":f<40?"wide":"calm",face:f>22&&f<36?-1:f>19&&f<39?0:1,tail:wag(f,42,54)}},fx:(d,f)=>dust(d,f-1,38,14)}),add("sh\
-aken","You pick it up","Is shaken, and very much stirred",{len:24,pose:f=>{let s=Math.sin(TAU4*f/6);return{dy:-8,rot:14*DEG*s,hx:-3*s,ha:14*s,wing:.4+.4*Math.abs(s),l1x:3*s,l2x:3*s,
-l1y:3,l2y:3,tail:2*s,beak:.7,eye:"x",noshadow:1}}}),add("woozy","You pick it up","Walks it off, more or less",{len:72,once:1,pose:f=>{let k=1-ramp(f,44,66),s=Math.sin(TAU4*f/24);return{
-lean:7*s*k,hx:3*s*k,hy:2*k,ha:10*Math.sin(TAU4*f/24+1)*k,l1x:2*s*k,l1y:Math.min(0,2*s*k),l2y:Math.min(0,-2*s*k),beak:.3*k,eye:f<40?"x":f<52?"shut":f<58?"open":"calm"}},fx:(d,f,P)=>{
-f<48&&stars3(d,f,29+P.hx,21+P.hy)}});let kick=(f,n=8)=>(1-(f%n+n)%n/n)**2,sway=f=>Math.sin(TAU4*f/32),tapping=f=>f%16>7&&f%16<12?arc((f%16-7)/5):0,TONES=["#ffd166","#a9e0ff","#ff9d\
-b0","#c3a6ff"],tones2=(d,f,spots3)=>{for(let[at4,x,y,dir,two,c]of spots3){let k=f-at4;k>=0&&k<31&&art(d,Math.round(x+dir*k*.32+1.8*Math.sin(k/4.5)),Math.round(y-k*.7),two?[".####",
-".#..#",".#..#","##.##","##.##"]:[".##",".#.",".#.","##.","##."],{"#":TONES[c]+(k>28?"55":k>25?"aa":"")})}},YOURS="While you type";add("walk","Getting around","Strolls",{len:48,speed:1.2,
-pose:f=>{let g=f%8,t=g<3?-1.4*ease3(g/3):-1.4+1.4*(g-3)/5;return{...step3(f,1.2,16,3),hx:t,by:f%8<2?1:0,lean:1.5*wave2(f,3),tail:f%16<8?0:1}}});let DUSTS=(d,f,n=12)=>{for(let o of[
-0,n/2]){let k=(f+o)%n;k<7&&ell(d,50+k*2.4,54-k*.4,1.8-k*.2,1.8-k*.2,DUSTY)}};add("run","Getting around","Is in a hurry, head up all the same",{len:48,speed:2.8,pose:f=>({...step3(f,
-2.8,6,4),dy:f%3<1?-1:0,hx:1,hy:-2,lean:5,wing:.16+.08*Math.sin(f*2),tail:f%6<3?1:-1,eye:f>20&&f<38?"wide":"open",face:f>22&&f<36?-1:f>19&&f<39?0:1}),fx:(d,f)=>DUSTS(d,f)}),add("sne\
-ak","Getting around","Goes on tiptoe, so as not to disturb",{len:48,speed:.6,pose:f=>({...step3(f,.6,24,7),by:-1,hy:-2,hx:Math.round(1.5*wave2(f,2)),wing:.14+.05*wave2(f,2),lean:3,
-eye:f>20&&f<34?"open":"calm",lx:f>24&&f<32?1:0,arm:0})}),add("jump","Getting around","Hops",{len:32,once:1,pose:f=>{let j=f>6&&f<22?arc((f-6)/16):0;return{by:3*bump3(f,0,4,5,7)+3*bump3(
-f,21,23,24,30),hy:2*bump3(f,0,4,5,8)-2*j,dy:-19*j,lean:f<14?7*j:-5*j,wing:j?.45+.45*Math.sin((f-6)*1.6):0,l1y:3*j,l2y:3*j,l1x:2*j,eye:j?"open":"calm",tail:wag(f,24,31)}},fx:(d,f)=>dust(
-d,f-22,38,10)});let FLY=f=>{let s=Math.sin(TAU4*f/6);return{dy:-12-Math.round(s),hx:-6,hy:8,wing:.5+.55*s,l1x:9,l2x:12,l1y:-5,l2y:-5,noshadow:1}};add("fly","Getting around","Flies,\
- very fast and a little worried",{len:48,speed:4.2,pose:f=>({...FLY(f),eye:f>20&&f<34?"wide":"calm",lx:f>20&&f<34?1:0,ly:f>20&&f<34?1:0})}),add("glide","Getting around","Glides, an\
-d enjoys the quiet",{len:48,speed:3.2,pose:f=>({...FLY(0),dy:-12+Math.round(wave2(f,1)),wing:.42+.03*wave2(f,2),rot:2.5*DEG*wave2(f,1),eye:"happy"})}),add("roof","Getting around","\
-Sits up there and keeps watch",{len:96,pose:f=>({by:6,...breathe(f),face:f>22&&f<26||f>52&&f<56||f>90?0:f>25&&f<53?-1:1,ly:1,eye:blink(f,12,40,70)?"shut":"open",tail:wag(f,60,70)})}),
-add("peek","Getting around","Looks round the corner: is it convenient?",{len:96,pose:f=>{let k=bump3(f,8,20,70,80),n=bump3(f,48,52,54,60);return{hx:lerp2(4,-8,k),hy:lerp2(6,2,k)+3*
-n,ha:8*k-10*n,lean:-4*k,by:1,eye:n>.3||blink(f,34)?"shut":k>.5?"open":"calm",lx:k>.8?Math.round(flip(f,14)):0}}});let STUCKIN={rot:-96*DEG,dy:3,hx:2,hy:-2,wing:0,eye:"x",noshadow:1};
-add("dive","Getting around","Dives into it. It was three centimetres deep",{len:120,once:1,bg:(d,f)=>pool3(d,go(f,0,6)*(1-go(f,104,118)),f),pose:f=>{let w=f>24&&f<62?Math.sin(f*.9):
-0;return{...glide(f,[0,{dy:-14,rot:-50*DEG,wing:.8,eye:"happy",l1x:8,l2x:10,l1y:-4,l2y:-4,noshadow:1}],[10,STUCKIN],[62,STUCKIN],[74,{rot:0,dy:-5,by:4,eye:"wide",wing:.5}],[80,{by:6,
-hy:4,eye:"x"}],[92,{by:6,hy:4,eye:"x"}],[104,{hy:-1}],[119,{}]),...f>12&&f<62?{l1x:3*w,l2x:-3*w,l1y:2*w,l2y:-2*w,eye:"x"}:{},tail:wag(f,106,118),face:f>92&&f<104?0:1}},fx:(d,f,P)=>{
-splash2(d,f-10,34,9),splash2(d,f-12,34,7),f>80&&f<94&&stars3(d,f,29+P.hx,21+P.hy)}}),add("carry","Bringing you things","Brings you something",{speed:1.2,pose:f=>({...A.walk.pose(f),
-ha:3}),held:(d,f,P,o)=>inBill(d,P,o?.item||"gift",1,8)});let LAY={hx:-6,hy:15,ha:-20,lean:-10};add("give","Bringing you things","Lays it down, and bows",{len:64,once:1,keep:1,pose:f=>{
-let k=bump3(f,4,14,20,28),b=bump3(f,36,42,48,58);return{...pose(LAY,k),...b>0?pose({hx:-3,hy:9,ha:-16,lean:-6},b):{},l1x:3*b,eye:b>.3?"shut":"calm",tail:wag(f,52,63)}},held:(d,f,P,o)=>{
-f<17&&inBill(d,P,o?.item||"gift",1,8)},fx:(d,f,P,o)=>{f>16&&ITEMS[o?.item||"gift"](d,8,55)}}),add("take","Bringing you things","Takes it, with a nod",{len:40,once:1,keep:1,pose:f=>{
-let n=bump3(f,0,4,5,10),k=bump3(f,8,18,22,34);return{...pose(LAY,k),hy:15*k+3*n,eye:n>.3?"shut":"calm",beak:f>14&&f<20?.6:0,tail:wag(f,30,39)}},held:(d,f,P,o)=>{f>19&&inBill(d,P,o?.
-item||"gift",1,8)},fx:(d,f,P,o)=>{f<20&&ITEMS[o?.item||"gift"](d,8,55)}});let penny=(d,x,y,k=1)=>{x=Math.round(x),y=Math.round(y);let w=Math.abs(k);w>.7?inked(d,x-4,y-8,COIN2,COINS):
-part3(d,l=>ell(l,x,y-4,Math.max(.8,3.4*w),3.6),GOLD4)};add("coin","Bringing you things","Finds a coin in the puddle, and holds it up",{len:72,once:1,keep:1,bg:(d,f)=>puddle(d,go(f,
-0,8)*(1-go(f,40,56)),f),pose:f=>({...glide(f,[0,{}],[8,OVERIT],[15,DUNKED],[25,DUNKED],[34,{hy:-3,hx:-1,ha:14,lean:4}],[48,{hy:-2,ha:8}],[60,{...reach3(8,47,-26),lean:-8}],[71,{}]),
-eye:f>13&&f<27?"shut":f>34&&f<50?"happy":"open",tail:f>14&&f<26?1.6*Math.sin(f*1.6):wag(f,36,48)}),fx:(d,f,P)=>{splash2(d,f-14),splash2(d,f-26);let[x,y]=tip2(P);f>25&&f<60?(penny(d,
-x-1,y+5,1),f>34&&f<48&&star(d,x-3,y-2,f%8<4?2:1)):f>59&&penny(d,8,55)}});let dines=(id3,name,item,crumbs,at0=[8,55])=>{add(id3,"Eating",name,{len:88,once:1,item,at:at0,back:"gone",
-pose:f=>{let n=Math.max(...[2,18,34].map(s=>bump3(f,s,s+5,s+6,s+11))),w=bump3(f,54,60,72,80),up=[12,28,44].reduce((q,s)=>q+bump3(f,s,s+3,s+5,s+8),0);return{...pose({...reach3(at0[0]+
-2,at0[1]-5,-34),lean:-8},n),hy:pose({...reach3(at0[0]+2,at0[1]-5,-34)},n).hy+(up>.3&&f%4<2?1:0),beak:n>.8?.5:up>.3&&f%4<2?.3:0,arm:1.25*w+(w>.9?.07*Math.sin(f*1.3):0),eye:up>.3||w>
-.4?"shut":f>78?"happy":"calm",tail:wag(f,76,87)}},fx:(d,f,P)=>{bitten(d,item,...at0,f<7?1:f<23?.7:f<39?.4:0);for(let s of[7,23,39]){let k=f-s;if(k>=0&&k<7)for(let i of[-1,0,1])raw(
-d,at0[0]+i*(2+k),50-5*arc(k/7)+k*.6,crumbs)}let w=bump3(f,58,61,70,74);if(w>.1){let[x,y]=hand(P);grow(d,w,x,y,l=>part3(l,m=>poly(m,[[x-4,y-4],[x+3,y-3],[x+2,y+3],[x-3,y+2]]),LINEN,
-{tidy:!1}))}}})};dines("eat","Eats some bread, and dabs his bill","bread","#e6b06a"),dines("eat-sandwich","Has a cucumber sandwich","sandwich","#c9f2a8"),dines("eat-tart","Has a ch\
-erry tart","tart","#d62f3f"),add("eat-peas","Eating","Catches his peas, if nobody is looking",{len:96,once:1,item:"peas",at:[8,55],back:"gone",pose:f=>{let g=f%24,i=f/24|0,n=f<72?bump3(
-g,0,4,5,9):0,u=f<72?bump3(g,6,11,17,21):0,z=bump3(f,74,78,90,95);return{...pose({...reach3(10,49,-34),lean:-7},n),...u>n?{hx:1*u,hy:-2*u,ha:26*u,lean:4*u}:{},beak:g>6&&g<18&&f<72?.7:
-0,face:f>77&&f<86?-1:f>74&&f<90?0:1,eye:u>.5||f>76&&f<88?"open":f>88?"happy":"calm",ly:u>.5?-1:0,tail:wag(f,86,95)}},fx:(d,f,P)=>{let i=Math.min(3,f/24|0),g=f%24,left=[1,.7,.35,0][i]-
-(g>6&&i<3?.32:0);if(f<92&&sunk(d,1-go(f,82,91),9,l=>ITEMS.peas(l,8,55,Math.max(0,left))),f<72&&g>5&&g<18){let t=(g-5)/12,[x,y]=tip2(P);pea(d,lerp2(10,x+1,t),lerp2(46,y,t)-26*arc(t))}}}),
-add("drink","Eating","Drinks from his puddle",{len:72,once:1,bg:(d,f)=>puddle(d,go(f,0,8)*(1-go(f,54,70)),f),pose:f=>{let a2=bump3(f,6,12,16,22)+bump3(f,30,36,40,46),b=bump3(f,20,25,
-28,32)+bump3(f,44,49,54,60);return{...pose({...reach3(PUD+1,54,-34),lean:-10},a2),...b>.05?{hy:-2*b,ha:30*b,lean:4*b}:{},beak:a2>.8?.25:0,eye:a2+b>.5?"shut":"calm",tail:wag(f,60,71)}},
-fx:(d,f)=>{for(let s of[12,36]){let k=f-s;if(k>0&&k<8)for(let u of[-1,1])raw(d,PUD+u*(3+k),55,WHITE2)}}}),add("hungry","Hungry","Would not say no to a sandwich",{len:96,pose:f=>{let k=bump3(
-f,48,54,78,86);return{...breathe(f),face:k>.6?0:1,hy:1+2*k,arm:1*bump3(f,6,14,40,48),ha:f<46?6:0,eye:k>.5?"sad":f<46?"open":"calm"}},fx:(d,f)=>{let k=Math.min(ramp(f,2,9),1-ramp(f,
-86,93));bubble(d,-7,2,20,13,(x,y)=>ITEMS.sandwich(d,x+9,y+10),k)}}),add("tummy","Hungry","That was not his tummy. Goodness, no",{len:64,pose:f=>{let s=f>6&&f<20?Math.sin(f*2.4):0,k=bump3(
-f,20,26,52,60);return{sq:s>0?1:0,face:k>.6?-1:k>.2?0:1,hy:-2*k,arm:.9*bump3(f,2,8,50,60),ly:k>.6?-1:1,eye:f>8&&f<22?"wide":k>.6?"half":"calm",tail:k>.6?1:0}},fx:(d,f)=>{for(let s of[
-6,12,17]){let k=f-s;if(k>=0&&k<6)for(let[x,r2]of[[16-k,[".#","#.",".#"]],[60+k,["#.",".#","#."]]])art(d,x,42,r2,{"#":"#cfc8ff"})}}}),add("table","Hungry","Has laid the table, just \
-in case",{len:96,item:"plate",at:[6,55],bg:d=>ITEMS.plate(d,6,55),pose:f=>{let k=bump3(f,10,20,34,42),w=bump3(f,58,66,82,90);return{...breathe(f),hx:-3*k,hy:7*k,ha:-14*k,lean:-4*k,
-ly:1,lx:w>.5?0:-1,face:w>.5?0:1,eye:k>.6||w>.5?"sad":"open"}},fx:(d,f)=>{f>12&&f<36&&star(d,8,51,f%12<6?1:0)}}),add("beg","Hungry","Passes the hat round",{len:64,item:"hat",at:[5,55],
-bg:d=>ITEMS.hat(d,5,55),pose:f=>{let k=bump3(f,4,12,22,30),n=bump3(f,40,45,50,58);return{...pose({hx:-2,hy:7,ha:-14,lean:-5},k),hy:7*k+3*n,face:f>34&&f<60?0:1,eye:k>.4||n>.4?"shut":
-f>32?"sad":"calm"}},fx:(d,f,P)=>{}}),ITEMS.hat=(d,x,y)=>{part3(d,l=>{rect(l,x-7,y-6,15,2),rect(l,x-4,y-4,9,5)},["#17142b","#2b2747","#474074"],{tidy:!1}),rect(d,x-5,y-6,11,1,"#0c0a\
-18"),rect(d,x-4,y-4,9,1,REDS2[1])},add("over","Looking after him","Looks over the edge, twice, to be sure",{len:192,about:"Quiet hours: he only wants to know if all is well",pose:f=>({
-level:1,...glide(f,[0,{sunk:38}],[12,{sunk:38}],[30,{sunk:20,eye:"open"}],[56,{sunk:20,eye:"open"}],[64,{sunk:20,face:-1,eye:"open"}],[88,{sunk:20,face:-1,eye:"open"}],[96,{sunk:17,
-face:0,eye:"happy"}],[112,{sunk:17,face:0,eye:"happy"}],[124,{sunk:38,face:1}],[148,{sunk:38,face:1}],[156,{sunk:22,eye:"wide"}],[170,{sunk:22,eye:"wide"}],[186,{sunk:38}],[192,{sunk:38}])})}),
-add("full","Looking after him","Could not possibly. Well, one more",{len:96,pose:f=>({by:6,sq:-1+(wave2(f/2,2)>.2?1:0),hy:3,hx:1,arm:.86*bump3(f,6,14,44,52),eye:f>60&&f<82?"open":"\
-happy",beak:f>34&&f<39?.5:0,face:f>62&&f<80?0:1}),fx:(d,f,P)=>{if(f>34&&f<46){let[x,y]=tip2(P),k=f-34;part3(d,l=>ell(l,x-2-k*.8,y-k*1.2,1.4+k*.06,1.4+k*.06),["#a9e0ff","#dff0ff",WHITE2],
-{tidy:!1})}}});let HOOP=(d,x)=>{part3(d,l=>{rect(l,x-5,45,11,1),rect(l,x-5,45,1,11),rect(l,x+5,45,1,11)},[GREY[1],WHITE2,WHITE2],{tidy:!1})};add("ball","Looking after him","Plays c\
-roquet, and lets you win",{len:112,once:1,item:"ball",at:[14,55],bg:(d,f)=>sunk(d,Math.min(go(f,0,10),1-go(f,98,110)),12,l=>HOOP(l,-4)),pose:f=>{let k=bump3(f,14,24,25,28),h=bump3(
-f,26,29,32,40),c=bump3(f,48,54,76,84),r2=bump3(f,84,90,96,106);return{...pose({hx:4,hy:6,ha:-10,lean:3},k),...h>.05?{...pose({...reach3(16,49,-30),lean:-9},h)}:{},arm:c>.1?(.95+.14*
-Math.sin(f*1.6))*c:0,eye:c>.4?"happy":"open",tail:wag(f,50,80),ly:1,hy:h>.05?pose({...reach3(16,49,-30)},h).hy:6*k+0*r2}},fx:(d,f)=>{let p=f<29?[14,0]:f<48?[lerp2(14,-12,go(f,29,50)),
--f/3]:f<84?[-11,0]:[lerp2(-11,14,go(f,86,108)),f/3];ITEMS.ball(d,p[0],55,p[1]),f>38&&part3(d,l=>rect(l,-9,45,1,11),[GREY[1],WHITE2,WHITE2],{tidy:!1})}}),add("grow","Looking after h\
-im","Grows a little, and hopes it is no trouble",{len:56,once:1,pose:f=>{let k=bump3(f,4,18,40,52),s=f>6&&f<30?Math.sin(f*2):0;return{sq:-2*k,hy:-5*k,wing:k*.5+.1*s,ha:8*k,face:f>28&&
-f<46?0:1,eye:k>.4?f<28?"wide":"happy":"open"}},fx:(d,f)=>{for(let i=0;i<8;i++){let k=f-6-i*3;k>0&&k<18&&star(d,38+26*Math.cos(i*2.4),52-k*2.2,k>5&&k<12?1:0)}confetti(d,f,38,12,28)}}),
-add("quiet","Looking after him","Not a sound. You have his word",{len:96,pose:f=>({by:6,hy:2,...breathe(f),arm:1.24*bump3(f,10,18,40,50),face:f>20&&f<38?0:1,eye:f>20&&f<38?"open":blink(
-f,60,80)?"shut":"calm"})}),add("tunes","Listening to music","Winds up his music box",{len:64,item:"musicbox",at:[2,55],bg:(d,f)=>{ITEMS.musicbox(d,2,55,TAU4*f/32),tones2(d,f,[[0,-4,
-44,-1,0,3],[20,3,44,1,1,0],[34,-2,44,-1,1,2]])},pose:f=>{let s=Math.sin(TAU4*f/32);return{hx:Math.round(2.4*s),hy:2+Math.round(Math.abs(s)),ha:6*s,lean:3*s,l1y:-2*tapping(f),tail:f%
-16<8?0:1,eye:"shut"}}}),add("nod","Listening to music","Conducts, only a little",{len:64,pose:f=>{let s=f%16/16;return{arm:.8+.42*Math.abs(Math.sin(Math.PI*s)),hy:Math.round(1.6*kick(
-f)),hx:Math.round(1.2*sway(f)),lean:2*sway(f),eye:f>36?"shut":"happy"}},fx:(d,f,P)=>{let[x,y]=hand(P);line3(d,x,y,x-6,y-5,INK13,2),line3(d,x,y-1,x-6,y-6,WHITE2)},bg:(d,f)=>tones2(d,
-f,[[0,14,20,-1,0,0],[32,34,18,1,1,1]])});let PEER={...reach3(4,38,6),lean:-5};add("mind",YOURS,"Reads along, if you do not mind",{len:96,pose:(f,o={})=>o.gaze?{eye:blink(f,40)?"shu\
-t":"open"}:{...glide(f,[0,{}],[14,PEER],[44,{...PEER,hx:PEER.hx+3}],[60,{...PEER,hx:PEER.hx+3}],[70,{hy:3,ha:-8}],[76,{hy:3,ha:-8}],[96,{}]),lx:f<60?-1+1.6*ramp(f,14,50):0,ly:f<60?
-1:0,eye:f>64&&f<80||blink(f,30)?"shut":"open",tail:wag(f,80,92)}}),add("well",YOURS,"Very well put",{len:40,once:1,pose:f=>{let c=bump3(f,6,12,28,36);return{arm:(.95+.14*Math.sin(f*
-1.6))*c,hy:2*bump3(f,2,6,8,14),face:f>8&&f<32?0:1,eye:"happy"}}}),ITEMS.typer=(d,x,y,f=-1)=>{let t=f>=0?Math.round(6*ramp(f%96,0,64)):0;part3(d,l=>rect(l,x-4-t+3,y-17,9,9),[PAPER2,
-PAPER2,WHITE2],{tidy:!1});for(let i=0;i<3;i++)rect(d,x-t+1,y-15+i*2,[6,5,Math.min(6,t)][i],1,"#8f8bb8");part3(d,l=>rect(l,x-8-t+3,y-10,17,2),GREY,{tidy:!1}),part3(d,l=>poly(l,[[x-6,
-y-8],[x+6,y-8],[x+9,y+.9],[x-8,y+.9]]),PINE,{tidy:!1});for(let[i,j]of[[-5,-4],[-2,-4],[1,-4],[4,-4],[-4,-2],[-1,-2],[2,-2],[5,-2]])rect(d,x+i,y+j,2,1,PAPER2)};let TYPED=[6,16,26,38,
-48,58],keyAt=f=>Math.max(...TYPED.map(s=>bump3(f,s-4,s,s+1,s+5)));add("types",YOURS,"Types a copy, for his records",{len:96,item:"typer",at:[2,55],high:18,bg:(d,f)=>ITEMS.typer(d,2,
-55,f),pose:f=>{let k=keyAt(f),at0={...reach3(9,lerp2(41,49,k),-34),lean:-7};return{...glide(f,[0,at0],[64,at0],[72,{hx:-4,hy:5,ha:-4}],[86,{hx:-4,hy:5,ha:-4}],[96,at0]),ly:f>68?0:1,
-lx:-1,eye:f>74&&f<88?"happy":k>.7?"half":"open",tail:wag(f,74,86)}},fx:(d,f)=>{f>66&&f<72&&star(d,10,40,1,WHITE2)}}),add("homage","With the others","Bows, as it should be done",{reward:"\
-tip",len:60,once:1,keep:1,pose:f=>{let k=bump3(f,6,18,42,54);return{...pose({hx:-4,hy:17,ha:-30,lean:-10,l1x:-5,wing:.3},k),eye:k>.4?"shut":"calm"}}}),add("dine","With the others",
-"Eats at a table, with a napkin",{reward:"tip",len:46,once:1,keep:1,pose:f=>{let k=bump3(f,0,7,11,18),ch=f>16&&f<34?1:0,c=ch*(f%6<3?1:0);return{hx:-4*k,hy:12*k+c,ha:-10*k,beak:bump3(
-f,3,7,9,12)+.3*c,arm:1.25*bump3(f,30,34,38,44),eye:f<5?"open":f<14?"calm":f<42?"happy":"open"}},neck:(d,f,P)=>part3(d,l=>poly(l,[[20+P.hx*.4,38+P.hy*.5],[32+P.hx*.4,38+P.hy*.5],[25+
-P.hx*.3,46]]),LINEN,{tidy:!1})}),add("sing","With the others","Hums along, in tune",{pose:f=>{let k=.5+.5*wave2(f,4,-.2);return{hy:-2-Math.round(k),hx:wave2(f),ha:8+4*k,lean:3+2*wave2(
-f),beak:.2+.4*k,arm:1,eye:"shut"}}});let sweat=(d,f,x,y)=>{for(let i=0;i<3;i++){let k=(f+i*5)%15;k<10&&drop2(d,x+[4,0,8][i]+k*[.7,0,1][i],y-[2,4,0][i]-5*arc(k/14))}};add("scared","\
-With the others","Oh dear. Oh dear, oh dear",{pose:f=>{let t=f%4<2?1:0;return{dx:t,hx:3,hy:-2,lean:5,arm:1.2,tail:t,eye:"wide",lx:-1,l1x:1,l2x:1}},bg:(d,f,P)=>sweat(d,f,36+P.hx,22+
-P.hy)}),add("flee","With the others","Runs, but lets the others go first",{len:48,speed:3,pose:f=>{let back4=f>19&&f<39?f>22&&f<36?-1:0:1;return{...step3(f,3,6,4),dy:f%3<1?-1:0,hx:-2,
-hy:0,lean:-4,face:back4,wing:.55+.35*wave2(f,8),beak:.4,eye:"wide"}},bg:(d,f,P)=>sweat(d,f,37+P.hx,22+P.hy),fx:(d,f,P,o)=>{DUSTS(d,f),plume(d,f-6,54,34,1,o)}});let FLATOUT={by:6,hx:-7,
-hy:19,wing:0};add("ko","With the others","Is bowled over",{len:72,once:1,hold:1,pose:f=>{let t=ramp(f,3,21),k=go(f,17,22),b=arc(ramp(f,21,28));return{...pose(FLATOUT,k),rot:f<21?-2*
-TAU4*ease3(t):0,dy:-24*arc(t)-4*b,sq:f>20&&f<24?2:0,wing:f<21?.9*bump3(f,3,7,16,21):.35*(1-go(f,21,34)),beak:f<24?.8:0,eye:f<4?"wide":"x"}},fx:(d,f,P,o)=>{dust(d,f-21,36,20);for(let i=0;i<
-4;i++)plume(d,f-6-i*3,34+i*5,26+i%2*5,i%2?1:-1,o);f>26&&stars3(d,f,28+P.hx,21+P.hy,8*ramp(f,26,34))}}),add("getup","With the others","Gets up. No harm done, really",{len:56,once:1,
-pose:f=>{let k=1-go(f,14,28),s=f>28&&f<36?Math.sin(f*2):0;return{...pose(FLATOUT,k),lean:4*s,wing:.3*Math.abs(s),tail:2*s,arm:.95*bump3(f,38,42,47,54),face:f>40&&f<52?0:1,eye:f<8?"\
-x":f<16?"shut":f>38?"happy":s?"shut":"open"}},fx:(d,f,P,o)=>plume(d,f-30,44,32,1,o)}),add("leap","With the others","Jumps off the edge, eyes shut",{len:28,once:1,pose:f=>{let c=bump3(
-f,0,7,8,11),t=ramp(f,9,26),e2=go(f,18,27);return{by:4*c,hy:4*c-e2,lean:12*bump3(f,9,13,16,25),dy:f>9?-18*arc(t*.62)+9*e2:0,rot:-14*DEG*e2,wing:f>8?lerp2(.3+.7*Math.abs(Math.sin(f)),
-1.05,e2)*go(f,8,12):0,l1x:3*t,l1y:3*t,l2y:4*t,eye:f<5?"open":f<20?"shut":"wide",ly:f<9?1:0,noshadow:f>10?1:0}},fx:(d,f)=>dust(d,f-10,42,10)}),add("cheer","With the others","Celebra\
-tes, within reason",{len:48,pose:f=>{let h=Math.abs(Math.sin(TAU4*f/24)),s=wave2(f,2);return{dy:-5*h,by:h<.15?2:0,arm:.95+.16*Math.sin(TAU4*f/6),lean:2*s,hx:Math.round(-1.5*wave2(f,
-4)),l1y:2*h,l2y:2*h,tail:f%6<3?1:-1,eye:f%24<12?"happy":"shut"}},fx:(d,f)=>{confetti(d,f,60,4,6),confetti(d,f,14,0,28)}});let rays=(d,k,x,y,c="#ffe08a")=>{if(k>.05)for(let i=0;i<12;i++){
-let a2=i*TAU4/12,r2=27+(i%2?4:0),u=[Math.cos(a2),Math.sin(a2)*.85];line3(d,x+u[0]*r2,y+u[1]*r2,x+u[0]*(r2+7*k),y+u[1]*(r2+7*k),c)}};add("hero","With the others","Stands with the he\
-roes",{len:80,once:1,pose:f=>{let k=bump3(f,6,16,64,76),c=bump3(f,0,5,6,10);return{by:3*c,lean:8*k,hy:-4*k+2*c,hx:1*k,arm:.92*k,l2x:-4*k,tail:k,eye:k>.5?"open":"calm"}},bg:(d,f)=>rays(
-d,bump3(f,14,20,58,66),37,34),fx:(d,f)=>twinkle2(d,f,[[6,12,0],[64,16,16]])}),add("takeoff","With the others","Takes off, straight up",{len:32,once:1,pose:f=>{let c=bump3(f,0,6,8,11),
-k=go(f,9,28),F=FLY(f+4),s=Math.sin(TAU4*f/5);return{by:4*c,hy:lerp2(4*c,F.hy,k),hx:F.hx*k,dy:Math.round(F.dy*k),rot:26*DEG*bump3(f,9,14,18,28),wing:f>7?lerp2(.5+.55*s,F.wing,go(f,24,
-31)):0,l1x:9*k,l2x:12*k,l1y:-5*k,l2y:-5*k,eye:f<9?"open":f<22?"wide":"calm",noshadow:k>.5?1:0}},fx:(d,f,P,o)=>{dust(d,f-10,40,12),plume(d,f-12,46,36,1,o)}}),add("touchdown","With t\
-he others","Lands on his heels",{len:44,once:1,pose:f=>{let k=1-go(f,0,14),F=FLY(f),s=Math.sin(TAU4*f/5),b=bump3(f,2,7,18,28),q=bump3(f,13,16,20,28);return{dy:Math.round(F.dy*k),hx:F.
-hx*k+2*b,hy:F.hy*k-b,lean:16*b,wing:lerp2(.7+.3*s,F.wing,k>.8?1:0)*(1-go(f,22,30)),l1x:9*k-7*b,l2x:12*k-8*b,l1y:-5*k,l2y:-5*k,by:2*q,tail:wag(f,32,43),eye:f<16?"wide":f<28?"shut":"\
-calm",noshadow:k>.5?1:0}},fx:(d,f)=>{dust(d,f-13,30,12),dust(d,f-18,24,10)}}),add("slip","With the others","Slips on the ice",{len:100,once:1,pose:f=>{let a2=bump3(f,0,3,22,26),k=go(
-f,24,36),u=go(f,72,86),q=k*(1-u);return{l1x:a2*7*Math.sin(f*1.5)-8*q,l2x:-a2*7*Math.sin(f*1.5)-5*q,l1y:a2*Math.min(0,3*Math.cos(f*1.5)),l2y:-a2*Math.max(0,3*Math.cos(f*1.5)),lean:a2*
-7*Math.sin(f/3),rot:62*DEG*q,dy:-15*arc(ramp(f,24,38))+q-3*arc(ramp(f,38,44)),hx:a2*3*Math.sin(f/2.4)+q,hy:3*a2,wing:a2*(.7+.3*wave2(f,8))+.45*q,far:a2,beak:f<40?.7:0,face:f>86&&f<
-96?0:1,eye:f<38?"wide":f<66?"x":f<74?"shut":f>84?"happy":"calm",tail:wag(f,86,98)}},fx:(d,f,P,o)=>{if(dust(d,f-37,44,12),f>42&&f<70&&stars3(d,f,48,16,8*Math.min(ramp(f,42,48),1-ramp(
-f,64,70))),plume(d,f-38,58,44,1,o),f<24)for(let i=0;i<3;i++){let k=(f+i*4)%12/12;rect(d,44+k*12,55-5*arc(k),1,1,WHITE2)}}});let FID=(d,dx=0,dy=0)=>{let x=17+dx,y=39+dy;line3(d,x-5,
-y-3,x-14,y-7,INK13,1),line3(d,x-5,y-1,x-14,y-5,INK13,1),line3(d,x-5,y,x-14,y-4,INK13,1),line3(d,x-5,y-2,x-14,y-6,WOOD3[2]),line3(d,x-5,y-1,x-14,y-5,WOOD3[1]),part3(d,l=>rect(l,x-16,
-y-8,2,3),WOOD3,{tidy:!1}),part3(d,l=>{ell(l,x+2.4,y+1.6,4.4,3.8),ell(l,x-3.4,y-1,3.2,3)},["#7a3514","#b8571f","#e98a42"]),line3(d,x+3,y+1,x-5,y-2,"#f3ead0"),put2(d,x+1,y+3,INK13),put2(
-d,x+3,y-1,INK13)},bowIn=(d,P,s)=>{let[x,y]=hand(P);line3(d,x+2,y+5,x-7,y-11,INK13,3),line3(d,x+2,y+5,x-7,y-11,WOOD3[2]),line3(d,x+1,y+5,x-8,y-11,WHITE2)},fiddling=f=>({arm:1+.1*Math.
-sin(TAU4*f/16),hx:-1+Math.round(wave2(f,1)),hy:3+(f%16<4?1:0),ha:-6+3*wave2(f,1),lean:2.4*wave2(f,1),l1y:-2*tapping(f),eye:f%64>34?"shut":"happy"}),played2={held:(d,f,P)=>{FID(d,P.
-hx+1,P.hy-3)},fx:(d,f,P)=>bowIn(d,P)};add("fiddle","Small moments","Plays the violin",{len:64,keep:1,pose:fiddling,...played2,bg:(d,f)=>tones2(d,f,[[0,-4,26,-1,0,3],[22,8,16,-1,1,0],
-[34,-8,34,1,0,2]])}),add("fiddle-wait","With the others","Waits with his violin",{len:96,keep:1,pose:f=>({...breathe(f),arm:.92,hx:-1,hy:3,ha:-6,face:1,lx:f>20&&f<48?1:f>60&&f<86?-1:
-0,eye:f%48>44?"shut":"open"}),...played2}),add("bows","With the others","Good day, Gus",{len:48,once:1,keep:1,pose:f=>{let k=bump3(f,6,16,26,36);return{...pose({hx:-4,hy:12,ha:-22,
-lean:-8,l1x:-4},k),arm:.9*bump3(f,2,8,34,44),eye:k>.3?"shut":"calm"}}}),add("glove","With the others","Lays his glove down. He has thought about this",{len:88,once:1,keep:1,pose:f=>{
-let k=bump3(f,26,38,44,54);return{...pose({...reach3(6,47,-26),lean:-8},k),arm:1*bump3(f,2,8,12,20),face:f>66&&f<80?0:1,hy:k?pose({...reach3(6,47,-26)},k).hy:-2*bump3(f,56,62,80,87),
-eye:k>.8?"shut":"open"}},held:(d,f,P)=>{f>9&&f<41&&inBill(d,P,"glove",go(f,9,14),5)},fx:d=>{},bg:(d,f)=>{f>40&&ITEMS.glove(d,6,55)}}),add("spare","With the others","Has a second gl\
-ove with him",{len:80,once:1,keep:1,pose:f=>({arm:1*bump3(f,34,40,66,76),hy:2*bump3(f,18,22,26,32),face:f>8&&f<26?0:1,eye:f<14?"wide":f<32?"half":f>48&&f<60?"shut":"calm"}),fx:(d,f,P)=>{
-let k=Math.min(go(f,38,44),1-go(f,68,74));if(k>.1){let[x,y]=hand(P);grow(d,k,x,y,l=>ITEMS.glove(l,x-4,y+3))}}}),add("waits","With the others","Holds out his wing and waits",{len:64,
-keep:1,pose:f=>({...breathe(f),arm:.9+.03*wave2(f,4),lean:-2,hy:0,l1y:f%16<3?-1:0,eye:blink(f,20,52)?"shut":"half"})}),add("tug","With the others","Has hold of the other end",{len:32,
-keep:1,pose:f=>{let s=wave2(f,6),q=Math.sin(TAU4*f/8);return{...reach3(5+1.4*q,33,-4),lean:6+3*q,by:1,l1x:-4,l2x:3,tail:q>0?1:-1,wing:.2+.12*q,eye:"shut"}},held:(d,f,P)=>{let[x,y]=tip2(
-P);part3(d,l=>rect(l,x-13,y-1,15,4),["#c98f4e","#e6b06a","#ffe0a8"],{tidy:!1})}}),add("yours","With the others","Here, have mine as well",{len:64,once:1,keep:1,pose:f=>{let k=bump3(
-f,14,26,34,44),n=bump3(f,48,52,55,60);return{...pose({...reach3(6,48,-26),lean:-8},k),eye:n>.4?"shut":f>40?"happy":"calm",tail:wag(f,44,62),hy:k?pose({...reach3(6,48,-26)},k).hy:3*
-n}},held:(d,f,P)=>{if(f<30){let[x,y]=tip2(P);part3(d,l=>rect(l,x-4,y-1,6,4),["#c98f4e","#e6b06a","#ffe0a8"],{tidy:!1})}},bg:(d,f)=>{f>29&&f<58&&part3(d,l=>rect(l,3,52,6,4),["#c98f4\
-e","#e6b06a","#ffe0a8"],{tidy:!1})}}),add("tuts","With the others","Tut, tut",{len:48,once:1,keep:1,pose:f=>{let s=f>8&&f<38?Math.sin(TAU4*f/10):0;return{hx:Math.round(1.6*s),hy:1,
-arm:1.05*bump3(f,2,8,38,46),eye:f>6&&f<40?"shut":"half"}},fx:(d,f)=>shout3(d,-6,16,"TUT TUT",Math.min(ramp(f,6,10),1-ramp(f,34,40)),"#fff3d6")}),add("after","With the others","Afte\
-r you",{len:64,once:1,keep:1,pose:f=>{let k=bump3(f,6,16,46,58);return{...pose({hx:3,hy:8,ha:-14,lean:4,l2x:4},k),arm:.86*k,eye:k>.5?"shut":"calm",tail:k>.5?1:0}}});let flake=(d,x,y,n)=>art(
-d,x-2,y-2,n?["#.#.#",".###.","#####",".###.","#.#.#"]:["..#..",".#.#.","#.#.#",".#.#.","..#.."],{"#":"#dff5ff"});add("flake","In winter","Studies a snowflake until it is gone",{len:88,
-once:1,pose:f=>({arm:.92*bump3(f,6,16,72,82),hy:2*bump3(f,38,46,60,66),hx:-1*bump3(f,38,46,60,66),ly:f<34?-1:1,lx:-1,eye:f>66&&f<80?"sad":f>40&&f<58?"happy":"open"}),fx:(d,f,P)=>{let[
-x,y]=hand(P),k=ramp(f,0,36);f<36?flake(d,lerp2(2,x-1,k)+5*Math.sin(f/6)*(1-k),lerp2(-14,y-4,k),f%12<6):f<56?flake(d,x-1,y-4,1):f<63?flake(d,x-1,y-4,0):f<74&&drop2(d,x-1,y+(f-63)*1.2)}});
-let SNOW=["#b9c9e6","#eaf2ff","#ffffff"],SNOWDUCK=(d,x,k)=>{sunk(d,k[0],12,l=>part3(l,m=>{blob(m,[[x-9,47],[x,45],[x+10,42],[x+8,50],[x+4,55.9],[x-6,55.9]])},SNOW)),k[1]>.1&&grow(d,
-k[1],x-5,46,l=>part3(l,m=>ell(m,x-5,40,5,5),SNOW)),k[2]>.1&&(rect(d,x-6,38,1,2,INK13),part3(d,l=>rect(l,x-14,40,5,2),OR,{tidy:!1}),part3(d,l=>{rect(l,x-10,44,10,2),rect(l,x-3,45,2,
-6)},REDS2,{tidy:!1}))};add("snowduck","In winter","Builds a duck, and gives it his scarf",{len:120,once:1,keep:1,pose:f=>{let n=[8,26,44].reduce((q,s)=>Math.max(q,bump3(f,s,s+5,s+7,
-s+13)),0),b=bump3(f,74,82,90,100);return{...pose({hx:-4,hy:9,lean:-8,ha:-14},n),...b>.05?pose({hx:-2,hy:7,ha:-16,lean:-5},b):{},eye:b>.4?"shut":f>62&&f<74?"happy":"calm",tail:wag(f,
-60,74)}},bg:(d,f)=>{let g=1-ramp(f,106,119),t=layer();SNOWDUCK(t,0,[go(f,12,22),go(f,30,38),f>49?1:0]),lower(d,t,30*(1-g))}}),add("skate","In winter","Skates, one leg up",{len:48,speed:2.6,
-bg:(d,f)=>{for(let i=0;i<4;i++){let x=(f*2.6+i*31.2)%124.8-20,n=Math.min(6,(x+14)/2,(84-x)/2);n>1&&rect(d,x,57,n,1,"#bfe6ff")}},pose:f=>({lean:-8+2*wave2(f,1),l2x:9,l2y:-5+Math.round(
-wave2(f,1)),l1x:-1,wing:.32+.04*wave2(f,2),hx:-2,hy:1,tail:1,eye:f<30?"happy":"shut"})}),add("off","Switched off","Winds his watch, and goes to bed",{len:72,once:1,hold:1,pose:f=>{
-let w=bump3(f,0,7,20,28),k=go(f,34,48);return{arm:.98*w+(w>.9?.03*Math.sin(f*2):0),hy:3*w+LIE.hy*k+k,hx:LIE.hx*k,ha:-8*w,by:6*k,beak:bump3(f,27,30,33,37)*.7,eye:w>.4?"open":k>.3||f>
-27?"shut":"calm",ly:1}},fx:(d,f,P)=>{let k=Math.min(go(f,3,8),1-go(f,20,25));if(k>.1){let[x,y]=hand(P);grow(d,k,x,y,l=>ITEMS.watch(l,x-3,y+6))}}});let CUT=d=>d.map((c,i)=>i>=8008?0:
-c),scene=(d,f,L2,fn2,x=4)=>rises(d,go(f,0,12)*(1-go(f,L2-13,L2-1)),x,fn2),WATER3=["#2f62b8","#4f8fe0","#a9d8ff"],ICE=["#7fb2d8","#c6e8fb","#ffffff"],WALNUT=["#4d2c1c","#7a4a2e","#a\
-8714a"],waves=(l,y,f,o=0,x0=-13,x1=84,C2=WATER3)=>part3(l,m=>{for(let x=x0;x<=x1;x++){let e2=clamp2(Math.min(x-x0,x1-x)/7),t=Math.round(y+1.5*Math.sin((x+f*.7+o)*TAU4/18)+9*(1-ease3(
-e2)));t<57&&rect(m,x,t,1,57-t)}},C2,{tidy:!1}),E=(id3,name,len,def)=>add(id3,EGG,name,{len,once:1,keep:1,...def}),framed=(l,x,y,w,h,C2=GOLD4,paper2=PAPER2)=>{part3(l,m=>rect(m,x-w/
-2-2,y-h-4,w+5,h+5),C2,{tidy:!1}),rect(l,x-w/2,y-h-2,w+1,h+1,INK13),rect(l,x-w/2+1,y-h-1,w-1,h-1,paper2)},EARS=(l,x,y,up)=>{let S="#8a6a4a",c="#5f4630",g=up?[[x-8,y-3],[x+8,y-3]]:0;
-part3(l,m=>{ell(m,x+2,y,5.4,5),up?(rect(m,x-1,y-14,3,11),rect(m,x+4,y-13,3,10)):(rect(m,x-12,y-4,11,3),rect(m,x-11,y+1,10,3))},["#8a6a4a","#d9b98a","#f3dcb4"],{tidy:!1,ink:c}),rect(
-l,x+1,y-2,2,2,c)};E("rabbit","Is it a duck?",136,{pose:f=>{let t=bump3(f,58,68,92,102);return{hx:-2,hy:2-3*t,ha:26*t+(f>24&&f<48?5*Math.sin(TAU4*f/12):0),lean:3*t,eye:f>70&&f<92?"w\
-ide":f>104&&f<122?"happy":"open",arm:.95*bump3(f,100,106,118,126)}},bg:(d,f)=>scene(d,f,136,l=>{rect(l,-2,40,2,17,WOOD3[1]),line3(l,-8,57,-3,30,WOOD3[0],2),line3(l,8,57,3,30,WOOD3[0],
-2),framed(l,0,38,24,24),EARS(l,2,27,f>64&&f<98)},0),fx:(d,f)=>{let k=Math.min(ramp(f,26,30),1-ramp(f,50,54)),m=Math.min(ramp(f,70,74),1-ramp(f,94,98));says5(d,27,8,"DUCK",k),says5(
-d,25,6,"RABBIT",m)}});let BRASS=["#9c6a1c","#d9a441","#ffe09a"],cog=(l,x,y,r2,a2,C2=BRASS)=>{part3(l,m=>{ell(m,x,y,r2,r2);for(let i=0;i<6;i++){let b=a2+i*TAU4/6;rect(m,x+(r2+.6)*Math.
-cos(b)-.5,y+(r2+.6)*Math.sin(b)-.5,2,2)}},C2,{tidy:!1}),rect(l,x,y,1,1,INK13)},tick=f=>Math.floor(f/4)*4;E("clockwork","Made in 1739",144,{pose:f0=>{let f=f0>118?f0:tick(f0),w=bump3(
-f0,14,18,112,120),n=bump3(f,48,56,60,68),run=f0>36&&f0<112;return{...n>.05?pose({...reach3(10,50,-34),lean:-8},n):{},hx:n>.05?pose(reach3(10,50,-34),n).hx:run?f%8<4?1:-1:0,face:f>72&&
-f<96&&f%16<8?-1:1,tail:run&&f%8<4?2:0,by:f0>98&&f0<112?3:0,l1y:run&&f%8<4?-2:0,l2y:run&&f%8>3?-2:0,wing:run&&f>68&&f%8<4?.3:0,eye:f0<14?"calm":w>.5?"open":f0>130?"happy":"calm",beak:n>
-.9?.5:0}},bg:(d,f)=>{let k=bump3(f,8,16,122,132);if(k>.1&&grow(d,k,47,36,l=>{let c=Math.cos((f<36?f:-f/3)*.4);rect(l,46,29,2,8,BRASS[0]),part3(l,m=>{for(let s of[-1,1])ell(m,47+s*4*
-Math.abs(c)+s,25,1.4+2.4*Math.abs(c),3.4)},BRASS,{tidy:!1})}),f<58)for(let[x,y]of[[4,55],[7,55],[10,55],[6,54]])f>36&&rect(d,x,y,2,1,GOLD4[1])},fx:(d,f)=>{let k=f-102;if(k>=0&&k<40){
-let y=Math.min(52,42+k*k*.3);cog(d,60+Math.min(k,14)*.5,y,2.6,k<14?k*.3:4)}f>36&&f<108&&f%8<3&&shout3(d,50,14,"TIC",1,BRASS[1])}});let RUBBER=SUITS.rubber.c,bathduck=(l,x,y,s=1)=>climb(
-l,x,9,(m,a2)=>{x=Math.round(a2),y=Math.round(y),part3(m,q=>{ell(q,x+1.5,y-3.4,6,3.6),poly(q,[[x+5,y-5],[x+9,y-8],[x+7,y-2]]),ell(q,x-3,y-9,3.6,3.4)},RUBBER[0],{tidy:!1}),rect(m,x-9,
-y-9,3,2,RUBBER[4][1]),rect(m,x-4,y-10,1,2,INK13)});E("cargo","They fell off a ship",160,{post:CUT,pose:f=>{let k=bump3(f,10,24,134,148);return{dy:-8*k+Math.round(1.4*Math.sin(TAU4*
-f/26)*k),rot:3*DEG*Math.sin(TAU4*f/26+1)*k,by:6*k,l1y:0,face:f>96&&f<128?-1:f>92&&f<132?0:1,hy:f>58&&f<74?4*bump3(f,58,62,68,74):0,eye:f>40&&f<56?"wide":f>58&&f<74?"shut":f>96?"hap\
-py":"open",noshadow:k>.3?1:0}},bg:(d,f)=>{let k=go(f,0,14)*(1-go(f,146,159));sunk(d,k,22,l=>{waves(l,42,f,4,-13,84,["#24508f","#3a74bd","#7fb6ea"]);for(let o of[0,30,60]){let x=-30+
-(f-o)*1.1;k>.6&&x>-26&&x<100&&bathduck(l,x,44+1.5*Math.sin((x+f*.7)/3),1)}})},fx:(d,f)=>{let k=go(f,0,14)*(1-go(f,146,159));sunk(d,k,14,l=>{waves(l,49,-f,0)});for(let o of[14,74]){
-let x=-30+(f-o)*1.3;k>.6&&x>-26&&x<98&&sunk(d,k,22,l=>{let t=layer();bathduck(t,x,53+Math.sin(f/5),1);for(let i=0;i<7696;i++)t[i]&&(l[i]=t[i])})}}});let rod=(l,x,y,f)=>{line3(l,x,-20,
-x,y-5,"#dcd8f0"),art(l,x-2,y-5,["..#..","..#..","#.#..","#.#..",".#..."],{"#":STEEL3[1]})};E("hook","Hooked",136,{pose:f=>{let u=go(f,44,66)*(1-go(f,100,116)),s=Math.sin(TAU4*f/24);
-return{dy:-20*u,rot:u>.2?5*DEG*s:0,l1y:3*u,l2y:3*u,l1x:2*s*u,l2x:-2*s*u,wing:f>42&&f<58?.7*Math.abs(Math.sin(f)):0,by:3*bump3(f,114,118,120,128),eye:f<38?f>18?"open":"calm":f<70?"w\
-ide":f<100?"half":"calm",ly:f<40?-1:0,face:f>74&&f<96?0:1}},neck:(d,f,P)=>{},fx:(d,f,P)=>{let u=go(f,44,66)*(1-go(f,100,116)),x=40,y=f<44?lerp2(-24,33,go(f,10,38)):f>116?lerp2(33,-24,
-go(f,118,134)):33-20*u,g=Math.min(go(f,0,8),1-go(f,126,135));if(f>8&&f<135&&rod(d,x,y,f),g>.1&&grow(d,g,x,34-20*u,l=>{let Y=Math.round(35-20*u);art(l,x-3,Y-4,["..ooo..",".oyyyo.","\
-oy...yo","oy...yo","oy...yo",".oyyyo.","..ooo.."],{o:INK13,y:GOLD4[1]})}),f>70&&f<100){let[x2,y2]=tip2(P),k=Math.min(ramp(f,70,74),1-ramp(f,96,100));grow(d,k,x2,y2,l=>{line3(l,x2+1,
-y2,x2+1,y2+7,INK13),framed(l,x2+1,y2+21,11,11,WOOD3),word3(l,x2,y2+12,"7",REDS2[1])})}}});let HEAPS=[],HEAP=l=>{if(!HEAPS[0]){let h=layer();part3(h,m=>blob(m,[[-13,57],[-9,50],[2,45],
-[14,43],[26,44],[38,47],[48,52],[53,57]]),GOLD4,{tidy:!1});for(let r2=0;r2<5;r2++)for(let i=0;i<12;i++){let x=-10+i*5.6+r2%2*2.8,top=43+((x-18)/32)**2*14,y=top+r2*3.4;y<55.5&&x<52&&
-part3(h,m=>ell(m,x,y,3.2,i%3?1.7:2.6),["#c9851a","#ffc94d","#fff0a0"],{tidy:!1,ink:"#8a5510"})}HEAPS.push(h)}HEAPS[0].forEach((c,i)=>{c&&(l[i]=c)})};E("vault","A dip before breakfa\
-st",152,{post:CUT,pose:f=>{let j=ramp(f,24,44),down2=f>42&&f<78,up=bump3(f,80,92,122,136);return{...glide(f,[0,{}],[16,{}],[22,{by:4,hy:3}],[30,{dy:-26,rot:-20*DEG,wing:.9}],[44,{dy:26,
-dx:-14,rot:-100*DEG,wing:.1}],[78,{dy:34,dx:-16,rot:-100*DEG}],[80,{dy:30,dx:-14}],[94,{dy:5,dx:-12,by:3}],[122,{dy:5,dx:-12,by:3}],[136,{dy:0,dx:0}],[151,{}]),eye:f<22?"happy":f<78?
-"shut":f<122?"happy":"calm",beak:f>96&&f<112?.7:0,wing:f>24&&f<38?.8:f>96&&f<122?.4+.3*Math.sin(f/2):0,noshadow:f>20&&f<136?1:0,tail:wag(f,138,150)}},bg:(d,f)=>scene(d,f,152,l=>{part3(
-l,m=>blob(m,[[4,57],[10,46],[22,42],[36,43],[46,48],[52,57]]),["#a86f14","#dba02f","#ffd76a"])},20),fx:(d,f,P)=>{scene(d,f,152,l=>HEAP(l,f),20);let s=f-42;if(s>=0&&s<16)for(let i=0;i<
-9;i++){let a2=(i/8-.5)*2.6,x=14+a2*s*1.3,y=42-26*arc(s/18)*(1-Math.abs(a2)*.3);penny(d,x,y+4,Math.sin(s+i))}if(f>98&&f<112){let k=(f-98)%7,[x,y]=tip2(P);penny(d,x-4-k*1.8,y+4-4*arc(
-k/9),1)}}}),E("agent","The name is Dunk",152,{dress:f=>f>10&&f<142?{outfit:"tux"}:null,pose:f=>{let w=f>16&&f<58,t=bump3(f,60,66,116,126),a2=bump3(f,64,70,104,114);return{...w?step3(
-f,1.2,16,3):{},dx:w?lerp2(20,0,ramp(f,16,58)):f<16?20*go(f,4,14):0,arm:1.02*a2,hy:-1*t,face:f>112&&f<130?0:1,eye:t>.5?f>78&&f<100?"half":"open":"calm"}},bg:(d,f)=>{let k=go(f,4,14)*
-(1-go(f,136,148));if(k<.05)return;let x=38+(f<58?lerp2(20,0,ramp(f,16,58)):0),r2=33*k;ell(d,Math.min(x,53),27,r2+1,r2+1,INK13),ell(d,Math.min(x,53),27,r2,r2,"#f4f1ff"),ell(d,Math.min(
-x,53),27,r2-3,r2-3,"#ffffff")},fx:(d,f,P)=>{let k=Math.min(go(f,67,72),1-go(f,102,108));if(k>.1){let[x,y]=hand(P);grow(d,k,x,y,l=>{part3(l,m=>rect(m,x-9,y-1,8,2),NAVY,{tidy:!1}),rect(
-l,x-11,y-1,2,1,GOLD4[1])})}if(f>78&&f<98)for(let i=0;i<3;i++){let q=f-78-i*5;if(q>0&&q<12){let[x,y]=hand(P);drop2(d,x-12-q*1.2,y+q*q*.12-1,"#5b9bec")}}}});let DECOY=(l,x)=>{part3(l,
-m=>{poly(m,[[x-12,44],[x+6,43],[x+15,38],[x+12,47],[x+6,51],[x-8,51]]),poly(m,[[x-12,46],[x-12,32],[x-8,29],[x-3,30],[x-2,35],[x-4,46]])},WOOD3,{tidy:!1}),part3(l,m=>rect(m,x-18,34,
-6,3),["#8a5a3b","#c98f4e","#e6b06a"],{tidy:!1});for(let[u,v,w]of[[-4,46,9],[-9,48,8],[4,44,6],[-10,39,5]])rect(l,x+u,v,w,1,WOOD3[0]);rect(l,x-9,33,2,2,INK13),part3(l,m=>rect(m,x-12,
-51,24,2),WOOD3,{tidy:!1});for(let u of[-8,8])part3(l,m=>ell(m,x+u,54.6,2.2,2.2),REDS2,{tidy:!1})};E("decoy","She does not say much",160,{pose:f=>{let b=bump3(f,26,36,44,54),k=bump3(
-f,64,72,78,84),n=bump3(f,96,100,104,110);return{...pose({hx:-3,hy:9,ha:-18,lean:-6},b),arm:1*bump3(f,58,66,88,96),hx:-3*b-4*n,ha:-18*b-8*n,hy:9*b+2*n,face:f>128&&f<148?0:1,eye:b>.4?
-"shut":f>60&&f<94?"happy":f>110&&f<126?"wide":f>126?"shut":"open",tail:wag(f,60,90)}},bg:(d,f)=>scene(d,f,160,l=>{let t=f>100&&f<124?8*DEG*Math.sin((f-100)*.8)*(1-ramp(f,104,124)):
-0,m=layer();DECOY(m,0),m.forEach((c,i)=>{if(!c)return;let u=103-i%104+-71,j=(i/104|0)*104+u;u>=0&&u<104&&(l[j]=c)})},0),fx:(d,f)=>{let k=Math.min(ramp(f,66,70),1-ramp(f,86,92));k>0&&
-heart(d,20,10-(f-66)*.15,"#ff6b8a",k>.6),f>101&&f<114&&shout3(d,0,16,"TOK",Math.min(ramp(f,101,103),1-ramp(f,110,114)),WOOD3[2])}});let PRINT2=["#.#.#",".###.","..#.."],tracks=(l,f,a2,b)=>{
-for(let i=0;i<6;i++){let x=-12+i*9-f%45*0;i*9>=a2&&i*9<=b&&art(l,x,55+i%2,["###",".#."],{"#":"#2b2747"})}};E("detective","The footprints",160,{dress:f=>f>8&&f<150?{outfit:"deer"}:null,
-pose:f=>{let k=bump3(f,20,32,96,104),s=f>40&&f<90?Math.sin(TAU4*f/25):0,w=bump3(f,108,114,124,130);return{...pose({...reach3(12,42,-20),lean:-8},k),hx:pose(reach3(12,42,-20),k).hx+
-4*s*k,l1x:w>.1?-5*w:0,l1y:w>.1?-4*w:0,hy:pose(reach3(12,42,-20),k).hy+5*w,face:f>132&&f<152?0:1,eye:w>.5||f>126&&f<140?"wide":f>140?"happy":"open",ly:1}},bg:(d,f)=>{let g=1-go(f,146,
-158);if(g>.1)for(let i=0;i<6;i++)f>6+i*3&&art(d,-12+i*7,55+i%2,["#.#","###",".#."],{"#":"#2b2747"+(g<1?"88":"")})},held:(d,f,P)=>{let k=Math.min(go(f,12,20),1-go(f,100,108));if(k>.1){
-let[x,y]=tip2(P);grow(d,k,x,y,l=>{line3(l,x-1,y,x-5,y+3,INK13,3),line3(l,x,y,x-5,y+3,WOOD3[1]),part3(l,m=>ell(m,x-9,y+6,5,5),GOLD4),ell(l,x-9,y+6,3.6,3.6,"#bfe6ff"),art(l,x-11,y+4,
-["#...#","##.##","#####",".###.","..#.."],{"#":"#5b55a0"})})}}}),E("fog","The last plane",176,{dress:f=>f>10&&f<164?{outfit:"bowler"}:null,pose:f=>{let w=bump3(f,100,108,138,148);return{
-...breathe(f),arm:w>.1?(1.05+.16*Math.sin(TAU4*f/12))*w:0,hy:f>70&&f<92?3*bump3(f,70,74,86,92):-1,eye:f>70&&f<92?"shut":f>148&&f<164?"sad":"half",ly:f>94?-1:0}},bg:(d,f)=>scene(d,f,
-176,l=>{part3(l,m=>rect(m,-14,-16,99,73),["#3d3f55","#565a78","#565a78"],{tidy:!1});for(let i=0;i<5;i++)rect(l,-10+i*20,48,6,1,"#7d82a6");let t=ramp(f,92,150),X2=-1+60*t*t,Y=34-40*
-t*t*t;if(X2<74&&Y>-12){let p=layer();part3(p,m=>{rect(m,X2-9,Y,20,5),rect(m,X2+8,Y-5,4,6),rect(m,X2-4,Y+5,9,2)},STEEL3,{tidy:!1});for(let u of[-6,-2,2,6])rect(p,X2+u,Y+1,2,1,INK13);
-line3(p,X2-11,Y-(f%2?3:0),X2-11,Y+(f%2?7:4),WHITE2);for(let i=0;i<p.length;i++)if(p[i]){let u=i%104-16,v=(i/104|0)-20;u>-13&&u<83&&v>-15&&(l[i]=p[i])}}for(let i=0;i<4;i++){let x=(i*
-31+f*.3)%78-8;rect(l,x,38+i*4,14,2,"#8d92b4"),rect(l,x+3,37+i*4,8,1,"#8d92b4")}},36),fx:(d,f)=>{scene(d,f,176,l=>{for(let i=0;i<4;i++){let x=(i*27+70-f*.4%78+78)%74-8;rect(l,x,52+i,
-15,2,"#aab0d0"),rect(l,x+3,51+i,9,1,"#aab0d0")}},36)}}),E("shield","Manners",144,{pose:f=>{let k=bump3(f,26,34,104,114),h=[48,58,68,76,84].some(s=>f>=s&&f<s+3)?1:0;return{arm:1.06*
-bump3(f,8,18,124,134),hx:3*k+h,lean:3*k+h,dx:h,eye:k>.5&&f<100?f>44?"half":"open":f>106&&f<124?"shut":"calm",hy:3*bump3(f,106,110,116,122)}},fx:(d,f,P)=>{let k=go(f,10,18)*(1-go(f,
-122,132)),u=bump3(f,28,33,104,112),[x,y]=hand(P);if(!(k<.1)){grow(d,k,x,y,l=>{if(u<.12)line3(l,x+3,y+4,x-11,y-8,INK13,3),line3(l,x+3,y+4,x-10,y-8,NAVY[1]);else{line3(l,x+4,y,x-10,y-
-1,INK13,2),line3(l,x+4,y,x-10,y-1,WOOD3[2]),part3(l,m=>{let r2=17*u;for(let i=-r2;i<=r2;i++){let w=Math.round(9*Math.sqrt(1-(i/(r2+1))**2));rect(m,x-9-w,y-3+i,w,1)}},NAVY,{tidy:!1});
-for(let s of[-1,0,1])line3(l,x-17+Math.abs(s)*2,y-3+s*6*u,x-10,y-3+s*9*u,NAVY[2])}});for(let[i,s]of[48,58,68,76,84].entries()){let q=f-s,Y=30+i*7%16;q>-9&&q<=0?climb(d,-1+q*1.6,3,(l,a2)=>{
-line3(l,a2-4,Y,a2,Y,"#fff3d6")}):q>0&&q<10&&line3(d,-4-q,Y-8*arc(q/12)+q*.8,-1-q,Y-8*arc(q/12)+q*.8+(q%2?2:-2),"#fff3d6")}}}}),E("lake","He went for a swim",152,{post:CUT,pose:f=>{
-let up=go(f,34,56),s=f>72&&f<104?Math.sin(TAU4*f/16):0;return{dy:f<34?lerp2(0,34,go(f,12,26)):lerp2(34,0,up),noshadow:f>10&&f<60?1:0,ha:14*bump3(f,70,76,100,108)+6*s,hx:1.5*s,hy:-3*
-bump3(f,50,60,108,118),face:f>78&&f<98?-1:f>74&&f<102?0:1,eye:f>34&&f<110?"half":f>118&&f<136?"wide":"calm",arm:.95*bump3(f,116,120,134,142)}},dress:f=>f>30&&f<140?{outfit:"shirt"}:
-null,bg:(d,f)=>{let k=go(f,0,12)*(1-go(f,58,74));pool3(d,k,f)},fx:(d,f,P)=>{if(splash2(d,f-22,38,9),splash2(d,f-38,38,10),f>26&&f<60){let l=layer();pool3(l,1-go(f,58,74),f);for(let i=7904;i<
-l.length;i++)l[i]&&(d[i]=l[i])}if(f>58&&f<112)for(let i=0;i<4;i++){let q=(f+i*7)%28;q<14&&drop2(d,26+i*8,40+q)}hearts(d,f,14,14,3,78,8),hearts(d,f,62,18,3,84,8)}}),E("band","Gentle\
-men, it has been a privilege",176,{post:CUT,pose:f=>{let t=bump3(f,40,96,140,156),p=f>16&&f<142;return{...p?fiddling(f):{},rot:9*DEG*t,dy:-2*t,eye:f>96&&f<112?"open":p?"shut":"calm",
-ly:f>96&&f<112?1:0,noshadow:f>50&&f<150?1:0,...f>148?{hy:8*bump3(f,150,156,160,168),ha:-14*bump3(f,150,156,160,168)}:{}}},held:(d,f,P)=>{let k=Math.min(go(f,8,16),1-go(f,142,150));
-k>.1&&grow(d,k,20,38,l=>inFrame(0,P.dy,P.rot,38,43,()=>FID(l,P.hx+1,P.hy-3)))},fx:(d,f,P)=>{f>14&&f<144&&inFrame(0,0,P.rot,38,43,()=>bowIn(d,P));let k=go(f,34,50)*(1-go(f,150,172)),
-h=lerp2(58,46,go(f,40,110));k>.02&&sunk(d,k,14,l=>waves(l,h,f,0)),tones2(d,f,[[24,-4,22,-1,0,3],[60,8,12,-1,1,0],[100,-6,24,1,0,2]])}});let PLANK2=(l,x,y)=>{part3(l,m=>rect(m,x-19,
-y-3,39,4),WOOD3,{tidy:!1}),rect(l,x-16,y-2,12,1,WOOD3[2]),rect(l,x+3,y-2,13,1,WOOD3[2]),put2(l,x+15,y-1,GOLD4[1])};E("raft","There was room for two",176,{post:CUT,pose:f=>{let w=bump3(
-f,14,24,82,100),on2=go(f,84,104)*(1-go(f,152,166)),b=Math.round(Math.sin(TAU4*f/32));return{dx:14*w+0,dy:12*w-9*on2*arc(ramp(f,84,104))-7*on2+b*(f>14&&f<160?1:0),by:5*Math.max(w,on2),
-eye:f>24&&f<60?"sad":f>60&&f<84?"half":f>110&&f<150?"happy":"open",face:f>116&&f<146?0:1,noshadow:f>12&&f<164?1:0,wing:.7*bump3(f,84,88,98,104),hx:f>24&&f<80&&f%6<3?1:0}},bg:(d,f)=>sunk(
-d,go(f,0,12)*(1-go(f,160,175)),20,l=>{waves(l,45,f,5,-13,84,["#1f3f6e","#2f5f98","#6fa4d4"]);let b=Math.round(Math.sin(TAU4*f/32));PLANK2(l,lerp2(6,28,go(f,84,104)),50+b),duckling(
-l,lerp2(-4,14,go(f,84,104)),46+b,f,{kind:1,sit:1})}),fx:(d,f)=>sunk(d,go(f,0,12)*(1-go(f,160,175)),10,l=>{waves(l,51,-f,0,-13,84,["#2a5590","#3d78bd","#9fcdf2"]);for(let[x,o]of[[-6,
-0],[70,9]])part3(l,m=>poly(m,[[x-5,57],[x-3,50+Math.sin(f/8+o)],[x+2,48+Math.sin(f/8+o)],[x+6,57]]),ICE,{tidy:!1})})});let PHIAL=(l,x,y,left)=>{part3(l,m=>{rect(m,x-1,y-9,3,4),ell(
-m,x+.5,y-2.6,4,3.4)},["#7fa8b8","#d8f3ff",WHITE2],{tidy:!1}),left>0&&(ell(l,x+.5,y-2,3,2.4*left,"#7ed957"),rect(l,x,y-3-left,1,1,"#d4ffb0"))},PUFFS2=[[0,0,11],[-13,4,8],[12,5,8],[-8,
--10,8],[8,-11,8],[-19,-4,5],[18,-5,5],[0,-18,6],[-3,9,7],[7,1,10],[9,10,6],[20,3,6]],puffed=(d,q)=>{if(q<0||q>20)return;let k=Math.min(1,(q+2)/4),t=Math.max(0,(q-7)/13);if(t<.25){if(part3(
-d,l=>PUFFS2.forEach(([x,y,r2])=>ell(l,37+x*k,40+y*k-2*t,r2*k,r2*.9*k)),["#8f8bab","#c9c5dd","#f1eefb"]),k===1)for(let[x,y,w]of[[-10,-4,5],[5,-8,6],[-4,5,6],[11,4,4]])line3(d,37+x-w,
-40+y,37+x-w+2,42+y,"#8f8bab"),line3(d,37+x-w+2,42+y,37+x+2,42+y,"#8f8bab");return}PUFFS2.forEach(([x,y,r2],i)=>{let z=r2*(1-t)*.9;z>1.4&&part3(d,l=>ell(l,37+x*(1+t*.8),40+y*(1+t*.5)-
-9*t,z,z*.9),["#8f8bab","#c9c5dd","#f1eefb"],{tidy:!1})})};E("jekyll","The other Dunk",176,{dress:f=>f>60&&f<128?{outfit:"devil"}:null,item:null,pose:f=>{let d1=bump3(f,22,30,40,46),
-sh=f>46&&f<62||f>120&&f<132,b=f>66&&f<120;return{arm:1.12*bump3(f,6,14,40,48),hy:-3*d1+(sh?3:0)+(b?-2:0),ha:22*d1,dx:sh&&f%4<2?1:0,by:sh?3:0,lean:b?6:0,wing:b?.55+.3*Math.sin(TAU4*
-f/16):0,beak:d1>.8?.5:f>78&&f<100?.9:0,eye:sh?"x":b?"mad":f>132&&f<150?"wide":f>150||d1>.4?"shut":"open",face:f>136&&f<146?-1:1,...f>150?pose({hx:-3,hy:9,ha:-18,lean:-6},bump3(f,150,
-158,164,174)):{}}},fx:(d,f,P)=>{let k=Math.min(go(f,10,16),1-go(f,40,45));if(k>.1){let[x,y]=hand(P);grow(d,k,x,y,l=>PHIAL(l,x-3,y+3,1-ramp(f,26,38)))}if(puffed(d,f-54),puffed(d,f-122),
-f>78&&f<100){let[x,y]=tip2(P);for(let i=0;i<4;i++){let q=(f+i*4)%16;ell(d,x-2-q*1.1,y+Math.sin(q+i)*1.6,1+q*.2,1+q*.18,["#ffe388","#ffb347","#f0612a","#a81b2c"][q>>2])}}}});let ROLL=(l,x,y,a2)=>{
-part3(l,m=>ell(m,x,y-2,4.4,2.6),["#b9783a","#e6b06a","#f8d9a2"],{tidy:!1});for(let u of[-1,1])put2(l,x+u*1.6,y-3,"#b9783a")};E("rolls","The dance of the rolls",160,{dress:f=>f>8&&f<
-152?{outfit:"bowler"}:null,pose:f=>{let s=f>26&&f<132?1:0,t=TAU4*f/16;return{hx:-3*bump3(f,10,20,138,150)+(s?Math.round(1.6*Math.sin(t/2)):0),hy:4*bump3(f,10,20,138,150)+(s&&f%8<4?
-1:0),ha:s?7*Math.sin(t/2):0,arm:.92*bump3(f,8,16,138,148),ly:1,face:f>118&&f<138?0:1,eye:f>60&&f<90?"shut":f>118?"happy":"open"}},fx:(d,f)=>scene(d,f,160,l=>{let T2=[["#cfd6ea","#f\
-fffff","#ffffff"]],on2=f>24&&f<132,t=f%32;[0,1].forEach(i=>{let p=on2?Math.sin(i?TAU4*(f-8)/16:TAU4*f/16):0,k=on2&&t>20?3:0,x=2+i*9+(on2?2*Math.sin(TAU4*f/32):0)+(i?k:-k),y=45-(on2?
-3*Math.max(0,p):0);line3(l,x,y-4,10-2*i,35,INK13,3),line3(l,x+1,y-4,11-2*i,35,STEEL3[1]),ROLL(l,x,y)}),part3(l,m=>{rect(m,-12,46,37,4);for(let i=0;i<6;i++)poly(m,[[-12+i*6.2,49],[-5.8+
-i*6.2,49],[-9+i*6.2,53]])},T2[0],{tidy:!1}),rect(l,-9,54,2,3,WOOD3[1]),rect(l,20,54,2,3,WOOD3[1])},6),bg:(d,f)=>tones2(d,f,[[36,40,12,1,0,0],[76,48,14,1,1,1],[104,42,10,1,0,2]])}),
-E("silly","It is a perfectly normal walk",144,{dress:f=>f>6&&f<136?{outfit:"bowler"}:null,pose:f=>{let on2=f>14&&f<128,g=(f-14)%38,a2=on2?bump3(g,0,7,12,18):0,b=on2?bump3(g,19,24,26,
-31):0,c=on2?bump3(g,27,30,32,37):0;return{l1x:-13*a2+2*c,l1y:-11*a2,l2x:8*b-6*c,l2y:-4*b-7*c,by:3*bump3(g,14,18,20,24)*(on2?1:0),lean:5*a2-5*b,hx:-1*a2,hy:-2,dy:-2*c-1*a2,eye:"half",
-tail:b>.3?2:0}}});let CROWNHAT=(d,X2,k)=>{if(k<.1)return;let t=layer();still2(()=>inked(t,X2(29)-8,14,[".hgggggggggggd.",".hgggggggggggd.","..ggggggggggg..","..hggggggwwgd..","..rr\
-rrrrrwwrr..","..rrrrrrrwwrr..",".hggggggggggd..","ggggggggggggggg","ddddddddddddddd"],{g:"#5f8f3f",h:"#a5cf78",d:"#3c6126",r:"#8a45c9",w:PAPER2})),grow(d,k,X2(29),23,l=>t.forEach((c,i)=>{
-c&&(l[i]=c)}))};E("teaparty","No room, no room",168,{pose:f=>{let p=bump3(f,24,32,52,60),s=bump3(f,72,78,92,98),w=bump3(f,112,116,136,144);return{arm:p>s?1.02*p:1.16*s,hy:-2*s,ha:10*
-s,hx:0,lean:0,eye:s>.4?"shut":f>60&&f<72?"happy":w>.4?"wide":f>140&&f<156?"happy":"open",ly:1,face:f>142&&f<156?0:1,nohat:f>6&&f<158?1:0}},onHead:(d,X2,f)=>CROWNHAT(d,X2,bump3(f,4,
-12,154,162)),fx:(d,f,P)=>{let[x,y]=hand(P),p=bump3(f,26,32,52,58),s=bump3(f,72,78,92,98);if(scene(d,f,168,l=>{part3(l,m=>{rect(m,-13,46,32,3)},["#cfd6ea",WHITE2,WHITE2],{tidy:!1});
-for(let q of[-10,14])rect(l,q,50,2,7,WOOD3[1]);if(s<.3&&ITEMS.cup(l,12,44),p<.3&&(ITEMS.pot(l,-3,45),f>110&&f<142)){let u=bump3(f,112,118,132,140)*6;part3(l,m=>{ell(m,-2,38-u,3.4,3),
-ell(m,-5,35.6-u,1.4,1.4),ell(m,1,35.6-u,1.4,1.4)},["#8a6a4a","#c29a6c","#e6c79a"],{tidy:!1}),f%24<20&&(rect(l,-4,38-u,2,1,INK13),rect(l,0,38-u,2,1,INK13)),ITEMS.pot(l,-3,45)}},4),p>=
-.3&&(inFrame(0,0,-30*DEG*p,x,y,()=>ITEMS.pot(d,x+1,y+2)),f>34&&f<50))for(let v=Math.round(y);v<40;v++)raw(d,x-7-(v-y)*.1,v,"#c98f4e");s>=.3&&ITEMS.cup(d,x-3,y+3),f>116&&f<136&&says5(
-d,2,16,"ZZZ",Math.min(ramp(f,116,120),1-ramp(f,132,136)),-1)}}),E("coat","After you",176,{pose:f=>{let b=bump3(f,40,50,60,70),n=bump3(f,92,100,124,134);return{...pose({...reach3(10,
-45,-24),lean:-8},b),...n>.02?pose({hx:-3,hy:9,ha:-18,lean:-6},n):{},dx:10*go(f,70,84)*(1-go(f,150,166)),eye:n>.4?"shut":f>134&&f<160?"happy":"calm",face:1,tail:wag(f,136,156)}},dress:f=>f<
-14?null:f<44?{outfit:"squire"}:null,bg:(d,f)=>{let k=go(f,0,14)*(1-go(f,154,172));puddle(d,k,f,4),f>47&&sunk(d,1-go(f,150,164),6,l=>part3(l,m=>{rect(m,-9,54,27,2),rect(m,-6,53,20,1)},
-TWEED,{tidy:!1}))},held:(d,f,P)=>{if(f>40&&f<48){let[x,y]=tip2(P);part3(d,l=>poly(l,[[x-6,y-1],[x+5,y-1],[x+7,y+8],[x-8,y+8]]),TWEED,{tidy:!1})}},fx:(d,f)=>{[0,12,24].forEach((o,i)=>{
-let x=98-(f-84-o)*1.75;f>84+o&&x>-40&&x<96&&duckling(d,x,x<19&&x>-10?53:56,f+i*3,{kind:i,walk:1})})}}),E("newton","He has an idea",152,{pose:f=>{let h=bump3(f,32,34,36,46),c=bump3(
-f,96,102,128,138);return{by:6-6*go(f,60,72),hy:2+4*h-3*c,hx:h,arm:1.12*c,eye:h>.3?"x":f>46&&f<60?"wide":f>114&&f<128?"shut":f<30?f<24?"shut":"half":"open",ly:f>46&&f<94?-1:0,beak:f>
-114&&f<128&&f%6<3?.4:0,sq:h>.5?2:0}},bg:(d,f)=>scene(d,f,152,l=>{part3(l,m=>{poly(m,[[59,57],[61,30],[58,14],[67,14],[66,30],[69,57]])},WOOD3,{tidy:!1}),part3(l,m=>{for(let[x,y,r2]of[
-[62,4,15],[46,2,12],[34,-2,10],[74,-3,10],[56,-9,11]])ell(m,x,y,r2,r2*.72)},["#2c7a4b","#46a45e","#8fdc95"]);for(let[x,y]of[[44,5],[60,9],[70,0],[52,-6]])part3(l,m=>ell(m,x,y,2,2),
-REDS2,{tidy:!1})},60),fx:(d,f,P)=>{let ap=(x2,y2)=>{part3(d,l=>ell(l,x2,y2,2.6,2.4),REDS2,{tidy:!1}),rect(d,x2,y2-4,1,2,WOOD3[0])};if(f>24&&f<33)ap(31,lerp2(4,22,((f-24)/9)**2));else if(f>=
-33&&f<58){let k2=(f-33)/16;ap(lerp2(31,8,clamp2(k2)),k2<1?22+31*k2*k2-14*arc(k2)*.6:53)}else f>=58&&scene(d,f,152,l=>{part3(l,m=>ell(m,8,53,2.6,2.4),REDS2,{tidy:!1}),rect(l,8,49,1,
-2,WOOD3[0])},8);let[x,y]=hand(P);f>88&&f<100?ap(lerp2(26,x-1,(f-88)/12),lerp2(2,y-3,((f-88)/12)**2)):f>=100&&f<124&&ap(x-1,y-3);let k=Math.min(ramp(f,62,66),1-ramp(f,84,88));k>0&&bubble(
-d,0,2,17,12,(a2,b,l)=>{rect(l,a2+7,b+2,3,3,REDS2[1]),rect(l,a2+8,b+6,1,3,INK13),rect(l,a2+6,b+8,5,1,INK13),put2(l,a2+8,b+9,INK13)},k)}});let SIGN=(l,x,top,two,k=1)=>{if(rect(l,x-1,
-38,3,19,WOOD3[0]),rect(l,x,38,1,19,WOOD3[2]),part3(l,m=>rect(m,x-14*k,17,28*k+1,21),CREAM,{tidy:!1}),k>.93){let w=t=>[...t].reduce((n,q)=>n+LETTERS[q][0].length+1,-1);word3(l,x-Math.
-floor(w(top)/2),21,top,REDS2[1]),word3(l,x-Math.floor(w(two)/2),29,two,INK13)}};E("season","There is a mistake on the sign",152,{pose:f=>{let g=bump3(f,56,64,78,86);return{hx:-3*g+
-(f>34&&f<50?1:0),arm:1*g,eye:f>28&&f<54?"wide":f>96&&f<136?"happy":"open",face:f>40&&f<52||f>104&&f<122?0:1,hy:2*bump3(f,110,114,118,124),tail:wag(f,96,130),dx:f>28&&f<40&&f%4<2?1:
-0}},bg:(d,f)=>scene(d,f,152,l=>{let k=Math.abs(Math.cos(Math.PI*go(f,64,78)));SIGN(l,0,f<71?"DUCK":"TEA",f<71?"SEASON":"TIME",Math.max(.12,k))},0),fx:(d,f,P)=>sweatIf(d,f>30&&f<54,
-f,P)});let sweatIf=(d,on2,f,P)=>{on2&&sweat(d,f,36+P.hx,22+P.hy)};E("nessie","The surgeon’s photograph",160,{pose:f=>{let k=go(f,14,32)*(1-go(f,128,144));return{dy:13*k+Math.round(
-Math.sin(TAU4*f/40))*(k>.9?1:0),hy:-9*k,hx:-2*k,ha:-6*k,by:0,eye:f>74&&f<92?"shut":f>92&&f<110?"wide":"half",noshadow:k>.1?1:0,face:f>92&&f<112?0:1}},bg:(d,f)=>sunk(d,go(f,0,14)*(1-
-go(f,142,158)),16,l=>{waves(l,47,f,3,-13,84,["#33506b","#4b6f8f","#86a9c4"])}),fx:(d,f)=>{if(sunk(d,go(f,0,14)*(1-go(f,142,158)),12,l=>{for(let[x,r2]of[[60,5],[72,3.6]]){let k=go(f,
-26,40)*(1-go(f,122,134));k>.1&&part3(l,m=>ell(m,x,51,r2*1.5,r2*1.6*k),BR,{tidy:!1})}waves(l,50,-f,0,-13,84,["#3c5d7c","#587fa0","#a3c3da"])}),f>70&&f<74)for(let i=0;i<d.length;i++)
-d[i]&&(d[i]="#ffffff")},post:(d,f)=>{if(d=CUT(d),f<74||f>112)return d;let k=Math.min(1,(112-f)/8);return d.map(c=>{if(!c||c.length>7)return c;let[r2,g,b]=hex2(c),v=Math.round(r2*.3+
-g*.59+b*.11),t="#"+[v*1.02,v*.94,v*.8].map(q=>clamp2(Math.round(q),0,255).toString(16).padStart(2,"0")).join("");return mix6(c,t,k)})}}),E("question","That is the question",168,{pose:f=>{
-let k=bump3(f,14,26,134,146);return{arm:1.02*k,hx:1*k,hy:-1*k+(f>40&&f<100?Math.round(.6+.6*Math.sin(TAU4*f/30)):0),ha:8*bump3(f,44,54,70,80),lean:3*k,beak:f>34&&f<96&&f%14<6?.5:0,
-eye:f>44&&f<76?"shut":f>106&&f<132?"wide":"half",tail:wag(f,146,166)}},neck:(d,f,P)=>{let k=bump3(f,4,12,154,164);if(k>.2){let{q}=ringAt(P,.5),R4=[];for(let i=-9;i<=9;i++)for(let j=-3;j<=
-3;j++){if(Math.abs(i)>9*k||Math.abs(j)>3-(Math.abs(i)>7?1:0)-((i+9)%4<2?0:1)*(j<0?1:0))continue;let[x,y]=q(i,j);R4.push([Math.round(x),Math.round(y),(i+9+(j>0?2:0))%4<2])}part3(d,l=>R4.
-forEach(([x,y])=>rect(l,x,y,1,1)),[WHITE2,WHITE2,WHITE2],{tidy:!1}),R4.forEach(([x,y,u])=>{u||put2(d,x,y,"#b9c2dd")})}},fx:(d,f,P)=>{let k=Math.min(go(f,18,26),1-go(f,136,144));if(k<
-.1)return;let[x,y]=hand(P),Y=y-1,X2=x-3;grow(d,k,x,y,l=>{f<104?(ITEMS.egg(l,X2,Y+1),f>84&&line3(l,X2-2,Y-5,X2+2,Y-4-(f%4<2?1:0),INK13)):(duckie(l,X2,Y-1,f,{kind:1,sit:1,open:f%10<5,
-up:1}),part3(l,m=>poly(m,[[X2-5,Y-3],[X2-3,Y-5],[X2-1,Y-3],[X2+1,Y-5],[X2+4,Y-3],[X2+4,Y+1],[X2-4,Y+1]]),["#d9cfae",PAPER2,WHITE2],{tidy:!1}))})}}),E("poppins","The wind has turned",
-168,{dress:f=>f>6&&f<160?{outfit:"boater"}:null,pose:f=>{let u=go(f,40,76)*(1-go(f,112,142)),s=Math.sin(TAU4*f/42);return{dy:-14*u,dx:Math.round(6*s*u),rot:4*DEG*s*u,arm:1.1*bump3(
-f,6,14,150,160),l1y:1.5*u,l2y:1.5*u,toe:0,l1x:1,eye:f>34&&f<46?"open":u>.3?"happy":"calm",hy:-1*u,noshadow:0,by:3*bump3(f,138,142,146,152)}},fx:(d,f,P)=>{let u=go(f,14,26)*(1-go(f,
-144,156));if(u<.05)return;let[x,y]=hand(P);if(brolly(d,Math.round(x)+5,Math.round(y)+1,u),f>24&&f<120)for(let i=0;i<3;i++){let q=(f+i*20)%60;q<34&&rect(d,66-q*2,2+i*15,7,1,"#cfc8ff")}}});
-let LOAF=(l,x,y,n)=>{part3(l,m=>{rect(m,x-7,y-7,15,7),ell(m,x-3,y-7,4.4,2.6),ell(m,x+4,y-7,4.4,2.6)},["#b9783a","#e6b06a","#f8d9a2"],{tidy:!1})};E("steal-knife","A knife is for but\
-ter",144,{pose:f=>{let s=f>34&&f<92?Math.sin(TAU4*f/14):0,e2=bump3(f,104,112,118,126),k=bump3(f,20,30,94,102);return{hx:-4*k+2.4*s,hy:11*k,ha:-14*k,lean:-5*k,eye:e2>.3?"shut":k>.4?
-"happy":"open",arm:0,...e2>.02?pose({...reach3(9,45,-24),lean:-6},e2):{},beak:e2>.8?.5:0,tail:wag(f,116,142)}},held:(d,f,P)=>{let k=Math.min(go(f,8,15),1-go(f,96,102));if(k>.1){let[
-x,y]=tip2(P);grow(d,k,x,y,l=>{part3(l,m=>rect(m,x-2,y-1,5,2),WOOD3,{tidy:!1}),part3(l,m=>rect(m,x-11,y-1,9,2),STEEL3,{tidy:!1})})}},bg:(d,f)=>scene(d,f,144,l=>{part3(l,m=>rect(m,-12,
-50,34,3),WOOD3,{tidy:!1}),rect(l,-9,54,2,3,WOOD3[1]),rect(l,18,54,2,3,WOOD3[1]),f<118&&part3(l,m=>rect(m,-4,46,14,3),["#b9783a","#e6b06a","#f8d9a2"],{tidy:!1});let w=Math.round(12*
-ramp(f,36,88));w&&f<118&&rect(l,-3,45,w,1,"#fff0a0")},4)}),E("steal-door","He is still waiting outside",152,{pose:f=>{let n=[22,30,38].some(s=>f>=s&&f<s+3)?1:0,w=f>108&&f<128;return{
-arm:1*bump3(f,12,19,40,48)+.12*n,hx:-n,eye:f>60&&f<82?"half":blink(f,54,90)?"shut":f>96&&f<112?"happy":"open",face:f>62&&f<78?0:1,hy:7*bump3(f,96,102,106,112),ha:-14*bump3(f,96,102,
-106,112),l1x:w?3*Math.sin(f*1.2):0,l2x:w?-3*Math.sin(f*1.2):0}},bg:(d,f)=>scene(d,f,152,l=>{part3(l,m=>rect(m,-13,5,25,52),WOOD3,{tidy:!1});let o=go(f,84,94),w=Math.round(lerp2(19,
-5,o));if(rect(l,-10,8,19,49,"#ffe9a0"),part3(l,m=>rect(m,-10,8,w,49),GR,{tidy:!1}),w>14){for(let y of[12,32])part3(l,m=>rect(m,-7,y,13,y>20?18:15),[GR[0],GR[0],GR[0]],{tidy:!1,ink:GR[2]});
-rect(l,5,33,2,2,GOLD4[1])}},0),fx:(d,f)=>{for(let s of[22,30,38]){let k=f-s;if(k>=0&&k<5)for(let[i,j]of[[4,-3],[5,2],[2,-6]])raw(d,12+i*(1+k*.15),33+j*(1+k*.15),WHITE2)}}}),E("stea\
-l-sword","Somebody has left this here",144,{pose:f=>{let l=bump3(f,16,24,34,42),r2=bump3(f,48,56,96,104),b=bump3(f,114,122,130,140);return{hx:-3*l,hy:4*l+(b>.02?11*b:0),ha:-10*l-20*
-b,lean:-8*b,arm:r2>.02?(1+.14*Math.sin(TAU4*f/10))*r2:0,ly:l>.4?1:0,eye:b>.4?"shut":r2>.5?"happy":"open"}},bg:(d,f)=>scene(d,f,144,l=>{part3(l,m=>rect(m,1,25,3,24),STEEL3,{tidy:!1}),
-part3(l,m=>{rect(m,-3,23,11,2)},GOLD4,{tidy:!1}),part3(l,m=>rect(m,1,16,3,7),HIDE,{tidy:!1}),part3(l,m=>ell(m,2.4,15,2,2),REDS2,{tidy:!1}),part3(l,m=>blob(m,[[-10,57],[-8,49],[-1,46],
-[8,47],[13,52],[15,57]]),GREY)},2),fx:(d,f,P)=>{let r2=Math.min(go(f,50,56),1-go(f,97,103));if(r2>.1){let[x,y]=hand(P);grow(d,r2,x,y,l=>ITEMS.hanky(l,x-3,y+5))}f>84&&f<132&&twinkle2(
-d,f,[[3,28,12],[6,38,34]])}}),E("steal-mirror","He makes sure he looks tidy",144,{dress:f=>f>58&&f<134?{outfit:"bowtie"}:null,pose:f=>{let t=bump3(f,46,54,70,78),b=bump3(f,96,106,114,
-124);return{arm:1.08*t,...b>.02?pose({hx:-3,hy:9,ha:-18,lean:-6},b):{},eye:b>.4?"shut":f>78&&f<94?"happy":"open",tail:wag(f,78,94)}},bg:(d,f,P,o)=>scene(d,f,144,l=>{part3(l,m=>ell(
-m,-1,34,13,21),GOLD4),ell(l,-1,34,11,19,"#bfe0f5");let t=layer(),q={...REST5,...P,dx:0,eye:f>96&&f<124?"wide":P.eye,hy:f>96&&f<124?0:P.hy,hx:f>96&&f<124?0:P.hx,lean:0,arm:0,ha:f>96&&
-f<124?0:P.ha};figure(t,q,{...LOOK2,outfit:f>64&&f<130?"bowtie":LOOK2.outfit});for(let y=0;y<80;y++)for(let x=0;x<104;x++){let c=t[y*104+x];if(!c)continue;let u=54-x,X2=u-16,Y=y-20;
-u>=0&&((X2+1)/11)**2+((Y-34)/19)**2<=1&&(l[y*104+u]=c)}line3(l,-8,24,-4,18,WHITE2),line3(l,-8,28,-2,19,WHITE2),part3(l,m=>rect(m,-7,55,13,2),GOLD4,{tidy:!1})},0)}),add("icehole","I\
-n winter","The puddle was a puddle yesterday",{len:152,once:1,keep:1,pose:f=>{let p=f>40&&f<96?Math.sin(TAU4*f/12):0,S={...DUNKED,hy:DUNKED.hy-3};return{...glide(f,[0,{}],[12,OVERIT],
-[22,{...S}],[96,S],[102,{hx:4,hy:-4,ha:20,lean:12,wing:.8}],[112,{hx:0,hy:0}],[151,{}]),dx:f>40&&f<96?Math.round(1.5*p):0,wing:f>40&&f<96?.4+.35*p:0,l1x:f>40&&f<96?-5:0,tail:f>40&&
-f<96?2*p:0,dy:-6*arc(ramp(f,96,108)),eye:f>18&&f<98?"shut":f<116?"wide":f>126?"happy":"half"}},bg:(d,f)=>{let k=go(f,0,8)*(1-go(f,138,151));if(k>.1&&f<99){let l=layer();part3(l,m=>ell(
-m,PUD,56,13*k,2.4*k),ICE,{tidy:!1}),l.forEach((c,i)=>{c&&(d[i]=c)})}else puddle(d,k,f)},fx:(d,f,P)=>{if(f>24&&f<98){let l=layer();part3(l,m=>ell(m,PUD,56.4,12,1.8),ICE,{tidy:!1});for(let i=7800;i<
-l.length;i++)l[i]&&(d[i]=l[i]);f>60&&(line3(d,6,56,3,55,"#5b8fb8"),line3(d,12,56,16,55,"#5b8fb8"))}if(f>98&&f<140){let[x,y]=tip2(P),q=f>120?f-120:0;if(q<12)inFrame(0,0,0,0,0,()=>part3(
-d,l=>{rect(l,x-5,y-4+q*2,9,7),rect(l,x-3,y-6+q*2,5,10)},ICE,{tidy:!1}));else if(q<18)for(let u of[-1,1])for(let v of[2,4])rect(d,x+u*v*(q-10)*.4,54-4*arc((q-12)/6),2,2,ICE[1])}splash2(
-d,f-98,PUD,9)}}),add("midnight","In winter","When the clock strikes twelve",{len:168,once:1,keep:1,dress:f=>f>26&&f<146?{outfit:"nutcracker"}:null,pose:f=>{let m=f>38&&f<84,c=[102,
-114].map(s=>bump3(f,s,s+3,s+5,s+9)).reduce((a2,b)=>a2+b,0),n=bump3(f,90,96,122,128);return{...m?{l1y:f%16<8?-6*arc(f%16/8):0,l1x:f%16<8?-4*arc(f%16/8):0,l2y:f%16>7?-6*arc((f%16-8)/
-8):0,l2x:f%16>7?-4*arc((f%16-8)/8):0}:{},hy:-2*bump3(f,30,36,84,90)+3*n,hx:-2*n,beak:n>.5?1-Math.min(1,c):0,arm:1.1*bump3(f,88,94,100,106),lean:m?5:0,eye:c>.4?"shut":m?"half":f>124&&
-f<142?"happy":"open"}},held:(d,f,P)=>{if(f>94&&f<118){let[x,y]=tip2(P);f<117&&part3(d,l=>ell(l,x+3,y+3,2.4,2.2),WALNUT,{tidy:!1})}},bg:(d,f)=>scene(d,f,168,l=>{part3(l,m=>{rect(m,62,
-12,18,45),poly(m,[[60,13],[71,3],[82,13]])},WALNUT,{tidy:!1}),part3(l,m=>ell(m,71,21,6.6,6.6),GOLD4),ell(l,71,21,5,5,PAPER2),rect(l,71,17,1,5,INK13),f<24&&line3(l,71,21,68,18,INK13),
-rect(l,66,32,11,21,INK13);let s=3*Math.sin(TAU4*f/24);line3(l,71,32,71+s,45,GOLD4[1]),part3(l,m=>ell(m,71+s,47,2.6,2.6),GOLD4,{tidy:!1})},71),fx:(d,f)=>{if(f>16&&f<30)for(let i=0;i<
-8;i++){let a2=i*TAU4/8,r2=(f-14)*1.7;star(d,37+r2*Math.cos(a2),36+r2*.8*Math.sin(a2),1)}if(f>116&&f<128){shout3(d,-4,14,"KNACK",Math.min(ramp(f,116,118),1-ramp(f,124,128)),"#ffd166");
-for(let u of[-1,0,1,2])rect(d,14+u*(f-116)*.9,38-8*arc((f-116)/12)+(f-116),2,2,WALNUT[1])}}}),E("minuet","One, two, three, and bow",192,{reward:"tip",pose:f=>{let g=f%48,b=bump3(f,
-150,162,172,186);return{...f>8&&f<146?{l1y:-3*bump3(g,0,5,7,12)-2*bump3(g,32,36,38,42),l1x:-4*bump3(g,2,8,20,30),l2y:-3*bump3(g,14,20,22,27),l2x:3*bump3(g,16,22,34,44),dy:-2*bump3(
-g,6,12,16,24),hx:Math.round(1.6*Math.sin(TAU4*f/48)),arm:.95+.12*Math.sin(TAU4*f/48),hy:-2,face:f>52&&f<92?-1:f>48&&f<96?0:1}:{},...b>.02?pose({hx:-4,hy:15,ha:-28,lean:-9,l1x:-5},b):
-{},eye:b>.4?"shut":f%96<60?"half":"shut"}},bg:(d,f)=>tones2(d,f,[[12,6,14,-1,0,3],[44,58,16,1,1,0],[76,4,12,-1,0,1],[108,62,14,1,1,2]])});let BITES=[24,40,56],SCISSORS=(l,x,y,o)=>{
-for(let s of[-1,1])line3(l,x,y,x-10,y+s*3.4*o,INK13,3),line3(l,x,y,x-10,y+s*3.4*o,STEEL3[2]);part3(l,m=>{ell(m,x+3,y-2,2,1.8),ell(m,x+3,y+2,2,1.8)},GOLD4,{tidy:!1})};E("steal-wire",
-"You looked a little stuck",92,{pose:f=>{let k=bump3(f,6,16,66,76);return{arm:1.2*k,hy:-3*k,lean:4*k,eye:BITES.some(t=>f>t-3&&f<t+4)?"shut":f>60&&f<84?"happy":"open"}},fx:(d,f,P)=>{
-let k=Math.min(go(f,10,16),1-go(f,68,75));if(k<.1)return;let[x,y]=hand(P),t=Math.min(...BITES.map(t2=>Math.abs(f-t2)));grow(d,k,x,y,l=>SCISSORS(l,x-3,y-2,Math.min(1,t/6)))}});let EXTRA2={
-duckling,feather,coat,waves},fpsOf=id3=>A[id3].fps||16,ANIMS=Object.keys(A),inLen=id3=>(A[id3]?.item?PULL3:0)+(A[id3]?.intro?.len||0),outLen=id3=>(A[id3]?.item&&A[id3].back!=="gone"?
-PULL3:0)+(A[id3]?.outro?.len||0),total=(id3,cycles=1,inHand)=>inLen(id3)+outLen(id3)-(inHand&&A[id3].item?PULL3:0)+A[id3].len*cycles,GAZE=(P,{k,x,y})=>{let s=clamp2(-x*2.6,-1,1),up=clamp2(
--y,0,1),dn=clamp2(y,0,1);P.face=lerp2(P.face,s,k),P.ha=lerp2(P.ha,s*Math.abs(s)*(20*up-20*dn),k),P.hx=lerp2(P.hx,(s>0?-2*dn-1:2)*Math.abs(s),k),P.hy=lerp2(P.hy,3*dn-2*up,k),P.lx=P.
-ly=0,k>.5&&P.eye==="calm"&&(P.eye="open")};function poseAt(id3,f,o={}){let a2=A[id3],L2=a2.len,n=o.cycles||1,P={...REST5};o.undo&&(f=total(id3,n,o.inHand)-1-f);let part4=a2,phase="\
-loop",g=f,it=null,k=1;P.o=o,a2.item&&o.inHand&&(f+=PULL3);let S=a2.item?PULL3:0,I=a2.intro?.len||0,E2=a2.outro?.len||0,end=S+I+L2*n;if(f=Math.max(0,f),f<S?(phase="in",k=f/PULL3):f<
-S+I?(part4=a2.intro,g=f-S):f<end?g=f-S-I:f<end+E2?(part4=a2.outro,g=f-end):S?(phase="out",k=Math.max(0,1-(f-end-E2+1)/PULL3)):g=f-S-I-E2,phase==="loop"){if(g=part4!==a2?g:a2.once?Math.
-min(g,L2-1):(g%L2+L2)%L2,Object.assign(P,part4.pose(g,o)),part4===a2.outro&&E2&&g<5){let q={...REST5,...a2.pose((o.cut??L2-1)%L2,o)};for(let key in REST5)P[key]=lerp2(q[key],P[key],
-ease3((g+1)/6))}}else{let q={...REST5,...phase==="in"?(a2.intro||a2).pose(0,o):(a2.outro||a2).pose((a2.outro||a2).len-1,o)},m=go(k,.55,1);for(let key in REST5)P[key]=lerp2(REST5[key],
-q[key],m);P.sit=q.sit,it=pull(a2,k,P,m)}P.eye||(P.eye=phase==="loop"&&!a2.once&&(g%48===30||g%48===31)?"shut":"calm");let T2=end+E2+S;if(a2.stays&&!o.loose){for(let[u,v]of a2.stays)
-if(u<0&&(u+=T2,v+=T2),f>u&&f<v){let[p,q]=[u,v].map(t=>poseAt(id3,t,{...o,undo:0,inHand:0,gaze:null,loose:1}));for(let key of["hx","hy","ha","lean"])P[key]=lerp2(p[key],q[key],ease3(
-(f-u)/(v-u)))}}P.track&&o.lx!==void 0&&(P.lx=o.lx,P.ly=o.ly),o.gaze&&GAZE(P,o.gaze);let before=phase==="loop"?{...REST5,...part4.pose(a2.once||part4!==a2?Math.max(0,g-2):(g-2+L2)%L2,
-o)}:P;return P.vx=clamp2((P.dx+(P.hx-before.hx)-before.dx)*.8,-4,4),P.vy=clamp2((P.dy+P.hy-(before.dy+before.hy))*.6,-4,4),P._={id:id3,g,f,phase,it,k,part:part4,age:f-S,left:total(
-id3,n)-1-f},P}let HANDED=["mic","mic-wait","early","croon","micdrop","call","teach","crew","thanks","carry","give","take"],sizeOf3=(a2,P,o)=>o.coming!==void 0&&!a2.item&&!o.item?o.
-coming:a2.item||a2.intro||o.steady||a2.keep?1:Math.min(1,(P._.left+1)/6,(P._.age+1)/6),upright=P=>{let u=ease3(ramp(Math.abs(P.face),.3,.96));u>=1||P.level||(P.hy>4&&(P.hy=4+(P.hy-
-4)*u),P.hx>7&&(P.hx=7+(P.hx-7)*u),Math.abs(P.ha)>24&&(P.ha=Math.sign(P.ha)*(24+(Math.abs(P.ha)-24)*u)),globalThis2.SEEN?.(P))},peeping=(d,P,grip)=>{let l=layer(),k=Math.round(P.sunk)*
-104,end=7904;for(let i=0;i+k<end;i++)d[i]&&(l[i+k]=d[i]);return grip&&still2(()=>grip(l)),l},under3=l=>{for(let i=7904;i<l.length;i++)l[i]=null;return l};function render(P,o={}){[TURN2,
-GROWN,AWAY]=[1,1,0],LOOK2=o,upright(P);let d=layer(),{g,phase,it,f}=P._,a2=A[P._.id],q=P._.part,now2=phase==="loop",size2=sizeOf3(a2,P,o),props=fn2=>{if(size2>=1)return fn2(d);let t=layer();
-fn2(t),pieces2(d,t,size2)};M=[1,0,0,1,0,0],now2&&q.bg&&props(l=>q.bg(l,g,P,o));let thing=l=>still2(()=>{it&&it.size!==0&&ITEMS[phase==="out"&&a2.back||a2.item](l,it.x,it.y)}),him=(l,w)=>figure(
-l,P,{...o,...now2&&q.dress?q.dress(g,o):null,f,held:now2&&q.held?l2=>still2(()=>q.held(l2,g,P,o)):it?.beak?thing:null,onHead:now2&&q.onHead?(l2,X2)=>q.onHead(l2,X2,g,P,o):null,wear:now2&&
-q.neck?l2=>q.neck(l2,g,P,o):null,behind:it?.under?thing:now2&&q.mid?l2=>q.mid(l2,g,P,o):null}),own4=layer();P.zoom<1?grow(own4,P.zoom,SHADE+P.dx,43+P.dy,him):him(own4);let pool=it?.
-pool||P.pool||0;pool&&puddle(d,pool,f,P.poolx??PUD),(pool?under3(own4):own4).forEach((c,i)=>{c&&(d[i]=c)}),pool>.9&&it&&(splash2(d,Math.round((it.k-.24)*PULL3)),splash2(d,Math.round(
-(it.k-.46)*PULL3))),it&&!it.under&&!it.beak&&it.size!==0&&grow(d,it.size??1,it.x,it.y,thing),now2&&q.fx&&props(l=>q.fx(l,g,P,o)),o.shadow!==!1&&!P.noshadow&&shadow2(d,SHADE+P.dx+(P.
-sx||0),Math.max(5,WIDE4+Math.min(0,P.dy)*.3),1+P.dy/40);let all2=now2&&q.post&&!o.nopost?q.post(d,g,P,o):d;return P.sunk>.4?peeping(all2,P,q.edge&&now2?l=>q.edge(l,g,P,o):null):all2}
-let around=(P,o)=>{let{id:id3,g,phase,it,part:q}=P._,a2=A[id3],under4=layer(),over4=layer();if(phase==="loop"?(q.bg?.(under4,g,P,o),q.fx?.(over4,g,P,o)):it&&it.size!==0&&ITEMS[phase===
-"out"&&a2.back||a2.item](over4,it.x,it.y),phase==="loop"&&q.post){let p={...P},was=render(p,{...o,nopost:1});q.post(was.slice(),g,p,o).forEach((c,i)=>{c&&c!==was[i]&&(over4[i]=c)})}
-return[under4,over4]},draw3=(id3,f,o)=>render(poseAt(id3,f,o),o),paint2=(canvas,d)=>{let x=canvas.getContext("2d"),img=x.createImageData(104,80);for(let i=0;i<d.length;i++)if(d[i]){
-let c=d[i],j=i*4;img.data[j]=parseInt(c.slice(1,3),16),img.data[j+1]=parseInt(c.slice(3,5),16),img.data[j+2]=parseInt(c.slice(5,7),16),img.data[j+3]=c.length>7?parseInt(c.slice(7,9),
-16):255}x.putImageData(img,0,0)};class Mascot{constructor(canvas,opts={}){this.canvas=canvas,canvas.width=104,canvas.height=80,this.opts=opts,this.still=opts.still??matchMedia("(pr\
-efers-reduced-motion: reduce)").matches,this.onframe=null,this.id="idle",this.t0=performance.now(),this.last=-1,this.o={},this.end=null,this.blend=0;let tick2=now2=>{this.raf=requestAnimationFrame(
-tick2),this.step(now2)};this.raf=requestAnimationFrame(tick2)}play(id3,o={}){if(!A[id3])throw new Error("No animation called "+id3);this.end?.(!1),this.from=this.pose;let p=this.pose?.
-_;return p&&p.left>5&&id3!==this.id&&(this.rest={l:around(this.pose,{...this.opts,...this.o}),n:5}),this.blend=this.pose?6:0,this.id=id3,this.o={cycles:1,...o},this.forever=o.cycles===
-0,this.forever&&(this.o.cycles=1e6),this.t0=performance.now(),this.last=-1,new Promise(r2=>{this.end=ok=>{this.end=null,r2(ok)}})}look(x,y){this.lx=x,this.ly=y}step(now2){let f=Math.
-floor((now2-this.t0)/1e3*fpsOf(this.id)*(this.opts.speed||1));if(f===this.last||f<0)return;let n=f-this.last;this.last=f;let a2=A[this.id],len=total(this.id,this.o.cycles,this.o.inHand);
-if(!this.forever&&f>=len){if(a2.hold)f=len-1;else{let end=this.end;if(end&&(end(!0),this.end||this.last===-1))return;f=a2.once?len-1:f%len}a2.hold&&this.end?.(!0)}let o={...this.opts,
-...this.o};this.lx!==void 0&&(o.lx=this.lx,o.ly=this.ly);let P=poseAt(this.id,this.still?inLen(this.id)?inLen(this.id)+20:a2.once?Math.min(20,a2.len-1):20:f,o);if(this.blend>0&&this.
-from&&!this.still){let t=ease3(1-this.blend/7);for(let k in REST5){let v=this.from[k];k==="rot"&&(v-=Math.round((v-P[k])/TAU4)*TAU4),P[k]=lerp2(v,P[k],t)}this.blend-=1}this.pose=P;
-let d=render(P,o);if(this.rest&&!this.still){let{l,n:n2}=this.rest;pieces2(d,l[0],n2/6,!0),pieces2(d,l[1],n2/6),--this.rest.n<1&&(this.rest=null)}paint2(this.canvas,d),this.onframe?.(
-n,f)}destroy(){cancelAnimationFrame(this.raf)}}let frame2=(id3,f,o={})=>{let was=o.from,k=was?.P?o.mix:1;MIRROR=o.flip??o.dir>0,ROOM4=o.room;try{let P=poseAt(id3,f,o);if(k<1){let e2=ease3(
-k);for(let key in REST5){let v=was.P[key];key==="rot"&&(v-=Math.round((v-P[key])/TAU4)*TAU4),P[key]=lerp2(v,P[key],e2)}}if(k<1){was.P.shades&&!P.shades&&(P.shades=was.P.shades*(1-k)),
-was.P.birdshades&&k<.6&&(P.birdshades=1);let w=was.P.wig;w&&!P.wig&&(P.wig=(d2,X2,front)=>{let[u,v]=at3(X2(26),20);grow(d2,1-k,u,v,l=>w(l,X2,front))})}let last=was?.P?._.id,d=render(
-P,k<1&&last!==id3&&!(HANDED.includes(last)&&HANDED.includes(id3))?{...o,coming:k}:o);return k<1&&was.P._.left>5&&was.P._.id!==id3&&(was.rest??=around(was.P,was.o),pieces2(d,was.rest[0],
-1-k,!0),pieces2(d,was.rest[1],1-k)),d.P=P,d.o=o,d}finally{MIRROR=!1,ROOM4=null}},crop=fn2=>{let l=layer();fn2(l);let x0=104,y0=80,x1=0,y1=0;l.forEach((c,i)=>{if(!c)return;let x=i%104,
-y=i/104|0;x0=Math.min(x0,x),x1=Math.max(x1,x),y0=Math.min(y0,y),y1=Math.max(y1,y)});let px=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)px.push(l[y*104+x]);return{w:Math.max(0,
-x1-x0+1),h:Math.max(0,y1-y0+1),px,x0,y0}},picture5=(w,h,fn2)=>{let l=layer();fn2(l);let px=[],a2=16-(w>>1),b=20-h+2;for(let y=0;y<h;y++)for(let x=0;x<w;x++)px.push(x+a2>=0?l[(y+b)*
-104+x+a2]:null);return{w,h,px}};for(let k in ITEMS){let fn2=ITEMS[k];ITEMS[k]=Object.assign((d,x,y,...a2)=>planted(x,y,(x2,y2)=>fn2(d,x2,y2,...a2)),fn2)}let HOLDS={"cobble mug":[.5,
-.35],radio:[.6,.3],umbrella:[.5,1,-1],pinwheel:[.5,1,-1],marsh:[.5,1,-1],balloon:[.5,1],bottle:[1,.5],usb:[1,.5],plug:[1,.5],paperplane:[1,.5],leaf:[1,.5],lily:[1,.7],cactus:[1,.75],
-plant:[1,.75],weight:[.5,.4],feather:[1,0],camera:[.7,0],level:[.7,0]},held2={},holdOf=id3=>held2[id3+MIRROR+(id3==="feather"?coat(LOOK2):"")]??=(()=>{let was=[TURN2,GROWN,AWAY];[TURN2,
-GROWN,AWAY]=[1,1,0];let pic2=crop(l=>ITEMS[id3](l,30,50)),own4=ITEMS[id3].grip,[x,y,turn3=0]=HOLDS[id3]||HOLDS[id3.split(" ").pop()]||[.5,0];return[TURN2,GROWN,AWAY]=was,own4?{...pic2,
-turn:0,x:46+own4[0]-pic2.x0,y:70+own4[1]-pic2.y0}:{...pic2,turn:turn3,x:Math.round(x*(pic2.w-1)),y:Math.round(y*(pic2.h-1))}})(),hold2=(d,id3,x,y,k=1,fx2=0,fy=55)=>{if(!ITEMS[id3])
-return;let p=holdOf(id3),gx=Math.round(lerp2(fx2-(p.w>>1)+p.x,x,k)),gy=Math.round(Math.min(lerp2(fy-p.h+1+p.y,y,k),55-(p.turn&&k?0:p.h-1-p.y))),a2=p.turn*k*Math.PI/2,c=Math.cos(a2),
-s=Math.sin(a2),r2=p.w+p.h;for(let v=-r2;v<=r2;v++)for(let u=-r2;u<=r2;u++){let i=Math.round(u*c+v*s)+p.x,j=Math.round(v*c-u*s)+p.y,q=i>=0&&j>=0&&i<p.w&&j<p.h&&p.px[j*p.w+i];q&&rect(
-d,gx+u,gy+v,1,1,q)}},kit3={as,turned:inFrame,REST:REST5,INK:INK13,WHITE:WHITE2,PAPER:PAPER2,layer,part:part3,inked,ell,rect,line:line3,blob,poly,still:still2,lerp:lerp2,ease:ease3,
-clamp:clamp2,wave:wave2,ITEMS,frame:frame2,crop,picture:picture5,task:(d,i,x,y,f)=>{let n=i%3;if(n===0)part3(d,l=>rect(l,x-4,y,7,1),GREY,{tidy:!1}),part3(d,l=>line3(l,x-4,y-1,x-6,y-
-6,1,2),GREY,{tidy:!1}),f%12<7&&put2(d,x-4,y-4,"#8fd6ff");else if(n===1)part3(d,l=>{rect(l,x-5,y-1,9,2)},["#8b62e0"],{tidy:!1}),rect(d,x-4,y-2,3,1,PAPER2),rect(d,x,y-2,3,1,PAPER2),f%
-24<5&&line3(d,x-1,y-2,x-1+f%24-2,y-5,WHITE2);else{let u=x-2+Math.round(2*Math.sin(f/6));part3(d,l=>{rect(l,u-2,y-4,4,4),line3(l,u+2,y,u+4,y+1)},["#a9e0ff"],{tidy:!1})}},infoOf:()=>Object.
-fromEntries(ANIMS.map(k=>[k,{name:A[k].name,group:A[k].group,once:!!A[k].once,...A[k].reward&&{reward:A[k].reward}}])),introOf:inLen,outroOf:outLen,...EXTRA2},api={id:ID2,name:NAME2,
-OUTFITS,SLOTS:SLOTS2,COLOURS:COLOURS4,CREW:[],fpsOf,A,ANIMS,ITEMS,W:104,H:80,OX:16,OY:20,FPS:16,FLOOR:55,PULL:PULL3,total,draw:draw3,things:(id3,f,o={})=>{let P=poseAt(id3,f,o),{g,
-phase,it,part:q}=P._,a2=A[id3],alone=fn2=>{let l=layer();return still2(()=>fn2(l)),l};return phase!=="loop"?it&&it.size!==0?[alone(l=>ITEMS[phase==="out"&&a2.back||a2.item](l,it.x,
-it.y))]:[]:["bg","mid","held","fx"].filter(k=>q[k]).map(k=>alone(l=>q[k](l,g,P,o)))},seams:id3=>{let a2=A[id3],S=a2.item?PULL3:0,I=S+(a2.intro?.len||0),E2=I+a2.len;return[S,I,E2,E2+
-(a2.outro?.len||0)]},layer,paint:paint2,Mascot,kit:kit3,tailor};typeof module<"u"?module.exports=api:(root.PIXEL_MASCOTS??={})[ID2]=api})(typeof globalThis2<"u"?globalThis2:this);let smooth2=t=>t*
-t*(3-2*t),until3=async(s,f)=>{for(;s.pet.player.f<f;)await s.wait(30)},GIANT=(f,o)=>{let l=kit2.frame("idle",0,{...o,outfit:"rubber",colour:"mallard",shadow:!1}),W5=PIXEL_MASCOTS.dunk.
-W;return l.fill(null,W5*70),kit2.waves(l,49,f,0,-8,82),l},SCENES3={parade:async s=>{let p=s.pet,u=s.u,on2=s.ground,[a2,b]=p.range(),d=p.x-a2<b-p.x?1:-1,x0=d>0?a2:b,end=p.free(x0+d*
-Math.min(b-a2,230*u)),far=Math.max(60*u,Math.min(b-a2,d*(end-x0))),rug2=s.box(0,0,1,1,"background:#c2283c;border-top:"+u+"px solid #ffc94d;box-sizing:border-box").el,lay=(from,to2)=>{
-Object.assign(rug2.style,{left:Math.min(from,to2)+"px",top:on2.y+"px",width:Math.abs(to2-from)+"px",height:3*u+"px"})};lay(x0,x0),await s.walk(x0),p.dir=d,s.set("quiet");let to=x0+
-d*far,kids=[],l=s.invite();for(let g of l)g.do(async x=>{await x.wait(900),x.dir=x.x<p.x?1:-1,x.loop(x.idle())},2e4);await s.carry(900,t=>lay(x0-d*p.half,x0+(to+d*p.half-x0+d*p.half)*
-smooth2(t)-d*p.half));let drum2=s.music("royal",{loud:.6});for(let i=0;i<4;i++){let k=s.little({look:i,x:x0});k.dir=d,k.rise(),kids.push(k)}p.loop("walk");let ms=far/(26*u)*1e3;kids.
-forEach(k=>k.set("walking")),await s.carry(ms,t=>{p.x=x0+d*far*t,kids.forEach((k,i)=>{k.x=Math.max(on2.x0+6*u,Math.min(on2.x1-6*u,p.x-d*(p.half+(6+i*15)*u))),k.dir=d})}),kids.forEach(
-k=>k.set("happy")),s.react("laugh"),await s.play("bow"),drum2.stop(),p.dir=-d,s.set("cheer"),await s.wait(2600),s.set("wave"),s.say("Same time tomorrow.",3e3),await s.all(kids.map(
-k=>k.duck())),await s.carry(700,t=>{lay(x0+(to-x0+d*p.half)*smooth2(t),to+d*p.half)}),rug2.style.width=0},giant:async s=>{let p=s.pet,u=s.u,from=p.x<s.w/2?1:-1,T2=11e3,W5=60*3.4*u;
-s.set("stare"),s.sound("horn",{loud:.7}),await s.wait(700),p.dir=from,s.set("scared");let big=s.actor("giant",T2,t=>({x:from>0?s.w+W5-(s.w+2*W5)*t:-W5+(s.w+2*W5)*t,y:s.ground.y-117*
-u+3*u*Math.sin(t*26),turn:.03*Math.sin(t*26+1),flip:from<0}),{behind:!0},3.4);s.react("scared"),await s.wait(1900),s.set("quiet"),await s.wait(1800),s.say("Good heavens.",2600),await s.
-wait(1300),await s.play("bow"),p.dir=-p.dir,s.set("wave"),await big,await s.play("proud"),s.say("Lovely chap. Hardly said a word.",3600)},wall:async s=>{let p=s.pet;p.dir=p.x<s.w/2?
--1:1,await s.play("dizzy"),s.say("Somebody said duck. I said: yes?",4e3),await s.play("dust"),await s.play("bow")},space:async s=>{s.say("One does feel rather small up there.",4e3),
-await s.play("dizzy"),await s.play("dust"),s.say("I waved. Nobody was in.",3e3),await s.play("tea")},midnight:async s=>{let show2=s.play("midnight");await until3(s,18);for(let i=0;i<
-3;i++)s.sound("bell",{loud:.55}),await s.wait(260);await show2}},MISHAP=async s=>{let p=s.pet,u=s.u;await s.play("takeoff"),await s.soar("fly",{up:90,along:60,ms:1800}),s.set("glid\
-e"),await s.wait(500),s.say("Oh, a pond!",1500),await s.wait(900),s.set("fall"),await s.descend(null,{fast:150}),s.sound("splash"),s.shake(3),s.burst(p.x,p.y,["#4f8fe0","#a9d8ff","\
-#ffffff"],16,40,2*u),await s.play("dive"),s.say("It was three centimetres deep.",3500),await s.play("drip")},own3=PIXEL_MASCOTS.dunk,{kit:kit2,COLOURS:DRAKES,FLOOR:GROUND2,OX:LEFT2,
-OY:TOP4,FPS:RATE2,A:ANIM}=own3,SNOWY2=["beanie","scarf","santa","nutcracker"],LOOKS3=own3.SLOTS,SOLO={giant:GIANT},KIDS=["yellow","brown","gold","grey","pink"];Object.assign(own3,{
-about:"A mallard with manners. He brings back what Gus took",feet:{x:38+LEFT2,y:GROUND2+1+TOP4},body:{seat:5,w:38,h:33,over:6,reach:24},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>SOLO[id3]?
-SOLO[id3](f,o):kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:6,patience:16},
-peeks:.22,states:{idle:["idle","idle","sway","stare","guard"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["jump","drink","preen","yawn","flap","drip",
-"snail","watch","dust","sneeze","bow","puddle","stones","boat","tea","fiddle"],thinking:["think","ponder","pace"],writing:["work","rush","scribe"],tool:["read","sort","mend"],subagents:[
-"sort","pace","rush"],calling:["wave"],thanks:["bow"],compacting:["pack","load"],waiting:["wave","cough","ask","knock","card"],done:["party","dance","proud"],failed:["count","sorry",
-"dizzy","faint","rain"],asleep:["sleep","float"],waking:["wake","stretch"],tap:["hearts","kiss","preen"],tickle:["ruffle","duck"],hungry:["hungry","tummy","table","beg"],full:["ful\
-l"],kick:["flap"],growing:["grow"],hello:["bow","wave"],coin:["coin"],meet:["bow","wave","after"],give:["give"],take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["\
-fall"],land:["land"],music:["fiddle"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["fiddle-wait"],scared:["scared"],slip:["slip"],sing:["sing"],dine:[
-"dine"],homage:["homage"],faint:["ko"],revive:["getup"],unmoved:["count"],snubbed:["tuts"],leap:["leap"],party:["cheer"],hero:["hero"],takeoff:["takeoff"],touchdown:["touchdown"]},
-glide:[44,60],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak"],["fly",{level:2}],["glide",{hidden:!0}],["s\
-kate",{wear:SNOWY2,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[27,23],word:"\
-SNIP",tell:"tuts"},pranks:{glove:5,halves:5,returns:5},loves:["rain"],foods:[{id:"bread",name:"Bread",eat:"eat"},{id:"peas",name:"Peas",eat:"eat-peas"},{id:"sandwich",name:"Cucumbe\
-r sandwich",eat:"eat-sandwich"},{id:"tart",name:"Cherry tart",eat:"eat-tart",rarity:"common"}],things:[{id:"key",name:"Your key",use:"keyback",quick:!0},{id:"shoe",name:"Somebody's\
- shoe",use:"polish",quick:!0},{id:"letter",name:"His post",use:"letter",quick:!0,says:!0},{id:"tome",name:"Long novel",use:"story",quick:!0},{id:"stone",name:"Flat stone",use:"ston\
-es",quick:!0},{id:"boat",name:"Paper boat",use:"boat",quick:!0},{id:"ball",name:"Croquet ball",use:"ball",quick:!0},{id:"cup",name:"Cup of tea",use:"tea",quick:!0},{id:"brush",name:"\
-Brush",use:"dust",quick:!0},{id:"gift",name:"Present",use:"party",gives:"snack"},{id:"egg",name:"An egg",gives:"friend"}],thing:id3=>kit2.crop(l=>kit2.ITEMS[id3](l,30,50)),copies:{
-"gus:knife":"steal-knife","gus:door":"steal-door","cobble:sword":"steal-sword","gus:mirror":"steal-mirror"},costume:"hero",wear:[{id:"plain",name:"Just feathers"},{id:"bowtie",name:"\
-Bow tie",rarity:"common"},{id:"cravat",name:"Cravat",rarity:"common"},{id:"pearls",name:"Pearls",rarity:"uncommon"},{id:"medal",name:"Medal",rarity:"uncommon"},{id:"scarf",name:"Sc\
-arf",rarity:"common",season:"winter"},{id:"tophat",name:"Top hat",rarity:"common"},{id:"bowler",name:"Bowler hat",rarity:"common"},{id:"party",name:"Party hat",rarity:"common"},{id:"\
-cap",name:"Cap",rarity:"common"},{id:"deer",name:"Deerstalker",rarity:"uncommon"},{id:"boater",name:"Straw boater",rarity:"uncommon"},{id:"monocle",name:"Monocle",rarity:"uncommon"},
-{id:"crown",name:"Crown",rarity:"rare"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter"},{id:"santa",name:"Santa hat",rarity:"uncommon",season:"christmas",auto:!1},{
-id:"sparkler",name:"Sparkler",rarity:"uncommon",season:"newyear"},{id:"rose",name:"A rose, held with care",rarity:"uncommon",season:"valentine"},{id:"lily",name:"Water lily",rarity:"\
-uncommon",season:"spring"},{id:"frog",name:"A frog who likes it there",rarity:"rare",season:"spring"},{id:"cosy",name:"Egg cosy",rarity:"uncommon",season:"easter"},{id:"knots",name:"\
-Knotted handkerchief",rarity:"uncommon",season:"summer"},{id:"leaf",name:"A leaf that fell on him",rarity:"common",season:"autumn"},{id:"bat",name:"A bat, asleep",rarity:"uncommon",
-season:"halloween"},{id:"bubbly",name:"Bottle of bubbly",rarity:"epic",season:"newyear"},{id:"jack",name:"Jack of hearts",rarity:"epic",season:"valentine"},{id:"pond",name:"A whole\
- pond",rarity:"epic",season:"spring"},{id:"carrot",name:"Carrot",rarity:"epic",season:"easter"},{id:"bather",name:"Bathing suit of 1900",rarity:"epic",season:"summer"},{id:"scarecr\
-ow",name:"Scarecrow",rarity:"epic",season:"autumn"},{id:"phantom",name:"Phantom",rarity:"epic",season:"halloween"},{id:"nutcracker",name:"Nutcracker",rarity:"legendary",season:"chr\
-istmas"},{id:"tux",name:"Dinner jacket",rarity:"epic"},{id:"squire",name:"Tweed",rarity:"epic"},{id:"ace",name:"Flying ace",rarity:"epic"},{id:"rubber",name:"Rubber duck",rarity:"e\
-pic"},{id:"swan",name:"Swan, one day",rarity:"legendary"},{id:"hero",name:"The masked mallard",rarity:"legendary"},{id:"devil",name:"Real devil",rarity:"legendary"},{id:"postie",name:"\
-Star postie",rarity:"legendary",reward:"shared"},{id:"court",name:"Duke with a wig",rarity:"legendary",reward:"tip"}],colours:[{id:"mallard",name:"Mallard"},{id:"hen",name:"Brown, \
-like his mother",rarity:"common"},{id:"white",name:"White",rarity:"common"},{id:"teal",name:"Teal",rarity:"uncommon"},{id:"tufted",name:"Tufted",rarity:"uncommon"},{id:"mandarin",name:"\
-Mandarin",rarity:"rare"},{id:"gold",name:"Gold",rarity:"epic"}].map(c=>({swatch:DRAKES[c.id][0][1],...c})),hands:{items:kit2.ITEMS,rect:kit2.rect,at:[-1,-5]},mouth:[22,24],swim:{id:"\
-float",deep:8,say:"At last, a proper pond."},watches:{notice:["guard","Oh?"],warn:["cough","Pardon me! Behind you!"],ouch:["sorry","Are you hurt?"],blame:["tuts","Gus. Really."],gotcha:[
-"well","Well played."],laugh:["ruffle"]},onlooker:{wakes:.5,nosy:.35,shy:.5,own:["preen","watch","dust"]},crowd:{jekyll:"scared",season:"scared",band:"dance",rolls:"laugh",silly:"l\
-augh",minuet:"dance",giant:"scared",poppins:"laugh",nessie:"scared",vault:"laugh"},recalls:{odds:.4,lines:["Ah yes. Wings.","I beg your pardon!","No harm done.","That was on purpos\
-e, was it?"]},shake:{bits:dress=>{let c=DRAKES[dress?.colour]||DRAKES.mallard;return[c[0][1],c[2][1],c[1][1]]},after:"ruffle"},slots:LOOKS3,dress:(outfit,colour3)=>({outfit,colour:colour3}),
-secrets:[{id:"rabbit",name:"Duck, or rabbit",hint:"An old picture has two answers"},{id:"clockwork",name:"Made in 1739",hint:"Somebody in France built one that could eat"},{id:"car\
-go",name:"Lost at sea",hint:"A ship lost a box in 1992, and they are still arriving"},{id:"hook",name:"Number seven",hint:"There is a game like this at the fair"},{id:"vault",name:"\
-A dip before breakfast",hint:"Some people keep it in the bank. He swims in it"},{id:"agent",name:"The name is Dunk",hint:"Shaken, and he would rather not have been"},{id:"decoy",name:"\
-She does not say much",hint:"He has met somebody. She is a bit wooden"},{id:"detective",name:"The case of the wet feet",hint:"Somebody has been here, and left tracks"},{id:"fog",name:"\
-The last plane",hint:"There is fog, and somebody has to stay"},{id:"shield",name:"Manners",hint:"He never goes out without his umbrella"},{id:"lake",name:"He went for a swim",hint:"\
-It is a hot day in Derbyshire"},{id:"band",name:"One more song",hint:"The water is rising, and he plays on"},{id:"raft",name:"There was room for two",hint:"It is only a door, but i\
-t floats"},{id:"jekyll",name:"The other Dunk",hint:"Even a gentleman has another side. He keeps it in a bottle"},{id:"rolls",name:"The dance of the rolls",hint:"Two forks, two roll\
-s, and time until dinner"},{id:"silly",name:"A perfectly normal walk",hint:"There is a ministry for this"},{id:"teaparty",name:"No room, no room",hint:"It is always six o'clock the\
-re"},{id:"coat",name:"After you",hint:"There is a puddle in the way of somebody small"},{id:"newton",name:"Things fall down",hint:"He sits under a tree and thinks of nothing"},{id:"\
-season",name:"A mistake on the sign",hint:"It is the season for something. But for what?"},{id:"nessie",name:"The most famous photograph",hint:"Something has been seen in the loch"},
-{id:"question",name:"That is the question",hint:"He has an egg, a collar and a great deal to say"},{id:"poppins",name:"The wind has turned",hint:"When it does, he takes his umbrell\
-a and goes"},{id:"parade",name:"Every day at eleven",hint:"It starts at the lift and ends at the fountain",play:SCENES3.parade},{id:"giant",name:"Good heavens",hint:"Something larg\
-e and yellow is in the harbour",play:SCENES3.giant},{id:"wall",name:"Somebody said duck",hint:"Throw him at the side of the window, hard",on:"wall",play:SCENES3.wall},{id:"space",name:"\
-Higher than ducks go",hint:"Throw him straight up, out of sight",on:"space",play:SCENES3.space},{id:"flake",name:"One of a kind",hint:"He needs something warm to wear, and a moment",
-wear:SNOWY2},{id:"snowduck",name:"The same, in white",hint:"Dress him for the snow, and he has company soon",wear:SNOWY2},{id:"icehole",name:"It was a puddle yesterday",hint:"He ne\
-eds something warm to wear, and he should have looked first",wear:SNOWY2},{id:"midnight",name:"When the clock strikes twelve",hint:"Dress him warmly, and wait until the toys wake u\
-p",wear:SNOWY2,play:SCENES3.midnight},{id:"minuet",name:"One, two, three, and bow",hint:"A duke has to know the steps",wear:["court"],reward:"tip"}],achievements:[{id:"keys-5",name:"\
-Lost and found",how:"Let him bring back your key 5 times",when:{count:"item:key",of:5}},{id:"peas-10",name:"Better than bread",how:"Give him 10 helpings of peas",when:{count:"feed:\
-peas",of:10}},{id:"letters-5",name:"Yours sincerely",how:"Give him his post 5 times",when:{count:"item:letter",of:5}},{id:"tea-10",name:"Tea at four",how:"Have tea with him 10 time\
-s",when:{count:"anim:tea",of:10}},{id:"thrown",name:"I beg your pardon",how:"Throw him into the wall and into space",when:{secretsOf:["wall","space"]}},{id:"ships",name:"A life at \
-sea",how:"See him with the band, on the door and among the lost ones",when:{secretsOf:["band","raft","cargo"]}},{id:"hats",name:"He takes it off to nobody",how:"Try on every hat",when:{
-each:LOOKS3.head.map(c=>"wear:"+c)}},{id:"feathers",name:"Every duck on the pond",how:"Try on all of his colours",when:{each:Object.keys(DRAKES).map(c=>"colour:"+c)}}],post:["This \
-came for you. I have not opened it.","I signed for it. I hope that was all right."],sayings:["Dear sir, your goose is in my pond again.","My aunt writes. She has been to a lake.","\
-They thank me for the shoe. It was no trouble.","With the kindest regards, and one feather.","An invitation! It says to bring no bread.","It is from Gus. It says honk."],little:{names:KIDS,
-w:28,h:22,feet:{x:14,y:21},gap:22,scale:1,speed:24,fps:RATE2,total:(i,state)=>state==="happy"?24:48,draw:(i,state,f,{dir}={})=>({...kit2.picture(28,22,l=>{let air=state==="jumping",
-glad=state==="happy"||state==="done";kit2.duckling(l,1,0-(state==="happy"?Math.round(2*Math.abs(Math.sin(f/3))):0),f,{kind:i%5,walk:state==="walking"||air,open:glad&&f%12<7,up:glad?
-2:0}),state==="working"&&kit2.task(l,i,-8,0,f)}),flip:dir>0})}}),PIXEL_MASCOTS.dunk.acts=[{id:"fiddle",name:"Play the violin",play:async s=>{let p=s.pet,l=s.invite();for(let g of l)
-g.do(async x=>{x.dir=x.x<p.x?1:-1,x.loop(x.pick("listen")),await x.wait(7e3),await x.act("party")},14e3);s.set("fiddle"),await s.wait(7600),await s.play("bow")}},{id:"devil",name:"\
-Be the devil for once",play:"jekyll"},{id:"dive",name:"Dive in",play:"dive"},{id:"parade",name:"Walk the red carpet",play:SCENES3.parade},{id:"tea",name:"Have tea",play:"tea"},{id:"\
-glove",name:"Throw down the glove",play:async s=>{await s.prank("glove")||await s.play("spare")}},{id:"halves",name:"Share his bread",play:async s=>{await s.prank("halves")||await s.
-play("thanks")}},{id:"returns",name:"Bring back what Gus took",play:async s=>{await s.prank("returns")||await s.play("keyback")}}];{let again=(l,what2)=>Object.fromEntries(l.map(f=>[
-f,what2])),BILL=[[720,260,1],[1580,380,.7],[2700,600,.3]],say2=(k,at3,d,lo,hi=lo,{held:held2,g=1}={})=>{let env=held2?k.SWELL:[[0,.35],[.25,1],[.7,.8],[1,0]],f=[[0,lo],[.35,hi],[.7,
-hi*.98],[1,lo*.86]];return[k.chip(at3,d,f,{w:k.throat(hi,BILL,.35),vib:held2?[5,.25]:[0,0],env,g:1.1*g}),k.chip(at3,d,2100,{w:"noise",env,g:.08*g})]},talk=(k,l,loud=.55)=>k.mix(l.map(
-([at3,d,lo,hi,o])=>say2(k,at3,d,lo,hi,o)),{loud,echo:[.08,.16]}),bell=(k,at3,f,d=.5,g=1)=>[k.chip(at3,d,f,{w:k.TRI,env:k.FADE,g}),k.chip(at3,d*.4,f*3,{w:k.TRI,env:k.DOWN,g:.25*g})],
-dips={11:"splash",20:"bubbles",27:"drip"},back3={24:"drip",14:"splash"},meal={6:"peck",22:"peck",38:"peck",58:"rustle",76:"glad"};PIXEL_MASCOTS.dunk.sounds={hello:"raeb",calls:["ra\
-eb","oh"],little:"peep",mouth:{hm:[[0,.1,.25],[.13,.16,.3]],glad:[[0,.1,.4],[.13,.1,.4],[.26,.2,.5]],raeb:[[0,.24,.6]],oh:[[0,.2,.6]],sorry:[[0,.14,.3],[.18,.26,.3]],chuckle:[[0,.07,
-.3],[.1,.07,.3],[.2,.1,.4]]},tone:62,sing:(k,n,d)=>k.chip(0,d,[[0,k.note(n)*.95],[Math.min(.5,.06/d),k.note(n)],[1,k.note(n)]],{w:k.throat(k.note(n),BILL,.6),vib:[5,.18],env:k.sung(
-d)}),make:{raeb:k=>talk(k,[[0,.24,233,294]],.65),hallo:k=>talk(k,[[0,.11,247,262],[.14,.24,294,330]],.6),hm:k=>talk(k,[[0,.1,208,220],[.13,.16,220,247]],.45),glad:k=>talk(k,[[0,.1,
-262,294],[.13,.1,294,330],[.26,.2,330,392]]),sorry:k=>talk(k,[[0,.14,262,247],[.18,.26,233,208]],.45),oh:k=>talk(k,[[0,.2,330,523]],.6),ohdear:k=>talk(k,[[0,.14,392,440],[.18,.12,330,
-349],[.36,.14,392,440],[.54,.12,330,349]]),chuckle:k=>talk(k,[[0,.07,262,277],[.1,.07,247,262],[.2,.1,262,294]],.45),yawn:k=>talk(k,[[0,.95,196,311,{held:1}]],.5),ahem:k=>k.mix([[0,
-.12,196],[.24,.2,220]].map(([t,d,f])=>[say2(k,t,d,f,f*1.06),k.chip(t,d*.7,1500,{w:"noise",env:k.SWELL,g:.35})]),{loud:.55}),tut:k=>k.mix([0,.19].map(t=>[k.chip(t,.03,[[0,1500],[1,2600]],
-{w:k.TRI,env:k.DOWN}),k.chip(t,.02,5200,{w:"noise",env:k.DOWN,g:.6})]),{loud:.5}),peck:k=>k.mix([0,.1].map(t=>[k.chip(t,.04,1900,{w:"noise",env:k.DOWN,g:.7}),k.chip(t,.05,330,{w:k.
-TRI,env:k.DOWN})]),{loud:.45}),sneeze:k=>k.mix([say2(k,0,.18,247,392),k.chip(.24,.2,[[0,7e3],[1,1800]],{w:"noise",env:k.DOWN,g:.9}),say2(k,.24,.12,440,330)],{loud:.6}),snap:k=>k.mix(
-[k.chip(0,.05,[[0,3200],[1,5200]],{w:"metal",env:k.DOWN}),k.chip(.07,.05,6200,{w:"metal",env:k.DOWN,g:1.2})],{loud:.5}),cup:k=>k.mix([0,.12,.22].flatMap((t,i)=>bell(k,t,[2093,2349,
-2217][i],.16,.8)),{loud:.4,echo:[.05,.2]}),glass:k=>k.mix(bell(k,0,1760,.9),{loud:.45,echo:[.09,.3]}),peep:k=>k.mix([[0,1319,1760],[.1,1480,1976]].map(([t,a2,b])=>k.chip(t,.07,[[0,
-a2],[1,b]],{duty:.25,env:k.FADE})),{loud:.4}),wound:k=>k.mix(Array.from({length:9},(_,i)=>k.chip(i*.085,.03,1500+i%3*260,{w:"metal",env:k.DOWN,g:.8})),{loud:.45}),kettle:k=>k.mix([
-k.chip(0,.7,[[0,900],[.6,1650],[1,1700]],{duty:.5,vib:[11,.3],env:k.SWELL}),k.chip(0,.7,4200,{w:"noise",env:k.SWELL,g:.5})],{loud:.45}),stamp:k=>k.mix([k.chip(0,.09,[[0,190],[1,70]],
-{w:k.TRI,env:k.DOWN,g:1.6}),k.chip(0,.04,1700,{w:"noise",env:k.DOWN,g:.6})],{loud:.55})},cues:{preen:again([12,24,38],"rustle"),yawn:{8:"yawn"},flap:again([14,26],"flap"),drip:{8:"\
-rustle",16:"splat",24:"drip",32:"drip",44:"hm"},snail:{26:"raeb",124:"glad"},watch:{14:"snap",22:"tick",28:"tick",34:"tick",40:"oh"},dust:again([6,16,26,36,46],"rustle"),sneeze:{8:"\
-sneeze",48:"sorry"},bow:{34:"hallo"},stones:{27:"whoosh",40:"drip",48:"drip",56:"drip",66:"gulp",80:"hm"},puddle:{32:"hop",50:"splash",64:"splash",78:"splash",88:"oh"},wake:{4:"oh",
-15:"hop",40:"hm"},stretch:{10:"creak",34:"creak",48:"yawn"},call:{5:"raeb",14:"raeb",34:"peep",42:"peep",50:"peep"},thanks:{15:"hm",24:"peep",29:"hm",38:"peep",43:"hm",52:"peep"},wave:{
-4:"hallo"},cough:{10:"ahem"},ask:{5:"hm"},knock:again([8,16,24],"knock"),card:{20:"hm",44:"rustle"},party:{26:"glass",32:"glad"},dance:{2:"waltz"},cheer:{4:"glad"},proud:{10:"glad",
-58:"chuckle"},count:{18:"hm",35:"hm",53:"hm",100:"glad"},sorry:{8:"sorry",56:"sorry"},dizzy:{0:"oh"},faint:{23:"oh",27:"thump",60:"hm"},rain:{10:"drip",26:"drip",42:"drip",58:"drip",
-74:"drip"},hearts:{8:"chuckle"},kiss:{22:"pop",36:"chuckle"},ruffle:{4:"oh",14:"rustle",26:"rustle",40:"rustle",58:"hm"},duck:{14:"whoosh",18:"thump",42:"hm"},drag:{1:"oh"},fall:{0:"\
-oh"},land:{2:"thump",26:"hm"},shaken:again([0,12],"oh"),woozy:{6:"sorry",54:"hm"},jump:{6:"hop",22:"thump"},leap:{10:"hop",20:"oh"},dive:{4:"hop",10:"splat",30:"bubbles",48:"bubble\
-s",79:"thump",96:"sorry"},fly:{1:"flap",13:"flap",25:"flap",37:"flap"},dine:{5:"peck",22:"peck",38:"peck"},tunes:{0:"musicbox"},run:{20:"sorry"},flee:{4:"ohdear",28:"ohdear"},takeoff:{
-9:"flap",16:"flap"},touchdown:{6:"flap",13:"splash"},give:{20:"thump",34:"hallo"},take:{15:"hm"},coin:{14:"splash",26:"splash",38:"coin",46:"glad"},...Object.fromEntries(["eat","ea\
-t-sandwich","eat-tart"].map(a2=>[a2,meal])),"eat-peas":{7:"peck",14:"pop",31:"peck",38:"pop",55:"peck",62:"pop",86:"glad"},drink:{12:"gulp",36:"gulp",60:"glad"},tummy:{7:"tummy",26:"\
-sorry"},hungry:{10:"hm",60:"tummy"},beg:{6:"hm",40:"sorry"},table:{14:"glass",50:"sorry"},full:{34:"hm",64:"chuckle"},ball:{24:"knock",40:"knock",54:"glad"},grow:{6:"levelup",20:"s\
-queak",32:"glad"},well:{6:"glad"},sing:again([2,14,26,38],"hm"),scared:{1:"ohdear"},ko:{0:"oh",21:"thump",34:"rustle"},getup:{14:"rustle",38:"hm"},hero:{4:"fanfare",24:"heroic"},slip:{
-0:"oh",14:"flap",38:"thump",84:"chuckle"},homage:{12:"hallo"},fiddle:{0:"part"},bows:{10:"hallo"},glove:{12:"rustle",42:"pop",60:"ahem"},spare:{4:"oh",38:"pop"},yours:{30:"pop",46:"\
-glad"},tuts:{8:"tut",22:"tut"},after:{14:"hallo"},flake:{13:"twinkle",42:"hm",68:"sorry"},snowduck:{6:"snow",22:"snow",38:"snow",62:"glad"},skate:{1:"waltz",2:"ice",32:"ice"},off:{
-6:"wound",28:"yawn"},rabbit:{24:"hm",30:"raeb",66:"whoosh",72:"oh",104:"chuckle"},clockwork:{14:"wound",24:"musicbox",56:"peck",104:"clink",110:"powerdown",128:"chuckle"},cargo:{6:"\
-waves",42:"oh",50:"squeak",64:"squeak",78:"squeak",92:"squeak",100:"glad",112:"squeak",146:"thump"},hook:{40:"clink",46:"oh",72:"bell",78:"chuckle",115:"thump"},vault:{22:"hop",44:"\
-clatter",48:"coin",56:"coin",70:"coin",86:"clatter",97:"gulp",112:"glad"},agent:{12:"spy",72:"slide",82:"pop",114:"hm"},decoy:{28:"hallo",64:"romance",101:"knock",114:"oh",130:"sor\
-ry"},detective:{12:"pop",24:"suspense",110:"oh",136:"chuckle"},fog:{6:"romance",72:"hm",92:"engine",104:"hm",150:"sorry"},shield:{28:"whoosh",48:"knock",58:"knock",68:"knock",76:"k\
-nock",84:"knock",108:"hallo"},lake:{22:"splash",38:"splash",60:"drip",74:"romance",118:"oh",124:"sorry"},band:{16:"evensong",42:"waves",96:"hm",104:"waves",154:"hallo"},raft:{6:"wa\
-ves",34:"hm",60:"waves",86:"splash",100:"thump",118:"glad",128:"peep",164:"splash"},jekyll:{12:"glass",28:"gulp",48:"tummy",56:"boom",64:"organ",79:"fire",124:"boom",136:"oh",154:"\
-sorry"},rolls:{24:"ragtime",140:"chuckle"},silly:{14:"shanty",132:"hm"},teaparty:{6:"pop",14:"musicbox",36:"splash",76:"cup",86:"gulp",114:"squeak",118:"oh",146:"chuckle"},coat:{44:"\
-whoosh",48:"thump",96:"peep",108:"peep",120:"peep",138:"glad"},newton:{33:"thump",47:"oh",62:"bell",101:"pop",115:"peck",122:"peck"},season:{24:"suspense",30:"oh",64:"creak",76:"kn\
-ock",98:"glad"},nessie:{6:"waves",34:"bubbles",70:"camera",94:"oh",132:"splash"},question:{22:"ahem",42:"raeb",56:"raeb",70:"raeb",84:"raeb",98:"crack",104:"crack",108:"peep",120:"\
-peep"},poppins:{14:"pop",34:"wind",48:"strings",80:"wind",139:"thump",150:"hm"},"steal-knife":{14:"clink",...again([36,50,64,78],"scrape"),110:"peck",122:"glad"},"steal-door":{...again(
-[22,30,38],"knock"),62:"hm",86:"creak",100:"hallo",...again([110,116,122],"rustle")},"steal-sword":{22:"hm",...again([54,64,74,84],"squeak"),92:"twinkle",118:"hallo"},"steal-mirror":{
-52:"rustle",64:"twinkle",80:"glad",102:"hallo"},"steal-wire":{...again([24,40,56],"snap"),68:"glad"},icehole:{14:"thump",20:"ice",44:"flap",60:"flap",76:"flap",98:"crack",104:"oh",
-122:"crack",132:"chuckle"},midnight:{26:"twinkle",38:"march",104:"crack",118:"crack",128:"peck"},minuet:{8:"minuet",160:"hallo"},letter:{8:"page",30:"scribble",54:"scribble",84:"gl\
-ad",100:"stamp"},boat:{14:"rustle",30:"rustle",50:"whoosh",80:"drip",100:"glad"},polish:{...again([12,20,28,36,44],"squeak"),64:"twinkle"},keyback:{12:"clink",28:"glad"},story:{24:"\
-page",60:"oh",72:"page",110:"page"},tea:{14:"cup",40:"gulp",52:"glad",78:"gulp",92:"hm"},nod:{0:"hm"}},bag:{first:dips,last:back3},soft:{idle:{30:"hm"},sway:{54:"hm"},stare:{8:"hm",
-60:"hm"},guard:{40:"hm"},load:{20:"bubbles",56:"kettle",74:"glad"},pack:again([14,30,46,62,78,94],"thump"),think:{12:"bubbles",32:"hm",60:"bubbles"},pace:{20:"hm",68:"hm"},ponder:{
-9:"hm",40:"drip",78:"glad"},read:{16:"page",48:"page",76:"hm"},sort:{10:"slide",24:"rustle",40:"rustle",66:"slide"},mend:again([10,34,58],"rustle"),work:{2:"scribble",20:"scribble",
-38:"scribble",56:"scribble",80:"drip"},rush:again([6,22,38],"stamp"),scribe:{14:"scribble",34:"scribble",62:"glad"},crew:{4:"peep",20:"hm",36:"peep"},teach:{2:"hm",14:"hm",26:"hm",
-38:"peep",50:"hm",62:"hm",74:"hm",86:"glad"},sleep:{11:"snore",59:"snore",100:"hm"},float:{24:"snore",72:"snore",110:"drip"},types:{6:"key",14:"key",22:"key",34:"key",42:"key",50:"\
-key",62:"bell",76:"hm"},mind:{20:"hm"},sneak:{11:"step",35:"step"},glide:{5:"wind"},roof:{62:"hm"},peek:{40:"hm"},waits:{30:"hm"},tug:{6:"creak",22:"creak"}}}}})(HOME);var packs=["\
-cobble","rollo","bruno","gus","moby","brick","nimbo","nook","dunk"].map(id3=>{let p=PIXEL_MASCOTS[id3];return p.colours||=[],p.achievements=achievementsFor(p),p.badge=(a2,got)=>badge(
-id3,a2,got),p});var style_default2=`/* DSH's own colours, handed to the player and used by the panel */
+f<10&&ITEMS.stone(d,14,55);let H6=[[30,38,14,4,34],[38,45,4,-3,8],[45,51,-3,-6,5],[51,55,-6,-8,3]];for(let[a2,b,u,v,h]of H6)if(f>=a2&&f<b){let t=(f-a2)/(b-a2);ITEMS.stone(d,lerp2(u,
+v,t),a2===30?lerp2(36,54,t*t):54-h*arc(t))}for(let[s,x]of[[38,4],[45,-3],[51,-6],[55,-8]]){let k=f-s;k>=0&&k<10&&splash2(d,k+2,x,4)}}}),add("boat","Toys and hobbies","Launches a pa\
+per boat",{len:128,item:"boat",at:[4,55],intro:{len:16,pose:f=>({...pose(DOWN4(14,48),bump3(f,0,4,6,14))}),bg:(d,f)=>{pondOf(d,go(f,0,12)),ITEMS.boat(d,4,55)}},bg:(d,f)=>{pondOf(d,
+1,f);let w=Math.round(Math.sin(TAU4*f/32));ITEMS.boat(d,Math.round(1+6*Math.cos(TAU4*f/128)-3),54+(w>0?1:0))},pose:f=>{let b=bump3(f,40,48,60,68),c=bump3(f,88,94,106,114);return{hx:-4*
+b,hy:7*b+2,ha:-10*b-8,lean:-5*b,beak:b>.8?.5:0,ly:1,arm:.9*c,eye:b>.6?"shut":c>.3?"happy":"calm",lx:-1}},fx:(d,f,P)=>{if(f>48&&f<62)for(let o of[0,4,8]){let k=(f+o)%12;raw(d,10-k,42+
+o*.4,"#e6f4ff"),raw(d,9-k,42+o*.4,"#e6f4ff")}}});let pondOf=(d,k,f=0)=>{k<.06||(ell(d,1,56,15*k,2*Math.min(1,k*1.4),"#2f62b8"),ell(d,1,55.8,13*k,1.2*k,"#6cb6f2"),k>.8&&(rect(d,-7+(f>>
+3)%3,55,3,1,"#d8f0ff"),rect(d,7-(f>>3)%3,56,2,1,"#d8f0ff")))};add("polish","Toys and hobbies","Shines your shoe",{len:80,item:"shoe",at:[15,55],bg:d=>ITEMS.shoe(d,15,55),pose:f=>{let k=bump3(
+f,4,12,54,62),s=Math.sin(f*.8);return{hy:5+2*k,hx:-3,ha:-20,lean:-6,arm:k>.1?.78+.07*s:.1*k,ly:1,tail:k>.8?Math.sign(s):0,eye:f>62&&f<78?"happy":"half"}},fx:(d,f,P)=>{if(bump3(f,4,
+12,54,62)>.5){let[x,y]=hand(P);part3(d,l=>ell(l,x-1,y-1,3,2),["#d9a23a","#ffd34d","#fff0a0"],{tidy:!1})}if(f>58)for(let[x,y,o]of[[11,50,0],[19,46,6]])f>58+o&&f<72+o&&star(d,x,y,f<68+
+o?2:1,WHITE2)}}),add("keyback","Toys and hobbies","Has your key, and a label for it",{len:80,item:"key",at:[8,55],pose:f=>{let k=bump3(f,4,14,62,74);return{...glide(f,[0,{}],[8,DOWN4(
+13,47)],[16,{hy:1,ha:4}],[62,{hy:1,ha:4}],[72,DOWN4(13,47)],[80,{}]),arm:.9*bump3(f,24,32,48,56),face:f>22&&f<58?.2:1,tail:f>28&&f<52?f%4<2?1:-1:0,eye:f>26&&f<54?"happy":"calm"}},held:(d,f,P)=>{
+if(f<10||f>71)return;let[x,y]=tip2(P),u=P.face>.5?x+1:29+P.hx,v=P.face>.5?y:36+P.hy;line3(d,u,v,u,v+2,"#8f8bb8"),ITEMS.key(d,u,v+11),part3(d,l=>rect(l,u+2,v+2,7,5),["#d9cfae",PAPER2,
+WHITE2],{tidy:!1}),rect(d,u+4,v+4,4,1,REDS2[1])},fx:(d,f)=>{(f<10||f>71)&&ITEMS.key(d,8,55)}}),add("puddle","Toys and hobbies","Hops in a puddle when nobody looks",{len:112,once:1,
+noundo:1,bg:(d,f)=>{let k=Math.min(ramp(f,0,10),1-ramp(f,100,111));k>0&&(ell(d,38,56,24*k,2.2*k,"#2f62b8"),ell(d,38,55.7,21*k,1.3*k,"#6cb6f2"))},pose:f=>{let j=[[40,50],[54,64],[68,
+78]].reduce((n,[a2,b])=>n+(f>a2&&f<b?arc((f-a2)/(b-a2)):0),0),l=[50,64,78].some(t=>f>=t&&f<t+3);return{dy:-9*j,by:l||f>37&&f<41?2:0,wing:j>0?.4+.5*j:0,face:f>10&&f<22?-1:f>86&&f<98?
+0:1,hy:-2*j,l1y:3*j,l2y:3*j,eye:f>8&&f<12||f>21&&f<24?"shut":j>0||l?"happy":f>86&&f<98?"wide":"calm",tail:j>0?1:0,noshadow:f>6&&f<104?1:0}},fx:(d,f)=>{for(let s of[50,64,78])for(let x of[
+24,52])splash2(d,f-s,x,6)}}),add("tea","Toys and hobbies","Has tea at four",{len:128,item:"cup",at:[16,55],pose:f=>{let k=bump3(f,4,18,96,110),s=bump3(f,26,32,42,48)+bump3(f,66,72,
+80,86);return{arm:.8*bump3(f,0,6,108,116)+.42*k,ha:8*s,hy:1-2*s,beak:0,ly:k>.2&&k<.9?1:0,eye:s>.3?"shut":f>50&&f<64||f>88&&f<98?"happy":"calm",tail:f>50&&f<62?f%4<2?1:-1:0}},fx:(d,f,P)=>{
+let k=bump3(f,4,18,96,110),s=bump3(f,26,32,42,48)+bump3(f,66,72,80,86),[x,y]=hand(P),u=lerp2(16,x-6-s,k),v=lerp2(55,y+4-2*s,k);ITEMS.cup(d,u,v),s<.2&&steam4(d,f,u,v-8,1,4)}}),ITEMS.
+stove=(d,x,y)=>{part3(d,l=>{rect(l,x-6,y-4,13,1),rect(l,x-6,y-3,1,4),rect(l,x+6,y-3,1,4)},GOLD4,{tidy:!1}),ITEMS.kettle(d,x,y-5)},add("load","Loading a model","Waits for the kettle",
+{item:"stove",at:[2,55],len:96,bg:(d,f)=>{let h=ramp(f,40,70),j=f>56&&f<88?f%2:0;if(flame2(d,f,2,56,3,3),part3(d,l=>{rect(l,-4,51,13,1),rect(l,-4,52,1,4),rect(l,8,52,1,4)},GOLD4,{tidy:!1}),
+ITEMS.kettle(d,2+j,50),f>24&&f<92&&steam4(d,f,-5,42,1,4),h>.5&&f<90)for(let o of[0,4]){let k=(f+o)%8;raw(d,-8-k,42-k*.4,"#dcd8f0"),raw(d,-8-k,44+k*.1,"#dcd8f0")}},pose:f=>({...breathe(
+f),hx:-1,hy:f<52?2:0,ha:f<52?-8:0,ly:f<52?1:0,l1y:f<50&&f%8<3?-2:0,eye:f>56&&f<64?"wide":f>64&&f<88?"happy":f>26&&f<29?"shut":"half",tail:f>62&&f<88?f%4<2?1:-1:0})});let PAPERS=[[-6,
+52],[0,40],[4,46]];add("pack","Loading a model","Folds it all into one trunk",{len:112,item:"trunk",at:[2,55],bg:(d,f)=>{let o=1-go(f,60,66)+go(f,104,112);if(o>.2)for(let i=0;i<3;i++)
+ramp(f,6+i*16,14+i*16)>0&&rect(d,-5+i*2,45-i*(1-go(f,54,64)),13,1,i%2?"#d9cfae":PAPER2);ITEMS.trunk(d,2,55,clamp2(o))},pose:f=>{let n=[0,1,2].reduce((q,i)=>q+bump3(f,2+i*16,8+i*16,
+10+i*16,15+i*16),0),p=bump3(f,56,62,90,100),s=f>64&&f<90&&f%8<3?1:0;return{...pose(DOWN4(13,41,-24),n),...p>0?pose({...reach3(11,40+s,-70),lean:-14},p):{},eye:p>.5?"shut":f>94?"hap\
+py":"calm",wing:p>.5?.2+.3*s:0,tail:s}},held:(d,f,P)=>{for(let i=0;i<3;i++){let g=f-i*16;if(f<50&&g>-6&&g<10){let[x,y]=tip2(P);ITEMS.note(d,x,y+8)}}},fx:0});let PIPE=(d,x,y)=>{part3(
+d,l=>{rect(l,x-6,y-1,7,1),rect(l,x-8,y-3,3,4)},WOOD3,{tidy:!1})};ITEMS.pipe=(d,x,y)=>{x=Math.round(x)+2,y=Math.round(y),part3(d,l=>{rect(l,x-6,y-1,9,1),rect(l,x-8,y-4,4,5)},WOOD3,{
+tidy:!1})},add("think","Thinking","Smokes a bubble pipe",{len:96,item:"pipe",at:[10,55],pose:f=>({...breathe(f),hx:0,ha:6+3*wave2(f/2),eye:f%48>28&&f%48<34?"shut":"half",arm:.3*bump3(
+f,40,50,80,90),ly:-1}),held:(d,f,P)=>{let[x,y]=tip2(P);PIPE(d,x+2,y+1)},fx:(d,f,P)=>{let[x,y]=tip2(P);for(let i=0;i<4;i++){let k=(f+i*24)%96;if(k>60){if(k<63)for(let[u2,v2]of[[-3,0],
+[3,0],[0,-3],[0,3]])raw(d,8+6*Math.sin(60/9+i)+u2,y-6-36+v2,"#d8f0ff");continue}let r2=Math.min(3.2,.8+k*.07),u=lerp2(x-5,8+6*Math.sin(k/9+i),Math.min(1,k/20)),v=y-4-k*.6;part3(d,l=>ell(
+l,u,v,r2,r2),["#a9d8f8","#d8f0ff",WHITE2],{ink:"#5b9bec",tidy:!1})}}}),add("pace","Thinking","Walks up and down, wings behind his back",{len:96,speed:.9,pose:f=>({...step3(f,.9,16,
+3),hy:3+(f%8<2?1:0),by:f%8<2?1:0,ha:-10,hx:-1,wing:-.05,eye:f%48>40?"shut":"half",tail:f%16<8?0:1})}),add("ponder","Thinking","Asks the duck in the puddle",{len:128,intro:{len:14,pose:f=>pose(
+{hx:-7,hy:12,ha:-30,lean:-9},go(f,2,13)),bg:(d,f)=>puddle(d,1.3*go(f,0,12),f,5)},bg:(d,f)=>puddle(d,1.3,f,5),pose:f=>{let n=[56,66].reduce((q,s)=>q+bump3(f,s,s+3,s+4,s+8),0),t=bump3(
+f,20,26,40,46);return{hx:-7,hy:12+3*n,ha:-30+14*t,lean:-9,ly:1,eye:f>76&&f<100?"happy":f>104&&f<107?"shut":"calm",tail:f>78&&f<96?f%4<2?1:-1:0,beak:f>8&&f<18&&f%4<2?.4:0}},fx:(d,f,P)=>{
+let s=f>60&&f<78?1:0;for(let i=0;i<9;i++)(i+(f>>2))%5&&rect(d,1+i,55,1,1,i<3?"#f0c04a":"#3fae86");if(f>46&&f<56||s)for(let r2 of[1,2])rect(d,5-r2*4-f%4,55,2,1,"#d8f0ff"),rect(d,5+r2*
+4+f%4,55,2,1,"#d8f0ff");bubble(d,-6,12,11,11,(x,y)=>word3(d,x+4,y+3,f<56?"?":"!","#5b55a0"),f<56?bump3(f,10,14,44,48):bump3(f,76,80,100,106))}}),add("read","Using tools","Looks it \
+up through a glass",{len:112,item:"tome",at:[7,55],bg:(d,f)=>book(d,3,56,1,f<60?20:f),pose:f=>{let x=keys2(f,[0,0],[30,5],[36,0],[56,4],[112,0]),a2=bump3(f,58,64,92,102);return{hx:-4+
+x*.4+3*a2,hy:7-6*a2,ha:-28+26*a2,lean:-6+4*a2,ly:1,arm:.92,eye:a2>.4?f<78?"wide":"happy":"half"}},fx:(d,f,P)=>{let[x,y]=hand(P),u=Math.round(x-1-4*wave2(f/3)),v=Math.round(y+3);ITEMS.
+lens(d,u-2,v),f>64&&f<92&&bubble(d,-4,12,11,11,(a2,b)=>word3(d,a2+5,b+3,"!","#5b55a0"),bump3(f,64,68,88,92))}});let drawer2=(d,x,y,n,out)=>{part3(d,l=>rect(l,x-9,y-9,19,10),WOOD3,{
+tidy:!1});for(let i=0;i<6;i++){let q=i===n?Math.round(4*out):0;part3(d,l=>rect(l,x-7+i*2,y-12-q+i%2,4,4+q),["#d9cfae",PAPER2,WHITE2],{tidy:!1}),rect(d,x-6+i*2,y-11-q+i%2,2,1,[REDS2[1],
+PINE[1],"#5b9bec"][i%3])}part3(d,l=>rect(l,x-9,y-7,19,8),WOOD3,{tidy:!1}),rect(d,x-1,y-4,4,2,GOLD4[1])};ITEMS.drawer=(d,x,y)=>drawer2(d,Math.round(x),Math.round(y),-1,0),add("sort",
+"Using tools","Keeps a card for everything",{len:96,item:"drawer",at:[3,55],bg:(d,f)=>{let i=Math.min(5,f>>3);drawer2(d,3,55,f<48?i:f>88?-1:5,f<48?bump3(f%8,0,3,4,7):0)},pose:f=>{let n=f<
+48?bump3(f%8,0,3,4,7):0,k=bump3(f,50,58,80,90);return{...glide(f,[0,DOWN4(6,42,-20)],[46,DOWN4(15,41,-20)],[54,{hy:2,ha:-4}],[82,{hy:2,ha:-4}],[96,DOWN4(6,42,-20)]),...f<48?{hy:DOWN4(
+6,42,-20).hy+1.5*n}:{},arm:1*k,ly:1,eye:k>.6?f<66?"half":"happy":"calm",tail:f>66&&f<80?f%4<2?1:-1:0}},fx:(d,f,P)=>{let k=bump3(f,52,58,82,88);if(k>0){let[x,y]=hand(P);grow(d,k,x,y,
+l=>ITEMS.card(l,x-3,y+3))}}}),add("mend","Using tools","Darns a sock, stitch by stitch",{len:96,item:"sock",at:[12,55],bg:d=>ITEMS.sock(d,12,55),pose:f=>{let g=f%24,u=bump3(g,4,11,
+12,18);return f<72?{...glide(u,[0,DOWN4(15,50,-30)],[1,{hx:1,hy:0,ha:10}]),eye:u>.6?"half":"calm",ly:1}:{...glide(f,[72,DOWN4(15,50,-30)],[80,{hy:3,ha:-12}],[90,{hy:3,ha:-12}],[96,
+DOWN4(15,50,-30)]),eye:f>78&&f<92?"happy":"calm"}},fx:(d,f,P)=>{let n=Math.min(3,Math.floor((f+12)/24));for(let i=0;i<n;i++)f<94&&line3(d,11+i,48,11+i,50,REDS2[1]);if(f<74){let[x,y]=tip2(
+P);line3(d,x,y,13,49,REDS2[2]),rect(d,x-1,y,1,3,SILVER[2])}}});let LINES=[51,53],page=(d,x,l,sign=0)=>{part3(d,t=>poly(t,[[x-9,55.9],[x+10,55.9],[x+13,49],[x-6,49]]),["#d9cfae",PAPER2,
+WHITE2],{tidy:!1}),l.forEach((n,i)=>{n>.1&&rect(d,x-4+(2-i),50+i*2-(i>1,0),Math.round(12*n),1,"#5b55a0")}),sign&&rect(d,x+6,53,3,2,REDS2[1])};ITEMS.sheet=(d,x,y)=>page(d,Math.round(
+x),[]);let PEN=(d,P)=>{let[x,y]=tip2(P);inFrame(x,y,.5,0,0,()=>ITEMS.pen(d,0,6))};add("work","Writing the answer","Writes it out in his best hand",{len:96,item:"sheet",at:[3,55],bg:(d,f)=>{
+let L2=f<84?[0,1,2].map(i=>clamp2((f-i*24)/20)):[0,1,2].map(i=>1-go(f,84,94));page(d,3,L2)},pose:f=>{let i=Math.min(2,f/24|0),g=f-i*24,x=g<20?lerp2(2,13,g/20):lerp2(13,2,ease3((g-20)/
+4)),w=f%4<2?0:1;return f<72?{...DOWN4(x+1-i,45+i*2-w-(g>20?2:0),-22),ly:1,eye:"half"}:{...glide(f,[72,DOWN4(12,47,-22)],[79,{hy:1,ha:4}],[88,{hy:1,ha:4}],[96,DOWN4(3,45,-22)]),eye:"\
+happy"}},held:(d,f,P)=>PEN(d,P)});let post3=(d,x,y,s)=>{part3(d,l=>rect(l,x-5,y-2,11,3),["#d9cfae",PAPER2,WHITE2],{tidy:!1}),s&&rect(d,x-1,y-2,3,2,REDS2[1])};add("rush","Writing th\
+e answer","Stamps them as fast as they come",{len:48,bg:(d,f)=>{for(let i=0;i<4;i++){let k=(f+i*12)%48,x=27-k*1;climb(d,x-2,8,(l,a2)=>post3(l,Math.round(a2),55,k>20),1)}},pose:f=>{
+let g=f%12,k=bump3(g,4,7,8,11);return{...DOWN4(7,44+6*k,-50-6*k),lean:-8-3*k,eye:k>.5?"shut":"open",ly:1,tail:k>.5?1:-1,wing:.2*k}},held:(d,f,P)=>{let[x,y]=tip2(P);ITEMS.stamp(d,x-
+1,y+4)},fx:(d,f)=>{let g=f%12-8;if(g>=0&&g<3)for(let s of[-1,1])raw(d,6+s*(6+g),51-g,"#ffb0b8")}}),add("scribe","Writing the answer","Signs it with his foot",{len:96,item:"sheet",at:[
+6,55],bg:(d,f)=>{page(d,6,[1,1]),f>46&&f<90&&art(d,6,52,["#.#.#",".###.","..#.."],{"#":f<56?"#2f62b8":"#5b55a0"})},pose:f=>{let a2=bump3(f,8,16,28,36),b=bump3(f,36,43,46,54);return{
+l1x:-8*a2-20*b,l1y:-3*bump3(f,8,12,14,18)-3*bump3(f,26,30,36,40)-2*bump3(f,44,48,50,54),hx:2*b,lean:6*b,wing:.35*(a2+b),hy:2,ly:1,ha:-8,eye:f>58&&f<84?"happy":"calm",tail:f>60&&f<78?
+f%4<2?1:-1:0}}});let wag=(f,a2,b,n=1)=>f>a2&&f<b?f%4<2?n:-n:0,blink=(f,...at4)=>at4.some(t=>f>=t&&f<t+3),BROOD=[[56,1],[67,0],[78,2]],mirrored2=(d,x,on2,fn2)=>{if(!on2)return fn2(d);
+let t=layer(),c=Math.round(x)+16;fn2(t),t.forEach((v,i)=>{if(!v)return;let u=2*c-i%104;u>=0&&u<104&&(d[(i/104|0)*104+u]=v)})},quack=(f,...at4)=>+at4.some(s=>f>=s&&f<s+7),ticks=(d,P,f)=>{
+let[x,y]=tip2(P),n=f%6<3?0:1;for(let[i,j,r2]of[[-5,-6,["#.",".#"]],[-7,0,["##"]],[-5,5,[".#","#."]]])art(d,x+i-n,y+j,r2,{"#":"#cfc8ff"})};add("call","Using subagents","Calls the du\
+cklings",{len:64,once:1,keep:1,pose:f=>f<26?{hy:-2*bump3(f,0,5,20,26),ha:8*bump3(f,0,5,20,26),beak:quack(f,5,14),arm:1.2*bump3(f,2,7,20,26),eye:"calm"}:{face:f<29||f>61?0:-1,hy:3*bump3(
+f,28,34,54,62),eye:"happy",tail:wag(f,40,56)},bg:(d,f)=>BROOD.forEach(([x,k],i)=>{let t=ramp(f,22+(2-i)*4,44+i*5),u=lerp2(40,x,t);t>0&&mirrored2(d,u,t<1,l=>duckling(l,u,55,f+i*3,{kind:k,
+walk:t<1}))}),fx:(d,f,P)=>{P.beak>.5&&ticks(d,P,f)}}),add("crew","Using subagents","Goes ahead, and they follow in a line",{len:48,speed:1,keep:1,pose:f=>({...step3(f,1,16,3),by:f%
+8<2?1:0,hy:-1,hx:f%8<4?-1:0,tail:f%16<8?-1:1,face:f>17&&f<31?-1:f>14&&f<34?0:1,eye:f>17&&f<31?"happy":"calm"}),fx:(d,f)=>BROOD.forEach(([x,k],i)=>duckling(d,x+(i===2?Math.round(2*bump3(
+f,6,14,30,42)):0),55,f+i*3,{kind:k,walk:1}))}),add("teach","Using subagents","Counts them, and counts them again",{len:96,keep:1,pose:f=>{let i=Math.min(2,Math.floor(f%48/12)),n=f%
+48<36?bump3(f%12,0,3,5,9):0;return{face:-1,hx:2+i,hy:3+2*n,ha:10*n+4,beak:n>.7?.5:0,eye:f>84?"happy":f>36&&f<48?"wide":"calm",tail:wag(f,84,95)}},fx:(d,f)=>BROOD.forEach(([x,k],i)=>{
+let t=i*12+2,g=f%48,on2=g>t&&g<t+8;duckling(d,x,55,0,{kind:k,open:on2,up:on2?1:0}),on2&&word3(d,x-2,37,"123"[i],"#fff3d6")})}),add("thanks","Using subagents","Has a pea for each of\
+ them",{len:72,once:1,keep:1,pose:f=>{let i=Math.floor((f-10)/14),g=(f-10)%14,k=f>10&&f<52?bump3(g,0,5,6,12):0;return{face:f<5||f>66?1:f<9||f>62?0:-1,hx:3*k,hy:4*k,ha:(k>.9?-14:12)*
+k,lean:2*k,eye:f>50&&f<62?"happy":"calm",beak:k>.9?.4:0}},fx:(d,f,P)=>{BROOD.forEach(([x,k],i2)=>{let s=17+i2*14,ate=f>=s&&f<s+10;duckling(d,x,55,f,{kind:k,up:f<s&&f>s-7?2:ate&&f%4<
+2?1:0,open:f<s&&f>s-7,flap:f>s+9})});let i=Math.floor((f-10)/14),g=(f-10)%14;if(f>10&&f<52&&g<9){let[x,y]=tip2(P),t=ramp(g,4,9);pea(d,lerp2(x,BROOD[i][0]-3,t),lerp2(y,47,t)-9*arc(t))}}});
+let pea=(d,x,y)=>part3(d,l=>rect(l,x-1,y-1,2,2),["#4f9a3a","#7ccf58","#c4f19a"],{tidy:!1});add("wave","Needs you","Waves, not too wildly",{pose:f=>({face:0,wing:.86+.2*Math.sin(TAU4*
+f/12),lean:3,hy:-1,eye:f<30?"happy":"calm"})}),add("cough","Needs you","Clears his throat",{len:80,pose:f=>{let n=[8,20].reduce((q,s)=>q+bump3(f,s,s+2,s+4,s+7),0);return{...breathe(
+f),hx:-2*n,hy:3*n,ha:-14*n,arm:1.22*bump3(f,2,7,28,36),beak:.5*n,face:f>38&&f<72?0:1,eye:n>.2?"shut":f>40&&f<70?"open":"calm"}},fx:(d,f)=>{shout3(d,-4,18,"EHEM",Math.min(ramp(f,8,12),
+1-ramp(f,30,36)),"#fff3d6")}}),add("ask","Needs you","Has a question, if you have a moment",{pose:f=>({...breathe(f),ha:9*flip(f,24,6),arm:1,eye:"open"}),fx:(d,f)=>bubble(d,-4,8,11,
+11,(x,y)=>word3(d,x+4,y+3,"?","#5b55a0"),1)}),add("knock","Needs you","Knocks on the glass, and steps back",{len:80,pose:f=>{let n=[6,14,22].some(s=>f>=s&&f<s+3)?1:0,b=bump3(f,28,36,
+66,78);return{face:0,arm:b>.4?.1*(1-b):.92+.12*n,hy:1+n-b,sq:n,eye:f>40&&f<66?"open":"calm",lx:f>44&&f<62?Math.round(flip(f,9)):0,dx:0}},fx:(d,f)=>{for(let s of[6,14,22]){let k=f-s;
+if(k>=0&&k<5)for(let[i,j]of[[-6,-4],[-8,0],[-6,4],[-2,-6],[-2,6]])raw(d,18+i*(1+k*.1),43+j*(1+k*.1),WHITE2)}}}),add("card","Needs you","Leaves his card",{len:96,pose:f=>{let k=bump3(
+f,6,16,74,88);return{...pose({hx:-3,hy:5,ha:-16,lean:-5},bump3(f,14,22,30,40)),arm:1*k,face:f>42&&f<74?0:1,eye:f>18&&f<34?"shut":f>46&&f<70?"open":"calm",tail:wag(f,50,64)}},fx:(d,f,P)=>{
+let k=Math.min(ramp(f,8,15),1-ramp(f,76,82));if(k>0){let[x,y]=hand(P);grow(d,k,x,y,l=>ITEMS.card(l,x-4,y+3))}}}),add("party","Done","Raises a glass to you",{len:72,once:1,pose:f=>{
+let k=bump3(f,4,14,52,64),t=bump3(f,22,26,30,36);return{arm:(1.05+.22*t)*k,hy:-2*t,ha:6*t,face:f>14&&f<38?0:1,eye:f>40&&f<54?"shut":k>.4?"happy":"calm",tail:wag(f,24,48)}},fx:(d,f,P)=>{
+let k=Math.min(ramp(f,5,12),1-ramp(f,58,66));if(k>0){let[x,y]=hand(P);grow(d,k,x,y,l=>glass2(l,x-3,y+2,f))}confetti(d,f,6,14,24),confetti(d,f,58,12,32)}});let glass2=(d,x,y,f=0)=>{
+x=Math.round(x),y=Math.round(y),part3(d,l=>{rect(l,x-1,y-10,3,6),rect(l,x,y-4,1,3),rect(l,x-1,y,3,1)},["#a9c8e8","#dff0ff",WHITE2],{tidy:!1}),rect(d,x-1,y-8,3,4,"#ffd76a"),put2(d,x-
+1+(f>>2)%3,y-7+(f>>1)%3,WHITE2)};ITEMS.glass=(d,x,y)=>glass2(d,x,y),add("dance","Done","Dances a quiet two-step",{len:64,pose:f=>{let s=wave2(f,3),g=f%16,r2=f<32;return{l1y:r2?-3*bump3(
+g,0,3,4,7):0,l2y:r2?0:-3*bump3(g,0,3,4,7),l1x:r2?-3*bump3(g,1,4,10,15):0,l2x:r2?0:3*bump3(g,1,4,10,15),hx:Math.round(1.5*Math.sin(TAU4*f/16)),by:g%8<3?1:0,arm:.95+.1*Math.sin(TAU4*
+f/16),face:f>26&&f<32||f>58?0:f<32?1:-1,eye:"happy",tail:g<8?1:-1}},fx:(d,f)=>{for(let[x,o]of[[2,0],[62,32]]){let k=(f+o)%64;k<36&&art(d,x+2*Math.sin(k/5),24-k/2,[".##",".#.",".#.",
+"##.","##."],{"#":o?"#b496f5":"#ffd166"})}}});let medal=(d,x,y)=>{part3(d,l=>poly(l,[[x-2,y-5],[x+3,y-5],[x+1,y],[x,y]]),BLUE2,{tidy:!1}),part3(d,l=>ell(l,x+.5,y+2.4,2.6,2.6),GOLD4,
+{tidy:!1})};add("proud","Done","Got a medal, and is a little embarrassed",{len:96,pose:f=>{let s=bump3(f,40,48,76,88);return{hy:lerp2(-3,2,s),sq:s>.5?0:-1,lean:4*(1-s),face:1-(f>44&&
+f<80?2:f>41&&f<84?1:0),eye:f>10&&f<36?"happy":s>.5?"shut":"calm",l1x:f>52&&f<76?Math.round(1.4*Math.sin(f/3)):0,l1y:s>.6?-1:0}},neck:(d,f,P)=>medal(d,26+P.hx*.3,42+P.by),fx:(d,f)=>twinkle2(
+d,f%48,[[16,40,4]])}),add("count","Something failed","Turns round and counts to three",{len:112,pose:f=>{let n=Math.floor((f-18)/18),g=(f-18)%18,c=f>18&&f<72;return{face:f<6||f>90?
+1:f<10||f>84?0:-1,hy:c?1+bump3(g,0,3,6,12):-2*bump3(f,74,80,88,98),sq:f>72&&f<84?-1:0,eye:f>12&&f<84?"shut":f>100?"happy":"half",beak:c&&g<6?.4:0,tail:f>96?wag(f,96,111):0}},fx:(d,f)=>{
+for(let i=0;i<3;i++){let k=f-18-i*18;k>=0&&k<17&&bubble(d,50,8,11,11,(x,y)=>word3(d,x+4,y+3,"123"[i],"#5b55a0"),Math.min(1,(k+1)/4,(17-k)/4),-1)}}}),add("sorry","Something failed",
+"Is terribly sorry",{len:96,pose:f=>{let k=bump3(f,4,14,80,92),n=bump3(f,40,46,54,62);return{...pose({hx:-4,hy:7,ha:-22,lean:-5},k),hy:7*k+3*n,face:1,arm:.8*bump3(f,24,32,68,78),eye:n>
+.3||blink(f,16)?"shut":"sad",tail:0}},fx:(d,f)=>{if(bump3(f,28,34,66,74)>.1)for(let o of[0,16]){let q=(f+o)%32;q<14&&drop2(d,21,37+q*.9)}}}),add("dizzy","Something failed","Sees st\
+ars",{pose:f=>({by:6,hx:Math.round(2*wave2(f,2)),hy:4+Math.round(wave2(f,4)),ha:8*wave2(f,2,.2),beak:.4,eye:"x"}),fx:(d,f,P)=>stars3(d,f,29+P.hx,24+P.hy)}),add("faint","Something f\
+ailed","Faints, wing to his brow",{len:80,once:1,pose:f=>{let a2=bump3(f,2,10,14,20),k=go(f,18,27),b=go(f,64,76),q=k*(1-b);return{arm:1.36*a2,ha:12*a2,rot:176*DEG*q,dy:2*q-8*arc(ramp(
+f,18,27))-9*arc(b),hy:4*q,hx:1*q,wing:.4*q,l1y:-3*bump3(f,38,41,42,46),eye:f<18?"sad":f<66?"x":f<74?"wide":"calm",beak:.5*q,noshadow:0}},fx:(d,f)=>dust(d,f-26,38,16)});let cloudlet=(d,x,y)=>part3(
+d,l=>{ell(l,x-6,y,5,3.4),ell(l,x+1,y-2,6,4.4),ell(l,x+8,y,4.6,3.2),rect(l,x-8,y,18,3)},["#5d5967","#8a8797","#b9b6c6"],{tidy:!1}),brolly=(d,x,y,k=1)=>{let w=Math.round(17*k);if(w<4)
+return ITEMS.umbrella(d,x,y);line3(d,x,y-24,x,y,INK13,3),line3(d,x+1,y-24,x+1,y,WOOD3[2]),part3(d,l=>{for(let i=-w;i<=w;i++){let h=Math.round(9*Math.sqrt(1-(i/(w+1))**2));rect(l,x+
+1+i,y-24-h,1,h+(Math.abs(i%9)<5?1:0))}},NAVY,{tidy:!1}),line3(d,x-Math.round(w*.3),y-31,x-Math.round(w*.45),y-25,NAVY[2]),line3(d,x+2+Math.round(w*.3),y-31,x+2+Math.round(w*.45),y-
+25,NAVY[0]),rect(d,x,y-36,2,2,INK13)};add("rain","Something failed","It rains on him alone",{len:96,pose:f=>({hy:3*(1-go(f,34,42)*(1-go(f,84,94))),ha:f<30?-6:0,arm:1.12*bump3(f,28,
+36,86,95),eye:f<30?"half":f>50&&f<80?"happy":"calm",ly:0}),bg:(d,f)=>{let k=Math.min(ramp(f,0,8),1-ramp(f,86,95));grow(d,k,32,0,l=>cloudlet(l,30,-8))},fx:(d,f,P)=>{let u=bump3(f,32,
+42,82,92);if(f>5&&f<86)for(let i=0;i<9;i++){let q=(f*3+i*17)%60,x=20+i*3,y=-4+q,top=u>.7?-2:x<36?21:36;y<top?(raw(d,x,y,"#7cc7ff"),raw(d,x,y+1,"#5b9bec")):y<top+3&&raw(d,x+(i%2?2:-2),
+top-2,"#d8f0ff")}if(u>.05){let[x,y]=hand(P);brolly(d,Math.round(x)+4,Math.round(y)+2,u)}}});let LIE={by:6,hx:1,hy:3},snore=(d,f,x,y,L2=160)=>{for(let a2 of[0,26]){let k=(f+a2)%52;k<
+40&&art(d,x-k/8+Math.sin(k/6)*1.4,y-k/3,k>18?["####","..#.",".#..","####"]:["###",".#.","###"],{"#":k>32?"#8d8ab4":"#cfc8ff"},MIRROR)}};add("sleep","Asleep","Sleeps with one eye on\
+ Gus",{len:156,pose:f=>{let q=Math.sin(TAU4*f/78)>.1?1:0,p=f>=96&&f<124;return{...LIE,hy:3+q,sq:q,eye:p?"calm":"shut",lx:p&&f<110?-1:0}},fx:(d,f)=>snore(d,f,18,24)}),add("float","A\
+sleep","Drifts off, on his own puddle",{len:144,intro:{len:16,pose:f=>pose({by:6,hy:2},go(f,6,15)),bg:(d,f)=>pool3(d,go(f,0,12),f)},bg:(d,f)=>pool3(d,1,f),pose:f=>({by:7+(Math.round(
+Math.sin(TAU4*f/72))>0?1:0),dx:Math.round(2*Math.sin(TAU4*f/144)),hx:9,hy:5,ha:26,face:-1,eye:"shut",wing:0,noshadow:1}),fx:(d,f,P)=>{let x=38+P.dx;rect(d,x-14,56,27,1,"#6cb6f2"),rect(
+d,x-11,57,20,1,"#2f62b8"),rect(d,x-18-(f>>3)%3,56,3,1,"#d8f0ff"),rect(d,x+16+(f>>3)%3,56,3,1,"#d8f0ff"),snore(d,f%144,30,22)}});let pool3=(d,k,f=0)=>{k<.06||(ell(d,38,56,30*k,2.4*Math.
+min(1,k*1.4),"#2f62b8"),ell(d,38,55.7,27*k,1.4*k,"#6cb6f2"))};add("wake","Waking up","Is awake, he was only resting his eyes",{len:56,once:1,pose:f=>{let k=1-go(f,4,10),j=f>5&&f<15?
+arc((f-5)/10):0;return{...pose(LIE,k),dy:-5*j,wing:.6*j,face:f>20&&f<32?-1:f>17&&f<35?0:1,eye:f<4?"shut":f<30?"wide":f>40&&f<52?"happy":"calm",tail:wag(f,40,54),hy:3*k-2*bump3(f,8,
+12,34,42)}}}),add("stretch","Waking up","Stretches one leg, then the wing over it",{len:72,once:1,pose:f=>{let k=1-go(f,2,14),a2=bump3(f,18,28,38,46),b=bump3(f,46,54,58,68);return{
+...pose(LIE,k),l2x:7*a2,l2y:-3*a2,wing:.16*a2+.95*b,lean:-4*a2+4*b,hy:3*k+2*a2-3*b,hx:-2*a2,ha:10*b,beak:.8*b,eye:f<12||a2>.4||b>.3?"shut":"calm"}}}),add("hearts","You click","Blus\
+hes",{len:56,once:1,pose:f=>{let k=bump3(f,2,8,40,52);return{face:f>4&&f<46?0:1,hy:2*k,arm:1.1*bump3(f,12,20,34,44),eye:k>.5?f%24<14?"happy":"shut":"calm",tail:wag(f,8,40)}},onHead:(d,X2,f)=>{
+if(f>7&&f<45)for(let x of[24,33])rect(d,x,30,2,1,"#ff8fb0")},fx:(d,f)=>hearts(d,f,29,16)}),add("kiss","You click","Bows over your pointer",{len:56,once:1,pose:f=>{let k=bump3(f,4,14,
+26,36);return{...pose({...reach3(8,42,-26),lean:-10},k),l1x:-4*k,eye:k>.3?"shut":f>34?"happy":"calm",tail:wag(f,34,50)}},fx:(d,f)=>{if(heart(d,4,34-Math.max(0,f-22)*.7,"#ff6b8a",f>
+26&&f<40),f<18)for(let i=0;i<9;i++)for(let j=0;j<6;j++)d[(34+j+20)*104+2+i+16]?.startsWith?.("#ff6b")&&(d[(34+j+20)*104+2+i+16]=null)}}),add("ruffle","You keep clicking","Straighte\
+ns every feather again",{len:72,once:1,pose:f=>{let k=bump3(f,0,4,18,26),s=f%4<2?1:-1,c=bump3(f,32,38,56,64);return{hx:s*k+5*c,hy:6*c,ha:22*c+6*s*k,wing:.3*k,tail:2*s*k,sq:-Math.round(
+k),face:f>30&&f<62?-1:f>27&&f<66?0:1,eye:k>.3?"wide":c>.3?"shut":"half"}},fx:(d,f,P,o)=>{for(let i=0;i<3;i++)plume(d,f-4-i*4,44+i*3,30+i%2*4,1,o)}}),add("duck","You keep clicking",
+"Ducks",{len:72,once:1,pose:f=>{let k=bump3(f,2,5,34,40),b=bump3(f,40,44,54,60);return{by:7*k,hx:-2*k,hy:8*k+(k>.9?3:0)-6*b*0,ha:-6*k,sq:Math.round(2*k),wing:0,eye:f>16&&f<22?"wide":
+k>.3?"shut":f>40&&f<56?"wide":"calm",lx:f>44&&f<50?-1:f>49&&f<56?1:0,l1y:0,l2y:0}},fx:(d,f)=>{let k=f-5;if(k>=0&&k<6)for(let y of[16,21,26])rect(d,44-k*8+y%3*3,y,6,1,"#cfc8ff")}}),
+add("drag","You pick it up","Hangs there with dignity",{pose:f=>({dy:-8,rot:4*DEG*wave2(f,1),wing:.1,l1x:wave2(f,2),l2x:-wave2(f,2),l1y:3,l2y:3,hy:-2,eye:f>30&&f<34?"shut":f<24?"op\
+en":"half",ly:f<24?1:0,tail:f%8<4?1:0,noshadow:1})}),add("fall","You pick it up","Falls, and remembers his wings late",{pose:f=>({dy:-8,rot:-12*DEG,wing:f%4<2?1.05:.5,l1y:2,l2y:3,l1x:2,
+beak:.8,eye:"wide",hy:-1,noshadow:1})}),add("land","You pick it up","Lands, and looks if anybody saw",{len:56,once:1,pose:f=>{let k=1-go(f,12,20);return{dy:f<2?-4:0,by:6*k,hy:6*k,hx:-2*
+k,wing:.5*(1-go(f,2,10)),eye:f<12?"x":f<40?"wide":"calm",face:f>22&&f<36?-1:f>19&&f<39?0:1,tail:wag(f,42,54)}},fx:(d,f)=>dust(d,f-1,38,14)}),add("shaken","You pick it up","Is shake\
+n, and very much stirred",{len:24,pose:f=>{let s=Math.sin(TAU4*f/6);return{dy:-8,rot:14*DEG*s,hx:-3*s,ha:14*s,wing:.4+.4*Math.abs(s),l1x:3*s,l2x:3*s,l1y:3,l2y:3,tail:2*s,beak:.7,eye:"\
+x",noshadow:1}}}),add("woozy","You pick it up","Walks it off, more or less",{len:72,once:1,pose:f=>{let k=1-ramp(f,44,66),s=Math.sin(TAU4*f/24);return{lean:7*s*k,hx:3*s*k,hy:2*k,ha:10*
+Math.sin(TAU4*f/24+1)*k,l1x:2*s*k,l1y:Math.min(0,2*s*k),l2y:Math.min(0,-2*s*k),beak:.3*k,eye:f<40?"x":f<52?"shut":f<58?"open":"calm"}},fx:(d,f,P)=>{f<48&&stars3(d,f,29+P.hx,21+P.hy)}});
+let kick=(f,n=8)=>(1-(f%n+n)%n/n)**2,sway=f=>Math.sin(TAU4*f/32),tapping=f=>f%16>7&&f%16<12?arc((f%16-7)/5):0,TONES=["#ffd166","#a9e0ff","#ff9db0","#c3a6ff"],tones2=(d,f,spots3)=>{
+for(let[at4,x,y,dir,two,c]of spots3){let k=f-at4;k>=0&&k<31&&art(d,Math.round(x+dir*k*.32+1.8*Math.sin(k/4.5)),Math.round(y-k*.7),two?[".####",".#..#",".#..#","##.##","##.##"]:[".#\
+#",".#.",".#.","##.","##."],{"#":TONES[c]+(k>28?"55":k>25?"aa":"")})}},YOURS="While you type";add("walk","Getting around","Strolls",{len:48,speed:1.2,pose:f=>{let g=f%8,t=g<3?-1.4*
+ease3(g/3):-1.4+1.4*(g-3)/5;return{...step3(f,1.2,16,3),hx:t,by:f%8<2?1:0,lean:1.5*wave2(f,3),tail:f%16<8?0:1}}});let DUSTS=(d,f,n=12)=>{for(let o of[0,n/2]){let k=(f+o)%n;k<7&&ell(
+d,50+k*2.4,54-k*.4,1.8-k*.2,1.8-k*.2,DUSTY)}};add("run","Getting around","Is in a hurry, head up all the same",{len:48,speed:2.8,pose:f=>({...step3(f,2.8,6,4),dy:f%3<1?-1:0,hx:1,hy:-2,
+lean:5,wing:.16+.08*Math.sin(f*2),tail:f%6<3?1:-1,eye:f>20&&f<38?"wide":"open",face:f>22&&f<36?-1:f>19&&f<39?0:1}),fx:(d,f)=>DUSTS(d,f)}),add("sneak","Getting around","Goes on tipt\
+oe, so as not to disturb",{len:48,speed:.6,pose:f=>({...step3(f,.6,24,7),by:-1,hy:-2,hx:Math.round(1.5*wave2(f,2)),wing:.14+.05*wave2(f,2),lean:3,eye:f>20&&f<34?"open":"calm",lx:f>
+24&&f<32?1:0,arm:0})}),add("jump","Getting around","Hops",{len:32,once:1,pose:f=>{let j=f>6&&f<22?arc((f-6)/16):0;return{by:3*bump3(f,0,4,5,7)+3*bump3(f,21,23,24,30),hy:2*bump3(f,0,
+4,5,8)-2*j,dy:-19*j,lean:f<14?7*j:-5*j,wing:j?.45+.45*Math.sin((f-6)*1.6):0,l1y:3*j,l2y:3*j,l1x:2*j,eye:j?"open":"calm",tail:wag(f,24,31)}},fx:(d,f)=>dust(d,f-22,38,10)});let FLY=f=>{
+let s=Math.sin(TAU4*f/6);return{dy:-12-Math.round(s),hx:-6,hy:8,wing:.5+.55*s,l1x:9,l2x:12,l1y:-5,l2y:-5,noshadow:1}};add("fly","Getting around","Flies, very fast and a little worr\
+ied",{len:48,speed:4.2,pose:f=>({...FLY(f),eye:f>20&&f<34?"wide":"calm",lx:f>20&&f<34?1:0,ly:f>20&&f<34?1:0})}),add("glide","Getting around","Glides, and enjoys the quiet",{len:48,
+speed:3.2,pose:f=>({...FLY(0),dy:-12+Math.round(wave2(f,1)),wing:.42+.03*wave2(f,2),rot:2.5*DEG*wave2(f,1),eye:"happy"})}),add("roof","Getting around","Sits up there and keeps watc\
+h",{len:96,pose:f=>({by:6,...breathe(f),face:f>22&&f<26||f>52&&f<56||f>90?0:f>25&&f<53?-1:1,ly:1,eye:blink(f,12,40,70)?"shut":"open",tail:wag(f,60,70)})}),add("peek","Getting aroun\
+d","Looks round the corner: is it convenient?",{len:96,pose:f=>{let k=bump3(f,8,20,70,80),n=bump3(f,48,52,54,60);return{hx:lerp2(4,-8,k),hy:lerp2(6,2,k)+3*n,ha:8*k-10*n,lean:-4*k,by:1,
+eye:n>.3||blink(f,34)?"shut":k>.5?"open":"calm",lx:k>.8?Math.round(flip(f,14)):0}}});let STUCKIN={rot:-96*DEG,dy:3,hx:2,hy:-2,wing:0,eye:"x",noshadow:1};add("dive","Getting around",
+"Dives into it. It was three centimetres deep",{len:120,once:1,bg:(d,f)=>pool3(d,go(f,0,6)*(1-go(f,104,118)),f),pose:f=>{let w=f>24&&f<62?Math.sin(f*.9):0;return{...glide(f,[0,{dy:-14,
+rot:-50*DEG,wing:.8,eye:"happy",l1x:8,l2x:10,l1y:-4,l2y:-4,noshadow:1}],[10,STUCKIN],[62,STUCKIN],[74,{rot:0,dy:-5,by:4,eye:"wide",wing:.5}],[80,{by:6,hy:4,eye:"x"}],[92,{by:6,hy:4,
+eye:"x"}],[104,{hy:-1}],[119,{}]),...f>12&&f<62?{l1x:3*w,l2x:-3*w,l1y:2*w,l2y:-2*w,eye:"x"}:{},tail:wag(f,106,118),face:f>92&&f<104?0:1}},fx:(d,f,P)=>{splash2(d,f-10,34,9),splash2(
+d,f-12,34,7),f>80&&f<94&&stars3(d,f,29+P.hx,21+P.hy)}}),add("carry","Bringing you things","Brings you something",{speed:1.2,pose:f=>({...A.walk.pose(f),ha:3}),held:(d,f,P,o)=>inBill(
+d,P,o?.item||"gift",1,8)});let LAY={hx:-6,hy:15,ha:-20,lean:-10};add("give","Bringing you things","Lays it down, and bows",{len:64,once:1,keep:1,pose:f=>{let k=bump3(f,4,14,20,28),
+b=bump3(f,36,42,48,58);return{...pose(LAY,k),...b>0?pose({hx:-3,hy:9,ha:-16,lean:-6},b):{},l1x:3*b,eye:b>.3?"shut":"calm",tail:wag(f,52,63)}},held:(d,f,P,o)=>{f<17&&inBill(d,P,o?.item||
+"gift",1,8)},fx:(d,f,P,o)=>{f>16&&ITEMS[o?.item||"gift"](d,8,55)}}),add("take","Bringing you things","Takes it, with a nod",{len:40,once:1,keep:1,pose:f=>{let n=bump3(f,0,4,5,10),k=bump3(
+f,8,18,22,34);return{...pose(LAY,k),hy:15*k+3*n,eye:n>.3?"shut":"calm",beak:f>14&&f<20?.6:0,tail:wag(f,30,39)}},held:(d,f,P,o)=>{f>19&&inBill(d,P,o?.item||"gift",1,8)},fx:(d,f,P,o)=>{
+f<20&&ITEMS[o?.item||"gift"](d,8,55)}});let penny=(d,x,y,k=1)=>{x=Math.round(x),y=Math.round(y);let w=Math.abs(k);w>.7?inked(d,x-4,y-8,COIN2,COINS):part3(d,l=>ell(l,x,y-4,Math.max(
+.8,3.4*w),3.6),GOLD4)};add("coin","Bringing you things","Finds a coin in the puddle, and holds it up",{len:72,once:1,keep:1,bg:(d,f)=>puddle(d,go(f,0,8)*(1-go(f,40,56)),f),pose:f=>({
+...glide(f,[0,{}],[8,OVERIT],[15,DUNKED],[25,DUNKED],[34,{hy:-3,hx:-1,ha:14,lean:4}],[48,{hy:-2,ha:8}],[60,{...reach3(8,47,-26),lean:-8}],[71,{}]),eye:f>13&&f<27?"shut":f>34&&f<50?
+"happy":"open",tail:f>14&&f<26?1.6*Math.sin(f*1.6):wag(f,36,48)}),fx:(d,f,P)=>{splash2(d,f-14),splash2(d,f-26);let[x,y]=tip2(P);f>25&&f<60?(penny(d,x-1,y+5,1),f>34&&f<48&&star(d,x-
+3,y-2,f%8<4?2:1)):f>59&&penny(d,8,55)}});let dines=(id3,name,item,crumbs,at0=[8,55])=>{add(id3,"Eating",name,{len:88,once:1,item,at:at0,back:"gone",pose:f=>{let n=Math.max(...[2,18,
+34].map(s=>bump3(f,s,s+5,s+6,s+11))),w=bump3(f,54,60,72,80),up=[12,28,44].reduce((q,s)=>q+bump3(f,s,s+3,s+5,s+8),0);return{...pose({...reach3(at0[0]+2,at0[1]-5,-34),lean:-8},n),hy:pose(
+{...reach3(at0[0]+2,at0[1]-5,-34)},n).hy+(up>.3&&f%4<2?1:0),beak:n>.8?.5:up>.3&&f%4<2?.3:0,arm:1.25*w+(w>.9?.07*Math.sin(f*1.3):0),eye:up>.3||w>.4?"shut":f>78?"happy":"calm",tail:wag(
+f,76,87)}},fx:(d,f,P)=>{bitten(d,item,...at0,f<7?1:f<23?.7:f<39?.4:0);for(let s of[7,23,39]){let k=f-s;if(k>=0&&k<7)for(let i of[-1,0,1])raw(d,at0[0]+i*(2+k),50-5*arc(k/7)+k*.6,crumbs)}
+let w=bump3(f,58,61,70,74);if(w>.1){let[x,y]=hand(P);grow(d,w,x,y,l=>part3(l,m=>poly(m,[[x-4,y-4],[x+3,y-3],[x+2,y+3],[x-3,y+2]]),LINEN,{tidy:!1}))}}})};dines("eat","Eats some brea\
+d, and dabs his bill","bread","#e6b06a"),dines("eat-sandwich","Has a cucumber sandwich","sandwich","#c9f2a8"),dines("eat-tart","Has a cherry tart","tart","#d62f3f"),add("eat-peas",
+"Eating","Catches his peas, if nobody is looking",{len:96,once:1,item:"peas",at:[8,55],back:"gone",pose:f=>{let g=f%24,i=f/24|0,n=f<72?bump3(g,0,4,5,9):0,u=f<72?bump3(g,6,11,17,21):
+0,z=bump3(f,74,78,90,95);return{...pose({...reach3(10,49,-34),lean:-7},n),...u>n?{hx:1*u,hy:-2*u,ha:26*u,lean:4*u}:{},beak:g>6&&g<18&&f<72?.7:0,face:f>77&&f<86?-1:f>74&&f<90?0:1,eye:u>
+.5||f>76&&f<88?"open":f>88?"happy":"calm",ly:u>.5?-1:0,tail:wag(f,86,95)}},fx:(d,f,P)=>{let i=Math.min(3,f/24|0),g=f%24,left=[1,.7,.35,0][i]-(g>6&&i<3?.32:0);if(f<92&&sunk(d,1-go(f,
+82,91),9,l=>ITEMS.peas(l,8,55,Math.max(0,left))),f<72&&g>5&&g<18){let t=(g-5)/12,[x,y]=tip2(P);pea(d,lerp2(10,x+1,t),lerp2(46,y,t)-26*arc(t))}}}),add("drink","Eating","Drinks from \
+his puddle",{len:72,once:1,bg:(d,f)=>puddle(d,go(f,0,8)*(1-go(f,54,70)),f),pose:f=>{let a2=bump3(f,6,12,16,22)+bump3(f,30,36,40,46),b=bump3(f,20,25,28,32)+bump3(f,44,49,54,60);return{
+...pose({...reach3(PUD+1,54,-34),lean:-10},a2),...b>.05?{hy:-2*b,ha:30*b,lean:4*b}:{},beak:a2>.8?.25:0,eye:a2+b>.5?"shut":"calm",tail:wag(f,60,71)}},fx:(d,f)=>{for(let s of[12,36]){
+let k=f-s;if(k>0&&k<8)for(let u of[-1,1])raw(d,PUD+u*(3+k),55,WHITE2)}}}),add("hungry","Hungry","Would not say no to a sandwich",{len:96,pose:f=>{let k=bump3(f,48,54,78,86);return{
+...breathe(f),face:k>.6?0:1,hy:1+2*k,arm:1*bump3(f,6,14,40,48),ha:f<46?6:0,eye:k>.5?"sad":f<46?"open":"calm"}},fx:(d,f)=>{let k=Math.min(ramp(f,2,9),1-ramp(f,86,93));bubble(d,-7,2,
+20,13,(x,y)=>ITEMS.sandwich(d,x+9,y+10),k)}}),add("tummy","Hungry","That was not his tummy. Goodness, no",{len:64,pose:f=>{let s=f>6&&f<20?Math.sin(f*2.4):0,k=bump3(f,20,26,52,60);
+return{sq:s>0?1:0,face:k>.6?-1:k>.2?0:1,hy:-2*k,arm:.9*bump3(f,2,8,50,60),ly:k>.6?-1:1,eye:f>8&&f<22?"wide":k>.6?"half":"calm",tail:k>.6?1:0}},fx:(d,f)=>{for(let s of[6,12,17]){let k=f-
+s;if(k>=0&&k<6)for(let[x,r2]of[[16-k,[".#","#.",".#"]],[60+k,["#.",".#","#."]]])art(d,x,42,r2,{"#":"#cfc8ff"})}}}),add("table","Hungry","Has laid the table, just in case",{len:96,item:"\
+plate",at:[6,55],bg:d=>ITEMS.plate(d,6,55),pose:f=>{let k=bump3(f,10,20,34,42),w=bump3(f,58,66,82,90);return{...breathe(f),hx:-3*k,hy:7*k,ha:-14*k,lean:-4*k,ly:1,lx:w>.5?0:-1,face:w>
+.5?0:1,eye:k>.6||w>.5?"sad":"open"}},fx:(d,f)=>{f>12&&f<36&&star(d,8,51,f%12<6?1:0)}}),add("beg","Hungry","Passes the hat round",{len:64,item:"hat",at:[5,55],bg:d=>ITEMS.hat(d,5,55),
+pose:f=>{let k=bump3(f,4,12,22,30),n=bump3(f,40,45,50,58);return{...pose({hx:-2,hy:7,ha:-14,lean:-5},k),hy:7*k+3*n,face:f>34&&f<60?0:1,eye:k>.4||n>.4?"shut":f>32?"sad":"calm"}},fx:(d,f,P)=>{}}),
+ITEMS.hat=(d,x,y)=>{part3(d,l=>{rect(l,x-7,y-6,15,2),rect(l,x-4,y-4,9,5)},["#17142b","#2b2747","#474074"],{tidy:!1}),rect(d,x-5,y-6,11,1,"#0c0a18"),rect(d,x-4,y-4,9,1,REDS2[1])},add(
+"over","Looking after him","Looks over the edge, twice, to be sure",{len:192,about:"Quiet hours: he only wants to know if all is well",pose:f=>({level:1,...glide(f,[0,{sunk:38}],[12,
+{sunk:38}],[30,{sunk:20,eye:"open"}],[56,{sunk:20,eye:"open"}],[64,{sunk:20,face:-1,eye:"open"}],[88,{sunk:20,face:-1,eye:"open"}],[96,{sunk:17,face:0,eye:"happy"}],[112,{sunk:17,face:0,
+eye:"happy"}],[124,{sunk:38,face:1}],[148,{sunk:38,face:1}],[156,{sunk:22,eye:"wide"}],[170,{sunk:22,eye:"wide"}],[186,{sunk:38}],[192,{sunk:38}])})}),add("full","Looking after him",
+"Could not possibly. Well, one more",{len:96,pose:f=>({by:6,sq:-1+(wave2(f/2,2)>.2?1:0),hy:3,hx:1,arm:.86*bump3(f,6,14,44,52),eye:f>60&&f<82?"open":"happy",beak:f>34&&f<39?.5:0,face:f>
+62&&f<80?0:1}),fx:(d,f,P)=>{if(f>34&&f<46){let[x,y]=tip2(P),k=f-34;part3(d,l=>ell(l,x-2-k*.8,y-k*1.2,1.4+k*.06,1.4+k*.06),["#a9e0ff","#dff0ff",WHITE2],{tidy:!1})}}});let HOOP=(d,x)=>{
+part3(d,l=>{rect(l,x-5,45,11,1),rect(l,x-5,45,1,11),rect(l,x+5,45,1,11)},[GREY[1],WHITE2,WHITE2],{tidy:!1})};add("ball","Looking after him","Plays croquet, and lets you win",{len:112,
+once:1,item:"ball",at:[14,55],bg:(d,f)=>sunk(d,Math.min(go(f,0,10),1-go(f,98,110)),12,l=>HOOP(l,-4)),pose:f=>{let k=bump3(f,14,24,25,28),h=bump3(f,26,29,32,40),c=bump3(f,48,54,76,84),
+r2=bump3(f,84,90,96,106);return{...pose({hx:4,hy:6,ha:-10,lean:3},k),...h>.05?{...pose({...reach3(16,49,-30),lean:-9},h)}:{},arm:c>.1?(.95+.14*Math.sin(f*1.6))*c:0,eye:c>.4?"happy":
+"open",tail:wag(f,50,80),ly:1,hy:h>.05?pose({...reach3(16,49,-30)},h).hy:6*k+0*r2}},fx:(d,f)=>{let p=f<29?[14,0]:f<48?[lerp2(14,-12,go(f,29,50)),-f/3]:f<84?[-11,0]:[lerp2(-11,14,go(
+f,86,108)),f/3];ITEMS.ball(d,p[0],55,p[1]),f>38&&part3(d,l=>rect(l,-9,45,1,11),[GREY[1],WHITE2,WHITE2],{tidy:!1})}}),add("grow","Looking after him","Grows a little, and hopes it is\
+ no trouble",{len:56,once:1,pose:f=>{let k=bump3(f,4,18,40,52),s=f>6&&f<30?Math.sin(f*2):0;return{sq:-2*k,hy:-5*k,wing:k*.5+.1*s,ha:8*k,face:f>28&&f<46?0:1,eye:k>.4?f<28?"wide":"ha\
+ppy":"open"}},fx:(d,f)=>{for(let i=0;i<8;i++){let k=f-6-i*3;k>0&&k<18&&star(d,38+26*Math.cos(i*2.4),52-k*2.2,k>5&&k<12?1:0)}confetti(d,f,38,12,28)}}),add("quiet","Looking after him",
+"Not a sound. You have his word",{len:96,pose:f=>({by:6,hy:2,...breathe(f),arm:1.24*bump3(f,10,18,40,50),face:f>20&&f<38?0:1,eye:f>20&&f<38?"open":blink(f,60,80)?"shut":"calm"})}),
+add("tunes","Listening to music","Winds up his music box",{len:64,item:"musicbox",at:[2,55],bg:(d,f)=>{ITEMS.musicbox(d,2,55,TAU4*f/32),tones2(d,f,[[0,-4,44,-1,0,3],[20,3,44,1,1,0],
+[34,-2,44,-1,1,2]])},pose:f=>{let s=Math.sin(TAU4*f/32);return{hx:Math.round(2.4*s),hy:2+Math.round(Math.abs(s)),ha:6*s,lean:3*s,l1y:-2*tapping(f),tail:f%16<8?0:1,eye:"shut"}}}),add(
+"nod","Listening to music","Conducts, only a little",{len:64,pose:f=>{let s=f%16/16;return{arm:.8+.42*Math.abs(Math.sin(Math.PI*s)),hy:Math.round(1.6*kick(f)),hx:Math.round(1.2*sway(
+f)),lean:2*sway(f),eye:f>36?"shut":"happy"}},fx:(d,f,P)=>{let[x,y]=hand(P);line3(d,x,y,x-6,y-5,INK13,2),line3(d,x,y-1,x-6,y-6,WHITE2)},bg:(d,f)=>tones2(d,f,[[0,14,20,-1,0,0],[32,34,
+18,1,1,1]])});let PEER={...reach3(4,38,6),lean:-5};add("mind",YOURS,"Reads along, if you do not mind",{len:96,pose:(f,o={})=>o.gaze?{eye:blink(f,40)?"shut":"open"}:{...glide(f,[0,{}],
+[14,PEER],[44,{...PEER,hx:PEER.hx+3}],[60,{...PEER,hx:PEER.hx+3}],[70,{hy:3,ha:-8}],[76,{hy:3,ha:-8}],[96,{}]),lx:f<60?-1+1.6*ramp(f,14,50):0,ly:f<60?1:0,eye:f>64&&f<80||blink(f,30)?
+"shut":"open",tail:wag(f,80,92)}}),add("well",YOURS,"Very well put",{len:40,once:1,pose:f=>{let c=bump3(f,6,12,28,36);return{arm:(.95+.14*Math.sin(f*1.6))*c,hy:2*bump3(f,2,6,8,14),
+face:f>8&&f<32?0:1,eye:"happy"}}}),ITEMS.typer=(d,x,y,f=-1)=>{let t=f>=0?Math.round(6*ramp(f%96,0,64)):0;part3(d,l=>rect(l,x-4-t+3,y-17,9,9),[PAPER2,PAPER2,WHITE2],{tidy:!1});for(let i=0;i<
+3;i++)rect(d,x-t+1,y-15+i*2,[6,5,Math.min(6,t)][i],1,"#8f8bb8");part3(d,l=>rect(l,x-8-t+3,y-10,17,2),GREY,{tidy:!1}),part3(d,l=>poly(l,[[x-6,y-8],[x+6,y-8],[x+9,y+.9],[x-8,y+.9]]),
+PINE,{tidy:!1});for(let[i,j]of[[-5,-4],[-2,-4],[1,-4],[4,-4],[-4,-2],[-1,-2],[2,-2],[5,-2]])rect(d,x+i,y+j,2,1,PAPER2)};let TYPED=[6,16,26,38,48,58],keyAt=f=>Math.max(...TYPED.map(
+s=>bump3(f,s-4,s,s+1,s+5)));add("types",YOURS,"Types a copy, for his records",{len:96,item:"typer",at:[2,55],high:18,bg:(d,f)=>ITEMS.typer(d,2,55,f),pose:f=>{let k=keyAt(f),at0={...reach3(
+9,lerp2(41,49,k),-34),lean:-7};return{...glide(f,[0,at0],[64,at0],[72,{hx:-4,hy:5,ha:-4}],[86,{hx:-4,hy:5,ha:-4}],[96,at0]),ly:f>68?0:1,lx:-1,eye:f>74&&f<88?"happy":k>.7?"half":"op\
+en",tail:wag(f,74,86)}},fx:(d,f)=>{f>66&&f<72&&star(d,10,40,1,WHITE2)}}),add("homage","With the others","Bows, as it should be done",{reward:"tip",len:60,once:1,keep:1,pose:f=>{let k=bump3(
+f,6,18,42,54);return{...pose({hx:-4,hy:17,ha:-30,lean:-10,l1x:-5,wing:.3},k),eye:k>.4?"shut":"calm"}}}),add("dine","With the others","Eats at a table, with a napkin",{reward:"tip",
+len:46,once:1,keep:1,pose:f=>{let k=bump3(f,0,7,11,18),ch=f>16&&f<34?1:0,c=ch*(f%6<3?1:0);return{hx:-4*k,hy:12*k+c,ha:-10*k,beak:bump3(f,3,7,9,12)+.3*c,arm:1.25*bump3(f,30,34,38,44),
+eye:f<5?"open":f<14?"calm":f<42?"happy":"open"}},neck:(d,f,P)=>part3(d,l=>poly(l,[[20+P.hx*.4,38+P.hy*.5],[32+P.hx*.4,38+P.hy*.5],[25+P.hx*.3,46]]),LINEN,{tidy:!1})}),add("sing","W\
+ith the others","Hums along, in tune",{pose:f=>{let k=.5+.5*wave2(f,4,-.2);return{hy:-2-Math.round(k),hx:wave2(f),ha:8+4*k,lean:3+2*wave2(f),beak:.2+.4*k,arm:1,eye:"shut"}}});let sweat=(d,f,x,y)=>{
+for(let i=0;i<3;i++){let k=(f+i*5)%15;k<10&&drop2(d,x+[4,0,8][i]+k*[.7,0,1][i],y-[2,4,0][i]-5*arc(k/14))}};add("scared","With the others","Oh dear. Oh dear, oh dear",{pose:f=>{let t=f%
+4<2?1:0;return{dx:t,hx:3,hy:-2,lean:5,arm:1.2,tail:t,eye:"wide",lx:-1,l1x:1,l2x:1}},bg:(d,f,P)=>sweat(d,f,36+P.hx,22+P.hy)}),add("flee","With the others","Runs, but lets the others\
+ go first",{len:48,speed:3,pose:f=>{let back4=f>19&&f<39?f>22&&f<36?-1:0:1;return{...step3(f,3,6,4),dy:f%3<1?-1:0,hx:-2,hy:0,lean:-4,face:back4,wing:.55+.35*wave2(f,8),beak:.4,eye:"\
+wide"}},bg:(d,f,P)=>sweat(d,f,37+P.hx,22+P.hy),fx:(d,f,P,o)=>{DUSTS(d,f),plume(d,f-6,54,34,1,o)}});let FLATOUT={by:6,hx:-7,hy:19,wing:0};add("ko","With the others","Is bowled over",
+{len:72,once:1,hold:1,pose:f=>{let t=ramp(f,3,21),k=go(f,17,22),b=arc(ramp(f,21,28));return{...pose(FLATOUT,k),rot:f<21?-2*TAU4*ease3(t):0,dy:-24*arc(t)-4*b,sq:f>20&&f<24?2:0,wing:f<
+21?.9*bump3(f,3,7,16,21):.35*(1-go(f,21,34)),beak:f<24?.8:0,eye:f<4?"wide":"x"}},fx:(d,f,P,o)=>{dust(d,f-21,36,20);for(let i=0;i<4;i++)plume(d,f-6-i*3,34+i*5,26+i%2*5,i%2?1:-1,o);f>
+26&&stars3(d,f,28+P.hx,21+P.hy,8*ramp(f,26,34))}}),add("getup","With the others","Gets up. No harm done, really",{len:56,once:1,pose:f=>{let k=1-go(f,14,28),s=f>28&&f<36?Math.sin(f*
+2):0;return{...pose(FLATOUT,k),lean:4*s,wing:.3*Math.abs(s),tail:2*s,arm:.95*bump3(f,38,42,47,54),face:f>40&&f<52?0:1,eye:f<8?"x":f<16?"shut":f>38?"happy":s?"shut":"open"}},fx:(d,f,P,o)=>plume(
+d,f-30,44,32,1,o)}),add("leap","With the others","Jumps off the edge, eyes shut",{len:28,once:1,pose:f=>{let c=bump3(f,0,7,8,11),t=ramp(f,9,26),e2=go(f,18,27);return{by:4*c,hy:4*c-
+e2,lean:12*bump3(f,9,13,16,25),dy:f>9?-18*arc(t*.62)+9*e2:0,rot:-14*DEG*e2,wing:f>8?lerp2(.3+.7*Math.abs(Math.sin(f)),1.05,e2)*go(f,8,12):0,l1x:3*t,l1y:3*t,l2y:4*t,eye:f<5?"open":f<
+20?"shut":"wide",ly:f<9?1:0,noshadow:f>10?1:0}},fx:(d,f)=>dust(d,f-10,42,10)}),add("cheer","With the others","Celebrates, within reason",{len:48,pose:f=>{let h=Math.abs(Math.sin(TAU4*
+f/24)),s=wave2(f,2);return{dy:-5*h,by:h<.15?2:0,arm:.95+.16*Math.sin(TAU4*f/6),lean:2*s,hx:Math.round(-1.5*wave2(f,4)),l1y:2*h,l2y:2*h,tail:f%6<3?1:-1,eye:f%24<12?"happy":"shut"}},
+fx:(d,f)=>{confetti(d,f,60,4,6),confetti(d,f,14,0,28)}});let rays=(d,k,x,y,c="#ffe08a")=>{if(k>.05)for(let i=0;i<12;i++){let a2=i*TAU4/12,r2=27+(i%2?4:0),u=[Math.cos(a2),Math.sin(a2)*
+.85];line3(d,x+u[0]*r2,y+u[1]*r2,x+u[0]*(r2+7*k),y+u[1]*(r2+7*k),c)}};add("hero","With the others","Stands with the heroes",{len:80,once:1,pose:f=>{let k=bump3(f,6,16,64,76),c=bump3(
+f,0,5,6,10);return{by:3*c,lean:8*k,hy:-4*k+2*c,hx:1*k,arm:.92*k,l2x:-4*k,tail:k,eye:k>.5?"open":"calm"}},bg:(d,f)=>rays(d,bump3(f,14,20,58,66),37,34),fx:(d,f)=>twinkle2(d,f,[[6,12,
+0],[64,16,16]])}),add("takeoff","With the others","Takes off, straight up",{len:32,once:1,pose:f=>{let c=bump3(f,0,6,8,11),k=go(f,9,28),F=FLY(f+4),s=Math.sin(TAU4*f/5);return{by:4*
+c,hy:lerp2(4*c,F.hy,k),hx:F.hx*k,dy:Math.round(F.dy*k),rot:26*DEG*bump3(f,9,14,18,28),wing:f>7?lerp2(.5+.55*s,F.wing,go(f,24,31)):0,l1x:9*k,l2x:12*k,l1y:-5*k,l2y:-5*k,eye:f<9?"open":
+f<22?"wide":"calm",noshadow:k>.5?1:0}},fx:(d,f,P,o)=>{dust(d,f-10,40,12),plume(d,f-12,46,36,1,o)}}),add("touchdown","With the others","Lands on his heels",{len:44,once:1,pose:f=>{let k=1-
+go(f,0,14),F=FLY(f),s=Math.sin(TAU4*f/5),b=bump3(f,2,7,18,28),q=bump3(f,13,16,20,28);return{dy:Math.round(F.dy*k),hx:F.hx*k+2*b,hy:F.hy*k-b,lean:16*b,wing:lerp2(.7+.3*s,F.wing,k>.8?
+1:0)*(1-go(f,22,30)),l1x:9*k-7*b,l2x:12*k-8*b,l1y:-5*k,l2y:-5*k,by:2*q,tail:wag(f,32,43),eye:f<16?"wide":f<28?"shut":"calm",noshadow:k>.5?1:0}},fx:(d,f)=>{dust(d,f-13,30,12),dust(d,
+f-18,24,10)}}),add("slip","With the others","Slips on the ice",{len:100,once:1,pose:f=>{let a2=bump3(f,0,3,22,26),k=go(f,24,36),u=go(f,72,86),q=k*(1-u);return{l1x:a2*7*Math.sin(f*1.5)-
+8*q,l2x:-a2*7*Math.sin(f*1.5)-5*q,l1y:a2*Math.min(0,3*Math.cos(f*1.5)),l2y:-a2*Math.max(0,3*Math.cos(f*1.5)),lean:a2*7*Math.sin(f/3),rot:62*DEG*q,dy:-15*arc(ramp(f,24,38))+q-3*arc(
+ramp(f,38,44)),hx:a2*3*Math.sin(f/2.4)+q,hy:3*a2,wing:a2*(.7+.3*wave2(f,8))+.45*q,far:a2,beak:f<40?.7:0,face:f>86&&f<96?0:1,eye:f<38?"wide":f<66?"x":f<74?"shut":f>84?"happy":"calm",
+tail:wag(f,86,98)}},fx:(d,f,P,o)=>{if(dust(d,f-37,44,12),f>42&&f<70&&stars3(d,f,48,16,8*Math.min(ramp(f,42,48),1-ramp(f,64,70))),plume(d,f-38,58,44,1,o),f<24)for(let i=0;i<3;i++){let k=(f+
+i*4)%12/12;rect(d,44+k*12,55-5*arc(k),1,1,WHITE2)}}});let FID=(d,dx=0,dy=0)=>{let x=17+dx,y=39+dy;line3(d,x-5,y-3,x-14,y-7,INK13,1),line3(d,x-5,y-1,x-14,y-5,INK13,1),line3(d,x-5,y,
+x-14,y-4,INK13,1),line3(d,x-5,y-2,x-14,y-6,WOOD3[2]),line3(d,x-5,y-1,x-14,y-5,WOOD3[1]),part3(d,l=>rect(l,x-16,y-8,2,3),WOOD3,{tidy:!1}),part3(d,l=>{ell(l,x+2.4,y+1.6,4.4,3.8),ell(
+l,x-3.4,y-1,3.2,3)},["#7a3514","#b8571f","#e98a42"]),line3(d,x+3,y+1,x-5,y-2,"#f3ead0"),put2(d,x+1,y+3,INK13),put2(d,x+3,y-1,INK13)},bowIn=(d,P,s)=>{let[x,y]=hand(P);line3(d,x+2,y+
+5,x-7,y-11,INK13,3),line3(d,x+2,y+5,x-7,y-11,WOOD3[2]),line3(d,x+1,y+5,x-8,y-11,WHITE2)},fiddling=f=>({arm:1+.1*Math.sin(TAU4*f/16),hx:-1+Math.round(wave2(f,1)),hy:3+(f%16<4?1:0),ha:-6+
+3*wave2(f,1),lean:2.4*wave2(f,1),l1y:-2*tapping(f),eye:f%64>34?"shut":"happy"}),played2={held:(d,f,P)=>{FID(d,P.hx+1,P.hy-3)},fx:(d,f,P)=>bowIn(d,P)};add("fiddle","Small moments","\
+Plays the violin",{len:64,keep:1,pose:fiddling,...played2,bg:(d,f)=>tones2(d,f,[[0,-4,26,-1,0,3],[22,8,16,-1,1,0],[34,-8,34,1,0,2]])}),add("fiddle-wait","With the others","Waits wi\
+th his violin",{len:96,keep:1,pose:f=>({...breathe(f),arm:.92,hx:-1,hy:3,ha:-6,face:1,lx:f>20&&f<48?1:f>60&&f<86?-1:0,eye:f%48>44?"shut":"open"}),...played2}),add("bows","With the \
+others","Good day, Gus",{len:48,once:1,keep:1,pose:f=>{let k=bump3(f,6,16,26,36);return{...pose({hx:-4,hy:12,ha:-22,lean:-8,l1x:-4},k),arm:.9*bump3(f,2,8,34,44),eye:k>.3?"shut":"ca\
+lm"}}}),add("glove","With the others","Lays his glove down. He has thought about this",{len:88,once:1,keep:1,pose:f=>{let k=bump3(f,26,38,44,54);return{...pose({...reach3(6,47,-26),
+lean:-8},k),arm:1*bump3(f,2,8,12,20),face:f>66&&f<80?0:1,hy:k?pose({...reach3(6,47,-26)},k).hy:-2*bump3(f,56,62,80,87),eye:k>.8?"shut":"open"}},held:(d,f,P)=>{f>9&&f<41&&inBill(d,P,
+"glove",go(f,9,14),5)},fx:d=>{},bg:(d,f)=>{f>40&&ITEMS.glove(d,6,55)}}),add("spare","With the others","Has a second glove with him",{len:80,once:1,keep:1,pose:f=>({arm:1*bump3(f,34,
+40,66,76),hy:2*bump3(f,18,22,26,32),face:f>8&&f<26?0:1,eye:f<14?"wide":f<32?"half":f>48&&f<60?"shut":"calm"}),fx:(d,f,P)=>{let k=Math.min(go(f,38,44),1-go(f,68,74));if(k>.1){let[x,
+y]=hand(P);grow(d,k,x,y,l=>ITEMS.glove(l,x-4,y+3))}}}),add("waits","With the others","Holds out his wing and waits",{len:64,keep:1,pose:f=>({...breathe(f),arm:.9+.03*wave2(f,4),lean:-2,
+hy:0,l1y:f%16<3?-1:0,eye:blink(f,20,52)?"shut":"half"})}),add("tug","With the others","Has hold of the other end",{len:32,keep:1,pose:f=>{let s=wave2(f,6),q=Math.sin(TAU4*f/8);return{
+...reach3(5+1.4*q,33,-4),lean:6+3*q,by:1,l1x:-4,l2x:3,tail:q>0?1:-1,wing:.2+.12*q,eye:"shut"}},held:(d,f,P)=>{let[x,y]=tip2(P);part3(d,l=>rect(l,x-13,y-1,15,4),["#c98f4e","#e6b06a",
+"#ffe0a8"],{tidy:!1})}}),add("yours","With the others","Here, have mine as well",{len:64,once:1,keep:1,pose:f=>{let k=bump3(f,14,26,34,44),n=bump3(f,48,52,55,60);return{...pose({...reach3(
+6,48,-26),lean:-8},k),eye:n>.4?"shut":f>40?"happy":"calm",tail:wag(f,44,62),hy:k?pose({...reach3(6,48,-26)},k).hy:3*n}},held:(d,f,P)=>{if(f<30){let[x,y]=tip2(P);part3(d,l=>rect(l,x-
+4,y-1,6,4),["#c98f4e","#e6b06a","#ffe0a8"],{tidy:!1})}},bg:(d,f)=>{f>29&&f<58&&part3(d,l=>rect(l,3,52,6,4),["#c98f4e","#e6b06a","#ffe0a8"],{tidy:!1})}}),add("tuts","With the others",
+"Tut, tut",{len:48,once:1,keep:1,pose:f=>{let s=f>8&&f<38?Math.sin(TAU4*f/10):0;return{hx:Math.round(1.6*s),hy:1,arm:1.05*bump3(f,2,8,38,46),eye:f>6&&f<40?"shut":"half"}},fx:(d,f)=>shout3(
+d,-6,16,"TUT TUT",Math.min(ramp(f,6,10),1-ramp(f,34,40)),"#fff3d6")}),add("after","With the others","After you",{len:64,once:1,keep:1,pose:f=>{let k=bump3(f,6,16,46,58);return{...pose(
+{hx:3,hy:8,ha:-14,lean:4,l2x:4},k),arm:.86*k,eye:k>.5?"shut":"calm",tail:k>.5?1:0}}});let flake=(d,x,y,n)=>art(d,x-2,y-2,n?["#.#.#",".###.","#####",".###.","#.#.#"]:["..#..",".#.#.",
+"#.#.#",".#.#.","..#.."],{"#":"#dff5ff"});add("flake","In winter","Studies a snowflake until it is gone",{len:88,once:1,pose:f=>({arm:.92*bump3(f,6,16,72,82),hy:2*bump3(f,38,46,60,
+66),hx:-1*bump3(f,38,46,60,66),ly:f<34?-1:1,lx:-1,eye:f>66&&f<80?"sad":f>40&&f<58?"happy":"open"}),fx:(d,f,P)=>{let[x,y]=hand(P),k=ramp(f,0,36);f<36?flake(d,lerp2(2,x-1,k)+5*Math.sin(
+f/6)*(1-k),lerp2(-14,y-4,k),f%12<6):f<56?flake(d,x-1,y-4,1):f<63?flake(d,x-1,y-4,0):f<74&&drop2(d,x-1,y+(f-63)*1.2)}});let SNOW=["#b9c9e6","#eaf2ff","#ffffff"],SNOWDUCK=(d,x,k)=>{sunk(
+d,k[0],12,l=>part3(l,m=>{blob(m,[[x-9,47],[x,45],[x+10,42],[x+8,50],[x+4,55.9],[x-6,55.9]])},SNOW)),k[1]>.1&&grow(d,k[1],x-5,46,l=>part3(l,m=>ell(m,x-5,40,5,5),SNOW)),k[2]>.1&&(rect(
+d,x-6,38,1,2,INK13),part3(d,l=>rect(l,x-14,40,5,2),OR,{tidy:!1}),part3(d,l=>{rect(l,x-10,44,10,2),rect(l,x-3,45,2,6)},REDS2,{tidy:!1}))};add("snowduck","In winter","Builds a duck, \
+and gives it his scarf",{len:120,once:1,keep:1,pose:f=>{let n=[8,26,44].reduce((q,s)=>Math.max(q,bump3(f,s,s+5,s+7,s+13)),0),b=bump3(f,74,82,90,100);return{...pose({hx:-4,hy:9,lean:-8,
+ha:-14},n),...b>.05?pose({hx:-2,hy:7,ha:-16,lean:-5},b):{},eye:b>.4?"shut":f>62&&f<74?"happy":"calm",tail:wag(f,60,74)}},bg:(d,f)=>{let g=1-ramp(f,106,119),t=layer();SNOWDUCK(t,0,[
+go(f,12,22),go(f,30,38),f>49?1:0]),lower(d,t,30*(1-g))}}),add("skate","In winter","Skates, one leg up",{len:48,speed:2.6,bg:(d,f)=>{for(let i=0;i<4;i++){let x=(f*2.6+i*31.2)%124.8-
+20,n=Math.min(6,(x+14)/2,(84-x)/2);n>1&&rect(d,x,57,n,1,"#bfe6ff")}},pose:f=>({lean:-8+2*wave2(f,1),l2x:9,l2y:-5+Math.round(wave2(f,1)),l1x:-1,wing:.32+.04*wave2(f,2),hx:-2,hy:1,tail:1,
+eye:f<30?"happy":"shut"})}),add("off","Switched off","Winds his watch, and goes to bed",{len:72,once:1,hold:1,pose:f=>{let w=bump3(f,0,7,20,28),k=go(f,34,48);return{arm:.98*w+(w>.9?
+.03*Math.sin(f*2):0),hy:3*w+LIE.hy*k+k,hx:LIE.hx*k,ha:-8*w,by:6*k,beak:bump3(f,27,30,33,37)*.7,eye:w>.4?"open":k>.3||f>27?"shut":"calm",ly:1}},fx:(d,f,P)=>{let k=Math.min(go(f,3,8),
+1-go(f,20,25));if(k>.1){let[x,y]=hand(P);grow(d,k,x,y,l=>ITEMS.watch(l,x-3,y+6))}}});let CUT=d=>d.map((c,i)=>i>=8008?0:c),scene=(d,f,L2,fn2,x=4)=>rises(d,go(f,0,12)*(1-go(f,L2-13,L2-
+1)),x,fn2),WATER3=["#2f62b8","#4f8fe0","#a9d8ff"],ICE=["#7fb2d8","#c6e8fb","#ffffff"],WALNUT=["#4d2c1c","#7a4a2e","#a8714a"],waves=(l,y,f,o=0,x0=-13,x1=84,C2=WATER3)=>part3(l,m=>{for(let x=x0;x<=
+x1;x++){let e2=clamp2(Math.min(x-x0,x1-x)/7),t=Math.round(y+1.5*Math.sin((x+f*.7+o)*TAU4/18)+9*(1-ease3(e2)));t<57&&rect(m,x,t,1,57-t)}},C2,{tidy:!1}),E=(id3,name,len,def)=>add(id3,
+EGG,name,{len,once:1,keep:1,...def}),framed=(l,x,y,w,h,C2=GOLD4,paper2=PAPER2)=>{part3(l,m=>rect(m,x-w/2-2,y-h-4,w+5,h+5),C2,{tidy:!1}),rect(l,x-w/2,y-h-2,w+1,h+1,INK13),rect(l,x-w/
+2+1,y-h-1,w-1,h-1,paper2)},EARS=(l,x,y,up)=>{let S="#8a6a4a",c="#5f4630",g=up?[[x-8,y-3],[x+8,y-3]]:0;part3(l,m=>{ell(m,x+2,y,5.4,5),up?(rect(m,x-1,y-14,3,11),rect(m,x+4,y-13,3,10)):
+(rect(m,x-12,y-4,11,3),rect(m,x-11,y+1,10,3))},["#8a6a4a","#d9b98a","#f3dcb4"],{tidy:!1,ink:c}),rect(l,x+1,y-2,2,2,c)};E("rabbit","Is it a duck?",136,{pose:f=>{let t=bump3(f,58,68,
+92,102);return{hx:-2,hy:2-3*t,ha:26*t+(f>24&&f<48?5*Math.sin(TAU4*f/12):0),lean:3*t,eye:f>70&&f<92?"wide":f>104&&f<122?"happy":"open",arm:.95*bump3(f,100,106,118,126)}},bg:(d,f)=>scene(
+d,f,136,l=>{rect(l,-2,40,2,17,WOOD3[1]),line3(l,-8,57,-3,30,WOOD3[0],2),line3(l,8,57,3,30,WOOD3[0],2),framed(l,0,38,24,24),EARS(l,2,27,f>64&&f<98)},0),fx:(d,f)=>{let k=Math.min(ramp(
+f,26,30),1-ramp(f,50,54)),m=Math.min(ramp(f,70,74),1-ramp(f,94,98));says5(d,27,8,"DUCK",k),says5(d,25,6,"RABBIT",m)}});let BRASS=["#9c6a1c","#d9a441","#ffe09a"],cog=(l,x,y,r2,a2,C2=BRASS)=>{
+part3(l,m=>{ell(m,x,y,r2,r2);for(let i=0;i<6;i++){let b=a2+i*TAU4/6;rect(m,x+(r2+.6)*Math.cos(b)-.5,y+(r2+.6)*Math.sin(b)-.5,2,2)}},C2,{tidy:!1}),rect(l,x,y,1,1,INK13)},tick=f=>Math.
+floor(f/4)*4;E("clockwork","Made in 1739",144,{pose:f0=>{let f=f0>118?f0:tick(f0),w=bump3(f0,14,18,112,120),n=bump3(f,48,56,60,68),run=f0>36&&f0<112;return{...n>.05?pose({...reach3(
+10,50,-34),lean:-8},n):{},hx:n>.05?pose(reach3(10,50,-34),n).hx:run?f%8<4?1:-1:0,face:f>72&&f<96&&f%16<8?-1:1,tail:run&&f%8<4?2:0,by:f0>98&&f0<112?3:0,l1y:run&&f%8<4?-2:0,l2y:run&&
+f%8>3?-2:0,wing:run&&f>68&&f%8<4?.3:0,eye:f0<14?"calm":w>.5?"open":f0>130?"happy":"calm",beak:n>.9?.5:0}},bg:(d,f)=>{let k=bump3(f,8,16,122,132);if(k>.1&&grow(d,k,47,36,l=>{let c=Math.
+cos((f<36?f:-f/3)*.4);rect(l,46,29,2,8,BRASS[0]),part3(l,m=>{for(let s of[-1,1])ell(m,47+s*4*Math.abs(c)+s,25,1.4+2.4*Math.abs(c),3.4)},BRASS,{tidy:!1})}),f<58)for(let[x,y]of[[4,55],
+[7,55],[10,55],[6,54]])f>36&&rect(d,x,y,2,1,GOLD4[1])},fx:(d,f)=>{let k=f-102;if(k>=0&&k<40){let y=Math.min(52,42+k*k*.3);cog(d,60+Math.min(k,14)*.5,y,2.6,k<14?k*.3:4)}f>36&&f<108&&
+f%8<3&&shout3(d,50,14,"TIC",1,BRASS[1])}});let RUBBER=SUITS.rubber.c,bathduck=(l,x,y,s=1)=>climb(l,x,9,(m,a2)=>{x=Math.round(a2),y=Math.round(y),part3(m,q=>{ell(q,x+1.5,y-3.4,6,3.6),
+poly(q,[[x+5,y-5],[x+9,y-8],[x+7,y-2]]),ell(q,x-3,y-9,3.6,3.4)},RUBBER[0],{tidy:!1}),rect(m,x-9,y-9,3,2,RUBBER[4][1]),rect(m,x-4,y-10,1,2,INK13)});E("cargo","They fell off a ship",
+160,{post:CUT,pose:f=>{let k=bump3(f,10,24,134,148);return{dy:-8*k+Math.round(1.4*Math.sin(TAU4*f/26)*k),rot:3*DEG*Math.sin(TAU4*f/26+1)*k,by:6*k,l1y:0,face:f>96&&f<128?-1:f>92&&f<
+132?0:1,hy:f>58&&f<74?4*bump3(f,58,62,68,74):0,eye:f>40&&f<56?"wide":f>58&&f<74?"shut":f>96?"happy":"open",noshadow:k>.3?1:0}},bg:(d,f)=>{let k=go(f,0,14)*(1-go(f,146,159));sunk(d,
+k,22,l=>{waves(l,42,f,4,-13,84,["#24508f","#3a74bd","#7fb6ea"]);for(let o of[0,30,60]){let x=-30+(f-o)*1.1;k>.6&&x>-26&&x<100&&bathduck(l,x,44+1.5*Math.sin((x+f*.7)/3),1)}})},fx:(d,f)=>{
+let k=go(f,0,14)*(1-go(f,146,159));sunk(d,k,14,l=>{waves(l,49,-f,0)});for(let o of[14,74]){let x=-30+(f-o)*1.3;k>.6&&x>-26&&x<98&&sunk(d,k,22,l=>{let t=layer();bathduck(t,x,53+Math.
+sin(f/5),1);for(let i=0;i<7696;i++)t[i]&&(l[i]=t[i])})}}});let rod=(l,x,y,f)=>{line3(l,x,-20,x,y-5,"#dcd8f0"),art(l,x-2,y-5,["..#..","..#..","#.#..","#.#..",".#..."],{"#":STEEL3[1]})};
+E("hook","Hooked",136,{pose:f=>{let u=go(f,44,66)*(1-go(f,100,116)),s=Math.sin(TAU4*f/24);return{dy:-20*u,rot:u>.2?5*DEG*s:0,l1y:3*u,l2y:3*u,l1x:2*s*u,l2x:-2*s*u,wing:f>42&&f<58?.7*
+Math.abs(Math.sin(f)):0,by:3*bump3(f,114,118,120,128),eye:f<38?f>18?"open":"calm":f<70?"wide":f<100?"half":"calm",ly:f<40?-1:0,face:f>74&&f<96?0:1}},neck:(d,f,P)=>{},fx:(d,f,P)=>{let u=go(
+f,44,66)*(1-go(f,100,116)),x=40,y=f<44?lerp2(-24,33,go(f,10,38)):f>116?lerp2(33,-24,go(f,118,134)):33-20*u,g=Math.min(go(f,0,8),1-go(f,126,135));if(f>8&&f<135&&rod(d,x,y,f),g>.1&&grow(
+d,g,x,34-20*u,l=>{let Y=Math.round(35-20*u);art(l,x-3,Y-4,["..ooo..",".oyyyo.","oy...yo","oy...yo","oy...yo",".oyyyo.","..ooo.."],{o:INK13,y:GOLD4[1]})}),f>70&&f<100){let[x2,y2]=tip2(
+P),k=Math.min(ramp(f,70,74),1-ramp(f,96,100));grow(d,k,x2,y2,l=>{line3(l,x2+1,y2,x2+1,y2+7,INK13),framed(l,x2+1,y2+21,11,11,WOOD3),word3(l,x2,y2+12,"7",REDS2[1])})}}});let HEAPS=[],
+HEAP=l=>{if(!HEAPS[0]){let h=layer();part3(h,m=>blob(m,[[-10,57],[-7,51],[2,45],[14,43],[26,44],[38,47],[48,52],[53,57]]),GOLD4,{tidy:!1});for(let r2=0;r2<5;r2++)for(let i=0;i<12;i++){
+let x=-10+i*5.6+r2%2*2.8,top=43+((x-18)/32)**2*14,y=top+r2*3.4;y<55.5&&x<52&&x>-7&&part3(h,m=>ell(m,x,y,3.2,i%3?1.7:2.6),["#c9851a","#ffc94d","#fff0a0"],{tidy:!1,ink:"#8a5510"})}HEAPS.
+push(h)}HEAPS[0].forEach((c,i)=>{c&&(l[i]=c)})};E("vault","A dip before breakfast",152,{post:CUT,pose:f=>{let j=ramp(f,24,44),down2=f>42&&f<78,up=bump3(f,80,92,122,136);return{...glide(
+f,[0,{}],[16,{}],[22,{by:4,hy:3}],[30,{dy:-26,rot:-20*DEG,wing:.9}],[44,{dy:26,dx:-14,rot:-100*DEG,wing:.1}],[78,{dy:34,dx:-16,rot:-100*DEG}],[80,{dy:30,dx:-14}],[94,{dy:5,dx:-12,by:3}],
+[122,{dy:5,dx:-12,by:3}],[136,{dy:0,dx:0}],[151,{}]),eye:f<22?"happy":f<78?"shut":f<122?"happy":"calm",beak:f>96&&f<112?.7:0,wing:f>24&&f<38?.8:f>96&&f<122?.4+.3*Math.sin(f/2):0,noshadow:f>
+20&&f<136?1:0,tail:wag(f,138,150)}},bg:(d,f)=>scene(d,f,152,l=>{part3(l,m=>blob(m,[[4,57],[10,46],[22,42],[36,43],[46,48],[52,57]]),["#a86f14","#dba02f","#ffd76a"])},20),fx:(d,f,P)=>{
+scene(d,f,152,l=>HEAP(l,f),20);let s=f-42;if(s>=0&&s<16)for(let i=0;i<9;i++){let a2=(i/8-.5)*2.6,x=14+a2*s*1.3,y=42-26*arc(s/18)*(1-Math.abs(a2)*.3);penny(d,x,y+4,Math.sin(s+i))}if(f>
+98&&f<112){let k=(f-98)%7,[x,y]=tip2(P);penny(d,x-4-k*1.8,y+4-4*arc(k/9),1)}}}),E("agent","The name is Dunk",152,{dress:f=>f>10&&f<142?{outfit:"tux"}:null,pose:f=>{let w=f>16&&f<58,
+t=bump3(f,60,66,116,126),a2=bump3(f,64,70,104,114);return{...w?step3(f,1.2,16,3):{},dx:w?lerp2(20,0,ramp(f,16,58)):f<16?20*go(f,4,14):0,arm:1.02*a2,hy:-1*t,face:f>112&&f<130?0:1,eye:t>
+.5?f>78&&f<100?"half":"open":"calm"}},bg:(d,f)=>{let k=go(f,4,14)*(1-go(f,136,148));if(k<.05)return;let x=38+(f<58?lerp2(20,0,ramp(f,16,58)):0),r2=33*k;ell(d,Math.min(x,53),27,r2+1,
+r2+1,INK13),ell(d,Math.min(x,53),27,r2,r2,"#f4f1ff"),ell(d,Math.min(x,53),27,r2-3,r2-3,"#ffffff")},fx:(d,f,P)=>{let k=Math.min(go(f,67,72),1-go(f,102,108));if(k>.1){let[x,y]=hand(P);
+grow(d,k,x,y,l=>{part3(l,m=>rect(m,x-9,y-1,8,2),NAVY,{tidy:!1}),rect(l,x-11,y-1,2,1,GOLD4[1])})}if(f>78&&f<98)for(let i=0;i<3;i++){let q=f-78-i*5;if(q>0&&q<12){let[x,y]=hand(P);drop2(
+d,x-12-q*1.2,y+q*q*.12-1,"#5b9bec")}}}});let DECOY=(l,x)=>{part3(l,m=>{poly(m,[[x-12,44],[x+6,43],[x+15,38],[x+12,47],[x+6,51],[x-8,51]]),poly(m,[[x-12,46],[x-12,32],[x-8,29],[x-3,
+30],[x-2,35],[x-4,46]])},WOOD3,{tidy:!1}),part3(l,m=>rect(m,x-18,34,6,3),["#8a5a3b","#c98f4e","#e6b06a"],{tidy:!1});for(let[u,v,w]of[[-4,46,9],[-9,48,8],[4,44,6],[-10,39,5]])rect(l,
+x+u,v,w,1,WOOD3[0]);rect(l,x-9,33,2,2,INK13),part3(l,m=>rect(m,x-12,51,24,2),WOOD3,{tidy:!1});for(let u of[-8,8])part3(l,m=>ell(m,x+u,54.6,2.2,2.2),REDS2,{tidy:!1})};E("decoy","She\
+ does not say much",160,{pose:f=>{let b=bump3(f,26,36,44,54),k=bump3(f,64,72,78,84),n=bump3(f,96,100,104,110);return{...pose({hx:-3,hy:9,ha:-18,lean:-6},b),arm:1*bump3(f,58,66,88,96),
+hx:-3*b-4*n,ha:-18*b-8*n,hy:9*b+2*n,face:f>128&&f<148?0:1,eye:b>.4?"shut":f>60&&f<94?"happy":f>110&&f<126?"wide":f>126?"shut":"open",tail:wag(f,60,90)}},bg:(d,f)=>scene(d,f,160,l=>{
+let t=f>100&&f<124?8*DEG*Math.sin((f-100)*.8)*(1-ramp(f,104,124)):0,m=layer();DECOY(m,0),m.forEach((c,i)=>{if(!c)return;let u=103-i%104+-71,j=(i/104|0)*104+u;u>=0&&u<104&&(l[j]=c)})},
+0),fx:(d,f)=>{let k=Math.min(ramp(f,66,70),1-ramp(f,86,92));k>0&&heart(d,20,10-(f-66)*.15,"#ff6b8a",k>.6),f>101&&f<114&&shout3(d,0,16,"TOK",Math.min(ramp(f,101,103),1-ramp(f,110,114)),
+WOOD3[2])}});let PRINT2=["#.#.#",".###.","..#.."],tracks=(l,f,a2,b)=>{for(let i=0;i<6;i++){let x=-12+i*9-f%45*0;i*9>=a2&&i*9<=b&&art(l,x,55+i%2,["###",".#."],{"#":"#2b2747"})}};E("\
+detective","The footprints",160,{dress:f=>f>8&&f<150?{outfit:"deer"}:null,pose:f=>{let k=bump3(f,20,32,96,104),s=f>40&&f<90?Math.sin(TAU4*f/25):0,w=bump3(f,108,114,124,130);return{
+...pose({...reach3(12,42,-20),lean:-8},k),hx:pose(reach3(12,42,-20),k).hx+4*s*k,l1x:w>.1?-5*w:0,l1y:w>.1?-4*w:0,hy:pose(reach3(12,42,-20),k).hy+5*w,face:f>132&&f<152?0:1,eye:w>.5||
+f>126&&f<140?"wide":f>140?"happy":"open",ly:1}},bg:(d,f)=>{let g=1-go(f,146,158);if(g>.1)for(let i=0;i<6;i++)f>6+i*3&&art(d,-12+i*7,55+i%2,["#.#","###",".#."],{"#":"#2b2747"+(g<1?"\
+88":"")})},held:(d,f,P)=>{let k=Math.min(go(f,12,20),1-go(f,100,108));if(k>.1){let[x,y]=tip2(P);grow(d,k,x,y,l=>{line3(l,x-1,y,x-5,y+3,INK13,3),line3(l,x,y,x-5,y+3,WOOD3[1]),part3(
+l,m=>ell(m,x-9,y+6,5,5),GOLD4),ell(l,x-9,y+6,3.6,3.6,"#bfe6ff"),art(l,x-11,y+4,["#...#","##.##","#####",".###.","..#.."],{"#":"#5b55a0"})})}}}),E("fog","The last plane",176,{dress:f=>f>
+10&&f<164?{outfit:"bowler"}:null,pose:f=>{let w=bump3(f,100,108,138,148);return{...breathe(f),arm:w>.1?(1.05+.16*Math.sin(TAU4*f/12))*w:0,hy:f>70&&f<92?3*bump3(f,70,74,86,92):-1,eye:f>
+70&&f<92?"shut":f>148&&f<164?"sad":"half",ly:f>94?-1:0}},bg:(d,f)=>scene(d,f,176,l=>{part3(l,m=>rect(m,-14,-16,99,73),["#3d3f55","#565a78","#565a78"],{tidy:!1});for(let i=0;i<5;i++)
+rect(l,-10+i*20,48,6,1,"#7d82a6");let t=ramp(f,92,150),X2=-1+60*t*t,Y=34-40*t*t*t;if(X2<74&&Y>-12){let p=layer();part3(p,m=>{rect(m,X2-9,Y,20,5),rect(m,X2+8,Y-5,4,6),rect(m,X2-4,Y+
+5,9,2)},STEEL3,{tidy:!1});for(let u of[-6,-2,2,6])rect(p,X2+u,Y+1,2,1,INK13);line3(p,X2-11,Y-(f%2?3:0),X2-11,Y+(f%2?7:4),WHITE2);for(let i=0;i<p.length;i++)if(p[i]){let u=i%104-16,
+v=(i/104|0)-20;u>-13&&u<83&&v>-15&&(l[i]=p[i])}}for(let i=0;i<4;i++){let x=(i*31+f*.3)%78-8;rect(l,x,38+i*4,14,2,"#8d92b4"),rect(l,x+3,37+i*4,8,1,"#8d92b4")}},36),fx:(d,f)=>{scene(
+d,f,176,l=>{for(let i=0;i<4;i++){let x=(i*27+70-f*.4%78+78)%74-8;rect(l,x,52+i,15,2,"#aab0d0"),rect(l,x+3,51+i,9,1,"#aab0d0")}},36)}}),E("shield","Manners",144,{pose:f=>{let k=bump3(
+f,26,34,104,114),h=[48,58,68,76,84].some(s=>f>=s&&f<s+3)?1:0;return{arm:1.06*bump3(f,8,18,124,134),hx:3*k+h,lean:3*k+h,dx:h,eye:k>.5&&f<100?f>44?"half":"open":f>106&&f<124?"shut":"\
+calm",hy:3*bump3(f,106,110,116,122)}},fx:(d,f,P)=>{let k=go(f,10,18)*(1-go(f,122,132)),u=bump3(f,28,33,104,112),[x,y]=hand(P);if(!(k<.1)){grow(d,k,x,y,l=>{if(u<.12)line3(l,x+3,y+4,
+x-11,y-8,INK13,3),line3(l,x+3,y+4,x-10,y-8,NAVY[1]);else{line3(l,x+4,y,x-10,y-1,INK13,2),line3(l,x+4,y,x-10,y-1,WOOD3[2]),part3(l,m=>{let r2=17*u;for(let i=-r2;i<=r2;i++){let w=Math.
+round(9*Math.sqrt(1-(i/(r2+1))**2));rect(m,x-9-w,y-3+i,w,1)}},NAVY,{tidy:!1});for(let s of[-1,0,1])line3(l,x-17+Math.abs(s)*2,y-3+s*6*u,x-10,y-3+s*9*u,NAVY[2])}});for(let[i,s]of[48,
+58,68,76,84].entries()){let q=f-s,Y=30+i*7%16;q>-9&&q<=0?climb(d,-1+q*1.6,3,(l,a2)=>{line3(l,a2-4,Y,a2,Y,"#fff3d6")}):q>0&&q<10&&line3(d,-4-q,Y-8*arc(q/12)+q*.8,-1-q,Y-8*arc(q/12)+
+q*.8+(q%2?2:-2),"#fff3d6")}}}}),E("lake","He went for a swim",152,{post:CUT,pose:f=>{let up=go(f,34,56),s=f>72&&f<104?Math.sin(TAU4*f/16):0;return{dy:f<34?lerp2(0,34,go(f,12,26)):lerp2(
+34,0,up),noshadow:f>10&&f<60?1:0,ha:14*bump3(f,70,76,100,108)+6*s,hx:1.5*s,hy:-3*bump3(f,50,60,108,118),face:f>78&&f<98?-1:f>74&&f<102?0:1,eye:f>34&&f<110?"half":f>118&&f<136?"wide":
+"calm",arm:.95*bump3(f,116,120,134,142)}},dress:f=>f>30&&f<140?{outfit:"shirt"}:null,bg:(d,f)=>{let k=go(f,0,12)*(1-go(f,58,74));pool3(d,k,f)},fx:(d,f,P)=>{if(splash2(d,f-22,38,9),
+splash2(d,f-38,38,10),f>26&&f<60){let l=layer();pool3(l,1-go(f,58,74),f);for(let i=7904;i<l.length;i++)l[i]&&(d[i]=l[i])}if(f>58&&f<112)for(let i=0;i<4;i++){let q=(f+i*7)%28;q<14&&
+drop2(d,26+i*8,40+q)}hearts(d,f,14,14,3,78,8),hearts(d,f,62,18,3,84,8)}}),E("band","Gentlemen, it has been a privilege",176,{post:CUT,pose:f=>{let t=bump3(f,40,96,140,156),p=f>16&&
+f<142;return{...p?fiddling(f):{},rot:9*DEG*t,dy:-2*t,eye:f>96&&f<112?"open":p?"shut":"calm",ly:f>96&&f<112?1:0,noshadow:f>50&&f<150?1:0,...f>148?{hy:8*bump3(f,150,156,160,168),ha:-14*
+bump3(f,150,156,160,168)}:{}}},held:(d,f,P)=>{let k=Math.min(go(f,8,16),1-go(f,142,150));k>.1&&grow(d,k,20,38,l=>inFrame(0,P.dy,P.rot,38,43,()=>FID(l,P.hx+1,P.hy-3)))},fx:(d,f,P)=>{
+f>14&&f<144&&inFrame(0,0,P.rot,38,43,()=>bowIn(d,P));let k=go(f,34,50)*(1-go(f,150,172)),h=lerp2(58,46,go(f,40,110));k>.02&&sunk(d,k,14,l=>waves(l,h,f,0)),tones2(d,f,[[24,-4,22,-1,
+0,3],[60,8,12,-1,1,0],[100,-6,24,1,0,2]])}});let PLANK2=(l,x,y)=>{part3(l,m=>rect(m,x-19,y-3,39,4),WOOD3,{tidy:!1}),rect(l,x-16,y-2,12,1,WOOD3[2]),rect(l,x+3,y-2,13,1,WOOD3[2]),put2(
+l,x+15,y-1,GOLD4[1])};E("raft","There was room for two",176,{post:CUT,pose:f=>{let w=bump3(f,14,24,82,100),on2=go(f,84,104)*(1-go(f,152,166)),b=Math.round(Math.sin(TAU4*f/32));return{
+dx:14*w+0,dy:12*w-9*on2*arc(ramp(f,84,104))-7*on2+b*(f>14&&f<160?1:0),by:5*Math.max(w,on2),eye:f>24&&f<60?"sad":f>60&&f<84?"half":f>110&&f<150?"happy":"open",face:f>116&&f<146?0:1,
+noshadow:f>12&&f<164?1:0,wing:.7*bump3(f,84,88,98,104),hx:f>24&&f<80&&f%6<3?1:0}},bg:(d,f)=>sunk(d,go(f,0,12)*(1-go(f,160,175)),20,l=>{waves(l,45,f,5,-13,84,["#1f3f6e","#2f5f98","#\
+6fa4d4"]);let b=Math.round(Math.sin(TAU4*f/32));PLANK2(l,lerp2(6,28,go(f,84,104)),50+b),duckling(l,lerp2(-4,14,go(f,84,104)),46+b,f,{kind:1,sit:1})}),fx:(d,f)=>sunk(d,go(f,0,12)*(1-
+go(f,160,175)),10,l=>{waves(l,51,-f,0,-13,84,["#2a5590","#3d78bd","#9fcdf2"]);for(let[x,o]of[[-6,0],[70,9]])part3(l,m=>poly(m,[[x-5,57],[x-3,50+Math.sin(f/8+o)],[x+2,48+Math.sin(f/
+8+o)],[x+6,57]]),ICE,{tidy:!1})})});let PHIAL=(l,x,y,left)=>{part3(l,m=>{rect(m,x-1,y-9,3,4),ell(m,x+.5,y-2.6,4,3.4)},["#7fa8b8","#d8f3ff",WHITE2],{tidy:!1}),left>0&&(ell(l,x+.5,y-
+2,3,2.4*left,"#7ed957"),rect(l,x,y-3-left,1,1,"#d4ffb0"))},PUFFS2=[[0,0,11],[-13,4,8],[12,5,8],[-8,-10,8],[8,-11,8],[-19,-4,5],[18,-5,5],[0,-18,6],[-3,9,7],[7,1,10],[9,10,6],[20,3,
+6]],puffed=(d,q)=>{if(q<0||q>20)return;let k=Math.min(1,(q+2)/4),t=Math.max(0,(q-7)/13);if(t<.25){if(part3(d,l=>PUFFS2.forEach(([x,y,r2])=>ell(l,37+x*k,40+y*k-2*t,r2*k,r2*.9*k)),["\
+#8f8bab","#c9c5dd","#f1eefb"]),k===1)for(let[x,y,w]of[[-10,-4,5],[5,-8,6],[-4,5,6],[11,4,4]])line3(d,37+x-w,40+y,37+x-w+2,42+y,"#8f8bab"),line3(d,37+x-w+2,42+y,37+x+2,42+y,"#8f8bab");
+return}PUFFS2.forEach(([x,y,r2],i)=>{let z=r2*(1-t)*.9;z>1.4&&part3(d,l=>ell(l,37+x*(1+t*.8),40+y*(1+t*.5)-9*t,z,z*.9),["#8f8bab","#c9c5dd","#f1eefb"],{tidy:!1})})};E("jekyll","The\
+ other Dunk",176,{dress:f=>f>60&&f<128?{outfit:"devil"}:null,item:null,pose:f=>{let d1=bump3(f,22,30,40,46),sh=f>46&&f<62||f>120&&f<132,b=f>66&&f<120;return{arm:1.12*bump3(f,6,14,40,
+48),hy:-3*d1+(sh?3:0)+(b?-2:0),ha:22*d1,dx:sh&&f%4<2?1:0,by:sh?3:0,lean:b?6:0,wing:b?.55+.3*Math.sin(TAU4*f/16):0,beak:d1>.8?.5:f>78&&f<100?.9:0,eye:sh?"x":b?"mad":f>132&&f<150?"wi\
+de":f>150||d1>.4?"shut":"open",face:f>136&&f<146?-1:1,...f>150?pose({hx:-3,hy:9,ha:-18,lean:-6},bump3(f,150,158,164,174)):{}}},fx:(d,f,P)=>{let k=Math.min(go(f,10,16),1-go(f,40,45));
+if(k>.1){let[x,y]=hand(P);grow(d,k,x,y,l=>PHIAL(l,x-3,y+3,1-ramp(f,26,38)))}if(puffed(d,f-54),puffed(d,f-122),f>78&&f<100){let[x,y]=tip2(P);for(let i=0;i<4;i++){let q=(f+i*4)%16;ell(
+d,x-2-q*1.1,y+Math.sin(q+i)*1.6,1+q*.2,1+q*.18,["#ffe388","#ffb347","#f0612a","#a81b2c"][q>>2])}}}});let ROLL=(l,x,y,a2)=>{part3(l,m=>ell(m,x,y-2,4.4,2.6),["#b9783a","#e6b06a","#f8\
+d9a2"],{tidy:!1});for(let u of[-1,1])put2(l,x+u*1.6,y-3,"#b9783a")};E("rolls","The dance of the rolls",160,{dress:f=>f>8&&f<152?{outfit:"bowler"}:null,pose:f=>{let s=f>26&&f<132?1:
+0,t=TAU4*f/16;return{hx:-3*bump3(f,10,20,138,150)+(s?Math.round(1.6*Math.sin(t/2)):0),hy:4*bump3(f,10,20,138,150)+(s&&f%8<4?1:0),ha:s?7*Math.sin(t/2):0,arm:.92*bump3(f,8,16,138,148),
+ly:1,face:f>118&&f<138?0:1,eye:f>60&&f<90?"shut":f>118?"happy":"open"}},fx:(d,f)=>scene(d,f,160,l=>{let T2=[["#cfd6ea","#ffffff","#ffffff"]],on2=f>24&&f<132,t=f%32;[0,1].forEach(i=>{
+let p=on2?Math.sin(i?TAU4*(f-8)/16:TAU4*f/16):0,k=on2&&t>20?3:0,x=2+i*9+(on2?2*Math.sin(TAU4*f/32):0)+(i?k:-k),y=45-(on2?3*Math.max(0,p):0);line3(l,x,y-4,10-2*i,35,INK13,3),line3(l,
+x+1,y-4,11-2*i,35,STEEL3[1]),ROLL(l,x,y)}),part3(l,m=>{rect(m,-12,46,37,4);for(let i=0;i<6;i++)poly(m,[[-12+i*6.2,49],[-5.8+i*6.2,49],[-9+i*6.2,53]])},T2[0],{tidy:!1}),rect(l,-9,54,
+2,3,WOOD3[1]),rect(l,20,54,2,3,WOOD3[1])},6),bg:(d,f)=>tones2(d,f,[[36,40,12,1,0,0],[76,48,14,1,1,1],[104,42,10,1,0,2]])}),E("silly","It is a perfectly normal walk",144,{dress:f=>f>
+6&&f<136?{outfit:"bowler"}:null,pose:f=>{let on2=f>14&&f<128,g=(f-14)%38,a2=on2?bump3(g,0,7,12,18):0,b=on2?bump3(g,19,24,26,31):0,c=on2?bump3(g,27,30,32,37):0;return{l1x:-13*a2+2*c,
+l1y:-11*a2,l2x:8*b-6*c,l2y:-4*b-7*c,by:3*bump3(g,14,18,20,24)*(on2?1:0),lean:5*a2-5*b,hx:-1*a2,hy:-2,dy:-2*c-1*a2,eye:"half",tail:b>.3?2:0}}});let CROWNHAT=(d,X2,k)=>{if(k<.1)return;
+let t=layer();still2(()=>inked(t,X2(29)-8,14,[".hgggggggggggd.",".hgggggggggggd.","..ggggggggggg..","..hggggggwwgd..","..rrrrrrrwwrr..","..rrrrrrrwwrr..",".hggggggggggd..","ggggggg\
+gggggggg","ddddddddddddddd"],{g:"#5f8f3f",h:"#a5cf78",d:"#3c6126",r:"#8a45c9",w:PAPER2})),grow(d,k,X2(29),23,l=>t.forEach((c,i)=>{c&&(l[i]=c)}))};E("teaparty","No room, no room",168,
+{pose:f=>{let p=bump3(f,24,32,52,60),s=bump3(f,72,78,92,98),w=bump3(f,112,116,136,144);return{arm:p>s?1.02*p:1.16*s,hy:-2*s,ha:10*s,hx:0,lean:0,eye:s>.4?"shut":f>60&&f<72?"happy":w>
+.4?"wide":f>140&&f<156?"happy":"open",ly:1,face:f>142&&f<156?0:1,nohat:f>6&&f<158?1:0}},onHead:(d,X2,f)=>CROWNHAT(d,X2,bump3(f,4,12,154,162)),fx:(d,f,P)=>{let[x,y]=hand(P),p=bump3(
+f,26,32,52,58),s=bump3(f,72,78,92,98);if(scene(d,f,168,l=>{part3(l,m=>{rect(m,-13,46,32,3)},["#cfd6ea",WHITE2,WHITE2],{tidy:!1});for(let q of[-10,14])rect(l,q,50,2,7,WOOD3[1]);if(s<
+.3&&ITEMS.cup(l,12,44),p<.3&&(ITEMS.pot(l,-3,45),f>110&&f<142)){let u=bump3(f,112,118,132,140)*6;part3(l,m=>{ell(m,-2,38-u,3.4,3),ell(m,-5,35.6-u,1.4,1.4),ell(m,1,35.6-u,1.4,1.4)},
+["#8a6a4a","#c29a6c","#e6c79a"],{tidy:!1}),f%24<20&&(rect(l,-4,38-u,2,1,INK13),rect(l,0,38-u,2,1,INK13)),ITEMS.pot(l,-3,45)}},4),p>=.3&&(inFrame(0,0,-30*DEG*p,x,y,()=>ITEMS.pot(d,x+
+1,y+2)),f>34&&f<50))for(let v=Math.round(y);v<40;v++)raw(d,x-7-(v-y)*.1,v,"#c98f4e");s>=.3&&ITEMS.cup(d,x-3,y+3),f>116&&f<136&&says5(d,2,16,"ZZZ",Math.min(ramp(f,116,120),1-ramp(f,
+132,136)),-1)}}),E("coat","After you",176,{pose:f=>{let b=bump3(f,40,50,60,70),n=bump3(f,92,100,124,134);return{...pose({...reach3(10,45,-24),lean:-8},b),...n>.02?pose({hx:-3,hy:9,
+ha:-18,lean:-6},n):{},dx:10*go(f,70,84)*(1-go(f,150,166)),eye:n>.4?"shut":f>134&&f<160?"happy":"calm",face:1,tail:wag(f,136,156)}},dress:f=>f<14?null:f<44?{outfit:"squire"}:null,bg:(d,f)=>{
+let k=go(f,0,14)*(1-go(f,154,172));puddle(d,k,f,4),f>47&&sunk(d,1-go(f,150,164),6,l=>part3(l,m=>{rect(m,-9,54,27,2),rect(m,-6,53,20,1)},TWEED,{tidy:!1}))},held:(d,f,P)=>{if(f>40&&f<
+48){let[x,y]=tip2(P);part3(d,l=>poly(l,[[x-6,y-1],[x+5,y-1],[x+7,y+8],[x-8,y+8]]),TWEED,{tidy:!1})}},fx:(d,f)=>{[0,12,24].forEach((o,i)=>{let x=98-(f-84-o)*1.75;f>84+o&&x>-40&&x<96&&
+duckling(d,x,x<19&&x>-10?53:56,f+i*3,{kind:i,walk:1})})}}),E("newton","He has an idea",152,{pose:f=>{let h=bump3(f,32,34,36,46),c=bump3(f,96,102,128,138);return{by:6-6*go(f,60,72),
+hy:2+4*h-3*c,hx:h,arm:1.12*c,eye:h>.3?"x":f>46&&f<60?"wide":f>114&&f<128?"shut":f<30?f<24?"shut":"half":"open",ly:f>46&&f<94?-1:0,beak:f>114&&f<128&&f%6<3?.4:0,sq:h>.5?2:0}},bg:(d,f)=>scene(
+d,f,152,l=>{part3(l,m=>{poly(m,[[59,57],[61,30],[58,14],[67,14],[66,30],[69,57]])},WOOD3,{tidy:!1}),part3(l,m=>{for(let[x,y,r2]of[[62,4,15],[46,2,12],[34,-2,10],[74,-3,10],[56,-9,11]])
+ell(m,x,y,r2,r2*.72)},["#2c7a4b","#46a45e","#8fdc95"]);for(let[x,y]of[[44,5],[60,9],[70,0],[52,-6]])part3(l,m=>ell(m,x,y,2,2),REDS2,{tidy:!1})},60),fx:(d,f,P)=>{let ap=(x2,y2)=>{part3(
+d,l=>ell(l,x2,y2,2.6,2.4),REDS2,{tidy:!1}),rect(d,x2,y2-4,1,2,WOOD3[0])};if(f>24&&f<33)ap(31,lerp2(4,22,((f-24)/9)**2));else if(f>=33&&f<58){let k2=(f-33)/16;ap(lerp2(31,8,clamp2(k2)),
+k2<1?22+31*k2*k2-14*arc(k2)*.6:53)}else f>=58&&scene(d,f,152,l=>{part3(l,m=>ell(m,8,53,2.6,2.4),REDS2,{tidy:!1}),rect(l,8,49,1,2,WOOD3[0])},8);let[x,y]=hand(P);f>88&&f<100?ap(lerp2(
+26,x-1,(f-88)/12),lerp2(2,y-3,((f-88)/12)**2)):f>=100&&f<124&&ap(x-1,y-3);let k=Math.min(ramp(f,62,66),1-ramp(f,84,88));k>0&&bubble(d,0,2,17,12,(a2,b,l)=>{rect(l,a2+7,b+2,3,3,REDS2[1]),
+rect(l,a2+8,b+6,1,3,INK13),rect(l,a2+6,b+8,5,1,INK13),put2(l,a2+8,b+9,INK13)},k)}});let SIGN=(l,x,top,two,k=1)=>{if(rect(l,x-1,38,3,19,WOOD3[0]),rect(l,x,38,1,19,WOOD3[2]),part3(l,
+m=>rect(m,x-14*k,17,28*k+1,21),CREAM,{tidy:!1}),k>.93){let w=t=>[...t].reduce((n,q)=>n+LETTERS[q][0].length+1,-1);word3(l,x-Math.floor(w(top)/2),21,top,REDS2[1]),word3(l,x-Math.floor(
+w(two)/2),29,two,INK13)}};E("season","There is a mistake on the sign",152,{pose:f=>{let g=bump3(f,56,64,78,86);return{hx:-3*g+(f>34&&f<50?1:0),arm:1*g,eye:f>28&&f<54?"wide":f>96&&f<
+136?"happy":"open",face:f>40&&f<52||f>104&&f<122?0:1,hy:2*bump3(f,110,114,118,124),tail:wag(f,96,130),dx:f>28&&f<40&&f%4<2?1:0}},bg:(d,f)=>scene(d,f,152,l=>{let k=Math.abs(Math.cos(
+Math.PI*go(f,64,78)));SIGN(l,0,f<71?"DUCK":"TEA",f<71?"SEASON":"TIME",Math.max(.12,k))},0),fx:(d,f,P)=>sweatIf(d,f>30&&f<54,f,P)});let sweatIf=(d,on2,f,P)=>{on2&&sweat(d,f,36+P.hx,
+22+P.hy)};E("nessie","The surgeon’s photograph",160,{pose:f=>{let k=go(f,14,32)*(1-go(f,128,144));return{dy:13*k+Math.round(Math.sin(TAU4*f/40))*(k>.9?1:0),hy:-9*k,hx:-2*k,ha:-6*
+k,by:0,eye:f>74&&f<92?"shut":f>92&&f<110?"wide":"half",noshadow:k>.1?1:0,face:f>92&&f<112?0:1}},bg:(d,f)=>sunk(d,go(f,0,14)*(1-go(f,142,158)),16,l=>{waves(l,47,f,3,-13,84,["#33506b",
+"#4b6f8f","#86a9c4"])}),fx:(d,f)=>{if(sunk(d,go(f,0,14)*(1-go(f,142,158)),12,l=>{for(let[x,r2]of[[60,5],[72,3.6]]){let k=go(f,26,40)*(1-go(f,122,134));k>.1&&part3(l,m=>ell(m,x,51,r2*
+1.5,r2*1.6*k),BR,{tidy:!1})}waves(l,50,-f,0,-13,84,["#3c5d7c","#587fa0","#a3c3da"])}),f>70&&f<74)for(let i=0;i<d.length;i++)d[i]&&(d[i]="#ffffff")},post:(d,f)=>{if(d=CUT(d),f<74||f>
+112)return d;let k=Math.min(1,(112-f)/8);return d.map(c=>{if(!c||c.length>7)return c;let[r2,g,b]=hex2(c),v=Math.round(r2*.3+g*.59+b*.11),t="#"+[v*1.02,v*.94,v*.8].map(q=>clamp2(Math.
+round(q),0,255).toString(16).padStart(2,"0")).join("");return mix6(c,t,k)})}}),E("question","That is the question",168,{pose:f=>{let k=bump3(f,14,26,134,146);return{arm:1.02*k,hx:1*
+k,hy:-1*k+(f>40&&f<100?Math.round(.6+.6*Math.sin(TAU4*f/30)):0),ha:8*bump3(f,44,54,70,80),lean:3*k,beak:f>34&&f<96&&f%14<6?.5:0,eye:f>44&&f<76?"shut":f>106&&f<132?"wide":"half",tail:wag(
+f,146,166)}},neck:(d,f,P)=>{let k=bump3(f,4,12,154,164);if(k>.2){let{q}=ringAt(P,.5),R4=[];for(let i=-9;i<=9;i++)for(let j=-3;j<=3;j++){if(Math.abs(i)>9*k||Math.abs(j)>3-(Math.abs(
+i)>7?1:0)-((i+9)%4<2?0:1)*(j<0?1:0))continue;let[x,y]=q(i,j);R4.push([Math.round(x),Math.round(y),(i+9+(j>0?2:0))%4<2])}part3(d,l=>R4.forEach(([x,y])=>rect(l,x,y,1,1)),[WHITE2,WHITE2,
+WHITE2],{tidy:!1}),R4.forEach(([x,y,u])=>{u||put2(d,x,y,"#b9c2dd")})}},fx:(d,f,P)=>{let k=Math.min(go(f,18,26),1-go(f,136,144));if(k<.1)return;let[x,y]=hand(P),Y=y-1,X2=x-3;grow(d,
+k,x,y,l=>{f<104?(ITEMS.egg(l,X2,Y+1),f>84&&line3(l,X2-2,Y-5,X2+2,Y-4-(f%4<2?1:0),INK13)):(duckie(l,X2,Y-1,f,{kind:1,sit:1,open:f%10<5,up:1}),part3(l,m=>poly(m,[[X2-5,Y-3],[X2-3,Y-5],
+[X2-1,Y-3],[X2+1,Y-5],[X2+4,Y-3],[X2+4,Y+1],[X2-4,Y+1]]),["#d9cfae",PAPER2,WHITE2],{tidy:!1}))})}}),E("poppins","The wind has turned",168,{dress:f=>f>6&&f<160?{outfit:"boater"}:null,
+pose:f=>{let u=go(f,40,76)*(1-go(f,112,142)),s=Math.sin(TAU4*f/42);return{dy:-14*u,dx:Math.round(6*s*u),rot:4*DEG*s*u,arm:1.1*bump3(f,6,14,150,160),l1y:1.5*u,l2y:1.5*u,toe:0,l1x:1,
+eye:f>34&&f<46?"open":u>.3?"happy":"calm",hy:-1*u,noshadow:0,by:3*bump3(f,138,142,146,152)}},fx:(d,f,P)=>{let u=go(f,14,26)*(1-go(f,144,156));if(u<.05)return;let[x,y]=hand(P);if(brolly(
+d,Math.round(x)+5,Math.round(y)+1,u),f>24&&f<120)for(let i=0;i<3;i++){let q=(f+i*20)%60;q<34&&rect(d,66-q*2,2+i*15,7,1,"#cfc8ff")}}});let LOAF=(l,x,y,n)=>{part3(l,m=>{rect(m,x-7,y-
+7,15,7),ell(m,x-3,y-7,4.4,2.6),ell(m,x+4,y-7,4.4,2.6)},["#b9783a","#e6b06a","#f8d9a2"],{tidy:!1})};E("steal-knife","A knife is for butter",144,{pose:f=>{let s=f>34&&f<92?Math.sin(TAU4*
+f/14):0,e2=bump3(f,104,112,118,126),k=bump3(f,20,30,94,102);return{hx:-4*k+2.4*s,hy:11*k,ha:-14*k,lean:-5*k,eye:e2>.3?"shut":k>.4?"happy":"open",arm:0,...e2>.02?pose({...reach3(9,45,
+-24),lean:-6},e2):{},beak:e2>.8?.5:0,tail:wag(f,116,142)}},held:(d,f,P)=>{let k=Math.min(go(f,8,15),1-go(f,96,102));if(k>.1){let[x,y]=tip2(P);grow(d,k,x,y,l=>{part3(l,m=>rect(m,x-2,
+y-1,5,2),WOOD3,{tidy:!1}),part3(l,m=>rect(m,x-11,y-1,9,2),STEEL3,{tidy:!1})})}},bg:(d,f)=>scene(d,f,144,l=>{part3(l,m=>rect(m,-12,50,34,3),WOOD3,{tidy:!1}),rect(l,-9,54,2,3,WOOD3[1]),
+rect(l,18,54,2,3,WOOD3[1]),f<118&&part3(l,m=>rect(m,-4,46,14,3),["#b9783a","#e6b06a","#f8d9a2"],{tidy:!1});let w=Math.round(12*ramp(f,36,88));w&&f<118&&rect(l,-3,45,w,1,"#fff0a0")},
+4)}),E("steal-door","He is still waiting outside",152,{pose:f=>{let n=[22,30,38].some(s=>f>=s&&f<s+3)?1:0,w=f>108&&f<128;return{arm:1*bump3(f,12,19,40,48)+.12*n,hx:-n,eye:f>60&&f<82?
+"half":blink(f,54,90)?"shut":f>96&&f<112?"happy":"open",face:f>62&&f<78?0:1,hy:7*bump3(f,96,102,106,112),ha:-14*bump3(f,96,102,106,112),l1x:w?3*Math.sin(f*1.2):0,l2x:w?-3*Math.sin(
+f*1.2):0}},bg:(d,f)=>scene(d,f,152,l=>{part3(l,m=>rect(m,-13,5,25,52),WOOD3,{tidy:!1});let o=go(f,84,94),w=Math.round(lerp2(19,5,o));if(rect(l,-10,8,19,49,"#ffe9a0"),part3(l,m=>rect(
+m,-10,8,w,49),GR,{tidy:!1}),w>14){for(let y of[12,32])part3(l,m=>rect(m,-7,y,13,y>20?18:15),[GR[0],GR[0],GR[0]],{tidy:!1,ink:GR[2]});rect(l,5,33,2,2,GOLD4[1])}},0),fx:(d,f)=>{for(let s of[
+22,30,38]){let k=f-s;if(k>=0&&k<5)for(let[i,j]of[[4,-3],[5,2],[2,-6]])raw(d,12+i*(1+k*.15),33+j*(1+k*.15),WHITE2)}}}),E("steal-sword","Somebody has left this here",144,{pose:f=>{let l=bump3(
+f,16,24,34,42),r2=bump3(f,48,56,96,104),b=bump3(f,114,122,130,140);return{hx:-3*l,hy:4*l+(b>.02?11*b:0),ha:-10*l-20*b,lean:-8*b,arm:r2>.02?(1+.14*Math.sin(TAU4*f/10))*r2:0,ly:l>.4?
+1:0,eye:b>.4?"shut":r2>.5?"happy":"open"}},bg:(d,f)=>scene(d,f,144,l=>{part3(l,m=>rect(m,1,25,3,24),STEEL3,{tidy:!1}),part3(l,m=>{rect(m,-3,23,11,2)},GOLD4,{tidy:!1}),part3(l,m=>rect(
+m,1,16,3,7),HIDE,{tidy:!1}),part3(l,m=>ell(m,2.4,15,2,2),REDS2,{tidy:!1}),part3(l,m=>blob(m,[[-10,57],[-8,49],[-1,46],[8,47],[13,52],[15,57]]),GREY)},2),fx:(d,f,P)=>{let r2=Math.min(
+go(f,50,56),1-go(f,97,103));if(r2>.1){let[x,y]=hand(P);grow(d,r2,x,y,l=>ITEMS.hanky(l,x-3,y+5))}f>84&&f<132&&twinkle2(d,f,[[3,28,12],[6,38,34]])}}),E("steal-mirror","He makes sure \
+he looks tidy",144,{dress:f=>f>58&&f<134?{outfit:"bowtie"}:null,pose:f=>{let t=bump3(f,46,54,70,78),b=bump3(f,96,106,114,124);return{arm:1.08*t,...b>.02?pose({hx:-3,hy:9,ha:-18,lean:-6},
+b):{},eye:b>.4?"shut":f>78&&f<94?"happy":"open",tail:wag(f,78,94)}},bg:(d,f,P,o)=>scene(d,f,144,l=>{part3(l,m=>ell(m,-1,34,13,21),GOLD4),ell(l,-1,34,11,19,"#bfe0f5");let t=layer(),
+q={...REST5,...P,dx:0,eye:f>96&&f<124?"wide":P.eye,hy:f>96&&f<124?0:P.hy,hx:f>96&&f<124?0:P.hx,lean:0,arm:0,ha:f>96&&f<124?0:P.ha};figure(t,q,{...LOOK2,outfit:f>64&&f<130?"bowtie":
+LOOK2.outfit});for(let y=0;y<80;y++)for(let x=0;x<104;x++){let c=t[y*104+x];if(!c)continue;let u=54-x,X2=u-16,Y=y-20;u>=0&&((X2+1)/11)**2+((Y-34)/19)**2<=1&&(l[y*104+u]=c)}line3(l,
+-8,24,-4,18,WHITE2),line3(l,-8,28,-2,19,WHITE2),part3(l,m=>rect(m,-7,55,13,2),GOLD4,{tidy:!1})},0)}),add("icehole","In winter","The puddle was a puddle yesterday",{len:152,once:1,keep:1,
+pose:f=>{let p=f>40&&f<96?Math.sin(TAU4*f/12):0,S={...DUNKED,hy:DUNKED.hy-3};return{...glide(f,[0,{}],[12,OVERIT],[22,{...S}],[96,S],[102,{hx:4,hy:-4,ha:20,lean:12,wing:.8}],[112,{
+hx:0,hy:0}],[151,{}]),dx:f>40&&f<96?Math.round(1.5*p):0,wing:f>40&&f<96?.4+.35*p:0,l1x:f>40&&f<96?-5:0,tail:f>40&&f<96?2*p:0,dy:-6*arc(ramp(f,96,108)),eye:f>18&&f<98?"shut":f<116?"\
+wide":f>126?"happy":"half"}},bg:(d,f)=>{let k=go(f,0,8)*(1-go(f,138,151));if(k>.1&&f<99){let l=layer();part3(l,m=>ell(m,PUD,56,13*k,2.4*k),ICE,{tidy:!1}),l.forEach((c,i)=>{c&&(d[i]=
+c)})}else puddle(d,k,f)},fx:(d,f,P)=>{if(f>24&&f<98){let l=layer();part3(l,m=>ell(m,PUD,56.4,12,1.8),ICE,{tidy:!1});for(let i=7800;i<l.length;i++)l[i]&&(d[i]=l[i]);f>60&&(line3(d,6,
+56,3,55,"#5b8fb8"),line3(d,12,56,16,55,"#5b8fb8"))}if(f>98&&f<140){let[x,y]=tip2(P),q=f>120?f-120:0;if(q<12)inFrame(0,0,0,0,0,()=>part3(d,l=>{rect(l,x-5,y-4+q*2,9,7),rect(l,x-3,y-6+
+q*2,5,10)},ICE,{tidy:!1}));else if(q<18)for(let u of[-1,1])for(let v of[2,4])rect(d,x+u*v*(q-10)*.4,54-4*arc((q-12)/6),2,2,ICE[1])}splash2(d,f-98,PUD,9)}}),add("midnight","In winte\
+r","When the clock strikes twelve",{len:168,once:1,keep:1,dress:f=>f>26&&f<146?{outfit:"nutcracker"}:null,pose:f=>{let m=f>38&&f<84,c=[102,114].map(s=>bump3(f,s,s+3,s+5,s+9)).reduce(
+(a2,b)=>a2+b,0),n=bump3(f,90,96,122,128);return{...m?{l1y:f%16<8?-6*arc(f%16/8):0,l1x:f%16<8?-4*arc(f%16/8):0,l2y:f%16>7?-6*arc((f%16-8)/8):0,l2x:f%16>7?-4*arc((f%16-8)/8):0}:{},hy:-2*
+bump3(f,30,36,84,90)+3*n,hx:-2*n,beak:n>.5?1-Math.min(1,c):0,arm:1.1*bump3(f,88,94,100,106),lean:m?5:0,eye:c>.4?"shut":m?"half":f>124&&f<142?"happy":"open"}},held:(d,f,P)=>{if(f>94&&
+f<118){let[x,y]=tip2(P);f<117&&part3(d,l=>ell(l,x+3,y+3,2.4,2.2),WALNUT,{tidy:!1})}},bg:(d,f)=>scene(d,f,168,l=>{part3(l,m=>{rect(m,62,12,18,45),poly(m,[[60,13],[71,3],[82,13]])},WALNUT,
+{tidy:!1}),part3(l,m=>ell(m,71,21,6.6,6.6),GOLD4),ell(l,71,21,5,5,PAPER2),rect(l,71,17,1,5,INK13),f<24&&line3(l,71,21,68,18,INK13),rect(l,66,32,11,21,INK13);let s=3*Math.sin(TAU4*f/
+24);line3(l,71,32,71+s,45,GOLD4[1]),part3(l,m=>ell(m,71+s,47,2.6,2.6),GOLD4,{tidy:!1})},71),fx:(d,f)=>{if(f>16&&f<30)for(let i=0;i<8;i++){let a2=i*TAU4/8,r2=(f-14)*1.7;star(d,37+r2*
+Math.cos(a2),36+r2*.8*Math.sin(a2),1)}if(f>116&&f<128){shout3(d,-4,14,"KNACK",Math.min(ramp(f,116,118),1-ramp(f,124,128)),"#ffd166");for(let u of[-1,0,1,2])rect(d,14+u*(f-116)*.9,38-
+8*arc((f-116)/12)+(f-116),2,2,WALNUT[1])}}}),E("minuet","One, two, three, and bow",192,{reward:"tip",pose:f=>{let g=f%48,b=bump3(f,150,162,172,186);return{...f>8&&f<146?{l1y:-3*bump3(
+g,0,5,7,12)-2*bump3(g,32,36,38,42),l1x:-4*bump3(g,2,8,20,30),l2y:-3*bump3(g,14,20,22,27),l2x:3*bump3(g,16,22,34,44),dy:-2*bump3(g,6,12,16,24),hx:Math.round(1.6*Math.sin(TAU4*f/48)),
+arm:.95+.12*Math.sin(TAU4*f/48),hy:-2,face:f>52&&f<92?-1:f>48&&f<96?0:1}:{},...b>.02?pose({hx:-4,hy:15,ha:-28,lean:-9,l1x:-5},b):{},eye:b>.4?"shut":f%96<60?"half":"shut"}},bg:(d,f)=>tones2(
+d,f,[[12,6,14,-1,0,3],[44,58,16,1,1,0],[76,4,12,-1,0,1],[108,62,14,1,1,2]])});let BITES=[24,40,56],SCISSORS=(l,x,y,o)=>{for(let s of[-1,1])line3(l,x,y,x-10,y+s*3.4*o,INK13,3),line3(
+l,x,y,x-10,y+s*3.4*o,STEEL3[2]);part3(l,m=>{ell(m,x+3,y-2,2,1.8),ell(m,x+3,y+2,2,1.8)},GOLD4,{tidy:!1})};E("steal-wire","You looked a little stuck",92,{pose:f=>{let k=bump3(f,6,16,
+66,76);return{arm:1.2*k,hy:-3*k,lean:4*k,eye:BITES.some(t=>f>t-3&&f<t+4)?"shut":f>60&&f<84?"happy":"open"}},fx:(d,f,P)=>{let k=Math.min(go(f,10,16),1-go(f,68,75));if(k<.1)return;let[
+x,y]=hand(P),t=Math.min(...BITES.map(t2=>Math.abs(f-t2)));grow(d,k,x,y,l=>SCISSORS(l,x-3,y-2,Math.min(1,t/6)))}});let EXTRA2={duckling,feather,coat,waves},fpsOf=id3=>A[id3].fps||16,
+ANIMS=Object.keys(A),inLen=id3=>(A[id3]?.item?PULL3:0)+(A[id3]?.intro?.len||0),outLen=id3=>(A[id3]?.item&&A[id3].back!=="gone"?PULL3:0)+(A[id3]?.outro?.len||0),total=(id3,cycles=1,inHand)=>inLen(
+id3)+outLen(id3)-(inHand&&A[id3].item?PULL3:0)+A[id3].len*cycles,GAZE=(P,{k,x,y})=>{let s=clamp2(-x*2.6,-1,1),up=clamp2(-y,0,1),dn=clamp2(y,0,1);P.face=lerp2(P.face,s,k),P.ha=lerp2(
+P.ha,s*Math.abs(s)*(20*up-20*dn),k),P.hx=lerp2(P.hx,(s>0?-2*dn-1:2)*Math.abs(s),k),P.hy=lerp2(P.hy,3*dn-2*up,k),P.lx=P.ly=0,k>.5&&P.eye==="calm"&&(P.eye="open")};function poseAt(id3,f,o={}){
+let a2=A[id3],L2=a2.len,n=o.cycles||1,P={...REST5};o.undo&&(f=total(id3,n,o.inHand)-1-f);let part4=a2,phase="loop",g=f,it=null,k=1;P.o=o,a2.item&&o.inHand&&(f+=PULL3);let S=a2.item?
+PULL3:0,I=a2.intro?.len||0,E2=a2.outro?.len||0,end=S+I+L2*n;if(f=Math.max(0,f),f<S?(phase="in",k=f/PULL3):f<S+I?(part4=a2.intro,g=f-S):f<end?g=f-S-I:f<end+E2?(part4=a2.outro,g=f-end):
+S?(phase="out",k=Math.max(0,1-(f-end-E2+1)/PULL3)):g=f-S-I-E2,phase==="loop"){if(g=part4!==a2?g:a2.once?Math.min(g,L2-1):(g%L2+L2)%L2,Object.assign(P,part4.pose(g,o)),part4===a2.outro&&
+E2&&g<5){let q={...REST5,...a2.pose((o.cut??L2-1)%L2,o)};for(let key in REST5)P[key]=lerp2(q[key],P[key],ease3((g+1)/6))}}else{let q={...REST5,...phase==="in"?(a2.intro||a2).pose(0,
+o):(a2.outro||a2).pose((a2.outro||a2).len-1,o)},m=go(k,.55,1);for(let key in REST5)P[key]=lerp2(REST5[key],q[key],m);P.sit=q.sit,it=pull(a2,k,P,m)}P.eye||(P.eye=phase==="loop"&&!a2.
+once&&(g%48===30||g%48===31)?"shut":"calm");let T2=end+E2+S;if(a2.stays&&!o.loose){for(let[u,v]of a2.stays)if(u<0&&(u+=T2,v+=T2),f>u&&f<v){let[p,q]=[u,v].map(t=>poseAt(id3,t,{...o,
+undo:0,inHand:0,gaze:null,loose:1}));for(let key of["hx","hy","ha","lean"])P[key]=lerp2(p[key],q[key],ease3((f-u)/(v-u)))}}P.track&&o.lx!==void 0&&(P.lx=o.lx,P.ly=o.ly),o.gaze&&GAZE(
+P,o.gaze);let before=phase==="loop"?{...REST5,...part4.pose(a2.once||part4!==a2?Math.max(0,g-2):(g-2+L2)%L2,o)}:P;return P.vx=clamp2((P.dx+(P.hx-before.hx)-before.dx)*.8,-4,4),P.vy=
+clamp2((P.dy+P.hy-(before.dy+before.hy))*.6,-4,4),P._={id:id3,g,f,phase,it,k,part:part4,age:f-S,left:total(id3,n)-1-f},P}let HANDED=["mic","mic-wait","early","croon","micdrop","cal\
+l","teach","crew","thanks","carry","give","take"],sizeOf3=(a2,P,o)=>o.coming!==void 0&&!a2.item&&!o.item?o.coming:a2.item||a2.intro||o.steady||a2.keep?1:Math.min(1,(P._.left+1)/6,(P.
+_.age+1)/6),upright=P=>{let u=ease3(ramp(Math.abs(P.face),.3,.96));u>=1||P.level||(P.hy>4&&(P.hy=4+(P.hy-4)*u),P.hx>7&&(P.hx=7+(P.hx-7)*u),Math.abs(P.ha)>24&&(P.ha=Math.sign(P.ha)*
+(24+(Math.abs(P.ha)-24)*u)),globalThis2.SEEN?.(P))},peeping=(d,P,grip)=>{let l=layer(),k=Math.round(P.sunk)*104,end=7904;for(let i=0;i+k<end;i++)d[i]&&(l[i+k]=d[i]);return grip&&still2(
+()=>grip(l)),l},under3=l=>{for(let i=7904;i<l.length;i++)l[i]=null;return l};function render(P,o={}){[TURN2,GROWN,AWAY]=[1,1,0],LOOK2=o,upright(P);let d=layer(),{g,phase,it,f}=P._,
+a2=A[P._.id],q=P._.part,now2=phase==="loop",size2=sizeOf3(a2,P,o),props=fn2=>{if(size2>=1)return fn2(d);let t=layer();fn2(t),pieces2(d,t,size2)};M=[1,0,0,1,0,0],now2&&q.bg&&props(l=>q.
+bg(l,g,P,o));let thing=l=>still2(()=>{it&&it.size!==0&&ITEMS[phase==="out"&&a2.back||a2.item](l,it.x,it.y)}),him=(l,w)=>figure(l,P,{...o,...now2&&q.dress?q.dress(g,o):null,f,held:now2&&
+q.held?l2=>still2(()=>q.held(l2,g,P,o)):it?.beak?thing:null,onHead:now2&&q.onHead?(l2,X2)=>q.onHead(l2,X2,g,P,o):null,wear:now2&&q.neck?l2=>q.neck(l2,g,P,o):null,behind:it?.under?thing:
+now2&&q.mid?l2=>q.mid(l2,g,P,o):null}),own4=layer();P.zoom<1?grow(own4,P.zoom,SHADE+P.dx,43+P.dy,him):him(own4);let pool=it?.pool||P.pool||0;pool&&puddle(d,pool,f,P.poolx??PUD),(pool?
+under3(own4):own4).forEach((c,i)=>{c&&(d[i]=c)}),pool>.9&&it&&(splash2(d,Math.round((it.k-.24)*PULL3)),splash2(d,Math.round((it.k-.46)*PULL3))),it&&!it.under&&!it.beak&&it.size!==0&&
+grow(d,it.size??1,it.x,it.y,thing),now2&&q.fx&&props(l=>q.fx(l,g,P,o)),o.shadow!==!1&&!P.noshadow&&shadow2(d,SHADE+P.dx+(P.sx||0),Math.max(5,WIDE4+Math.min(0,P.dy)*.3),1+P.dy/40);let all2=now2&&
+q.post&&!o.nopost?q.post(d,g,P,o):d;return P.sunk>.4?peeping(all2,P,q.edge&&now2?l=>q.edge(l,g,P,o):null):all2}let around=(P,o)=>{let{id:id3,g,phase,it,part:q}=P._,a2=A[id3],under4=layer(),
+over4=layer();if(phase==="loop"?(q.bg?.(under4,g,P,o),q.fx?.(over4,g,P,o)):it&&it.size!==0&&ITEMS[phase==="out"&&a2.back||a2.item](over4,it.x,it.y),phase==="loop"&&q.post){let p={...P},
+was=render(p,{...o,nopost:1});q.post(was.slice(),g,p,o).forEach((c,i)=>{c&&c!==was[i]&&(over4[i]=c)})}return[under4,over4]},draw3=(id3,f,o)=>render(poseAt(id3,f,o),o),paint2=(canvas,d)=>{
+let x=canvas.getContext("2d"),img=x.createImageData(104,80);for(let i=0;i<d.length;i++)if(d[i]){let c=d[i],j=i*4;img.data[j]=parseInt(c.slice(1,3),16),img.data[j+1]=parseInt(c.slice(
+3,5),16),img.data[j+2]=parseInt(c.slice(5,7),16),img.data[j+3]=c.length>7?parseInt(c.slice(7,9),16):255}x.putImageData(img,0,0)};class Mascot{constructor(canvas,opts={}){this.canvas=
+canvas,canvas.width=104,canvas.height=80,this.opts=opts,this.still=opts.still??matchMedia("(prefers-reduced-motion: reduce)").matches,this.onframe=null,this.id="idle",this.t0=performance.
+now(),this.last=-1,this.o={},this.end=null,this.blend=0;let tick2=now2=>{this.raf=requestAnimationFrame(tick2),this.step(now2)};this.raf=requestAnimationFrame(tick2)}play(id3,o={}){
+if(!A[id3])throw new Error("No animation called "+id3);this.end?.(!1),this.from=this.pose;let p=this.pose?._;return p&&p.left>5&&id3!==this.id&&(this.rest={l:around(this.pose,{...this.
+opts,...this.o}),n:5}),this.blend=this.pose?6:0,this.id=id3,this.o={cycles:1,...o},this.forever=o.cycles===0,this.forever&&(this.o.cycles=1e6),this.t0=performance.now(),this.last=-1,
+new Promise(r2=>{this.end=ok=>{this.end=null,r2(ok)}})}look(x,y){this.lx=x,this.ly=y}step(now2){let f=Math.floor((now2-this.t0)/1e3*fpsOf(this.id)*(this.opts.speed||1));if(f===this.
+last||f<0)return;let n=f-this.last;this.last=f;let a2=A[this.id],len=total(this.id,this.o.cycles,this.o.inHand);if(!this.forever&&f>=len){if(a2.hold)f=len-1;else{let end=this.end;if(end&&
+(end(!0),this.end||this.last===-1))return;f=a2.once?len-1:f%len}a2.hold&&this.end?.(!0)}let o={...this.opts,...this.o};this.lx!==void 0&&(o.lx=this.lx,o.ly=this.ly);let P=poseAt(this.
+id,this.still?inLen(this.id)?inLen(this.id)+20:a2.once?Math.min(20,a2.len-1):20:f,o);if(this.blend>0&&this.from&&!this.still){let t=ease3(1-this.blend/7);for(let k in REST5){let v=this.
+from[k];k==="rot"&&(v-=Math.round((v-P[k])/TAU4)*TAU4),P[k]=lerp2(v,P[k],t)}this.blend-=1}this.pose=P;let d=render(P,o);if(this.rest&&!this.still){let{l,n:n2}=this.rest;pieces2(d,l[0],
+n2/6,!0),pieces2(d,l[1],n2/6),--this.rest.n<1&&(this.rest=null)}paint2(this.canvas,d),this.onframe?.(n,f)}destroy(){cancelAnimationFrame(this.raf)}}let frame2=(id3,f,o={})=>{let was=o.
+from,k=was?.P?o.mix:1;MIRROR=o.flip??o.dir>0,ROOM4=o.room;try{let P=poseAt(id3,f,o);if(k<1){let e2=ease3(k);for(let key in REST5){let v=was.P[key];key==="rot"&&(v-=Math.round((v-P[key])/
+TAU4)*TAU4),P[key]=lerp2(v,P[key],e2)}}if(k<1){was.P.shades&&!P.shades&&(P.shades=was.P.shades*(1-k)),was.P.birdshades&&k<.6&&(P.birdshades=1);let w=was.P.wig;w&&!P.wig&&(P.wig=(d2,X2,front)=>{
+let[u,v]=at3(X2(26),20);grow(d2,1-k,u,v,l=>w(l,X2,front))})}let last=was?.P?._.id,d=render(P,k<1&&last!==id3&&!(HANDED.includes(last)&&HANDED.includes(id3))?{...o,coming:k}:o);return k<
+1&&was.P._.left>5&&was.P._.id!==id3&&(was.rest??=around(was.P,was.o),pieces2(d,was.rest[0],1-k,!0),pieces2(d,was.rest[1],1-k)),d.P=P,d.o=o,d}finally{MIRROR=!1,ROOM4=null}},crop=fn2=>{
+let l=layer();fn2(l);let x0=104,y0=80,x1=0,y1=0;l.forEach((c,i)=>{if(!c)return;let x=i%104,y=i/104|0;x0=Math.min(x0,x),x1=Math.max(x1,x),y0=Math.min(y0,y),y1=Math.max(y1,y)});let px=[];
+for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)px.push(l[y*104+x]);return{w:Math.max(0,x1-x0+1),h:Math.max(0,y1-y0+1),px,x0,y0}},picture5=(w,h,fn2)=>{let l=layer();fn2(l);let px=[],
+a2=16-(w>>1),b=20-h+2;for(let y=0;y<h;y++)for(let x=0;x<w;x++)px.push(x+a2>=0?l[(y+b)*104+x+a2]:null);return{w,h,px}};for(let k in ITEMS){let fn2=ITEMS[k];ITEMS[k]=Object.assign((d,x,y,...a2)=>planted(
+x,y,(x2,y2)=>fn2(d,x2,y2,...a2)),fn2)}let HOLDS={"cobble mug":[.5,.35],radio:[.6,.3],umbrella:[.5,1,-1],pinwheel:[.5,1,-1],marsh:[.5,1,-1],balloon:[.5,1],bottle:[1,.5],usb:[1,.5],plug:[
+1,.5],paperplane:[1,.5],leaf:[1,.5],lily:[1,.7],cactus:[1,.75],plant:[1,.75],weight:[.5,.4],feather:[1,0],camera:[.7,0],level:[.7,0]},held2={},holdOf=id3=>held2[id3+MIRROR+(id3==="\
+feather"?coat(LOOK2):"")]??=(()=>{let was=[TURN2,GROWN,AWAY];[TURN2,GROWN,AWAY]=[1,1,0];let pic2=crop(l=>ITEMS[id3](l,30,50)),own4=ITEMS[id3].grip,[x,y,turn3=0]=HOLDS[id3]||HOLDS[id3.
+split(" ").pop()]||[.5,0];return[TURN2,GROWN,AWAY]=was,own4?{...pic2,turn:0,x:46+own4[0]-pic2.x0,y:70+own4[1]-pic2.y0}:{...pic2,turn:turn3,x:Math.round(x*(pic2.w-1)),y:Math.round(y*
+(pic2.h-1))}})(),hold2=(d,id3,x,y,k=1,fx2=0,fy=55)=>{if(!ITEMS[id3])return;let p=holdOf(id3),gx=Math.round(lerp2(fx2-(p.w>>1)+p.x,x,k)),gy=Math.round(Math.min(lerp2(fy-p.h+1+p.y,y,
+k),55-(p.turn&&k?0:p.h-1-p.y))),a2=p.turn*k*Math.PI/2,c=Math.cos(a2),s=Math.sin(a2),r2=p.w+p.h;for(let v=-r2;v<=r2;v++)for(let u=-r2;u<=r2;u++){let i=Math.round(u*c+v*s)+p.x,j=Math.
+round(v*c-u*s)+p.y,q=i>=0&&j>=0&&i<p.w&&j<p.h&&p.px[j*p.w+i];q&&rect(d,gx+u,gy+v,1,1,q)}},kit3={as,turned:inFrame,REST:REST5,INK:INK13,WHITE:WHITE2,PAPER:PAPER2,layer,part:part3,inked,
+ell,rect,line:line3,blob,poly,still:still2,lerp:lerp2,ease:ease3,clamp:clamp2,wave:wave2,ITEMS,frame:frame2,crop,picture:picture5,task:(d,i,x,y,f)=>{let n=i%3;if(n===0)part3(d,l=>rect(
+l,x-4,y,7,1),GREY,{tidy:!1}),part3(d,l=>line3(l,x-4,y-1,x-6,y-6,1,2),GREY,{tidy:!1}),f%12<7&&put2(d,x-4,y-4,"#8fd6ff");else if(n===1)part3(d,l=>{rect(l,x-5,y-1,9,2)},["#8b62e0"],{tidy:!1}),
+rect(d,x-4,y-2,3,1,PAPER2),rect(d,x,y-2,3,1,PAPER2),f%24<5&&line3(d,x-1,y-2,x-1+f%24-2,y-5,WHITE2);else{let u=x-2+Math.round(2*Math.sin(f/6));part3(d,l=>{rect(l,u-2,y-4,4,4),line3(
+l,u+2,y,u+4,y+1)},["#a9e0ff"],{tidy:!1})}},infoOf:()=>Object.fromEntries(ANIMS.map(k=>[k,{name:A[k].name,group:A[k].group,once:!!A[k].once,...A[k].reward&&{reward:A[k].reward}}])),
+introOf:inLen,outroOf:outLen,...EXTRA2},api={id:ID2,name:NAME2,OUTFITS,SLOTS:SLOTS2,COLOURS:COLOURS4,CREW:[],fpsOf,A,ANIMS,ITEMS,W:104,H:80,OX:16,OY:20,FPS:16,FLOOR:55,PULL:PULL3,total,
+draw:draw3,things:(id3,f,o={})=>{let P=poseAt(id3,f,o),{g,phase,it,part:q}=P._,a2=A[id3],alone=fn2=>{let l=layer();return still2(()=>fn2(l)),l};return phase!=="loop"?it&&it.size!==
+0?[alone(l=>ITEMS[phase==="out"&&a2.back||a2.item](l,it.x,it.y))]:[]:["bg","mid","held","fx"].filter(k=>q[k]).map(k=>alone(l=>q[k](l,g,P,o)))},seams:id3=>{let a2=A[id3],S=a2.item?PULL3:
+0,I=S+(a2.intro?.len||0),E2=I+a2.len;return[S,I,E2,E2+(a2.outro?.len||0)]},layer,paint:paint2,Mascot,kit:kit3,tailor};typeof module<"u"?module.exports=api:(root.PIXEL_MASCOTS??={})[ID2]=
+api})(typeof globalThis2<"u"?globalThis2:this);let smooth2=t=>t*t*(3-2*t),until3=async(s,f)=>{for(;s.pet.player.f<f;)await s.wait(30)},GIANT=(f,o)=>{let l=kit2.frame("idle",0,{...o,
+outfit:"rubber",colour:"mallard",shadow:!1}),W5=PIXEL_MASCOTS.dunk.W;return l.fill(null,W5*70),kit2.waves(l,49,f,0,-8,82),l},SCENES3={parade:async s=>{let p=s.pet,u=s.u,on2=s.ground,
+[a2,b]=p.range(),d=p.x-a2<b-p.x?1:-1,x0=d>0?a2:b,end=p.free(x0+d*Math.min(b-a2,230*u)),far=Math.max(60*u,Math.min(b-a2,d*(end-x0))),rug2=s.box(0,0,1,1,"background:#c2283c;border-to\
+p:"+u+"px solid #ffc94d;box-sizing:border-box").el,lay=(from,to2)=>{Object.assign(rug2.style,{left:Math.min(from,to2)+"px",top:on2.y+"px",width:Math.abs(to2-from)+"px",height:3*u+"\
+px"})};lay(x0,x0),await s.walk(x0),p.dir=d,s.set("quiet");let to=x0+d*far,kids=[],l=s.invite();for(let g of l)g.do(async x=>{await x.wait(900),x.dir=x.x<p.x?1:-1,x.loop(x.idle())},
+2e4);await s.carry(900,t=>lay(x0-d*p.half,x0+(to+d*p.half-x0+d*p.half)*smooth2(t)-d*p.half));let drum2=s.music("royal",{loud:.6});for(let i=0;i<4;i++){let k=s.little({look:i,x:x0});
+k.dir=d,k.rise(),kids.push(k)}p.loop("walk");let ms=far/(26*u)*1e3;kids.forEach(k=>k.set("walking")),await s.carry(ms,t=>{p.x=x0+d*far*t,kids.forEach((k,i)=>{k.x=Math.max(on2.x0+6*
+u,Math.min(on2.x1-6*u,p.x-d*(p.half+(6+i*15)*u))),k.dir=d})}),kids.forEach(k=>k.set("happy")),s.react("laugh"),await s.play("bow"),drum2.stop(),p.dir=-d,s.set("cheer"),await s.wait(
+2600),s.set("wave"),s.say("Same time tomorrow.",3e3),await s.all(kids.map(k=>k.duck())),await s.carry(700,t=>{lay(x0+(to-x0+d*p.half)*smooth2(t),to+d*p.half)}),rug2.style.width=0},
+giant:async s=>{let p=s.pet,u=s.u,from=p.x<s.w/2?1:-1,T2=11e3,W5=60*3.4*u;s.set("stare"),s.sound("horn",{loud:.7}),await s.wait(700),p.dir=from,s.set("scared");let big=s.actor("gia\
+nt",T2,t=>({x:from>0?s.w+W5-(s.w+2*W5)*t:-W5+(s.w+2*W5)*t,y:s.ground.y-117*u+3*u*Math.sin(t*26),turn:.03*Math.sin(t*26+1),flip:from<0}),{behind:!0},3.4);s.react("scared"),await s.wait(
+1900),s.set("quiet"),await s.wait(1800),s.say("Good heavens.",2600),await s.wait(1300),await s.play("bow"),p.dir=-p.dir,s.set("wave"),await big,await s.play("proud"),s.say("Lovely \
+chap. Hardly said a word.",3600)},wall:async s=>{let p=s.pet;p.dir=p.x<s.w/2?-1:1,await s.play("dizzy"),s.say("Somebody said duck. I said: yes?",4e3),await s.play("dust"),await s.play(
+"bow")},space:async s=>{s.say("One does feel rather small up there.",4e3),await s.play("dizzy"),await s.play("dust"),s.say("I waved. Nobody was in.",3e3),await s.play("tea")},midnight:async s=>{
+let show2=s.play("midnight");await until3(s,18);for(let i=0;i<3;i++)s.sound("bell",{loud:.55}),await s.wait(260);await show2}},MISHAP=async s=>{let p=s.pet,u=s.u;await s.play("take\
+off"),await s.soar("fly",{up:90,along:60,ms:1800}),s.set("glide"),await s.wait(500),s.say("Oh, a pond!",1500),await s.wait(900),s.set("fall"),await s.descend(null,{fast:150}),s.sound(
+"splash"),s.shake(3),s.burst(p.x,p.y,["#4f8fe0","#a9d8ff","#ffffff"],16,40,2*u),await s.play("dive"),s.say("It was three centimetres deep.",3500),await s.play("drip")},own3=PIXEL_MASCOTS.
+dunk,{kit:kit2,COLOURS:DRAKES,FLOOR:GROUND2,OX:LEFT2,OY:TOP4,FPS:RATE2,A:ANIM}=own3,SNOWY2=["beanie","scarf","santa","nutcracker"],LOOKS3=own3.SLOTS,SOLO={giant:GIANT},KIDS=["yello\
+w","brown","gold","grey","pink"];Object.assign(own3,{about:"A mallard with manners. He brings back what Gus took",feet:{x:38+LEFT2,y:GROUND2+1+TOP4},body:{seat:5,w:38,h:33,over:6,reach:24},
+turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>SOLO[id3]?SOLO[id3](f,o):kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].
+at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:6,patience:16},peeks:.22,states:{idle:["idle","idle","sway","stare","guard"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:[
+"over"],moment:["jump","drink","preen","yawn","flap","drip","snail","watch","dust","sneeze","bow","puddle","stones","boat","tea","fiddle"],thinking:["think","ponder","pace"],writing:[
+"work","rush","scribe"],tool:["read","sort","mend"],subagents:["sort","pace","rush"],calling:["wave"],thanks:["bow"],compacting:["pack","load"],waiting:["wave","cough","ask","knock",
+"card"],done:["party","dance","proud"],failed:["count","sorry","dizzy","faint","rain"],asleep:["sleep","float"],waking:["wake","stretch"],tap:["hearts","kiss","preen"],tickle:["ruf\
+fle","duck"],hungry:["hungry","tummy","table","beg"],full:["full"],kick:["flap"],growing:["grow"],hello:["bow","wave"],coin:["coin"],meet:["bow","wave","after"],give:["give"],take:[
+"take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["fiddle"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:[
+"fiddle-wait"],scared:["scared"],slip:["slip"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],unmoved:["count"],snubbed:["tuts"],leap:["leap"],party:["\
+cheer"],hero:["hero"],takeoff:["takeoff"],touchdown:["touchdown"]},glide:[44,60],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],
+["carry"],["sneak"],["fly",{level:2}],["glide",{hidden:!0}],["skate",{wear:SNOWY2,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},
+cuts:{play:"steal-wire",bites:[24,40,56],at:[27,23],word:"SNIP",tell:"tuts"},pranks:{glove:5,halves:5,returns:5},loves:["rain"],foods:[{id:"bread",name:"Bread",eat:"eat"},{id:"peas",
+name:"Peas",eat:"eat-peas"},{id:"sandwich",name:"Cucumber sandwich",eat:"eat-sandwich"},{id:"tart",name:"Cherry tart",eat:"eat-tart",rarity:"common"}],things:[{id:"key",name:"Your \
+key",use:"keyback",quick:!0},{id:"shoe",name:"Somebody's shoe",use:"polish",quick:!0},{id:"letter",name:"His post",use:"letter",quick:!0,says:!0},{id:"tome",name:"Long novel",use:"\
+story",quick:!0},{id:"stone",name:"Flat stone",use:"stones",quick:!0},{id:"boat",name:"Paper boat",use:"boat",quick:!0},{id:"ball",name:"Croquet ball",use:"ball",quick:!0},{id:"cup",
+name:"Cup of tea",use:"tea",quick:!0},{id:"brush",name:"Brush",use:"dust",quick:!0},{id:"gift",name:"Present",use:"party",gives:"snack"},{id:"egg",name:"An egg",gives:"friend"}],thing:id3=>kit2.
+crop(l=>kit2.ITEMS[id3](l,30,50)),copies:{"gus:knife":"steal-knife","gus:door":"steal-door","cobble:sword":"steal-sword","gus:mirror":"steal-mirror"},costume:"hero",wear:[{id:"plai\
+n",name:"Just feathers"},{id:"bowtie",name:"Bow tie",rarity:"common"},{id:"cravat",name:"Cravat",rarity:"common"},{id:"pearls",name:"Pearls",rarity:"uncommon"},{id:"medal",name:"Me\
+dal",rarity:"uncommon"},{id:"scarf",name:"Scarf",rarity:"common",season:"winter"},{id:"tophat",name:"Top hat",rarity:"common"},{id:"bowler",name:"Bowler hat",rarity:"common"},{id:"\
+party",name:"Party hat",rarity:"common"},{id:"cap",name:"Cap",rarity:"common"},{id:"deer",name:"Deerstalker",rarity:"uncommon"},{id:"boater",name:"Straw boater",rarity:"uncommon"},
+{id:"monocle",name:"Monocle",rarity:"uncommon"},{id:"crown",name:"Crown",rarity:"rare"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winter"},{id:"santa",name:"Santa hat",
+rarity:"uncommon",season:"christmas",auto:!1},{id:"sparkler",name:"Sparkler",rarity:"uncommon",season:"newyear"},{id:"rose",name:"A rose, held with care",rarity:"uncommon",season:"\
+valentine"},{id:"lily",name:"Water lily",rarity:"uncommon",season:"spring"},{id:"frog",name:"A frog who likes it there",rarity:"rare",season:"spring"},{id:"cosy",name:"Egg cosy",rarity:"\
+uncommon",season:"easter"},{id:"knots",name:"Knotted handkerchief",rarity:"uncommon",season:"summer"},{id:"leaf",name:"A leaf that fell on him",rarity:"common",season:"autumn"},{id:"\
+bat",name:"A bat, asleep",rarity:"uncommon",season:"halloween"},{id:"bubbly",name:"Bottle of bubbly",rarity:"epic",season:"newyear"},{id:"jack",name:"Jack of hearts",rarity:"epic",
+season:"valentine"},{id:"pond",name:"A whole pond",rarity:"epic",season:"spring"},{id:"carrot",name:"Carrot",rarity:"epic",season:"easter"},{id:"bather",name:"Bathing suit of 1900",
+rarity:"epic",season:"summer"},{id:"scarecrow",name:"Scarecrow",rarity:"epic",season:"autumn"},{id:"phantom",name:"Phantom",rarity:"epic",season:"halloween"},{id:"nutcracker",name:"\
+Nutcracker",rarity:"legendary",season:"christmas"},{id:"tux",name:"Dinner jacket",rarity:"epic"},{id:"squire",name:"Tweed",rarity:"epic"},{id:"ace",name:"Flying ace",rarity:"epic"},
+{id:"rubber",name:"Rubber duck",rarity:"epic"},{id:"swan",name:"Swan, one day",rarity:"legendary"},{id:"hero",name:"The masked mallard",rarity:"legendary"},{id:"devil",name:"Real d\
+evil",rarity:"legendary"},{id:"postie",name:"Star postie",rarity:"legendary",reward:"shared"},{id:"court",name:"Duke with a wig",rarity:"legendary",reward:"tip"}],colours:[{id:"mal\
+lard",name:"Mallard"},{id:"hen",name:"Brown, like his mother",rarity:"common"},{id:"white",name:"White",rarity:"common"},{id:"teal",name:"Teal",rarity:"uncommon"},{id:"tufted",name:"\
+Tufted",rarity:"uncommon"},{id:"mandarin",name:"Mandarin",rarity:"rare"},{id:"gold",name:"Gold",rarity:"epic"}].map(c=>({swatch:DRAKES[c.id][0][1],...c})),hands:{items:kit2.ITEMS,rect:kit2.
+rect,at:[-1,-5]},mouth:[22,24],swim:{id:"float",deep:8,say:"At last, a proper pond."},watches:{notice:["guard","Oh?"],warn:["cough","Pardon me! Behind you!"],ouch:["sorry","Are you\
+ hurt?"],blame:["tuts","Gus. Really."],gotcha:["well","Well played."],laugh:["ruffle"]},onlooker:{wakes:.5,nosy:.35,shy:.5,own:["preen","watch","dust"]},crowd:{jekyll:"scared",season:"\
+scared",band:"dance",rolls:"laugh",silly:"laugh",minuet:"dance",giant:"scared",poppins:"laugh",nessie:"scared",vault:"laugh"},recalls:{odds:.4,lines:["Ah yes. Wings.","I beg your p\
+ardon!","No harm done.","That was on purpose, was it?"]},shake:{bits:dress=>{let c=DRAKES[dress?.colour]||DRAKES.mallard;return[c[0][1],c[2][1],c[1][1]]},after:"ruffle"},slots:LOOKS3,
+dress:(outfit,colour3)=>({outfit,colour:colour3}),secrets:[{id:"rabbit",name:"Duck, or rabbit",hint:"An old picture has two answers"},{id:"clockwork",name:"Made in 1739",hint:"Some\
+body in France built one that could eat"},{id:"cargo",name:"Lost at sea",hint:"A ship lost a box in 1992, and they are still arriving"},{id:"hook",name:"Number seven",hint:"There i\
+s a game like this at the fair"},{id:"vault",name:"A dip before breakfast",hint:"Some people keep it in the bank. He swims in it"},{id:"agent",name:"The name is Dunk",hint:"Shaken,\
+ and he would rather not have been"},{id:"decoy",name:"She does not say much",hint:"He has met somebody. She is a bit wooden"},{id:"detective",name:"The case of the wet feet",hint:"\
+Somebody has been here, and left tracks"},{id:"fog",name:"The last plane",hint:"There is fog, and somebody has to stay"},{id:"shield",name:"Manners",hint:"He never goes out without\
+ his umbrella"},{id:"lake",name:"He went for a swim",hint:"It is a hot day in Derbyshire"},{id:"band",name:"One more song",hint:"The water is rising, and he plays on"},{id:"raft",name:"\
+There was room for two",hint:"It is only a door, but it floats"},{id:"jekyll",name:"The other Dunk",hint:"Even a gentleman has another side. He keeps it in a bottle"},{id:"rolls",name:"\
+The dance of the rolls",hint:"Two forks, two rolls, and time until dinner"},{id:"silly",name:"A perfectly normal walk",hint:"There is a ministry for this"},{id:"teaparty",name:"No \
+room, no room",hint:"It is always six o'clock there"},{id:"coat",name:"After you",hint:"There is a puddle in the way of somebody small"},{id:"newton",name:"Things fall down",hint:"\
+He sits under a tree and thinks of nothing"},{id:"season",name:"A mistake on the sign",hint:"It is the season for something. But for what?"},{id:"nessie",name:"The most famous phot\
+ograph",hint:"Something has been seen in the loch"},{id:"question",name:"That is the question",hint:"He has an egg, a collar and a great deal to say"},{id:"poppins",name:"The wind \
+has turned",hint:"When it does, he takes his umbrella and goes"},{id:"parade",name:"Every day at eleven",hint:"It starts at the lift and ends at the fountain",play:SCENES3.parade},
+{id:"giant",name:"Good heavens",hint:"Something large and yellow is in the harbour",play:SCENES3.giant},{id:"wall",name:"Somebody said duck",hint:"Throw him at the side of the wind\
+ow, hard",on:"wall",play:SCENES3.wall},{id:"space",name:"Higher than ducks go",hint:"Throw him straight up, out of sight",on:"space",play:SCENES3.space},{id:"flake",name:"One of a \
+kind",hint:"He needs something warm to wear, and a moment",wear:SNOWY2},{id:"snowduck",name:"The same, in white",hint:"Dress him for the snow, and he has company soon",wear:SNOWY2},
+{id:"icehole",name:"It was a puddle yesterday",hint:"He needs something warm to wear, and he should have looked first",wear:SNOWY2},{id:"midnight",name:"When the clock strikes twel\
+ve",hint:"Dress him warmly, and wait until the toys wake up",wear:SNOWY2,play:SCENES3.midnight},{id:"minuet",name:"One, two, three, and bow",hint:"A duke has to know the steps",wear:[
+"court"],reward:"tip"}],achievements:[{id:"keys-5",name:"Lost and found",how:"Let him bring back your key 5 times",when:{count:"item:key",of:5}},{id:"peas-10",name:"Better than bre\
+ad",how:"Give him 10 helpings of peas",when:{count:"feed:peas",of:10}},{id:"letters-5",name:"Yours sincerely",how:"Give him his post 5 times",when:{count:"item:letter",of:5}},{id:"\
+tea-10",name:"Tea at four",how:"Have tea with him 10 times",when:{count:"anim:tea",of:10}},{id:"thrown",name:"I beg your pardon",how:"Throw him into the wall and into space",when:{
+secretsOf:["wall","space"]}},{id:"ships",name:"A life at sea",how:"See him with the band, on the door and among the lost ones",when:{secretsOf:["band","raft","cargo"]}},{id:"hats",
+name:"He takes it off to nobody",how:"Try on every hat",when:{each:LOOKS3.head.map(c=>"wear:"+c)}},{id:"feathers",name:"Every duck on the pond",how:"Try on all of his colours",when:{
+each:Object.keys(DRAKES).map(c=>"colour:"+c)}}],post:["This came for you. I have not opened it.","I signed for it. I hope that was all right."],sayings:["Dear sir, your goose is in\
+ my pond again.","My aunt writes. She has been to a lake.","They thank me for the shoe. It was no trouble.","With the kindest regards, and one feather.","An invitation! It says to \
+bring no bread.","It is from Gus. It says honk."],little:{names:KIDS,w:28,h:22,feet:{x:14,y:21},gap:22,scale:1,speed:24,fps:RATE2,total:(i,state)=>state==="happy"?24:48,draw:(i,state,f,{
+dir}={})=>({...kit2.picture(28,22,l=>{let air=state==="jumping",glad=state==="happy"||state==="done";kit2.duckling(l,1,0-(state==="happy"?Math.round(2*Math.abs(Math.sin(f/3))):0),f,
+{kind:i%5,walk:state==="walking"||air,open:glad&&f%12<7,up:glad?2:0}),state==="working"&&kit2.task(l,i,-8,0,f)}),flip:dir>0})}}),PIXEL_MASCOTS.dunk.acts=[{id:"fiddle",name:"Play th\
+e violin",play:async s=>{let p=s.pet,l=s.invite();for(let g of l)g.do(async x=>{x.dir=x.x<p.x?1:-1,x.loop(x.pick("listen")),await x.wait(7e3),await x.act("party")},14e3);s.set("fid\
+dle"),await s.wait(7600),await s.play("bow")}},{id:"devil",name:"Be the devil for once",play:"jekyll"},{id:"dive",name:"Dive in",play:"dive"},{id:"parade",name:"Walk the red carpet",
+play:SCENES3.parade},{id:"tea",name:"Have tea",play:"tea"},{id:"glove",name:"Throw down the glove",play:async s=>{await s.prank("glove")||await s.play("spare")}},{id:"halves",name:"\
+Share his bread",play:async s=>{await s.prank("halves")||await s.play("thanks")}},{id:"returns",name:"Bring back what Gus took",play:async s=>{await s.prank("returns")||await s.play(
+"keyback")}}];{let again=(l,what2)=>Object.fromEntries(l.map(f=>[f,what2])),BILL=[[720,260,1],[1580,380,.7],[2700,600,.3]],say2=(k,at3,d,lo,hi=lo,{held:held2,g=1}={})=>{let env=held2?
+k.SWELL:[[0,.35],[.25,1],[.7,.8],[1,0]],f=[[0,lo],[.35,hi],[.7,hi*.98],[1,lo*.86]];return[k.chip(at3,d,f,{w:k.throat(hi,BILL,.35),vib:held2?[5,.25]:[0,0],env,g:1.1*g}),k.chip(at3,d,
+2100,{w:"noise",env,g:.08*g})]},talk=(k,l,loud=.55)=>k.mix(l.map(([at3,d,lo,hi,o])=>say2(k,at3,d,lo,hi,o)),{loud,echo:[.08,.16]}),bell=(k,at3,f,d=.5,g=1)=>[k.chip(at3,d,f,{w:k.TRI,
+env:k.FADE,g}),k.chip(at3,d*.4,f*3,{w:k.TRI,env:k.DOWN,g:.25*g})],dips={11:"splash",20:"bubbles",27:"drip"},back3={24:"drip",14:"splash"},meal={6:"peck",22:"peck",38:"peck",58:"rus\
+tle",76:"glad"};PIXEL_MASCOTS.dunk.sounds={hello:"raeb",calls:["raeb","oh"],little:"peep",mouth:{hm:[[0,.1,.25],[.13,.16,.3]],glad:[[0,.1,.4],[.13,.1,.4],[.26,.2,.5]],raeb:[[0,.24,
+.6]],oh:[[0,.2,.6]],sorry:[[0,.14,.3],[.18,.26,.3]],chuckle:[[0,.07,.3],[.1,.07,.3],[.2,.1,.4]]},tone:62,sing:(k,n,d)=>k.chip(0,d,[[0,k.note(n)*.95],[Math.min(.5,.06/d),k.note(n)],
+[1,k.note(n)]],{w:k.throat(k.note(n),BILL,.6),vib:[5,.18],env:k.sung(d)}),make:{raeb:k=>talk(k,[[0,.24,233,294]],.65),hallo:k=>talk(k,[[0,.11,247,262],[.14,.24,294,330]],.6),hm:k=>talk(
+k,[[0,.1,208,220],[.13,.16,220,247]],.45),glad:k=>talk(k,[[0,.1,262,294],[.13,.1,294,330],[.26,.2,330,392]]),sorry:k=>talk(k,[[0,.14,262,247],[.18,.26,233,208]],.45),oh:k=>talk(k,[
+[0,.2,330,523]],.6),ohdear:k=>talk(k,[[0,.14,392,440],[.18,.12,330,349],[.36,.14,392,440],[.54,.12,330,349]]),chuckle:k=>talk(k,[[0,.07,262,277],[.1,.07,247,262],[.2,.1,262,294]],.45),
+yawn:k=>talk(k,[[0,.95,196,311,{held:1}]],.5),ahem:k=>k.mix([[0,.12,196],[.24,.2,220]].map(([t,d,f])=>[say2(k,t,d,f,f*1.06),k.chip(t,d*.7,1500,{w:"noise",env:k.SWELL,g:.35})]),{loud:.55}),
+tut:k=>k.mix([0,.19].map(t=>[k.chip(t,.03,[[0,1500],[1,2600]],{w:k.TRI,env:k.DOWN}),k.chip(t,.02,5200,{w:"noise",env:k.DOWN,g:.6})]),{loud:.5}),peck:k=>k.mix([0,.1].map(t=>[k.chip(
+t,.04,1900,{w:"noise",env:k.DOWN,g:.7}),k.chip(t,.05,330,{w:k.TRI,env:k.DOWN})]),{loud:.45}),sneeze:k=>k.mix([say2(k,0,.18,247,392),k.chip(.24,.2,[[0,7e3],[1,1800]],{w:"noise",env:k.
+DOWN,g:.9}),say2(k,.24,.12,440,330)],{loud:.6}),snap:k=>k.mix([k.chip(0,.05,[[0,3200],[1,5200]],{w:"metal",env:k.DOWN}),k.chip(.07,.05,6200,{w:"metal",env:k.DOWN,g:1.2})],{loud:.5}),
+cup:k=>k.mix([0,.12,.22].flatMap((t,i)=>bell(k,t,[2093,2349,2217][i],.16,.8)),{loud:.4,echo:[.05,.2]}),glass:k=>k.mix(bell(k,0,1760,.9),{loud:.45,echo:[.09,.3]}),peep:k=>k.mix([[0,
+1319,1760],[.1,1480,1976]].map(([t,a2,b])=>k.chip(t,.07,[[0,a2],[1,b]],{duty:.25,env:k.FADE})),{loud:.4}),wound:k=>k.mix(Array.from({length:9},(_,i)=>k.chip(i*.085,.03,1500+i%3*260,
+{w:"metal",env:k.DOWN,g:.8})),{loud:.45}),kettle:k=>k.mix([k.chip(0,.7,[[0,900],[.6,1650],[1,1700]],{duty:.5,vib:[11,.3],env:k.SWELL}),k.chip(0,.7,4200,{w:"noise",env:k.SWELL,g:.5})],
+{loud:.45}),stamp:k=>k.mix([k.chip(0,.09,[[0,190],[1,70]],{w:k.TRI,env:k.DOWN,g:1.6}),k.chip(0,.04,1700,{w:"noise",env:k.DOWN,g:.6})],{loud:.55})},cues:{preen:again([12,24,38],"rus\
+tle"),yawn:{8:"yawn"},flap:again([14,26],"flap"),drip:{8:"rustle",16:"splat",24:"drip",32:"drip",44:"hm"},snail:{26:"raeb",124:"glad"},watch:{14:"snap",22:"tick",28:"tick",34:"tick",
+40:"oh"},dust:again([6,16,26,36,46],"rustle"),sneeze:{8:"sneeze",48:"sorry"},bow:{34:"hallo"},stones:{27:"whoosh",40:"drip",48:"drip",56:"drip",66:"gulp",80:"hm"},puddle:{32:"hop",
+50:"splash",64:"splash",78:"splash",88:"oh"},wake:{4:"oh",15:"hop",40:"hm"},stretch:{10:"creak",34:"creak",48:"yawn"},call:{5:"raeb",14:"raeb",34:"peep",42:"peep",50:"peep"},thanks:{
+15:"hm",24:"peep",29:"hm",38:"peep",43:"hm",52:"peep"},wave:{4:"hallo"},cough:{10:"ahem"},ask:{5:"hm"},knock:again([8,16,24],"knock"),card:{20:"hm",44:"rustle"},party:{26:"glass",32:"\
+glad"},dance:{2:"waltz"},cheer:{4:"glad"},proud:{10:"glad",58:"chuckle"},count:{18:"hm",35:"hm",53:"hm",100:"glad"},sorry:{8:"sorry",56:"sorry"},dizzy:{0:"oh"},faint:{23:"oh",27:"t\
+hump",60:"hm"},rain:{10:"drip",26:"drip",42:"drip",58:"drip",74:"drip"},hearts:{8:"chuckle"},kiss:{22:"pop",36:"chuckle"},ruffle:{4:"oh",14:"rustle",26:"rustle",40:"rustle",58:"hm"},
+duck:{14:"whoosh",18:"thump",42:"hm"},drag:{1:"oh"},fall:{0:"oh"},land:{2:"thump",26:"hm"},shaken:again([0,12],"oh"),woozy:{6:"sorry",54:"hm"},jump:{6:"hop",22:"thump"},leap:{10:"h\
+op",20:"oh"},dive:{4:"hop",10:"splat",30:"bubbles",48:"bubbles",79:"thump",96:"sorry"},fly:{1:"flap",13:"flap",25:"flap",37:"flap"},dine:{5:"peck",22:"peck",38:"peck"},tunes:{0:"mu\
+sicbox"},run:{20:"sorry"},flee:{4:"ohdear",28:"ohdear"},takeoff:{9:"flap",16:"flap"},touchdown:{6:"flap",13:"splash"},give:{20:"thump",34:"hallo"},take:{15:"hm"},coin:{14:"splash",
+26:"splash",38:"coin",46:"glad"},...Object.fromEntries(["eat","eat-sandwich","eat-tart"].map(a2=>[a2,meal])),"eat-peas":{7:"peck",14:"pop",31:"peck",38:"pop",55:"peck",62:"pop",86:"\
+glad"},drink:{12:"gulp",36:"gulp",60:"glad"},tummy:{7:"tummy",26:"sorry"},hungry:{10:"hm",60:"tummy"},beg:{6:"hm",40:"sorry"},table:{14:"glass",50:"sorry"},full:{34:"hm",64:"chuckl\
+e"},ball:{24:"knock",40:"knock",54:"glad"},grow:{6:"levelup",20:"squeak",32:"glad"},well:{6:"glad"},sing:again([2,14,26,38],"hm"),scared:{1:"ohdear"},ko:{0:"oh",21:"thump",34:"rust\
+le"},getup:{14:"rustle",38:"hm"},hero:{4:"fanfare",24:"heroic"},slip:{0:"oh",14:"flap",38:"thump",84:"chuckle"},homage:{12:"hallo"},fiddle:{0:"part"},bows:{10:"hallo"},glove:{12:"r\
+ustle",42:"pop",60:"ahem"},spare:{4:"oh",38:"pop"},yours:{30:"pop",46:"glad"},tuts:{8:"tut",22:"tut"},after:{14:"hallo"},flake:{13:"twinkle",42:"hm",68:"sorry"},snowduck:{6:"snow",
+22:"snow",38:"snow",62:"glad"},skate:{1:"waltz",2:"ice",32:"ice"},off:{6:"wound",28:"yawn"},rabbit:{24:"hm",30:"raeb",66:"whoosh",72:"oh",104:"chuckle"},clockwork:{14:"wound",24:"m\
+usicbox",56:"peck",104:"clink",110:"powerdown",128:"chuckle"},cargo:{6:"waves",42:"oh",50:"squeak",64:"squeak",78:"squeak",92:"squeak",100:"glad",112:"squeak",146:"thump"},hook:{40:"\
+clink",46:"oh",72:"bell",78:"chuckle",115:"thump"},vault:{22:"hop",44:"clatter",48:"coin",56:"coin",70:"coin",86:"clatter",97:"gulp",112:"glad"},agent:{12:"spy",72:"slide",82:"pop",
+114:"hm"},decoy:{28:"hallo",64:"romance",101:"knock",114:"oh",130:"sorry"},detective:{12:"pop",24:"suspense",110:"oh",136:"chuckle"},fog:{6:"romance",72:"hm",92:"engine",104:"hm",150:"\
+sorry"},shield:{28:"whoosh",48:"knock",58:"knock",68:"knock",76:"knock",84:"knock",108:"hallo"},lake:{22:"splash",38:"splash",60:"drip",74:"romance",118:"oh",124:"sorry"},band:{16:"\
+evensong",42:"waves",96:"hm",104:"waves",154:"hallo"},raft:{6:"waves",34:"hm",60:"waves",86:"splash",100:"thump",118:"glad",128:"peep",164:"splash"},jekyll:{12:"glass",28:"gulp",48:"\
+tummy",56:"boom",64:"organ",79:"fire",124:"boom",136:"oh",154:"sorry"},rolls:{24:"ragtime",140:"chuckle"},silly:{14:"shanty",132:"hm"},teaparty:{6:"pop",14:"musicbox",36:"splash",76:"\
+cup",86:"gulp",114:"squeak",118:"oh",146:"chuckle"},coat:{44:"whoosh",48:"thump",96:"peep",108:"peep",120:"peep",138:"glad"},newton:{33:"thump",47:"oh",62:"bell",101:"pop",115:"pec\
+k",122:"peck"},season:{24:"suspense",30:"oh",64:"creak",76:"knock",98:"glad"},nessie:{6:"waves",34:"bubbles",70:"camera",94:"oh",132:"splash"},question:{22:"ahem",42:"raeb",56:"rae\
+b",70:"raeb",84:"raeb",98:"crack",104:"crack",108:"peep",120:"peep"},poppins:{14:"pop",34:"wind",48:"strings",80:"wind",139:"thump",150:"hm"},"steal-knife":{14:"clink",...again([36,
+50,64,78],"scrape"),110:"peck",122:"glad"},"steal-door":{...again([22,30,38],"knock"),62:"hm",86:"creak",100:"hallo",...again([110,116,122],"rustle")},"steal-sword":{22:"hm",...again(
+[54,64,74,84],"squeak"),92:"twinkle",118:"hallo"},"steal-mirror":{52:"rustle",64:"twinkle",80:"glad",102:"hallo"},"steal-wire":{...again([24,40,56],"snap"),68:"glad"},icehole:{14:"\
+thump",20:"ice",44:"flap",60:"flap",76:"flap",98:"crack",104:"oh",122:"crack",132:"chuckle"},midnight:{26:"twinkle",38:"march",104:"crack",118:"crack",128:"peck"},minuet:{8:"minuet",
+160:"hallo"},letter:{8:"page",30:"scribble",54:"scribble",84:"glad",100:"stamp"},boat:{14:"rustle",30:"rustle",50:"whoosh",80:"drip",100:"glad"},polish:{...again([12,20,28,36,44],"\
+squeak"),64:"twinkle"},keyback:{12:"clink",28:"glad"},story:{24:"page",60:"oh",72:"page",110:"page"},tea:{14:"cup",40:"gulp",52:"glad",78:"gulp",92:"hm"},nod:{0:"hm"}},bag:{first:dips,
+last:back3},soft:{idle:{30:"hm"},sway:{54:"hm"},stare:{8:"hm",60:"hm"},guard:{40:"hm"},load:{20:"bubbles",56:"kettle",74:"glad"},pack:again([14,30,46,62,78,94],"thump"),think:{12:"\
+bubbles",32:"hm",60:"bubbles"},pace:{20:"hm",68:"hm"},ponder:{9:"hm",40:"drip",78:"glad"},read:{16:"page",48:"page",76:"hm"},sort:{10:"slide",24:"rustle",40:"rustle",66:"slide"},mend:again(
+[10,34,58],"rustle"),work:{2:"scribble",20:"scribble",38:"scribble",56:"scribble",80:"drip"},rush:again([6,22,38],"stamp"),scribe:{14:"scribble",34:"scribble",62:"glad"},crew:{4:"p\
+eep",20:"hm",36:"peep"},teach:{2:"hm",14:"hm",26:"hm",38:"peep",50:"hm",62:"hm",74:"hm",86:"glad"},sleep:{11:"snore",59:"snore",100:"hm"},float:{24:"snore",72:"snore",110:"drip"},types:{
+6:"key",14:"key",22:"key",34:"key",42:"key",50:"key",62:"bell",76:"hm"},mind:{20:"hm"},sneak:{11:"step",35:"step"},glide:{5:"wind"},roof:{62:"hm"},peek:{40:"hm"},waits:{30:"hm"},tug:{
+6:"creak",22:"creak"}}}}})(HOME);var packs=["cobble","rollo","bruno","gus","moby","brick","nimbo","nook","dunk"].map(id3=>{let p=PIXEL_MASCOTS[id3];return p.colours||=[],p.achievements=
+achievementsFor(p),p.badge=(a2,got)=>badge(id3,a2,got),p});var style_default2=`/* DSH's own colours, handed to the player and used by the panel */
 .pxm-layer,
 .pxm-ui {
   --pxm-font: var(--dsw-alias-font-family, system-ui, sans-serif);
@@ -17166,67 +17166,68 @@ Heroes, assemble",all_race:"Run a race",all_snow:"Snowball fight",all_chase:"Cha
 Sing a lullaby",all_tower:"Build a tower",all_campfire:"Light a campfire",all_fountain:"Ride the fountain",all_bath:"Share a hot bath",all_ride:"Give a ride",all_hat:"Swap a hat",all_tongue:"\
 Snatch a snack",all_revenge:"Get even",all_peck:"Set the bird on somebody",all_nest:"Move into a hat",all_squatter:"Take over a nest",all_spell:"Enchant a snack",all_setfree:"Let t\
 he fish go",all_morning:"Say good morning",all_hatjet:"Juggle a hat",all_hide:"Hide and seek",all_goal:"Play football",all_copy:"Copycat",all_band:"Start a band",all_listen:"Listen\
- to music",all_carol:"Sing a carol",all_story:"Tell a scary story",all_photo:"Take a group photo",all_yawn:"Pass on a yawn",all_share:"Share something",all_sit:"Sit together",all_huff:"\
-Have a sulk",all_block:"Stand in the way",all_unplug:"Pull the plug",all_soak:"Rain on somebody",all_shock:"Give a small shock",all_behind:"Tap and hide",all_shove:"Shove somebody \
-along",all_steal:"Steal the show",all_court:"Spend a day at court",all_dragon:"Meet the dragon",friendsWith:"Friends with {names}.",rivalsWith:"Not on speaking terms with {names}.",
-noTies:"Nobody is a friend or a rival yet. That comes with what they do together.",hush:"Quiet for now, they only peek over the edge",unhush:"End quiet",stats:"Fed {fed} times, pla\
-yed {played} times, days in a row: {days}.",peckish:"Could eat something.",content:"Well fed.",secrets:"Secrets",secretsHelp:"They happen by themselves, or when you do something cl\
-ever. The switch says whether one may play by itself.",secretsNone:"They happen by themselves, or when you do something clever. Here is a hint for each.",toGo:"{n} to go",allFound:"\
-All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"Show {name} again",achievements:"Achievements",achievementsHelp:"Every one is a medal. Most \
-start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"Bronze",medal_silver:"Silver",medal_gold:"Gold",reached:"Reached",progressOf:"{n} of {all}",
-wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a tip",sealedTip:"Tip",sealedGo:"Read their letter",wearsNow:"Wears: {what}",tryHelp:"Click some\
-thing to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go together.",rarity_common:"Common",rarity_uncommon:"Uncommon",rarity_rare:"Rare",rarity_epic:"\
-Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"Costumes",colours:"Colours",backs:"Backgrounds",backLook:"Look at {name}",backNow:"\
-Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip is paid for once, and then all of them can go.",backStop:"Go back",back_cave:NAMES.
-cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.harbour,back_site:NAMES.site,back_clouds:NAMES.clouds,back_street:NAMES.street,
-back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_desert:NAMES.desert,back_woods:NAMES.woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.
-seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"Places",group_does:"Behaviour",group_sound:"\
-Sound",group_progress:"Progress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"we live here for free, and that stays so. Du\
-miFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.",letterFrom:"From all of us",tipAsk:"Did you leave one? Th\
-en we dress up for you.",tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each of us, under Outfits.",website:"Website",problem:"Report a probl\
-em",impressum:"Impressum",sOwn:"Your own mascots",ownHelp:"Add one that somebody made, or make one yourself: a picture with a few animations and a list of what it can do. No progra\
-mming.",ownAdd:"Add a mascot",ownDrop:"or drop its file here: a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"How to make one",ownLooking:"Looking at it..\
-.",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations. The rest is played with those.",ownHasOne:"Drawn: 1 animation.\
- The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secrets",ownN_scenes:"scenes with the others",ownN_acts:"\
-special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"Needs you",ownShow_done:"Finished",ownShow_failed:"Went wron\
-g",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{name} is here already. The new one keeps its level, sna\
-cks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here again:",ownTips:"It works. Something could be better:",ownMore:"\
-And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use it somewhere else.",ownSave:"Save as file",ownSaveOf:"Save {name}\
- as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case it comes back, the file is not.",ownYes:"Yes, remove",ownKeep:"K\
-eep it",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound off",sound:"Volume",soundHelp:"How loud all of them are. All th\
-e way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo comes from the side they are on. Single sounds the same in both\
- ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",size_medium:"Medium",size_large:"Large",size_huge:"Huge",places:"\
-Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Your messages in the chat",place_cards:"Cards on the start page an\
-d in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the chat (only those who can hang)",placesHelp:"Click where they may g\
-o. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least one place",map_box:"Message box",map_floor:"Bottom of the window",
-map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title bar",wander:"How much they wander",wander_none:"Stay put",wander_little:"\
-A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",side_middle:"Middle",side_right:"Right",sideHelp:"Drag a mascot to giv\
-e it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window too when something heavy lands",shakeHelp:"The mascots are thrown in the\
- air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"Without an open chat there is no sidebar, so it opens as a window.",tabTitle:"\
-Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers for subagents",min:"{n} min",never:"Never",surprisesOften:"Secrets happen",surprises_never:"\
-Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"Quiet mode",quiet_off:"Off",quiet_calm:"Sit still",quiet_peek:"Only peek",quiet_hidden:"\
-Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They peek over the edge between these times.",from:"From",to:"To",bubbles:"Speech bubbles",eyes:"\
-Look at the pointer",company:"Keep me company while I type",through:"Clicks go through them",throughHelp:"You can still open this from Plugins.",season:"Dress for the season",unlocked:"\
-Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Snail post",snailHelp:"While you work, a snail brings a bundle, at most twice a day. The first one\
- of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active minutes away.",snailReady:"A bundle is waiting to be opened.",snailDone:"That was all for today.\
- The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it that can’t be bought. You have had {had}.",snailOdds:"Always {a} to {b} snacks. On top: coins {c\
-oins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing comes twice, and at least one bundle in {sure} has something to ke\
-ep.",hunger:"Get peckish now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"Reset settings",resetHelp:"Back to how they came. Mascots and progress stay.",resetDo:"Re\
-set",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements. Names and settings stay. Starting over with all of them also empties the purse and lets \
-you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}? This cannot be undone.",againSureAll:"Start over with every mascot? This cannot be undon\
-e.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made mascot based on {what}. Not affiliated with {owner}.",inspiredBy:"Some of {name}'s tricks are\
- inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are a nod to films, games and memes.",creditsAll:"All credits",fromPlugin:"From the plugin {n\
-ame}",addons:"From other plugins",addonsHelp:"Switch one off and nothing of it is here. What you bought is kept.",addonTells:"Tells them what is going on.",brings_places:"places",brings_outfits:"\
-outfits",brings_colours:"colours",brings_snacks:"snacks",brings_tricks:"tricks",brings_mascots:"mascots",forget:"Everybody back home",forgetHelp:"After you dragged them around",forgetDo:"\
-Send"},other={},tongue="en",speak=(words,id3="en")=>{other=words||{},tongue=id3},language=()=>tongue,say=(k,v={})=>(other[k]??WORDS3[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");function snailLine(way,{
-odds,snacks:[a2,b],sure}){let minutes2=way&&Math.max(1,Math.ceil(way.left/60)),now2=way&&(way.ready?say("snailReady"):way.done?say("snailDone"):say("snailLeft",{n:minutes2}));return[
-say("snailHelp"),now2,way?.next&&say("snailNext",way),say("snailOdds",{a:a2,b,sure,...odds,coins:odds.coin+odds.coins})].filter(Boolean).join(" ")}var GAMES2=["race","goal","hide","snow","ice","chase","tower","heroes","copy","fountain","ride"],COSY=["party","campfire","carol","band","listen","bath","story","photo","sit","lull\
-aby","share","yawn","setfree","court","dragon"];function createPages(kit2){let{React,h,t,useStore,Portrait,Thing,View,Coins,Stamp,Bar,rarity,From,Offer,Buy,Kinds,trying,act,invite,
-picked}=kit2,free2=(s,pack)=>!!s.pet(pack.id)&&s.world.mode()!=="hidden",source=x=>x.from&&t("fromPlugin",x.from),about2=x=>[source(x),rarity(x),x.season&&t(`free_${x.season}`)].filter(
-Boolean).join(". ");function Notes(){let s=useStore();return h(React.Fragment,null,s.room&&h("button",{type:"button",className:"pxm-note",onClick:invite},h("span",null,h("b",null,t(
-"more")),h("small",null,t("moreHelp"))),h("span",{className:"pxm-link"},t("moreDo"))),s.world?.mode()==="hidden"&&h("div",{className:"pxm-note"},h("span",null,t("hiddenNow")),s.settings.
-quiet==="hidden"&&h("button",{type:"button",className:"pxm-link",onClick:()=>s.set({quiet:"off"})},t("unhush"))))}function Snacks({pack}){let s=useStore(),own3=s.save.pets[pack.id],
-pet=s.pet(pack.id),[sel,setSel]=React.useState(null),has8=f=>bought("foods",f,own3,s.settings),want=pack.foods.find(f=>f.id===sel&&!has8(f));return h("section",null,h("div",{className:"\
+ to music",all_housecall:"Visit the small house",all_carol:"Sing a carol",all_story:"Tell a scary story",all_photo:"Take a group photo",all_yawn:"Pass on a yawn",all_share:"Share s\
+omething",all_sit:"Sit together",all_huff:"Have a sulk",all_block:"Stand in the way",all_unplug:"Pull the plug",all_soak:"Rain on somebody",all_shock:"Give a small shock",all_behind:"\
+Tap and hide",all_shove:"Shove somebody along",all_steal:"Steal the show",all_court:"Spend a day at court",all_dragon:"Meet the dragon",friendsWith:"Friends with {names}.",rivalsWith:"\
+Not on speaking terms with {names}.",noTies:"Nobody is a friend or a rival yet. That comes with what they do together.",hush:"Quiet for now, they only peek over the edge",unhush:"E\
+nd quiet",stats:"Fed {fed} times, played {played} times, days in a row: {days}.",peckish:"Could eat something.",content:"Well fed.",secrets:"Secrets",secretsHelp:"They happen by th\
+emselves, or when you do something clever. The switch says whether one may play by itself.",secretsNone:"They happen by themselves, or when you do something clever. Here is a hint \
+for each.",toGo:"{n} to go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"Show {name} again",achievements:"Achievements",achievementsHelp:"\
+Every one is a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"Bronze",medal_silver:"Silver",medal_gold:"Gold",reached:"Reached",
+progressOf:"{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a tip",sealedTip:"Tip",sealedGo:"Read their letter",wearsNow:"Wears: {\
+what}",tryHelp:"Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go together.",rarity_common:"Common",rarity_uncommon:"Uncommon",rarity_rare:"\
+Rare",rarity_epic:"Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"Costumes",colours:"Colours",backs:"Backgrounds",backLook:"Look a\
+t {name}",backNow:"Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip is paid for once, and then all of them can go.",backStop:"Go bac\
+k",back_cave:NAMES.cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.harbour,back_site:NAMES.site,back_river:NAMES.river,back_clouds:NAMES.
+clouds,back_street:NAMES.street,back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_desert:NAMES.desert,back_woods:NAMES.woods,back_cabin:NAMES.
+cabin,back_seafloor:NAMES.seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"Places",group_does:"\
+Behaviour",group_sound:"Sound",group_progress:"Progress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"we live here for fre\
+e, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.",letterFrom:"From all of us",tipAsk:"\
+Did you leave one? Then we dress up for you.",tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each of us, under Outfits.",website:"Website",problem:"\
+Report a problem",impressum:"Impressum",sOwn:"Your own mascots",ownHelp:"Add one that somebody made, or make one yourself: a picture with a few animations and a list of what it can\
+ do. No programming.",ownAdd:"Add a mascot",ownDrop:"or drop its file here: a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"How to make one",ownLooking:"L\
+ooking at it...",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations. The rest is played with those.",ownHasOne:"Drawn\
+: 1 animation. The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secrets",ownN_scenes:"scenes with \
+the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"Needs you",ownShow_done:"Finished",ownShow_failed:"\
+Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{name} is here already. The new one keeps its l\
+evel, snacks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here again:",ownTips:"It works. Something could be b\
+etter:",ownMore:"And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use it somewhere else.",ownSave:"Save as file",ownSaveOf:"\
+Save {name} as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case it comes back, the file is not.",ownYes:"Yes, remove",
+ownKeep:"Keep it",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound off",sound:"Volume",soundHelp:"How loud all of them a\
+re. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo comes from the side they are on. Single sounds the sa\
+me in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",size_medium:"Medium",size_large:"Large",size_huge:"Hu\
+ge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Your messages in the chat",place_cards:"Cards on the s\
+tart page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the chat (only those who can hang)",placesHelp:"Click wher\
+e they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least one place",map_box:"Message box",map_floor:"Bottom o\
+f the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title bar",wander:"How much they wander",wander_none:"Stay p\
+ut",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",side_middle:"Middle",side_right:"Right",sideHelp:"D\
+rag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window too when something heavy lands",shakeHelp:"The mascot\
+s are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"Without an open chat there is no sidebar, so it op\
+ens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers for subagents",min:"{n} min",never:"Never",surprisesOften:"\
+Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"Quiet mode",quiet_off:"Off",quiet_calm:"Sit still",
+quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They peek over the edge between these times.",from:"From",
+to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through them",throughHelp:"You can still open this from Plugin\
+s.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Snail post",snailHelp:"While you work, a snail brings \
+a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active minutes away.",snailReady:"A bundle is waiting to be\
+ opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it that can’t be bought. You have had {had}.",snailOdds:"\
+Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing comes twice, and at leas\
+t one bundle in {sure} has something to keep.",hunger:"Get peckish now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"Reset settings",resetHelp:"Back to how they cam\
+e. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements. Names and settings stay. Starting over with al\
+l of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}? This cannot be undone.",againSureAll:"Start ov\
+er with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made mascot based on {what}. Not affiliated with {owner}\
+.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are a nod to films, games and memes.",creditsAll:"A\
+ll credits",fromPlugin:"From the plugin {name}",addons:"From other plugins",addonsHelp:"Switch one off and nothing of it is here. What you bought is kept.",addonTells:"Tells them w\
+hat is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"colours",brings_snacks:"snacks",brings_tricks:"tricks",brings_mascots:"mascots",forget:"Everybody \
+back home",forgetHelp:"After you dragged them around",forgetDo:"Send"},other={},tongue="en",speak=(words,id3="en")=>{other=words||{},tongue=id3},language=()=>tongue,say=(k,v={})=>(other[k]??
+WORDS3[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");function snailLine(way,{odds,snacks:[a2,b],sure}){let minutes2=way&&Math.max(1,Math.ceil(way.left/60)),now2=way&&(way.ready?say(
+"snailReady"):way.done?say("snailDone"):say("snailLeft",{n:minutes2}));return[say("snailHelp"),now2,way?.next&&say("snailNext",way),say("snailOdds",{a:a2,b,sure,...odds,coins:odds.
+coin+odds.coins})].filter(Boolean).join(" ")}var GAMES2=["race","goal","hide","snow","ice","chase","tower","heroes","copy","fountain","ride"],COSY=["party","campfire","carol","band","listen","housecall","bath","story","photo",
+"sit","lullaby","share","yawn","setfree","court","dragon"];function createPages(kit2){let{React,h,t,useStore,Portrait,Thing,View,Coins,Stamp,Bar,rarity,From,Offer,Buy,Kinds,trying,
+act,invite,picked}=kit2,free2=(s,pack)=>!!s.pet(pack.id)&&s.world.mode()!=="hidden",source=x=>x.from&&t("fromPlugin",x.from),about2=x=>[source(x),rarity(x),x.season&&t(`free_${x.season}`)].
+filter(Boolean).join(". ");function Notes(){let s=useStore();return h(React.Fragment,null,s.room&&h("button",{type:"button",className:"pxm-note",onClick:invite},h("span",null,h("b",
+null,t("more")),h("small",null,t("moreHelp"))),h("span",{className:"pxm-link"},t("moreDo"))),s.world?.mode()==="hidden"&&h("div",{className:"pxm-note"},h("span",null,t("hiddenNow")),
+s.settings.quiet==="hidden"&&h("button",{type:"button",className:"pxm-link",onClick:()=>s.set({quiet:"off"})},t("unhush"))))}function Snacks({pack}){let s=useStore(),own3=s.save.pets[pack.
+id],pet=s.pet(pack.id),[sel,setSel]=React.useState(null),has8=f=>bought("foods",f,own3,s.settings),want=pack.foods.find(f=>f.id===sel&&!has8(f));return h("section",null,h("div",{className:"\
 pxm-title"},h("h3",null,t("snacks")),h("small",null,t("snacksHelp"))),h("div",{className:"pxm-grid"},byRarity(pack.foods.filter(f=>onShow("foods",f,own3))).map(f=>{let open3=has8(f),
 n=own3.snacks[f.id]||0;return h("button",{key:f.id,type:"button",className:`pxm-item${open3?"":" pxm-shop"}`,style:{"--rare":RARITY[rarityOf(f)].colour},title:[f.name,rarity(f),source(
 f)].filter(Boolean).join(", "),"aria-label":open3?`${f.name}, ${t("left",{n})}`:t("buyFor",{name:f.name,n:s.priceOf(f)}),"aria-pressed":open3?void 0:want===f,disabled:open3&&(!n||!free2(
@@ -17399,13 +17400,14 @@ dark2]),h(React.Fragment,null,h("canvas",{ref:back3,className:"pxm-land","aria-h
 colour:colour3}){let ref=React.useRef(null),now2=React.useRef(null),still2=React.useMemo(()=>matchMedia("(prefers-reduced-motion: reduce)").matches,[]),idle2=()=>{let l=pack.states.
 idle;return{id:Math.random()<.7?l[0]:one(l),f:0,opts:{}}};return now2.current?.pack!==pack.id&&(now2.current={pack:pack.id,seen:cue.n,...idle2()}),React.useEffect(()=>{let dress=pack.
 dress(wear,colour3),timer=0,show2=()=>{let m=now2.current,own3=m.opts.wear?pack.dress(m.opts.wear,colour3):dress,long=pack.total(m.id);paint(ref.current,pack.W,pack.H,pack.draw(m.id,
-Math.min(m.f,long-1),{...own3,...m.opts,lying:m.opts.skip,cycles:1}))},step3=()=>{if(!ref.current)return;let m=now2.current;cue.n!==m.seen?(m.seen=cue.n,cue.pet===pack.id&&pack.anims[cue.
-id]&&Object.assign(m,{id:cue.id,opts:cue.opts,f:cue.opts.skip?pack.intro(cue.id):0,asked:!0}),still2&&(m.f=Math.floor(pack.total(m.id)*.55))):still2?m.asked&&Object.assign(m,idle2(),
-{asked:!1}):!document.hidden&&++m.f>=pack.total(m.id)&&Object.assign(m,idle2(),{asked:!1}),show2(),timer=setTimeout(step3,still2?m.asked?1800:400:1e3/pack.fps(m.id))};return show2(),
-timer=setTimeout(step3,1e3/pack.fps(now2.current.id)),()=>clearTimeout(timer)},[pack,wear,colour3]),h("canvas",{ref,className:"pxm-pic pxm-actor","aria-hidden":!0,style:{width:pack.
-W*UNIT,height:pack.H*UNIT,marginLeft:-pack.feet.x*UNIT,bottom:`calc(var(--pxm-ground) - ${(pack.H-pack.feet.y)*UNIT}px)`}})}function Stage({pack,scene,wear,colour:colour3,onPoke,name,
-children}){return h("div",{className:"pxm-stage"},h("div",{className:"pxm-scene"},h(Backdrop,{scene:scene||"meadow"}),pack&&h(Actor,{pack,wear,colour:colour3}),pack&&onPoke&&h("but\
-ton",{type:"button",className:"pxm-poke","aria-label":t("poke",{name}),style:{width:(pack.body.w+8)*UNIT,height:(pack.body.h+6)*UNIT},onClick:onPoke})),children)}return Stage}var MOON2="M4 0h4v1H7v1H6v2H5v3h1v2h1v1h2v1h2v-1h1v1h-1v1h-1v1H4v-1H2v-1H1V9H0V4h1V2h1V1h2z",SUN="M6 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM5 3h3v1\
+Math.min(m.f,long-1),{...own3,...m.opts,lying:m.opts.skip,cycles:1}))},step3=()=>{if(!ref.current)return;let m=now2.current;m.pack===pack.id&&(cue.n!==m.seen?(m.seen=cue.n,cue.pet===
+pack.id&&pack.anims[cue.id]&&Object.assign(m,{id:cue.id,opts:cue.opts,f:cue.opts.skip?pack.intro(cue.id):0,asked:!0}),still2&&(m.f=Math.floor(pack.total(m.id)*.55))):still2?m.asked&&
+Object.assign(m,idle2(),{asked:!1}):!document.hidden&&++m.f>=pack.total(m.id)&&Object.assign(m,idle2(),{asked:!1}),show2(),timer=setTimeout(step3,still2?m.asked?1800:400:1e3/pack.fps(
+m.id)))};return show2(),timer=setTimeout(step3,1e3/pack.fps(now2.current.id)),()=>clearTimeout(timer)},[pack,wear,colour3]),h("canvas",{ref,className:"pxm-pic pxm-actor","aria-hidd\
+en":!0,style:{width:pack.W*UNIT,height:pack.H*UNIT,marginLeft:-pack.feet.x*UNIT,bottom:`calc(var(--pxm-ground) - ${(pack.H-pack.feet.y)*UNIT}px)`}})}function Stage({pack,scene,wear,
+colour:colour3,onPoke,name,children}){return h("div",{className:"pxm-stage"},h("div",{className:"pxm-scene"},h(Backdrop,{scene:scene||"meadow"}),pack&&h(Actor,{pack,wear,colour:colour3}),
+pack&&onPoke&&h("button",{type:"button",className:"pxm-poke","aria-label":t("poke",{name}),style:{width:(pack.body.w+8)*UNIT,height:(pack.body.h+6)*UNIT},onClick:onPoke})),children)}
+return Stage}var MOON2="M4 0h4v1H7v1H6v2H5v3h1v2h1v1h2v1h2v-1h1v1h-1v1h-1v1H4v-1H2v-1H1V9H0V4h1V2h1V1h2z",SUN="M6 0h1v1h-1zM1 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM2 2h1v1h-1zM10 2h1v1h-1zM5 3h3v1\
 h-3zM4 4h5v1h-5zM3 5h7v1h-7zM0 6h2v1h-2zM3 6h7v1h-7zM11 6h2v1h-2zM3 7h7v1h-7zM4 8h5v1h-5zM5 9h3v1h-3zM2 10h1v1h-1zM10 10h1v1h-1zM1 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM6 12h1v1h-1\
 z",THROUGH="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2h1v2H5v-2H4v-2H3v1H2v1H1v1H0z";function createUi(React,store,marks,start,more){let h=React.createElement,t=say,useStore=()=>{
 let[,set]=React.useState(0);return React.useEffect(()=>store.subscribe(()=>set(n=>n+1)),[]),store},cue={pet:"",id:"",opts:{},n:0},trying={now:null},picked={looks:"",finds:"secrets",
@@ -17515,446 +17517,446 @@ Schneeballschlacht",all_chase:"Jemanden jagen",all_wake:"Einen Schläfer wecken"
 Einen Turm bauen",all_campfire:"Ein Lagerfeuer machen",all_fountain:"Auf der Fontäne reiten",all_bath:"Zusammen heiß baden",all_ride:"Jemanden mitnehmen",all_hat:"Hüte tauschen",
 all_tongue:"Einen Snack wegschnappen",all_revenge:"Es heimzahlen",all_peck:"Den Vogel auf jemanden hetzen",all_nest:"In einen Hut einziehen",all_squatter:"Das Nest besetzen",all_spell:"\
 Einen Snack verzaubern",all_setfree:"Den Fisch freilassen",all_morning:"Guten Morgen sagen",all_hatjet:"Mit einem Hut jonglieren",all_hide:"Verstecken spielen",all_goal:"Fußball sp\
-ielen",all_copy:"Nachmachen",all_band:"Eine Band gründen",all_listen:"Musik hören",all_carol:"Ein Weihnachtslied singen",all_story:"Eine Gruselgeschichte erzählen",all_photo:"Ei\
-n Gruppenfoto machen",all_yawn:"Mit Gähnen anstecken",all_share:"Etwas teilen",all_sit:"Zusammensitzen",all_huff:"Schmollen",all_block:"Im Weg stehen",all_unplug:"Den Stecker zieh\
-en",all_soak:"Jemanden nassregnen",all_shock:"Einen kleinen Schlag geben",all_behind:"Antippen und verstecken",all_shove:"Jemanden weiterschubsen",all_steal:"Die Show stehlen",all_court:"\
-Einen Tag bei Hof verbringen",all_dragon:"Den Drachen treffen",friendsWith:"Befreundet mit {names}.",rivalsWith:"Redet nicht mit {names}.",noTies:"Noch ist niemand Freund oder Riva\
-le. Das kommt mit dem, was sie zusammen machen.",hush:"Ruhe für jetzt, sie schauen nur über den Rand",unhush:"Ruhe beenden",stats:"{fed}-mal gefüttert, {played}-mal gespielt, Tag\
-e in Folge: {days}.",peckish:"Könnte etwas essen.",content:"Satt und zufrieden.",secrets:"Geheimnisse",secretsHelp:"Sie passieren von selbst oder wenn du etwas Schlaues tust. Der \
-Schalter sagt, ob eines von selbst spielen darf.",secretsNone:"Sie passieren von selbst oder wenn du etwas Schlaues tust. Hier ist zu jedem ein Hinweis.",toGo:"noch {n}",allFound:"\
-Alle gefunden",play:"Abspielen",byItself:"Von selbst",byItselfOf:"{name} spielt von selbst",replay:"{name} noch einmal zeigen",achievements:"Erfolge",achievementsHelp:"Jeder ist ei\
-ne Medaille. Die meisten beginnen mit Bronze und gehen mit Silber und Gold weiter.",medal_none:"Noch nicht verdient",medal_bronze:"Bronze",medal_silver:"Silber",medal_gold:"Gold",reached:"\
-Erreicht",progressOf:"{n} von {all}",wardrobe:"Outfits",tryOn:"{name} anprobieren",tryStop:"Ausziehen",sealed:"Ein Dankeschön für ein Trinkgeld",sealedTip:"Trinkgeld",sealedGo:"I\
-hren Brief lesen",wearsNow:"Trägt: {what}",tryHelp:"Klick etwas an, um es anzuprobieren. Du zahlst nur, um es zu behalten.",pickHelp:"Ein Hut, ein Schal und mehr passen zusammen.",
-rarity_common:"Gewöhnlich",rarity_uncommon:"Ungewöhnlich",rarity_rare:"Selten",rarity_epic:"Episch",rarity_legendary:"Legendär",wear_head:"Kopf",wear_neck:"Hals",wear_hand:"Hand",
-wear_full:"Kostüme",colours:"Farben",backs:"Hintergründe",backLook:"{name} ansehen",backNow:"Hintergrund: {what}",backHelp:"Er ist hier hinter ihnen zu sehen. Jedes Maskottchen h\
-at seinen eigenen.",backTrip:"Eine Reise bezahlst du einmal, dann können alle hin.",backStop:"Zurück",back_cave:"Lavahöhle",back_rainforest:"Regenwald",back_spring:"Heiße Quelle",
-back_pond:"Dorfteich",back_harbour:"Hafen",back_site:"Baustelle",back_clouds:"Über den Wolken",back_street:"Straße am Abend",back_room:"Zimmer",back_meadow:"Wiese",back_beach:"St\
-rand",back_city:"Dach in der Stadt",back_desert:"Wüste",back_woods:"Zauberwald",back_cabin:"Nordlichter",back_seafloor:"Meeresgrund",back_moon:"Mond",back_throne:"Thronsaal",hiddenNow:"\
-Der Ruhemodus versteckt sie gerade.",group_who:"Maskottchen",group_where:"Orte",group_does:"Verhalten",group_sound:"Ton",group_progress:"Fortschritt",group_app:"App",sWho:"Wer hier\
- ist",sCredits:"Mitwirkende",sTips:"Trinkgeld geben",letterTo:"Hallo du,",letter:"wir wohnen hier umsonst, und das bleibt so. DumiFlex zeichnet uns, baut unser Spielzeug und räumt \
-hinter Gus her. Wenn du uns gern um dich hast, macht uns ein Trinkgeld alle sehr stolz.",letterFrom:"Von uns allen",tipAsk:"Hast du eins gegeben? Dann machen wir uns fein für dich.",
-tipped:"Ich habe Trinkgeld gegeben",tipThanks:"Danke! Wir haben uns fein gemacht: ein königliches Kostüm für jeden von uns, unter Outfits.",website:"Website",problem:"Problem me\
-lden",impressum:"Impressum",sOwn:"Deine eigenen Maskottchen",ownHelp:"Füge eines hinzu, das jemand gemacht hat, oder mach selbst eines: ein Bild mit ein paar Animationen und eine L\
-iste, was es kann. Ohne Programmieren.",ownAdd:"Maskottchen hinzufügen",ownDrop:"oder zieh seine Datei hierher: ein .mascot, ein Codex-Pet oder ein Sheet aus Aseprite mit seinem J\
-SON",ownGuide:"So macht man eines",ownLooking:"Wird angesehen …",ownBy:"von {name}",ownFrom_codex:"Aus einem Codex-Pet",ownFrom_aseprite:"Aus Aseprite",ownHas:"Gezeichnet: {n} An\
-imationen. Der Rest wird mit diesen gespielt.",ownHasOne:"Gezeichnet: 1 Animation. Der Rest wird mit ihr gespielt.",ownExtras:"Bringt mit: {list}.",ownN_wear:"Outfits",ownN_things:"\
-Dinge",ownN_foods:"Snacks",ownN_secrets:"Geheimnisse",ownN_scenes:"Szenen mit den anderen",ownN_acts:"besondere Kunststücke",ownShow:"Zeigen",ownShow_idle:"Steht",ownShow_walk:"Ge\
-ht",ownShow_writing:"Arbeitet",ownShow_waiting:"Braucht dich",ownShow_done:"Fertig",ownShow_failed:"Schiefgegangen",ownShow_asleep:"Schläft",ownShow_party:"Tanzt",ownIn:"{name} ei\
-nziehen lassen",ownInstead:"{name} ersetzen",ownInsteadHelp:"{name} ist schon hier. Level, Snacks und Geheimnisse gehen auf den Neuen über.",ownNo:"Jetzt nicht",ownBad:"Dieses kan\
-n noch nicht einziehen",ownBadHelp:"Ändere das in der Datei und zieh sie dann noch einmal hierher:",ownTips:"Es funktioniert. Etwas könnte besser sein:",ownMore:"Und {n} weitere.",
-ownFull:"Es konnte nicht gespeichert werden: {why}",ownHere:"Nur in diesem Browser gespeichert. Speichere es als Datei, um es woanders zu verwenden.",ownSave:"Als Datei speichern",
-ownSaveOf:"{name} als Datei speichern",ownOut:"Entfernen",ownOutOf:"{name} entfernen",ownSure:"{name} entfernen? Level und Geheimnisse bleiben erhalten, falls es zurückkommt, die D\
-atei nicht.",ownYes:"Ja, entfernen",ownKeep:"Behalten",ownBroken:"{file} bleibt gespeichert, kann aber nicht verwendet werden:",sSound:"Ton",soundOn:"Ton einschalten",soundOff:"Ton\
- ausschalten",sound:"Lautstärke",soundHelp:"Wie laut sie alle sind. Ganz unten ist aus. Während du tippst und im Ruhemodus sind sie still.",ears:"Stereo oder einfach",earsHelp:"S\
-tereo kommt von der Seite, auf der sie sind. Einfach klingt auf beiden Ohren gleich.",ears_stereo:"Stereo",ears_single:"Einfach",volume:"Lautstärke",size:"Größe",size_small:"Win\
-zig",size_compact:"Klein",size_medium:"Mittel",size_large:"Groß",size_huge:"Riesig",places:"Wohin sie dürfen",place_box:"Nachrichtenfeld",place_floor:"Unterer Rand des Fensters",
-place_sidebar:"Seitenleiste",place_chat:"Deine Nachrichten im Chat",place_cards:"Karten auf der Startseite und in der Seitenleiste",place_panel:"Karten neben dem Chat",place_ceiling:"\
-Unter der Titelleiste und den Karten neben dem Chat (nur wer hängen kann)",placesHelp:"Klick an, wohin sie dürfen. Nachrichten und Startseite sind für die, die fliegen, aber du ka\
-nnst jeden dorthin setzen.",lastPlace:"Sie brauchen mindestens einen Platz",map_box:"Nachrichtenfeld",map_floor:"Fensterrand unten",map_sidebar:"Seitenleiste",map_chat:"Nachrichten",
-map_cards:"Startseite",map_panel:"Neben dem Chat",map_ceiling:"Titelleiste",wander:"Wie viel sie wandern",wander_none:"Gar nicht",wander_little:"Wenig",wander_some:"Etwas",wander_lots:"\
-Überallhin",side:"Stammseite",side_auto:"Automatisch",side_left:"Links",side_middle:"Mitte",side_right:"Rechts",sideHelp:"Zieh ein Maskottchen an eine Stelle, um ihm einen eigenen\
- Platz zu geben.",things:"Dinge, die herumliegen",thingsHelp:"Alle Maskottchen zusammen.",shake:"Auch das Fenster wackeln lassen, wenn etwas Schweres landet",shakeHelp:"Die Maskott\
-chen fliegen in jedem Fall in die Luft.",panel:"Dieses Panel öffnen in",panel_side:"Seitenleiste",panel_window:"Kleines Fenster",panelHelp:"Ohne offenen Chat gibt es keine Seitenl\
-eiste, dann öffnet es sich als Fenster.",tabTitle:"Maskottchen",tabHelp:"Füttern, anziehen, ihre Geheimnisse ansehen",tidy:"Aufgeräumt nach",helpers:"Helfer für Subagenten",min:"\
-{n} Min.",never:"Nie",surprisesOften:"Geheimnisse passieren",surprises_never:"Nie",surprises_rarely:"Selten",surprises_sometimes:"Manchmal",surprises_often:"Oft",quiet:"Ruhemodus",
-quiet_off:"Aus",quiet_calm:"Stillsitzen",quiet_peek:"Nur schauen",quiet_hidden:"Verstecken",quietTyping:"Stillhalten, während ich tippe",quietHours:"Ruhezeiten",quietHoursHelp:"Zw\
-ischen diesen Uhrzeiten schauen sie nur über den Rand.",from:"Von",to:"Bis",bubbles:"Sprechblasen",eyes:"Zum Mauszeiger schauen",company:"Mir beim Tippen Gesellschaft leisten",through:"\
-Klicks gehen durch sie hindurch",throughHelp:"Du kannst dies weiterhin unter Plugins öffnen.",season:"Zur Saison passend anziehen",unlocked:"Alles sofort öffnen",unlockedHelp:"Je\
-des Maskottchen, Outfit, jede Farbe und jeder Snack",snail:"Schneckenpost",snailHelp:"Während du arbeitest, bringt eine Schnecke ein Bündel, höchstens zweimal am Tag. Im ersten ste\
-ckt deine Münze des Tages.",snailLeft:"Das nächste Bündel ist noch {n} aktive Minuten entfernt.",snailReady:"Ein Bündel wartet darauf, geöffnet zu werden.",snailDone:"Das war \
-alles für heute. Morgen macht sich die Schnecke wieder auf den Weg.",snailNext:"In Bündel {next} steckt etwas, das man nicht kaufen kann. Bisher hattest du {had}.",snailOdds:"Imm\
-er {a} bis {b} Snacks. Dazu: Münzen {coins} %, gewöhnlich {common} %, ungewöhnlich {uncommon} %, selten {rare} %, episch {epic} %, legendär {legendary} %. Nichts kommt doppelt, und\
- mindestens eins von {sure} Bündeln enthält etwas zum Behalten.",hunger:"Ab und zu Hunger bekommen",earn:"Snacks verdienen",sleep:"Einschlafen nach",reset:"Einstellungen zurückse\
-tzen",resetHelp:"Zurück zum Anfang. Maskottchen und Fortschritt bleiben.",resetDo:"Zurücksetzen",sAgain:"Neu anfangen",againHelp:"Löscht Level, Snacks, Outfits, Geheimnisse und E\
-rfolge. Namen und Einstellungen bleiben. Wenn du mit allen neu anfängst, wird auch der Geldbeutel geleert, und du wählst wieder deinen Ersten aus.",againAll:"Alle",againSure:"Mit\
- {name} neu anfangen? Das lässt sich nicht rückgängig machen.",againSureAll:"Mit allen Maskottchen neu anfangen? Das lässt sich nicht rückgängig machen.",againYes:"Ja, neu an\
-fangen",againNo:"Alles behalten",basedOn:"{name} ist ein von Fans gemachtes Maskottchen. Vorbild: {what}. Keine Verbindung zu {owner}.",inspiredBy:"Einige Streiche von {name} sind \
-angeregt durch: {what}. Keine Verbindung zu ihnen.",credits:"Viele Easter Eggs und Kostüme sind eine Anspielung auf Filme, Spiele und Memes.",creditsAll:"Alle Mitwirkenden",fromPlugin:"\
-Vom Plugin {name}",addons:"Von anderen Plugins",addonsHelp:"Ausgeschaltet ist nichts davon da. Gekauftes bleibt dir erhalten.",addonTells:"Sagt ihnen, was gerade los ist.",brings_places:"\
-Orte",brings_outfits:"Outfits",brings_colours:"Farben",brings_snacks:"Snacks",brings_tricks:"Kunststücke",brings_mascots:"Maskottchen",forget:"Alle zurück nach Hause",forgetHelp:"\
-Nachdem du sie herumgezogen hast",forgetDo:"Schicken"},texts:{"A small boulder with a big hat":"Ein kleiner Felsbrocken mit einem großen Hut","the mascot of Basalt":"das Maskottch\
-en von Basalt","the Basalt project":"dem Projekt Basalt","Ember crystal":"Glut­kristall","Frost crystal":"Frost­kristall",Amethyst:"Amethyst","Slice of cake":"Stück Kuchen","Mug\
- of lava":"Becher Lava",Scroll:"Schriftrolle",Marshmallow:"Marshmallow",Star:"Stern",Present:"Geschenk",Book:"Buch","Strange mushroom":"Seltsamer Pilz","Sleeping pebble":"Schlafend\
-er Kiesel","Orange hat":"Oranger Hut","Woolly hat":"Wollmütze","Frost hat":"Frosthut","Santa hat":"Weihnachts­mütze","Straw hat":"Strohhut","Party hat":"Partyhut","Apprentice ha\
-t":"Lehrlings­hut","Top hat":"Zylinder","Miner helmet":"Grubenhelm","Pilgrim hat":"Pilgerhut",Flowers:"Blumen",Crown:"Krone","No hat":"Kein Hut","Midnight hat":"Mitternachts­hut",
-"Meadow hat":"Wiesenhut","Hat with ears":"Hut mit Ohren","Hat of leaves":"Blätterhut","Pumpkin head":"Kürbiskopf","Blue scarf":"Blauer Schal","Bow tie":"Fliege",Amulet:"Amulett",
-"Jester collar":"Narrenkragen",Neckerchief:"Halstuch","Golden bell":"Goldglöckchen","Flower garland":"Blumenkranz","Potion on a cord":"Trank an der Schnur","Long beard":"Langer Ba\
-rt","Ember staff":"Glutstab","Lantern staff":"Laternen­stab","Ice staff":"Eisstab","Candy cane":"Zucker­stange","Living staff":"Lebender Stab","Amethyst staff":"Amethyst­stab","\
-Moon staff":"Mondstab","Heart staff":"Herzstab","Ice lolly staff":"Eis-am-Stiel-Stab",Overgrown:"Zu­gewachsen","Hooded knight":"Ritter mit Kapuze","Rock hero":"Felsenheld","Disco \
-ball":"Discokugel","Rose crystal":"Rosen­kristall","Cactus in bloom":"Blühender Kaktus","Fresh from the egg":"Frisch aus dem Ei","Beach ball":"Wasserball",Acorn:"Eichel","Bubblin\
-g cauldron":"Brodelnder Kessel",Snowman:"Schneemann","Christmas pudding":"Plum­pudding","Star postie":"Sternen­bote","Court wizard":"Hofzauberer","Court jester":"Hofnarr","The ki\
-ng":"Der König","Knight on a horse":"Ritter zu Pferd",Admiral:"Admiral",Castle:"Burg",Minstrel:"Spielmann","Throne room":"Thronsaal","The other end of it":"Das andere Ende","A kni\
-ght has to practise":"Ein Ritter muss üben","Land in sight":"Land in Sicht","The admiral is looking for an island":"Der Admiral sucht eine Insel","One shot for the king":"Ein Schu\
-ss für den König","A castle has its own way to say good day":"Eine Burg sagt auf ihre Art Guten Tag","Requests are not taken":"Keine Musikwünsche","The minstrel only knows one s\
-ong":"Der Spielmann kann nur ein Lied","By order of the king":"Auf Befehl des Königs","It is a very long letter":"Es ist ein sehr langer Brief","His Majesty is not impressed":"Sei\
-ne Majestät ist nicht beeindruckt","The bird has practised for days":"Der Vogel hat tagelang geübt","Five at once":"Fünf auf einmal","The jester has something up his sleeve":"De\
-r Hofnarr hat etwas im Ärmel","He saw it coming":"Er hat es kommen sehen","The ball on his staff knows more than he does":"Die Kugel auf seinem Stab weiß mehr als er",Lava:"Lava",
-"Blue flame":"Blaue Flamme","Green flame":"Grüne Flamme","Violet flame":"Violette Flamme","Shake the ground":"Den Boden erschüttern","Roll along":"Losrollen","Be the boulder":"De\
-r Felsbrocken sein","Load a model":"Ein Modell laden","Juggle sparks":"Funken jonglieren","Light a campfire":"Ein Lagerfeuer machen","You shall not pass":"Du kommst nicht vorbei","\
-On a bridge, long ago":"Auf einer Brücke, vor langer Zeit","Went the distance":"Über die volle Distanz","All those stairs":"All diese Stufen","From an island":"Von einer Insel","\
-It is, after all, an easter egg":"Es ist schließlich ein Osterei","The sword in the stone":"Das Schwert im Stein","Only one can pull it out":"Nur einer kann es herausziehen","The \
-temple of the boulder":"Der Tempel des Felsbrockens",Run:"Lauf","The apprentice":"Der Lehrling","He asked for help with the cleaning":"Er hat um Hilfe beim Putzen gebeten","An eleg\
-ant staff":"Ein eleganter Stab","From a more civilized age":"Aus zivilisierteren Tagen","All six stones":"Alle sechs Steine","Perfectly balanced":"Perfekt ausbalanciert","One must \
-imagine him happy":"Man muss ihn sich glücklich vorstellen","Almost at the top":"Fast oben","Flew past the moon":"Am Mond vorbeigeflogen","He phones home":"Er telefoniert nach Hau\
-se","Made a wish":"Hat sich etwas gewünscht","Catch it before it is gone":"Fang sie, bevor sie weg ist","Rock meets wall":"Fels trifft Wand","Throw him at the side of the window, \
-hard":"Wirf ihn gegen die Seite des Fensters, mit Schwung","Went to space":"War im Weltraum","Throw him straight up, out of sight":"Wirf ihn senkrecht nach oben, bis er weg ist","S\
-top, thief":"Haltet den Dieb","Somebody wants his star":"Jemand will seinen Stern","Met the lodger":"Den Untermieter getroffen","Something lives in the hat":"In dem Hut wohnt etwas",
-"Too hot":"Zu heiß","It gets warm in there":"Es wird warm da drin","Hit by a snowball":"Vom Schneeball getroffen","He needs a winter hat":"Er braucht einen Winterhut","Threw a par\
-ty":"Hat eine Party gegeben","Everybody is invited":"Alle sind eingeladen","Really big":"Richtig groß","He heard you call him small":"Er hat gehört, dass du ihn klein genannt hast",
-"The scarf trick":"Der Trick mit dem Schal","There is always more":"Da kommt immer noch mehr","Heard a rock joke":"Einen Steinwitz gehört","He has been practising":"Er hat geübt",
-"Raining pebbles":"Es regnet Kiesel","Look up":"Schau nach oben","What is inside":"Was drinsteckt","A crack in the rock":"Ein Riss im Fels","The floor is lava":"Der Boden ist Lava",
-"Everybody else would mind":"Alle anderen würde es stören","Behind you":"Hinter dir","Do you hear a fuse?":"Hörst du eine Zündschnur?","Always the same":"Immer dasselbe","Rock,\
- paper, scissors":"Stein, Schere, Papier","The fifth one":"Der Fünfte","There is still room in the mountain":"Im Berg ist noch Platz","Under pressure":"Unter Druck","What coal tur\
-ns into":"Was aus Kohle wird","First secret":"Erstes Geheimnis","Find one secret":"Finde ein Geheimnis","Halfway there":"Halbzeit","Find half of the secrets":"Finde die Hälfte der \
-Geheimnisse","Nothing left to hide":"Nichts mehr zu verbergen","Find every secret":"Finde jedes Geheimnis","First meal":"Erste Mahlzeit","Give one snack":"Gib einen Snack","Good co\
-ok":"Guter Koch","Give 50 snacks":"Gib 50 Snacks","Tried everything":"Alles probiert","Give every kind of snack":"Gib jede Sorte Snack","Show and tell":"Zeig mal her","Tickle fight":"\
-Kitzelschlacht","Good throw":"Guter Wurf","Pass the ball 10 times":"Spiel den Ball 10-mal zu","Rude awakening":"Unsanft geweckt","Full house":"Volles Haus","See five little helpers\
- at once":"Sieh fünf kleine Helfer auf einmal","Finish 100 answers together":"Beendet zusammen 100 Antworten","Party animal":"Partylöwe","Be at 5 parties with the others":"Sei mi\
-t den anderen auf 5 Partys","Best friends":"Beste Freunde","Become friends with one of the others":"Freunde dich mit einem der anderen an","Thank you, thank you":"Danke, danke","St\
-eal the show in somebody else's secret":"Stiehl jemandem in seinem Geheimnis die Show","Everybody say cheese":"Alle mal lächeln","Be in 3 group photos":"Sei auf 3 Gruppenfotos","R\
-eady or not":"Ich komme","Be the last one found at hide and seek":"Werde beim Verstecken als Letzter gefunden","Top scorer":"Torschützenkönig","Score 5 goals":"Schieß 5 Tore","D\
-id not see it coming":"Nicht kommen sehen","Get bowled over by something big":"Lass dich von etwas Großem umrollen","Good company":"Gute Gesellschaft","Meet on 7 days in a row":"T\
-refft euch 7 Tage in Folge","Dressed for everything":"Für alles angezogen","Try on every outfit that is there all year":"Probiere jedes Outfit an, das es das ganze Jahr gibt","Fin\
-ders keepers":"Wer es findet, dem gehört es","Bring you 10 coins":"Bringt dir 10 Münzen","All grown up":"Ganz erwachsen","Reach level 20":"Erreiche Level 20","Film night":"Filmab\
-end","See all nine famous scenes":"Sieh alle neun berühmten Szenen","Served hot":"Heiß serviert","Give him 10 mugs of lava":"Gib ihm 10 Becher Lava","Campfire stories":"Lagerfeue\
-rgeschichten","Toast 5 marshmallows":"Röste 5 Marshmallows","Pebble whisperer":"Kieselflüsterer","Wake 5 sleeping pebbles":"Weck 5 schlafende Kiesel","Patience of a stone":"Gedul\
-dig wie ein Stein","Watch him stack stones 3 times":"Sieh ihm 3-mal beim Steinestapeln zu","Rock and throw":"Steinwurf","Throw him into a wall and into space":"Wirf ihn gegen eine \
-Wand und in den Weltraum","Whoever reads this is warm-hearted.":"Wer das liest, hat ein warmes Herz.","Water the moss one. It gets grumpy.":"Gieß den mit dem Moos. Der wird sonst m\
-ürrisch.","A smaller model that fits beats a bigger one that swaps.":"Ein kleineres Modell, das passt, schlägt ein größeres, das auslagert.","Good answers cool slowly.":"Gute A\
-ntworten kühlen langsam ab.","Commit before you experiment.":"Erst committen, dann experimentieren.","The bug is in the line you are sure about.":"Der Fehler steckt in der Zeile, \
-bei der du sicher bist.","It is a shopping list. Hats, mostly.":"Es ist eine Einkaufsliste. Vor allem Hüte.","Rocks do not float.":"Steine schwimmen nicht.","The Wildcard Pipeline\
- chameleon":"Das Chamäleon der Wildcard Pipeline",Apple:"Apfel",Cookie:"Keks",Strawberry:"Erdbeere",Chilli:"Chili","Mug of coffee":"Becher Kaffee","Pot of paint":"Farbtopf",Radio:"\
-Radio",Dice:"Würfel",Wildcard:"Wildcard","Snow globe":"Schneekugel",Balloon:"Ballon",Mushroom:"Pilz",Leaf:"Blatt","Just scales":"Nur Schuppen","Striped scarf":"Gestreifter Schal",
-Bandana:"Halstuch",Bumblebee:"Hummel","Propeller cap":"Propeller­mütze","Gold medal":"Gold­medaille",Ninja:"Ninja","Spider suit":"Spinnen­anzug","Star glasses":"Sternen­brille",
-Cupid:"Amor",Ladybird:"Marien­käfer","Bunny ears":"Hasenohren","On holiday":"Im Urlaub",Toadstool:"Fliegen­pilz","Bare bones":"Nur Knochen",Fireworks:"Feuerwerk","Heart glasses":"\
-Herzbrille","Flower wreath":"Blumen­kranz","Freshly hatched":"Frisch geschlüpft","Flower necklace":"Blumen­kette","Autumn leaves":"Herbstlaub","Witch hat":"Hexenhut",Reindeer:"R\
-entier",Green:"Grün",Teal:"Petrol",Amber:"Bernstein",Pink:"Rosa",Violet:"Violett",Coral:"Koralle",Blue:"Blau","Hang from the top":"Von oben hängen","Lose the yarn":"Das Garn verl\
-ieren","Blow a bubble":"Eine Blase machen","Paint something":"Etwas malen","Go fishing":"Angeln gehen","Party blower":"Luftrüssel",Glasses:"Brille","Swings by":"Schwingt vorbei","\
-Someone has been practising on his tail":"Jemand hat an seinem Schwanz geübt","Late for something":"Zu spät dran","He was in a hurry":"Er hatte es eilig","Taken for a ride":"Auf \
-einen Ausflug mitgenommen","They only wanted to say hello":"Sie wollten nur Hallo sagen","A family outing":"Ein Familienausflug","The last one is always late":"Der Letzte ist immer\
- zu spät","Built on his back":"Auf seinem Rücken gebaut","It was never going to hold":"Das konnte nie halten",Boo:"Buh","Something creeps up behind him":"Etwas schleicht sich von\
- hinten an","Not a fly":"Keine Fliege","Keep your pointer close to him":"Halte deinen Mauszeiger nah bei ihm","A strange egg":"Ein seltsames Ei","Who is in there?":"Wer ist da drin\
-?","Runaway yarn":"Ausgerissenes Garn","It is much bigger than he is":"Es ist viel größer als er","Snowed under":"Eingeschneit","Give him the Santa hat first":"Gib ihm zuerst die\
- Weihnachtsmütze","Shark?":"Hai?","Look closer":"Schau genauer hin","Out of the hat":"Aus dem Hut","He does not know how either":"Er weiß auch nicht, wie","Lights out":"Licht aus",
-"Something shiny comes down":"Etwas Glänzendes kommt herunter","Paper plane":"Papierflieger","Two of them found your notes":"Zwei von ihnen haben deine Notizen gefunden","In a soa\
-p bubble":"In einer Seifenblase","Up he goes":"Und aufwärts","Rollo Claus":"Rollo Claus","The Santa hat on, and presents to bring":"Mit Weihnachtsmütze und Geschenken im Gepäck",
-"Eyes in the dark":"Augen im Dunkeln","Someone is watching you":"Jemand beobachtet dich","Solid gold":"Reines Gold","He is worth more today":"Heute ist er mehr wert","That was not \
-a fly":"Das war keine Fliege","He should look before he eats":"Er sollte hinsehen, bevor er frisst","That was not a rabbit":"Das war kein Kaninchen","Never trust the hat (1 of 3)":"\
-Trau nie dem Hut (1 von 3)","It has arms":"Es hat Arme","Never trust the hat (2 of 3)":"Trau nie dem Hut (2 von 3)","On a spring":"Auf einer Feder","Never trust the hat (3 of 3)":"\
-Trau nie dem Hut (3 von 3)","Takes his time":"Lässt sich Zeit","Everything gets very slow":"Alles wird ganz langsam","Something enormous":"Etwas Riesiges","The ground shakes":"Der\
- Boden bebt","Through the pipe":"Durch die Röhre","It comes out somewhere else":"Woanders kommt es wieder heraus","Eats all the dots":"Frisst alle Punkte","Round and hungry":"Rund\
- und hungrig","No internet":"Kein Internet","What he does when the connection is gone":"Was er macht, wenn die Verbindung weg ist","Secret agent":"Geheimagent","Nobody touches the \
-floor":"Niemand berührt den Boden","Well dressed":"Gut angezogen","Try on every hat":"Probiere jeden Hut an","Never trust the hat":"Trau nie dem Hut","See all three things that li\
-ve in it":"Sieh alle drei Dinge, die darin wohnen","Coffee break":"Kaffeepause","Give him 10 coffees":"Gib ihm 10 Kaffee","Something bit":"Etwas hat angebissen","See him catch a fi\
-sh":"Sieh zu, wie er einen Fisch fängt","Not his day":"Nicht sein Tag","See him catch nothing 5 times":"Sieh 5-mal, wie er nichts fängt","Every colour":"Jede Farbe","Try on all o\
-f his colours":"Probiere alle seine Farben an","Every wildcard is a small surprise.":"Jede Wildcard ist eine kleine Überraschung.","If in doubt, change colour.":"Im Zweifel die Fa\
-rbe wechseln.","Patience catches the fly.":"Geduld fängt die Fliege.","A capybara, and the bird that lives on him":"Ein Capybara und der Vogel, der auf ihm wohnt","Slice of melon":"\
-Stück Melone","Corn cob":"Maiskolben",Grass:"Gras",Yuzu:"Yuzu","Bowl of tea":"Schale Tee","Bucket for a bath":"Eimer für ein Bad","Sheet of music":"Notenblatt",Ball:"Ball","Water\
- lily":"Seerose",Basket:"Korb","Just the bird":"Nur der Vogel","Yuzu on top":"Yuzu obendrauf","Woolly hats":"Wollmützen",Scarf:"Schal","Santa hats":"Weihnachts­mützen","Straw ha\
-ts":"Strohhüte","Bath towels":"Badetücher","Garland of flowers":"Blumen­girlande","Flower crowns":"Blumen­kronen","Top hats":"Zylinder","Little bell":"Glöckchen","Party hats":"\
-Partyhüte","Cowboy hats":"Cowboyhüte",Crowns:"Kronen","Golden bow tie":"Goldene Fliege","A rose for two":"Eine Rose für zwei","Bird's nest":"Vogelnest","Easter basket":"Osterkor\
-b","Swimming ring":"Schwimm­ring","Cape of leaves":"Umhang aus Blättern","Mummy and ghost":"Mumie und Gespenst","Frog suits":"Frosch­anzüge","Iron suits":"Eisen­anzüge","Litt\
-le horns":"Kleine Hörner","Lucky pig":"Glücks­schwein","A present for you":"Ein Geschenk für dich",Butterfly:"Schmetter­ling",Bunny:"Häschen",Watermelon:"Wasser­melone",Hedgehog:"\
-Igel",Sheep:"Schaf",Brown:"Braun",Sand:"Sand",Cocoa:"Kakao",Slate:"Schiefer",Mint:"Minze",Rose:"Rose",Snow:"Schnee","Run a bath":"Ein Bad einlassen","Let the bird sing":"Den Vogel \
-singen lassen","Balance oranges":"Orangen balancieren","Do nothing":"Nichts tun","Build a tower":"Einen Turm bauen","The bus is late":"Der Bus hat Verspätung","Two of them wait in\
- the rain":"Zwei von ihnen warten im Regen","A box of chocolates":"Eine Schachtel Pralinen","You never know what you are going to get":"Man weiß nie, was man kriegt","The big one":"\
-Die große Welle","He has waited for this wave all his life":"Auf diese Welle hat er sein Leben lang gewartet","What is he thinking":"Was denkt er wohl","Everybody comes to Paris t\
-o see him":"Alle kommen nach Paris, um ihn zu sehen","Adventure is up there":"Dort oben wartet das Abenteuer","The bird bought a few balloons":"Der Vogel hat ein paar Ballons gekau\
-ft","Two lines at once":"Zwei Reihen auf einmal","Somebody drops things on him, in the right order":"Jemand lässt Dinge auf ihn fallen, in der richtigen Reihenfolge","A visitor fr\
-om far away":"Ein Besucher von weit her","It is black, it is tall and it says nothing":"Er ist schwarz, er ist groß und er sagt nichts","Pulls up":"Fährt vor","He has a car now":"\
-Er hat jetzt ein Auto","One noodle, two ends":"Eine Nudel, zwei Enden","A beautiful night for a plate of spaghetti":"Eine schöne Nacht für einen Teller Spaghetti","Something is c\
-oming":"Etwas kommt näher","Watch the water in the glass":"Achte auf das Wasser im Glas","A present for the city":"Ein Geschenk für die Stadt","Do not look inside":"Schau nicht h\
-inein","An ancient wonder":"Ein antikes Wunder","He has been lying there for a very long time":"Er liegt da schon sehr lange","Never looks back":"Schaut nie zurück","Cool capybara\
-s do not":"Coole Capybaras tun das nicht","Everything is fine":"Alles ist gut","It is a bit warm in here":"Es ist ein bisschen warm hier drin","King of the pond":"König des Teichs",
-"On the front of a very big ship":"Ganz vorn auf einem sehr großen Schiff","Everything the light touches":"Alles, was das Licht berührt","One day all this will belong to the bird":"\
-Eines Tages wird all das dem Vogel gehören",Enlightened:"Erleuchtet","He has let go of everything":"Er hat alles losgelassen","Slow motion at the beach":"Zeitlupe am Strand","He i\
-s on duty today":"Er hat heute Dienst","High noon":"Zwölf Uhr mittags","This pond is not big enough for both":"Dieser Teich ist zu klein für beide","Dive, dive, dive":"Tauchen, t\
-auchen, tauchen","He goes below":"Er geht nach unten","The tower of yuzus":"Der Yuzu-Turm","The bird has a plan and he holds still":"Der Vogel hat einen Plan, und er hält still",Popular:"\
-Beliebt","The bird told its friends":"Der Vogel hat es seinen Freunden erzählt","High water":"Hochwasser","He does not mind at all":"Es stört ihn überhaupt nicht","One in a hund\
-red":"Eine von hundert","It rains fruit. Catch the golden one":"Es regnet Früchte. Fang die goldene","Made friends with the wall":"Hat sich mit der Wand angefreundet","Did not com\
-e back alone":"Kam nicht allein zurück","A snowflake on his nose":"Eine Schneeflocke auf der Nase","He needs something warm to wear":"Er braucht etwas Warmes zum Anziehen","Snowed\
- in":"Eingeschneit","Dress him for a whole day in the snow":"Zieh ihn für einen ganzen Tag im Schnee an","Squeaky clean":"Blitzsauber","Run him 10 baths":"Lass ihm 10 Bäder ein",
-"Tea time":"Teezeit","Give him 10 bowls of tea":"Gib ihm 10 Schalen Tee","Room for one more":"Noch Platz für einen","Open 5 baskets":"Öffne 5 Körbe","End of discussion":"Ende de\
-r Diskussion","Make him sit down 5 times":"Bring ihn 5-mal zum Hinsetzen","Did not mind":"Hat ihn nicht gestört","Star of the show":"Star der Show","See five of his famous scenes":"\
-Sieh fünf seiner berühmten Szenen","Every coat":"Jedes Fell","Hats for two":"Hüte für zwei","It will compile when it compiles.":"Es kompiliert, wenn es kompiliert.","Have you t\
-ried sitting in warm water?":"Hast du schon versucht, in warmem Wasser zu sitzen?","The bird says hi.":"Der Vogel sagt Hallo.","No rush.":"Keine Eile.","Everyone is welcome here.":"\
-Hier ist jeder willkommen.","He is not asleep. He is reviewing.":"Er schläft nicht. Er macht ein Review.","A goose. He knows what he did":"Eine Gans. Er weiß, was er getan hat","\
-Desktop Goose and Untitled Goose Game":"Desktop Goose und Untitled Goose Game",Bread:"Brot",Fish:"Fisch","Somebody's shoe":"Jemandes Schuh","A note":"Ein Zettel",Feather:"Feder","A\
-n egg":"Ein Ei","Bucket of water":"Eimer Wasser","Your key":"Dein Schlüssel","Just feathers":"Nur Federn","Office tie":"Büro­krawatte","Winter scarf":"Winter­schal","Sailor hat":"\
-Matrosen­mütze","Glitter top hat":"Glitzer­zylinder","Love letters":"Liebes­briefe","Rain hat and boots":"Regenhut und Stiefel","Egg shell":"Eierschale","Cap and sunglasses":"K\
-appe und Sonnen­brille","Flat cap and scarf":"Schieber­mütze und Schal","Vampire cape":"Vampir­umhang","Bee suit":"Bienen­kostüm","Hero of the night":"Held der Nacht",Peacock:"\
-Pfau","Dipped strawberry":"Erdbeere in Schokolade",Daisy:"Gänse­blümchen","Mother hen":"Glucke",Flamingo:"Flamingo","Fox in disguise":"Ver­kleideter Fuchs","Bed sheet ghost":"B\
-ettlaken­gespenst",Penguin:"Pinguin","Christmas tree":"Weihnachts­baum",White:"Weiß",Greylag:"Graugans",Blossom:"Blüte",Lilac:"Flieder","Black swan":"Schwarzer Schwan","Golden \
-goose":"Goldene Gans","Fly a round":"Eine Runde fliegen","Fly into the window":"Gegen das Fenster fliegen",HONK:"HONK",Dance:"Tanzen","Jump in a puddle":"In eine Pfütze springen",
-"Chase somebody":"Jemanden jagen","Honk somebody awake":"Jemanden wachhupen","Steal a fish":"Einen Fisch klauen","Somebody's father":"Jemandes Vater","He breathes a bit heavily tod\
-ay":"Er atmet heute etwas schwer","All the way to the north":"Den ganzen Weg nach Norden","A very small boy wants to see the country":"Ein sehr kleiner Junge möchte das Land sehen",
-"Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Du kennst die Regeln, und er auch","Here is Gus":"Hier ist Gus","The door is locked. Th\
-at will not stop him":"Die Tür ist abgeschlossen. Das hält ihn nicht auf","The crane kick":"Der Kranichtritt","If he does it right, nobody can defend":"Wenn er ihn richtig macht,\
- kann sich niemand wehren","His precious":"Sein Schatz","One ring to honk them all":"Ein Ring, sie alle zu honken","One more try":"Noch ein Versuch","Mind the gap":"Vorsicht, Lücke",
-"Singing in the puddles":"Singen in den Pfützen","What a glorious feeling":"Was für ein herrliches Gefühl","Make way":"Platz da","Somebody small has to cross the road":"Jemand K\
-leines muss über die Straße","King of the skyline":"König der Skyline","He climbed the tallest building he could find":"Er ist auf das höchste Haus geklettert, das er finden kon\
-nte","A very famous painting":"Ein sehr berühmtes Gemälde","It hangs in Oslo, usually without a goose":"Es hängt in Oslo, meistens ohne Gans","He has your pointer":"Er hat deine\
-n Mauszeiger","Do not leave things lying around":"Lass nichts herumliegen","Home delivery":"Lieferung nach Hause","He found it on the internet":"Er hat es im Internet gefunden","No\
-body knows where he got it":"Niemand weiß, woher er es hat","Everybody stay calm":"Alle ganz ruhig bleiben","Just a box":"Nur eine Kiste","Nothing to see here":"Hier gibt es nicht\
-s zu sehen","What he sees in the mirror":"Was er im Spiegel sieht","He is very sure of himself":"Er ist sehr von sich überzeugt","Swan for a day":"Schwan für einen Tag","He has a\
-lways wanted to dance":"Er wollte schon immer tanzen","Talk to me, goose":"Sprich mit mir, Goose","He has a need for speed":"Er braucht Geschwindigkeit","Launched at the pigs":"Auf\
- die Schweine geschossen","They took the eggs":"Sie haben die Eier geklaut","It is laughing at you":"Es lacht dich aus","Something hides in the reeds":"Etwas versteckt sich im Schi\
-lf","The golden egg":"Das goldene Ei","An old story, and he is in it":"Eine alte Geschichte, und er kommt darin vor","Wrong flock":"Falscher Schwarm","Every autumn they fly past":"\
-Jeden Herbst fliegen sie vorbei","The choir":"Der Chor","They have been practising":"Sie haben geübt","A feather for you":"Eine Feder für dich","Catch it before it lands":"Fang s\
-ie, bevor sie landet","Goose meets wall":"Gans trifft Wand","Higher than geese go":"Höher, als Gänse fliegen","First snow":"Erster Schnee","A friend made of snow":"Ein Freund aus\
- Schnee",Honk:"Honk","Hear him honk 25 times":"Hör ihn 25-mal honken","Shoe collection":"Schuhsammlung","Give him 5 shoes":"Gib ihm 5 Schuhe","Mother goose":"Gänsemutter","Hatch \
-5 eggs":"Brüte 5 Eier aus","Where are my keys":"Wo sind meine Schlüssel","Let him bury your key 5 times":"Lass ihn 5-mal deinen Schlüssel vergraben","Not that kind of flying":"S\
-o war das mit dem Fliegen nicht gemeint","A horrible day":"Ein schrecklicher Tag","See him steal, sneak and wave a knife":"Sieh ihn klauen, schleichen und mit einem Messer wedeln",
-"Every feather":"Jede Feder","Honk.":"Honk.","Your bread or your semicolons.":"Dein Brot oder deine Semikolons.","I moved one of your brackets. Good luck.":"Ich habe eine deiner Kl\
-ammern verschoben. Viel Glück.","It was like that when I got here.":"Das war schon so, als ich kam.","Peace was never an option in this meeting.":"Frieden war in diesem Meeting ni\
-e eine Option.","This desk is mine now.":"Dieser Schreibtisch gehört jetzt mir.","Oh. Right. Wings.":"Oh. Stimmt. Flügel.","I can FLY?":"Ich kann FLIEGEN?","Meant to do that.":"D\
-as war Absicht.","Nearly forgot.":"Fast vergessen.","Who put that there?":"Wer hat das da hingestellt?","I meant to do that.":"Das wollte ich so.","That air was hard.":"Die Luft wa\
-r hart.","HONK. Move it.":"HONK. Weg da.","Nobody saw that.":"Das hat keiner gesehen.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Unsere Version\
- von DeepSeek: ein kleiner Wal. Alles, was du verlierst, ist vermutlich in ihm","the DeepSeek whale":"der Wal von DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"Dockers Wal",Shrimp:"\
-Garnele","Bowl of krill":"Schale Krill",Kelp:"Seetang",Sushi:"Sushi","Ice cream":"Eis",Seashell:"Muschel","Message in a bottle":"Flaschenpost","Toy boat":"Spielzeugboot","Rubber du\
-ck":"Badeente",Starfish:"Seestern",Anchor:"Anker",Umbrella:"Regenschirm","A clam":"Eine Venusmuschel","Just whale":"Nur Wal","Bow on his tail":"Schleife am Schwanz",Snorkel:"Schnor\
-chel","Tail scarf":"Schwanz­schal","Bobble hat":"Bommel­mütze",Monocle:"Monokel","Life ring":"Rettungs­ring","Flowers on his tail":"Blumen am Schwanz","Pirate hat":"Piratenhut",
-Octopus:"Oktopus","Viking helmet":"Wikinger­helm","King of whales":"König der Wale","Night of fireworks":"Feuerwerks­nacht","Cupid, hit by his own arrow":"Amor, vom eigenen Pfei\
-l getroffen","Meadow with a bee":"Wiese mit Biene","Painted egg":"Bemaltes Ei","Desert island":"Einsame Insel","Toadstool with a snail":"Fliegen­pilz mit Schnecke",Skeleton:"Skele\
-tt","New Year rocket":"Neujahrs­rakete","Three heart balloons":"Drei Herz­ballons","Giant tulip":"Riesen­tulpe","Straw hat with a cocktail umbrella":"Strohhut mit Cocktail­schir\
-mchen","Autumn umbrella":"Herbst­schirm",Gingerbread:"Lebkuchen","Big green smasher":"Großer grüner Haudrauf","Yellow submarine":"Gelbes U-Boot",Orca:"Orca",Beluga:"Beluga",Narwhal:"\
-Narwal",Lagoon:"Lagune","Deep sea":"Tiefsee","There he blows":"Wal, da bläst er","Belly flop":"Bauchklatscher","Sing something":"Etwas singen","Face and tail":"Gesicht und Schwanz",
-"Call him Ishmael":"Nenn ihn Ismael","Somebody has been looking for him for years":"Jemand sucht ihn seit Jahren","So that is where it went":"Da ist es also geblieben","He has eate\
-n something large":"Er hat etwas Großes gefressen","Somebody lives in there":"Da drin wohnt jemand","There is a light on":"Da brennt Licht","Oh no, not again":"O nein, nicht schon\
- wieder","He gets to think about life, briefly":"Er kann kurz über das Leben nachdenken","Free at last":"Endlich frei","One big jump, one small friend":"Ein großer Sprung, ein kle\
-iner Freund","Over capacity":"Überlastet","Too many people came at once":"Zu viele Leute kamen auf einmal","Too much air":"Zu viel Luft","He holds his breath for too long":"Er häl\
-t zu lange die Luft an","A song you cannot get rid of":"Ein Lied, das man nicht loswird","It was everywhere in 2011":"2011 war es überall","It was this big":"Er war so groß","He \
-went fishing":"Er war angeln","The deepest voice":"Die tiefste Stimme","A great evening at the opera":"Ein großer Abend in der Oper","Somebody answers":"Jemand antwortet","He sing\
-s every night, to nobody":"Er singt jede Nacht, für niemanden","You would not like him hungry":"Hungrig würdest du ihn nicht mögen","Somebody took the last shrimp":"Jemand hat d\
-ie letzte Garnele genommen","It works on his back":"Auf seinem Rücken läuft es","Somebody needed a place to stack things":"Jemand brauchte einen Platz zum Stapeln","The long one":"\
-Der Lange","He is waiting for one special piece":"Er wartet auf ein ganz bestimmtes Teil","Big in the city":"Groß in der Stadt","People run, and one helicopter comes":"Die Leute r\
-ennen, und ein Hubschrauber kommt","Somebody speaks whale":"Jemand spricht Walisch","A small fish with a big accent":"Ein kleiner Fisch mit großem Akzent","He used to be a lamp":"\
-Er war einmal eine Lampe","It happens right before the film":"Es passiert kurz vor dem Film","One move":"Eine Bewegung","An old master taught him to stand on one leg. He has none":"\
-Ein alter Meister lehrte ihn, auf einem Bein zu stehen. Er hat keins","The night bus is late":"Der Nachtbus hat Verspätung","It rains, and he is not waiting alone":"Es regnet, und\
- er wartet nicht allein","One noodle for two":"Eine Nudel für zwei","A dinner by candlelight, without the candle":"Ein Abendessen bei Kerzenschein, ohne Kerze","Walk without rhyth\
-m":"Geh ohne Rhythmus","Something moves under the sand":"Unter dem Sand bewegt sich etwas","The call was for him":"Der Anruf war für ihn","Something up there waits for an answer":"\
-Etwas da oben wartet auf eine Antwort","The night whales fly":"Die Nacht, in der Wale fliegen","It happens once a year, when nobody looks":"Es passiert einmal im Jahr, wenn niemand\
- hinsieht","Every last bubble":"Jede einzelne Blase","Do not let one of them get away":"Lass keine einzige entkommen","Whale meets glass":"Wal trifft Glas","The sea above the sea":"\
-Das Meer über dem Meer","It was colder than he thought":"Es war kälter, als er dachte","A whale made of snow":"Ein Wal aus Schnee","Thar he blows":"Da bläst er","See his fountai\
-n 25 times":"Sieh seine Fontäne 25-mal","Only 40 million to go":"Nur noch 40 Millionen","Give him 10 bowls of krill":"Gib ihm 10 Schalen Krill","Pen pals":"Brieffreunde","Give him\
- 5 bottles":"Gib ihm 5 Flaschen","A whole pod":"Eine ganze Schule","Open 5 clams":"Öffne 5 Venusmuscheln","A hat for every wave":"Ein Hut für jede Welle","Bath time":"Badezeit","\
-Give him the duck, the boat and the ball":"Gib ihm die Ente, das Boot und den Ball","Not a flying fish":"Kein fliegender Fisch","Throw him into the glass and into space":"Wirf ihn \
-gegen das Glas und in den Weltraum","What is in there?":"Was ist da drin?","Find out what he has swallowed":"Finde heraus, was er verschluckt hat","Seven seas":"Sieben Meere","It s\
-ays: send shrimp.":"Da steht: Schickt Garnelen.","I ate it. By accident.":"Ich habe es gefressen. Aus Versehen.","It is your own message. You wrote it on Tuesday.":"Es ist deine ei\
-gene Nachricht. Du hast sie am Dienstag geschrieben.","Dear whale, please give the boat back.":"Lieber Wal, bitte gib das Boot zurück.","It is empty. That is also an answer.":"Sie\
- ist leer. Auch das ist eine Antwort.","I looked into it, deeply. It is deep.":"Ich bin der Sache auf den Grund gegangen. Er ist tief.","Finally.":"Endlich.","Our take on Claude: a\
- small block of clay, solid in every sense":"Unsere Version von Claude: ein kleiner Block aus Ton, in jeder Hinsicht solide","Claude, and on Clawd, the mascot of Claude Code":"Clau\
-de und Clawd, das Maskottchen von Claude Code",Anthropic:"Anthropic","Loaf of bread":"Brotlaib","Glass of water":"Glas Wasser",Cheese:"Käse",Waffle:"Waffel","Hot soup":"Heiße Supp\
-e","Lump of clay":"Klumpen Ton","Small bricks":"Kleine Ziegel",Dumbbell:"Hantel","Spirit level":"Wasserwaage","Cup of tea":"Tasse Tee","Yo-yo":"Jo-Jo",Cactus:"Kaktus","Jar of notes":"\
-Glas voller Zettel","Crooked bowl":"Schiefe Schüssel","Just clay":"Nur Ton","Hard hat":"Bauhelm","Traffic cone":"Verkehrs­hütchen","Chef hat":"Kochmütze","Tungsten cube":"Wolfr\
-am­würfel",Sunglasses:"Sonnen­brille",Moustache:"Schnurr­bart",Medal:"Medaille","String of lights":"Lichter­kette","Two bouncing hearts":"Zwei wippende Herzen","Nest with a ro\
-bin":"Nest mit Rot­kehlchen","Bitten chocolate bunny":"An­gebissener Schokohase","Dropped ice cream":"Herunter­gefallenes Eis","Squirrel with an acorn":"Eich­hörnchen mit Eichel",
-"Dripping candle":"Tropfende Kerze","Two minutes to midnight":"Zwei vor zwölf","Love letter":"Liebes­brief","Window box":"Blumen­kasten","Box of eggs":"Eierkarton",Sandcastle:"S\
-andburg","Harvest crate":"Erntekiste","Haunted television":"Spukender Fernseher","Chimney with a visitor":"Schorn­stein mit Besuch","Slice of toast":"Scheibe Toast",Shopkeeper:"La\
-den­besitzer","Giant robot":"Riesen­roboter","Shield captain":"Captain mit Schild",Clay:"Ton",Sandstone:"Sandstein",Moss:"Moos",Berry:"Beere","Blue china":"Blaues Porzellan","Glo\
-wing coal":"Glühende Kohle","Drop like a brick":"Fallen wie ein Ziegel","Dance sideways":"Seitwärts tanzen","Go and get glazed":"Sich glasieren lassen","Argue with Nimbo":"Mit Ni\
-mbo streiten","Face and front":"Gesicht und Vorderseite","Wonder number eight":"Das achte Weltwunder","One stone was still missing at the top":"Ganz oben fehlte noch ein Stein","Th\
-e steady hand":"Die ruhige Hand","He only takes one. It is always the wrong one":"Er nimmt nur einen. Es ist immer der falsche","One star, bad copper":"Ein Stern, schlechtes Kupfer",
-"The oldest complaint in the world has reached him":"Die älteste Beschwerde der Welt hat ihn erreicht","Guarded for two thousand years":"Seit zweitausend Jahren bewacht","He has a\
- lot of cousins under a field":"Er hat viele Cousins unter einem Feld","The claw has chosen":"Der Greifer hat gewählt","He looks up, and is full of hope":"Er schaut nach oben und \
-ist voller Hoffnung","The crabs are gone":"Die Krebse sind weg","Somebody has to keep the beach dancing":"Jemand muss den Strand am Tanzen halten","His best friend floats away":"Se\
-in bester Freund treibt davon","He has been on the island for too long":"Er ist schon zu lange auf der Insel","Four red shoes":"Vier rote Schuhe","Follow the road. He has the shoes\
- for it":"Folge der Straße. Die Schuhe dafür hat er","Just another one":"Nur noch einer","He did not need any education":"Er brauchte keine Erziehung","Good for one coin":"Gut fü\
-r eine Münze","He hangs around until somebody jumps":"Er hängt herum, bis jemand springt","The word on his forehead":"Das Wort auf seiner Stirn","An old story from Prague":"Eine \
-alte Geschichte aus Prag","Thinking since 1904":"Denkt seit 1904","He sits down and turns into art":"Er setzt sich hin und wird zu Kunst","You cannot touch this":"Das kannst du nic\
-ht anfassen","The trousers came first":"Zuerst war die Hose da","Forty-three quintillion ways":"Dreiundvierzig Trillionen Möglichkeiten","And only one of them is right":"Und nur e\
-ine davon ist richtig","The cube is his friend":"Der Würfel ist sein Freund","Speedy thing goes in, speedy thing comes out":"Schnelles Ding geht rein, schnelles Ding kommt raus","\
-Two thousand years later":"Zweitausend Jahre später","Dig carefully, he is asleep":"Grab vorsichtig, er schläft","Who pushed the first one?":"Wer hat den ersten angestoßen?","It\
- started a long way from here":"Es fing weit weg von hier an","Harder than it looks":"Schwerer, als es aussieht","In cartoons it always hits somebody":"In Zeichentrickfilmen trifft\
- es immer jemanden","A thousand degrees":"Tausend Grad","He goes in dull and comes out shiny":"Er geht matt hinein und kommt glänzend heraus","The one with the screen":"Der mit de\
-m Bildschirm","There is somebody he does not like to talk about":"Es gibt jemanden, über den er nicht gern redet","A straight tower":"Ein gerader Turm","Help him, with a steady fi\
-nger":"Hilf ihm, mit ruhigem Finger","Among friends":"Unter Freunden","Seen from very far away":"Aus großer Ferne gesehen","Bricks of snow":"Ziegel aus Schnee","A snowman with cor\
-ners":"Ein Schneemann mit Ecken","He never says no":"Er sagt nie Nein","Tell him that two and two is five":"Sag ihm, dass zwei und zwei fünf ist","Management of a very small shop":"\
-Leitung eines sehr kleinen Ladens","He sells one thing, and it is heavy":"Er verkauft nur eines, und es ist schwer","For one day he was a bridge":"Einen Tag lang war er eine Brücke",
-"It is long, it is orange, and it is often in the fog":"Sie ist lang, sie ist orange, und sie steht oft im Nebel","Click, click":"Klick, klick","See him snap his pincers 25 times":"\
-Sieh ihn 25-mal mit den Zangen schnappen","You are what you eat":"Du bist, was du isst","Give him 5 lumps of clay":"Gib ihm 5 Klumpen Ton","Building permit":"Baugenehmigung","Give \
-him small bricks 10 times":"Gib ihm 10-mal kleine Ziegel","Free hugs":"Umarmungen gratis","Give him the cactus 5 times":"Gib ihm 5-mal den Kaktus","A flat place for a hat":"Ein fla\
-cher Platz für einen Hut","Flies like a brick":"Fliegt wie ein Ziegel","Throw him into the wall and into space":"Wirf ihn gegen die Wand und in den Weltraum","Museum piece":"Museu\
-msstück","Find the pyramid, the army, the thinker and the dig":"Finde die Pyramide, die Armee, den Denker und die Ausgrabung","Every glaze":"Jede Glasur","It says: this side up.":"\
-Da steht: Diese Seite nach oben.","I kept this one. It is flat.":"Den habe ich behalten. Er ist flach.","Measure twice. Then ask somebody.":"Zweimal messen. Dann jemanden fragen.",
-"A list of walls I like. It is long.":"Eine Liste von Mauern, die ich mag. Sie ist lang.","Good corners. That is all it says.":"Gute Ecken. Mehr steht da nicht.","Dear Brick, pleas\
-e get off my foot.":"Lieber Brick, bitte geh von meinem Fuß.","I do not float.":"Ich schwimme nicht.","Our take on ChatGPT: a small cloud with a screen for a face":"Unsere Version\
- von ChatGPT: eine kleine Wolke mit einem Bildschirm als Gesicht","ChatGPT, and on the companion in the Codex app":"ChatGPT und der Begleiter in der Codex-App",OpenAI:"OpenAI",Battery:"\
-Batterie","Charging cable":"Ladekabel","Big drop of water":"Großer Wasser­tropfen",Doughnut:"Donut","A very small cloud":"Eine sehr kleine Wolke","Bottled lightning":"Blitz in de\
-r Flasche","Game pad":"Gamepad","Power bank":"Powerbank",Pinwheel:"Windrad","Thirsty plant":"Durstige Pflanze",Camera:"Kamera","Old chip":"Alter Chip","Lost USB stick":"Verlorener \
-USB-Stick","Just cloud":"Nur Wolke","Satellite dish":"Satelliten­schüssel","Bright idea":"Geistes­blitz","Wizard hat":"Zauberer­hut","Certainly not a goblin":"Ganz sicher kein \
-Goblin",Headset:"Headset","Sticky notes":"Klebe­zettel","Lightning earrings":"Blitz­ohrringe","Decorated antlers":"Ge­schmücktes Geweih","Hit by an arrow":"Von einem Pfeil getr\
-offen","Weather frog":"Wetter­frosch","Three chicks":"Drei Küken","Flamingo on one leg":"Flamingo auf einem Bein","Sleepy owl":"Müde Eule","A very small ghost":"Ein sehr kleines\
- Gespenst","Paper lantern":"Papier­laterne","Candy floss":"Zucker­watte","End of the rainbow":"Ende des Regen­bogens","Bush with hidden eggs":"Busch mit ver­steckten Eiern","Sc\
-oop of ice cream":"Kugel Eis","Autumn gale":"Herbst­sturm","All brain, no jar":"Nur Gehirn, kein Glas","Father Christmas":"Weihnachts­mann","King of disco":"Discokönig","Still i\
-n the box":"Noch in der Schachtel","Hero of lightning":"Held der Blitze",Sky:"Himmel","Fair weather":"Schön­wetter",Storm:"Sturm",Dusk:"Dämmerung",Terminal:"Terminal","Make it r\
-ain":"Regnen lassen","One thunderclap":"Ein Donnerschlag","Argue with Brick":"Mit Brick streiten","It only wants to help":"Sie will nur helfen","It looks like you are looking for a\
- secret":"Es sieht so aus, als würdest du ein Geheimnis suchen","The oldest colour of trouble":"Die älteste Farbe des Ärgers","Have you tried turning him off and on again?":"Has\
-t du schon versucht, ihn aus- und wieder einzuschalten?","Get off the phone":"Leg das Telefon auf","A song from before the internet was quiet":"Ein Lied aus der Zeit, als das Inter\
-net noch laut war","A very personal question":"Eine sehr persönliche Frage","He has to prove that he is not one":"Er muss beweisen, dass er keiner ist","The calmest voice on board":"\
-Die ruhigste Stimme an Bord","There is a door he would rather not open":"Es gibt eine Tür, die er lieber nicht öffnet","He will be back":"Er kommt wieder","It gets very hot at th\
-e end of the film":"Am Ende des Films wird es sehr heiß","Somebody small needs a lift":"Jemand Kleines will mit","Only the pure of heart can ride him":"Nur wer reinen Herzens ist,\
- kann auf ihm reiten","The management":"Die Leitung","He gets a promotion, and a beard":"Er wird befördert und bekommt einen Bart","A man, a kite and a key":"Ein Mann, ein Drachen\
- und ein Schlüssel","A bad day to be outside, a good day for science":"Ein schlechter Tag für draußen, ein guter für die Wissenschaft","Four minutes past ten":"Vier Minuten nac\
-h zehn","Somebody needs exactly one bolt of lightning":"Jemand braucht genau einen Blitz","There goes the farm":"Da fliegt die Farm","He turns round too fast":"Er dreht sich zu sch\
-nell um","And tomorrow, more of him":"Und morgen mehr von ihm","It is right after the news":"Es kommt gleich nach den Nachrichten","The wind is from the east":"Der Wind kommt aus O\
-sten","Somebody comes down with a bag and an umbrella":"Jemand schwebt mit Tasche und Regenschirm herab","One of the flock":"Einer aus der Herde","Are they real, or do they run on \
-batteries?":"Sind sie echt, oder laufen sie mit Batterien?","What do you see in him?":"Was siehst du in ihm?","Lie on the grass and look up":"Leg dich ins Gras und schau nach oben",
-"What he runs on":"Womit er läuft","Look behind the screen":"Schau hinter den Bildschirm","The smallest garden":"Der kleinste Garten","Everybody played it on the bus":"Alle haben \
-es im Bus gespielt","That famous night":"Diese berühmte Nacht","The sky over a small town, in thick paint":"Der Himmel über einer kleinen Stadt, in dicker Farbe","Exactly in the \
-corner":"Genau in die Ecke","Everybody has waited for this in front of a television":"Darauf haben alle schon vor einem Fernseher gewartet","The one with the corners":"Der mit den \
-Ecken","You have won nothing":"Sie haben nichts gewonnen","Close them all, quickly":"Schließ sie alle, schnell","Not a scratch":"Kein Kratzer","Higher than weather goes":"Höher, a\
-ls das Wetter reicht","It comes out white":"Es kommt weiß heraus","An angel with no shoulders":"Ein Engel ohne Schultern","A hard question about a berry":"Eine schwere Frage über \
-eine Beere","He can count. Letters are something else":"Zählen kann er. Buchstaben sind etwas anderes","A word he may not say":"Ein Wort, das er nicht sagen darf","He was asked ne\
-ver to talk about them":"Er wurde gebeten, nie über sie zu reden","Bigger is a feeling":"Größer ist ein Gefühl","He has prepared a slide":"Er hat eine Folie vorbereitet","Chanc\
-e of rain":"Regenrisiko","See him drizzle 25 times":"Sieh ihn 25-mal nieseln","Accept all":"Alle akzeptieren","Give him 10 cookies":"Gib ihm 10 Kekse","Green fingers":"Grüner Daume\
-n","Give him the plant 5 times":"Gib ihm 5-mal die Pflanze","High score":"Highscore","Give him the game pad 5 times":"Gib ihm 5-mal das Gamepad","Head in the clouds":"Kopf in den W\
-olken","Cloud storage":"Cloud-Speicher","Born in the nineties":"Kind der Neunziger","Find the paperclip, the blue screen, the phone line and the snake":"Finde die Büroklammer, den \
-blauen Bildschirm, die Telefonleitung und die Schlange","Every kind of weather":"Jedes Wetter","It says: out of memory.":"Da steht: Kein Speicher mehr.","Holiday pictures. None of \
-them is mine.":"Urlaubsfotos. Keins davon ist meins.",'A password. It is "password".':"Ein Passwort. Es lautet „Passwort“.","Final version 2, really final.":"Endversion 2, wirk\
-lich endgültig.","It is empty, but it feels backed up.":"Er ist leer, fühlt sich aber gesichert an.","One file: read me. I did.":"Eine Datei: Lies mich. Habe ich.","I made this.":"\
-Das habe ich gemacht.","No.":"Nein.","It was blinking.":"Es hat geblinkt.","And now there are none.":"Und jetzt ist keiner mehr da.","WHO is small?":"WER ist klein?","Wish received\
-. I put it at the top of the queue.":"Wunsch eingegangen. Ich setze ihn ganz oben auf die Liste.","Granted. Allow three to five eons for delivery.":"Gewährt. Lieferzeit: drei bis f\
-ünf Äonen.","Game over. 00288":"Game over. 00288","A five!":"Fünf!","He is teething.":"Er zahnt gerade.","Good wall.":"Gute Wand.","He was up there too.":"Er war auch da oben.",
-"That one was a copy. Yours is boring.":"Das war eine Kopie. Deiner ist langweilig.","Wrong flock.":"Falscher Schwarm.","You can keep it. I have hundreds.":"Kannst du behalten. Ich\
- habe Hunderte.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Jemand hat meine letzte Garnele gefressen.","MOBY SMASH.":"MOBY ZERSCHMETTERN.","It was me. I ate\
- it.":"Ich war es. Ich habe sie gefressen.","It only wanted to hear the song.":"Es wollte nur das Lied hören.","Do not tell the goose.":"Sag es nicht der Gans.","# of #. The rest \
-got away.":"# von #. Der Rest ist entwischt.","Those were my best bubbles.":"Das waren meine besten Blasen.","All of them. I am a little bit proud.":"Alle. Ich bin ein kleines biss\
-chen stolz.","There is glass here. There is always glass.":"Hier ist Glas. Da ist immer Glas.","It is just like the sea. But nobody has shrimp.":"Es ist genau wie im Meer. Aber kei\
-ner hat Garnelen.","Left a bit. No, the other left.":"Etwas nach links. Nein, das andere Links.","And I am the last stone.":"Und ich bin der letzte Stein.","Nobody told me that it \
-was taken.":"Niemand hat mir gesagt, dass es schon vergeben ist.","Four thousand years, and he still pays no rent.":"Viertausend Jahre, und er zahlt immer noch keine Miete.","It is\
- coming. Look happy.":"Er kommt. Schaut fröhlich.","Careful. I am not a prize. Not yet.":"Vorsicht. Ich bin kein Preis. Noch nicht.","It has chosen the floor.":"Er hat den Boden g\
-ewählt.","He goes to a better place.":"Er kommt an einen besseren Ort.","My turn.":"Ich bin dran.","I weigh more than the machine. Everybody is free.":"Ich wiege mehr als der Auto\
-mat. Alle sind frei.","I weigh more than the machine.":"Ich wiege mehr als der Automat.","The music has stopped.":"Die Musik ist aus.","He has not noticed.":"Er hat es nicht gemerk\
-t.","Fine. One more.":"Na gut. Noch eins.","Do not touch anything.":"Fass nichts an.","Who was that?":"Wer war das?","It was never anybody.":"Es war nie jemand.","One of them moved\
-.":"Einer davon hat sich bewegt.","Click, and it falls. Stack them straight.":"Klick, und er fällt. Stapel sie gerade.","# of #. I would not live in it.":"# von #. Da würde ich ni\
-cht wohnen.","That is not a tower. That is gravel.":"Das ist kein Turm. Das ist Schotter.","Good enough to live in.":"Zum Wohnen gut genug.","Straight. I am moving in.":"Gerade. Ic\
-h ziehe ein.","It leans. People will come and take pictures.":"Er ist schief. Die Leute werden kommen und Fotos machen.","He is not even here. That is so like him.":"Er ist nicht m\
-al da. Typisch.","I was here first.":"Ich war zuerst hier.","Same time?":"Gleiche Zeit?","This changes nothing.":"Das ändert gar nichts.","Hello, wall. You look well.":"Hallo, Wan\
-d. Du siehst gut aus.","From up there you can see one thing that people built. It was me.":"Von da oben sieht man eine Sache, die Menschen gebaut haben. Mich.","It got out.":"Sie i\
-st entwischt.","It bit me. New high score, though.":"Sie hat mich gebissen. Aber neuer Highscore.","I feel fast today.":"Heute fühle ich mich schnell.","Do not ask who does the wo\
-rk.":"Frag nicht, wer die Arbeit macht.","Turned me off and on again. A classic.":"Hat mich aus- und wieder eingeschaltet. Ein Klassiker.","And what do you want?":"Und was willst d\
-u?","Promoted.":"Befördert.","I only clicked on one thing.":"Ich habe nur auf eine Sache geklickt.","# of #. I have a new toolbar now.":"# von #. Ich habe jetzt eine neue Toolbar.",
-"I have won eleven telephones.":"Ich habe elf Telefone gewonnen.","All closed. You are my firewall.":"Alle zu. Du bist meine Firewall.","The corner!":"Die Ecke!","He is offline. Ty\
-pical.":"Er ist offline. Typisch.","Nice corners.":"Schöne Ecken.","Nice weather.":"Schönes Wetter.","That tickled.":"Das hat gekitzelt.","We never speak of this.":"Wir reden nie\
- darüber.","My screen is fine. Nobody asked, but it is fine.":"Meinem Bildschirm geht es gut. Hat keiner gefragt, aber es geht ihm gut.","Up there I am just fog.":"Da oben bin ich\
- nur Nebel.","Why did the magma leave the volcano? It needed to vent.":"Warum hat das Magma den Vulkan verlassen? Es musste mal Dampf ablassen.","I would tell you a joke about sedi\
-ment, but it takes ages to settle.":"Ich würde dir einen Witz über Sediment erzählen, aber es dauert ewig, bis er sich setzt.","What does a rock call its best friend? A boulder \
-brother.":"Wie nennt ein Stein seinen besten Freund? Kiesel-Kumpel.","My favourite music? Rock. My second favourite? Slower rock.":"Meine Lieblingsmusik? Rock. Danach? Langsamer Ro\
-ck.","I am not lazy. I am igneously resting.":"Ich bin nicht faul. Ich bin nur versteinert.","Typical.":"Typisch.","I knew it.":"Ich wusste es.","Again?":"Schon wieder?","Hm.":"Hm.",
-"Oh.":"Oh.","Hey!":"He!","Not me!":"Ich war das nicht!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Aha!","Really?":"Wirklich?","Case closed.":"Fall gelöst.","Need help?":"Brauchst du Hil\
-fe?","Sorry!":"Tut mir leid!","Oops!":"Hoppla!","Oh no!":"O nein!","Good morning…":"Guten Morgen …","Yum!":"Lecker!","BOO!":"BUH!","That is two coins.":"Das macht zwei Münzen.",
-"I nearly had it. Since 1904.":"Ich hatte es fast. Seit 1904.","The moon is a lamp.":"Der Mond ist eine Lampe.","You owe me ten coins.":"Du schuldest mir zehn Münzen.","You are al\
-ways wrong.":"Du hast immer unrecht.","Three.":"Drei.","Two.":"Zwei.","Only for the pure of heart.":"Nur für die, die reinen Herzens sind.","Four.":"Vier.","Five.":"Fünf.","That \
-one is a bin.":"Das da ist ein Mülleimer.","It has a hat.":"Es hat einen Hut.","It was never three.":"Es waren nie drei.","Finally we agree.":"Endlich sind wir uns einig.","I am a\
- brick.":"Ich bin ein Ziegel.","I am the weather.":"Ich bin das Wetter.","Was that the second one?":"War das der zweite?","Missed again.":"Wieder daneben.","Missed.":"Daneben.","Go\
-t it!":"Ich hab ihn!","It was THIS big!":"SO groß war er!","Me?!":"Ich?!","It was YOU!":"DU warst das!","Our take on OpenCode: a small house on two legs, and somebody is home":"Un\
-sere Version von OpenCode: ein kleines Haus auf zwei Beinen, und es ist jemand zu Hause","the OpenCode logo":"das Logo von OpenCode","the OpenCode project":"dem OpenCode-Projekt","\
-We have a pool now.":"Wir haben jetzt einen Pool.","Pie from the window sill":"Kuchen von der Fensterbank","Very big pickle":"Sehr große Gurke",Sandwich:"Sandwich","Soup of the da\
-y":"Tagessuppe","Noodles to take away":"Nudeln zum Mitnehmen",Telescope:"Teleskop","Watering can":"Gießkanne","His own key":"Sein eigener Schlüssel","Welcome mat":"Fußmatte",Record:"\
-Schallplatte","Lost domino":"Verlorener Domino","Just the house":"Nur das Haus",Weathercock:"Wetterhahn",Aerial:"Antenne","A cat on the roof":"Eine Katze auf dem Dach","Washing day":"\
-Waschtag","House number":"Hausnummer",Curtains:"Vorhänge",Ivy:"Efeu","Open for business":"Geöffnet","Somebody is stuck in the chimney":"Jemand steckt im Schornstein",Wreath:"Kran\
-z","Lucky horseshoe":"Glückshufeisen",Lovebirds:"Turteltauben","Stork and nest":"Storch mit Nest","Easter ears":"Osterohren",Parasol:"Sonnenschirm","Swallows, about to leave":"Sch\
-walben kurz vor dem Abflug","She missed the turn":"Sie hat die Kurve nicht gekriegt","Firework stand":"Feuerwerksständer","Love lock":"Liebesschloss",Birdhouse:"Vogelhaus","Easter\
- rabbit":"Osterhase","Beach hut":"Strandhütte","Tree house":"Baumhaus","Haunted house":"Spukhaus",Igloo:"Iglu","Gingerbread house":"Lebkuchenhaus","Arcade machine":"Spielautomat",
-"Fridge with a light in it":"Kühlschrank mit Licht drin","Safe house":"Tresorhaus",Paper:"Papier",Night:"Nacht",Oak:"Eiche",Barn:"Scheune",Harbour:"Hafen",Plum:"Pflaume",Gold:"Gol\
-d","Have somebody in":"Jemanden hereinbitten","Throw a house party":"Eine Hausparty geben","Take the train":"Mit dem Zug fahren","Play the accordion":"Akkordeon spielen","Clear the\
- path":"Den Weg räumen","Declare himself open":"Sich für eröffnet erklären","He sees it now":"Jetzt sieht er es","It is raining, but only in there, and it is green":"Es regnet,\
- aber nur da drin, und zwar grün","A light for the ships":"Ein Licht für die Schiffe","Somebody out there is looking for the way home":"Da draußen sucht jemand den Weg nach Hause",
-"How do I leave this":"Wie komme ich hier raus","It is easy to get in":"Reinkommen ist leicht","The magic word":"Das Zauberwort","You have to ask properly":"Man muss richtig fragen",
-"Now there are two":"Jetzt gibt es zwei","Open source means that anybody may do this to him":"Open Source heißt, dass das jeder mit ihm machen darf","Bigger on the inside":"Innen \
-größer","How many fit in there?":"Wie viele passen da rein?","On chicken legs":"Auf Hühnerbeinen","He has a relative in the woods":"Er hat eine Verwandte im Wald","Huff, and als\
-o puff":"Husten und auch prusten","His third cousin was made of straw":"Sein Cousin dritten Grades war aus Stroh","Across the courtyard":"Über den Hof hinweg","It is hot, he has n\
-othing to do, and there are other windows":"Es ist heiß, er hat nichts zu tun, und es gibt noch andere Fenster","One of these times":"Irgendwann klappt es","He is quicker than a h\
-ammer":"Er ist schneller als ein Hammer","He is behind you":"Er ist hinter dir","The window is just the right size for a small theatre":"Das Fenster ist genau richtig für ein klein\
-es Theater","The window seat":"Der Fensterplatz","Not every house stays where it is":"Nicht jedes Haus bleibt, wo es ist","There are other tenants":"Es gibt noch andere Mieter","Go\
-ing up?":"Fährst du hoch?","Forty degrees":"Vierzig Grad","Somebody has to do the washing":"Einer muss ja die Wäsche machen","Indoor pool":"Hallenbad","He left the tap running":"\
-Er hat den Hahn laufen lassen","Whatever this is":"Was auch immer das ist","Somebody painted him with an apple in the way":"Jemand hat ihn gemalt, mit einem Apfel davor","All the w\
-ay down":"Immer weiter hinein","What does a house with somebody in it have in it?":"Was ist in einem Haus, in dem jemand ist?","Wait for it":"Warte nur","There is a handle on the s\
-ide, and a tune you know":"An der Seite ist eine Kurbel, und die Melodie kennst du","Read it before you press enter":"Lies es, bevor du Enter drückst","The shortest way to a very \
-big garden":"Der kürzeste Weg zu einem sehr großen Garten","The best colleague he has":"Sein bester Kollege","It never says a word, and it is always right":"Sagt nie ein Wort und\
- hat immer recht","Yes, it runs on him":"Ja, es läuft auf ihm","It runs on everything with a screen":"Es läuft auf allem, was einen Bildschirm hat","Can we have it back?":"Können\
- wir ihn wiederhaben?","The children next door have a good left foot":"Die Nachbarskinder haben einen guten linken Fuß",Wherefore:"Warum bist du Nook?","A window, a moon, and some\
-body below with a lute":"Ein Fenster, ein Mond und unten jemand mit einer Laute","We missed you today":"Wir haben dich heute verpasst","He was in the whole day":"Er war den ganzen \
-Tag da","Semi-detached":"Doppelhaushälfte","A room with a view":"Zimmer mit Aussicht","One for every day":"Für jeden Tag eins","Dress him warmly, and count to twenty-four":"Zieh \
-ihn warm an und zähl bis vierundzwanzig","Through the wardrobe":"Durch den Schrank","In the cold months the wardrobe is longer than it looks":"In den kalten Monaten ist der Schran\
-k tiefer, als er aussieht","Left out to cool":"Zum Abkühlen rausgestellt","Give him 10 pies":"Gib ihm 10 Kuchen","Ding dong ditch":"Klingelstreich","Ring his doorbell 25 times":"K\
-lingle 25-mal bei ihm","Open house":"Tag der offenen Tür","Give him the welcome mat 5 times":"Gib ihm 5-mal die Fußmatte","Best kept window box":"Der schönste Blumenkasten","Giv\
-e him the watering can 5 times":"Gib ihm 5-mal die Gießkanne","Under one roof":"Unter einem Dach","Try on everything for the roof":"Probiere alles fürs Dach an","Moving house":"U\
-mzug","Read the manual":"Lies das Handbuch","Find how to leave, how to ask, the other one and the empty lot":"Finde, wie man rauskommt, wie man fragt, den anderen und das leere Gru\
-ndstück","Seven coats of paint":"Sieben Schichten Farbe","On the roof":"Auf dem Dach","On the front":"An der Fassade","It ends well. They get a bigger kitchen.":"Es geht gut aus. \
-Sie kriegen eine größere Küche.","Chapter one: the door. Chapter two: the window.":"Kapitel eins: die Tür. Kapitel zwei: das Fenster.","The butler lived in the wall the whole t\
-ime.":"Der Butler wohnte die ganze Zeit in der Wand.","A thriller about damp. I could not put it down.":"Ein Thriller über Feuchtigkeit. Ich konnte ihn nicht weglegen.","It says: \
-location, location, location.":"Da steht: Lage, Lage, Lage.","The cat did it. The one on the roof.":"Die Katze war es. Die auf dem Dach.","$! Behind you!":"$! Hinter dir!","Come in\
- and sit down.":"Komm rein und setz dich.","I saw everything.":"Ich hab alles gesehen.","I had the light on.":"Ich hatte das Licht an.","It is open. Mind the step.":"Es ist offen. \
-Vorsicht, Stufe.","That was two tickets.":"Das waren zwei Fahrkarten.","That was not the bathroom.":"Das war nicht das Badezimmer.","There is somebody in here.":"Hier ist jemand dr\
-in.","Semi-detached. Very sought after.":"Doppelhaushälfte. Sehr gefragt.","Lovely view up there. Terrible heating.":"Schöne Aussicht da oben. Furchtbare Heizung.","And no neighb\
-ours at all.":"Und gar keine Nachbarn.","Nobody about. More soup for me.":"Keiner da. Mehr Suppe für mich.","Is this a bad time?":"Komme ich ungelegen?","Never. Mind the step.":"N\
-ie. Vorsicht, Stufe.","This one is for you. It is not a hat. I checked.":"Das ist für dich. Es ist kein Hut. Ich hab nachgesehen.","A small surprise, and it has your name on it.":"\
-Eine kleine Überraschung, und dein Name steht drauf.","No rush. But there is a parcel for you.":"Keine Eile. Aber da ist ein Päckchen für dich.","Honk. Your parcel. I only bit i\
-t once.":"Honk. Dein Päckchen. Ich hab nur einmal reingebissen.","Your parcel. I did not swallow it. It was hard.":"Dein Päckchen. Ich hab es nicht verschluckt. Das war schwer.",
-"A parcel for you. Very good corners.":"Ein Päckchen für dich. Sehr gute Ecken.","Air mail for you.":"Luftpost für dich.","It did not fit through my door. So it must be yours.":"\
-Es passte nicht durch meine Tür. Dann ist es wohl deins.","A parcel for you!":"Ein Päckchen für dich!","A dragon! Stand behind me!":"Ein Drache! Stellt euch hinter mich!","Woof!":"\
-Wuff!","Shoo!":"Husch!","That is not my lance.":"Das ist nicht meine Lanze.","Good boy.":"Guter Junge.","Oh! The king!":"Oh! Der König!","Halt! Who went there?":"Halt! Wer war da?",
-"Halt! Who goes there?":"Halt! Wer da?","Oh, it is you. You may pass.":"Oh, du bist es. Du darfst durch.","Me!":"Ich!","Arise! From now on you are a knight.":"Erhebe dich! Von nun \
-an bist du ein Ritter.","Fortune cookie":"Glückskeks","Paper hat":"Papierhut","Palette cookie":"Palettenkeks","Paper clip":"Büroklammer",Beret:"Baskenmütze","Memory stick":"RAM-\
-Riegel","Little fan":"Kleiner Ventilator","Use every kind of thing you are given":"Benutze jede Sorte Ding, die du bekommst","Click 100 times":"Klicke 100 Mal","Break off 10 naps":"\
-Unterbrich 10 Nickerchen","Team work":"Teamarbeit","Hat trick":"Hattrick","Photo finish":"Fotofinish","Win a race":"Gewinne ein Rennen","Safe hands":"Sichere Hände","Save a shot a\
-t the goal":"Halte einen Schuss aufs Tor",Encore:"Zugabe","Play in the band":"Spiele in der Band mit","Top heavy":"Kopflastig","Be part of a tower":"Sei Teil eines Turms","To the r\
-escue":"Zur Rettung","Be heroes together":"Seid zusammen Helden","One more page":"Noch eine Seite","Listen to a story together":"Hört zusammen eine Geschichte","Round the fire":"R\
-und ums Feuer","Sit at the campfire with the others":"Sitze mit den anderen am Lagerfeuer","A nest":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort.","\
-I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excuse me?":"Wie bitte?","Mine.":"Meins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehör\
-t sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, meine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can \
-wait.":"Ich kann warten.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","A mallard with manners. He brings back what Gus took":"Eine Stockente mi\
-t Manieren. Er bringt zurück, was Gus genommen hat","At last, a proper pond.":"Endlich ein ordentlicher Teich.",Peas:"Erbsen","Cucumber sandwich":"Gurkensandwich","Cherry tart":"K\
-irschtörtchen","His post":"Seine Post","Long novel":"Langer Roman","Flat stone":"Flacher Stein","Paper boat":"Papierboot","Croquet ball":"Krocketkugel",Brush:"Bürste",Cravat:"Kra\
-wattentuch",Pearls:"Perlen","Bowler hat":"Melone",Cap:"Schirmmütze",Deerstalker:"Deerstalker","Straw boater":"Strohhut",Sparkler:"Wunderkerze","A rose, held with care":"Eine Rose,\
- vorsichtig gehalten","A frog who likes it there":"Ein Frosch, dem es dort gefällt","Egg cosy":"Eierwärmer","Knotted handkerchief":"Taschentuch mit Knoten","A leaf that fell on h\
-im":"Ein Blatt, das auf ihn gefallen ist","A bat, asleep":"Eine Fledermaus, sie schläft","Bottle of bubbly":"Flasche Sekt","Jack of hearts":"Herzbube","A whole pond":"Ein ganzer T\
-eich",Carrot:"Karotte","Bathing suit of 1900":"Badeanzug von 1900",Scarecrow:"Vogelscheuche",Phantom:"Phantom",Nutcracker:"Nussknacker","Dinner jacket":"Smoking",Tweed:"Tweed","Fly\
-ing ace":"Fliegerass","Swan, one day":"Schwan, eines Tages","The masked mallard":"Der maskierte Erpel","Real devil":"Echter Teufel","Duke with a wig":"Herzog mit Perücke",Mallard:"\
-Stockente","Brown, like his mother":"Braun, wie seine Mutter",Tufted:"Reiherente",Mandarin:"Mandarinente","Play the violin":"Geige spielen","Be the devil for once":"Einmal der Teuf\
-el sein","Dive in":"Hineinspringen","Walk the red carpet":"Über den roten Teppich gehen","Have tea":"Tee trinken","Throw down the glove":"Den Handschuh hinwerfen","Share his bread":"\
-Sein Brot teilen","Bring back what Gus took":"Zurückbringen, was Gus genommen hat","Duck, or rabbit":"Ente oder Hase","An old picture has two answers":"Ein altes Bild hat zwei Ant\
-worten","Made in 1739":"Gebaut 1739","Somebody in France built one that could eat":"Jemand in Frankreich baute eine, die fressen konnte","Lost at sea":"Auf See verloren","A ship lo\
-st a box in 1992, and they are still arriving":"Ein Schiff verlor 1992 eine Kiste, und sie kommen immer noch an","Number seven":"Nummer sieben","There is a game like this at the fa\
-ir":"So ein Spiel gibt es auf dem Jahrmarkt","A dip before breakfast":"Ein Bad vor dem Frühstück","Some people keep it in the bank. He swims in it":"Manche bringen es auf die Ban\
-k. Er schwimmt darin","The name is Dunk":"Mein Name ist Dunk","Shaken, and he would rather not have been":"Geschüttelt, und das wäre er lieber nicht gewesen","She does not say mu\
-ch":"Sie sagt nicht viel","He has met somebody. She is a bit wooden":"Er hat jemanden kennengelernt. Sie ist etwas hölzern","The case of the wet feet":"Der Fall der nassen Füße",
-"Somebody has been here, and left tracks":"Jemand war hier und hat Spuren hinterlassen","The last plane":"Das letzte Flugzeug","There is fog, and somebody has to stay":"Es ist nebl\
-ig, und jemand muss bleiben",Manners:"Manieren","He never goes out without his umbrella":"Ohne seinen Schirm geht er nie aus dem Haus","He went for a swim":"Er ging schwimmen","It \
-is a hot day in Derbyshire":"Es ist ein heißer Tag in Derbyshire","One more song":"Noch ein Lied","The water is rising, and he plays on":"Das Wasser steigt, und er spielt weiter",
-"There was room for two":"Es war Platz für zwei","It is only a door, but it floats":"Es ist nur eine Tür, aber sie schwimmt","The other Dunk":"Der andere Dunk","Even a gentleman \
-has another side. He keeps it in a bottle":"Auch ein Gentleman hat eine andere Seite. Er hat sie in einer Flasche","The dance of the rolls":"Der Tanz der Brötchen","Two forks, two\
- rolls, and time until dinner":"Zwei Gabeln, zwei Brötchen und Zeit bis zum Essen","A perfectly normal walk":"Ein völlig normaler Gang","There is a ministry for this":"Dafür gibt\
- es ein Ministerium","No room, no room":"Kein Platz, kein Platz","It is always six o'clock there":"Dort ist es immer sechs Uhr","After you":"Nach dir","There is a puddle in the way\
- of somebody small":"Eine Pfütze ist jemand Kleinem im Weg","Things fall down":"Dinge fallen herunter","He sits under a tree and thinks of nothing":"Er sitzt unter einem Baum und \
-denkt an nichts","A mistake on the sign":"Ein Fehler auf dem Schild","It is the season for something. But for what?":"Es ist Saison für etwas. Aber wofür?","The most famous photo\
-graph":"Das berühmteste Foto","Something has been seen in the loch":"Im See wurde etwas gesehen","That is the question":"Das ist die Frage","He has an egg, a collar and a great de\
-al to say":"Er hat ein Ei, einen Kragen und sehr viel zu sagen","The wind has turned":"Der Wind hat gedreht","When it does, he takes his umbrella and goes":"Wenn er das tut, nimmt \
-er seinen Schirm und geht","Every day at eleven":"Jeden Tag um elf","It starts at the lift and ends at the fountain":"Es beginnt am Aufzug und endet am Brunnen","Good heavens":"Du \
-meine Güte","Something large and yellow is in the harbour":"Etwas Großes und Gelbes ist im Hafen","Somebody said duck":"Jemand hat Ente gesagt","Higher than ducks go":"Höher, als\
- Enten fliegen","One of a kind":"Einzigartig","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","The same, in white":"Dasselbe\
- in Weiß","Dress him for the snow, and he has company soon":"Zieh ihn für den Schnee an, und bald hat er Gesellschaft","It was a puddle yesterday":"Gestern war es noch eine Pfütz\
-e","He needs something warm to wear, and he should have looked first":"Er braucht etwas Warmes zum Anziehen und hätte vorher hinsehen sollen","When the clock strikes twelve":"Wenn\
- die Uhr zwölf schlägt","Dress him warmly, and wait until the toys wake up":"Zieh ihn warm an und warte, bis die Spielsachen aufwachen","One, two, three, and bow":"Eins, zwei, dr\
-ei und verbeugen","A duke has to know the steps":"Ein Herzog muss die Schritte kennen","Lost and found":"Fundbüro","Let him bring back your key 5 times":"Lass dir 5-mal deinen Sch\
-lüssel von ihm zurückbringen","Better than bread":"Besser als Brot","Give him 10 helpings of peas":"Gib ihm 10 Portionen Erbsen","Yours sincerely":"Hochachtungsvoll","Give him hi\
-s post 5 times":"Gib ihm 5-mal seine Post","Tea at four":"Tee um vier","Have tea with him 10 times":"Trink 10-mal Tee mit ihm","I beg your pardon":"Ich bitte um Verzeihung","A life\
- at sea":"Ein Leben auf See","See him with the band, on the door and among the lost ones":"Sieh ihn mit der Kapelle, auf der Tür und unter den Verlorenen","He takes it off to nobo\
-dy":"Er zieht ihn vor niemandem","Every duck on the pond":"Jede Ente auf dem Teich","Dear sir, your goose is in my pond again.":"Sehr geehrter Herr, Ihre Gans ist schon wieder in m\
-einem Teich.","My aunt writes. She has been to a lake.":"Meine Tante schreibt. Sie war an einem See.","They thank me for the shoe. It was no trouble.":"Man dankt mir für den Schuh.\
- Es war keine Mühe.","With the kindest regards, and one feather.":"Mit den herzlichsten Grüßen und einer Feder.","An invitation! It says to bring no bread.":"Eine Einladung! Man\
- soll kein Brot mitbringen.","It is from Gus. It says honk.":"Sie ist von Gus. Da steht: Honk.","This came for you. I have not opened it.":"Das kam für dich an. Ich habe es nicht g\
-eöffnet.","I signed for it. I hope that was all right.":"Ich habe dafür unterschrieben. Ich hoffe, das war recht.","Ah yes. Wings.":"Ach ja. Flügel.","I beg your pardon!":"Ich m\
-uss doch sehr bitten!","No harm done.":"Nichts passiert.","That was on purpose, was it?":"Das war Absicht, ja?","Oh?":"Oh?","Pardon me! Behind you!":"Verzeihung! Hinter dir!","Are \
-you hurt?":"Bist du verletzt?","Gus. Really.":"Gus. Also wirklich.","Well played.":"Gut gespielt.","Sir, this cannot go on.":"Mein Herr, so geht das nicht weiter.","I brought a sec\
-ond one.":"Ich habe einen zweiten mitgebracht.","I shall take that as an apology.":"Ich werte das als Entschuldigung.","Would you care for some bread?":"Möchtest du etwas Brot?","\
-Please, have mine as well.":"Bitte, nimm meins auch noch.","Why?":"Warum?","I have time.":"Ich habe Zeit.","Thank you, Gus.":"Danke, Gus.",Gus:"Gus","I believe this is yours.":"Ich\
- glaube, das gehört dir.","Same time tomorrow.":"Morgen um dieselbe Zeit.","Good heavens.":"Du meine Güte.","Lovely chap. Hardly said a word.":"Netter Kerl. Hat kaum ein Wort ges\
-agt.","Somebody said duck. I said: yes?":"Jemand hat Ente gesagt. Ich sagte: ja, bitte?","One does feel rather small up there.":"Man fühlt sich recht klein dort oben.","I waved. N\
-obody was in.":"Ich habe gewinkt. Es war niemand da.","Oh, a pond!":"Oh, ein Teich!","It was three centimetres deep.":"Er war drei Zentimeter tief."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+ielen",all_copy:"Nachmachen",all_band:"Eine Band gründen",all_listen:"Musik hören",all_housecall:"Das kleine Haus besuchen",all_carol:"Ein Weihnachtslied singen",all_story:"Eine \
+Gruselgeschichte erzählen",all_photo:"Ein Gruppenfoto machen",all_yawn:"Mit Gähnen anstecken",all_share:"Etwas teilen",all_sit:"Zusammensitzen",all_huff:"Schmollen",all_block:"Im\
+ Weg stehen",all_unplug:"Den Stecker ziehen",all_soak:"Jemanden nassregnen",all_shock:"Einen kleinen Schlag geben",all_behind:"Antippen und verstecken",all_shove:"Jemanden weitersc\
+hubsen",all_steal:"Die Show stehlen",all_court:"Einen Tag bei Hof verbringen",all_dragon:"Den Drachen treffen",friendsWith:"Befreundet mit {names}.",rivalsWith:"Redet nicht mit {na\
+mes}.",noTies:"Noch ist niemand Freund oder Rivale. Das kommt mit dem, was sie zusammen machen.",hush:"Ruhe für jetzt, sie schauen nur über den Rand",unhush:"Ruhe beenden",stats:"\
+{fed}-mal gefüttert, {played}-mal gespielt, Tage in Folge: {days}.",peckish:"Könnte etwas essen.",content:"Satt und zufrieden.",secrets:"Geheimnisse",secretsHelp:"Sie passieren v\
+on selbst oder wenn du etwas Schlaues tust. Der Schalter sagt, ob eines von selbst spielen darf.",secretsNone:"Sie passieren von selbst oder wenn du etwas Schlaues tust. Hier ist z\
+u jedem ein Hinweis.",toGo:"noch {n}",allFound:"Alle gefunden",play:"Abspielen",byItself:"Von selbst",byItselfOf:"{name} spielt von selbst",replay:"{name} noch einmal zeigen",achievements:"\
+Erfolge",achievementsHelp:"Jeder ist eine Medaille. Die meisten beginnen mit Bronze und gehen mit Silber und Gold weiter.",medal_none:"Noch nicht verdient",medal_bronze:"Bronze",medal_silver:"\
+Silber",medal_gold:"Gold",reached:"Erreicht",progressOf:"{n} von {all}",wardrobe:"Outfits",tryOn:"{name} anprobieren",tryStop:"Ausziehen",sealed:"Ein Dankeschön für ein Trinkgeld",
+sealedTip:"Trinkgeld",sealedGo:"Ihren Brief lesen",wearsNow:"Trägt: {what}",tryHelp:"Klick etwas an, um es anzuprobieren. Du zahlst nur, um es zu behalten.",pickHelp:"Ein Hut, ein\
+ Schal und mehr passen zusammen.",rarity_common:"Gewöhnlich",rarity_uncommon:"Ungewöhnlich",rarity_rare:"Selten",rarity_epic:"Episch",rarity_legendary:"Legendär",wear_head:"Kopf",
+wear_neck:"Hals",wear_hand:"Hand",wear_full:"Kostüme",colours:"Farben",backs:"Hintergründe",backLook:"{name} ansehen",backNow:"Hintergrund: {what}",backHelp:"Er ist hier hinter i\
+hnen zu sehen. Jedes Maskottchen hat seinen eigenen.",backTrip:"Eine Reise bezahlst du einmal, dann können alle hin.",backStop:"Zurück",back_cave:"Lavahöhle",back_rainforest:"Re\
+genwald",back_spring:"Heiße Quelle",back_pond:"Dorfteich",back_harbour:"Hafen",back_site:"Baustelle",back_river:"Morgen am Fluss",back_clouds:"Über den Wolken",back_street:"Straß\
+e am Abend",back_room:"Zimmer",back_meadow:"Wiese",back_beach:"Strand",back_city:"Dach in der Stadt",back_desert:"Wüste",back_woods:"Zauberwald",back_cabin:"Nordlichter",back_seafloor:"\
+Meeresgrund",back_moon:"Mond",back_throne:"Thronsaal",hiddenNow:"Der Ruhemodus versteckt sie gerade.",group_who:"Maskottchen",group_where:"Orte",group_does:"Verhalten",group_sound:"\
+Ton",group_progress:"Fortschritt",group_app:"App",sWho:"Wer hier ist",sCredits:"Mitwirkende",sTips:"Trinkgeld geben",letterTo:"Hallo du,",letter:"wir wohnen hier umsonst, und das b\
+leibt so. DumiFlex zeichnet uns, baut unser Spielzeug und räumt hinter Gus her. Wenn du uns gern um dich hast, macht uns ein Trinkgeld alle sehr stolz.",letterFrom:"Von uns allen",
+tipAsk:"Hast du eins gegeben? Dann machen wir uns fein für dich.",tipped:"Ich habe Trinkgeld gegeben",tipThanks:"Danke! Wir haben uns fein gemacht: ein königliches Kostüm für jede\
+n von uns, unter Outfits.",website:"Website",problem:"Problem melden",impressum:"Impressum",sOwn:"Deine eigenen Maskottchen",ownHelp:"Füge eines hinzu, das jemand gemacht hat, oder\
+ mach selbst eines: ein Bild mit ein paar Animationen und eine Liste, was es kann. Ohne Programmieren.",ownAdd:"Maskottchen hinzufügen",ownDrop:"oder zieh seine Datei hierher: ein\
+ .mascot, ein Codex-Pet oder ein Sheet aus Aseprite mit seinem JSON",ownGuide:"So macht man eines",ownLooking:"Wird angesehen …",ownBy:"von {name}",ownFrom_codex:"Aus einem Codex\
+-Pet",ownFrom_aseprite:"Aus Aseprite",ownHas:"Gezeichnet: {n} Animationen. Der Rest wird mit diesen gespielt.",ownHasOne:"Gezeichnet: 1 Animation. Der Rest wird mit ihr gespielt.",
+ownExtras:"Bringt mit: {list}.",ownN_wear:"Outfits",ownN_things:"Dinge",ownN_foods:"Snacks",ownN_secrets:"Geheimnisse",ownN_scenes:"Szenen mit den anderen",ownN_acts:"besondere Kun\
+ststücke",ownShow:"Zeigen",ownShow_idle:"Steht",ownShow_walk:"Geht",ownShow_writing:"Arbeitet",ownShow_waiting:"Braucht dich",ownShow_done:"Fertig",ownShow_failed:"Schiefgegangen",
+ownShow_asleep:"Schläft",ownShow_party:"Tanzt",ownIn:"{name} einziehen lassen",ownInstead:"{name} ersetzen",ownInsteadHelp:"{name} ist schon hier. Level, Snacks und Geheimnisse ge\
+hen auf den Neuen über.",ownNo:"Jetzt nicht",ownBad:"Dieses kann noch nicht einziehen",ownBadHelp:"Ändere das in der Datei und zieh sie dann noch einmal hierher:",ownTips:"Es fun\
+ktioniert. Etwas könnte besser sein:",ownMore:"Und {n} weitere.",ownFull:"Es konnte nicht gespeichert werden: {why}",ownHere:"Nur in diesem Browser gespeichert. Speichere es als D\
+atei, um es woanders zu verwenden.",ownSave:"Als Datei speichern",ownSaveOf:"{name} als Datei speichern",ownOut:"Entfernen",ownOutOf:"{name} entfernen",ownSure:"{name} entfernen? L\
+evel und Geheimnisse bleiben erhalten, falls es zurückkommt, die Datei nicht.",ownYes:"Ja, entfernen",ownKeep:"Behalten",ownBroken:"{file} bleibt gespeichert, kann aber nicht verw\
+endet werden:",sSound:"Ton",soundOn:"Ton einschalten",soundOff:"Ton ausschalten",sound:"Lautstärke",soundHelp:"Wie laut sie alle sind. Ganz unten ist aus. Während du tippst und im\
+ Ruhemodus sind sie still.",ears:"Stereo oder einfach",earsHelp:"Stereo kommt von der Seite, auf der sie sind. Einfach klingt auf beiden Ohren gleich.",ears_stereo:"Stereo",ears_single:"\
+Einfach",volume:"Lautstärke",size:"Größe",size_small:"Winzig",size_compact:"Klein",size_medium:"Mittel",size_large:"Groß",size_huge:"Riesig",places:"Wohin sie dürfen",place_box:"\
+Nachrichtenfeld",place_floor:"Unterer Rand des Fensters",place_sidebar:"Seitenleiste",place_chat:"Deine Nachrichten im Chat",place_cards:"Karten auf der Startseite und in der Seite\
+nleiste",place_panel:"Karten neben dem Chat",place_ceiling:"Unter der Titelleiste und den Karten neben dem Chat (nur wer hängen kann)",placesHelp:"Klick an, wohin sie dürfen. Nach\
+richten und Startseite sind für die, die fliegen, aber du kannst jeden dorthin setzen.",lastPlace:"Sie brauchen mindestens einen Platz",map_box:"Nachrichtenfeld",map_floor:"Fenste\
+rrand unten",map_sidebar:"Seitenleiste",map_chat:"Nachrichten",map_cards:"Startseite",map_panel:"Neben dem Chat",map_ceiling:"Titelleiste",wander:"Wie viel sie wandern",wander_none:"\
+Gar nicht",wander_little:"Wenig",wander_some:"Etwas",wander_lots:"Überallhin",side:"Stammseite",side_auto:"Automatisch",side_left:"Links",side_middle:"Mitte",side_right:"Rechts",sideHelp:"\
+Zieh ein Maskottchen an eine Stelle, um ihm einen eigenen Platz zu geben.",things:"Dinge, die herumliegen",thingsHelp:"Alle Maskottchen zusammen.",shake:"Auch das Fenster wackeln l\
+assen, wenn etwas Schweres landet",shakeHelp:"Die Maskottchen fliegen in jedem Fall in die Luft.",panel:"Dieses Panel öffnen in",panel_side:"Seitenleiste",panel_window:"Kleines Fe\
+nster",panelHelp:"Ohne offenen Chat gibt es keine Seitenleiste, dann öffnet es sich als Fenster.",tabTitle:"Maskottchen",tabHelp:"Füttern, anziehen, ihre Geheimnisse ansehen",tidy:"\
+Aufgeräumt nach",helpers:"Helfer für Subagenten",min:"{n} Min.",never:"Nie",surprisesOften:"Geheimnisse passieren",surprises_never:"Nie",surprises_rarely:"Selten",surprises_sometimes:"\
+Manchmal",surprises_often:"Oft",quiet:"Ruhemodus",quiet_off:"Aus",quiet_calm:"Stillsitzen",quiet_peek:"Nur schauen",quiet_hidden:"Verstecken",quietTyping:"Stillhalten, während ich \
+tippe",quietHours:"Ruhezeiten",quietHoursHelp:"Zwischen diesen Uhrzeiten schauen sie nur über den Rand.",from:"Von",to:"Bis",bubbles:"Sprechblasen",eyes:"Zum Mauszeiger schauen",company:"\
+Mir beim Tippen Gesellschaft leisten",through:"Klicks gehen durch sie hindurch",throughHelp:"Du kannst dies weiterhin unter Plugins öffnen.",season:"Zur Saison passend anziehen",unlocked:"\
+Alles sofort öffnen",unlockedHelp:"Jedes Maskottchen, Outfit, jede Farbe und jeder Snack",snail:"Schneckenpost",snailHelp:"Während du arbeitest, bringt eine Schnecke ein Bündel, h\
+öchstens zweimal am Tag. Im ersten steckt deine Münze des Tages.",snailLeft:"Das nächste Bündel ist noch {n} aktive Minuten entfernt.",snailReady:"Ein Bündel wartet darauf, geö\
+ffnet zu werden.",snailDone:"Das war alles für heute. Morgen macht sich die Schnecke wieder auf den Weg.",snailNext:"In Bündel {next} steckt etwas, das man nicht kaufen kann. Bish\
+er hattest du {had}.",snailOdds:"Immer {a} bis {b} Snacks. Dazu: Münzen {coins} %, gewöhnlich {common} %, ungewöhnlich {uncommon} %, selten {rare} %, episch {epic} %, legendär {leg\
+endary} %. Nichts kommt doppelt, und mindestens eins von {sure} Bündeln enthält etwas zum Behalten.",hunger:"Ab und zu Hunger bekommen",earn:"Snacks verdienen",sleep:"Einschlafen\
+ nach",reset:"Einstellungen zurücksetzen",resetHelp:"Zurück zum Anfang. Maskottchen und Fortschritt bleiben.",resetDo:"Zurücksetzen",sAgain:"Neu anfangen",againHelp:"Löscht Leve\
+l, Snacks, Outfits, Geheimnisse und Erfolge. Namen und Einstellungen bleiben. Wenn du mit allen neu anfängst, wird auch der Geldbeutel geleert, und du wählst wieder deinen Ersten a\
+us.",againAll:"Alle",againSure:"Mit {name} neu anfangen? Das lässt sich nicht rückgängig machen.",againSureAll:"Mit allen Maskottchen neu anfangen? Das lässt sich nicht rückgäng\
+ig machen.",againYes:"Ja, neu anfangen",againNo:"Alles behalten",basedOn:"{name} ist ein von Fans gemachtes Maskottchen. Vorbild: {what}. Keine Verbindung zu {owner}.",inspiredBy:"\
+Einige Streiche von {name} sind angeregt durch: {what}. Keine Verbindung zu ihnen.",credits:"Viele Easter Eggs und Kostüme sind eine Anspielung auf Filme, Spiele und Memes.",creditsAll:"\
+Alle Mitwirkenden",fromPlugin:"Vom Plugin {name}",addons:"Von anderen Plugins",addonsHelp:"Ausgeschaltet ist nichts davon da. Gekauftes bleibt dir erhalten.",addonTells:"Sagt ihnen\
+, was gerade los ist.",brings_places:"Orte",brings_outfits:"Outfits",brings_colours:"Farben",brings_snacks:"Snacks",brings_tricks:"Kunststücke",brings_mascots:"Maskottchen",forget:"\
+Alle zurück nach Hause",forgetHelp:"Nachdem du sie herumgezogen hast",forgetDo:"Schicken"},texts:{"A small boulder with a big hat":"Ein kleiner Felsbrocken mit einem großen Hut",
+"the mascot of Basalt":"das Maskottchen von Basalt","the Basalt project":"dem Projekt Basalt","Ember crystal":"Glut­kristall","Frost crystal":"Frost­kristall",Amethyst:"Amethyst",
+"Slice of cake":"Stück Kuchen","Mug of lava":"Becher Lava",Scroll:"Schriftrolle",Marshmallow:"Marshmallow",Star:"Stern",Present:"Geschenk",Book:"Buch","Strange mushroom":"Seltsame\
+r Pilz","Sleeping pebble":"Schlafender Kiesel","Orange hat":"Oranger Hut","Woolly hat":"Wollmütze","Frost hat":"Frosthut","Santa hat":"Weihnachts­mütze","Straw hat":"Strohhut","\
+Party hat":"Partyhut","Apprentice hat":"Lehrlings­hut","Top hat":"Zylinder","Miner helmet":"Grubenhelm","Pilgrim hat":"Pilgerhut",Flowers:"Blumen",Crown:"Krone","No hat":"Kein Hut",
+"Midnight hat":"Mitternachts­hut","Meadow hat":"Wiesenhut","Hat with ears":"Hut mit Ohren","Hat of leaves":"Blätterhut","Pumpkin head":"Kürbiskopf","Blue scarf":"Blauer Schal","\
+Bow tie":"Fliege",Amulet:"Amulett","Jester collar":"Narrenkragen",Neckerchief:"Halstuch","Golden bell":"Goldglöckchen","Flower garland":"Blumenkranz","Potion on a cord":"Trank an \
+der Schnur","Long beard":"Langer Bart","Ember staff":"Glutstab","Lantern staff":"Laternen­stab","Ice staff":"Eisstab","Candy cane":"Zucker­stange","Living staff":"Lebender Stab",
+"Amethyst staff":"Amethyst­stab","Moon staff":"Mondstab","Heart staff":"Herzstab","Ice lolly staff":"Eis-am-Stiel-Stab",Overgrown:"Zu­gewachsen","Hooded knight":"Ritter mit Kapuz\
+e","Rock hero":"Felsenheld","Disco ball":"Discokugel","Rose crystal":"Rosen­kristall","Cactus in bloom":"Blühender Kaktus","Fresh from the egg":"Frisch aus dem Ei","Beach ball":"\
+Wasserball",Acorn:"Eichel","Bubbling cauldron":"Brodelnder Kessel",Snowman:"Schneemann","Christmas pudding":"Plum­pudding","Star postie":"Sternen­bote","Court wizard":"Hofzaubere\
+r","Court jester":"Hofnarr","The king":"Der König","Knight on a horse":"Ritter zu Pferd",Admiral:"Admiral",Castle:"Burg",Minstrel:"Spielmann","Throne room":"Thronsaal","The other \
+end of it":"Das andere Ende","A knight has to practise":"Ein Ritter muss üben","Land in sight":"Land in Sicht","The admiral is looking for an island":"Der Admiral sucht eine Insel",
+"One shot for the king":"Ein Schuss für den König","A castle has its own way to say good day":"Eine Burg sagt auf ihre Art Guten Tag","Requests are not taken":"Keine Musikwünsche",
+"The minstrel only knows one song":"Der Spielmann kann nur ein Lied","By order of the king":"Auf Befehl des Königs","It is a very long letter":"Es ist ein sehr langer Brief","His \
+Majesty is not impressed":"Seine Majestät ist nicht beeindruckt","The bird has practised for days":"Der Vogel hat tagelang geübt","Five at once":"Fünf auf einmal","The jester ha\
+s something up his sleeve":"Der Hofnarr hat etwas im Ärmel","He saw it coming":"Er hat es kommen sehen","The ball on his staff knows more than he does":"Die Kugel auf seinem Stab \
+weiß mehr als er",Lava:"Lava","Blue flame":"Blaue Flamme","Green flame":"Grüne Flamme","Violet flame":"Violette Flamme","Shake the ground":"Den Boden erschüttern","Roll along":"\
+Losrollen","Be the boulder":"Der Felsbrocken sein","Load a model":"Ein Modell laden","Juggle sparks":"Funken jonglieren","Light a campfire":"Ein Lagerfeuer machen","You shall not p\
+ass":"Du kommst nicht vorbei","On a bridge, long ago":"Auf einer Brücke, vor langer Zeit","Went the distance":"Über die volle Distanz","All those stairs":"All diese Stufen","From\
+ an island":"Von einer Insel","It is, after all, an easter egg":"Es ist schließlich ein Osterei","The sword in the stone":"Das Schwert im Stein","Only one can pull it out":"Nur ei\
+ner kann es herausziehen","The temple of the boulder":"Der Tempel des Felsbrockens",Run:"Lauf","The apprentice":"Der Lehrling","He asked for help with the cleaning":"Er hat um Hilf\
+e beim Putzen gebeten","An elegant staff":"Ein eleganter Stab","From a more civilized age":"Aus zivilisierteren Tagen","All six stones":"Alle sechs Steine","Perfectly balanced":"Pe\
+rfekt ausbalanciert","One must imagine him happy":"Man muss ihn sich glücklich vorstellen","Almost at the top":"Fast oben","Flew past the moon":"Am Mond vorbeigeflogen","He phones\
+ home":"Er telefoniert nach Hause","Made a wish":"Hat sich etwas gewünscht","Catch it before it is gone":"Fang sie, bevor sie weg ist","Rock meets wall":"Fels trifft Wand","Throw \
+him at the side of the window, hard":"Wirf ihn gegen die Seite des Fensters, mit Schwung","Went to space":"War im Weltraum","Throw him straight up, out of sight":"Wirf ihn senkrech\
+t nach oben, bis er weg ist","Stop, thief":"Haltet den Dieb","Somebody wants his star":"Jemand will seinen Stern","Met the lodger":"Den Untermieter getroffen","Something lives in t\
+he hat":"In dem Hut wohnt etwas","Too hot":"Zu heiß","It gets warm in there":"Es wird warm da drin","Hit by a snowball":"Vom Schneeball getroffen","He needs a winter hat":"Er brau\
+cht einen Winterhut","Threw a party":"Hat eine Party gegeben","Everybody is invited":"Alle sind eingeladen","Really big":"Richtig groß","He heard you call him small":"Er hat gehör\
+t, dass du ihn klein genannt hast","The scarf trick":"Der Trick mit dem Schal","There is always more":"Da kommt immer noch mehr","Heard a rock joke":"Einen Steinwitz gehört","He h\
+as been practising":"Er hat geübt","Raining pebbles":"Es regnet Kiesel","Look up":"Schau nach oben","What is inside":"Was drinsteckt","A crack in the rock":"Ein Riss im Fels","The\
+ floor is lava":"Der Boden ist Lava","Everybody else would mind":"Alle anderen würde es stören","Behind you":"Hinter dir","Do you hear a fuse?":"Hörst du eine Zündschnur?","Alw\
+ays the same":"Immer dasselbe","Rock, paper, scissors":"Stein, Schere, Papier","The fifth one":"Der Fünfte","There is still room in the mountain":"Im Berg ist noch Platz","Under p\
+ressure":"Unter Druck","What coal turns into":"Was aus Kohle wird","First secret":"Erstes Geheimnis","Find one secret":"Finde ein Geheimnis","Halfway there":"Halbzeit","Find half o\
+f the secrets":"Finde die Hälfte der Geheimnisse","Nothing left to hide":"Nichts mehr zu verbergen","Find every secret":"Finde jedes Geheimnis","First meal":"Erste Mahlzeit","Give\
+ one snack":"Gib einen Snack","Good cook":"Guter Koch","Give 50 snacks":"Gib 50 Snacks","Tried everything":"Alles probiert","Give every kind of snack":"Gib jede Sorte Snack","Show \
+and tell":"Zeig mal her","Tickle fight":"Kitzelschlacht","Good throw":"Guter Wurf","Pass the ball 10 times":"Spiel den Ball 10-mal zu","Rude awakening":"Unsanft geweckt","Full hous\
+e":"Volles Haus","See five little helpers at once":"Sieh fünf kleine Helfer auf einmal","Finish 100 answers together":"Beendet zusammen 100 Antworten","Party animal":"Partylöwe",
+"Be at 5 parties with the others":"Sei mit den anderen auf 5 Partys","Best friends":"Beste Freunde","Become friends with one of the others":"Freunde dich mit einem der anderen an",
+"Thank you, thank you":"Danke, danke","Steal the show in somebody else's secret":"Stiehl jemandem in seinem Geheimnis die Show","Everybody say cheese":"Alle mal lächeln","Be in 3 \
+group photos":"Sei auf 3 Gruppenfotos","Ready or not":"Ich komme","Be the last one found at hide and seek":"Werde beim Verstecken als Letzter gefunden","Top scorer":"Torschützenkön\
+ig","Score 5 goals":"Schieß 5 Tore","Did not see it coming":"Nicht kommen sehen","Get bowled over by something big":"Lass dich von etwas Großem umrollen","Good company":"Gute Ges\
+ellschaft","Meet on 7 days in a row":"Trefft euch 7 Tage in Folge","Dressed for everything":"Für alles angezogen","Try on every outfit that is there all year":"Probiere jedes Outf\
+it an, das es das ganze Jahr gibt","Finders keepers":"Wer es findet, dem gehört es","Bring you 10 coins":"Bringt dir 10 Münzen","All grown up":"Ganz erwachsen","Reach level 20":"\
+Erreiche Level 20","Film night":"Filmabend","See all nine famous scenes":"Sieh alle neun berühmten Szenen","Served hot":"Heiß serviert","Give him 10 mugs of lava":"Gib ihm 10 Bec\
+her Lava","Campfire stories":"Lagerfeuergeschichten","Toast 5 marshmallows":"Röste 5 Marshmallows","Pebble whisperer":"Kieselflüsterer","Wake 5 sleeping pebbles":"Weck 5 schlafen\
+de Kiesel","Patience of a stone":"Geduldig wie ein Stein","Watch him stack stones 3 times":"Sieh ihm 3-mal beim Steinestapeln zu","Rock and throw":"Steinwurf","Throw him into a wal\
+l and into space":"Wirf ihn gegen eine Wand und in den Weltraum","Whoever reads this is warm-hearted.":"Wer das liest, hat ein warmes Herz.","Water the moss one. It gets grumpy.":"\
+Gieß den mit dem Moos. Der wird sonst mürrisch.","A smaller model that fits beats a bigger one that swaps.":"Ein kleineres Modell, das passt, schlägt ein größeres, das auslagert.",
+"Good answers cool slowly.":"Gute Antworten kühlen langsam ab.","Commit before you experiment.":"Erst committen, dann experimentieren.","The bug is in the line you are sure about.":"\
+Der Fehler steckt in der Zeile, bei der du sicher bist.","It is a shopping list. Hats, mostly.":"Es ist eine Einkaufsliste. Vor allem Hüte.","Rocks do not float.":"Steine schwimme\
+n nicht.","The Wildcard Pipeline chameleon":"Das Chamäleon der Wildcard Pipeline",Apple:"Apfel",Cookie:"Keks",Strawberry:"Erdbeere",Chilli:"Chili","Mug of coffee":"Becher Kaffee",
+"Pot of paint":"Farbtopf",Radio:"Radio",Dice:"Würfel",Wildcard:"Wildcard","Snow globe":"Schneekugel",Balloon:"Ballon",Mushroom:"Pilz",Leaf:"Blatt","Just scales":"Nur Schuppen","St\
+riped scarf":"Gestreifter Schal",Bandana:"Halstuch",Bumblebee:"Hummel","Propeller cap":"Propeller­mütze","Gold medal":"Gold­medaille",Ninja:"Ninja","Spider suit":"Spinnen­anzug",
+"Star glasses":"Sternen­brille",Cupid:"Amor",Ladybird:"Marien­käfer","Bunny ears":"Hasenohren","On holiday":"Im Urlaub",Toadstool:"Fliegen­pilz","Bare bones":"Nur Knochen",Fireworks:"\
+Feuerwerk","Heart glasses":"Herzbrille","Flower wreath":"Blumen­kranz","Freshly hatched":"Frisch geschlüpft","Flower necklace":"Blumen­kette","Autumn leaves":"Herbstlaub","Witch\
+ hat":"Hexenhut",Reindeer:"Rentier",Green:"Grün",Teal:"Petrol",Amber:"Bernstein",Pink:"Rosa",Violet:"Violett",Coral:"Koralle",Blue:"Blau","Hang from the top":"Von oben hängen","L\
+ose the yarn":"Das Garn verlieren","Blow a bubble":"Eine Blase machen","Paint something":"Etwas malen","Go fishing":"Angeln gehen","Party blower":"Luftrüssel",Glasses:"Brille","Sw\
+ings by":"Schwingt vorbei","Someone has been practising on his tail":"Jemand hat an seinem Schwanz geübt","Late for something":"Zu spät dran","He was in a hurry":"Er hatte es eil\
+ig","Taken for a ride":"Auf einen Ausflug mitgenommen","They only wanted to say hello":"Sie wollten nur Hallo sagen","A family outing":"Ein Familienausflug","The last one is always\
+ late":"Der Letzte ist immer zu spät","Built on his back":"Auf seinem Rücken gebaut","It was never going to hold":"Das konnte nie halten",Boo:"Buh","Something creeps up behind hi\
+m":"Etwas schleicht sich von hinten an","Not a fly":"Keine Fliege","Keep your pointer close to him":"Halte deinen Mauszeiger nah bei ihm","A strange egg":"Ein seltsames Ei","Who is\
+ in there?":"Wer ist da drin?","Runaway yarn":"Ausgerissenes Garn","It is much bigger than he is":"Es ist viel größer als er","Snowed under":"Eingeschneit","Give him the Santa ha\
+t first":"Gib ihm zuerst die Weihnachtsmütze","Shark?":"Hai?","Look closer":"Schau genauer hin","Out of the hat":"Aus dem Hut","He does not know how either":"Er weiß auch nicht, w\
+ie","Lights out":"Licht aus","Something shiny comes down":"Etwas Glänzendes kommt herunter","Paper plane":"Papierflieger","Two of them found your notes":"Zwei von ihnen haben dein\
+e Notizen gefunden","In a soap bubble":"In einer Seifenblase","Up he goes":"Und aufwärts","Rollo Claus":"Rollo Claus","The Santa hat on, and presents to bring":"Mit Weihnachtsmütz\
+e und Geschenken im Gepäck","Eyes in the dark":"Augen im Dunkeln","Someone is watching you":"Jemand beobachtet dich","Solid gold":"Reines Gold","He is worth more today":"Heute ist\
+ er mehr wert","That was not a fly":"Das war keine Fliege","He should look before he eats":"Er sollte hinsehen, bevor er frisst","That was not a rabbit":"Das war kein Kaninchen","N\
+ever trust the hat (1 of 3)":"Trau nie dem Hut (1 von 3)","It has arms":"Es hat Arme","Never trust the hat (2 of 3)":"Trau nie dem Hut (2 von 3)","On a spring":"Auf einer Feder","N\
+ever trust the hat (3 of 3)":"Trau nie dem Hut (3 von 3)","Takes his time":"Lässt sich Zeit","Everything gets very slow":"Alles wird ganz langsam","Something enormous":"Etwas Ries\
+iges","The ground shakes":"Der Boden bebt","Through the pipe":"Durch die Röhre","It comes out somewhere else":"Woanders kommt es wieder heraus","Eats all the dots":"Frisst alle Pu\
+nkte","Round and hungry":"Rund und hungrig","No internet":"Kein Internet","What he does when the connection is gone":"Was er macht, wenn die Verbindung weg ist","Secret agent":"Geh\
+eimagent","Nobody touches the floor":"Niemand berührt den Boden","Well dressed":"Gut angezogen","Try on every hat":"Probiere jeden Hut an","Never trust the hat":"Trau nie dem Hut",
+"See all three things that live in it":"Sieh alle drei Dinge, die darin wohnen","Coffee break":"Kaffeepause","Give him 10 coffees":"Gib ihm 10 Kaffee","Something bit":"Etwas hat an\
+gebissen","See him catch a fish":"Sieh zu, wie er einen Fisch fängt","Not his day":"Nicht sein Tag","See him catch nothing 5 times":"Sieh 5-mal, wie er nichts fängt","Every colou\
+r":"Jede Farbe","Try on all of his colours":"Probiere alle seine Farben an","Every wildcard is a small surprise.":"Jede Wildcard ist eine kleine Überraschung.","If in doubt, chang\
+e colour.":"Im Zweifel die Farbe wechseln.","Patience catches the fly.":"Geduld fängt die Fliege.","A capybara, and the bird that lives on him":"Ein Capybara und der Vogel, der au\
+f ihm wohnt","Slice of melon":"Stück Melone","Corn cob":"Maiskolben",Grass:"Gras",Yuzu:"Yuzu","Bowl of tea":"Schale Tee","Bucket for a bath":"Eimer für ein Bad","Sheet of music":"\
+Notenblatt",Ball:"Ball","Water lily":"Seerose",Basket:"Korb","Just the bird":"Nur der Vogel","Yuzu on top":"Yuzu obendrauf","Woolly hats":"Wollmützen",Scarf:"Schal","Santa hats":"\
+Weihnachts­mützen","Straw hats":"Strohhüte","Bath towels":"Badetücher","Garland of flowers":"Blumen­girlande","Flower crowns":"Blumen­kronen","Top hats":"Zylinder","Little be\
+ll":"Glöckchen","Party hats":"Partyhüte","Cowboy hats":"Cowboyhüte",Crowns:"Kronen","Golden bow tie":"Goldene Fliege","A rose for two":"Eine Rose für zwei","Bird's nest":"Vogel\
+nest","Easter basket":"Osterkorb","Swimming ring":"Schwimm­ring","Cape of leaves":"Umhang aus Blättern","Mummy and ghost":"Mumie und Gespenst","Frog suits":"Frosch­anzüge","Iro\
+n suits":"Eisen­anzüge","Little horns":"Kleine Hörner","Lucky pig":"Glücks­schwein","A present for you":"Ein Geschenk für dich",Butterfly:"Schmetter­ling",Bunny:"Häschen",Watermelon:"\
+Wasser­melone",Hedgehog:"Igel",Sheep:"Schaf",Brown:"Braun",Sand:"Sand",Cocoa:"Kakao",Slate:"Schiefer",Mint:"Minze",Rose:"Rose",Snow:"Schnee","Run a bath":"Ein Bad einlassen","Let \
+the bird sing":"Den Vogel singen lassen","Balance oranges":"Orangen balancieren","Do nothing":"Nichts tun","Build a tower":"Einen Turm bauen","The bus is late":"Der Bus hat Verspät\
+ung","Two of them wait in the rain":"Zwei von ihnen warten im Regen","A box of chocolates":"Eine Schachtel Pralinen","You never know what you are going to get":"Man weiß nie, was m\
+an kriegt","The big one":"Die große Welle","He has waited for this wave all his life":"Auf diese Welle hat er sein Leben lang gewartet","What is he thinking":"Was denkt er wohl","\
+Everybody comes to Paris to see him":"Alle kommen nach Paris, um ihn zu sehen","Adventure is up there":"Dort oben wartet das Abenteuer","The bird bought a few balloons":"Der Vogel \
+hat ein paar Ballons gekauft","Two lines at once":"Zwei Reihen auf einmal","Somebody drops things on him, in the right order":"Jemand lässt Dinge auf ihn fallen, in der richtigen R\
+eihenfolge","A visitor from far away":"Ein Besucher von weit her","It is black, it is tall and it says nothing":"Er ist schwarz, er ist groß und er sagt nichts","Pulls up":"Fährt \
+vor","He has a car now":"Er hat jetzt ein Auto","One noodle, two ends":"Eine Nudel, zwei Enden","A beautiful night for a plate of spaghetti":"Eine schöne Nacht für einen Teller Spa\
+ghetti","Something is coming":"Etwas kommt näher","Watch the water in the glass":"Achte auf das Wasser im Glas","A present for the city":"Ein Geschenk für die Stadt","Do not look\
+ inside":"Schau nicht hinein","An ancient wonder":"Ein antikes Wunder","He has been lying there for a very long time":"Er liegt da schon sehr lange","Never looks back":"Schaut nie \
+zurück","Cool capybaras do not":"Coole Capybaras tun das nicht","Everything is fine":"Alles ist gut","It is a bit warm in here":"Es ist ein bisschen warm hier drin","King of the p\
+ond":"König des Teichs","On the front of a very big ship":"Ganz vorn auf einem sehr großen Schiff","Everything the light touches":"Alles, was das Licht berührt","One day all thi\
+s will belong to the bird":"Eines Tages wird all das dem Vogel gehören",Enlightened:"Erleuchtet","He has let go of everything":"Er hat alles losgelassen","Slow motion at the beach":"\
+Zeitlupe am Strand","He is on duty today":"Er hat heute Dienst","High noon":"Zwölf Uhr mittags","This pond is not big enough for both":"Dieser Teich ist zu klein für beide","Dive\
+, dive, dive":"Tauchen, tauchen, tauchen","He goes below":"Er geht nach unten","The tower of yuzus":"Der Yuzu-Turm","The bird has a plan and he holds still":"Der Vogel hat einen Pl\
+an, und er hält still",Popular:"Beliebt","The bird told its friends":"Der Vogel hat es seinen Freunden erzählt","High water":"Hochwasser","He does not mind at all":"Es stört ihn \
+überhaupt nicht","One in a hundred":"Eine von hundert","It rains fruit. Catch the golden one":"Es regnet Früchte. Fang die goldene","Made friends with the wall":"Hat sich mit der\
+ Wand angefreundet","Did not come back alone":"Kam nicht allein zurück","A snowflake on his nose":"Eine Schneeflocke auf der Nase","He needs something warm to wear":"Er braucht et\
+was Warmes zum Anziehen","Snowed in":"Eingeschneit","Dress him for a whole day in the snow":"Zieh ihn für einen ganzen Tag im Schnee an","Squeaky clean":"Blitzsauber","Run him 10 \
+baths":"Lass ihm 10 Bäder ein","Tea time":"Teezeit","Give him 10 bowls of tea":"Gib ihm 10 Schalen Tee","Room for one more":"Noch Platz für einen","Open 5 baskets":"Öffne 5 Körbe",
+"End of discussion":"Ende der Diskussion","Make him sit down 5 times":"Bring ihn 5-mal zum Hinsetzen","Did not mind":"Hat ihn nicht gestört","Star of the show":"Star der Show","Se\
+e five of his famous scenes":"Sieh fünf seiner berühmten Szenen","Every coat":"Jedes Fell","Hats for two":"Hüte für zwei","It will compile when it compiles.":"Es kompiliert, we\
+nn es kompiliert.","Have you tried sitting in warm water?":"Hast du schon versucht, in warmem Wasser zu sitzen?","The bird says hi.":"Der Vogel sagt Hallo.","No rush.":"Keine Eile.",
+"Everyone is welcome here.":"Hier ist jeder willkommen.","He is not asleep. He is reviewing.":"Er schläft nicht. Er macht ein Review.","A goose. He knows what he did":"Eine Gans. \
+Er weiß, was er getan hat","Desktop Goose and Untitled Goose Game":"Desktop Goose und Untitled Goose Game",Bread:"Brot",Fish:"Fisch","Somebody's shoe":"Jemandes Schuh","A note":"E\
+in Zettel",Feather:"Feder","An egg":"Ein Ei","Bucket of water":"Eimer Wasser","Your key":"Dein Schlüssel","Just feathers":"Nur Federn","Office tie":"Büro­krawatte","Winter scarf":"\
+Winter­schal","Sailor hat":"Matrosen­mütze","Glitter top hat":"Glitzer­zylinder","Love letters":"Liebes­briefe","Rain hat and boots":"Regenhut und Stiefel","Egg shell":"Eiersc\
+hale","Cap and sunglasses":"Kappe und Sonnen­brille","Flat cap and scarf":"Schieber­mütze und Schal","Vampire cape":"Vampir­umhang","Bee suit":"Bienen­kostüm","Hero of the ni\
+ght":"Held der Nacht",Peacock:"Pfau","Dipped strawberry":"Erdbeere in Schokolade",Daisy:"Gänse­blümchen","Mother hen":"Glucke",Flamingo:"Flamingo","Fox in disguise":"Ver­kleidet\
+er Fuchs","Bed sheet ghost":"Bettlaken­gespenst",Penguin:"Pinguin","Christmas tree":"Weihnachts­baum",White:"Weiß",Greylag:"Graugans",Blossom:"Blüte",Lilac:"Flieder","Black swa\
+n":"Schwarzer Schwan","Golden goose":"Goldene Gans","Fly a round":"Eine Runde fliegen","Fly into the window":"Gegen das Fenster fliegen",HONK:"HONK",Dance:"Tanzen","Jump in a puddl\
+e":"In eine Pfütze springen","Chase somebody":"Jemanden jagen","Honk somebody awake":"Jemanden wachhupen","Steal a fish":"Einen Fisch klauen","Somebody's father":"Jemandes Vater",
+"He breathes a bit heavily today":"Er atmet heute etwas schwer","All the way to the north":"Den ganzen Weg nach Norden","A very small boy wants to see the country":"Ein sehr kleine\
+r Junge möchte das Land sehen","Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Du kennst die Regeln, und er auch","Here is Gus":"Hier \
+ist Gus","The door is locked. That will not stop him":"Die Tür ist abgeschlossen. Das hält ihn nicht auf","The crane kick":"Der Kranichtritt","If he does it right, nobody can def\
+end":"Wenn er ihn richtig macht, kann sich niemand wehren","His precious":"Sein Schatz","One ring to honk them all":"Ein Ring, sie alle zu honken","One more try":"Noch ein Versuch",
+"Mind the gap":"Vorsicht, Lücke","Singing in the puddles":"Singen in den Pfützen","What a glorious feeling":"Was für ein herrliches Gefühl","Make way":"Platz da","Somebody smal\
+l has to cross the road":"Jemand Kleines muss über die Straße","King of the skyline":"König der Skyline","He climbed the tallest building he could find":"Er ist auf das höchste \
+Haus geklettert, das er finden konnte","A very famous painting":"Ein sehr berühmtes Gemälde","It hangs in Oslo, usually without a goose":"Es hängt in Oslo, meistens ohne Gans","\
+He has your pointer":"Er hat deinen Mauszeiger","Do not leave things lying around":"Lass nichts herumliegen","Home delivery":"Lieferung nach Hause","He found it on the internet":"E\
+r hat es im Internet gefunden","Nobody knows where he got it":"Niemand weiß, woher er es hat","Everybody stay calm":"Alle ganz ruhig bleiben","Just a box":"Nur eine Kiste","Nothin\
+g to see here":"Hier gibt es nichts zu sehen","What he sees in the mirror":"Was er im Spiegel sieht","He is very sure of himself":"Er ist sehr von sich überzeugt","Swan for a day":"\
+Schwan für einen Tag","He has always wanted to dance":"Er wollte schon immer tanzen","Talk to me, goose":"Sprich mit mir, Goose","He has a need for speed":"Er braucht Geschwindigk\
+eit","Launched at the pigs":"Auf die Schweine geschossen","They took the eggs":"Sie haben die Eier geklaut","It is laughing at you":"Es lacht dich aus","Something hides in the reed\
+s":"Etwas versteckt sich im Schilf","The golden egg":"Das goldene Ei","An old story, and he is in it":"Eine alte Geschichte, und er kommt darin vor","Wrong flock":"Falscher Schwarm",
+"Every autumn they fly past":"Jeden Herbst fliegen sie vorbei","The choir":"Der Chor","They have been practising":"Sie haben geübt","A feather for you":"Eine Feder für dich","Cat\
+ch it before it lands":"Fang sie, bevor sie landet","Goose meets wall":"Gans trifft Wand","Higher than geese go":"Höher, als Gänse fliegen","First snow":"Erster Schnee","A friend\
+ made of snow":"Ein Freund aus Schnee",Honk:"Honk","Hear him honk 25 times":"Hör ihn 25-mal honken","Shoe collection":"Schuhsammlung","Give him 5 shoes":"Gib ihm 5 Schuhe","Mother\
+ goose":"Gänsemutter","Hatch 5 eggs":"Brüte 5 Eier aus","Where are my keys":"Wo sind meine Schlüssel","Let him bury your key 5 times":"Lass ihn 5-mal deinen Schlüssel vergraben",
+"Not that kind of flying":"So war das mit dem Fliegen nicht gemeint","A horrible day":"Ein schrecklicher Tag","See him steal, sneak and wave a knife":"Sieh ihn klauen, schleichen u\
+nd mit einem Messer wedeln","Every feather":"Jede Feder","Honk.":"Honk.","Your bread or your semicolons.":"Dein Brot oder deine Semikolons.","I moved one of your brackets. Good luc\
+k.":"Ich habe eine deiner Klammern verschoben. Viel Glück.","It was like that when I got here.":"Das war schon so, als ich kam.","Peace was never an option in this meeting.":"Frie\
+den war in diesem Meeting nie eine Option.","This desk is mine now.":"Dieser Schreibtisch gehört jetzt mir.","Oh. Right. Wings.":"Oh. Stimmt. Flügel.","I can FLY?":"Ich kann FLIE\
+GEN?","Meant to do that.":"Das war Absicht.","Nearly forgot.":"Fast vergessen.","Who put that there?":"Wer hat das da hingestellt?","I meant to do that.":"Das wollte ich so.","That\
+ air was hard.":"Die Luft war hart.","HONK. Move it.":"HONK. Weg da.","Nobody saw that.":"Das hat keiner gesehen.","Our take on DeepSeek: a small whale. Everything you lose is prob\
+ably in him":"Unsere Version von DeepSeek: ein kleiner Wal. Alles, was du verlierst, ist vermutlich in ihm","the DeepSeek whale":"der Wal von DeepSeek",DeepSeek:"DeepSeek","Docker'\
+s whale":"Dockers Wal",Shrimp:"Garnele","Bowl of krill":"Schale Krill",Kelp:"Seetang",Sushi:"Sushi","Ice cream":"Eis",Seashell:"Muschel","Message in a bottle":"Flaschenpost","Toy b\
+oat":"Spielzeugboot","Rubber duck":"Badeente",Starfish:"Seestern",Anchor:"Anker",Umbrella:"Regenschirm","A clam":"Eine Venusmuschel","Just whale":"Nur Wal","Bow on his tail":"Schle\
+ife am Schwanz",Snorkel:"Schnorchel","Tail scarf":"Schwanz­schal","Bobble hat":"Bommel­mütze",Monocle:"Monokel","Life ring":"Rettungs­ring","Flowers on his tail":"Blumen am Sch\
+wanz","Pirate hat":"Piratenhut",Octopus:"Oktopus","Viking helmet":"Wikinger­helm","King of whales":"König der Wale","Night of fireworks":"Feuerwerks­nacht","Cupid, hit by his ow\
+n arrow":"Amor, vom eigenen Pfeil getroffen","Meadow with a bee":"Wiese mit Biene","Painted egg":"Bemaltes Ei","Desert island":"Einsame Insel","Toadstool with a snail":"Fliegen­pil\
+z mit Schnecke",Skeleton:"Skelett","New Year rocket":"Neujahrs­rakete","Three heart balloons":"Drei Herz­ballons","Giant tulip":"Riesen­tulpe","Straw hat with a cocktail umbrell\
+a":"Strohhut mit Cocktail­schirmchen","Autumn umbrella":"Herbst­schirm",Gingerbread:"Lebkuchen","Big green smasher":"Großer grüner Haudrauf","Yellow submarine":"Gelbes U-Boot",
+Orca:"Orca",Beluga:"Beluga",Narwhal:"Narwal",Lagoon:"Lagune","Deep sea":"Tiefsee","There he blows":"Wal, da bläst er","Belly flop":"Bauchklatscher","Sing something":"Etwas singen",
+"Face and tail":"Gesicht und Schwanz","Call him Ishmael":"Nenn ihn Ismael","Somebody has been looking for him for years":"Jemand sucht ihn seit Jahren","So that is where it went":"\
+Da ist es also geblieben","He has eaten something large":"Er hat etwas Großes gefressen","Somebody lives in there":"Da drin wohnt jemand","There is a light on":"Da brennt Licht","\
+Oh no, not again":"O nein, nicht schon wieder","He gets to think about life, briefly":"Er kann kurz über das Leben nachdenken","Free at last":"Endlich frei","One big jump, one sma\
+ll friend":"Ein großer Sprung, ein kleiner Freund","Over capacity":"Überlastet","Too many people came at once":"Zu viele Leute kamen auf einmal","Too much air":"Zu viel Luft","He\
+ holds his breath for too long":"Er hält zu lange die Luft an","A song you cannot get rid of":"Ein Lied, das man nicht loswird","It was everywhere in 2011":"2011 war es überall",
+"It was this big":"Er war so groß","He went fishing":"Er war angeln","The deepest voice":"Die tiefste Stimme","A great evening at the opera":"Ein großer Abend in der Oper","Someb\
+ody answers":"Jemand antwortet","He sings every night, to nobody":"Er singt jede Nacht, für niemanden","You would not like him hungry":"Hungrig würdest du ihn nicht mögen","Some\
+body took the last shrimp":"Jemand hat die letzte Garnele genommen","It works on his back":"Auf seinem Rücken läuft es","Somebody needed a place to stack things":"Jemand brauchte\
+ einen Platz zum Stapeln","The long one":"Der Lange","He is waiting for one special piece":"Er wartet auf ein ganz bestimmtes Teil","Big in the city":"Groß in der Stadt","People r\
+un, and one helicopter comes":"Die Leute rennen, und ein Hubschrauber kommt","Somebody speaks whale":"Jemand spricht Walisch","A small fish with a big accent":"Ein kleiner Fisch mi\
+t großem Akzent","He used to be a lamp":"Er war einmal eine Lampe","It happens right before the film":"Es passiert kurz vor dem Film","One move":"Eine Bewegung","An old master tau\
+ght him to stand on one leg. He has none":"Ein alter Meister lehrte ihn, auf einem Bein zu stehen. Er hat keins","The night bus is late":"Der Nachtbus hat Verspätung","It rains, a\
+nd he is not waiting alone":"Es regnet, und er wartet nicht allein","One noodle for two":"Eine Nudel für zwei","A dinner by candlelight, without the candle":"Ein Abendessen bei Ke\
+rzenschein, ohne Kerze","Walk without rhythm":"Geh ohne Rhythmus","Something moves under the sand":"Unter dem Sand bewegt sich etwas","The call was for him":"Der Anruf war für ihn",
+"Something up there waits for an answer":"Etwas da oben wartet auf eine Antwort","The night whales fly":"Die Nacht, in der Wale fliegen","It happens once a year, when nobody looks":"\
+Es passiert einmal im Jahr, wenn niemand hinsieht","Every last bubble":"Jede einzelne Blase","Do not let one of them get away":"Lass keine einzige entkommen","Whale meets glass":"W\
+al trifft Glas","The sea above the sea":"Das Meer über dem Meer","It was colder than he thought":"Es war kälter, als er dachte","A whale made of snow":"Ein Wal aus Schnee","Thar \
+he blows":"Da bläst er","See his fountain 25 times":"Sieh seine Fontäne 25-mal","Only 40 million to go":"Nur noch 40 Millionen","Give him 10 bowls of krill":"Gib ihm 10 Schalen K\
+rill","Pen pals":"Brieffreunde","Give him 5 bottles":"Gib ihm 5 Flaschen","A whole pod":"Eine ganze Schule","Open 5 clams":"Öffne 5 Venusmuscheln","A hat for every wave":"Ein Hut \
+für jede Welle","Bath time":"Badezeit","Give him the duck, the boat and the ball":"Gib ihm die Ente, das Boot und den Ball","Not a flying fish":"Kein fliegender Fisch","Throw him \
+into the glass and into space":"Wirf ihn gegen das Glas und in den Weltraum","What is in there?":"Was ist da drin?","Find out what he has swallowed":"Finde heraus, was er verschluc\
+kt hat","Seven seas":"Sieben Meere","It says: send shrimp.":"Da steht: Schickt Garnelen.","I ate it. By accident.":"Ich habe es gefressen. Aus Versehen.","It is your own message. Y\
+ou wrote it on Tuesday.":"Es ist deine eigene Nachricht. Du hast sie am Dienstag geschrieben.","Dear whale, please give the boat back.":"Lieber Wal, bitte gib das Boot zurück.","I\
+t is empty. That is also an answer.":"Sie ist leer. Auch das ist eine Antwort.","I looked into it, deeply. It is deep.":"Ich bin der Sache auf den Grund gegangen. Er ist tief.","Fi\
+nally.":"Endlich.","Our take on Claude: a small block of clay, solid in every sense":"Unsere Version von Claude: ein kleiner Block aus Ton, in jeder Hinsicht solide","Claude, and o\
+n Clawd, the mascot of Claude Code":"Claude und Clawd, das Maskottchen von Claude Code",Anthropic:"Anthropic","Loaf of bread":"Brotlaib","Glass of water":"Glas Wasser",Cheese:"Käse",
+Waffle:"Waffel","Hot soup":"Heiße Suppe","Lump of clay":"Klumpen Ton","Small bricks":"Kleine Ziegel",Dumbbell:"Hantel","Spirit level":"Wasserwaage","Cup of tea":"Tasse Tee","Yo-yo":"\
+Jo-Jo",Cactus:"Kaktus","Jar of notes":"Glas voller Zettel","Crooked bowl":"Schiefe Schüssel","Just clay":"Nur Ton","Hard hat":"Bauhelm","Traffic cone":"Verkehrs­hütchen","Chef h\
+at":"Kochmütze","Tungsten cube":"Wolfram­würfel",Sunglasses:"Sonnen­brille",Moustache:"Schnurr­bart",Medal:"Medaille","String of lights":"Lichter­kette","Two bouncing hearts":"\
+Zwei wippende Herzen","Nest with a robin":"Nest mit Rot­kehlchen","Bitten chocolate bunny":"An­gebissener Schokohase","Dropped ice cream":"Herunter­gefallenes Eis","Squirrel wit\
+h an acorn":"Eich­hörnchen mit Eichel","Dripping candle":"Tropfende Kerze","Two minutes to midnight":"Zwei vor zwölf","Love letter":"Liebes­brief","Window box":"Blumen­kasten",
+"Box of eggs":"Eierkarton",Sandcastle:"Sandburg","Harvest crate":"Erntekiste","Haunted television":"Spukender Fernseher","Chimney with a visitor":"Schorn­stein mit Besuch","Slice \
+of toast":"Scheibe Toast",Shopkeeper:"Laden­besitzer","Giant robot":"Riesen­roboter","Shield captain":"Captain mit Schild",Clay:"Ton",Sandstone:"Sandstein",Moss:"Moos",Berry:"Bee\
+re","Blue china":"Blaues Porzellan","Glowing coal":"Glühende Kohle","Drop like a brick":"Fallen wie ein Ziegel","Dance sideways":"Seitwärts tanzen","Go and get glazed":"Sich glas\
+ieren lassen","Argue with Nimbo":"Mit Nimbo streiten","Face and front":"Gesicht und Vorderseite","Wonder number eight":"Das achte Weltwunder","One stone was still missing at the to\
+p":"Ganz oben fehlte noch ein Stein","The steady hand":"Die ruhige Hand","He only takes one. It is always the wrong one":"Er nimmt nur einen. Es ist immer der falsche","One star, b\
+ad copper":"Ein Stern, schlechtes Kupfer","The oldest complaint in the world has reached him":"Die älteste Beschwerde der Welt hat ihn erreicht","Guarded for two thousand years":"\
+Seit zweitausend Jahren bewacht","He has a lot of cousins under a field":"Er hat viele Cousins unter einem Feld","The claw has chosen":"Der Greifer hat gewählt","He looks up, and \
+is full of hope":"Er schaut nach oben und ist voller Hoffnung","The crabs are gone":"Die Krebse sind weg","Somebody has to keep the beach dancing":"Jemand muss den Strand am Tanzen\
+ halten","His best friend floats away":"Sein bester Freund treibt davon","He has been on the island for too long":"Er ist schon zu lange auf der Insel","Four red shoes":"Vier rote \
+Schuhe","Follow the road. He has the shoes for it":"Folge der Straße. Die Schuhe dafür hat er","Just another one":"Nur noch einer","He did not need any education":"Er brauchte ke\
+ine Erziehung","Good for one coin":"Gut für eine Münze","He hangs around until somebody jumps":"Er hängt herum, bis jemand springt","The word on his forehead":"Das Wort auf sein\
+er Stirn","An old story from Prague":"Eine alte Geschichte aus Prag","Thinking since 1904":"Denkt seit 1904","He sits down and turns into art":"Er setzt sich hin und wird zu Kunst",
+"You cannot touch this":"Das kannst du nicht anfassen","The trousers came first":"Zuerst war die Hose da","Forty-three quintillion ways":"Dreiundvierzig Trillionen Möglichkeiten",
+"And only one of them is right":"Und nur eine davon ist richtig","The cube is his friend":"Der Würfel ist sein Freund","Speedy thing goes in, speedy thing comes out":"Schnelles Di\
+ng geht rein, schnelles Ding kommt raus","Two thousand years later":"Zweitausend Jahre später","Dig carefully, he is asleep":"Grab vorsichtig, er schläft","Who pushed the first o\
+ne?":"Wer hat den ersten angestoßen?","It started a long way from here":"Es fing weit weg von hier an","Harder than it looks":"Schwerer, als es aussieht","In cartoons it always hi\
+ts somebody":"In Zeichentrickfilmen trifft es immer jemanden","A thousand degrees":"Tausend Grad","He goes in dull and comes out shiny":"Er geht matt hinein und kommt glänzend hera\
+us","The one with the screen":"Der mit dem Bildschirm","There is somebody he does not like to talk about":"Es gibt jemanden, über den er nicht gern redet","A straight tower":"Ein \
+gerader Turm","Help him, with a steady finger":"Hilf ihm, mit ruhigem Finger","Among friends":"Unter Freunden","Seen from very far away":"Aus großer Ferne gesehen","Bricks of snow":"\
+Ziegel aus Schnee","A snowman with corners":"Ein Schneemann mit Ecken","He never says no":"Er sagt nie Nein","Tell him that two and two is five":"Sag ihm, dass zwei und zwei fünf i\
+st","Management of a very small shop":"Leitung eines sehr kleinen Ladens","He sells one thing, and it is heavy":"Er verkauft nur eines, und es ist schwer","For one day he was a bri\
+dge":"Einen Tag lang war er eine Brücke","It is long, it is orange, and it is often in the fog":"Sie ist lang, sie ist orange, und sie steht oft im Nebel","Click, click":"Klick, k\
+lick","See him snap his pincers 25 times":"Sieh ihn 25-mal mit den Zangen schnappen","You are what you eat":"Du bist, was du isst","Give him 5 lumps of clay":"Gib ihm 5 Klumpen Ton",
+"Building permit":"Baugenehmigung","Give him small bricks 10 times":"Gib ihm 10-mal kleine Ziegel","Free hugs":"Umarmungen gratis","Give him the cactus 5 times":"Gib ihm 5-mal den \
+Kaktus","A flat place for a hat":"Ein flacher Platz für einen Hut","Flies like a brick":"Fliegt wie ein Ziegel","Throw him into the wall and into space":"Wirf ihn gegen die Wand u\
+nd in den Weltraum","Museum piece":"Museumsstück","Find the pyramid, the army, the thinker and the dig":"Finde die Pyramide, die Armee, den Denker und die Ausgrabung","Every glaze":"\
+Jede Glasur","It says: this side up.":"Da steht: Diese Seite nach oben.","I kept this one. It is flat.":"Den habe ich behalten. Er ist flach.","Measure twice. Then ask somebody.":"\
+Zweimal messen. Dann jemanden fragen.","A list of walls I like. It is long.":"Eine Liste von Mauern, die ich mag. Sie ist lang.","Good corners. That is all it says.":"Gute Ecken. M\
+ehr steht da nicht.","Dear Brick, please get off my foot.":"Lieber Brick, bitte geh von meinem Fuß.","I do not float.":"Ich schwimme nicht.","Our take on ChatGPT: a small cloud wi\
+th a screen for a face":"Unsere Version von ChatGPT: eine kleine Wolke mit einem Bildschirm als Gesicht","ChatGPT, and on the companion in the Codex app":"ChatGPT und der Begleiter\
+ in der Codex-App",OpenAI:"OpenAI",Battery:"Batterie","Charging cable":"Ladekabel","Big drop of water":"Großer Wasser­tropfen",Doughnut:"Donut","A very small cloud":"Eine sehr kl\
+eine Wolke","Bottled lightning":"Blitz in der Flasche","Game pad":"Gamepad","Power bank":"Powerbank",Pinwheel:"Windrad","Thirsty plant":"Durstige Pflanze",Camera:"Kamera","Old chip":"\
+Alter Chip","Lost USB stick":"Verlorener USB-Stick","Just cloud":"Nur Wolke","Satellite dish":"Satelliten­schüssel","Bright idea":"Geistes­blitz","Wizard hat":"Zauberer­hut","C\
+ertainly not a goblin":"Ganz sicher kein Goblin",Headset:"Headset","Sticky notes":"Klebe­zettel","Lightning earrings":"Blitz­ohrringe","Decorated antlers":"Ge­schmücktes Geweih",
+"Hit by an arrow":"Von einem Pfeil getroffen","Weather frog":"Wetter­frosch","Three chicks":"Drei Küken","Flamingo on one leg":"Flamingo auf einem Bein","Sleepy owl":"Müde Eule",
+"A very small ghost":"Ein sehr kleines Gespenst","Paper lantern":"Papier­laterne","Candy floss":"Zucker­watte","End of the rainbow":"Ende des Regen­bogens","Bush with hidden egg\
+s":"Busch mit ver­steckten Eiern","Scoop of ice cream":"Kugel Eis","Autumn gale":"Herbst­sturm","All brain, no jar":"Nur Gehirn, kein Glas","Father Christmas":"Weihnachts­mann",
+"King of disco":"Discokönig","Still in the box":"Noch in der Schachtel","Hero of lightning":"Held der Blitze",Sky:"Himmel","Fair weather":"Schön­wetter",Storm:"Sturm",Dusk:"Dämm\
+erung",Terminal:"Terminal","Make it rain":"Regnen lassen","One thunderclap":"Ein Donnerschlag","Argue with Brick":"Mit Brick streiten","It only wants to help":"Sie will nur helfen",
+"It looks like you are looking for a secret":"Es sieht so aus, als würdest du ein Geheimnis suchen","The oldest colour of trouble":"Die älteste Farbe des Ärgers","Have you tried\
+ turning him off and on again?":"Hast du schon versucht, ihn aus- und wieder einzuschalten?","Get off the phone":"Leg das Telefon auf","A song from before the internet was quiet":"\
+Ein Lied aus der Zeit, als das Internet noch laut war","A very personal question":"Eine sehr persönliche Frage","He has to prove that he is not one":"Er muss beweisen, dass er kei\
+ner ist","The calmest voice on board":"Die ruhigste Stimme an Bord","There is a door he would rather not open":"Es gibt eine Tür, die er lieber nicht öffnet","He will be back":"E\
+r kommt wieder","It gets very hot at the end of the film":"Am Ende des Films wird es sehr heiß","Somebody small needs a lift":"Jemand Kleines will mit","Only the pure of heart can\
+ ride him":"Nur wer reinen Herzens ist, kann auf ihm reiten","The management":"Die Leitung","He gets a promotion, and a beard":"Er wird befördert und bekommt einen Bart","A man, a\
+ kite and a key":"Ein Mann, ein Drachen und ein Schlüssel","A bad day to be outside, a good day for science":"Ein schlechter Tag für draußen, ein guter für die Wissenschaft","F\
+our minutes past ten":"Vier Minuten nach zehn","Somebody needs exactly one bolt of lightning":"Jemand braucht genau einen Blitz","There goes the farm":"Da fliegt die Farm","He turn\
+s round too fast":"Er dreht sich zu schnell um","And tomorrow, more of him":"Und morgen mehr von ihm","It is right after the news":"Es kommt gleich nach den Nachrichten","The wind \
+is from the east":"Der Wind kommt aus Osten","Somebody comes down with a bag and an umbrella":"Jemand schwebt mit Tasche und Regenschirm herab","One of the flock":"Einer aus der He\
+rde","Are they real, or do they run on batteries?":"Sind sie echt, oder laufen sie mit Batterien?","What do you see in him?":"Was siehst du in ihm?","Lie on the grass and look up":"\
+Leg dich ins Gras und schau nach oben","What he runs on":"Womit er läuft","Look behind the screen":"Schau hinter den Bildschirm","The smallest garden":"Der kleinste Garten","Every\
+body played it on the bus":"Alle haben es im Bus gespielt","That famous night":"Diese berühmte Nacht","The sky over a small town, in thick paint":"Der Himmel über einer kleinen St\
+adt, in dicker Farbe","Exactly in the corner":"Genau in die Ecke","Everybody has waited for this in front of a television":"Darauf haben alle schon vor einem Fernseher gewartet","T\
+he one with the corners":"Der mit den Ecken","You have won nothing":"Sie haben nichts gewonnen","Close them all, quickly":"Schließ sie alle, schnell","Not a scratch":"Kein Kratzer",
+"Higher than weather goes":"Höher, als das Wetter reicht","It comes out white":"Es kommt weiß heraus","An angel with no shoulders":"Ein Engel ohne Schultern","A hard question abo\
+ut a berry":"Eine schwere Frage über eine Beere","He can count. Letters are something else":"Zählen kann er. Buchstaben sind etwas anderes","A word he may not say":"Ein Wort, das\
+ er nicht sagen darf","He was asked never to talk about them":"Er wurde gebeten, nie über sie zu reden","Bigger is a feeling":"Größer ist ein Gefühl","He has prepared a slide":"\
+Er hat eine Folie vorbereitet","Chance of rain":"Regenrisiko","See him drizzle 25 times":"Sieh ihn 25-mal nieseln","Accept all":"Alle akzeptieren","Give him 10 cookies":"Gib ihm 10\
+ Kekse","Green fingers":"Grüner Daumen","Give him the plant 5 times":"Gib ihm 5-mal die Pflanze","High score":"Highscore","Give him the game pad 5 times":"Gib ihm 5-mal das Gamepa\
+d","Head in the clouds":"Kopf in den Wolken","Cloud storage":"Cloud-Speicher","Born in the nineties":"Kind der Neunziger","Find the paperclip, the blue screen, the phone line and t\
+he snake":"Finde die Büroklammer, den blauen Bildschirm, die Telefonleitung und die Schlange","Every kind of weather":"Jedes Wetter","It says: out of memory.":"Da steht: Kein Spei\
+cher mehr.","Holiday pictures. None of them is mine.":"Urlaubsfotos. Keins davon ist meins.",'A password. It is "password".':"Ein Passwort. Es lautet „Passwort“.","Final versio\
+n 2, really final.":"Endversion 2, wirklich endgültig.","It is empty, but it feels backed up.":"Er ist leer, fühlt sich aber gesichert an.","One file: read me. I did.":"Eine Date\
+i: Lies mich. Habe ich.","I made this.":"Das habe ich gemacht.","No.":"Nein.","It was blinking.":"Es hat geblinkt.","And now there are none.":"Und jetzt ist keiner mehr da.","WHO i\
+s small?":"WER ist klein?","Wish received. I put it at the top of the queue.":"Wunsch eingegangen. Ich setze ihn ganz oben auf die Liste.","Granted. Allow three to five eons for de\
+livery.":"Gewährt. Lieferzeit: drei bis fünf Äonen.","Game over. 00288":"Game over. 00288","A five!":"Fünf!","He is teething.":"Er zahnt gerade.","Good wall.":"Gute Wand.","He \
+was up there too.":"Er war auch da oben.","That one was a copy. Yours is boring.":"Das war eine Kopie. Deiner ist langweilig.","Wrong flock.":"Falscher Schwarm.","You can keep it. \
+I have hundreds.":"Kannst du behalten. Ich habe Hunderte.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Jemand hat meine letzte Garnele gefressen.","MOBY SMASH\
+.":"MOBY ZERSCHMETTERN.","It was me. I ate it.":"Ich war es. Ich habe sie gefressen.","It only wanted to hear the song.":"Es wollte nur das Lied hören.","Do not tell the goose.":"\
+Sag es nicht der Gans.","# of #. The rest got away.":"# von #. Der Rest ist entwischt.","Those were my best bubbles.":"Das waren meine besten Blasen.","All of them. I am a little b\
+it proud.":"Alle. Ich bin ein kleines bisschen stolz.","There is glass here. There is always glass.":"Hier ist Glas. Da ist immer Glas.","It is just like the sea. But nobody has sh\
+rimp.":"Es ist genau wie im Meer. Aber keiner hat Garnelen.","Left a bit. No, the other left.":"Etwas nach links. Nein, das andere Links.","And I am the last stone.":"Und ich bin d\
+er letzte Stein.","Nobody told me that it was taken.":"Niemand hat mir gesagt, dass es schon vergeben ist.","Four thousand years, and he still pays no rent.":"Viertausend Jahre, un\
+d er zahlt immer noch keine Miete.","It is coming. Look happy.":"Er kommt. Schaut fröhlich.","Careful. I am not a prize. Not yet.":"Vorsicht. Ich bin kein Preis. Noch nicht.","It \
+has chosen the floor.":"Er hat den Boden gewählt.","He goes to a better place.":"Er kommt an einen besseren Ort.","My turn.":"Ich bin dran.","I weigh more than the machine. Everyb\
+ody is free.":"Ich wiege mehr als der Automat. Alle sind frei.","I weigh more than the machine.":"Ich wiege mehr als der Automat.","The music has stopped.":"Die Musik ist aus.","He\
+ has not noticed.":"Er hat es nicht gemerkt.","Fine. One more.":"Na gut. Noch eins.","Do not touch anything.":"Fass nichts an.","Who was that?":"Wer war das?","It was never anybody\
+.":"Es war nie jemand.","One of them moved.":"Einer davon hat sich bewegt.","Click, and it falls. Stack them straight.":"Klick, und er fällt. Stapel sie gerade.","# of #. I would \
+not live in it.":"# von #. Da würde ich nicht wohnen.","That is not a tower. That is gravel.":"Das ist kein Turm. Das ist Schotter.","Good enough to live in.":"Zum Wohnen gut genu\
+g.","Straight. I am moving in.":"Gerade. Ich ziehe ein.","It leans. People will come and take pictures.":"Er ist schief. Die Leute werden kommen und Fotos machen.","He is not even \
+here. That is so like him.":"Er ist nicht mal da. Typisch.","I was here first.":"Ich war zuerst hier.","Same time?":"Gleiche Zeit?","This changes nothing.":"Das ändert gar nichts.",
+"Hello, wall. You look well.":"Hallo, Wand. Du siehst gut aus.","From up there you can see one thing that people built. It was me.":"Von da oben sieht man eine Sache, die Menschen \
+gebaut haben. Mich.","It got out.":"Sie ist entwischt.","It bit me. New high score, though.":"Sie hat mich gebissen. Aber neuer Highscore.","I feel fast today.":"Heute fühle ich mi\
+ch schnell.","Do not ask who does the work.":"Frag nicht, wer die Arbeit macht.","Turned me off and on again. A classic.":"Hat mich aus- und wieder eingeschaltet. Ein Klassiker.","\
+And what do you want?":"Und was willst du?","Promoted.":"Befördert.","I only clicked on one thing.":"Ich habe nur auf eine Sache geklickt.","# of #. I have a new toolbar now.":"# \
+von #. Ich habe jetzt eine neue Toolbar.","I have won eleven telephones.":"Ich habe elf Telefone gewonnen.","All closed. You are my firewall.":"Alle zu. Du bist meine Firewall.","T\
+he corner!":"Die Ecke!","He is offline. Typical.":"Er ist offline. Typisch.","Nice corners.":"Schöne Ecken.","Nice weather.":"Schönes Wetter.","That tickled.":"Das hat gekitzelt.",
+"We never speak of this.":"Wir reden nie darüber.","My screen is fine. Nobody asked, but it is fine.":"Meinem Bildschirm geht es gut. Hat keiner gefragt, aber es geht ihm gut.","U\
+p there I am just fog.":"Da oben bin ich nur Nebel.","Why did the magma leave the volcano? It needed to vent.":"Warum hat das Magma den Vulkan verlassen? Es musste mal Dampf ablass\
+en.","I would tell you a joke about sediment, but it takes ages to settle.":"Ich würde dir einen Witz über Sediment erzählen, aber es dauert ewig, bis er sich setzt.","What does\
+ a rock call its best friend? A boulder brother.":"Wie nennt ein Stein seinen besten Freund? Kiesel-Kumpel.","My favourite music? Rock. My second favourite? Slower rock.":"Meine Li\
+eblingsmusik? Rock. Danach? Langsamer Rock.","I am not lazy. I am igneously resting.":"Ich bin nicht faul. Ich bin nur versteinert.","Typical.":"Typisch.","I knew it.":"Ich wusste \
+es.","Again?":"Schon wieder?","Hm.":"Hm.","Oh.":"Oh.","Hey!":"He!","Not me!":"Ich war das nicht!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Aha!","Really?":"Wirklich?","Case closed.":"Fa\
+ll gelöst.","Need help?":"Brauchst du Hilfe?","Sorry!":"Tut mir leid!","Oops!":"Hoppla!","Oh no!":"O nein!","Good morning…":"Guten Morgen …","Yum!":"Lecker!","BOO!":"BUH!","Th\
+at is two coins.":"Das macht zwei Münzen.","I nearly had it. Since 1904.":"Ich hatte es fast. Seit 1904.","The moon is a lamp.":"Der Mond ist eine Lampe.","You owe me ten coins.":"\
+Du schuldest mir zehn Münzen.","You are always wrong.":"Du hast immer unrecht.","Three.":"Drei.","Two.":"Zwei.","Only for the pure of heart.":"Nur für die, die reinen Herzens sind\
+.","Four.":"Vier.","Five.":"Fünf.","That one is a bin.":"Das da ist ein Mülleimer.","It has a hat.":"Es hat einen Hut.","It was never three.":"Es waren nie drei.","Finally we agr\
+ee.":"Endlich sind wir uns einig.","I am a brick.":"Ich bin ein Ziegel.","I am the weather.":"Ich bin das Wetter.","Was that the second one?":"War das der zweite?","Missed again.":"\
+Wieder daneben.","Missed.":"Daneben.","Got it!":"Ich hab ihn!","It was THIS big!":"SO groß war er!","Me?!":"Ich?!","It was YOU!":"DU warst das!","Our take on OpenCode: a small hou\
+se on two legs, and somebody is home":"Unsere Version von OpenCode: ein kleines Haus auf zwei Beinen, und es ist jemand zu Hause","the OpenCode logo":"das Logo von OpenCode","the O\
+penCode project":"dem OpenCode-Projekt","We have a pool now.":"Wir haben jetzt einen Pool.","Pie from the window sill":"Kuchen von der Fensterbank","Very big pickle":"Sehr große Gu\
+rke",Sandwich:"Sandwich","Soup of the day":"Tagessuppe","Noodles to take away":"Nudeln zum Mitnehmen",Telescope:"Teleskop","Watering can":"Gießkanne","His own key":"Sein eigener S\
+chlüssel","Welcome mat":"Fußmatte",Record:"Schallplatte","Lost domino":"Verlorener Domino","Just the house":"Nur das Haus",Weathercock:"Wetterhahn",Aerial:"Antenne","A cat on the\
+ roof":"Eine Katze auf dem Dach","Washing day":"Waschtag","House number":"Hausnummer",Curtains:"Vorhänge",Ivy:"Efeu","Open for business":"Geöffnet","Somebody is stuck in the chim\
+ney":"Jemand steckt im Schornstein",Wreath:"Kranz","Lucky horseshoe":"Glückshufeisen",Lovebirds:"Turteltauben","Stork and nest":"Storch mit Nest","Easter ears":"Osterohren",Parasol:"\
+Sonnenschirm","Swallows, about to leave":"Schwalben kurz vor dem Abflug","She missed the turn":"Sie hat die Kurve nicht gekriegt","Firework stand":"Feuerwerksständer","Love lock":"\
+Liebesschloss",Birdhouse:"Vogelhaus","Easter rabbit":"Osterhase","Beach hut":"Strandhütte","Tree house":"Baumhaus","Haunted house":"Spukhaus",Igloo:"Iglu","Gingerbread house":"Leb\
+kuchenhaus","Arcade machine":"Spielautomat","Fridge with a light in it":"Kühlschrank mit Licht drin","Safe house":"Tresorhaus",Paper:"Papier",Night:"Nacht",Oak:"Eiche",Barn:"Scheu\
+ne",Harbour:"Hafen",Plum:"Pflaume",Gold:"Gold","Have somebody in":"Jemanden hereinbitten","Throw a house party":"Eine Hausparty geben","Take the train":"Mit dem Zug fahren","Play t\
+he accordion":"Akkordeon spielen","Clear the path":"Den Weg räumen","Declare himself open":"Sich für eröffnet erklären","He sees it now":"Jetzt sieht er es","It is raining, but\
+ only in there, and it is green":"Es regnet, aber nur da drin, und zwar grün","A light for the ships":"Ein Licht für die Schiffe","Somebody out there is looking for the way home":"\
+Da draußen sucht jemand den Weg nach Hause","How do I leave this":"Wie komme ich hier raus","It is easy to get in":"Reinkommen ist leicht","The magic word":"Das Zauberwort","You h\
+ave to ask properly":"Man muss richtig fragen","Now there are two":"Jetzt gibt es zwei","Open source means that anybody may do this to him":"Open Source heißt, dass das jeder mit i\
+hm machen darf","Bigger on the inside":"Innen größer","How many fit in there?":"Wie viele passen da rein?","On chicken legs":"Auf Hühnerbeinen","He has a relative in the woods":"\
+Er hat eine Verwandte im Wald","Huff, and also puff":"Husten und auch prusten","His third cousin was made of straw":"Sein Cousin dritten Grades war aus Stroh","Across the courtyard":"\
+Über den Hof hinweg","It is hot, he has nothing to do, and there are other windows":"Es ist heiß, er hat nichts zu tun, und es gibt noch andere Fenster","One of these times":"Irg\
+endwann klappt es","He is quicker than a hammer":"Er ist schneller als ein Hammer","He is behind you":"Er ist hinter dir","The window is just the right size for a small theatre":"D\
+as Fenster ist genau richtig für ein kleines Theater","The window seat":"Der Fensterplatz","Not every house stays where it is":"Nicht jedes Haus bleibt, wo es ist","There are othe\
+r tenants":"Es gibt noch andere Mieter","Going up?":"Fährst du hoch?","Forty degrees":"Vierzig Grad","Somebody has to do the washing":"Einer muss ja die Wäsche machen","Indoor po\
+ol":"Hallenbad","He left the tap running":"Er hat den Hahn laufen lassen","Whatever this is":"Was auch immer das ist","Somebody painted him with an apple in the way":"Jemand hat ih\
+n gemalt, mit einem Apfel davor","All the way down":"Immer weiter hinein","What does a house with somebody in it have in it?":"Was ist in einem Haus, in dem jemand ist?","Wait for \
+it":"Warte nur","There is a handle on the side, and a tune you know":"An der Seite ist eine Kurbel, und die Melodie kennst du","Read it before you press enter":"Lies es, bevor du E\
+nter drückst","The shortest way to a very big garden":"Der kürzeste Weg zu einem sehr großen Garten","The best colleague he has":"Sein bester Kollege","It never says a word, and\
+ it is always right":"Sagt nie ein Wort und hat immer recht","Yes, it runs on him":"Ja, es läuft auf ihm","It runs on everything with a screen":"Es läuft auf allem, was einen Bild\
+schirm hat","Can we have it back?":"Können wir ihn wiederhaben?","The children next door have a good left foot":"Die Nachbarskinder haben einen guten linken Fuß",Wherefore:"Warum\
+ bist du Nook?","A window, a moon, and somebody below with a lute":"Ein Fenster, ein Mond und unten jemand mit einer Laute","We missed you today":"Wir haben dich heute verpasst","H\
+e was in the whole day":"Er war den ganzen Tag da","Semi-detached":"Doppelhaushälfte","A room with a view":"Zimmer mit Aussicht","One for every day":"Für jeden Tag eins","Dress h\
+im warmly, and count to twenty-four":"Zieh ihn warm an und zähl bis vierundzwanzig","Through the wardrobe":"Durch den Schrank","In the cold months the wardrobe is longer than it l\
+ooks":"In den kalten Monaten ist der Schrank tiefer, als er aussieht","Left out to cool":"Zum Abkühlen rausgestellt","Give him 10 pies":"Gib ihm 10 Kuchen","Ding dong ditch":"Klin\
+gelstreich","Ring his doorbell 25 times":"Klingle 25-mal bei ihm","Open house":"Tag der offenen Tür","Give him the welcome mat 5 times":"Gib ihm 5-mal die Fußmatte","Best kept wi\
+ndow box":"Der schönste Blumenkasten","Give him the watering can 5 times":"Gib ihm 5-mal die Gießkanne","Under one roof":"Unter einem Dach","Try on everything for the roof":"Prob\
+iere alles fürs Dach an","Moving house":"Umzug","Read the manual":"Lies das Handbuch","Find how to leave, how to ask, the other one and the empty lot":"Finde, wie man rauskommt, w\
+ie man fragt, den anderen und das leere Grundstück","Seven coats of paint":"Sieben Schichten Farbe","On the roof":"Auf dem Dach","On the front":"An der Fassade","It ends well. The\
+y get a bigger kitchen.":"Es geht gut aus. Sie kriegen eine größere Küche.","Chapter one: the door. Chapter two: the window.":"Kapitel eins: die Tür. Kapitel zwei: das Fenster.",
+"The butler lived in the wall the whole time.":"Der Butler wohnte die ganze Zeit in der Wand.","A thriller about damp. I could not put it down.":"Ein Thriller über Feuchtigkeit. Ic\
+h konnte ihn nicht weglegen.","It says: location, location, location.":"Da steht: Lage, Lage, Lage.","The cat did it. The one on the roof.":"Die Katze war es. Die auf dem Dach.","$\
+! Behind you!":"$! Hinter dir!","Come in and sit down.":"Komm rein und setz dich.","I saw everything.":"Ich hab alles gesehen.","I had the light on.":"Ich hatte das Licht an.","It \
+is open. Mind the step.":"Es ist offen. Vorsicht, Stufe.","That was two tickets.":"Das waren zwei Fahrkarten.","That was not the bathroom.":"Das war nicht das Badezimmer.","There i\
+s somebody in here.":"Hier ist jemand drin.","Semi-detached. Very sought after.":"Doppelhaushälfte. Sehr gefragt.","Lovely view up there. Terrible heating.":"Schöne Aussicht da ob\
+en. Furchtbare Heizung.","And no neighbours at all.":"Und gar keine Nachbarn.","Nobody about. More soup for me.":"Keiner da. Mehr Suppe für mich.","Is this a bad time?":"Komme ich\
+ ungelegen?","Never. Mind the step.":"Nie. Vorsicht, Stufe.","This one is for you. It is not a hat. I checked.":"Das ist für dich. Es ist kein Hut. Ich hab nachgesehen.","A small \
+surprise, and it has your name on it.":"Eine kleine Überraschung, und dein Name steht drauf.","No rush. But there is a parcel for you.":"Keine Eile. Aber da ist ein Päckchen für d\
+ich.","Honk. Your parcel. I only bit it once.":"Honk. Dein Päckchen. Ich hab nur einmal reingebissen.","Your parcel. I did not swallow it. It was hard.":"Dein Päckchen. Ich hab es\
+ nicht verschluckt. Das war schwer.","A parcel for you. Very good corners.":"Ein Päckchen für dich. Sehr gute Ecken.","Air mail for you.":"Luftpost für dich.","It did not fit th\
+rough my door. So it must be yours.":"Es passte nicht durch meine Tür. Dann ist es wohl deins.","A parcel for you!":"Ein Päckchen für dich!","A dragon! Stand behind me!":"Ein Dr\
+ache! Stellt euch hinter mich!","Woof!":"Wuff!","Shoo!":"Husch!","That is not my lance.":"Das ist nicht meine Lanze.","Good boy.":"Guter Junge.","Oh! The king!":"Oh! Der König!","\
+Halt! Who went there?":"Halt! Wer war da?","Halt! Who goes there?":"Halt! Wer da?","Oh, it is you. You may pass.":"Oh, du bist es. Du darfst durch.","Me!":"Ich!","Arise! From now o\
+n you are a knight.":"Erhebe dich! Von nun an bist du ein Ritter.","Fortune cookie":"Glückskeks","Paper hat":"Papierhut","Palette cookie":"Palettenkeks","Paper clip":"Büroklammer",
+Beret:"Baskenmütze","Memory stick":"RAM-Riegel","Little fan":"Kleiner Ventilator","Use every kind of thing you are given":"Benutze jede Sorte Ding, die du bekommst","Click 100 tim\
+es":"Klicke 100 Mal","Break off 10 naps":"Unterbrich 10 Nickerchen","Team work":"Teamarbeit","Hat trick":"Hattrick","Photo finish":"Fotofinish","Win a race":"Gewinne ein Rennen","S\
+afe hands":"Sichere Hände","Save a shot at the goal":"Halte einen Schuss aufs Tor",Encore:"Zugabe","Play in the band":"Spiele in der Band mit","Top heavy":"Kopflastig","Be part of\
+ a tower":"Sei Teil eines Turms","To the rescue":"Zur Rettung","Be heroes together":"Seid zusammen Helden","One more page":"Noch eine Seite","Listen to a story together":"Hört zusa\
+mmen eine Geschichte","Round the fire":"Rund ums Feuer","Sit at the campfire with the others":"Sitze mit den anderen am Lagerfeuer","A nest":"Ein Nest","That is MY nest.":"Das ist \
+MEIN Nest.","Out. Now.":"Raus. Sofort.","I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excuse me?":"Wie bitte?","Mine.":"Meins.","Still warm. Disgusting.":"Noch warm.\
+ Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, meine Regeln.","Fine. I have a cushion.":"Gu\
+t. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","A mallard with manners. He bri\
+ngs back what Gus took":"Eine Stockente mit Manieren. Er bringt zurück, was Gus genommen hat","At last, a proper pond.":"Endlich ein ordentlicher Teich.",Peas:"Erbsen","Cucumber s\
+andwich":"Gurkensandwich","Cherry tart":"Kirschtörtchen","His post":"Seine Post","Long novel":"Langer Roman","Flat stone":"Flacher Stein","Paper boat":"Papierboot","Croquet ball":"\
+Krocketkugel",Brush:"Bürste",Cravat:"Krawattentuch",Pearls:"Perlen","Bowler hat":"Melone",Cap:"Schirmmütze",Deerstalker:"Deerstalker","Straw boater":"Strohhut",Sparkler:"Wunderke\
+rze","A rose, held with care":"Eine Rose, vorsichtig gehalten","A frog who likes it there":"Ein Frosch, dem es dort gefällt","Egg cosy":"Eierwärmer","Knotted handkerchief":"Tasch\
+entuch mit Knoten","A leaf that fell on him":"Ein Blatt, das auf ihn gefallen ist","A bat, asleep":"Eine Fledermaus, sie schläft","Bottle of bubbly":"Flasche Sekt","Jack of hearts":"\
+Herzbube","A whole pond":"Ein ganzer Teich",Carrot:"Karotte","Bathing suit of 1900":"Badeanzug von 1900",Scarecrow:"Vogelscheuche",Phantom:"Phantom",Nutcracker:"Nussknacker","Dinne\
+r jacket":"Smoking",Tweed:"Tweed","Flying ace":"Fliegerass","Swan, one day":"Schwan, eines Tages","The masked mallard":"Der maskierte Erpel","Real devil":"Echter Teufel","Duke with\
+ a wig":"Herzog mit Perücke",Mallard:"Stockente","Brown, like his mother":"Braun, wie seine Mutter",Tufted:"Reiherente",Mandarin:"Mandarinente","Play the violin":"Geige spielen","\
+Be the devil for once":"Einmal der Teufel sein","Dive in":"Hineinspringen","Walk the red carpet":"Über den roten Teppich gehen","Have tea":"Tee trinken","Throw down the glove":"De\
+n Handschuh hinwerfen","Share his bread":"Sein Brot teilen","Bring back what Gus took":"Zurückbringen, was Gus genommen hat","Duck, or rabbit":"Ente oder Hase","An old picture has\
+ two answers":"Ein altes Bild hat zwei Antworten","Made in 1739":"Gebaut 1739","Somebody in France built one that could eat":"Jemand in Frankreich baute eine, die fressen konnte","\
+Lost at sea":"Auf See verloren","A ship lost a box in 1992, and they are still arriving":"Ein Schiff verlor 1992 eine Kiste, und sie kommen immer noch an","Number seven":"Nummer si\
+eben","There is a game like this at the fair":"So ein Spiel gibt es auf dem Jahrmarkt","A dip before breakfast":"Ein Bad vor dem Frühstück","Some people keep it in the bank. He s\
+wims in it":"Manche bringen es auf die Bank. Er schwimmt darin","The name is Dunk":"Mein Name ist Dunk","Shaken, and he would rather not have been":"Geschüttelt, und das wäre er li\
+eber nicht gewesen","She does not say much":"Sie sagt nicht viel","He has met somebody. She is a bit wooden":"Er hat jemanden kennengelernt. Sie ist etwas hölzern","The case of th\
+e wet feet":"Der Fall der nassen Füße","Somebody has been here, and left tracks":"Jemand war hier und hat Spuren hinterlassen","The last plane":"Das letzte Flugzeug","There is fo\
+g, and somebody has to stay":"Es ist neblig, und jemand muss bleiben",Manners:"Manieren","He never goes out without his umbrella":"Ohne seinen Schirm geht er nie aus dem Haus","He \
+went for a swim":"Er ging schwimmen","It is a hot day in Derbyshire":"Es ist ein heißer Tag in Derbyshire","One more song":"Noch ein Lied","The water is rising, and he plays on":"\
+Das Wasser steigt, und er spielt weiter","There was room for two":"Es war Platz für zwei","It is only a door, but it floats":"Es ist nur eine Tür, aber sie schwimmt","The other D\
+unk":"Der andere Dunk","Even a gentleman has another side. He keeps it in a bottle":"Auch ein Gentleman hat eine andere Seite. Er hat sie in einer Flasche","The dance of the rolls":"\
+Der Tanz der Brötchen","Two forks, two rolls, and time until dinner":"Zwei Gabeln, zwei Brötchen und Zeit bis zum Essen","A perfectly normal walk":"Ein völlig normaler Gang","Th\
+ere is a ministry for this":"Dafür gibt es ein Ministerium","No room, no room":"Kein Platz, kein Platz","It is always six o'clock there":"Dort ist es immer sechs Uhr","After you":"\
+Nach dir","There is a puddle in the way of somebody small":"Eine Pfütze ist jemand Kleinem im Weg","Things fall down":"Dinge fallen herunter","He sits under a tree and thinks of n\
+othing":"Er sitzt unter einem Baum und denkt an nichts","A mistake on the sign":"Ein Fehler auf dem Schild","It is the season for something. But for what?":"Es ist Saison für etwas\
+. Aber wofür?","The most famous photograph":"Das berühmteste Foto","Something has been seen in the loch":"Im See wurde etwas gesehen","That is the question":"Das ist die Frage","\
+He has an egg, a collar and a great deal to say":"Er hat ein Ei, einen Kragen und sehr viel zu sagen","The wind has turned":"Der Wind hat gedreht","When it does, he takes his umbre\
+lla and goes":"Wenn er das tut, nimmt er seinen Schirm und geht","Every day at eleven":"Jeden Tag um elf","It starts at the lift and ends at the fountain":"Es beginnt am Aufzug und\
+ endet am Brunnen","Good heavens":"Du meine Güte","Something large and yellow is in the harbour":"Etwas Großes und Gelbes ist im Hafen","Somebody said duck":"Jemand hat Ente gesa\
+gt","Higher than ducks go":"Höher, als Enten fliegen","One of a kind":"Einzigartig","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen\
+ Moment","The same, in white":"Dasselbe in Weiß","Dress him for the snow, and he has company soon":"Zieh ihn für den Schnee an, und bald hat er Gesellschaft","It was a puddle yes\
+terday":"Gestern war es noch eine Pfütze","He needs something warm to wear, and he should have looked first":"Er braucht etwas Warmes zum Anziehen und hätte vorher hinsehen sollen",
+"When the clock strikes twelve":"Wenn die Uhr zwölf schlägt","Dress him warmly, and wait until the toys wake up":"Zieh ihn warm an und warte, bis die Spielsachen aufwachen","One,\
+ two, three, and bow":"Eins, zwei, drei und verbeugen","A duke has to know the steps":"Ein Herzog muss die Schritte kennen","Lost and found":"Fundbüro","Let him bring back your ke\
+y 5 times":"Lass dir 5-mal deinen Schlüssel von ihm zurückbringen","Better than bread":"Besser als Brot","Give him 10 helpings of peas":"Gib ihm 10 Portionen Erbsen","Yours since\
+rely":"Hochachtungsvoll","Give him his post 5 times":"Gib ihm 5-mal seine Post","Tea at four":"Tee um vier","Have tea with him 10 times":"Trink 10-mal Tee mit ihm","I beg your pard\
+on":"Ich bitte um Verzeihung","A life at sea":"Ein Leben auf See","See him with the band, on the door and among the lost ones":"Sieh ihn mit der Kapelle, auf der Tür und unter den \
+Verlorenen","He takes it off to nobody":"Er zieht ihn vor niemandem","Every duck on the pond":"Jede Ente auf dem Teich","Dear sir, your goose is in my pond again.":"Sehr geehrter H\
+err, Ihre Gans ist schon wieder in meinem Teich.","My aunt writes. She has been to a lake.":"Meine Tante schreibt. Sie war an einem See.","They thank me for the shoe. It was no tro\
+uble.":"Man dankt mir für den Schuh. Es war keine Mühe.","With the kindest regards, and one feather.":"Mit den herzlichsten Grüßen und einer Feder.","An invitation! It says to \
+bring no bread.":"Eine Einladung! Man soll kein Brot mitbringen.","It is from Gus. It says honk.":"Sie ist von Gus. Da steht: Honk.","This came for you. I have not opened it.":"Das\
+ kam für dich an. Ich habe es nicht geöffnet.","I signed for it. I hope that was all right.":"Ich habe dafür unterschrieben. Ich hoffe, das war recht.","Ah yes. Wings.":"Ach ja.\
+ Flügel.","I beg your pardon!":"Ich muss doch sehr bitten!","No harm done.":"Nichts passiert.","That was on purpose, was it?":"Das war Absicht, ja?","Oh?":"Oh?","Pardon me! Behind\
+ you!":"Verzeihung! Hinter dir!","Are you hurt?":"Bist du verletzt?","Gus. Really.":"Gus. Also wirklich.","Well played.":"Gut gespielt.","Sir, this cannot go on.":"Mein Herr, so ge\
+ht das nicht weiter.","I brought a second one.":"Ich habe einen zweiten mitgebracht.","I shall take that as an apology.":"Ich werte das als Entschuldigung.","Would you care for som\
+e bread?":"Möchtest du etwas Brot?","Please, have mine as well.":"Bitte, nimm meins auch noch.","Why?":"Warum?","I have time.":"Ich habe Zeit.","Thank you, Gus.":"Danke, Gus.",Gus:"\
+Gus","I believe this is yours.":"Ich glaube, das gehört dir.","Same time tomorrow.":"Morgen um dieselbe Zeit.","Good heavens.":"Du meine Güte.","Lovely chap. Hardly said a word.":"\
+Netter Kerl. Hat kaum ein Wort gesagt.","Somebody said duck. I said: yes?":"Jemand hat Ente gesagt. Ich sagte: ja, bitte?","One does feel rather small up there.":"Man fühlt sich re\
+cht klein dort oben.","I waved. Nobody was in.":"Ich habe gewinkt. Es war niemand da.","Oh, a pond!":"Oh, ein Teich!","It was three centimetres deep.":"Er war drei Zentimeter tief."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",snailParcel:"Un hatillo del correo caracol: áb\
 relo",snailHere:"¡El correo caracol!",snailBrought:"Del correo caracol: {what}",snailKept:"Nuevo entre los atuendos: {what}. Haz clic aquí para ponérselo.",seasonNew:"Nuevo para\
  la temporada: {what}",rewardNew:"Un regalo para ti: {what}",coins:"Monedas: {n}",coinsHelp:"Cada nivel nuevo trae una moneda, y el primer hatillo del correo caracol de cada día, t\
@@ -17981,442 +17983,442 @@ rra de bolas de nieve",all_chase:"Perseguir a alguien",all_wake:"Despertar a un 
 Construir una torre",all_campfire:"Encender una hoguera",all_fountain:"Montar en el chorro",all_bath:"Compartir un baño caliente",all_ride:"Llevar a alguien",all_hat:"Cambiarse el\
  sombrero",all_tongue:"Birlar un bocadito",all_revenge:"Tomarse la revancha",all_peck:"Mandar al pájaro contra alguien",all_nest:"Mudarse a un sombrero",all_squatter:"Ocupar el ni\
 do",all_spell:"Hechizar un bocadito",all_setfree:"Soltar al pez",all_morning:"Dar los buenos días",all_hatjet:"Hacer malabares con un sombrero",all_hide:"Jugar al escondite",all_goal:"\
-Jugar al fútbol",all_copy:"Imitarse",all_band:"Formar una banda",all_listen:"Escuchar música",all_carol:"Cantar un villancico",all_story:"Contar una historia de miedo",all_photo:"\
-Hacerse una foto de grupo",all_yawn:"Contagiar un bostezo",all_share:"Compartir algo",all_sit:"Sentarse juntos",all_huff:"Enfurruñarse",all_block:"Estorbar el paso",all_unplug:"De\
-senchufar el cable",all_soak:"Llover sobre alguien",all_shock:"Dar un pequeño calambre",all_behind:"Tocar y esconderse",all_shove:"Empujar a alguien",all_steal:"Robar el protagoni\
-smo",all_court:"Pasar un día en la corte",all_dragon:"Conocer al dragón",friendsWith:"Amigos: {names}.",rivalsWith:"No se habla con {names}.",noTies:"Todavía no hay amigos ni riv\
-ales. Eso llega con lo que hacen juntos.",hush:"Silencio por ahora, solo asoman por el borde",unhush:"Terminar el silencio",stats:"Ha comido {fed} veces, ha jugado {played} veces, \
-días seguidos: {days}.",peckish:"Comería algo.",content:"Bien alimentado.",secrets:"Secretos",secretsHelp:"Ocurren solos, o cuando haces algo ingenioso. El interruptor dice si un\
-o puede aparecer por su cuenta.",secretsNone:"Ocurren solos, o cuando haces algo ingenioso. Aquí tienes una pista de cada uno.",toGo:"faltan {n}",allFound:"Todos encontrados",play:"\
-Ver",byItself:"Por su cuenta",byItselfOf:"{name} aparece por su cuenta",replay:"Ver otra vez {name}",achievements:"Logros",achievementsHelp:"Cada uno es una medalla. La mayoría emp\
-ieza en bronce y sigue con plata y oro.",medal_none:"Aún sin conseguir",medal_bronze:"Bronce",medal_silver:"Plata",medal_gold:"Oro",reached:"Conseguido",progressOf:"{n} de {all}",
-wardrobe:"Atuendos",tryOn:"Probar {name}",tryStop:"Quitar",sealed:"Un gracias por una propina",sealedTip:"Propina",sealedGo:"Leer su carta",wearsNow:"Lleva: {what}",tryHelp:"Haz cl\
-ic en algo para probarlo. Solo pagas para quedártelo.",pickHelp:"Un sombrero, una bufanda y más cosas se pueden combinar.",rarity_common:"Común",rarity_uncommon:"Poco común",rarity_rare:"\
-Raro",rarity_epic:"Épico",rarity_legendary:"Legendario",wear_head:"Cabeza",wear_neck:"Cuello",wear_hand:"Mano",wear_full:"Disfraces",colours:"Colores",backs:"Fondos",backLook:"Mir\
-ar {name}",backNow:"Fondo: {what}",backHelp:"Se ve aquí detrás de ellas. Cada mascota tiene el suyo.",backTrip:"Un viaje se paga una vez y luego pueden ir todas.",backStop:"Volve\
-r",back_cave:"Cueva de lava",back_rainforest:"Selva",back_spring:"Aguas termales",back_pond:"Estanque del pueblo",back_harbour:"Puerto",back_site:"Obra",back_clouds:"Sobre las nube\
-s",back_street:"Calle al anochecer",back_room:"Habitación",back_meadow:"Prado",back_beach:"Playa",back_city:"Azotea en la ciudad",back_desert:"Desierto",back_woods:"Bosque mágico",
-back_cabin:"Auroras boreales",back_seafloor:"Fondo del mar",back_moon:"Luna",back_throne:"Salón del trono",hiddenNow:"El modo silencioso los oculta ahora mismo.",group_who:"Mascot\
-as",group_where:"Lugares",group_does:"Conducta",group_sound:"Sonido",group_progress:"Progreso",group_app:"App",sWho:"Quién está aquí",sCredits:"Créditos",sTips:"Dejar una propi\
-na",letterTo:"Hola:",letter:"vivimos aquí gratis, y así seguirá siendo. DumiFlex nos dibuja, construye nuestros juguetes y limpia lo que Gus va dejando. Si te gusta tenernos cerca,\
- una propina nos llena a todos de orgullo.",letterFrom:"De parte de todos",tipAsk:"¿Has dejado una? Entonces nos ponemos guapos para ti.",tipped:"He dejado una propina",tipThanks:"\
-¡Gracias! Nos hemos puesto nuestras mejores galas: un traje real para cada uno, en Atuendos.",website:"Sitio web",problem:"Informar de un problema",impressum:"Impressum",sOwn:"Tus\
- propias mascotas",ownHelp:"Añade una que haya hecho alguien, o haz una tú: una imagen con unas pocas animaciones y una lista de lo que sabe hacer. Sin programar.",ownAdd:"Añadir\
- una mascota",ownDrop:"o suelta aquí su archivo: un .mascot, una mascota de Codex o una hoja de Aseprite con su JSON",ownGuide:"Cómo hacer una",ownLooking:"Mirándolo…",ownBy:"\
-de {name}",ownFrom_codex:"De una mascota de Codex",ownFrom_aseprite:"De Aseprite",ownHas:"Dibujado: {n} animaciones. Lo demás se hace con ellas.",ownHasOne:"Dibujado: 1 animación.\
- Lo demás se hace con ella.",ownExtras:"Trae: {list}.",ownN_wear:"atuendos",ownN_things:"cosas",ownN_foods:"bocaditos",ownN_secrets:"secretos",ownN_scenes:"escenas con los demás",
-ownN_acts:"movimientos especiales",ownShow:"Mostrar",ownShow_idle:"De pie",ownShow_walk:"Andando",ownShow_writing:"Trabajando",ownShow_waiting:"Te necesita",ownShow_done:"Terminado",
-ownShow_failed:"Salió mal",ownShow_asleep:"Durmiendo",ownShow_party:"Bailando",ownIn:"Dejar entrar a {name}",ownInstead:"Sustituir a {name}",ownInsteadHelp:"{name} ya está aquí. L\
-a nueva conserva su nivel, sus bocaditos y sus secretos.",ownNo:"Ahora no",ownBad:"Esta todavía no puede mudarse",ownBadHelp:"Arregla esto en el archivo y vuelve a soltarlo aquí:",
-ownTips:"Funciona. Algo podría mejorar:",ownMore:"Y {n} más.",ownFull:"No se ha podido guardar: {why}",ownHere:"Guardada solo en este navegador. Guárdala como archivo para usarla\
- en otro sitio.",ownSave:"Guardar archivo",ownSaveOf:"Guardar {name} como archivo",ownOut:"Quitar",ownOutOf:"Quitar a {name}",ownSure:"¿Quitar a {name}? Su nivel y sus secretos se \
-guardan por si vuelve; el archivo, no.",ownYes:"Sí, quitar",ownKeep:"Conservar",ownBroken:"{file} está guardado, pero no se puede usar:",sSound:"Sonido",soundOn:"Activar el sonid\
-o",soundOff:"Desactivar el sonido",sound:"Volumen",soundHelp:"Lo alto que suenan todos. Abajo del todo es apagado, y no hacen ruido mientras escribes ni en el modo silencioso.",ears:"\
-Estéreo o simple",earsHelp:"En estéreo suena del lado en el que están. En simple suena igual en los dos oídos.",ears_stereo:"Estéreo",ears_single:"Simple",volume:"Volumen",size:"\
-Tamaño",size_small:"Diminuto",size_compact:"Pequeño",size_medium:"Mediano",size_large:"Grande",size_huge:"Enorme",places:"Adónde pueden ir",place_box:"Cuadro de mensaje",place_floor:"\
-Parte inferior de la ventana",place_sidebar:"Barra lateral",place_chat:"Tus mensajes en el chat",place_cards:"Tarjetas de la página de inicio y de la barra lateral",place_panel:"T\
-arjetas junto al chat",place_ceiling:"Bajo la barra de título y las tarjetas junto al chat (solo los que saben colgarse)",placesHelp:"Haz clic en los sitios adonde pueden ir. Los \
-mensajes y la página de inicio son para los que vuelan, pero puedes poner ahí a cualquiera.",lastPlace:"Necesitan al menos un sitio",map_box:"Cuadro de mensaje",map_floor:"Borde \
-inferior",map_sidebar:"Barra lateral",map_chat:"Mensajes",map_cards:"Inicio",map_panel:"Junto al chat",map_ceiling:"Barra de título",wander:"Cuánto pasean",wander_none:"Nada",wander_little:"\
-Un poco",wander_some:"Algo",wander_lots:"Por todas partes",side:"Lado de casa",side_auto:"Automático",side_left:"Izquierda",side_middle:"Centro",side_right:"Derecha",sideHelp:"Arr\
-astra una mascota para darle su propio sitio.",things:"Cosas por el suelo",thingsHelp:"Todas las mascotas juntas.",shake:"Sacudir también la ventana cuando cae algo pesado",shakeHelp:"\
-Las mascotas saltan por los aires de todos modos.",panel:"Abrir este panel en",panel_side:"La barra lateral",panel_window:"Una ventana pequeña",panelHelp:"Sin un chat abierto no h\
-ay barra lateral, así que se abre como ventana.",tabTitle:"Mascotas",tabHelp:"Dales de comer, vístelas, mira sus secretos",tidy:"Recogido después de",helpers:"Ayudantes para sub\
-agentes",min:"{n} min",never:"Nunca",surprisesOften:"Los secretos ocurren",surprises_never:"Nunca",surprises_rarely:"Rara vez",surprises_sometimes:"A veces",surprises_often:"A menu\
-do",quiet:"Modo silencioso",quiet_off:"Desactivado",quiet_calm:"Quietos",quiet_peek:"Solo asomarse",quiet_hidden:"Ocultar",quietTyping:"Quietos mientras escribo",quietHours:"Horas \
-de silencio",quietHoursHelp:"Entre estas horas solo asoman por el borde.",from:"De",to:"A",bubbles:"Bocadillos de texto",eyes:"Mirar el puntero",company:"Hacerme compañía mientras \
-escribo",through:"Los clics los atraviesan",throughHelp:"Aún puedes abrir esto desde Complementos.",season:"Vestirse según la temporada",unlocked:"Abrirlo todo ahora",unlockedHelp:"\
-Todas las mascotas, atuendos, colores y bocaditos",snail:"Correo caracol",snailHelp:"Mientras trabajas, un caracol trae un hatillo, como mucho dos veces al día. El primero de cada \
-día lleva tu moneda del día.",snailLeft:"El próximo hatillo está a {n} minutos activos.",snailReady:"Un hatillo espera a que lo abras.",snailDone:"Eso es todo por hoy. Mañana e\
-l caracol vuelve a ponerse en camino.",snailNext:"El hatillo {next} trae algo que no se puede comprar. Hasta ahora has tenido {had}.",snailOdds:"Siempre de {a} a {b} bocaditos. Ade\
-más: monedas {coins} %, común {common} %, poco común {uncommon} %, raro {rare} %, épico {epic} %, legendario {legendary} %. Nada se repite, y al menos uno de cada {sure} hatillos t\
-rae algo para siempre.",hunger:"Tener hambre de vez en cuando",earn:"Ganar bocaditos",sleep:"Dormirse después de",reset:"Restablecer los ajustes",resetHelp:"Como al principio. Las\
- mascotas y el progreso se quedan.",resetDo:"Restablecer",sAgain:"Empezar de nuevo",againHelp:"Borra el nivel, los bocaditos, los atuendos, los secretos y los logros. Los nombres y\
- los ajustes se quedan. Si empiezas de nuevo con todas, también se vacía el monedero y vuelves a elegir la primera.",againAll:"Todas",againSure:"¿Empezar de nuevo con {name}? No \
-se puede deshacer.",againSureAll:"¿Empezar de nuevo con todas las mascotas? No se puede deshacer.",againYes:"Sí, empezar de nuevo",againNo:"Conservarlo todo",basedOn:"{name} es u\
-na mascota hecha por fans e inspirada en {what}. Sin relación con {owner}.",inspiredBy:"Algunos trucos de {name} están inspirados en {what}. Sin relación con ellos.",credits:"Mu\
-chos huevos de Pascua y disfraces son un guiño a películas, juegos y memes.",creditsAll:"Todos los créditos",fromPlugin:"Del complemento {name}",addons:"De otros complementos",addonsHelp:"\
-Si desactivas uno, no queda nada suyo aquí. Lo comprado se conserva.",addonTells:"Les cuenta lo que está pasando.",brings_places:"lugares",brings_outfits:"atuendos",brings_colours:"\
-colores",brings_snacks:"bocaditos",brings_tricks:"trucos",brings_mascots:"mascotas",forget:"Todos a casa",forgetHelp:"Después de haberlos arrastrado",forgetDo:"Mandar"},texts:{"A \
-small boulder with a big hat":"Una roca pequeña con un sombrero grande","the mascot of Basalt":"la mascota de Basalt","the Basalt project":"el proyecto Basalt","Ember crystal":"Cr\
-istal de brasa","Frost crystal":"Cristal de escarcha",Amethyst:"Amatista","Slice of cake":"Trozo de tarta","Mug of lava":"Taza de lava",Scroll:"Pergamino",Marshmallow:"Malvavisco",
-Star:"Estrella",Present:"Regalo",Book:"Libro","Strange mushroom":"Seta extraña","Sleeping pebble":"Guijarro dormido","Orange hat":"Sombrero naranja","Woolly hat":"Gorro de lana","\
-Frost hat":"Sombrero de escarcha","Santa hat":"Gorro de Navidad","Straw hat":"Sombrero de paja","Party hat":"Gorro de fiesta","Apprentice hat":"Sombrero de aprendiz","Top hat":"Chi\
-stera","Miner helmet":"Casco de minero","Pilgrim hat":"Sombrero de peregrino",Flowers:"Flores",Crown:"Corona","No hat":"Sin sombrero","Midnight hat":"Sombrero de medianoche","Meado\
-w hat":"Sombrero de pradera","Hat with ears":"Sombrero con orejas","Hat of leaves":"Sombrero de hojas","Pumpkin head":"Cabeza de calabaza","Blue scarf":"Bufanda azul","Bow tie":"Pa\
-jarita",Amulet:"Amuleto","Jester collar":"Cuello de bufón",Neckerchief:"Pañuelo","Golden bell":"Cascabel dorado","Flower garland":"Collar de flores","Potion on a cord":"Poción co\
-n cordón","Long beard":"Barba larga","Ember staff":"Bastón de brasa","Lantern staff":"Bastón farol","Ice staff":"Bastón de hielo","Candy cane":"Bastón de caramelo","Living sta\
-ff":"Bastón vivo","Amethyst staff":"Bastón de amatista","Moon staff":"Bastón lunar","Heart staff":"Bastón de corazón","Ice lolly staff":"Bastón de polo",Overgrown:"Cubierto d\
-e maleza","Hooded knight":"Caballero encapu­chado","Rock hero":"Héroe de roca","Disco ball":"Bola de discoteca","Rose crystal":"Cristal rosa","Cactus in bloom":"Cactus en flor","\
-Fresh from the egg":"Recién salido del huevo","Beach ball":"Pelota de playa",Acorn:"Bellota","Bubbling cauldron":"Caldero burbu­jeante",Snowman:"Muñeco de nieve","Christmas pudd\
-ing":"Pudin de Navidad","Star postie":"Cartero de las estrellas","Court wizard":"Mago de la corte","Court jester":"Bufón de la corte","The king":"El rey","Knight on a horse":"Caba\
-llero a caballo",Admiral:"Almirante",Castle:"Castillo",Minstrel:"Juglar","Throne room":"Salón del trono","The other end of it":"El otro extremo","A knight has to practise":"Un cab\
-allero tiene que practicar","Land in sight":"Tierra a la vista","The admiral is looking for an island":"El almirante busca una isla","One shot for the king":"Un disparo por el rey",
-"A castle has its own way to say good day":"Un castillo saluda a su manera","Requests are not taken":"No se aceptan peticiones","The minstrel only knows one song":"El trovador solo\
- se sabe una canción","By order of the king":"Por orden del rey","It is a very long letter":"Es una carta muy larga","His Majesty is not impressed":"Su Majestad no está impresiona\
-da","The bird has practised for days":"El pájaro lleva días ensayando","Five at once":"Cinco a la vez","The jester has something up his sleeve":"El bufón guarda algo en la manga",
-"He saw it coming":"Lo vio venir","The ball on his staff knows more than he does":"La bola de su bastón sabe más que él",Lava:"Lava","Blue flame":"Llama azul","Green flame":"Lla\
-ma verde","Violet flame":"Llama violeta","Shake the ground":"Hacer temblar el suelo","Roll along":"Ir rodando","Be the boulder":"Ser la roca","Load a model":"Cargar un modelo","Jug\
-gle sparks":"Hacer malabares con chispas","Light a campfire":"Encender una hoguera","You shall not pass":"No puedes pasar","On a bridge, long ago":"En un puente, hace mucho","Went \
-the distance":"Aguantó hasta el final","All those stairs":"Todas esas escaleras","From an island":"De una isla","It is, after all, an easter egg":"Al fin y al cabo, es un huevo de\
- Pascua","The sword in the stone":"La espada en la piedra","Only one can pull it out":"Solo uno puede sacarla","The temple of the boulder":"El templo de la roca",Run:"Corre","The a\
-pprentice":"El aprendiz","He asked for help with the cleaning":"Pidió ayuda con la limpieza","An elegant staff":"Un bastón elegante","From a more civilized age":"De una época más\
- civilizada","All six stones":"Las seis piedras","Perfectly balanced":"En perfecto equilibrio","One must imagine him happy":"Hay que imaginarlo feliz","Almost at the top":"Casi arr\
-iba del todo","Flew past the moon":"Voló delante de la luna","He phones home":"Llama a casa","Made a wish":"Pidió un deseo","Catch it before it is gone":"Atrápala antes de que se\
- vaya","Rock meets wall":"Una roca contra la pared","Throw him at the side of the window, hard":"Lánzalo contra el lado de la ventana, con fuerza","Went to space":"Fue al espacio",
-"Throw him straight up, out of sight":"Lánzalo recto hacia arriba, hasta que no se vea","Stop, thief":"Al ladrón","Somebody wants his star":"Alguien quiere su estrella","Met the \
-lodger":"Conoció al inquilino","Something lives in the hat":"Algo vive en el sombrero","Too hot":"Demasiado calor","It gets warm in there":"Ahí dentro hace calor","Hit by a snowb\
-all":"Le dio una bola de nieve","He needs a winter hat":"Necesita un gorro de invierno","Threw a party":"Dio una fiesta","Everybody is invited":"Todos están invitados","Really big":"\
-Grande de verdad","He heard you call him small":"Te oyó llamarlo pequeño","The scarf trick":"El truco de la bufanda","There is always more":"Siempre hay más","Heard a rock joke":"\
-Oyó un chiste de rocas","He has been practising":"Ha estado practicando","Raining pebbles":"Llueven guijarros","Look up":"Mira hacia arriba","What is inside":"Lo que hay dentro","\
-A crack in the rock":"Una grieta en la roca","The floor is lava":"El suelo es lava","Everybody else would mind":"A cualquier otro le molestaría","Behind you":"Detrás de ti","Do y\
-ou hear a fuse?":"¿Oyes una mecha?","Always the same":"Siempre lo mismo","Rock, paper, scissors":"Piedra, papel o tijera","The fifth one":"El quinto","There is still room in the m\
-ountain":"Aún queda sitio en la montaña","Under pressure":"Bajo presión","What coal turns into":"En lo que se convierte el carbón","First secret":"Primer secreto","Find one sec\
-ret":"Encuentra un secreto","Halfway there":"A medio camino","Find half of the secrets":"Encuentra la mitad de los secretos","Nothing left to hide":"Ya no hay nada que ocultar","Fi\
-nd every secret":"Encuentra todos los secretos","First meal":"Primera comida","Give one snack":"Da un bocadito","Good cook":"Buen cocinero","Give 50 snacks":"Da 50 bocaditos","Trie\
-d everything":"Lo ha probado todo","Give every kind of snack":"Da cada tipo de bocadito","Show and tell":"Mira lo que traigo","Tickle fight":"Guerra de cosquillas","Good throw":"Bu\
-en lanzamiento","Pass the ball 10 times":"Pásale la pelota 10 veces","Rude awakening":"Un despertar brusco","Full house":"Casa llena","See five little helpers at once":"Mira a cin\
-co ayudantes a la vez","Finish 100 answers together":"Terminad 100 respuestas juntos","Party animal":"Fiestero","Be at 5 parties with the others":"Ve a 5 fiestas con los demás","B\
-est friends":"Mejores amigos","Become friends with one of the others":"Hazte amigo de uno de los demás","Thank you, thank you":"Gracias, gracias","Steal the show in somebody else'\
-s secret":"Róbale el protagonismo a otro en su secreto","Everybody say cheese":"Decid patata","Be in 3 group photos":"Sal en 3 fotos de grupo","Ready or not":"Listos o no","Be the\
- last one found at hide and seek":"Sé el último al que encuentran en el escondite","Top scorer":"Máximo goleador","Score 5 goals":"Marca 5 goles","Did not see it coming":"No lo \
-vio venir","Get bowled over by something big":"Que algo grande te atropelle","Good company":"Buena compañía","Meet on 7 days in a row":"Vernos 7 días seguidos","Dressed for ever\
-ything":"Vestido para todo","Try on every outfit that is there all year":"Prueba cada atuendo que hay todo el año","Finders keepers":"Quien lo encuentra se lo queda","Bring you 10\
- coins":"Te trae 10 monedas","All grown up":"Ya es mayor","Reach level 20":"Llega al nivel 20","Film night":"Noche de cine","See all nine famous scenes":"Mira las nueve escenas fam\
-osas","Served hot":"Servido caliente","Give him 10 mugs of lava":"Dale 10 tazas de lava","Campfire stories":"Historias junto a la hoguera","Toast 5 marshmallows":"Tuesta 5 malvavis\
-cos","Pebble whisperer":"El hombre que susurraba a los guijarros","Wake 5 sleeping pebbles":"Despierta a 5 guijarros dormidos","Patience of a stone":"Paciencia de piedra","Watch hi\
-m stack stones 3 times":"Míralo apilar piedras 3 veces","Rock and throw":"Tirar la piedra","Throw him into a wall and into space":"Lánzalo contra una pared y al espacio","Whoever\
- reads this is warm-hearted.":"Quien lea esto tiene un corazón cálido.","Water the moss one. It gets grumpy.":"Riega al del musgo. Se pone gruñón.","A smaller model that fits b\
-eats a bigger one that swaps.":"Un modelo pequeño que cabe gana a uno grande que no.","Good answers cool slowly.":"Las buenas respuestas se enfrían despacio.","Commit before you \
-experiment.":"Haz un commit antes de experimentar.","The bug is in the line you are sure about.":"El error está en la línea de la que estás seguro.","It is a shopping list. Hats\
-, mostly.":"Es una lista de la compra. Sobre todo, sombreros.","Rocks do not float.":"Las rocas no flotan.","The Wildcard Pipeline chameleon":"El camaleón de Wildcard Pipeline",Apple:"\
-Manzana",Cookie:"Galleta",Strawberry:"Fresa",Chilli:"Guindilla","Mug of coffee":"Taza de café","Pot of paint":"Bote de pintura",Radio:"Radio",Dice:"Dado",Wildcard:"Comodín","Snow\
- globe":"Bola de nieve",Balloon:"Globo",Mushroom:"Seta",Leaf:"Hoja","Just scales":"Solo escamas","Striped scarf":"Bufanda a rayas",Bandana:"Bandana",Bumblebee:"Abejorro","Propeller\
- cap":"Gorra con hélice","Gold medal":"Medalla de oro",Ninja:"Ninja","Spider suit":"Traje de araña","Star glasses":"Gafas de estrellas",Cupid:"Cupido",Ladybird:"Mariquita","Bunny\
- ears":"Orejas de conejo","On holiday":"De vacaciones",Toadstool:"Seta venenosa","Bare bones":"En los huesos",Fireworks:"Fuegos artifi­ciales","Heart glasses":"Gafas de corazones",
-"Flower wreath":"Corona de flores","Freshly hatched":"Recién nacido","Flower necklace":"Collar de flores","Autumn leaves":"Hojas de otoño","Witch hat":"Sombrero de bruja",Reindeer:"\
-Reno",Green:"Verde",Teal:"Verde azulado",Amber:"Ámbar",Pink:"Rosa",Violet:"Violeta",Coral:"Coral",Blue:"Azul","Hang from the top":"Colgarse de arriba","Lose the yarn":"Perder el o\
-villo","Blow a bubble":"Hacer una pompa","Paint something":"Pintar algo","Go fishing":"Ir de pesca","Party blower":"Matasuegras",Glasses:"Gafas","Swings by":"Pasa balanceándose","\
-Someone has been practising on his tail":"Alguien ha estado practicando con la cola","Late for something":"Llega tarde a algo","He was in a hurry":"Tenía prisa","Taken for a ride":"\
-Se lo llevaron de paseo","They only wanted to say hello":"Solo querían saludar","A family outing":"Una excursión familiar","The last one is always late":"El último siempre llega \
-tarde","Built on his back":"Construido sobre su lomo","It was never going to hold":"Nunca iba a aguantar",Boo:"Bu","Something creeps up behind him":"Algo se le acerca por detrás",
-"Not a fly":"No es una mosca","Keep your pointer close to him":"Deja el puntero cerca de él","A strange egg":"Un huevo extraño","Who is in there?":"¿Quién hay ahí dentro?","Ru\
-naway yarn":"El ovillo fugitivo","It is much bigger than he is":"Es mucho más grande que él","Snowed under":"Cubierto de nieve","Give him the Santa hat first":"Primero ponle el g\
-orro de Navidad","Shark?":"¿Un tiburón?","Look closer":"Mira mejor","Out of the hat":"Del sombrero","He does not know how either":"Él tampoco sabe cómo","Lights out":"Luces fue\
-ra","Something shiny comes down":"Baja algo brillante","Paper plane":"Avión de papel","Two of them found your notes":"Dos de ellos han encontrado tus notas","In a soap bubble":"En\
- una pompa de jabón","Up he goes":"Y para arriba","Rollo Claus":"Rollo Noel","The Santa hat on, and presents to bring":"Con el gorro de Navidad y regalos que repartir","Eyes in th\
-e dark":"Ojos en la oscuridad","Someone is watching you":"Alguien te mira","Solid gold":"Oro macizo","He is worth more today":"Hoy vale más","That was not a fly":"Eso no era una m\
-osca","He should look before he eats":"Debería mirar antes de comer","That was not a rabbit":"Eso no era un conejo","Never trust the hat (1 of 3)":"Nunca te fíes del sombrero (1 d\
-e 3)","It has arms":"Tiene brazos","Never trust the hat (2 of 3)":"Nunca te fíes del sombrero (2 de 3)","On a spring":"Con un muelle","Never trust the hat (3 of 3)":"Nunca te fíes\
- del sombrero (3 de 3)","Takes his time":"Se toma su tiempo","Everything gets very slow":"Todo va muy lento","Something enormous":"Algo enorme","The ground shakes":"El suelo tiembl\
-a","Through the pipe":"Por la tubería","It comes out somewhere else":"Sale por otro sitio","Eats all the dots":"Se come todos los puntos","Round and hungry":"Redondo y con hambre",
-"No internet":"Sin internet","What he does when the connection is gone":"Lo que hace cuando no hay conexión","Secret agent":"Agente secreto","Nobody touches the floor":"Nadie toca\
- el suelo","Well dressed":"Bien vestido","Try on every hat":"Prueba todos los sombreros","Never trust the hat":"Nunca te fíes del sombrero","See all three things that live in it":"\
-Mira las tres cosas que viven en él","Coffee break":"Pausa para el café","Give him 10 coffees":"Dale 10 cafés","Something bit":"Algo ha picado","See him catch a fish":"Míralo pe\
-scar un pez","Not his day":"No es su día","See him catch nothing 5 times":"Míralo no pescar nada 5 veces","Every colour":"Todos los colores","Try on all of his colours":"Prueba t\
-odos sus colores","Every wildcard is a small surprise.":"Cada comodín es una pequeña sorpresa.","If in doubt, change colour.":"En caso de duda, cambia de color.","Patience catche\
-s the fly.":"La paciencia atrapa la mosca.","A capybara, and the bird that lives on him":"Una capibara y el pájaro que vive encima","Slice of melon":"Raja de melón","Corn cob":"M\
-azorca de maíz",Grass:"Hierba",Yuzu:"Yuzu","Bowl of tea":"Cuenco de té","Bucket for a bath":"Cubo para un baño","Sheet of music":"Partitura",Ball:"Pelota","Water lily":"Nenúfar",
-Basket:"Cesta","Just the bird":"Solo el pájaro","Yuzu on top":"Un yuzu encima","Woolly hats":"Gorros de lana",Scarf:"Bufanda","Santa hats":"Gorros de Navidad","Straw hats":"Sombre\
-ros de paja","Bath towels":"Toallas de baño","Garland of flowers":"Guirnalda de flores","Flower crowns":"Coronas de flores","Top hats":"Chisteras","Little bell":"Campanita","Party\
- hats":"Gorros de fiesta","Cowboy hats":"Sombreros vaqueros",Crowns:"Coronas","Golden bow tie":"Pajarita dorada","A rose for two":"Una rosa para dos","Bird's nest":"Nido de pájaro",
-"Easter basket":"Cesta de Pascua","Swimming ring":"Flotador","Cape of leaves":"Capa de hojas","Mummy and ghost":"Momia y fantasma","Frog suits":"Trajes de rana","Iron suits":"Traje\
-s de hierro","Little horns":"Cuerne­citos","Lucky pig":"Cerdito de la suerte","A present for you":"Un regalo para ti",Butterfly:"Mariposa",Bunny:"Conejito",Watermelon:"Sandía",Hedgehog:"\
-Erizo",Sheep:"Oveja",Brown:"Marrón",Sand:"Arena",Cocoa:"Cacao",Slate:"Pizarra",Mint:"Menta",Rose:"Rosa",Snow:"Nieve","Run a bath":"Preparar un baño","Let the bird sing":"Dejar ca\
-ntar al pájaro","Balance oranges":"Equilibrar naranjas","Do nothing":"No hacer nada","Build a tower":"Construir una torre","The bus is late":"El autobús llega tarde","Two of them\
- wait in the rain":"Dos de ellos esperan bajo la lluvia","A box of chocolates":"Una caja de bombones","You never know what you are going to get":"Nunca sabes lo que te va a tocar",
-"The big one":"La ola grande","He has waited for this wave all his life":"Lleva toda la vida esperando esta ola","What is he thinking":"En qué estará pensando","Everybody comes t\
-o Paris to see him":"Todo el mundo va a París a verlo","Adventure is up there":"La aventura está ahí arriba","The bird bought a few balloons":"El pájaro compró unos globos","T\
-wo lines at once":"Dos líneas de una vez","Somebody drops things on him, in the right order":"Alguien le deja caer cosas encima, en el orden correcto","A visitor from far away":"U\
-n visitante de muy lejos","It is black, it is tall and it says nothing":"Es negro, es alto y no dice nada","Pulls up":"Aparca delante","He has a car now":"Ahora tiene coche","One n\
-oodle, two ends":"Un fideo, dos extremos","A beautiful night for a plate of spaghetti":"Una noche preciosa para un plato de espaguetis","Something is coming":"Algo se acerca","Watc\
-h the water in the glass":"Mira el agua del vaso","A present for the city":"Un regalo para la ciudad","Do not look inside":"No mires dentro","An ancient wonder":"Una maravilla anti\
-gua","He has been lying there for a very long time":"Lleva ahí tumbado muchísimo tiempo","Never looks back":"Nunca mira atrás","Cool capybaras do not":"Las capibaras molonas no \
-lo hacen","Everything is fine":"Todo va bien","It is a bit warm in here":"Aquí hace un poco de calor","King of the pond":"El rey del estanque","On the front of a very big ship":"E\
-n la proa de un barco muy grande","Everything the light touches":"Todo lo que toca la luz","One day all this will belong to the bird":"Algún día todo esto será del pájaro",Enlightened:"\
-Iluminado","He has let go of everything":"Se ha desprendido de todo","Slow motion at the beach":"Cámara lenta en la playa","He is on duty today":"Hoy está de servicio","High noon":"\
-Solo ante el peligro","This pond is not big enough for both":"Este estanque es demasiado pequeño para los dos","Dive, dive, dive":"Inmersión, inmersión","He goes below":"Se va p\
-ara abajo","The tower of yuzus":"La torre de yuzus","The bird has a plan and he holds still":"El pájaro tiene un plan y él no se mueve",Popular:"Popular","The bird told its frien\
-ds":"El pájaro se lo contó a sus amigos","High water":"Marea alta","He does not mind at all":"No le importa nada","One in a hundred":"Uno entre cien","It rains fruit. Catch the g\
-olden one":"Llueve fruta. Atrapa la dorada","Made friends with the wall":"Se hizo amigo de la pared","Did not come back alone":"No volvió solo","A snowflake on his nose":"Un copo \
-de nieve en la nariz","He needs something warm to wear":"Necesita algo de abrigo","Snowed in":"Bajo la nieve","Dress him for a whole day in the snow":"Vístelo para un día entero en\
- la nieve","Squeaky clean":"Reluciente","Run him 10 baths":"Prepárale 10 baños","Tea time":"La hora del té","Give him 10 bowls of tea":"Dale 10 cuencos de té","Room for one mor\
-e":"Sitio para uno más","Open 5 baskets":"Abre 5 cestas","End of discussion":"Fin de la discusión","Make him sit down 5 times":"Haz que se siente 5 veces","Did not mind":"No le i\
-mportó","Star of the show":"La estrella del espectáculo","See five of his famous scenes":"Mira cinco de sus escenas famosas","Every coat":"Todos los pelajes","Hats for two":"Somb\
-reros para dos","It will compile when it compiles.":"Compilará cuando compile.","Have you tried sitting in warm water?":"¿Has probado a sentarte en agua caliente?","The bird says\
- hi.":"El pájaro te saluda.","No rush.":"Sin prisa.","Everyone is welcome here.":"Aquí todos son bienvenidos.","He is not asleep. He is reviewing.":"No está dormido. Está revisan\
-do.","A goose. He knows what he did":"Un ganso. Sabe lo que hizo","Desktop Goose and Untitled Goose Game":"Desktop Goose y Untitled Goose Game",Bread:"Pan",Fish:"Pescado","Somebody\
-'s shoe":"El zapato de alguien","A note":"Una nota",Feather:"Pluma","An egg":"Un huevo","Bucket of water":"Cubo de agua","Your key":"Tu llave","Just feathers":"Solo plumas","Office\
- tie":"Corbata de oficina","Winter scarf":"Bufanda de invierno","Sailor hat":"Gorra de marinero","Glitter top hat":"Chistera con purpurina","Love letters":"Cartas de amor","Rain ha\
-t and boots":"Gorro de lluvia y botas","Egg shell":"Cáscara de huevo","Cap and sunglasses":"Gorra y gafas de sol","Flat cap and scarf":"Boina y bufanda","Vampire cape":"Capa de va\
-mpiro","Bee suit":"Traje de abeja","Hero of the night":"Héroe de la noche",Peacock:"Pavo real","Dipped strawberry":"Fresa con chocolate",Daisy:"Margarita","Mother hen":"Mamá galli\
-na",Flamingo:"Flamenco","Fox in disguise":"Zorro disfrazado","Bed sheet ghost":"Fantasma de sábana",Penguin:"Pingüino","Christmas tree":"Árbol de Navidad",White:"Blanco",Greylag:"\
-Ganso común",Blossom:"Flor de cerezo",Lilac:"Lila","Black swan":"Cisne negro","Golden goose":"Ganso dorado","Fly a round":"Dar una vuelta volando","Fly into the window":"Volar con\
-tra la ventana",HONK:"HONK",Dance:"Bailar","Jump in a puddle":"Saltar en un charco","Chase somebody":"Perseguir a alguien","Honk somebody awake":"Despertar a alguien a graznidos","\
-Steal a fish":"Robar un pez","Somebody's father":"El padre de alguien","He breathes a bit heavily today":"Hoy respira un poco fuerte","All the way to the north":"Hasta el norte","A\
- very small boy wants to see the country":"Un niño muy pequeño quiere ver el país","Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"C\
-onoces las reglas, y él también","Here is Gus":"Aquí está Gus","The door is locked. That will not stop him":"La puerta está cerrada con llave. Eso no lo detendrá","The crane \
-kick":"La patada de la grulla","If he does it right, nobody can defend":"Si la hace bien, nadie puede defenderse","His precious":"Su tesoro","One ring to honk them all":"Un anillo \
-para graznarlos a todos","One more try":"Un intento más","Mind the gap":"Cuidado con el hueco","Singing in the puddles":"Cantando en los charcos","What a glorious feeling":"Qué se\
-nsación tan gloriosa","Make way":"Abrid paso","Somebody small has to cross the road":"Alguien pequeño tiene que cruzar la calle","King of the skyline":"El rey de los rascacielos",
-"He climbed the tallest building he could find":"Se subió al edificio más alto que encontró","A very famous painting":"Un cuadro muy famoso","It hangs in Oslo, usually without a\
- goose":"Cuelga en Oslo, normalmente sin ganso","He has your pointer":"Tiene tu puntero","Do not leave things lying around":"No dejes cosas por ahí","Home delivery":"Entrega a dom\
-icilio","He found it on the internet":"Lo encontró en internet","Nobody knows where he got it":"Nadie sabe de dónde lo ha sacado","Everybody stay calm":"Que nadie pierda la calma",
-"Just a box":"Solo una caja","Nothing to see here":"Aquí no hay nada que ver","What he sees in the mirror":"Lo que ve en el espejo","He is very sure of himself":"Está muy seguro d\
-e sí mismo","Swan for a day":"Cisne por un día","He has always wanted to dance":"Siempre ha querido bailar","Talk to me, goose":"Háblame, Goose","He has a need for speed":"Neces\
-ita velocidad","Launched at the pigs":"Lanzado contra los cerdos","They took the eggs":"Se llevaron los huevos","It is laughing at you":"Se ríe de ti","Something hides in the reed\
-s":"Algo se esconde entre los juncos","The golden egg":"El huevo de oro","An old story, and he is in it":"Una historia antigua, y él sale en ella","Wrong flock":"Bandada equivocad\
-a","Every autumn they fly past":"Pasan volando cada otoño","The choir":"El coro","They have been practising":"Han estado ensayando","A feather for you":"Una pluma para ti","Catch \
-it before it lands":"Atrápala antes de que caiga","Goose meets wall":"Un ganso contra la pared","Higher than geese go":"Más alto de lo que van los gansos","First snow":"Primera n\
-evada","A friend made of snow":"Un amigo de nieve",Honk:"Honk","Hear him honk 25 times":"Óyelo graznar 25 veces","Shoe collection":"Colección de zapatos","Give him 5 shoes":"Dale\
- 5 zapatos","Mother goose":"Mamá ganso","Hatch 5 eggs":"Incuba 5 huevos","Where are my keys":"Dónde están mis llaves","Let him bury your key 5 times":"Deja que entierre tu llave\
- 5 veces","Not that kind of flying":"No ese tipo de vuelo","A horrible day":"Un día horrible","See him steal, sneak and wave a knife":"Míralo robar, escabullirse y agitar un cuchi\
-llo","Every feather":"Todas las plumas","Honk.":"Honk.","Your bread or your semicolons.":"Tu pan o tus puntos y comas.","I moved one of your brackets. Good luck.":"He movido uno de\
- tus paréntesis. Suerte.","It was like that when I got here.":"Ya estaba así cuando llegué.","Peace was never an option in this meeting.":"La paz nunca fue una opción en esta re\
-unión.","This desk is mine now.":"Este escritorio ahora es mío.","Oh. Right. Wings.":"Ah. Claro. Alas.","I can FLY?":"¿Sé VOLAR?","Meant to do that.":"Era a propósito.","Nearl\
-y forgot.":"Casi se me olvida.","Who put that there?":"¿Quién ha puesto eso ahí?","I meant to do that.":"Lo he hecho queriendo.","That air was hard.":"Ese aire estaba duro.","HO\
-NK. Move it.":"HONK. Aparta.","Nobody saw that.":"Nadie ha visto eso.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Nuestra versión de DeepSeek: u\
-na ballena pequeña. Todo lo que pierdes seguramente está en ella","the DeepSeek whale":"la ballena de DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"la ballena de Docker",Shrimp:"\
-Gamba","Bowl of krill":"Cuenco de kril",Kelp:"Alga",Sushi:"Sushi","Ice cream":"Helado",Seashell:"Concha","Message in a bottle":"Mensaje en una botella","Toy boat":"Barquito de jugu\
-ete","Rubber duck":"Patito de goma",Starfish:"Estrella de mar",Anchor:"Ancla",Umbrella:"Paraguas","A clam":"Una almeja","Just whale":"Solo ballena","Bow on his tail":"Lazo en la co\
-la",Snorkel:"Tubo de buceo","Tail scarf":"Bufanda de cola","Bobble hat":"Gorro con pompón",Monocle:"Monóculo","Life ring":"Salvavidas","Flowers on his tail":"Flores en la cola","\
-Pirate hat":"Sombrero pirata",Octopus:"Pulpo","Viking helmet":"Casco vikingo","King of whales":"Rey de las ballenas","Night of fireworks":"Noche de fuegos artifi­ciales","Cupid, h\
-it by his own arrow":"Cupido, herido por su propia flecha","Meadow with a bee":"Pradera con una abeja","Painted egg":"Huevo pintado","Desert island":"Isla desierta","Toadstool with\
- a snail":"Seta con un caracol",Skeleton:"Esqueleto","New Year rocket":"Cohete de Año Nuevo","Three heart balloons":"Tres globos de corazón","Giant tulip":"Tulipán gigante","Str\
-aw hat with a cocktail umbrella":"Sombrero de paja con sombri­llita","Autumn umbrella":"Paraguas de otoño",Gingerbread:"Pan de jengibre","Big green smasher":"Gran forzudo verde",
-"Yellow submarine":"Submarino amarillo",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narval",Lagoon:"Laguna","Deep sea":"Mar profundo","There he blows":"Por allí resopla","Belly flop":"Pl\
-anchazo","Sing something":"Cantar algo","Face and tail":"Cara y cola","Call him Ishmael":"Llamadlo Ismael","Somebody has been looking for him for years":"Alguien lleva años buscánd\
-olo","So that is where it went":"Así que ahí estaba","He has eaten something large":"Se ha comido algo grande","Somebody lives in there":"Alguien vive ahí dentro","There is a li\
-ght on":"Hay una luz encendida","Oh no, not again":"Oh, no, otra vez no","He gets to think about life, briefly":"Le da tiempo a pensar en la vida, un momento","Free at last":"Libre\
- al fin","One big jump, one small friend":"Un gran salto, un pequeño amigo","Over capacity":"Sobrecargado","Too many people came at once":"Vino demasiada gente a la vez","Too much\
- air":"Demasiado aire","He holds his breath for too long":"Aguanta la respiración demasiado tiempo","A song you cannot get rid of":"Una canción que no te quitas de la cabeza","It\
- was everywhere in 2011":"En 2011 estaba por todas partes","It was this big":"Era así de grande","He went fishing":"Se fue de pesca","The deepest voice":"La voz más grave","A gre\
-at evening at the opera":"Una gran noche en la ópera","Somebody answers":"Alguien responde","He sings every night, to nobody":"Canta todas las noches, para nadie","You would not l\
-ike him hungry":"No te gustaría con hambre","Somebody took the last shrimp":"Alguien se llevó la última gamba","It works on his back":"Funciona en su lomo","Somebody needed a pl\
-ace to stack things":"Alguien necesitaba un sitio donde apilar cosas","The long one":"La larga","He is waiting for one special piece":"Espera una pieza muy concreta","Big in the ci\
-ty":"Gigante en la ciudad","People run, and one helicopter comes":"La gente corre y llega un helicóptero","Somebody speaks whale":"Alguien habla balleno","A small fish with a big \
-accent":"Un pez pequeño con mucho acento","He used to be a lamp":"Antes era una lámpara","It happens right before the film":"Pasa justo antes de la película","One move":"Un solo\
- movimiento","An old master taught him to stand on one leg. He has none":"Un viejo maestro le enseñó a sostenerse sobre una pierna. No tiene ninguna","The night bus is late":"El \
-autobús nocturno llega tarde","It rains, and he is not waiting alone":"Llueve, y no espera solo","One noodle for two":"Un fideo para dos","A dinner by candlelight, without the can\
-dle":"Una cena a la luz de las velas, sin vela","Walk without rhythm":"Camina sin ritmo","Something moves under the sand":"Algo se mueve bajo la arena","The call was for him":"La l\
-lamada era para él","Something up there waits for an answer":"Algo ahí arriba espera una respuesta","The night whales fly":"La noche en que vuelan las ballenas","It happens once \
-a year, when nobody looks":"Pasa una vez al año, cuando nadie mira","Every last bubble":"Hasta la última burbuja","Do not let one of them get away":"No dejes escapar ni una","Wha\
-le meets glass":"Una ballena contra el cristal","The sea above the sea":"El mar sobre el mar","It was colder than he thought":"Estaba más fría de lo que pensaba","A whale made of\
- snow":"Una ballena de nieve","Thar he blows":"Por ahí resopla","See his fountain 25 times":"Mira su chorro 25 veces","Only 40 million to go":"Solo faltan 40 millones","Give him 1\
-0 bowls of krill":"Dale 10 cuencos de kril","Pen pals":"Amigos por carta","Give him 5 bottles":"Dale 5 botellas","A whole pod":"Toda una manada","Open 5 clams":"Abre 5 almejas","A \
-hat for every wave":"Un sombrero para cada ola","Bath time":"La hora del baño","Give him the duck, the boat and the ball":"Dale el patito, el barco y la pelota","Not a flying fish":"\
-No es un pez volador","Throw him into the glass and into space":"Lánzalo contra el cristal y al espacio","What is in there?":"¿Qué hay ahí dentro?","Find out what he has swallo\
-wed":"Averigua lo que se ha tragado","Seven seas":"Siete mares","It says: send shrimp.":"Dice: enviad gambas.","I ate it. By accident.":"Me lo comí. Sin querer.","It is your own m\
-essage. You wrote it on Tuesday.":"Es tu propio mensaje. Lo escribiste el martes.","Dear whale, please give the boat back.":"Querida ballena, por favor, devuelve el barco.","It is \
-empty. That is also an answer.":"Está vacía. Eso también es una respuesta.","I looked into it, deeply. It is deep.":"Lo he estudiado a fondo. Es muy hondo.","Finally.":"Por fin.",
-"Our take on Claude: a small block of clay, solid in every sense":"Nuestra versión de Claude: un pequeño bloque de arcilla, sólido en todos los sentidos","Claude, and on Clawd, \
-the mascot of Claude Code":"Claude y Clawd, la mascota de Claude Code",Anthropic:"Anthropic","Loaf of bread":"Hogaza de pan","Glass of water":"Vaso de agua",Cheese:"Queso",Waffle:"\
-Gofre","Hot soup":"Sopa caliente","Lump of clay":"Trozo de arcilla","Small bricks":"Ladrillitos",Dumbbell:"Mancuerna","Spirit level":"Nivel de burbuja","Cup of tea":"Taza de té","\
-Yo-yo":"Yoyó",Cactus:"Cactus","Jar of notes":"Tarro de notas","Crooked bowl":"Cuenco torcido","Just clay":"Solo arcilla","Hard hat":"Casco de obra","Traffic cone":"Cono de tráfico",
-"Chef hat":"Gorro de cocinero","Tungsten cube":"Cubo de tungsteno",Sunglasses:"Gafas de sol",Moustache:"Bigote",Medal:"Medalla","String of lights":"Tira de luces","Two bouncing hea\
-rts":"Dos corazones saltarines","Nest with a robin":"Nido con un petirrojo","Bitten chocolate bunny":"Conejo de chocolate mordido","Dropped ice cream":"Helado caído","Squirrel wit\
-h an acorn":"Ardilla con una bellota","Dripping candle":"Vela que gotea","Two minutes to midnight":"Dos minutos para medianoche","Love letter":"Carta de amor","Window box":"Jardine\
-ra","Box of eggs":"Caja de huevos",Sandcastle:"Castillo de arena","Harvest crate":"Caja de la cosecha","Haunted television":"Televisor embrujado","Chimney with a visitor":"Chimenea\
- con visita","Slice of toast":"Tostada",Shopkeeper:"Tendero","Giant robot":"Robot gigante","Shield captain":"Capitán con escudo",Clay:"Arcilla",Sandstone:"Arenisca",Moss:"Musgo",Berry:"\
-Baya","Blue china":"Porcelana azul","Glowing coal":"Carbón al rojo","Drop like a brick":"Caer como un ladrillo","Dance sideways":"Bailar de lado","Go and get glazed":"Ir a que lo \
-esmalten","Argue with Nimbo":"Discutir con Nimbo","Face and front":"Cara y frente","Wonder number eight":"La octava maravilla","One stone was still missing at the top":"Aún faltaba\
- una piedra arriba del todo","The steady hand":"Pulso firme","He only takes one. It is always the wrong one":"Solo coge una. Siempre es la equivocada","One star, bad copper":"Una e\
-strella, cobre malo","The oldest complaint in the world has reached him":"Le ha llegado la queja más antigua del mundo","Guarded for two thousand years":"Guardado durante dos mil \
-años","He has a lot of cousins under a field":"Tiene muchos primos debajo de un campo","The claw has chosen":"La garra ha elegido","He looks up, and is full of hope":"Mira hacia a\
-rriba, lleno de esperanza","The crabs are gone":"Los cangrejos se han ido","Somebody has to keep the beach dancing":"Alguien tiene que mantener la playa bailando","His best friend \
-floats away":"Su mejor amigo se aleja flotando","He has been on the island for too long":"Lleva demasiado tiempo en la isla","Four red shoes":"Cuatro zapatos rojos","Follow the roa\
-d. He has the shoes for it":"Sigue el camino. Tiene los zapatos para ello","Just another one":"Solo uno más","He did not need any education":"No necesitaba ninguna educación","Go\
-od for one coin":"Vale una moneda","He hangs around until somebody jumps":"Se queda por ahí hasta que alguien salta","The word on his forehead":"La palabra en su frente","An old s\
-tory from Prague":"Una vieja historia de Praga","Thinking since 1904":"Pensando desde 1904","He sits down and turns into art":"Se sienta y se convierte en arte","You cannot touch t\
-his":"Esto no se toca","The trousers came first":"Primero llegaron los pantalones","Forty-three quintillion ways":"Cuarenta y tres trillones de maneras","And only one of them is ri\
-ght":"Y solo una es la correcta","The cube is his friend":"El cubo es su amigo","Speedy thing goes in, speedy thing comes out":"Lo que entra rápido sale rápido","Two thousand yea\
-rs later":"Dos mil años después","Dig carefully, he is asleep":"Excava con cuidado, está dormido","Who pushed the first one?":"¿Quién empujó la primera?","It started a long w\
-ay from here":"Empezó muy lejos de aquí","Harder than it looks":"Más difícil de lo que parece","In cartoons it always hits somebody":"En los dibujos animados siempre le cae a a\
-lguien","A thousand degrees":"Mil grados","He goes in dull and comes out shiny":"Entra mate y sale brillante","The one with the screen":"El de la pantalla","There is somebody he do\
-es not like to talk about":"Hay alguien de quien no le gusta hablar","A straight tower":"Una torre recta","Help him, with a steady finger":"Ayúdalo, con dedo firme","Among friends":"\
-Entre amigos","Seen from very far away":"Visto desde muy lejos","Bricks of snow":"Ladrillos de nieve","A snowman with corners":"Un muñeco de nieve con esquinas","He never says no":"\
-Nunca dice que no","Tell him that two and two is five":"Dile que dos y dos son cinco","Management of a very small shop":"Gerencia de una tienda muy pequeña","He sells one thing, a\
-nd it is heavy":"Vende una sola cosa, y pesa","For one day he was a bridge":"Por un día fue un puente","It is long, it is orange, and it is often in the fog":"Es largo, es naranja\
- y suele estar entre la niebla","Click, click":"Clic, clic","See him snap his pincers 25 times":"Míralo chasquear las pinzas 25 veces","You are what you eat":"Eres lo que comes","\
-Give him 5 lumps of clay":"Dale 5 trozos de arcilla","Building permit":"Permiso de obra","Give him small bricks 10 times":"Dale ladrillitos 10 veces","Free hugs":"Abrazos gratis","\
-Give him the cactus 5 times":"Dale el cactus 5 veces","A flat place for a hat":"Un sitio plano para un sombrero","Flies like a brick":"Vuela como un ladrillo","Throw him into the w\
-all and into space":"Lánzalo contra la pared y al espacio","Museum piece":"Pieza de museo","Find the pyramid, the army, the thinker and the dig":"Encuentra la pirámide, el ejércit\
-o, el pensador y la excavación","Every glaze":"Todos los esmaltes","It says: this side up.":"Dice: este lado hacia arriba.","I kept this one. It is flat.":"Esta me la quedé. Es pl\
-ana.","Measure twice. Then ask somebody.":"Mide dos veces. Luego pregunta a alguien.","A list of walls I like. It is long.":"Una lista de paredes que me gustan. Es larga.","Good co\
-rners. That is all it says.":"Buenas esquinas. No dice más.","Dear Brick, please get off my foot.":"Querido Brick, por favor, quítate de mi pie.","I do not float.":"Yo no floto.",
-"Our take on ChatGPT: a small cloud with a screen for a face":"Nuestra versión de ChatGPT: una nube pequeña con una pantalla por cara","ChatGPT, and on the companion in the Codex\
- app":"ChatGPT y el compañero de la aplicación Codex",OpenAI:"OpenAI",Battery:"Pila","Charging cable":"Cable de carga","Big drop of water":"Gota de agua grande",Doughnut:"Dónut",
-"A very small cloud":"Una nube muy pequeña","Bottled lightning":"Rayo embote­llado","Game pad":"Mando","Power bank":"Batería externa",Pinwheel:"Molinillo","Thirsty plant":"Plant\
-a sedienta",Camera:"Cámara","Old chip":"Chip viejo","Lost USB stick":"Memoria USB perdida","Just cloud":"Solo nube","Satellite dish":"Antena parabólica","Bright idea":"Idea brill\
-ante","Wizard hat":"Sombrero de mago","Certainly not a goblin":"Desde luego, no es un duende",Headset:"Auricu­lares","Sticky notes":"Notas adhesivas","Lightning earrings":"Pendien\
-tes de rayo","Decorated antlers":"Astas decoradas","Hit by an arrow":"Alcanzado por una flecha","Weather frog":"Rana del tiempo","Three chicks":"Tres pollitos","Flamingo on one leg":"\
-Flamenco a la pata coja","Sleepy owl":"Búho soñoliento","A very small ghost":"Un fantasma muy pequeño","Paper lantern":"Farolillo de papel","Candy floss":"Algodón de azúcar","\
-End of the rainbow":"Final del arcoíris","Bush with hidden eggs":"Arbusto con huevos escondidos","Scoop of ice cream":"Bola de helado","Autumn gale":"Vendaval de otoño","All brai\
-n, no jar":"Todo cerebro, sin frasco","Father Christmas":"Papá Noel","King of disco":"Rey de la discoteca","Still in the box":"Aún en la caja","Hero of lightning":"Héroe del rayo",
-Sky:"Cielo","Fair weather":"Buen tiempo",Storm:"Tormenta",Dusk:"Atardecer",Terminal:"Terminal","Make it rain":"Hacer que llueva","One thunderclap":"Un trueno","Argue with Brick":"D\
-iscutir con Brick","It only wants to help":"Solo quiere ayudar","It looks like you are looking for a secret":"Parece que estás buscando un secreto","The oldest colour of trouble":"\
-El color más antiguo de los problemas","Have you tried turning him off and on again?":"¿Has probado a apagarlo y volver a encenderlo?","Get off the phone":"Cuelga el teléfono","\
-A song from before the internet was quiet":"Una canción de antes de que internet fuera silencioso","A very personal question":"Una pregunta muy personal","He has to prove that he \
-is not one":"Tiene que demostrar que no lo es","The calmest voice on board":"La voz más tranquila a bordo","There is a door he would rather not open":"Hay una puerta que preferirí\
-a no abrir","He will be back":"Volverá","It gets very hot at the end of the film":"Hace mucho calor al final de la película","Somebody small needs a lift":"Alguien pequeño necesi\
-ta que lo lleven","Only the pure of heart can ride him":"Solo los puros de corazón pueden montarlo","The management":"La dirección","He gets a promotion, and a beard":"Le dan un \
-ascenso y una barba","A man, a kite and a key":"Un hombre, una cometa y una llave","A bad day to be outside, a good day for science":"Mal día para salir, buen día para la ciencia",
-"Four minutes past ten":"Las diez y cuatro","Somebody needs exactly one bolt of lightning":"Alguien necesita exactamente un rayo","There goes the farm":"Adiós a la granja","He tur\
-ns round too fast":"Se da la vuelta demasiado rápido","And tomorrow, more of him":"Y mañana, más de él","It is right after the news":"Va justo después de las noticias","The wi\
-nd is from the east":"El viento sopla del este","Somebody comes down with a bag and an umbrella":"Alguien baja con una bolsa y un paraguas","One of the flock":"Uno del rebaño","Ar\
-e they real, or do they run on batteries?":"¿Son de verdad o van a pilas?","What do you see in him?":"¿Qué ves en él?","Lie on the grass and look up":"Túmbate en la hierba y mi\
-ra hacia arriba","What he runs on":"Con qué funciona","Look behind the screen":"Mira detrás de la pantalla","The smallest garden":"El jardín más pequeño","Everybody played it \
-on the bus":"Todos jugaban a esto en el autobús","That famous night":"Aquella noche famosa","The sky over a small town, in thick paint":"El cielo sobre un pueblo, en pintura espes\
-a","Exactly in the corner":"Justo en la esquina","Everybody has waited for this in front of a television":"Todos han esperado esto delante de un televisor","The one with the corner\
-s":"El de las esquinas","You have won nothing":"No ha ganado nada","Close them all, quickly":"Ciérralas todas, rápido","Not a scratch":"Ni un rasguño","Higher than weather goes":"\
-Más alto de lo que llega el tiempo","It comes out white":"Sale blanco","An angel with no shoulders":"Un ángel sin hombros","A hard question about a berry":"Una pregunta difícil s\
-obre una fruta","He can count. Letters are something else":"Sabe contar. Las letras son otra cosa","A word he may not say":"Una palabra que no puede decir","He was asked never to t\
-alk about them":"Le pidieron que no hablara nunca de ellos","Bigger is a feeling":"Más grande es un sentimiento","He has prepared a slide":"Ha preparado una diapositiva","Chance o\
-f rain":"Riesgo de lluvia","See him drizzle 25 times":"Míralo lloviznar 25 veces","Accept all":"Aceptar todo","Give him 10 cookies":"Dale 10 galletas","Green fingers":"Mano para l\
-as plantas","Give him the plant 5 times":"Dale la planta 5 veces","High score":"Récord","Give him the game pad 5 times":"Dale el mando 5 veces","Head in the clouds":"La cabeza en \
-las nubes","Cloud storage":"Almacenamiento en la nube","Born in the nineties":"Nacido en los noventa","Find the paperclip, the blue screen, the phone line and the snake":"Encuentra\
- el clip, la pantalla azul, la línea telefónica y la serpiente","Every kind of weather":"Todo tipo de tiempo","It says: out of memory.":"Dice: memoria insuficiente.","Holiday pic\
-tures. None of them is mine.":"Fotos de vacaciones. Ninguna es mía.",'A password. It is "password".':"Una contraseña. Es «contraseña».","Final version 2, really final.":"Versi\
-ón final 2, final de verdad.","It is empty, but it feels backed up.":"Está vacía, pero se siente respaldada.","One file: read me. I did.":"Un archivo: léeme. Ya está.","I made\
- this.":"Esto lo he hecho yo.","No.":"No.","It was blinking.":"Estaba parpadeando.","And now there are none.":"Y ahora no queda ninguno.","WHO is small?":"¿QUIÉN es pequeño?","W\
-ish received. I put it at the top of the queue.":"Deseo recibido. Lo pongo el primero de la cola.","Granted. Allow three to five eons for delivery.":"Concedido. Plazo de entrega: d\
-e tres a cinco eones.","Game over. 00288":"Game over. 00288","A five!":"¡Choca!","He is teething.":"Le están saliendo los dientes.","Good wall.":"Buena pared.","He was up there t\
-oo.":"Él también estaba ahí arriba.","That one was a copy. Yours is boring.":"Ese era una copia. El tuyo es aburrido.","Wrong flock.":"Bandada equivocada.","You can keep it. I h\
-ave hundreds.":"Puedes quedártela. Tengo cientos.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Alguien se ha comido mi última gamba.","MOBY SMASH.":"MOBY AP\
-LASTA.","It was me. I ate it.":"Fui yo. Me la comí.","It only wanted to hear the song.":"Solo quería oír la canción.","Do not tell the goose.":"No se lo digas al ganso.","# of \
-#. The rest got away.":"# de #. Las demás se escaparon.","Those were my best bubbles.":"Eran mis mejores burbujas.","All of them. I am a little bit proud.":"Todas. Estoy un poquit\
-o orgulloso.","There is glass here. There is always glass.":"Aquí hay cristal. Siempre hay cristal.","It is just like the sea. But nobody has shrimp.":"Es igual que el mar. Pero n\
-adie tiene gambas.","Left a bit. No, the other left.":"Un poco a la izquierda. No, la otra izquierda.","And I am the last stone.":"Y yo soy la última piedra.","Nobody told me that\
- it was taken.":"Nadie me dijo que estaba ocupado.","Four thousand years, and he still pays no rent.":"Cuatro mil años y sigue sin pagar alquiler.","It is coming. Look happy.":"Ya\
- viene. Poned cara de felicidad.","Careful. I am not a prize. Not yet.":"Cuidado. No soy un premio. Todavía no.","It has chosen the floor.":"Ha elegido el suelo.","He goes to a be\
-tter place.":"Se va a un lugar mejor.","My turn.":"Me toca.","I weigh more than the machine. Everybody is free.":"Peso más que la máquina. Todos libres.","I weigh more than the m\
-achine.":"Peso más que la máquina.","The music has stopped.":"La música ha parado.","He has not noticed.":"No se ha dado cuenta.","Fine. One more.":"Vale. Uno más.","Do not tou\
-ch anything.":"No toques nada.","Who was that?":"¿Quién era ese?","It was never anybody.":"Nunca fue nadie.","One of them moved.":"Uno de ellos se ha movido.","Click, and it fall\
-s. Stack them straight.":"Haz clic y cae. Apílalos rectos.","# of #. I would not live in it.":"# de #. Yo no viviría ahí.","That is not a tower. That is gravel.":"Eso no es una \
-torre. Es grava.","Good enough to live in.":"Suficiente para vivir.","Straight. I am moving in.":"Recta. Me mudo.","It leans. People will come and take pictures.":"Está inclinada. \
-Vendrá gente a hacer fotos.","He is not even here. That is so like him.":"Ni siquiera está aquí. Muy propio de él.","I was here first.":"Yo estaba primero.","Same time?":"¿A la\
- misma hora?","This changes nothing.":"Esto no cambia nada.","Hello, wall. You look well.":"Hola, pared. Tienes buen aspecto.","From up there you can see one thing that people buil\
-t. It was me.":"Desde ahí arriba se ve una cosa hecha por personas. Era yo.","It got out.":"Se ha escapado.","It bit me. New high score, though.":"Me ha mordido. Pero nuevo récord\
-.","I feel fast today.":"Hoy me siento rápido.","Do not ask who does the work.":"No preguntes quién hace el trabajo.","Turned me off and on again. A classic.":"Me apagó y me ence\
-ndió. Un clásico.","And what do you want?":"¿Y tú qué quieres?","Promoted.":"Ascendido.","I only clicked on one thing.":"Solo hice clic en una cosa.","# of #. I have a new too\
-lbar now.":"# de #. Ahora tengo una barra de herramientas nueva.","I have won eleven telephones.":"He ganado once teléfonos.","All closed. You are my firewall.":"Todas cerradas. E\
-res mi cortafuegos.","The corner!":"¡La esquina!","He is offline. Typical.":"Está desconectado. Típico.","Nice corners.":"Bonitas esquinas.","Nice weather.":"Buen tiempo.","That\
- tickled.":"Eso hacía cosquillas.","We never speak of this.":"De esto no se habla.","My screen is fine. Nobody asked, but it is fine.":"Mi pantalla está bien. Nadie ha preguntado,\
- pero está bien.","Up there I am just fog.":"Ahí arriba solo soy niebla.","Why did the magma leave the volcano? It needed to vent.":"¿Por qué se fue el magma del volcán? Necesita\
-ba desahogarse.","I would tell you a joke about sediment, but it takes ages to settle.":"Te contaría un chiste de sedimentos, pero tarda siglos en asentarse.","What does a rock ca\
-ll its best friend? A boulder brother.":"¿Cómo llama una roca a su mejor amigo? Mi colega de piedra.","My favourite music? Rock. My second favourite? Slower rock.":"¿Mi música fa\
-vorita? El rock. ¿La segunda? El rock lento.","I am not lazy. I am igneously resting.":"No soy vago. Estoy petrificado.","Typical.":"Típico.","I knew it.":"Lo sabía.","Again?":"\
-¿Otra vez?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"¡Eh!","Not me!":"¡Yo no he sido!","Ha!":"¡Ja!","Ohhh!":"¡Ohhh!","Aha!":"¡Ajá!","Really?":"¿En serio?","Case closed.":"Caso cerr\
-ado.","Need help?":"¿Necesitas ayuda?","Sorry!":"¡Perdón!","Oops!":"¡Ups!","Oh no!":"¡Oh, no!","Good morning…":"Buenos días…","Yum!":"¡Ñam!","BOO!":"¡BU!","That is two\
- coins.":"Son dos monedas.","I nearly had it. Since 1904.":"Casi lo tenía. Desde 1904.","The moon is a lamp.":"La luna es una lámpara.","You owe me ten coins.":"Me debes diez mon\
-edas.","You are always wrong.":"Siempre te equivocas.","Three.":"Tres.","Two.":"Dos.","Only for the pure of heart.":"Solo para los puros de corazón.","Four.":"Cuatro.","Five.":"Ci\
-nco.","That one is a bin.":"Ese es un cubo de basura.","It has a hat.":"Tiene sombrero.","It was never three.":"Nunca fueron tres.","Finally we agree.":"Por fin estamos de acuerdo.",
-"I am a brick.":"Soy un ladrillo.","I am the weather.":"Soy el tiempo.","Was that the second one?":"¿Ese era el segundo?","Missed again.":"Otra vez fallé.","Missed.":"Fallé.","G\
-ot it!":"¡Lo tengo!","It was THIS big!":"¡Era ASÍ de grande!","Me?!":"¡¿Yo?!","It was YOU!":"¡Fuiste TÚ!","Our take on OpenCode: a small house on two legs, and somebody is h\
-ome":"Nuestra versión de OpenCode: una casita con dos piernas, y hay alguien en casa","the OpenCode logo":"el logotipo de OpenCode","the OpenCode project":"el proyecto OpenCode","\
-We have a pool now.":"Ahora tenemos piscina.","Pie from the window sill":"Tarta del alféizar","Very big pickle":"Pepinillo enorme",Sandwich:"Sándwich","Soup of the day":"Sopa del\
- día","Noodles to take away":"Fideos para llevar",Telescope:"Telescopio","Watering can":"Regadera","His own key":"Su propia llave","Welcome mat":"Felpudo",Record:"Disco","Lost dom\
-ino":"Ficha de dominó perdida","Just the house":"Solo la casa",Weathercock:"Veleta",Aerial:"Antena","A cat on the roof":"Un gato en el tejado","Washing day":"Día de colada","Hous\
-e number":"Número de casa",Curtains:"Cortinas",Ivy:"Hiedra","Open for business":"Abierto al público","Somebody is stuck in the chimney":"Hay alguien atascado en la chimenea",Wreath:"\
-Corona de adviento","Lucky horseshoe":"Herradura de la suerte",Lovebirds:"Tortolitos","Stork and nest":"Cigüeña y nido","Easter ears":"Orejas de Pascua",Parasol:"Sombrilla","Swal\
-lows, about to leave":"Golondrinas a punto de irse","She missed the turn":"No tomó bien la curva","Firework stand":"Soporte de fuegos artificiales","Love lock":"Candado del amor",
-Birdhouse:"Casita para pájaros","Easter rabbit":"Conejo de Pascua","Beach hut":"Caseta de playa","Tree house":"Casa del árbol","Haunted house":"Casa encantada",Igloo:"Iglú","Gin\
-gerbread house":"Casa de jengibre","Arcade machine":"Máquina recreativa","Fridge with a light in it":"Nevera con luz dentro","Safe house":"Casa blindada",Paper:"Papel",Night:"Noch\
-e",Oak:"Roble",Barn:"Granero",Harbour:"Puerto",Plum:"Ciruela",Gold:"Oro","Have somebody in":"Recibir a alguien","Throw a house party":"Dar una fiesta en casa","Take the train":"Tom\
-ar el tren","Play the accordion":"Tocar el acordeón","Clear the path":"Despejar el camino","Declare himself open":"Declararse abierto","He sees it now":"Ahora lo ve","It is rainin\
-g, but only in there, and it is green":"Está lloviendo, pero solo ahí dentro, y es verde","A light for the ships":"Una luz para los barcos","Somebody out there is looking for the\
- way home":"Ahí fuera alguien busca el camino a casa","How do I leave this":"Cómo se sale de esto","It is easy to get in":"Entrar es fácil","The magic word":"La palabra mágica",
-"You have to ask properly":"Hay que pedirlo bien","Now there are two":"Ahora hay dos","Open source means that anybody may do this to him":"Código abierto significa que cualquiera p\
-uede hacerle esto","Bigger on the inside":"Más grande por dentro","How many fit in there?":"¿Cuántos caben ahí?","On chicken legs":"Sobre patas de gallina","He has a relative i\
-n the woods":"Tiene un pariente en el bosque","Huff, and also puff":"Soplaré, y también resoplaré","His third cousin was made of straw":"Su primo tercero era de paja","Across th\
-e courtyard":"Al otro lado del patio","It is hot, he has nothing to do, and there are other windows":"Hace calor, no tiene nada que hacer y hay otras ventanas","One of these times":"\
-Una de estas veces","He is quicker than a hammer":"Es más rápido que un martillo","He is behind you":"Está detrás de ti","The window is just the right size for a small theatre":"\
-La ventana tiene el tamaño justo para un teatrillo","The window seat":"Asiento de ventanilla","Not every house stays where it is":"No todas las casas se quedan donde están","Ther\
-e are other tenants":"Hay otros inquilinos","Going up?":"¿Sube?","Forty degrees":"Cuarenta grados","Somebody has to do the washing":"Alguien tiene que hacer la colada","Indoor poo\
-l":"Piscina cubierta","He left the tap running":"Se dejó el grifo abierto","Whatever this is":"Sea lo que sea esto","Somebody painted him with an apple in the way":"Alguien lo pin\
-tó con una manzana de por medio","All the way down":"Hasta el fondo","What does a house with somebody in it have in it?":"¿Qué tiene dentro una casa con alguien dentro?","Wait f\
-or it":"Espera, espera","There is a handle on the side, and a tune you know":"Hay una manivela a un lado y una melodía que conoces","Read it before you press enter":"Léelo antes d\
-e pulsar Intro","The shortest way to a very big garden":"El camino más corto a un jardín muy grande","The best colleague he has":"Su mejor colega","It never says a word, and it i\
-s always right":"Nunca dice nada y siempre tiene razón","Yes, it runs on him":"Sí, funciona en él","It runs on everything with a screen":"Funciona en todo lo que tenga pantalla",
-"Can we have it back?":"¿Nos la devuelves?","The children next door have a good left foot":"Los niños de al lado tienen buena zurda",Wherefore:"¿Por qué eres tú?","A window, a\
- moon, and somebody below with a lute":"Una ventana, una luna y alguien abajo con un laúd","We missed you today":"Hoy no te hemos encontrado","He was in the whole day":"Estuvo en \
-casa todo el día","Semi-detached":"Casa pareada","A room with a view":"Una habitación con vistas","One for every day":"Una para cada día","Dress him warmly, and count to twenty-\
-four":"Abrígalo y cuenta hasta veinticuatro","Through the wardrobe":"Por el armario","In the cold months the wardrobe is longer than it looks":"En los meses fríos el armario es má\
-s largo de lo que parece","Left out to cool":"Puesta a enfriar","Give him 10 pies":"Dale 10 tartas","Ding dong ditch":"Llamar y salir corriendo","Ring his doorbell 25 times":"Llama\
- a su timbre 25 veces","Open house":"Puertas abiertas","Give him the welcome mat 5 times":"Dale el felpudo 5 veces","Best kept window box":"La jardinera mejor cuidada","Give him th\
-e watering can 5 times":"Dale la regadera 5 veces","Under one roof":"Bajo un mismo techo","Try on everything for the roof":"Prueba todo lo que hay para el tejado","Moving house":"D\
-e mudanza","Read the manual":"Lee el manual","Find how to leave, how to ask, the other one and the empty lot":"Encuentra cómo salir, cómo pedir, el otro y el solar vacío","Seven\
- coats of paint":"Siete manos de pintura","On the roof":"En el tejado","On the front":"En la fachada","It ends well. They get a bigger kitchen.":"Acaba bien. Consiguen una cocina m\
-ás grande.","Chapter one: the door. Chapter two: the window.":"Capítulo uno: la puerta. Capítulo dos: la ventana.","The butler lived in the wall the whole time.":"El mayordomo v\
-ivió en la pared todo el tiempo.","A thriller about damp. I could not put it down.":"Un thriller sobre humedades. No pude soltarlo.","It says: location, location, location.":"Dice\
-: ubicación, ubicación, ubicación.","The cat did it. The one on the roof.":"Fue el gato. El del tejado.","$! Behind you!":"¡$! ¡Detrás de ti!","Come in and sit down.":"Pasa y\
- siéntate.","I saw everything.":"Lo vi todo.","I had the light on.":"Tenía la luz encendida.","It is open. Mind the step.":"Está abierto. Cuidado con el escalón.","That was two\
- tickets.":"Eso fueron dos billetes.","That was not the bathroom.":"Eso no era el baño.","There is somebody in here.":"Está ocupado.","Semi-detached. Very sought after.":"Pareada\
-. Muy solicitada.","Lovely view up there. Terrible heating.":"Bonitas vistas ahí arriba. Pésima calefacción.","And no neighbours at all.":"Y ni un solo vecino.","Nobody about. M\
-ore soup for me.":"No hay nadie. Más sopa para mí.","Is this a bad time?":"¿Vengo en mal momento?","Never. Mind the step.":"Nunca. Cuidado con el escalón.","This one is for you\
-. It is not a hat. I checked.":"Este es para ti. No es un sombrero. Lo he mirado.","A small surprise, and it has your name on it.":"Una pequeña sorpresa, y lleva tu nombre.","No r\
-ush. But there is a parcel for you.":"Sin prisa. Pero hay un paquete para ti.","Honk. Your parcel. I only bit it once.":"Honk. Tu paquete. Solo lo he mordido una vez.","Your parcel\
-. I did not swallow it. It was hard.":"Tu paquete. No me lo he tragado. Me ha costado.","A parcel for you. Very good corners.":"Un paquete para ti. Muy buenas esquinas.","Air mail \
-for you.":"Correo aéreo para ti.","It did not fit through my door. So it must be yours.":"No cabía por mi puerta. Así que será tuyo.","A parcel for you!":"¡Un paquete para ti!",
-"A dragon! Stand behind me!":"¡Un dragón! ¡Poneos detrás de mí!","Woof!":"¡Guau!","Shoo!":"¡Fuera!","That is not my lance.":"Esa no es mi lanza.","Good boy.":"Buen chico.","\
-Oh! The king!":"¡Oh! ¡El rey!","Halt! Who went there?":"¡Alto! ¿Quién iba?","Halt! Who goes there?":"¡Alto! ¿Quién va?","Oh, it is you. You may pass.":"Ah, eres tú. Puedes \
-pasar.","Me!":"¡Yo!","Arise! From now on you are a knight.":"¡Levántate! Desde ahora eres caballero.","Fortune cookie":"Galleta de la fortuna","Paper hat":"Gorro de papel","Pale\
-tte cookie":"Galleta paleta","Paper clip":"Clip",Beret:"Boina","Memory stick":"Memoria RAM","Little fan":"Pequeño ventilador","Use every kind of thing you are given":"Usa cada tip\
-o de cosa que te den","Click 100 times":"Haz clic 100 veces","Break off 10 naps":"Interrumpe 10 siestas","Team work":"Trabajo en equipo","Hat trick":"Truco del sombrero","Photo fin\
-ish":"Foto de llegada","Win a race":"Gana una carrera","Safe hands":"Manos seguras","Save a shot at the goal":"Para un tiro a puerta",Encore:"Otra, otra","Play in the band":"Toca e\
-n la banda","Top heavy":"Mucho peso arriba","Be part of a tower":"Forma parte de una torre","To the rescue":"Al rescate","Be heroes together":"Sed héroes juntos","One more page":"\
-Una página más","Listen to a story together":"Escuchad un cuento juntos","Round the fire":"Alrededor del fuego","Sit at the campfire with the others":"Siéntate junto a la hoguera\
- con los demás","A nest":"Un nido","That is MY nest.":"Ese nido es MÍO.","Out. Now.":"Fuera. Ya.","I built that. Myself.":"Lo hice yo. Yo solo.","Excuse me?":"¿Perdona?","Mine.":"\
-Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"Como debe ser.","Then nobody gets it.":"Entonces no es para nadie.","My nest, my rules.":"\
-Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","A mallard wi\
-th manners. He brings back what Gus took":"Un ánade real con modales. Devuelve lo que se llevó Gus","At last, a proper pond.":"Por fin, un estanque de verdad.",Peas:"Guisantes","\
-Cucumber sandwich":"Sándwich de pepino","Cherry tart":"Tartaleta de cerezas","His post":"Su correo","Long novel":"Novela larga","Flat stone":"Piedra plana","Paper boat":"Barco de \
-papel","Croquet ball":"Bola de croquet",Brush:"Cepillo",Cravat:"Fular",Pearls:"Perlas","Bowler hat":"Bombín",Cap:"Gorra",Deerstalker:"Gorra de detective","Straw boater":"Sombrero \
-de paja",Sparkler:"Bengala","A rose, held with care":"Una rosa, sujeta con cuidado","A frog who likes it there":"Una rana que está a gusto ahí","Egg cosy":"Cubrehuevos","Knotted \
-handkerchief":"Pañuelo con nudos","A leaf that fell on him":"Una hoja que le cayó encima","A bat, asleep":"Un murciélago dormido","Bottle of bubbly":"Botella de espumoso","Jack \
-of hearts":"Jota de corazones","A whole pond":"Un estanque entero",Carrot:"Zanahoria","Bathing suit of 1900":"Traje de baño de 1900",Scarecrow:"Espantapájaros",Phantom:"Fantasma",
-Nutcracker:"Cascanueces","Dinner jacket":"Esmoquin",Tweed:"Tweed","Flying ace":"As de la aviación","Swan, one day":"Cisne, algún día","The masked mallard":"El ánade enmascarado",
-"Real devil":"Diablo de verdad","Duke with a wig":"Duque con peluca",Mallard:"Ánade real","Brown, like his mother":"Marrón, como su madre",Tufted:"Porrón moñudo",Mandarin:"Mand\
-arín","Play the violin":"Tocar el violín","Be the devil for once":"Ser el diablo por una vez","Dive in":"Zambullirse","Walk the red carpet":"Pasear por la alfombra roja","Have te\
-a":"Tomar el té","Throw down the glove":"Arrojar el guante","Share his bread":"Compartir su pan","Bring back what Gus took":"Devolver lo que se llevó Gus","Duck, or rabbit":"Pato\
- o conejo","An old picture has two answers":"Un dibujo antiguo tiene dos respuestas","Made in 1739":"Hecho en 1739","Somebody in France built one that could eat":"Alguien en Franci\
-a construyó uno que comía","Lost at sea":"Perdido en el mar","A ship lost a box in 1992, and they are still arriving":"Un barco perdió una caja en 1992, y todavía siguen llegando",
-"Number seven":"Número siete","There is a game like this at the fair":"Hay un juego así en la feria","A dip before breakfast":"Un chapuzón antes del desayuno","Some people keep \
-it in the bank. He swims in it":"Algunos lo guardan en el banco. Él nada en ello","The name is Dunk":"Me llamo Dunk","Shaken, and he would rather not have been":"Agitado, y habría\
- preferido que no","She does not say much":"Ella no dice gran cosa","He has met somebody. She is a bit wooden":"Ha conocido a alguien. Es un poco de madera","The case of the wet fe\
-et":"El caso de los pies mojados","Somebody has been here, and left tracks":"Alguien ha estado aquí y ha dejado huellas","The last plane":"El último avión","There is fog, and so\
-mebody has to stay":"Hay niebla, y alguien tiene que quedarse",Manners:"Modales","He never goes out without his umbrella":"Nunca sale sin su paraguas","He went for a swim":"Se fue \
-a nadar","It is a hot day in Derbyshire":"Hace calor en Derbyshire","One more song":"Una canción más","The water is rising, and he plays on":"El agua sube y él sigue tocando","T\
-here was room for two":"Había sitio para dos","It is only a door, but it floats":"Solo es una puerta, pero flota","The other Dunk":"El otro Dunk","Even a gentleman has another sid\
-e. He keeps it in a bottle":"Hasta un caballero tiene otro lado. Él lo guarda en una botella","The dance of the rolls":"La danza de los panecillos","Two forks, two rolls, and time\
- until dinner":"Dos tenedores, dos panecillos y tiempo hasta la cena","A perfectly normal walk":"Unos andares de lo más normales","There is a ministry for this":"Hay un ministerio\
- para esto","No room, no room":"No hay sitio, no hay sitio","It is always six o'clock there":"Allí siempre son las seis","After you":"Tú primero","There is a puddle in the way of\
- somebody small":"Hay un charco en el camino de alguien pequeño","Things fall down":"Las cosas se caen","He sits under a tree and thinks of nothing":"Se sienta bajo un árbol y no \
-piensa en nada","A mistake on the sign":"Un error en el cartel","It is the season for something. But for what?":"Es temporada de algo. ¿Pero de qué?","The most famous photograph":"\
-La fotografía más famosa","Something has been seen in the loch":"Se ha visto algo en el lago","That is the question":"Esa es la cuestión","He has an egg, a collar and a great de\
-al to say":"Tiene un huevo, una gorguera y mucho que decir","The wind has turned":"El viento ha cambiado","When it does, he takes his umbrella and goes":"Cuando cambia, coge su par\
-aguas y se va","Every day at eleven":"Todos los días a las once","It starts at the lift and ends at the fountain":"Empieza en el ascensor y acaba en la fuente","Good heavens":"Cie\
-lo santo","Something large and yellow is in the harbour":"Hay algo grande y amarillo en el puerto","Somebody said duck":"Alguien ha dicho pato","Higher than ducks go":"Más alto de \
-lo que vuelan los patos","One of a kind":"Único en su especie","He needs something warm to wear, and a moment":"Necesita ropa de abrigo y un momento","The same, in white":"Lo mism\
-o, en blanco","Dress him for the snow, and he has company soon":"Vístelo para la nieve y pronto tendrá compañía","It was a puddle yesterday":"Ayer era un charco","He needs some\
-thing warm to wear, and he should have looked first":"Necesita ropa de abrigo, y debería haber mirado antes","When the clock strikes twelve":"Cuando el reloj da las doce","Dress h\
-im warmly, and wait until the toys wake up":"Abrígalo y espera a que despierten los juguetes","One, two, three, and bow":"Un, dos, tres y reverencia","A duke has to know the steps":"\
-Un duque tiene que saberse los pasos","Lost and found":"Objetos perdidos","Let him bring back your key 5 times":"Deja que te devuelva la llave 5 veces","Better than bread":"Mejor q\
-ue el pan","Give him 10 helpings of peas":"Dale 10 raciones de guisantes","Yours sincerely":"Atentamente","Give him his post 5 times":"Dale su correo 5 veces","Tea at four":"El té \
-de las cuatro","Have tea with him 10 times":"Toma el té con él 10 veces","I beg your pardon":"Le ruego que me disculpe","A life at sea":"Una vida en el mar","See him with the ban\
-d, on the door and among the lost ones":"Míralo con la banda, en la puerta y entre los perdidos","He takes it off to nobody":"No se lo quita ante nadie","Every duck on the pond":"\
-Todos los patos del estanque","Dear sir, your goose is in my pond again.":"Muy señor mío: su ganso está otra vez en mi estanque.","My aunt writes. She has been to a lake.":"Escr\
-ibe mi tía. Ha estado en un lago.","They thank me for the shoe. It was no trouble.":"Me dan las gracias por el zapato. No fue molestia.","With the kindest regards, and one feather\
-.":"Con un cordial saludo y una pluma.","An invitation! It says to bring no bread.":"¡Una invitación! Dice que no lleve pan.","It is from Gus. It says honk.":"Es de Gus. Dice hon\
-k.","This came for you. I have not opened it.":"Ha llegado esto para ti. No lo he abierto.","I signed for it. I hope that was all right.":"He firmado por ello. Espero que no te imp\
-orte.","Ah yes. Wings.":"Ah, sí. Las alas.","I beg your pardon!":"¡Usted perdone!","No harm done.":"No ha sido nada.","That was on purpose, was it?":"Eso ha sido a propósito, ¿ve\
-rdad?","Oh?":"¿Oh?","Pardon me! Behind you!":"¡Perdona! ¡Detrás de ti!","Are you hurt?":"¿Te has hecho daño?","Gus. Really.":"Gus. Por favor.","Well played.":"Bien jugado.","\
-Sir, this cannot go on.":"Caballero, esto no puede seguir así.","I brought a second one.":"He traído otro.","I shall take that as an apology.":"Lo tomaré como una disculpa.","Wo\
-uld you care for some bread?":"¿Te apetece un poco de pan?","Please, have mine as well.":"Por favor, toma también el mío.","Why?":"¿Por qué?","I have time.":"Tengo tiempo.","T\
-hank you, Gus.":"Gracias, Gus.",Gus:"Gus","I believe this is yours.":"Creo que esto es tuyo.","Same time tomorrow.":"Mañana a la misma hora.","Good heavens.":"Cielo santo.","Lovel\
-y chap. Hardly said a word.":"Un tipo encantador. Apenas dijo una palabra.","Somebody said duck. I said: yes?":"Alguien dijo pato. Yo dije: ¿sí?","One does feel rather small up t\
-here.":"Uno se siente bastante pequeño ahí arriba.","I waved. Nobody was in.":"Saludé. No había nadie.","Oh, a pond!":"¡Oh, un estanque!","It was three centimetres deep.":"Ten\
-ía tres centímetros de profundidad."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
+Jugar al fútbol",all_copy:"Imitarse",all_band:"Formar una banda",all_listen:"Escuchar música",all_housecall:"Visitar la casita",all_carol:"Cantar un villancico",all_story:"Contar\
+ una historia de miedo",all_photo:"Hacerse una foto de grupo",all_yawn:"Contagiar un bostezo",all_share:"Compartir algo",all_sit:"Sentarse juntos",all_huff:"Enfurruñarse",all_block:"\
+Estorbar el paso",all_unplug:"Desenchufar el cable",all_soak:"Llover sobre alguien",all_shock:"Dar un pequeño calambre",all_behind:"Tocar y esconderse",all_shove:"Empujar a alguie\
+n",all_steal:"Robar el protagonismo",all_court:"Pasar un día en la corte",all_dragon:"Conocer al dragón",friendsWith:"Amigos: {names}.",rivalsWith:"No se habla con {names}.",noTies:"\
+Todavía no hay amigos ni rivales. Eso llega con lo que hacen juntos.",hush:"Silencio por ahora, solo asoman por el borde",unhush:"Terminar el silencio",stats:"Ha comido {fed} vece\
+s, ha jugado {played} veces, días seguidos: {days}.",peckish:"Comería algo.",content:"Bien alimentado.",secrets:"Secretos",secretsHelp:"Ocurren solos, o cuando haces algo ingenio\
+so. El interruptor dice si uno puede aparecer por su cuenta.",secretsNone:"Ocurren solos, o cuando haces algo ingenioso. Aquí tienes una pista de cada uno.",toGo:"faltan {n}",allFound:"\
+Todos encontrados",play:"Ver",byItself:"Por su cuenta",byItselfOf:"{name} aparece por su cuenta",replay:"Ver otra vez {name}",achievements:"Logros",achievementsHelp:"Cada uno es un\
+a medalla. La mayoría empieza en bronce y sigue con plata y oro.",medal_none:"Aún sin conseguir",medal_bronze:"Bronce",medal_silver:"Plata",medal_gold:"Oro",reached:"Conseguido",
+progressOf:"{n} de {all}",wardrobe:"Atuendos",tryOn:"Probar {name}",tryStop:"Quitar",sealed:"Un gracias por una propina",sealedTip:"Propina",sealedGo:"Leer su carta",wearsNow:"Llev\
+a: {what}",tryHelp:"Haz clic en algo para probarlo. Solo pagas para quedártelo.",pickHelp:"Un sombrero, una bufanda y más cosas se pueden combinar.",rarity_common:"Común",rarity_uncommon:"\
+Poco común",rarity_rare:"Raro",rarity_epic:"Épico",rarity_legendary:"Legendario",wear_head:"Cabeza",wear_neck:"Cuello",wear_hand:"Mano",wear_full:"Disfraces",colours:"Colores",backs:"\
+Fondos",backLook:"Mirar {name}",backNow:"Fondo: {what}",backHelp:"Se ve aquí detrás de ellas. Cada mascota tiene el suyo.",backTrip:"Un viaje se paga una vez y luego pueden ir to\
+das.",backStop:"Volver",back_cave:"Cueva de lava",back_rainforest:"Selva",back_spring:"Aguas termales",back_pond:"Estanque del pueblo",back_harbour:"Puerto",back_site:"Obra",back_river:"\
+Mañana junto al río",back_clouds:"Sobre las nubes",back_street:"Calle al anochecer",back_room:"Habitación",back_meadow:"Prado",back_beach:"Playa",back_city:"Azotea en la ciudad",
+back_desert:"Desierto",back_woods:"Bosque mágico",back_cabin:"Auroras boreales",back_seafloor:"Fondo del mar",back_moon:"Luna",back_throne:"Salón del trono",hiddenNow:"El modo si\
+lencioso los oculta ahora mismo.",group_who:"Mascotas",group_where:"Lugares",group_does:"Conducta",group_sound:"Sonido",group_progress:"Progreso",group_app:"App",sWho:"Quién está a\
+quí",sCredits:"Créditos",sTips:"Dejar una propina",letterTo:"Hola:",letter:"vivimos aquí gratis, y así seguirá siendo. DumiFlex nos dibuja, construye nuestros juguetes y limpia l\
+o que Gus va dejando. Si te gusta tenernos cerca, una propina nos llena a todos de orgullo.",letterFrom:"De parte de todos",tipAsk:"¿Has dejado una? Entonces nos ponemos guapos par\
+a ti.",tipped:"He dejado una propina",tipThanks:"¡Gracias! Nos hemos puesto nuestras mejores galas: un traje real para cada uno, en Atuendos.",website:"Sitio web",problem:"Informa\
+r de un problema",impressum:"Impressum",sOwn:"Tus propias mascotas",ownHelp:"Añade una que haya hecho alguien, o haz una tú: una imagen con unas pocas animaciones y una lista de lo\
+ que sabe hacer. Sin programar.",ownAdd:"Añadir una mascota",ownDrop:"o suelta aquí su archivo: un .mascot, una mascota de Codex o una hoja de Aseprite con su JSON",ownGuide:"Cóm\
+o hacer una",ownLooking:"Mirándolo…",ownBy:"de {name}",ownFrom_codex:"De una mascota de Codex",ownFrom_aseprite:"De Aseprite",ownHas:"Dibujado: {n} animaciones. Lo demás se hace\
+ con ellas.",ownHasOne:"Dibujado: 1 animación. Lo demás se hace con ella.",ownExtras:"Trae: {list}.",ownN_wear:"atuendos",ownN_things:"cosas",ownN_foods:"bocaditos",ownN_secrets:"\
+secretos",ownN_scenes:"escenas con los demás",ownN_acts:"movimientos especiales",ownShow:"Mostrar",ownShow_idle:"De pie",ownShow_walk:"Andando",ownShow_writing:"Trabajando",ownShow_waiting:"\
+Te necesita",ownShow_done:"Terminado",ownShow_failed:"Salió mal",ownShow_asleep:"Durmiendo",ownShow_party:"Bailando",ownIn:"Dejar entrar a {name}",ownInstead:"Sustituir a {name}",
+ownInsteadHelp:"{name} ya está aquí. La nueva conserva su nivel, sus bocaditos y sus secretos.",ownNo:"Ahora no",ownBad:"Esta todavía no puede mudarse",ownBadHelp:"Arregla esto \
+en el archivo y vuelve a soltarlo aquí:",ownTips:"Funciona. Algo podría mejorar:",ownMore:"Y {n} más.",ownFull:"No se ha podido guardar: {why}",ownHere:"Guardada solo en este na\
+vegador. Guárdala como archivo para usarla en otro sitio.",ownSave:"Guardar archivo",ownSaveOf:"Guardar {name} como archivo",ownOut:"Quitar",ownOutOf:"Quitar a {name}",ownSure:"¿Q\
+uitar a {name}? Su nivel y sus secretos se guardan por si vuelve; el archivo, no.",ownYes:"Sí, quitar",ownKeep:"Conservar",ownBroken:"{file} está guardado, pero no se puede usar:",
+sSound:"Sonido",soundOn:"Activar el sonido",soundOff:"Desactivar el sonido",sound:"Volumen",soundHelp:"Lo alto que suenan todos. Abajo del todo es apagado, y no hacen ruido mientra\
+s escribes ni en el modo silencioso.",ears:"Estéreo o simple",earsHelp:"En estéreo suena del lado en el que están. En simple suena igual en los dos oídos.",ears_stereo:"Estéreo",
+ears_single:"Simple",volume:"Volumen",size:"Tamaño",size_small:"Diminuto",size_compact:"Pequeño",size_medium:"Mediano",size_large:"Grande",size_huge:"Enorme",places:"Adónde puede\
+n ir",place_box:"Cuadro de mensaje",place_floor:"Parte inferior de la ventana",place_sidebar:"Barra lateral",place_chat:"Tus mensajes en el chat",place_cards:"Tarjetas de la página\
+ de inicio y de la barra lateral",place_panel:"Tarjetas junto al chat",place_ceiling:"Bajo la barra de título y las tarjetas junto al chat (solo los que saben colgarse)",placesHelp:"\
+Haz clic en los sitios adonde pueden ir. Los mensajes y la página de inicio son para los que vuelan, pero puedes poner ahí a cualquiera.",lastPlace:"Necesitan al menos un sitio",
+map_box:"Cuadro de mensaje",map_floor:"Borde inferior",map_sidebar:"Barra lateral",map_chat:"Mensajes",map_cards:"Inicio",map_panel:"Junto al chat",map_ceiling:"Barra de título",wander:"\
+Cuánto pasean",wander_none:"Nada",wander_little:"Un poco",wander_some:"Algo",wander_lots:"Por todas partes",side:"Lado de casa",side_auto:"Automático",side_left:"Izquierda",side_middle:"\
+Centro",side_right:"Derecha",sideHelp:"Arrastra una mascota para darle su propio sitio.",things:"Cosas por el suelo",thingsHelp:"Todas las mascotas juntas.",shake:"Sacudir también \
+la ventana cuando cae algo pesado",shakeHelp:"Las mascotas saltan por los aires de todos modos.",panel:"Abrir este panel en",panel_side:"La barra lateral",panel_window:"Una ventana\
+ pequeña",panelHelp:"Sin un chat abierto no hay barra lateral, así que se abre como ventana.",tabTitle:"Mascotas",tabHelp:"Dales de comer, vístelas, mira sus secretos",tidy:"Rec\
+ogido después de",helpers:"Ayudantes para subagentes",min:"{n} min",never:"Nunca",surprisesOften:"Los secretos ocurren",surprises_never:"Nunca",surprises_rarely:"Rara vez",surprises_sometimes:"\
+A veces",surprises_often:"A menudo",quiet:"Modo silencioso",quiet_off:"Desactivado",quiet_calm:"Quietos",quiet_peek:"Solo asomarse",quiet_hidden:"Ocultar",quietTyping:"Quietos mien\
+tras escribo",quietHours:"Horas de silencio",quietHoursHelp:"Entre estas horas solo asoman por el borde.",from:"De",to:"A",bubbles:"Bocadillos de texto",eyes:"Mirar el puntero",company:"\
+Hacerme compañía mientras escribo",through:"Los clics los atraviesan",throughHelp:"Aún puedes abrir esto desde Complementos.",season:"Vestirse según la temporada",unlocked:"Abr\
+irlo todo ahora",unlockedHelp:"Todas las mascotas, atuendos, colores y bocaditos",snail:"Correo caracol",snailHelp:"Mientras trabajas, un caracol trae un hatillo, como mucho dos ve\
+ces al día. El primero de cada día lleva tu moneda del día.",snailLeft:"El próximo hatillo está a {n} minutos activos.",snailReady:"Un hatillo espera a que lo abras.",snailDone:"\
+Eso es todo por hoy. Mañana el caracol vuelve a ponerse en camino.",snailNext:"El hatillo {next} trae algo que no se puede comprar. Hasta ahora has tenido {had}.",snailOdds:"Siemp\
+re de {a} a {b} bocaditos. Además: monedas {coins} %, común {common} %, poco común {uncommon} %, raro {rare} %, épico {epic} %, legendario {legendary} %. Nada se repite, y al menos\
+ uno de cada {sure} hatillos trae algo para siempre.",hunger:"Tener hambre de vez en cuando",earn:"Ganar bocaditos",sleep:"Dormirse después de",reset:"Restablecer los ajustes",resetHelp:"\
+Como al principio. Las mascotas y el progreso se quedan.",resetDo:"Restablecer",sAgain:"Empezar de nuevo",againHelp:"Borra el nivel, los bocaditos, los atuendos, los secretos y los\
+ logros. Los nombres y los ajustes se quedan. Si empiezas de nuevo con todas, también se vacía el monedero y vuelves a elegir la primera.",againAll:"Todas",againSure:"¿Empezar de\
+ nuevo con {name}? No se puede deshacer.",againSureAll:"¿Empezar de nuevo con todas las mascotas? No se puede deshacer.",againYes:"Sí, empezar de nuevo",againNo:"Conservarlo todo",
+basedOn:"{name} es una mascota hecha por fans e inspirada en {what}. Sin relación con {owner}.",inspiredBy:"Algunos trucos de {name} están inspirados en {what}. Sin relación con e\
+llos.",credits:"Muchos huevos de Pascua y disfraces son un guiño a películas, juegos y memes.",creditsAll:"Todos los créditos",fromPlugin:"Del complemento {name}",addons:"De otr\
+os complementos",addonsHelp:"Si desactivas uno, no queda nada suyo aquí. Lo comprado se conserva.",addonTells:"Les cuenta lo que está pasando.",brings_places:"lugares",brings_outfits:"\
+atuendos",brings_colours:"colores",brings_snacks:"bocaditos",brings_tricks:"trucos",brings_mascots:"mascotas",forget:"Todos a casa",forgetHelp:"Después de haberlos arrastrado",forgetDo:"\
+Mandar"},texts:{"A small boulder with a big hat":"Una roca pequeña con un sombrero grande","the mascot of Basalt":"la mascota de Basalt","the Basalt project":"el proyecto Basalt",
+"Ember crystal":"Cristal de brasa","Frost crystal":"Cristal de escarcha",Amethyst:"Amatista","Slice of cake":"Trozo de tarta","Mug of lava":"Taza de lava",Scroll:"Pergamino",Marshmallow:"\
+Malvavisco",Star:"Estrella",Present:"Regalo",Book:"Libro","Strange mushroom":"Seta extraña","Sleeping pebble":"Guijarro dormido","Orange hat":"Sombrero naranja","Woolly hat":"Gorr\
+o de lana","Frost hat":"Sombrero de escarcha","Santa hat":"Gorro de Navidad","Straw hat":"Sombrero de paja","Party hat":"Gorro de fiesta","Apprentice hat":"Sombrero de aprendiz","T\
+op hat":"Chistera","Miner helmet":"Casco de minero","Pilgrim hat":"Sombrero de peregrino",Flowers:"Flores",Crown:"Corona","No hat":"Sin sombrero","Midnight hat":"Sombrero de median\
+oche","Meadow hat":"Sombrero de pradera","Hat with ears":"Sombrero con orejas","Hat of leaves":"Sombrero de hojas","Pumpkin head":"Cabeza de calabaza","Blue scarf":"Bufanda azul","\
+Bow tie":"Pajarita",Amulet:"Amuleto","Jester collar":"Cuello de bufón",Neckerchief:"Pañuelo","Golden bell":"Cascabel dorado","Flower garland":"Collar de flores","Potion on a cord":"\
+Poción con cordón","Long beard":"Barba larga","Ember staff":"Bastón de brasa","Lantern staff":"Bastón farol","Ice staff":"Bastón de hielo","Candy cane":"Bastón de caramelo","\
+Living staff":"Bastón vivo","Amethyst staff":"Bastón de amatista","Moon staff":"Bastón lunar","Heart staff":"Bastón de corazón","Ice lolly staff":"Bastón de polo",Overgrown:"\
+Cubierto de maleza","Hooded knight":"Caballero encapu­chado","Rock hero":"Héroe de roca","Disco ball":"Bola de discoteca","Rose crystal":"Cristal rosa","Cactus in bloom":"Cactus \
+en flor","Fresh from the egg":"Recién salido del huevo","Beach ball":"Pelota de playa",Acorn:"Bellota","Bubbling cauldron":"Caldero burbu­jeante",Snowman:"Muñeco de nieve","Chri\
+stmas pudding":"Pudin de Navidad","Star postie":"Cartero de las estrellas","Court wizard":"Mago de la corte","Court jester":"Bufón de la corte","The king":"El rey","Knight on a ho\
+rse":"Caballero a caballo",Admiral:"Almirante",Castle:"Castillo",Minstrel:"Juglar","Throne room":"Salón del trono","The other end of it":"El otro extremo","A knight has to practis\
+e":"Un caballero tiene que practicar","Land in sight":"Tierra a la vista","The admiral is looking for an island":"El almirante busca una isla","One shot for the king":"Un disparo p\
+or el rey","A castle has its own way to say good day":"Un castillo saluda a su manera","Requests are not taken":"No se aceptan peticiones","The minstrel only knows one song":"El tr\
+ovador solo se sabe una canción","By order of the king":"Por orden del rey","It is a very long letter":"Es una carta muy larga","His Majesty is not impressed":"Su Majestad no está\
+ impresionada","The bird has practised for days":"El pájaro lleva días ensayando","Five at once":"Cinco a la vez","The jester has something up his sleeve":"El bufón guarda algo e\
+n la manga","He saw it coming":"Lo vio venir","The ball on his staff knows more than he does":"La bola de su bastón sabe más que él",Lava:"Lava","Blue flame":"Llama azul","Green\
+ flame":"Llama verde","Violet flame":"Llama violeta","Shake the ground":"Hacer temblar el suelo","Roll along":"Ir rodando","Be the boulder":"Ser la roca","Load a model":"Cargar un \
+modelo","Juggle sparks":"Hacer malabares con chispas","Light a campfire":"Encender una hoguera","You shall not pass":"No puedes pasar","On a bridge, long ago":"En un puente, hace m\
+ucho","Went the distance":"Aguantó hasta el final","All those stairs":"Todas esas escaleras","From an island":"De una isla","It is, after all, an easter egg":"Al fin y al cabo, es\
+ un huevo de Pascua","The sword in the stone":"La espada en la piedra","Only one can pull it out":"Solo uno puede sacarla","The temple of the boulder":"El templo de la roca",Run:"C\
+orre","The apprentice":"El aprendiz","He asked for help with the cleaning":"Pidió ayuda con la limpieza","An elegant staff":"Un bastón elegante","From a more civilized age":"De u\
+na época más civilizada","All six stones":"Las seis piedras","Perfectly balanced":"En perfecto equilibrio","One must imagine him happy":"Hay que imaginarlo feliz","Almost at the \
+top":"Casi arriba del todo","Flew past the moon":"Voló delante de la luna","He phones home":"Llama a casa","Made a wish":"Pidió un deseo","Catch it before it is gone":"Atrápala a\
+ntes de que se vaya","Rock meets wall":"Una roca contra la pared","Throw him at the side of the window, hard":"Lánzalo contra el lado de la ventana, con fuerza","Went to space":"F\
+ue al espacio","Throw him straight up, out of sight":"Lánzalo recto hacia arriba, hasta que no se vea","Stop, thief":"Al ladrón","Somebody wants his star":"Alguien quiere su estr\
+ella","Met the lodger":"Conoció al inquilino","Something lives in the hat":"Algo vive en el sombrero","Too hot":"Demasiado calor","It gets warm in there":"Ahí dentro hace calor",
+"Hit by a snowball":"Le dio una bola de nieve","He needs a winter hat":"Necesita un gorro de invierno","Threw a party":"Dio una fiesta","Everybody is invited":"Todos están invitado\
+s","Really big":"Grande de verdad","He heard you call him small":"Te oyó llamarlo pequeño","The scarf trick":"El truco de la bufanda","There is always more":"Siempre hay más","H\
+eard a rock joke":"Oyó un chiste de rocas","He has been practising":"Ha estado practicando","Raining pebbles":"Llueven guijarros","Look up":"Mira hacia arriba","What is inside":"L\
+o que hay dentro","A crack in the rock":"Una grieta en la roca","The floor is lava":"El suelo es lava","Everybody else would mind":"A cualquier otro le molestaría","Behind you":"D\
+etrás de ti","Do you hear a fuse?":"¿Oyes una mecha?","Always the same":"Siempre lo mismo","Rock, paper, scissors":"Piedra, papel o tijera","The fifth one":"El quinto","There is \
+still room in the mountain":"Aún queda sitio en la montaña","Under pressure":"Bajo presión","What coal turns into":"En lo que se convierte el carbón","First secret":"Primer sec\
+reto","Find one secret":"Encuentra un secreto","Halfway there":"A medio camino","Find half of the secrets":"Encuentra la mitad de los secretos","Nothing left to hide":"Ya no hay na\
+da que ocultar","Find every secret":"Encuentra todos los secretos","First meal":"Primera comida","Give one snack":"Da un bocadito","Good cook":"Buen cocinero","Give 50 snacks":"Da \
+50 bocaditos","Tried everything":"Lo ha probado todo","Give every kind of snack":"Da cada tipo de bocadito","Show and tell":"Mira lo que traigo","Tickle fight":"Guerra de cosquilla\
+s","Good throw":"Buen lanzamiento","Pass the ball 10 times":"Pásale la pelota 10 veces","Rude awakening":"Un despertar brusco","Full house":"Casa llena","See five little helpers a\
+t once":"Mira a cinco ayudantes a la vez","Finish 100 answers together":"Terminad 100 respuestas juntos","Party animal":"Fiestero","Be at 5 parties with the others":"Ve a 5 fiestas\
+ con los demás","Best friends":"Mejores amigos","Become friends with one of the others":"Hazte amigo de uno de los demás","Thank you, thank you":"Gracias, gracias","Steal the sho\
+w in somebody else's secret":"Róbale el protagonismo a otro en su secreto","Everybody say cheese":"Decid patata","Be in 3 group photos":"Sal en 3 fotos de grupo","Ready or not":"L\
+istos o no","Be the last one found at hide and seek":"Sé el último al que encuentran en el escondite","Top scorer":"Máximo goleador","Score 5 goals":"Marca 5 goles","Did not see\
+ it coming":"No lo vio venir","Get bowled over by something big":"Que algo grande te atropelle","Good company":"Buena compañía","Meet on 7 days in a row":"Vernos 7 días seguidos",
+"Dressed for everything":"Vestido para todo","Try on every outfit that is there all year":"Prueba cada atuendo que hay todo el año","Finders keepers":"Quien lo encuentra se lo que\
+da","Bring you 10 coins":"Te trae 10 monedas","All grown up":"Ya es mayor","Reach level 20":"Llega al nivel 20","Film night":"Noche de cine","See all nine famous scenes":"Mira las \
+nueve escenas famosas","Served hot":"Servido caliente","Give him 10 mugs of lava":"Dale 10 tazas de lava","Campfire stories":"Historias junto a la hoguera","Toast 5 marshmallows":"\
+Tuesta 5 malvaviscos","Pebble whisperer":"El hombre que susurraba a los guijarros","Wake 5 sleeping pebbles":"Despierta a 5 guijarros dormidos","Patience of a stone":"Paciencia de \
+piedra","Watch him stack stones 3 times":"Míralo apilar piedras 3 veces","Rock and throw":"Tirar la piedra","Throw him into a wall and into space":"Lánzalo contra una pared y al e\
+spacio","Whoever reads this is warm-hearted.":"Quien lea esto tiene un corazón cálido.","Water the moss one. It gets grumpy.":"Riega al del musgo. Se pone gruñón.","A smaller m\
+odel that fits beats a bigger one that swaps.":"Un modelo pequeño que cabe gana a uno grande que no.","Good answers cool slowly.":"Las buenas respuestas se enfrían despacio.","Co\
+mmit before you experiment.":"Haz un commit antes de experimentar.","The bug is in the line you are sure about.":"El error está en la línea de la que estás seguro.","It is a sho\
+pping list. Hats, mostly.":"Es una lista de la compra. Sobre todo, sombreros.","Rocks do not float.":"Las rocas no flotan.","The Wildcard Pipeline chameleon":"El camaleón de Wildca\
+rd Pipeline",Apple:"Manzana",Cookie:"Galleta",Strawberry:"Fresa",Chilli:"Guindilla","Mug of coffee":"Taza de café","Pot of paint":"Bote de pintura",Radio:"Radio",Dice:"Dado",Wildcard:"\
+Comodín","Snow globe":"Bola de nieve",Balloon:"Globo",Mushroom:"Seta",Leaf:"Hoja","Just scales":"Solo escamas","Striped scarf":"Bufanda a rayas",Bandana:"Bandana",Bumblebee:"Abejo\
+rro","Propeller cap":"Gorra con hélice","Gold medal":"Medalla de oro",Ninja:"Ninja","Spider suit":"Traje de araña","Star glasses":"Gafas de estrellas",Cupid:"Cupido",Ladybird:"Ma\
+riquita","Bunny ears":"Orejas de conejo","On holiday":"De vacaciones",Toadstool:"Seta venenosa","Bare bones":"En los huesos",Fireworks:"Fuegos artifi­ciales","Heart glasses":"Gafa\
+s de corazones","Flower wreath":"Corona de flores","Freshly hatched":"Recién nacido","Flower necklace":"Collar de flores","Autumn leaves":"Hojas de otoño","Witch hat":"Sombrero d\
+e bruja",Reindeer:"Reno",Green:"Verde",Teal:"Verde azulado",Amber:"Ámbar",Pink:"Rosa",Violet:"Violeta",Coral:"Coral",Blue:"Azul","Hang from the top":"Colgarse de arriba","Lose the\
+ yarn":"Perder el ovillo","Blow a bubble":"Hacer una pompa","Paint something":"Pintar algo","Go fishing":"Ir de pesca","Party blower":"Matasuegras",Glasses:"Gafas","Swings by":"Pas\
+a balanceándose","Someone has been practising on his tail":"Alguien ha estado practicando con la cola","Late for something":"Llega tarde a algo","He was in a hurry":"Tenía prisa",
+"Taken for a ride":"Se lo llevaron de paseo","They only wanted to say hello":"Solo querían saludar","A family outing":"Una excursión familiar","The last one is always late":"El ú\
+ltimo siempre llega tarde","Built on his back":"Construido sobre su lomo","It was never going to hold":"Nunca iba a aguantar",Boo:"Bu","Something creeps up behind him":"Algo se le \
+acerca por detrás","Not a fly":"No es una mosca","Keep your pointer close to him":"Deja el puntero cerca de él","A strange egg":"Un huevo extraño","Who is in there?":"¿Quién hay\
+ ahí dentro?","Runaway yarn":"El ovillo fugitivo","It is much bigger than he is":"Es mucho más grande que él","Snowed under":"Cubierto de nieve","Give him the Santa hat first":"\
+Primero ponle el gorro de Navidad","Shark?":"¿Un tiburón?","Look closer":"Mira mejor","Out of the hat":"Del sombrero","He does not know how either":"Él tampoco sabe cómo","Ligh\
+ts out":"Luces fuera","Something shiny comes down":"Baja algo brillante","Paper plane":"Avión de papel","Two of them found your notes":"Dos de ellos han encontrado tus notas","In \
+a soap bubble":"En una pompa de jabón","Up he goes":"Y para arriba","Rollo Claus":"Rollo Noel","The Santa hat on, and presents to bring":"Con el gorro de Navidad y regalos que rep\
+artir","Eyes in the dark":"Ojos en la oscuridad","Someone is watching you":"Alguien te mira","Solid gold":"Oro macizo","He is worth more today":"Hoy vale más","That was not a fly":"\
+Eso no era una mosca","He should look before he eats":"Debería mirar antes de comer","That was not a rabbit":"Eso no era un conejo","Never trust the hat (1 of 3)":"Nunca te fíes d\
+el sombrero (1 de 3)","It has arms":"Tiene brazos","Never trust the hat (2 of 3)":"Nunca te fíes del sombrero (2 de 3)","On a spring":"Con un muelle","Never trust the hat (3 of 3)":"\
+Nunca te fíes del sombrero (3 de 3)","Takes his time":"Se toma su tiempo","Everything gets very slow":"Todo va muy lento","Something enormous":"Algo enorme","The ground shakes":"E\
+l suelo tiembla","Through the pipe":"Por la tubería","It comes out somewhere else":"Sale por otro sitio","Eats all the dots":"Se come todos los puntos","Round and hungry":"Redondo\
+ y con hambre","No internet":"Sin internet","What he does when the connection is gone":"Lo que hace cuando no hay conexión","Secret agent":"Agente secreto","Nobody touches the flo\
+or":"Nadie toca el suelo","Well dressed":"Bien vestido","Try on every hat":"Prueba todos los sombreros","Never trust the hat":"Nunca te fíes del sombrero","See all three things th\
+at live in it":"Mira las tres cosas que viven en él","Coffee break":"Pausa para el café","Give him 10 coffees":"Dale 10 cafés","Something bit":"Algo ha picado","See him catch a \
+fish":"Míralo pescar un pez","Not his day":"No es su día","See him catch nothing 5 times":"Míralo no pescar nada 5 veces","Every colour":"Todos los colores","Try on all of his c\
+olours":"Prueba todos sus colores","Every wildcard is a small surprise.":"Cada comodín es una pequeña sorpresa.","If in doubt, change colour.":"En caso de duda, cambia de color.",
+"Patience catches the fly.":"La paciencia atrapa la mosca.","A capybara, and the bird that lives on him":"Una capibara y el pájaro que vive encima","Slice of melon":"Raja de melón",
+"Corn cob":"Mazorca de maíz",Grass:"Hierba",Yuzu:"Yuzu","Bowl of tea":"Cuenco de té","Bucket for a bath":"Cubo para un baño","Sheet of music":"Partitura",Ball:"Pelota","Water li\
+ly":"Nenúfar",Basket:"Cesta","Just the bird":"Solo el pájaro","Yuzu on top":"Un yuzu encima","Woolly hats":"Gorros de lana",Scarf:"Bufanda","Santa hats":"Gorros de Navidad","Stra\
+w hats":"Sombreros de paja","Bath towels":"Toallas de baño","Garland of flowers":"Guirnalda de flores","Flower crowns":"Coronas de flores","Top hats":"Chisteras","Little bell":"Ca\
+mpanita","Party hats":"Gorros de fiesta","Cowboy hats":"Sombreros vaqueros",Crowns:"Coronas","Golden bow tie":"Pajarita dorada","A rose for two":"Una rosa para dos","Bird's nest":"\
+Nido de pájaro","Easter basket":"Cesta de Pascua","Swimming ring":"Flotador","Cape of leaves":"Capa de hojas","Mummy and ghost":"Momia y fantasma","Frog suits":"Trajes de rana","I\
+ron suits":"Trajes de hierro","Little horns":"Cuerne­citos","Lucky pig":"Cerdito de la suerte","A present for you":"Un regalo para ti",Butterfly:"Mariposa",Bunny:"Conejito",Watermelon:"\
+Sandía",Hedgehog:"Erizo",Sheep:"Oveja",Brown:"Marrón",Sand:"Arena",Cocoa:"Cacao",Slate:"Pizarra",Mint:"Menta",Rose:"Rosa",Snow:"Nieve","Run a bath":"Preparar un baño","Let the b\
+ird sing":"Dejar cantar al pájaro","Balance oranges":"Equilibrar naranjas","Do nothing":"No hacer nada","Build a tower":"Construir una torre","The bus is late":"El autobús llega t\
+arde","Two of them wait in the rain":"Dos de ellos esperan bajo la lluvia","A box of chocolates":"Una caja de bombones","You never know what you are going to get":"Nunca sabes lo q\
+ue te va a tocar","The big one":"La ola grande","He has waited for this wave all his life":"Lleva toda la vida esperando esta ola","What is he thinking":"En qué estará pensando",
+"Everybody comes to Paris to see him":"Todo el mundo va a París a verlo","Adventure is up there":"La aventura está ahí arriba","The bird bought a few balloons":"El pájaro compró\
+ unos globos","Two lines at once":"Dos líneas de una vez","Somebody drops things on him, in the right order":"Alguien le deja caer cosas encima, en el orden correcto","A visitor f\
+rom far away":"Un visitante de muy lejos","It is black, it is tall and it says nothing":"Es negro, es alto y no dice nada","Pulls up":"Aparca delante","He has a car now":"Ahora tie\
+ne coche","One noodle, two ends":"Un fideo, dos extremos","A beautiful night for a plate of spaghetti":"Una noche preciosa para un plato de espaguetis","Something is coming":"Algo \
+se acerca","Watch the water in the glass":"Mira el agua del vaso","A present for the city":"Un regalo para la ciudad","Do not look inside":"No mires dentro","An ancient wonder":"Un\
+a maravilla antigua","He has been lying there for a very long time":"Lleva ahí tumbado muchísimo tiempo","Never looks back":"Nunca mira atrás","Cool capybaras do not":"Las capib\
+aras molonas no lo hacen","Everything is fine":"Todo va bien","It is a bit warm in here":"Aquí hace un poco de calor","King of the pond":"El rey del estanque","On the front of a v\
+ery big ship":"En la proa de un barco muy grande","Everything the light touches":"Todo lo que toca la luz","One day all this will belong to the bird":"Algún día todo esto será del \
+pájaro",Enlightened:"Iluminado","He has let go of everything":"Se ha desprendido de todo","Slow motion at the beach":"Cámara lenta en la playa","He is on duty today":"Hoy está de\
+ servicio","High noon":"Solo ante el peligro","This pond is not big enough for both":"Este estanque es demasiado pequeño para los dos","Dive, dive, dive":"Inmersión, inmersión",
+"He goes below":"Se va para abajo","The tower of yuzus":"La torre de yuzus","The bird has a plan and he holds still":"El pájaro tiene un plan y él no se mueve",Popular:"Popular",
+"The bird told its friends":"El pájaro se lo contó a sus amigos","High water":"Marea alta","He does not mind at all":"No le importa nada","One in a hundred":"Uno entre cien","It \
+rains fruit. Catch the golden one":"Llueve fruta. Atrapa la dorada","Made friends with the wall":"Se hizo amigo de la pared","Did not come back alone":"No volvió solo","A snowflak\
+e on his nose":"Un copo de nieve en la nariz","He needs something warm to wear":"Necesita algo de abrigo","Snowed in":"Bajo la nieve","Dress him for a whole day in the snow":"Víste\
+lo para un día entero en la nieve","Squeaky clean":"Reluciente","Run him 10 baths":"Prepárale 10 baños","Tea time":"La hora del té","Give him 10 bowls of tea":"Dale 10 cuencos \
+de té","Room for one more":"Sitio para uno más","Open 5 baskets":"Abre 5 cestas","End of discussion":"Fin de la discusión","Make him sit down 5 times":"Haz que se siente 5 veces",
+"Did not mind":"No le importó","Star of the show":"La estrella del espectáculo","See five of his famous scenes":"Mira cinco de sus escenas famosas","Every coat":"Todos los pelaje\
+s","Hats for two":"Sombreros para dos","It will compile when it compiles.":"Compilará cuando compile.","Have you tried sitting in warm water?":"¿Has probado a sentarte en agua cal\
+iente?","The bird says hi.":"El pájaro te saluda.","No rush.":"Sin prisa.","Everyone is welcome here.":"Aquí todos son bienvenidos.","He is not asleep. He is reviewing.":"No está\
+ dormido. Está revisando.","A goose. He knows what he did":"Un ganso. Sabe lo que hizo","Desktop Goose and Untitled Goose Game":"Desktop Goose y Untitled Goose Game",Bread:"Pan",Fish:"\
+Pescado","Somebody's shoe":"El zapato de alguien","A note":"Una nota",Feather:"Pluma","An egg":"Un huevo","Bucket of water":"Cubo de agua","Your key":"Tu llave","Just feathers":"So\
+lo plumas","Office tie":"Corbata de oficina","Winter scarf":"Bufanda de invierno","Sailor hat":"Gorra de marinero","Glitter top hat":"Chistera con purpurina","Love letters":"Cartas\
+ de amor","Rain hat and boots":"Gorro de lluvia y botas","Egg shell":"Cáscara de huevo","Cap and sunglasses":"Gorra y gafas de sol","Flat cap and scarf":"Boina y bufanda","Vampire\
+ cape":"Capa de vampiro","Bee suit":"Traje de abeja","Hero of the night":"Héroe de la noche",Peacock:"Pavo real","Dipped strawberry":"Fresa con chocolate",Daisy:"Margarita","Mothe\
+r hen":"Mamá gallina",Flamingo:"Flamenco","Fox in disguise":"Zorro disfrazado","Bed sheet ghost":"Fantasma de sábana",Penguin:"Pingüino","Christmas tree":"Árbol de Navidad",White:"\
+Blanco",Greylag:"Ganso común",Blossom:"Flor de cerezo",Lilac:"Lila","Black swan":"Cisne negro","Golden goose":"Ganso dorado","Fly a round":"Dar una vuelta volando","Fly into the w\
+indow":"Volar contra la ventana",HONK:"HONK",Dance:"Bailar","Jump in a puddle":"Saltar en un charco","Chase somebody":"Perseguir a alguien","Honk somebody awake":"Despertar a algui\
+en a graznidos","Steal a fish":"Robar un pez","Somebody's father":"El padre de alguien","He breathes a bit heavily today":"Hoy respira un poco fuerte","All the way to the north":"H\
+asta el norte","A very small boy wants to see the country":"Un niño muy pequeño quiere ver el país","Never going to give you up":"Never gonna give you up","You know the rules, a\
+nd so does he":"Conoces las reglas, y él también","Here is Gus":"Aquí está Gus","The door is locked. That will not stop him":"La puerta está cerrada con llave. Eso no lo detend\
+rá","The crane kick":"La patada de la grulla","If he does it right, nobody can defend":"Si la hace bien, nadie puede defenderse","His precious":"Su tesoro","One ring to honk them \
+all":"Un anillo para graznarlos a todos","One more try":"Un intento más","Mind the gap":"Cuidado con el hueco","Singing in the puddles":"Cantando en los charcos","What a glorious \
+feeling":"Qué sensación tan gloriosa","Make way":"Abrid paso","Somebody small has to cross the road":"Alguien pequeño tiene que cruzar la calle","King of the skyline":"El rey de\
+ los rascacielos","He climbed the tallest building he could find":"Se subió al edificio más alto que encontró","A very famous painting":"Un cuadro muy famoso","It hangs in Oslo,\
+ usually without a goose":"Cuelga en Oslo, normalmente sin ganso","He has your pointer":"Tiene tu puntero","Do not leave things lying around":"No dejes cosas por ahí","Home delive\
+ry":"Entrega a domicilio","He found it on the internet":"Lo encontró en internet","Nobody knows where he got it":"Nadie sabe de dónde lo ha sacado","Everybody stay calm":"Que nad\
+ie pierda la calma","Just a box":"Solo una caja","Nothing to see here":"Aquí no hay nada que ver","What he sees in the mirror":"Lo que ve en el espejo","He is very sure of himself":"\
+Está muy seguro de sí mismo","Swan for a day":"Cisne por un día","He has always wanted to dance":"Siempre ha querido bailar","Talk to me, goose":"Háblame, Goose","He has a need\
+ for speed":"Necesita velocidad","Launched at the pigs":"Lanzado contra los cerdos","They took the eggs":"Se llevaron los huevos","It is laughing at you":"Se ríe de ti","Something\
+ hides in the reeds":"Algo se esconde entre los juncos","The golden egg":"El huevo de oro","An old story, and he is in it":"Una historia antigua, y él sale en ella","Wrong flock":"\
+Bandada equivocada","Every autumn they fly past":"Pasan volando cada otoño","The choir":"El coro","They have been practising":"Han estado ensayando","A feather for you":"Una pluma\
+ para ti","Catch it before it lands":"Atrápala antes de que caiga","Goose meets wall":"Un ganso contra la pared","Higher than geese go":"Más alto de lo que van los gansos","First\
+ snow":"Primera nevada","A friend made of snow":"Un amigo de nieve",Honk:"Honk","Hear him honk 25 times":"Óyelo graznar 25 veces","Shoe collection":"Colección de zapatos","Give h\
+im 5 shoes":"Dale 5 zapatos","Mother goose":"Mamá ganso","Hatch 5 eggs":"Incuba 5 huevos","Where are my keys":"Dónde están mis llaves","Let him bury your key 5 times":"Deja que \
+entierre tu llave 5 veces","Not that kind of flying":"No ese tipo de vuelo","A horrible day":"Un día horrible","See him steal, sneak and wave a knife":"Míralo robar, escabullirse \
+y agitar un cuchillo","Every feather":"Todas las plumas","Honk.":"Honk.","Your bread or your semicolons.":"Tu pan o tus puntos y comas.","I moved one of your brackets. Good luck.":"\
+He movido uno de tus paréntesis. Suerte.","It was like that when I got here.":"Ya estaba así cuando llegué.","Peace was never an option in this meeting.":"La paz nunca fue una o\
+pción en esta reunión.","This desk is mine now.":"Este escritorio ahora es mío.","Oh. Right. Wings.":"Ah. Claro. Alas.","I can FLY?":"¿Sé VOLAR?","Meant to do that.":"Era a pr\
+opósito.","Nearly forgot.":"Casi se me olvida.","Who put that there?":"¿Quién ha puesto eso ahí?","I meant to do that.":"Lo he hecho queriendo.","That air was hard.":"Ese aire \
+estaba duro.","HONK. Move it.":"HONK. Aparta.","Nobody saw that.":"Nadie ha visto eso.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Nuestra versi\
+ón de DeepSeek: una ballena pequeña. Todo lo que pierdes seguramente está en ella","the DeepSeek whale":"la ballena de DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"la ballena\
+ de Docker",Shrimp:"Gamba","Bowl of krill":"Cuenco de kril",Kelp:"Alga",Sushi:"Sushi","Ice cream":"Helado",Seashell:"Concha","Message in a bottle":"Mensaje en una botella","Toy boa\
+t":"Barquito de juguete","Rubber duck":"Patito de goma",Starfish:"Estrella de mar",Anchor:"Ancla",Umbrella:"Paraguas","A clam":"Una almeja","Just whale":"Solo ballena","Bow on his \
+tail":"Lazo en la cola",Snorkel:"Tubo de buceo","Tail scarf":"Bufanda de cola","Bobble hat":"Gorro con pompón",Monocle:"Monóculo","Life ring":"Salvavidas","Flowers on his tail":"\
+Flores en la cola","Pirate hat":"Sombrero pirata",Octopus:"Pulpo","Viking helmet":"Casco vikingo","King of whales":"Rey de las ballenas","Night of fireworks":"Noche de fuegos artif\
+i­ciales","Cupid, hit by his own arrow":"Cupido, herido por su propia flecha","Meadow with a bee":"Pradera con una abeja","Painted egg":"Huevo pintado","Desert island":"Isla desie\
+rta","Toadstool with a snail":"Seta con un caracol",Skeleton:"Esqueleto","New Year rocket":"Cohete de Año Nuevo","Three heart balloons":"Tres globos de corazón","Giant tulip":"Tu\
+lipán gigante","Straw hat with a cocktail umbrella":"Sombrero de paja con sombri­llita","Autumn umbrella":"Paraguas de otoño",Gingerbread:"Pan de jengibre","Big green smasher":"\
+Gran forzudo verde","Yellow submarine":"Submarino amarillo",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narval",Lagoon:"Laguna","Deep sea":"Mar profundo","There he blows":"Por allí resopl\
+a","Belly flop":"Planchazo","Sing something":"Cantar algo","Face and tail":"Cara y cola","Call him Ishmael":"Llamadlo Ismael","Somebody has been looking for him for years":"Alguien\
+ lleva años buscándolo","So that is where it went":"Así que ahí estaba","He has eaten something large":"Se ha comido algo grande","Somebody lives in there":"Alguien vive ahí de\
+ntro","There is a light on":"Hay una luz encendida","Oh no, not again":"Oh, no, otra vez no","He gets to think about life, briefly":"Le da tiempo a pensar en la vida, un momento","\
+Free at last":"Libre al fin","One big jump, one small friend":"Un gran salto, un pequeño amigo","Over capacity":"Sobrecargado","Too many people came at once":"Vino demasiada gente\
+ a la vez","Too much air":"Demasiado aire","He holds his breath for too long":"Aguanta la respiración demasiado tiempo","A song you cannot get rid of":"Una canción que no te quita\
+s de la cabeza","It was everywhere in 2011":"En 2011 estaba por todas partes","It was this big":"Era así de grande","He went fishing":"Se fue de pesca","The deepest voice":"La voz\
+ más grave","A great evening at the opera":"Una gran noche en la ópera","Somebody answers":"Alguien responde","He sings every night, to nobody":"Canta todas las noches, para nadi\
+e","You would not like him hungry":"No te gustaría con hambre","Somebody took the last shrimp":"Alguien se llevó la última gamba","It works on his back":"Funciona en su lomo","S\
+omebody needed a place to stack things":"Alguien necesitaba un sitio donde apilar cosas","The long one":"La larga","He is waiting for one special piece":"Espera una pieza muy concr\
+eta","Big in the city":"Gigante en la ciudad","People run, and one helicopter comes":"La gente corre y llega un helicóptero","Somebody speaks whale":"Alguien habla balleno","A sma\
+ll fish with a big accent":"Un pez pequeño con mucho acento","He used to be a lamp":"Antes era una lámpara","It happens right before the film":"Pasa justo antes de la película",
+"One move":"Un solo movimiento","An old master taught him to stand on one leg. He has none":"Un viejo maestro le enseñó a sostenerse sobre una pierna. No tiene ninguna","The nigh\
+t bus is late":"El autobús nocturno llega tarde","It rains, and he is not waiting alone":"Llueve, y no espera solo","One noodle for two":"Un fideo para dos","A dinner by candlelig\
+ht, without the candle":"Una cena a la luz de las velas, sin vela","Walk without rhythm":"Camina sin ritmo","Something moves under the sand":"Algo se mueve bajo la arena","The call\
+ was for him":"La llamada era para él","Something up there waits for an answer":"Algo ahí arriba espera una respuesta","The night whales fly":"La noche en que vuelan las ballenas",
+"It happens once a year, when nobody looks":"Pasa una vez al año, cuando nadie mira","Every last bubble":"Hasta la última burbuja","Do not let one of them get away":"No dejes esc\
+apar ni una","Whale meets glass":"Una ballena contra el cristal","The sea above the sea":"El mar sobre el mar","It was colder than he thought":"Estaba más fría de lo que pensaba",
+"A whale made of snow":"Una ballena de nieve","Thar he blows":"Por ahí resopla","See his fountain 25 times":"Mira su chorro 25 veces","Only 40 million to go":"Solo faltan 40 millo\
+nes","Give him 10 bowls of krill":"Dale 10 cuencos de kril","Pen pals":"Amigos por carta","Give him 5 bottles":"Dale 5 botellas","A whole pod":"Toda una manada","Open 5 clams":"Abr\
+e 5 almejas","A hat for every wave":"Un sombrero para cada ola","Bath time":"La hora del baño","Give him the duck, the boat and the ball":"Dale el patito, el barco y la pelota","N\
+ot a flying fish":"No es un pez volador","Throw him into the glass and into space":"Lánzalo contra el cristal y al espacio","What is in there?":"¿Qué hay ahí dentro?","Find out\
+ what he has swallowed":"Averigua lo que se ha tragado","Seven seas":"Siete mares","It says: send shrimp.":"Dice: enviad gambas.","I ate it. By accident.":"Me lo comí. Sin querer.",
+"It is your own message. You wrote it on Tuesday.":"Es tu propio mensaje. Lo escribiste el martes.","Dear whale, please give the boat back.":"Querida ballena, por favor, devuelve e\
+l barco.","It is empty. That is also an answer.":"Está vacía. Eso también es una respuesta.","I looked into it, deeply. It is deep.":"Lo he estudiado a fondo. Es muy hondo.","Fi\
+nally.":"Por fin.","Our take on Claude: a small block of clay, solid in every sense":"Nuestra versión de Claude: un pequeño bloque de arcilla, sólido en todos los sentidos","Cla\
+ude, and on Clawd, the mascot of Claude Code":"Claude y Clawd, la mascota de Claude Code",Anthropic:"Anthropic","Loaf of bread":"Hogaza de pan","Glass of water":"Vaso de agua",Cheese:"\
+Queso",Waffle:"Gofre","Hot soup":"Sopa caliente","Lump of clay":"Trozo de arcilla","Small bricks":"Ladrillitos",Dumbbell:"Mancuerna","Spirit level":"Nivel de burbuja","Cup of tea":"\
+Taza de té","Yo-yo":"Yoyó",Cactus:"Cactus","Jar of notes":"Tarro de notas","Crooked bowl":"Cuenco torcido","Just clay":"Solo arcilla","Hard hat":"Casco de obra","Traffic cone":"C\
+ono de tráfico","Chef hat":"Gorro de cocinero","Tungsten cube":"Cubo de tungsteno",Sunglasses:"Gafas de sol",Moustache:"Bigote",Medal:"Medalla","String of lights":"Tira de luces",
+"Two bouncing hearts":"Dos corazones saltarines","Nest with a robin":"Nido con un petirrojo","Bitten chocolate bunny":"Conejo de chocolate mordido","Dropped ice cream":"Helado caíd\
+o","Squirrel with an acorn":"Ardilla con una bellota","Dripping candle":"Vela que gotea","Two minutes to midnight":"Dos minutos para medianoche","Love letter":"Carta de amor","Wind\
+ow box":"Jardinera","Box of eggs":"Caja de huevos",Sandcastle:"Castillo de arena","Harvest crate":"Caja de la cosecha","Haunted television":"Televisor embrujado","Chimney with a vi\
+sitor":"Chimenea con visita","Slice of toast":"Tostada",Shopkeeper:"Tendero","Giant robot":"Robot gigante","Shield captain":"Capitán con escudo",Clay:"Arcilla",Sandstone:"Arenisca",
+Moss:"Musgo",Berry:"Baya","Blue china":"Porcelana azul","Glowing coal":"Carbón al rojo","Drop like a brick":"Caer como un ladrillo","Dance sideways":"Bailar de lado","Go and get g\
+lazed":"Ir a que lo esmalten","Argue with Nimbo":"Discutir con Nimbo","Face and front":"Cara y frente","Wonder number eight":"La octava maravilla","One stone was still missing at t\
+he top":"Aún faltaba una piedra arriba del todo","The steady hand":"Pulso firme","He only takes one. It is always the wrong one":"Solo coge una. Siempre es la equivocada","One sta\
+r, bad copper":"Una estrella, cobre malo","The oldest complaint in the world has reached him":"Le ha llegado la queja más antigua del mundo","Guarded for two thousand years":"Guar\
+dado durante dos mil años","He has a lot of cousins under a field":"Tiene muchos primos debajo de un campo","The claw has chosen":"La garra ha elegido","He looks up, and is full o\
+f hope":"Mira hacia arriba, lleno de esperanza","The crabs are gone":"Los cangrejos se han ido","Somebody has to keep the beach dancing":"Alguien tiene que mantener la playa bailan\
+do","His best friend floats away":"Su mejor amigo se aleja flotando","He has been on the island for too long":"Lleva demasiado tiempo en la isla","Four red shoes":"Cuatro zapatos r\
+ojos","Follow the road. He has the shoes for it":"Sigue el camino. Tiene los zapatos para ello","Just another one":"Solo uno más","He did not need any education":"No necesitaba ni\
+nguna educación","Good for one coin":"Vale una moneda","He hangs around until somebody jumps":"Se queda por ahí hasta que alguien salta","The word on his forehead":"La palabra en\
+ su frente","An old story from Prague":"Una vieja historia de Praga","Thinking since 1904":"Pensando desde 1904","He sits down and turns into art":"Se sienta y se convierte en arte",
+"You cannot touch this":"Esto no se toca","The trousers came first":"Primero llegaron los pantalones","Forty-three quintillion ways":"Cuarenta y tres trillones de maneras","And onl\
+y one of them is right":"Y solo una es la correcta","The cube is his friend":"El cubo es su amigo","Speedy thing goes in, speedy thing comes out":"Lo que entra rápido sale rápido",
+"Two thousand years later":"Dos mil años después","Dig carefully, he is asleep":"Excava con cuidado, está dormido","Who pushed the first one?":"¿Quién empujó la primera?","It\
+ started a long way from here":"Empezó muy lejos de aquí","Harder than it looks":"Más difícil de lo que parece","In cartoons it always hits somebody":"En los dibujos animados s\
+iempre le cae a alguien","A thousand degrees":"Mil grados","He goes in dull and comes out shiny":"Entra mate y sale brillante","The one with the screen":"El de la pantalla","There \
+is somebody he does not like to talk about":"Hay alguien de quien no le gusta hablar","A straight tower":"Una torre recta","Help him, with a steady finger":"Ayúdalo, con dedo firme",
+"Among friends":"Entre amigos","Seen from very far away":"Visto desde muy lejos","Bricks of snow":"Ladrillos de nieve","A snowman with corners":"Un muñeco de nieve con esquinas","\
+He never says no":"Nunca dice que no","Tell him that two and two is five":"Dile que dos y dos son cinco","Management of a very small shop":"Gerencia de una tienda muy pequeña","He\
+ sells one thing, and it is heavy":"Vende una sola cosa, y pesa","For one day he was a bridge":"Por un día fue un puente","It is long, it is orange, and it is often in the fog":"E\
+s largo, es naranja y suele estar entre la niebla","Click, click":"Clic, clic","See him snap his pincers 25 times":"Míralo chasquear las pinzas 25 veces","You are what you eat":"E\
+res lo que comes","Give him 5 lumps of clay":"Dale 5 trozos de arcilla","Building permit":"Permiso de obra","Give him small bricks 10 times":"Dale ladrillitos 10 veces","Free hugs":"\
+Abrazos gratis","Give him the cactus 5 times":"Dale el cactus 5 veces","A flat place for a hat":"Un sitio plano para un sombrero","Flies like a brick":"Vuela como un ladrillo","Thr\
+ow him into the wall and into space":"Lánzalo contra la pared y al espacio","Museum piece":"Pieza de museo","Find the pyramid, the army, the thinker and the dig":"Encuentra la pir\
+ámide, el ejército, el pensador y la excavación","Every glaze":"Todos los esmaltes","It says: this side up.":"Dice: este lado hacia arriba.","I kept this one. It is flat.":"Esta\
+ me la quedé. Es plana.","Measure twice. Then ask somebody.":"Mide dos veces. Luego pregunta a alguien.","A list of walls I like. It is long.":"Una lista de paredes que me gustan.\
+ Es larga.","Good corners. That is all it says.":"Buenas esquinas. No dice más.","Dear Brick, please get off my foot.":"Querido Brick, por favor, quítate de mi pie.","I do not fl\
+oat.":"Yo no floto.","Our take on ChatGPT: a small cloud with a screen for a face":"Nuestra versión de ChatGPT: una nube pequeña con una pantalla por cara","ChatGPT, and on the c\
+ompanion in the Codex app":"ChatGPT y el compañero de la aplicación Codex",OpenAI:"OpenAI",Battery:"Pila","Charging cable":"Cable de carga","Big drop of water":"Gota de agua gran\
+de",Doughnut:"Dónut","A very small cloud":"Una nube muy pequeña","Bottled lightning":"Rayo embote­llado","Game pad":"Mando","Power bank":"Batería externa",Pinwheel:"Molinillo",
+"Thirsty plant":"Planta sedienta",Camera:"Cámara","Old chip":"Chip viejo","Lost USB stick":"Memoria USB perdida","Just cloud":"Solo nube","Satellite dish":"Antena parabólica","Br\
+ight idea":"Idea brillante","Wizard hat":"Sombrero de mago","Certainly not a goblin":"Desde luego, no es un duende",Headset:"Auricu­lares","Sticky notes":"Notas adhesivas","Lightn\
+ing earrings":"Pendientes de rayo","Decorated antlers":"Astas decoradas","Hit by an arrow":"Alcanzado por una flecha","Weather frog":"Rana del tiempo","Three chicks":"Tres pollitos",
+"Flamingo on one leg":"Flamenco a la pata coja","Sleepy owl":"Búho soñoliento","A very small ghost":"Un fantasma muy pequeño","Paper lantern":"Farolillo de papel","Candy floss":"\
+Algodón de azúcar","End of the rainbow":"Final del arcoíris","Bush with hidden eggs":"Arbusto con huevos escondidos","Scoop of ice cream":"Bola de helado","Autumn gale":"Vendava\
+l de otoño","All brain, no jar":"Todo cerebro, sin frasco","Father Christmas":"Papá Noel","King of disco":"Rey de la discoteca","Still in the box":"Aún en la caja","Hero of ligh\
+tning":"Héroe del rayo",Sky:"Cielo","Fair weather":"Buen tiempo",Storm:"Tormenta",Dusk:"Atardecer",Terminal:"Terminal","Make it rain":"Hacer que llueva","One thunderclap":"Un true\
+no","Argue with Brick":"Discutir con Brick","It only wants to help":"Solo quiere ayudar","It looks like you are looking for a secret":"Parece que estás buscando un secreto","The o\
+ldest colour of trouble":"El color más antiguo de los problemas","Have you tried turning him off and on again?":"¿Has probado a apagarlo y volver a encenderlo?","Get off the phon\
+e":"Cuelga el teléfono","A song from before the internet was quiet":"Una canción de antes de que internet fuera silencioso","A very personal question":"Una pregunta muy personal",
+"He has to prove that he is not one":"Tiene que demostrar que no lo es","The calmest voice on board":"La voz más tranquila a bordo","There is a door he would rather not open":"Hay\
+ una puerta que preferiría no abrir","He will be back":"Volverá","It gets very hot at the end of the film":"Hace mucho calor al final de la película","Somebody small needs a lif\
+t":"Alguien pequeño necesita que lo lleven","Only the pure of heart can ride him":"Solo los puros de corazón pueden montarlo","The management":"La dirección","He gets a promotio\
+n, and a beard":"Le dan un ascenso y una barba","A man, a kite and a key":"Un hombre, una cometa y una llave","A bad day to be outside, a good day for science":"Mal día para salir,\
+ buen día para la ciencia","Four minutes past ten":"Las diez y cuatro","Somebody needs exactly one bolt of lightning":"Alguien necesita exactamente un rayo","There goes the farm":"\
+Adiós a la granja","He turns round too fast":"Se da la vuelta demasiado rápido","And tomorrow, more of him":"Y mañana, más de él","It is right after the news":"Va justo despué\
+s de las noticias","The wind is from the east":"El viento sopla del este","Somebody comes down with a bag and an umbrella":"Alguien baja con una bolsa y un paraguas","One of the fl\
+ock":"Uno del rebaño","Are they real, or do they run on batteries?":"¿Son de verdad o van a pilas?","What do you see in him?":"¿Qué ves en él?","Lie on the grass and look up":"\
+Túmbate en la hierba y mira hacia arriba","What he runs on":"Con qué funciona","Look behind the screen":"Mira detrás de la pantalla","The smallest garden":"El jardín más pequeño",
+"Everybody played it on the bus":"Todos jugaban a esto en el autobús","That famous night":"Aquella noche famosa","The sky over a small town, in thick paint":"El cielo sobre un pue\
+blo, en pintura espesa","Exactly in the corner":"Justo en la esquina","Everybody has waited for this in front of a television":"Todos han esperado esto delante de un televisor","Th\
+e one with the corners":"El de las esquinas","You have won nothing":"No ha ganado nada","Close them all, quickly":"Ciérralas todas, rápido","Not a scratch":"Ni un rasguño","High\
+er than weather goes":"Más alto de lo que llega el tiempo","It comes out white":"Sale blanco","An angel with no shoulders":"Un ángel sin hombros","A hard question about a berry":"\
+Una pregunta difícil sobre una fruta","He can count. Letters are something else":"Sabe contar. Las letras son otra cosa","A word he may not say":"Una palabra que no puede decir","\
+He was asked never to talk about them":"Le pidieron que no hablara nunca de ellos","Bigger is a feeling":"Más grande es un sentimiento","He has prepared a slide":"Ha preparado una\
+ diapositiva","Chance of rain":"Riesgo de lluvia","See him drizzle 25 times":"Míralo lloviznar 25 veces","Accept all":"Aceptar todo","Give him 10 cookies":"Dale 10 galletas","Gree\
+n fingers":"Mano para las plantas","Give him the plant 5 times":"Dale la planta 5 veces","High score":"Récord","Give him the game pad 5 times":"Dale el mando 5 veces","Head in the\
+ clouds":"La cabeza en las nubes","Cloud storage":"Almacenamiento en la nube","Born in the nineties":"Nacido en los noventa","Find the paperclip, the blue screen, the phone line an\
+d the snake":"Encuentra el clip, la pantalla azul, la línea telefónica y la serpiente","Every kind of weather":"Todo tipo de tiempo","It says: out of memory.":"Dice: memoria insu\
+ficiente.","Holiday pictures. None of them is mine.":"Fotos de vacaciones. Ninguna es mía.",'A password. It is "password".':"Una contraseña. Es «contraseña».","Final version 2\
+, really final.":"Versión final 2, final de verdad.","It is empty, but it feels backed up.":"Está vacía, pero se siente respaldada.","One file: read me. I did.":"Un archivo: lée\
+me. Ya está.","I made this.":"Esto lo he hecho yo.","No.":"No.","It was blinking.":"Estaba parpadeando.","And now there are none.":"Y ahora no queda ninguno.","WHO is small?":"¿QU\
+IÉN es pequeño?","Wish received. I put it at the top of the queue.":"Deseo recibido. Lo pongo el primero de la cola.","Granted. Allow three to five eons for delivery.":"Concedido\
+. Plazo de entrega: de tres a cinco eones.","Game over. 00288":"Game over. 00288","A five!":"¡Choca!","He is teething.":"Le están saliendo los dientes.","Good wall.":"Buena pared\
+.","He was up there too.":"Él también estaba ahí arriba.","That one was a copy. Yours is boring.":"Ese era una copia. El tuyo es aburrido.","Wrong flock.":"Bandada equivocada.",
+"You can keep it. I have hundreds.":"Puedes quedártela. Tengo cientos.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Alguien se ha comido mi última gamba.","\
+MOBY SMASH.":"MOBY APLASTA.","It was me. I ate it.":"Fui yo. Me la comí.","It only wanted to hear the song.":"Solo quería oír la canción.","Do not tell the goose.":"No se lo di\
+gas al ganso.","# of #. The rest got away.":"# de #. Las demás se escaparon.","Those were my best bubbles.":"Eran mis mejores burbujas.","All of them. I am a little bit proud.":"T\
+odas. Estoy un poquito orgulloso.","There is glass here. There is always glass.":"Aquí hay cristal. Siempre hay cristal.","It is just like the sea. But nobody has shrimp.":"Es igu\
+al que el mar. Pero nadie tiene gambas.","Left a bit. No, the other left.":"Un poco a la izquierda. No, la otra izquierda.","And I am the last stone.":"Y yo soy la última piedra.",
+"Nobody told me that it was taken.":"Nadie me dijo que estaba ocupado.","Four thousand years, and he still pays no rent.":"Cuatro mil años y sigue sin pagar alquiler.","It is comi\
+ng. Look happy.":"Ya viene. Poned cara de felicidad.","Careful. I am not a prize. Not yet.":"Cuidado. No soy un premio. Todavía no.","It has chosen the floor.":"Ha elegido el suel\
+o.","He goes to a better place.":"Se va a un lugar mejor.","My turn.":"Me toca.","I weigh more than the machine. Everybody is free.":"Peso más que la máquina. Todos libres.","I w\
+eigh more than the machine.":"Peso más que la máquina.","The music has stopped.":"La música ha parado.","He has not noticed.":"No se ha dado cuenta.","Fine. One more.":"Vale. Un\
+o más.","Do not touch anything.":"No toques nada.","Who was that?":"¿Quién era ese?","It was never anybody.":"Nunca fue nadie.","One of them moved.":"Uno de ellos se ha movido.",
+"Click, and it falls. Stack them straight.":"Haz clic y cae. Apílalos rectos.","# of #. I would not live in it.":"# de #. Yo no viviría ahí.","That is not a tower. That is grave\
+l.":"Eso no es una torre. Es grava.","Good enough to live in.":"Suficiente para vivir.","Straight. I am moving in.":"Recta. Me mudo.","It leans. People will come and take pictures.":"\
+Está inclinada. Vendrá gente a hacer fotos.","He is not even here. That is so like him.":"Ni siquiera está aquí. Muy propio de él.","I was here first.":"Yo estaba primero.","S\
+ame time?":"¿A la misma hora?","This changes nothing.":"Esto no cambia nada.","Hello, wall. You look well.":"Hola, pared. Tienes buen aspecto.","From up there you can see one thin\
+g that people built. It was me.":"Desde ahí arriba se ve una cosa hecha por personas. Era yo.","It got out.":"Se ha escapado.","It bit me. New high score, though.":"Me ha mordido.\
+ Pero nuevo récord.","I feel fast today.":"Hoy me siento rápido.","Do not ask who does the work.":"No preguntes quién hace el trabajo.","Turned me off and on again. A classic.":"\
+Me apagó y me encendió. Un clásico.","And what do you want?":"¿Y tú qué quieres?","Promoted.":"Ascendido.","I only clicked on one thing.":"Solo hice clic en una cosa.","# of \
+#. I have a new toolbar now.":"# de #. Ahora tengo una barra de herramientas nueva.","I have won eleven telephones.":"He ganado once teléfonos.","All closed. You are my firewall.":"\
+Todas cerradas. Eres mi cortafuegos.","The corner!":"¡La esquina!","He is offline. Typical.":"Está desconectado. Típico.","Nice corners.":"Bonitas esquinas.","Nice weather.":"Bu\
+en tiempo.","That tickled.":"Eso hacía cosquillas.","We never speak of this.":"De esto no se habla.","My screen is fine. Nobody asked, but it is fine.":"Mi pantalla está bien. Nad\
+ie ha preguntado, pero está bien.","Up there I am just fog.":"Ahí arriba solo soy niebla.","Why did the magma leave the volcano? It needed to vent.":"¿Por qué se fue el magma del\
+ volcán? Necesitaba desahogarse.","I would tell you a joke about sediment, but it takes ages to settle.":"Te contaría un chiste de sedimentos, pero tarda siglos en asentarse.","W\
+hat does a rock call its best friend? A boulder brother.":"¿Cómo llama una roca a su mejor amigo? Mi colega de piedra.","My favourite music? Rock. My second favourite? Slower roc\
+k.":"¿Mi música favorita? El rock. ¿La segunda? El rock lento.","I am not lazy. I am igneously resting.":"No soy vago. Estoy petrificado.","Typical.":"Típico.","I knew it.":"Lo\
+ sabía.","Again?":"¿Otra vez?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"¡Eh!","Not me!":"¡Yo no he sido!","Ha!":"¡Ja!","Ohhh!":"¡Ohhh!","Aha!":"¡Ajá!","Really?":"¿En serio?","Case\
+ closed.":"Caso cerrado.","Need help?":"¿Necesitas ayuda?","Sorry!":"¡Perdón!","Oops!":"¡Ups!","Oh no!":"¡Oh, no!","Good morning…":"Buenos días…","Yum!":"¡Ñam!","BOO!":"\
+¡BU!","That is two coins.":"Son dos monedas.","I nearly had it. Since 1904.":"Casi lo tenía. Desde 1904.","The moon is a lamp.":"La luna es una lámpara.","You owe me ten coins.":"\
+Me debes diez monedas.","You are always wrong.":"Siempre te equivocas.","Three.":"Tres.","Two.":"Dos.","Only for the pure of heart.":"Solo para los puros de corazón.","Four.":"Cua\
+tro.","Five.":"Cinco.","That one is a bin.":"Ese es un cubo de basura.","It has a hat.":"Tiene sombrero.","It was never three.":"Nunca fueron tres.","Finally we agree.":"Por fin es\
+tamos de acuerdo.","I am a brick.":"Soy un ladrillo.","I am the weather.":"Soy el tiempo.","Was that the second one?":"¿Ese era el segundo?","Missed again.":"Otra vez fallé.","Mi\
+ssed.":"Fallé.","Got it!":"¡Lo tengo!","It was THIS big!":"¡Era ASÍ de grande!","Me?!":"¡¿Yo?!","It was YOU!":"¡Fuiste TÚ!","Our take on OpenCode: a small house on two legs\
+, and somebody is home":"Nuestra versión de OpenCode: una casita con dos piernas, y hay alguien en casa","the OpenCode logo":"el logotipo de OpenCode","the OpenCode project":"el p\
+royecto OpenCode","We have a pool now.":"Ahora tenemos piscina.","Pie from the window sill":"Tarta del alféizar","Very big pickle":"Pepinillo enorme",Sandwich:"Sándwich","Soup of\
+ the day":"Sopa del día","Noodles to take away":"Fideos para llevar",Telescope:"Telescopio","Watering can":"Regadera","His own key":"Su propia llave","Welcome mat":"Felpudo",Record:"\
+Disco","Lost domino":"Ficha de dominó perdida","Just the house":"Solo la casa",Weathercock:"Veleta",Aerial:"Antena","A cat on the roof":"Un gato en el tejado","Washing day":"Día d\
+e colada","House number":"Número de casa",Curtains:"Cortinas",Ivy:"Hiedra","Open for business":"Abierto al público","Somebody is stuck in the chimney":"Hay alguien atascado en la\
+ chimenea",Wreath:"Corona de adviento","Lucky horseshoe":"Herradura de la suerte",Lovebirds:"Tortolitos","Stork and nest":"Cigüeña y nido","Easter ears":"Orejas de Pascua",Parasol:"\
+Sombrilla","Swallows, about to leave":"Golondrinas a punto de irse","She missed the turn":"No tomó bien la curva","Firework stand":"Soporte de fuegos artificiales","Love lock":"Ca\
+ndado del amor",Birdhouse:"Casita para pájaros","Easter rabbit":"Conejo de Pascua","Beach hut":"Caseta de playa","Tree house":"Casa del árbol","Haunted house":"Casa encantada",Igloo:"\
+Iglú","Gingerbread house":"Casa de jengibre","Arcade machine":"Máquina recreativa","Fridge with a light in it":"Nevera con luz dentro","Safe house":"Casa blindada",Paper:"Papel",
+Night:"Noche",Oak:"Roble",Barn:"Granero",Harbour:"Puerto",Plum:"Ciruela",Gold:"Oro","Have somebody in":"Recibir a alguien","Throw a house party":"Dar una fiesta en casa","Take the \
+train":"Tomar el tren","Play the accordion":"Tocar el acordeón","Clear the path":"Despejar el camino","Declare himself open":"Declararse abierto","He sees it now":"Ahora lo ve","I\
+t is raining, but only in there, and it is green":"Está lloviendo, pero solo ahí dentro, y es verde","A light for the ships":"Una luz para los barcos","Somebody out there is look\
+ing for the way home":"Ahí fuera alguien busca el camino a casa","How do I leave this":"Cómo se sale de esto","It is easy to get in":"Entrar es fácil","The magic word":"La palab\
+ra mágica","You have to ask properly":"Hay que pedirlo bien","Now there are two":"Ahora hay dos","Open source means that anybody may do this to him":"Código abierto significa que \
+cualquiera puede hacerle esto","Bigger on the inside":"Más grande por dentro","How many fit in there?":"¿Cuántos caben ahí?","On chicken legs":"Sobre patas de gallina","He has \
+a relative in the woods":"Tiene un pariente en el bosque","Huff, and also puff":"Soplaré, y también resoplaré","His third cousin was made of straw":"Su primo tercero era de paja",
+"Across the courtyard":"Al otro lado del patio","It is hot, he has nothing to do, and there are other windows":"Hace calor, no tiene nada que hacer y hay otras ventanas","One of th\
+ese times":"Una de estas veces","He is quicker than a hammer":"Es más rápido que un martillo","He is behind you":"Está detrás de ti","The window is just the right size for a sm\
+all theatre":"La ventana tiene el tamaño justo para un teatrillo","The window seat":"Asiento de ventanilla","Not every house stays where it is":"No todas las casas se quedan donde\
+ están","There are other tenants":"Hay otros inquilinos","Going up?":"¿Sube?","Forty degrees":"Cuarenta grados","Somebody has to do the washing":"Alguien tiene que hacer la colad\
+a","Indoor pool":"Piscina cubierta","He left the tap running":"Se dejó el grifo abierto","Whatever this is":"Sea lo que sea esto","Somebody painted him with an apple in the way":"\
+Alguien lo pintó con una manzana de por medio","All the way down":"Hasta el fondo","What does a house with somebody in it have in it?":"¿Qué tiene dentro una casa con alguien dent\
+ro?","Wait for it":"Espera, espera","There is a handle on the side, and a tune you know":"Hay una manivela a un lado y una melodía que conoces","Read it before you press enter":"L\
+éelo antes de pulsar Intro","The shortest way to a very big garden":"El camino más corto a un jardín muy grande","The best colleague he has":"Su mejor colega","It never says a w\
+ord, and it is always right":"Nunca dice nada y siempre tiene razón","Yes, it runs on him":"Sí, funciona en él","It runs on everything with a screen":"Funciona en todo lo que te\
+nga pantalla","Can we have it back?":"¿Nos la devuelves?","The children next door have a good left foot":"Los niños de al lado tienen buena zurda",Wherefore:"¿Por qué eres tú?",
+"A window, a moon, and somebody below with a lute":"Una ventana, una luna y alguien abajo con un laúd","We missed you today":"Hoy no te hemos encontrado","He was in the whole day":"\
+Estuvo en casa todo el día","Semi-detached":"Casa pareada","A room with a view":"Una habitación con vistas","One for every day":"Una para cada día","Dress him warmly, and count \
+to twenty-four":"Abrígalo y cuenta hasta veinticuatro","Through the wardrobe":"Por el armario","In the cold months the wardrobe is longer than it looks":"En los meses fríos el arm\
+ario es más largo de lo que parece","Left out to cool":"Puesta a enfriar","Give him 10 pies":"Dale 10 tartas","Ding dong ditch":"Llamar y salir corriendo","Ring his doorbell 25 ti\
+mes":"Llama a su timbre 25 veces","Open house":"Puertas abiertas","Give him the welcome mat 5 times":"Dale el felpudo 5 veces","Best kept window box":"La jardinera mejor cuidada","\
+Give him the watering can 5 times":"Dale la regadera 5 veces","Under one roof":"Bajo un mismo techo","Try on everything for the roof":"Prueba todo lo que hay para el tejado","Movin\
+g house":"De mudanza","Read the manual":"Lee el manual","Find how to leave, how to ask, the other one and the empty lot":"Encuentra cómo salir, cómo pedir, el otro y el solar vacío",
+"Seven coats of paint":"Siete manos de pintura","On the roof":"En el tejado","On the front":"En la fachada","It ends well. They get a bigger kitchen.":"Acaba bien. Consiguen una co\
+cina más grande.","Chapter one: the door. Chapter two: the window.":"Capítulo uno: la puerta. Capítulo dos: la ventana.","The butler lived in the wall the whole time.":"El mayor\
+domo vivió en la pared todo el tiempo.","A thriller about damp. I could not put it down.":"Un thriller sobre humedades. No pude soltarlo.","It says: location, location, location.":"\
+Dice: ubicación, ubicación, ubicación.","The cat did it. The one on the roof.":"Fue el gato. El del tejado.","$! Behind you!":"¡$! ¡Detrás de ti!","Come in and sit down.":"Pa\
+sa y siéntate.","I saw everything.":"Lo vi todo.","I had the light on.":"Tenía la luz encendida.","It is open. Mind the step.":"Está abierto. Cuidado con el escalón.","That was\
+ two tickets.":"Eso fueron dos billetes.","That was not the bathroom.":"Eso no era el baño.","There is somebody in here.":"Está ocupado.","Semi-detached. Very sought after.":"Par\
+eada. Muy solicitada.","Lovely view up there. Terrible heating.":"Bonitas vistas ahí arriba. Pésima calefacción.","And no neighbours at all.":"Y ni un solo vecino.","Nobody abou\
+t. More soup for me.":"No hay nadie. Más sopa para mí.","Is this a bad time?":"¿Vengo en mal momento?","Never. Mind the step.":"Nunca. Cuidado con el escalón.","This one is for\
+ you. It is not a hat. I checked.":"Este es para ti. No es un sombrero. Lo he mirado.","A small surprise, and it has your name on it.":"Una pequeña sorpresa, y lleva tu nombre.","\
+No rush. But there is a parcel for you.":"Sin prisa. Pero hay un paquete para ti.","Honk. Your parcel. I only bit it once.":"Honk. Tu paquete. Solo lo he mordido una vez.","Your pa\
+rcel. I did not swallow it. It was hard.":"Tu paquete. No me lo he tragado. Me ha costado.","A parcel for you. Very good corners.":"Un paquete para ti. Muy buenas esquinas.","Air m\
+ail for you.":"Correo aéreo para ti.","It did not fit through my door. So it must be yours.":"No cabía por mi puerta. Así que será tuyo.","A parcel for you!":"¡Un paquete para \
+ti!","A dragon! Stand behind me!":"¡Un dragón! ¡Poneos detrás de mí!","Woof!":"¡Guau!","Shoo!":"¡Fuera!","That is not my lance.":"Esa no es mi lanza.","Good boy.":"Buen chic\
+o.","Oh! The king!":"¡Oh! ¡El rey!","Halt! Who went there?":"¡Alto! ¿Quién iba?","Halt! Who goes there?":"¡Alto! ¿Quién va?","Oh, it is you. You may pass.":"Ah, eres tú. Pu\
+edes pasar.","Me!":"¡Yo!","Arise! From now on you are a knight.":"¡Levántate! Desde ahora eres caballero.","Fortune cookie":"Galleta de la fortuna","Paper hat":"Gorro de papel",
+"Palette cookie":"Galleta paleta","Paper clip":"Clip",Beret:"Boina","Memory stick":"Memoria RAM","Little fan":"Pequeño ventilador","Use every kind of thing you are given":"Usa cad\
+a tipo de cosa que te den","Click 100 times":"Haz clic 100 veces","Break off 10 naps":"Interrumpe 10 siestas","Team work":"Trabajo en equipo","Hat trick":"Truco del sombrero","Phot\
+o finish":"Foto de llegada","Win a race":"Gana una carrera","Safe hands":"Manos seguras","Save a shot at the goal":"Para un tiro a puerta",Encore:"Otra, otra","Play in the band":"T\
+oca en la banda","Top heavy":"Mucho peso arriba","Be part of a tower":"Forma parte de una torre","To the rescue":"Al rescate","Be heroes together":"Sed héroes juntos","One more pa\
+ge":"Una página más","Listen to a story together":"Escuchad un cuento juntos","Round the fire":"Alrededor del fuego","Sit at the campfire with the others":"Siéntate junto a la ho\
+guera con los demás","A nest":"Un nido","That is MY nest.":"Ese nido es MÍO.","Out. Now.":"Fuera. Ya.","I built that. Myself.":"Lo hice yo. Yo solo.","Excuse me?":"¿Perdona?","M\
+ine.":"Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"Como debe ser.","Then nobody gets it.":"Entonces no es para nadie.","My nest, my r\
+ules.":"Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","A ma\
+llard with manners. He brings back what Gus took":"Un ánade real con modales. Devuelve lo que se llevó Gus","At last, a proper pond.":"Por fin, un estanque de verdad.",Peas:"Guis\
+antes","Cucumber sandwich":"Sándwich de pepino","Cherry tart":"Tartaleta de cerezas","His post":"Su correo","Long novel":"Novela larga","Flat stone":"Piedra plana","Paper boat":"B\
+arco de papel","Croquet ball":"Bola de croquet",Brush:"Cepillo",Cravat:"Fular",Pearls:"Perlas","Bowler hat":"Bombín",Cap:"Gorra",Deerstalker:"Gorra de detective","Straw boater":"S\
+ombrero de paja",Sparkler:"Bengala","A rose, held with care":"Una rosa, sujeta con cuidado","A frog who likes it there":"Una rana que está a gusto ahí","Egg cosy":"Cubrehuevos","\
+Knotted handkerchief":"Pañuelo con nudos","A leaf that fell on him":"Una hoja que le cayó encima","A bat, asleep":"Un murciélago dormido","Bottle of bubbly":"Botella de espumoso",
+"Jack of hearts":"Jota de corazones","A whole pond":"Un estanque entero",Carrot:"Zanahoria","Bathing suit of 1900":"Traje de baño de 1900",Scarecrow:"Espantapájaros",Phantom:"Fan\
+tasma",Nutcracker:"Cascanueces","Dinner jacket":"Esmoquin",Tweed:"Tweed","Flying ace":"As de la aviación","Swan, one day":"Cisne, algún día","The masked mallard":"El ánade enmas\
+carado","Real devil":"Diablo de verdad","Duke with a wig":"Duque con peluca",Mallard:"Ánade real","Brown, like his mother":"Marrón, como su madre",Tufted:"Porrón moñudo",Mandarin:"\
+Mandarín","Play the violin":"Tocar el violín","Be the devil for once":"Ser el diablo por una vez","Dive in":"Zambullirse","Walk the red carpet":"Pasear por la alfombra roja","Hav\
+e tea":"Tomar el té","Throw down the glove":"Arrojar el guante","Share his bread":"Compartir su pan","Bring back what Gus took":"Devolver lo que se llevó Gus","Duck, or rabbit":"\
+Pato o conejo","An old picture has two answers":"Un dibujo antiguo tiene dos respuestas","Made in 1739":"Hecho en 1739","Somebody in France built one that could eat":"Alguien en Fr\
+ancia construyó uno que comía","Lost at sea":"Perdido en el mar","A ship lost a box in 1992, and they are still arriving":"Un barco perdió una caja en 1992, y todavía siguen lleg\
+ando","Number seven":"Número siete","There is a game like this at the fair":"Hay un juego así en la feria","A dip before breakfast":"Un chapuzón antes del desayuno","Some people\
+ keep it in the bank. He swims in it":"Algunos lo guardan en el banco. Él nada en ello","The name is Dunk":"Me llamo Dunk","Shaken, and he would rather not have been":"Agitado, y \
+habría preferido que no","She does not say much":"Ella no dice gran cosa","He has met somebody. She is a bit wooden":"Ha conocido a alguien. Es un poco de madera","The case of the\
+ wet feet":"El caso de los pies mojados","Somebody has been here, and left tracks":"Alguien ha estado aquí y ha dejado huellas","The last plane":"El último avión","There is fog,\
+ and somebody has to stay":"Hay niebla, y alguien tiene que quedarse",Manners:"Modales","He never goes out without his umbrella":"Nunca sale sin su paraguas","He went for a swim":"\
+Se fue a nadar","It is a hot day in Derbyshire":"Hace calor en Derbyshire","One more song":"Una canción más","The water is rising, and he plays on":"El agua sube y él sigue tocan\
+do","There was room for two":"Había sitio para dos","It is only a door, but it floats":"Solo es una puerta, pero flota","The other Dunk":"El otro Dunk","Even a gentleman has anoth\
+er side. He keeps it in a bottle":"Hasta un caballero tiene otro lado. Él lo guarda en una botella","The dance of the rolls":"La danza de los panecillos","Two forks, two rolls, an\
+d time until dinner":"Dos tenedores, dos panecillos y tiempo hasta la cena","A perfectly normal walk":"Unos andares de lo más normales","There is a ministry for this":"Hay un mini\
+sterio para esto","No room, no room":"No hay sitio, no hay sitio","It is always six o'clock there":"Allí siempre son las seis","After you":"Tú primero","There is a puddle in the \
+way of somebody small":"Hay un charco en el camino de alguien pequeño","Things fall down":"Las cosas se caen","He sits under a tree and thinks of nothing":"Se sienta bajo un árbol\
+ y no piensa en nada","A mistake on the sign":"Un error en el cartel","It is the season for something. But for what?":"Es temporada de algo. ¿Pero de qué?","The most famous photo\
+graph":"La fotografía más famosa","Something has been seen in the loch":"Se ha visto algo en el lago","That is the question":"Esa es la cuestión","He has an egg, a collar and a \
+great deal to say":"Tiene un huevo, una gorguera y mucho que decir","The wind has turned":"El viento ha cambiado","When it does, he takes his umbrella and goes":"Cuando cambia, cog\
+e su paraguas y se va","Every day at eleven":"Todos los días a las once","It starts at the lift and ends at the fountain":"Empieza en el ascensor y acaba en la fuente","Good heave\
+ns":"Cielo santo","Something large and yellow is in the harbour":"Hay algo grande y amarillo en el puerto","Somebody said duck":"Alguien ha dicho pato","Higher than ducks go":"Más \
+alto de lo que vuelan los patos","One of a kind":"Único en su especie","He needs something warm to wear, and a moment":"Necesita ropa de abrigo y un momento","The same, in white":"\
+Lo mismo, en blanco","Dress him for the snow, and he has company soon":"Vístelo para la nieve y pronto tendrá compañía","It was a puddle yesterday":"Ayer era un charco","He nee\
+ds something warm to wear, and he should have looked first":"Necesita ropa de abrigo, y debería haber mirado antes","When the clock strikes twelve":"Cuando el reloj da las doce","\
+Dress him warmly, and wait until the toys wake up":"Abrígalo y espera a que despierten los juguetes","One, two, three, and bow":"Un, dos, tres y reverencia","A duke has to know th\
+e steps":"Un duque tiene que saberse los pasos","Lost and found":"Objetos perdidos","Let him bring back your key 5 times":"Deja que te devuelva la llave 5 veces","Better than bread":"\
+Mejor que el pan","Give him 10 helpings of peas":"Dale 10 raciones de guisantes","Yours sincerely":"Atentamente","Give him his post 5 times":"Dale su correo 5 veces","Tea at four":"\
+El té de las cuatro","Have tea with him 10 times":"Toma el té con él 10 veces","I beg your pardon":"Le ruego que me disculpe","A life at sea":"Una vida en el mar","See him with \
+the band, on the door and among the lost ones":"Míralo con la banda, en la puerta y entre los perdidos","He takes it off to nobody":"No se lo quita ante nadie","Every duck on the \
+pond":"Todos los patos del estanque","Dear sir, your goose is in my pond again.":"Muy señor mío: su ganso está otra vez en mi estanque.","My aunt writes. She has been to a lake.":"\
+Escribe mi tía. Ha estado en un lago.","They thank me for the shoe. It was no trouble.":"Me dan las gracias por el zapato. No fue molestia.","With the kindest regards, and one fea\
+ther.":"Con un cordial saludo y una pluma.","An invitation! It says to bring no bread.":"¡Una invitación! Dice que no lleve pan.","It is from Gus. It says honk.":"Es de Gus. Dice\
+ honk.","This came for you. I have not opened it.":"Ha llegado esto para ti. No lo he abierto.","I signed for it. I hope that was all right.":"He firmado por ello. Espero que no te\
+ importe.","Ah yes. Wings.":"Ah, sí. Las alas.","I beg your pardon!":"¡Usted perdone!","No harm done.":"No ha sido nada.","That was on purpose, was it?":"Eso ha sido a propósito,\
+ ¿verdad?","Oh?":"¿Oh?","Pardon me! Behind you!":"¡Perdona! ¡Detrás de ti!","Are you hurt?":"¿Te has hecho daño?","Gus. Really.":"Gus. Por favor.","Well played.":"Bien jugad\
+o.","Sir, this cannot go on.":"Caballero, esto no puede seguir así.","I brought a second one.":"He traído otro.","I shall take that as an apology.":"Lo tomaré como una disculpa.",
+"Would you care for some bread?":"¿Te apetece un poco de pan?","Please, have mine as well.":"Por favor, toma también el mío.","Why?":"¿Por qué?","I have time.":"Tengo tiempo.",
+"Thank you, Gus.":"Gracias, Gus.",Gus:"Gus","I believe this is yours.":"Creo que esto es tuyo.","Same time tomorrow.":"Mañana a la misma hora.","Good heavens.":"Cielo santo.","Lov\
+ely chap. Hardly said a word.":"Un tipo encantador. Apenas dijo una palabra.","Somebody said duck. I said: yes?":"Alguien dijo pato. Yo dije: ¿sí?","One does feel rather small up\
+ there.":"Uno se siente bastante pequeño ahí arriba.","I waved. Nobody was in.":"Saludé. No había nadie.","Oh, a pond!":"¡Oh, un estanque!","It was three centimetres deep.":"T\
+enía tres centímetros de profundidad."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
 ces pour toi : {coins}",coin:"Une pièce",coinTip:"Clique pour la ramasser",coinToday:"Ta pièce du jour",coinFound:"Regarde ce que j’ai trouvé !",snailParcel:"Un baluchon de la\
  poste escargot : ouvre-le",snailHere:"La poste escargot !",snailBrought:"De la poste escargot : {what}",snailKept:"Nouveau parmi les tenues : {what}. Clique ici pour le mettre.",seasonNew:"\
 Nouveau pour la saison : {what}",rewardNew:"Un cadeau pour toi : {what}",coins:"Pièces : {n}",coinsHelp:"Chaque nouveau niveau rapporte une pièce, et le premier baluchon de la pos\
@@ -18444,459 +18446,459 @@ ur",all_fish:"Voler un poisson",all_ice:"Glisser sur la glace",all_lullaby:"Chan
 Monter sur le jet d’eau",all_bath:"Partager un bain chaud",all_ride:"Emmener quelqu’un",all_hat:"Échanger un chapeau",all_tongue:"Chiper une friandise",all_revenge:"Prendre sa\
  revanche",all_peck:"Lâcher l’oiseau sur quelqu’un",all_nest:"Emménager dans un chapeau",all_squatter:"Squatter le nid",all_spell:"Ensorceler une friandise",all_setfree:"Relâ\
 cher le poisson",all_morning:"Dire bonjour",all_hatjet:"Jongler avec un chapeau",all_hide:"Jouer à cache-cache",all_goal:"Jouer au foot",all_copy:"Jouer au perroquet",all_band:"Fo\
-rmer un groupe",all_listen:"Écouter de la musique",all_carol:"Chanter un chant de Noël",all_story:"Raconter une histoire qui fait peur",all_photo:"Prendre une photo de groupe",all_yawn:"\
-Se passer un bâillement",all_share:"Partager quelque chose",all_sit:"S’asseoir ensemble",all_huff:"Bouder",all_block:"Barrer le passage",all_unplug:"Débrancher la prise",all_soak:"\
-Pleuvoir sur quelqu’un",all_shock:"Donner une petite décharge",all_behind:"Taper sur l’épaule et se cacher",all_shove:"Pousser quelqu’un plus loin",all_steal:"Voler la vede\
-tte",all_court:"Passer une journée à la cour",all_dragon:"Rencontrer le dragon",friendsWith:"Ami de {names}.",rivalsWith:"En froid avec {names}.",noTies:"Personne n’est encore am\
-i ou rival. Cela vient avec ce qu’ils font ensemble.",hush:"Silence pour l’instant, ils dépassent à peine du bord",unhush:"Fin du silence",stats:"Nourri {fed} fois, a joué {p\
-layed} fois, jours d’affilée : {days}.",peckish:"Mangerait bien quelque chose.",content:"Bien nourri.",secrets:"Secrets",secretsHelp:"Ils arrivent tout seuls, ou quand tu fais q\
-uelque chose de malin. L’interrupteur dit si un secret peut se jouer tout seul.",secretsNone:"Ils arrivent tout seuls, ou quand tu fais quelque chose de malin. Voici un indice po\
-ur chacun.",toGo:"encore {n}",allFound:"Tous trouvés",play:"Jouer",byItself:"Tout seul",byItselfOf:"{name} se joue tout seul",replay:"Revoir {name}",achievements:"Succès",achievementsHelp:"\
-Chacun est une médaille. La plupart commencent en bronze, puis passent à l’argent et à l’or.",medal_none:"Pas encore obtenu",medal_bronze:"Bronze",medal_silver:"Argent",medal_gold:"\
-Or",reached:"Atteint",progressOf:"{n} sur {all}",wardrobe:"Tenues",tryOn:"Essayer {name}",tryStop:"Enlever",sealed:"Un merci pour un pourboire",sealedTip:"Pourboire",sealedGo:"Lire\
- leur lettre",wearsNow:"Porte : {what}",tryHelp:"Clique sur quelque chose pour l’essayer. Tu ne paies que pour le garder.",pickHelp:"Un chapeau, une écharpe et d’autres choses vo\
-nt ensemble.",rarity_common:"Commun",rarity_uncommon:"Peu commun",rarity_rare:"Rare",rarity_epic:"Épique",rarity_legendary:"Légendaire",wear_head:"Tête",wear_neck:"Cou",wear_hand:"\
-Main",wear_full:"Costumes",colours:"Couleurs",backs:"Décors",backLook:"Voir {name}",backNow:"Décor : {what}",backHelp:"On le voit ici derrière elles. Chaque mascotte a le sien.",
-backTrip:"Un voyage se paie une fois, ensuite toutes peuvent y aller.",backStop:"Revenir",back_cave:"Grotte de lave",back_rainforest:"Forêt tropicale",back_spring:"Source chaude",
-back_pond:"Mare du village",back_harbour:"Port",back_site:"Chantier",back_clouds:"Au-dessus des nuages",back_street:"Rue le soir",back_room:"Chambre",back_meadow:"Prairie",back_beach:"\
-Plage",back_city:"Toit en ville",back_desert:"Désert",back_woods:"Forêt magique",back_cabin:"Aurores boréales",back_seafloor:"Fond de la mer",back_moon:"Lune",back_throne:"Salle\
- du trône",hiddenNow:"Le mode calme les cache en ce moment.",group_who:"Mascottes",group_where:"Lieux",group_does:"Attitude",group_sound:"Son",group_progress:"Progrès",group_app:"\
-App",sWho:"Qui est là",sCredits:"Crédits",sTips:"Laisser un pourboire",letterTo:"Bonjour,",letter:"nous vivons ici gratuitement, et cela ne changera pas. DumiFlex nous dessine, f\
-abrique nos jouets et range derrière Gus. Si tu aimes nous avoir près de toi, un pourboire nous rend tous très fiers.",letterFrom:"De nous tous",tipAsk:"Tu en as laissé un ? Alo\
-rs on se fait beaux pour toi.",tipped:"J'ai laissé un pourboire",tipThanks:"Merci ! On a mis nos plus beaux habits : un costume royal pour chacun de nous, dans Tenues.",website:"S\
-ite web",problem:"Signaler un problème",impressum:"Impressum",sOwn:"Tes propres mascottes",ownHelp:"Ajoutes-en une que quelqu’un a faite, ou fais-en une toi-même : une image avec \
-quelques animations et une liste de ce qu’elle sait faire. Sans programmer.",ownAdd:"Ajouter une mascotte",ownDrop:"ou dépose son fichier ici : un .mascot, un animal de Codex ou \
-une planche d’Aseprite avec son JSON",ownGuide:"Comment en faire une",ownLooking:"Lecture en cours…",ownBy:"par {name}",ownFrom_codex:"D’un animal de Codex",ownFrom_aseprite:"\
-D’Aseprite",ownHas:"Dessiné : {n} animations. Le reste se joue avec celles-ci.",ownHasOne:"Dessiné : 1 animation. Le reste se joue avec elle.",ownExtras:"Apporte : {list}.",ownN_wear:"\
-tenues",ownN_things:"objets",ownN_foods:"friandises",ownN_secrets:"secrets",ownN_scenes:"scènes avec les autres",ownN_acts:"tours spéciaux",ownShow:"Montrer",ownShow_idle:"Debout",
-ownShow_walk:"Marche",ownShow_writing:"Travaille",ownShow_waiting:"A besoin de toi",ownShow_done:"A terminé",ownShow_failed:"A échoué",ownShow_asleep:"Dort",ownShow_party:"Danse",
-ownIn:"Faire entrer {name}",ownInstead:"Remplacer {name}",ownInsteadHelp:"{name} est déjà là. Le nouveau garde son niveau, ses friandises et ses secrets.",ownNo:"Pas maintenant",
-ownBad:"Celle-ci ne peut pas encore s’installer",ownBadHelp:"Corrige ceci dans le fichier, puis dépose-le à nouveau ici :",ownTips:"Elle fonctionne. Quelque chose pourrait être\
- mieux :",ownMore:"Et {n} de plus.",ownFull:"Impossible de la garder : {why}",ownHere:"Gardée seulement dans ce navigateur. Enregistre-la dans un fichier pour l’utiliser ailleurs.",
-ownSave:"Enregistrer le fichier",ownSaveOf:"Enregistrer {name} dans un fichier",ownOut:"Retirer",ownOutOf:"Retirer {name}",ownSure:"Retirer {name} ? Son niveau et ses secrets sont \
-gardés au cas où elle reviendrait, pas le fichier.",ownYes:"Oui, retirer",ownKeep:"Garder",ownBroken:"{file} est gardé, mais ne peut pas être utilisé :",sSound:"Son",soundOn:"\
-Activer le son",soundOff:"Couper le son",sound:"Volume",soundHelp:"Le volume pour tous. Tout en bas, c’est coupé, et ils se taisent pendant que tu écris ou en mode calme.",ears:"\
-Stéréo ou simple",earsHelp:"En stéréo, le son vient du côté où ils sont. En simple, il est pareil dans les deux oreilles.",ears_stereo:"Stéréo",ears_single:"Simple",volume:"\
-Volume",size:"Taille",size_small:"Minuscule",size_compact:"Petite",size_medium:"Moyenne",size_large:"Grande",size_huge:"Énorme",places:"Où ils peuvent aller",place_box:"Zone de m\
-essage",place_floor:"Bas de la fenêtre",place_sidebar:"Barre latérale",place_chat:"Tes messages dans le chat",place_cards:"Cartes de la page d’accueil et de la barre latérale",
-place_panel:"Cartes à côté du chat",place_ceiling:"Sous la barre de titre et les cartes à côté du chat (seulement ceux qui savent se suspendre)",placesHelp:"Clique où ils peu\
-vent aller. Les messages et la page d’accueil sont pour ceux qui volent, mais tu peux y mettre n’importe qui.",lastPlace:"Il leur faut au moins un endroit",map_box:"Zone de mes\
-sage",map_floor:"Bas de la fenêtre",map_sidebar:"Barre latérale",map_chat:"Messages",map_cards:"Accueil",map_panel:"À côté du chat",map_ceiling:"Barre de titre",wander:"À quel\
- point ils se baladent",wander_none:"Pas du tout",wander_little:"Un peu",wander_some:"Assez",wander_lots:"Partout",side:"Côté préféré",side_auto:"Automatique",side_left:"Gauch\
-e",side_middle:"Milieu",side_right:"Droite",sideHelp:"Fais glisser une mascotte pour lui donner sa propre place.",things:"Objets qui traînent",thingsHelp:"Toutes les mascottes ens\
-emble.",shake:"Secouer aussi la fenêtre quand quelque chose de lourd tombe",shakeHelp:"Les mascottes sautent en l’air dans tous les cas.",panel:"Ouvrir ce panneau dans",panel_side:"\
-La barre latérale",panel_window:"Une petite fenêtre",panelHelp:"Sans chat ouvert, il n’y a pas de barre latérale : il s’ouvre donc dans une fenêtre.",tabTitle:"Mascottes",tabHelp:"\
-Les nourrir, les habiller, voir leurs secrets",tidy:"Rangé après",helpers:"Assistants pour les sous-agents",min:"{n} min",never:"Jamais",surprisesOften:"Les secrets arrivent",surprises_never:"\
-Jamais",surprises_rarely:"Rarement",surprises_sometimes:"Parfois",surprises_often:"Souvent",quiet:"Mode calme",quiet_off:"Désactivé",quiet_calm:"Rester assis",quiet_peek:"Juste d\
-épasser",quiet_hidden:"Se cacher",quietTyping:"Ne pas bouger pendant que j’écris",quietHours:"Heures calmes",quietHoursHelp:"Entre ces heures, ils dépassent à peine du bord.",
-from:"De",to:"À",bubbles:"Bulles",eyes:"Regarder le pointeur",company:"Me tenir compagnie pendant que j’écris",through:"Les clics passent au travers",throughHelp:"Tu peux toujo\
-urs ouvrir ceci depuis Plugins.",season:"S’habiller selon la saison",unlocked:"Tout ouvrir maintenant",unlockedHelp:"Toutes les mascottes, tenues, couleurs et friandises",snail:"\
-Poste escargot",snailHelp:"Pendant que tu travailles, un escargot apporte un baluchon, deux fois par jour au plus. Le premier de la journée contient ta pièce du jour.",snailLeft:"\
-Le prochain baluchon est à {n} minutes actives d’ici.",snailReady:"Un baluchon attend d’être ouvert.",snailDone:"C’est tout pour aujourd’hui. L’escargot repart demain.",
-snailNext:"Le baluchon {next} contient quelque chose qui ne s’achète pas. Tu en as eu {had} jusqu’ici.",snailOdds:"Toujours de {a} à {b} friandises. En plus : pièces {coins} %\
-, commun {common} %, peu commun {uncommon} %, rare {rare} %, épique {epic} %, légendaire {legendary} %. Rien n’arrive en double, et au moins un baluchon sur {sure} contient quelque\
- chose à garder.",hunger:"Avoir un petit creux de temps en temps",earn:"Gagner des friandises",sleep:"S’endormir après",reset:"Réinitialiser les réglages",resetHelp:"Comme au\
- premier jour. Les mascottes et la progression restent.",resetDo:"Réinitialiser",sAgain:"Recommencer",againHelp:"Efface le niveau, les friandises, les tenues, les secrets et les s\
-uccès. Les noms et les réglages restent. Recommencer avec toutes vide aussi la bourse et te laisse choisir à nouveau ta première.",againAll:"Toutes",againSure:"Recommencer avec\
- {name} ? C’est définitif.",againSureAll:"Recommencer avec toutes les mascottes ? C’est définitif.",againYes:"Oui, recommencer",againNo:"Tout garder",basedOn:"{name} est une \
-mascotte faite par des fans, inspirée par {what}. Aucun lien avec {owner}.",inspiredBy:"Certains tours de {name} sont inspirés par {what}. Aucun lien avec eux.",credits:"Beaucoup\
- d’easter eggs et de costumes sont un clin d’œil à des films, des jeux et des mèmes.",creditsAll:"Tous les crédits",fromPlugin:"Du plugin {name}",addons:"D’autres plugins",
-addonsHelp:"Désactivez-en un et il n’en reste rien ici. Vos achats sont conservés.",addonTells:"Leur dit ce qui se passe.",brings_places:"lieux",brings_outfits:"tenues",brings_colours:"\
-couleurs",brings_snacks:"friandises",brings_tricks:"tours",brings_mascots:"mascottes",forget:"Tout le monde à la maison",forgetHelp:"Après les avoir déplacés",forgetDo:"Renvoye\
-r"},texts:{"A small boulder with a big hat":"Un petit rocher avec un grand chapeau","the mascot of Basalt":"la mascotte de Basalt","the Basalt project":"le projet Basalt","Ember cr\
-ystal":"Cristal de braise","Frost crystal":"Cristal de givre",Amethyst:"Améthyste","Slice of cake":"Part de gâteau","Mug of lava":"Tasse de lave",Scroll:"Parchemin",Marshmallow:"\
-Marshmallow",Star:"Étoile",Present:"Cadeau",Book:"Livre","Strange mushroom":"Étrange champignon","Sleeping pebble":"Caillou endormi","Orange hat":"Chapeau orange","Woolly hat":"B\
-onnet de laine","Frost hat":"Chapeau de givre","Santa hat":"Bonnet de Noël","Straw hat":"Chapeau de paille","Party hat":"Chapeau de fête","Apprentice hat":"Chapeau d’apprenti",
-"Top hat":"Haut-de-forme","Miner helmet":"Casque de mineur","Pilgrim hat":"Chapeau de pèlerin",Flowers:"Fleurs",Crown:"Couronne","No hat":"Sans chapeau","Midnight hat":"Chapeau de\
- minuit","Meadow hat":"Chapeau des prés","Hat with ears":"Chapeau à oreilles","Hat of leaves":"Chapeau de feuilles","Pumpkin head":"Tête de citrouille","Blue scarf":"Écharpe ble\
-ue","Bow tie":"Nœud papillon",Amulet:"Amulette","Jester collar":"Col de bouffon",Neckerchief:"Foulard","Golden bell":"Grelot doré","Flower garland":"Collier de fleurs","Potion on\
- a cord":"Potion en pendentif","Long beard":"Longue barbe","Ember staff":"Bâton de braise","Lantern staff":"Bâton lanterne","Ice staff":"Bâton de glace","Candy cane":"Sucre d’or\
-ge","Living staff":"Bâton vivant","Amethyst staff":"Bâton d’améthyste","Moon staff":"Bâton de lune","Heart staff":"Bâton cœur","Ice lolly staff":"Bâton glace à l’eau",Overgrown:"\
-Envahi par la mousse","Hooded knight":"Chevalier encapu­chonné","Rock hero":"Héros de pierre","Disco ball":"Boule disco","Rose crystal":"Cristal rose","Cactus in bloom":"Cactus \
-en fleurs","Fresh from the egg":"Tout juste sorti de l’œuf","Beach ball":"Ballon de plage",Acorn:"Gland","Bubbling cauldron":"Chaudron bouillon­nant",Snowman:"Bonhomme de neige",
-"Christmas pudding":"Pudding de Noël","Star postie":"Facteur des étoiles","Court wizard":"Magicien de la cour","Court jester":"Bouffon du roi","The king":"Le roi","Knight on a ho\
-rse":"Chevalier à cheval",Admiral:"Amiral",Castle:"Château fort",Minstrel:"Ménestrel","Throne room":"Salle du trône","The other end of it":"L’autre bout","A knight has to pra\
-ctise":"Un chevalier doit s’entraîner","Land in sight":"Terre en vue","The admiral is looking for an island":"L’amiral cherche une île","One shot for the king":"Un coup de ca\
-non pour le roi","A castle has its own way to say good day":"Un château dit bonjour à sa façon","Requests are not taken":"Pas de chansons à la demande","The minstrel only knows\
- one song":"Le ménestrel ne connaît qu’une chanson","By order of the king":"Par ordre du roi","It is a very long letter":"C’est une très longue lettre","His Majesty is not i\
-mpressed":"Sa Majesté n’est pas impressionnée","The bird has practised for days":"L’oiseau s’est entraîné pendant des jours","Five at once":"Cinq à la fois","The jester \
-has something up his sleeve":"Le bouffon cache quelque chose dans sa manche","He saw it coming":"Il l’avait vu venir","The ball on his staff knows more than he does":"La boule de\
- son bâton en sait plus que lui",Lava:"Lave","Blue flame":"Flamme bleue","Green flame":"Flamme verte","Violet flame":"Flamme violette","Shake the ground":"Faire trembler le sol","\
-Roll along":"Rouler","Be the boulder":"Être le rocher","Load a model":"Charger un modèle","Juggle sparks":"Jongler avec des étincelles","Light a campfire":"Allumer un feu de cam\
-p","You shall not pass":"Vous ne passerez pas","On a bridge, long ago":"Sur un pont, il y a longtemps","Went the distance":"Est allé au bout","All those stairs":"Toutes ces marche\
-s","From an island":"Venu d’une île","It is, after all, an easter egg":"C’est un easter egg, après tout","The sword in the stone":"L’épée dans la pierre","Only one can pu\
-ll it out":"Un seul peut la retirer","The temple of the boulder":"Le temple du rocher",Run:"Cours","The apprentice":"L’apprenti","He asked for help with the cleaning":"Il a deman\
-dé de l’aide pour le ménage","An elegant staff":"Un bâton élégant","From a more civilized age":"D’une époque plus civilisée","All six stones":"Les six pierres","Perfectl\
-y balanced":"Un équilibre parfait","One must imagine him happy":"Il faut l’imaginer heureux","Almost at the top":"Presque en haut","Flew past the moon":"A volé devant la lune",
-"He phones home":"Il téléphone maison","Made a wish":"A fait un vœu","Catch it before it is gone":"Attrape-la avant qu’elle disparaisse","Rock meets wall":"Un rocher rencontre\
- un mur","Throw him at the side of the window, hard":"Lance-le fort contre le côté de la fenêtre","Went to space":"Est allé dans l’espace","Throw him straight up, out of sigh\
-t":"Lance-le tout droit vers le haut, hors de vue","Stop, thief":"Au voleur","Somebody wants his star":"Quelqu’un veut son étoile","Met the lodger":"A rencontré le locataire","\
-Something lives in the hat":"Quelque chose vit dans le chapeau","Too hot":"Trop chaud","It gets warm in there":"Il fait chaud là-dedans","Hit by a snowball":"Touché par une boule \
-de neige","He needs a winter hat":"Il lui faut un chapeau d’hiver","Threw a party":"A donné une fête","Everybody is invited":"Tout le monde est invité","Really big":"Vraiment \
-grand","He heard you call him small":"Il t’a entendu le traiter de petit","The scarf trick":"Le tour de l’écharpe","There is always more":"Il y en a toujours plus","Heard a ro\
-ck joke":"A entendu une blague de caillou","He has been practising":"Il s’est entraîné","Raining pebbles":"Il pleut des cailloux","Look up":"Lève les yeux","What is inside":"C\
-e qu’il y a dedans","A crack in the rock":"Une fissure dans la roche","The floor is lava":"Le sol, c’est de la lave","Everybody else would mind":"Ça dérangerait tous les autres",
-"Behind you":"Derrière toi","Do you hear a fuse?":"Tu entends une mèche ?","Always the same":"Toujours pareil","Rock, paper, scissors":"Pierre, papier, ciseaux","The fifth one":"\
-Le cinquième","There is still room in the mountain":"Il reste de la place dans la montagne","Under pressure":"Sous pression","What coal turns into":"Ce que devient le charbon","Fi\
-rst secret":"Premier secret","Find one secret":"Trouve un secret","Halfway there":"À mi-chemin","Find half of the secrets":"Trouve la moitié des secrets","Nothing left to hide":"\
-Plus rien à cacher","Find every secret":"Trouve tous les secrets","First meal":"Premier repas","Give one snack":"Donne une friandise","Good cook":"Bon cuisinier","Give 50 snacks":"\
-Donne 50 friandises","Tried everything":"A tout goûté","Give every kind of snack":"Donne chaque sorte de friandise","Show and tell":"Regarde ce que j’ai","Tickle fight":"Batail\
-le de chatouilles","Good throw":"Bien lancé","Pass the ball 10 times":"Fais-lui 10 passes","Rude awakening":"Réveil brutal","Full house":"Maison pleine","See five little helpers \
-at once":"Vois cinq petits assistants à la fois","Finish 100 answers together":"Terminez 100 réponses ensemble","Party animal":"Fêtard","Be at 5 parties with the others":"Partic\
-ipe à 5 fêtes avec les autres","Best friends":"Meilleurs amis","Become friends with one of the others":"Deviens ami avec l’un des autres","Thank you, thank you":"Merci, merci",
-"Steal the show in somebody else's secret":"Vole la vedette dans le secret d’un autre","Everybody say cheese":"Tout le monde sourit","Be in 3 group photos":"Sois sur 3 photos de \
-groupe","Ready or not":"Prêt ou pas","Be the last one found at hide and seek":"Sois le dernier trouvé à cache-cache","Top scorer":"Meilleur buteur","Score 5 goals":"Marque 5 but\
-s","Did not see it coming":"Ne l’a pas vu venir","Get bowled over by something big":"Se faire renverser par quelque chose de gros","Good company":"Bonne compagnie","Meet on 7 day\
-s in a row":"Voyez-vous 7 jours d’affilée","Dressed for everything":"Habillé pour tout","Try on every outfit that is there all year":"Essaie chaque tenue disponible toute l’ann\
-ée","Finders keepers":"Qui trouve garde","Bring you 10 coins":"T’apporte 10 pièces","All grown up":"Devenu grand","Reach level 20":"Atteins le niveau 20","Film night":"Soirée c\
-inéma","See all nine famous scenes":"Vois les neuf scènes célèbres","Served hot":"Servi brûlant","Give him 10 mugs of lava":"Donne-lui 10 tasses de lave","Campfire stories":"H\
-istoires au coin du feu","Toast 5 marshmallows":"Fais griller 5 marshmallows","Pebble whisperer":"L’homme qui parlait aux cailloux","Wake 5 sleeping pebbles":"Réveille 5 cailloux\
- endormis","Patience of a stone":"Une patience de pierre","Watch him stack stones 3 times":"Regarde-le empiler des pierres 3 fois","Rock and throw":"Jet de pierre","Throw him into \
-a wall and into space":"Lance-le contre un mur et dans l’espace","Whoever reads this is warm-hearted.":"Qui lit ceci a le cœur chaud.","Water the moss one. It gets grumpy.":"Arr\
-ose celui avec la mousse. Il devient grognon.","A smaller model that fits beats a bigger one that swaps.":"Un petit modèle qui tient en mémoire vaut mieux qu’un gros qui déborde.",
-"Good answers cool slowly.":"Les bonnes réponses refroidissent lentement.","Commit before you experiment.":"Fais un commit avant d’expérimenter.","The bug is in the line you ar\
-e sure about.":"Le bug est dans la ligne dont tu es sûr.","It is a shopping list. Hats, mostly.":"C’est une liste de courses. Surtout des chapeaux.","Rocks do not float.":"Les r\
-ochers ne flottent pas.","The Wildcard Pipeline chameleon":"Le caméléon de Wildcard Pipeline",Apple:"Pomme",Cookie:"Biscuit",Strawberry:"Fraise",Chilli:"Piment","Mug of coffee":"\
-Tasse de café","Pot of paint":"Pot de peinture",Radio:"Radio",Dice:"Dé",Wildcard:"Joker","Snow globe":"Boule à neige",Balloon:"Ballon",Mushroom:"Champignon",Leaf:"Feuille","Just\
- scales":"Juste des écailles","Striped scarf":"Écharpe rayée",Bandana:"Bandana",Bumblebee:"Bourdon","Propeller cap":"Casquette à hélice","Gold medal":"Médaille d’or",Ninja:"\
-Ninja","Spider suit":"Costume d’araignée","Star glasses":"Lunettes étoiles",Cupid:"Cupidon",Ladybird:"Coccinelle","Bunny ears":"Oreilles de lapin","On holiday":"En vacances",Toadstool:"\
-Amanite","Bare bones":"Que des os",Fireworks:"Feu d’artifice","Heart glasses":"Lunettes cœurs","Flower wreath":"Couronne de fleurs","Freshly hatched":"Tout juste éclos","Flower\
- necklace":"Collier de fleurs","Autumn leaves":"Feuilles d’automne","Witch hat":"Chapeau de sorcière",Reindeer:"Renne",Green:"Vert",Teal:"Sarcelle",Amber:"Ambre",Pink:"Rose",Violet:"\
-Violet",Coral:"Corail",Blue:"Bleu","Hang from the top":"Se suspendre en haut","Lose the yarn":"Perdre la pelote","Blow a bubble":"Faire une bulle","Paint something":"Peindre quelqu\
-e chose","Go fishing":"Aller à la pêche","Party blower":"Langue de belle-mère",Glasses:"Lunettes","Swings by":"Passe en se balançant","Someone has been practising on his tail":"\
-Quelqu’un s’est entraîné sur sa queue","Late for something":"En retard pour quelque chose","He was in a hurry":"Il était pressé","Taken for a ride":"Emmené faire un tour",
-"They only wanted to say hello":"Ils voulaient juste dire bonjour","A family outing":"Une sortie en famille","The last one is always late":"Le dernier est toujours en retard","Buil\
-t on his back":"Construit sur son dos","It was never going to hold":"Ça n’allait jamais tenir",Boo:"Bouh","Something creeps up behind him":"Quelque chose se glisse derrière lui",
-"Not a fly":"Pas une mouche","Keep your pointer close to him":"Garde ton pointeur près de lui","A strange egg":"Un œuf étrange","Who is in there?":"Qui est là-dedans ?","Runawa\
-y yarn":"Pelote en fuite","It is much bigger than he is":"Elle est bien plus grosse que lui","Snowed under":"Sous la neige","Give him the Santa hat first":"Donne-lui d’abord le bon\
-net de Noël","Shark?":"Un requin ?","Look closer":"Regarde mieux","Out of the hat":"Sorti du chapeau","He does not know how either":"Il ne sait pas comment non plus","Lights out":"\
-Lumières éteintes","Something shiny comes down":"Quelque chose de brillant descend","Paper plane":"Avion en papier","Two of them found your notes":"Deux d’entre eux ont trouvé te\
-s notes","In a soap bubble":"Dans une bulle de savon","Up he goes":"Et hop, il monte","Rollo Claus":"Rollo Noël","The Santa hat on, and presents to bring":"Avec le bonnet de Noël \
-et des cadeaux à livrer","Eyes in the dark":"Des yeux dans le noir","Someone is watching you":"Quelqu’un te regarde","Solid gold":"En or massif","He is worth more today":"Il vau\
-t plus cher aujourd’hui","That was not a fly":"Ce n’était pas une mouche","He should look before he eats":"Il devrait regarder avant de manger","That was not a rabbit":"Ce n’é\
-tait pas un lapin","Never trust the hat (1 of 3)":"Ne te fie jamais au chapeau (1 sur 3)","It has arms":"Ça a des bras","Never trust the hat (2 of 3)":"Ne te fie jamais au chapeau\
- (2 sur 3)","On a spring":"Sur un ressort","Never trust the hat (3 of 3)":"Ne te fie jamais au chapeau (3 sur 3)","Takes his time":"Prend son temps","Everything gets very slow":"To\
-ut devient très lent","Something enormous":"Quelque chose d’énorme","The ground shakes":"Le sol tremble","Through the pipe":"Par le tuyau","It comes out somewhere else":"Il res\
-sort ailleurs","Eats all the dots":"Mange tous les points","Round and hungry":"Rond et affamé","No internet":"Pas d’Internet","What he does when the connection is gone":"Ce qu’i\
-l fait quand la connexion est coupée","Secret agent":"Agent secret","Nobody touches the floor":"Personne ne touche le sol","Well dressed":"Bien habillé","Try on every hat":"Essai\
-e chaque chapeau","Never trust the hat":"Ne te fie jamais au chapeau","See all three things that live in it":"Vois les trois choses qui y vivent","Coffee break":"Pause café","Give\
- him 10 coffees":"Donne-lui 10 cafés","Something bit":"Ça a mordu","See him catch a fish":"Vois-le attraper un poisson","Not his day":"Pas son jour","See him catch nothing 5 time\
-s":"Vois-le ne rien attraper 5 fois","Every colour":"Toutes les couleurs","Try on all of his colours":"Essaie toutes ses couleurs","Every wildcard is a small surprise.":"Chaque jok\
-er est une petite surprise.","If in doubt, change colour.":"Dans le doute, change de couleur.","Patience catches the fly.":"La patience attrape la mouche.","A capybara, and the bir\
-d that lives on him":"Un capybara, et l’oiseau qui vit sur lui","Slice of melon":"Tranche de melon","Corn cob":"Épi de maïs",Grass:"Herbe",Yuzu:"Yuzu","Bowl of tea":"Bol de thé",
-"Bucket for a bath":"Seau pour un bain","Sheet of music":"Partition",Ball:"Balle","Water lily":"Nénuphar",Basket:"Panier","Just the bird":"Juste l’oiseau","Yuzu on top":"Yuzu su\
-r la tête","Woolly hats":"Bonnets de laine",Scarf:"Écharpe","Santa hats":"Bonnets de Noël","Straw hats":"Chapeaux de paille","Bath towels":"Serviettes de bain","Garland of flowe\
-rs":"Guirlande de fleurs","Flower crowns":"Couronnes de fleurs","Top hats":"Hauts-de-forme","Little bell":"Petite cloche","Party hats":"Chapeaux de fête","Cowboy hats":"Chapeaux d\
-e cow-boy",Crowns:"Couronnes","Golden bow tie":"Nœud papillon doré","A rose for two":"Une rose pour deux","Bird's nest":"Nid d’oiseau","Easter basket":"Panier de Pâques","Swim\
-ming ring":"Bouée","Cape of leaves":"Cape de feuilles","Mummy and ghost":"Momie et fantôme","Frog suits":"Costumes de grenouille","Iron suits":"Armures de fer","Little horns":"Pe\
-tites cornes","Lucky pig":"Cochon porte-bonheur","A present for you":"Un cadeau pour toi",Butterfly:"Papillon",Bunny:"Petit lapin",Watermelon:"Pastèque",Hedgehog:"Hérisson",Sheep:"\
-Mouton",Brown:"Brun",Sand:"Sable",Cocoa:"Cacao",Slate:"Ardoise",Mint:"Menthe",Rose:"Rose",Snow:"Neige","Run a bath":"Faire couler un bain","Let the bird sing":"Faire chanter l’oise\
-au","Balance oranges":"Tenir des oranges en équilibre","Do nothing":"Ne rien faire","Build a tower":"Construire une tour","The bus is late":"Le bus est en retard","Two of them wai\
-t in the rain":"Deux d’entre eux attendent sous la pluie","A box of chocolates":"Une boîte de chocolats","You never know what you are going to get":"On ne sait jamais sur quoi o\
-n va tomber","The big one":"La grande vague","He has waited for this wave all his life":"Il a attendu cette vague toute sa vie","What is he thinking":"À quoi pense-t-il","Everybod\
-y comes to Paris to see him":"Tout le monde vient à Paris pour le voir","Adventure is up there":"L’aventure est là-haut","The bird bought a few balloons":"L’oiseau a acheté que\
-lques ballons","Two lines at once":"Deux lignes d’un coup","Somebody drops things on him, in the right order":"Quelqu’un lui laisse tomber des choses dessus, dans le bon ordre",
-"A visitor from far away":"Un visiteur venu de loin","It is black, it is tall and it says nothing":"C’est noir, c’est grand et ça ne dit rien","Pulls up":"S’arrête devant",
-"He has a car now":"Il a une voiture maintenant","One noodle, two ends":"Une nouille, deux bouts","A beautiful night for a plate of spaghetti":"Une belle nuit pour une assiette de \
-spaghettis","Something is coming":"Quelque chose arrive","Watch the water in the glass":"Regarde l’eau dans le verre","A present for the city":"Un cadeau pour la ville","Do not l\
-ook inside":"Ne regarde pas dedans","An ancient wonder":"Une merveille antique","He has been lying there for a very long time":"Il est couché là depuis très longtemps","Never lo\
-oks back":"Ne se retourne jamais","Cool capybaras do not":"Les capybaras cool ne le font pas","Everything is fine":"Tout va bien","It is a bit warm in here":"Il fait un peu chaud i\
-ci","King of the pond":"Le roi de l’étang","On the front of a very big ship":"À l’avant d’un très grand bateau","Everything the light touches":"Tout ce que touche la lumiè\
-re","One day all this will belong to the bird":"Un jour, tout ceci appartiendra à l’oiseau",Enlightened:"Éveillé","He has let go of everything":"Il a lâché prise sur tout","\
-Slow motion at the beach":"Ralenti sur la plage","He is on duty today":"Il est de service aujourd’hui","High noon":"Midi pile","This pond is not big enough for both":"Cet étang e\
-st trop petit pour deux","Dive, dive, dive":"Plongée, plongée, plongée","He goes below":"Il descend","The tower of yuzus":"La tour de yuzus","The bird has a plan and he holds st\
-ill":"L’oiseau a un plan et il ne bouge pas",Popular:"Populaire","The bird told its friends":"L’oiseau l’a dit à ses amis","High water":"Hautes eaux","He does not mind at al\
-l":"Ça ne le dérange pas du tout","One in a hundred":"Un sur cent","It rains fruit. Catch the golden one":"Il pleut des fruits. Attrape le doré","Made friends with the wall":"Am\
-i avec le mur","Did not come back alone":"N’est pas revenu seul","A snowflake on his nose":"Un flocon sur le nez","He needs something warm to wear":"Il lui faut quelque chose de \
-chaud","Snowed in":"Enneigé","Dress him for a whole day in the snow":"Habille-le pour une journée entière dans la neige","Squeaky clean":"Tout propre","Run him 10 baths":"Fais-l\
-ui couler 10 bains","Tea time":"L’heure du thé","Give him 10 bowls of tea":"Donne-lui 10 bols de thé","Room for one more":"Encore une place","Open 5 baskets":"Ouvre 5 paniers",
-"End of discussion":"Fin de la discussion","Make him sit down 5 times":"Fais-le s’asseoir 5 fois","Did not mind":"Ça ne l’a pas dérangé","Star of the show":"La vedette","See\
- five of his famous scenes":"Vois cinq de ses scènes célèbres","Every coat":"Tous les pelages","Hats for two":"Des chapeaux pour deux","It will compile when it compiles.":"Ça co\
-mpilera quand ça compilera.","Have you tried sitting in warm water?":"As-tu essayé de t’asseoir dans l’eau chaude ?","The bird says hi.":"L’oiseau te salue.","No rush.":"Ri\
-en ne presse.","Everyone is welcome here.":"Tout le monde est le bienvenu ici.","He is not asleep. He is reviewing.":"Il ne dort pas. Il relit le code.","A goose. He knows what he \
-did":"Une oie. Il sait ce qu’il a fait","Desktop Goose and Untitled Goose Game":"Desktop Goose et Untitled Goose Game",Bread:"Pain",Fish:"Poisson","Somebody's shoe":"La chaussure\
- de quelqu’un","A note":"Un mot",Feather:"Plume","An egg":"Un œuf","Bucket of water":"Seau d’eau","Your key":"Ta clé","Just feathers":"Juste des plumes","Office tie":"Cravate\
- de bureau","Winter scarf":"Écharpe d’hiver","Sailor hat":"Béret de marin","Glitter top hat":"Haut-de-forme à paillettes","Love letters":"Lettres d’amour","Rain hat and boot\
-s":"Chapeau de pluie et bottes","Egg shell":"Coquille d’œuf","Cap and sunglasses":"Casquette et lunettes de soleil","Flat cap and scarf":"Casquette plate et écharpe","Vampire c\
-ape":"Cape de vampire","Bee suit":"Costume d’abeille","Hero of the night":"Héros de la nuit",Peacock:"Paon","Dipped strawberry":"Fraise au chocolat",Daisy:"Marguerite","Mother h\
-en":"Mère poule",Flamingo:"Flamant rose","Fox in disguise":"Renard déguisé","Bed sheet ghost":"Fantôme en drap",Penguin:"Pingouin","Christmas tree":"Sapin de Noël",White:"Blan\
-c",Greylag:"Oie cendrée",Blossom:"Fleur de cerisier",Lilac:"Lilas","Black swan":"Cygne noir","Golden goose":"Oie dorée","Fly a round":"Faire un tour en vol","Fly into the window":"\
-Voler dans la vitre",HONK:"HONK",Dance:"Danser","Jump in a puddle":"Sauter dans une flaque","Chase somebody":"Poursuivre quelqu’un","Honk somebody awake":"Réveiller quelqu’un en \
-cacardant","Steal a fish":"Voler un poisson","Somebody's father":"Le père de quelqu’un","He breathes a bit heavily today":"Il respire un peu fort aujourd’hui","All the way to \
-the north":"Tout droit vers le nord","A very small boy wants to see the country":"Un tout petit garçon veut voir le pays","Never going to give you up":"Never gonna give you up","Y\
-ou know the rules, and so does he":"Tu connais les règles, et lui aussi","Here is Gus":"Voici Gus","The door is locked. That will not stop him":"La porte est fermée à clé. Ça ne l\
-’arrêtera pas","The crane kick":"Le coup de la grue","If he does it right, nobody can defend":"S’il le fait bien, personne ne peut se défendre","His precious":"Son précieux",
-"One ring to honk them all":"Un anneau pour les cacarder tous","One more try":"Encore un essai","Mind the gap":"Attention à l’espace","Singing in the puddles":"Chantons dans les\
- flaques","What a glorious feeling":"Quelle sensation merveilleuse","Make way":"Laissez passer","Somebody small has to cross the road":"Quelqu’un de petit doit traverser la route",
-"King of the skyline":"Roi des toits","He climbed the tallest building he could find":"Il a grimpé sur le plus haut immeuble qu’il a trouvé","A very famous painting":"Un tablea\
-u très célèbre","It hangs in Oslo, usually without a goose":"Il est accroché à Oslo, d’habitude sans oie","He has your pointer":"Il a ton pointeur","Do not leave things lyin\
-g around":"Ne laisse rien traîner","Home delivery":"Livraison à domicile","He found it on the internet":"Il l’a trouvé sur Internet","Nobody knows where he got it":"Personne n\
-e sait où il l’a eu","Everybody stay calm":"Que tout le monde reste calme","Just a box":"Juste une boîte","Nothing to see here":"Circulez, il n’y a rien à voir","What he see\
-s in the mirror":"Ce qu’il voit dans le miroir","He is very sure of himself":"Il est très sûr de lui","Swan for a day":"Cygne d’un jour","He has always wanted to dance":"Il a\
- toujours voulu danser","Talk to me, goose":"Parle-moi, Goose","He has a need for speed":"Il a besoin de vitesse","Launched at the pigs":"Lancé sur les cochons","They took the egg\
-s":"Ils ont pris les œufs","It is laughing at you":"Ça se moque de toi","Something hides in the reeds":"Quelque chose se cache dans les roseaux","The golden egg":"L’œuf d’or",
-"An old story, and he is in it":"Une vieille histoire, et il est dedans","Wrong flock":"Pas le bon vol","Every autumn they fly past":"Chaque automne, elles passent","The choir":"La\
- chorale","They have been practising":"Ils ont répété","A feather for you":"Une plume pour toi","Catch it before it lands":"Attrape-la avant qu’elle touche le sol","Goose meet\
-s wall":"Une oie rencontre un mur","Higher than geese go":"Plus haut que ne vont les oies","First snow":"Première neige","A friend made of snow":"Un ami de neige",Honk:"Honk","Hea\
-r him honk 25 times":"Entends-le cacarder 25 fois","Shoe collection":"Collection de chaussures","Give him 5 shoes":"Donne-lui 5 chaussures","Mother goose":"Maman oie","Hatch 5 eggs":"\
-Fais éclore 5 œufs","Where are my keys":"Où sont mes clés","Let him bury your key 5 times":"Laisse-le enterrer ta clé 5 fois","Not that kind of flying":"Pas ce genre de vol","\
-A horrible day":"Une journée horrible","See him steal, sneak and wave a knife":"Vois-le voler, se faufiler et agiter un couteau","Every feather":"Toutes les plumes","Honk.":"Honk.",
-"Your bread or your semicolons.":"Ton pain ou tes points-virgules.","I moved one of your brackets. Good luck.":"J’ai déplacé une de tes parenthèses. Bonne chance.","It was lik\
-e that when I got here.":"C’était déjà comme ça quand je suis arrivé.","Peace was never an option in this meeting.":"La paix n’a jamais été une option dans cette réunion.",
-"This desk is mine now.":"Ce bureau est à moi maintenant.","Oh. Right. Wings.":"Ah. Oui. Des ailes.","I can FLY?":"Je sais VOLER ?","Meant to do that.":"C’était voulu.","Nearly\
- forgot.":"J’ai failli oublier.","Who put that there?":"Qui a mis ça là ?","I meant to do that.":"Je l’ai fait exprès.","That air was hard.":"L’air était dur.","HONK. Mov\
-e it.":"HONK. Pousse-toi.","Nobody saw that.":"Personne n’a vu ça.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Notre version de DeepSeek : un\
-e petite baleine. Tout ce que tu perds est sans doute en elle","the DeepSeek whale":"la baleine de DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"la baleine de Docker",Shrimp:"Cre\
-vette","Bowl of krill":"Bol de krill",Kelp:"Varech",Sushi:"Sushi","Ice cream":"Glace",Seashell:"Coquillage","Message in a bottle":"Message dans une bouteille","Toy boat":"Petit bat\
-eau","Rubber duck":"Canard en plastique",Starfish:"Étoile de mer",Anchor:"Ancre",Umbrella:"Parapluie","A clam":"Une palourde","Just whale":"Juste une baleine","Bow on his tail":"N\
-œud sur la queue",Snorkel:"Tuba","Tail scarf":"Écharpe de queue","Bobble hat":"Bonnet à pompon",Monocle:"Monocle","Life ring":"Bouée de sauvetage","Flowers on his tail":"Fleurs\
- sur la queue","Pirate hat":"Chapeau de pirate",Octopus:"Pieuvre","Viking helmet":"Casque viking","King of whales":"Roi des baleines","Night of fireworks":"Nuit de feu d’artifice",
-"Cupid, hit by his own arrow":"Cupidon, touché par sa propre flèche","Meadow with a bee":"Pré avec une abeille","Painted egg":"Œuf peint","Desert island":"Île déserte","Toads\
-tool with a snail":"Amanite avec un escargot",Skeleton:"Squelette","New Year rocket":"Fusée du Nouvel An","Three heart balloons":"Trois ballons cœurs","Giant tulip":"Tulipe géant\
-e","Straw hat with a cocktail umbrella":"Chapeau de paille et ombrelle à cocktail","Autumn umbrella":"Parapluie d’automne",Gingerbread:"Pain d’épices","Big green smasher":"Gr\
-and costaud vert","Yellow submarine":"Sous-marin jaune",Orca:"Orque",Beluga:"Béluga",Narwhal:"Narval",Lagoon:"Lagon","Deep sea":"Grands fonds","There he blows":"Elle souffle","Bel\
-ly flop":"Faire un plat","Sing something":"Chanter quelque chose","Face and tail":"Visage et queue","Call him Ishmael":"Appelez-le Ismaël","Somebody has been looking for him for y\
-ears":"Quelqu’un le cherche depuis des années","So that is where it went":"C’est donc là que c’était passé","He has eaten something large":"Il a mangé quelque chose de gr\
-os","Somebody lives in there":"Quelqu’un vit là-dedans","There is a light on":"Il y a de la lumière","Oh no, not again":"Oh non, pas encore","He gets to think about life, brief\
-ly":"Il a le temps de réfléchir à la vie, brièvement","Free at last":"Enfin libre","One big jump, one small friend":"Un grand saut, un petit ami","Over capacity":"En surcharge",
-"Too many people came at once":"Trop de monde est arrivé d’un coup","Too much air":"Trop d’air","He holds his breath for too long":"Il retient son souffle trop longtemps","A s\
-ong you cannot get rid of":"Une chanson qui ne te lâche plus","It was everywhere in 2011":"Elle était partout en 2011","It was this big":"Il était grand comme ça","He went fish\
-ing":"Il est allé à la pêche","The deepest voice":"La voix la plus grave","A great evening at the opera":"Une grande soirée à l’opéra","Somebody answers":"Quelqu’un répond",
-"He sings every night, to nobody":"Il chante chaque nuit, pour personne","You would not like him hungry":"Tu ne l’aimerais pas affamé","Somebody took the last shrimp":"Quelqu’un\
- a pris la dernière crevette","It works on his back":"Ça tourne sur son dos","Somebody needed a place to stack things":"Quelqu’un avait besoin d’un endroit où empiler des choses",
-"The long one":"La longue","He is waiting for one special piece":"Il attend une pièce bien précise","Big in the city":"Énorme en ville","People run, and one helicopter comes":"L\
-es gens courent, et un hélicoptère arrive","Somebody speaks whale":"Quelqu’un parle baleine","A small fish with a big accent":"Un petit poisson avec un gros accent","He used to\
- be a lamp":"Il a été une lampe","It happens right before the film":"Ça arrive juste avant le film","One move":"Un seul mouvement","An old master taught him to stand on one leg.\
- He has none":"Un vieux maître lui a appris à tenir sur une jambe. Il n’en a pas","The night bus is late":"Le bus de nuit est en retard","It rains, and he is not waiting alone":"\
-Il pleut, et il n’attend pas seul","One noodle for two":"Une nouille pour deux","A dinner by candlelight, without the candle":"Un dîner aux chandelles, sans la chandelle","Walk \
-without rhythm":"Marche sans rythme","Something moves under the sand":"Quelque chose bouge sous le sable","The call was for him":"L’appel était pour lui","Something up there wai\
-ts for an answer":"Quelque chose là-haut attend une réponse","The night whales fly":"La nuit où les baleines volent","It happens once a year, when nobody looks":"Ça arrive une f\
-ois par an, quand personne ne regarde","Every last bubble":"Jusqu’à la dernière bulle","Do not let one of them get away":"N’en laisse pas filer une seule","Whale meets glass":"\
-Une baleine rencontre une vitre","The sea above the sea":"La mer au-dessus de la mer","It was colder than he thought":"Il faisait plus froid qu’il ne pensait","A whale made of sn\
-ow":"Une baleine de neige","Thar he blows":"Elle souffle, là","See his fountain 25 times":"Vois son jet d’eau 25 fois","Only 40 million to go":"Plus que 40 millions","Give him 1\
-0 bowls of krill":"Donne-lui 10 bols de krill","Pen pals":"Correspondants","Give him 5 bottles":"Donne-lui 5 bouteilles","A whole pod":"Tout un banc","Open 5 clams":"Ouvre 5 palour\
-des","A hat for every wave":"Un chapeau pour chaque vague","Bath time":"L’heure du bain","Give him the duck, the boat and the ball":"Donne-lui le canard, le bateau et la balle","\
-Not a flying fish":"Pas un poisson volant","Throw him into the glass and into space":"Lance-le contre la vitre et dans l’espace","What is in there?":"Qu’y a-t-il là-dedans ?",
-"Find out what he has swallowed":"Découvre ce qu’il a avalé","Seven seas":"Sept mers","It says: send shrimp.":"Ça dit : envoyez des crevettes.","I ate it. By accident.":"Je l’\
-ai mangé. Par accident.","It is your own message. You wrote it on Tuesday.":"C’est ton propre message. Tu l’as écrit mardi.","Dear whale, please give the boat back.":"Chère b\
-aleine, rends-nous le bateau s’il te plaît.","It is empty. That is also an answer.":"Elle est vide. C’est aussi une réponse.","I looked into it, deeply. It is deep.":"J’ai ét\
-udié ça en profondeur. C’est profond.","Finally.":"Enfin.","Our take on Claude: a small block of clay, solid in every sense":"Notre version de Claude : un petit bloc d’argile, \
-solide à tous points de vue","Claude, and on Clawd, the mascot of Claude Code":"Claude et Clawd, la mascotte de Claude Code",Anthropic:"Anthropic","Loaf of bread":"Miche de pain",
-"Glass of water":"Verre d’eau",Cheese:"Fromage",Waffle:"Gaufre","Hot soup":"Soupe chaude","Lump of clay":"Boule d’argile","Small bricks":"Petites briques",Dumbbell:"Haltère","\
-Spirit level":"Niveau à bulle","Cup of tea":"Tasse de thé","Yo-yo":"Yo-yo",Cactus:"Cactus","Jar of notes":"Bocal de mots","Crooked bowl":"Bol de travers","Just clay":"Juste de l’\
-argile","Hard hat":"Casque de chantier","Traffic cone":"Cône de signali­sation","Chef hat":"Toque de chef","Tungsten cube":"Cube de tungstène",Sunglasses:"Lunettes de soleil",Moustache:"\
-Moustache",Medal:"Médaille","String of lights":"Guirlande lumineuse","Two bouncing hearts":"Deux cœurs qui rebondis­sent","Nest with a robin":"Nid avec un rouge-gorge","Bitten c\
-hocolate bunny":"Lapin en chocolat croqué","Dropped ice cream":"Glace tombée","Squirrel with an acorn":"Écureuil avec un gland","Dripping candle":"Bougie qui coule","Two minutes\
- to midnight":"Minuit moins deux","Love letter":"Lettre d’amour","Window box":"Jardinière","Box of eggs":"Boîte d’œufs",Sandcastle:"Château de sable","Harvest crate":"Caiss\
-e de récolte","Haunted television":"Télévision hantée","Chimney with a visitor":"Cheminée avec un visiteur","Slice of toast":"Tranche de pain grillé",Shopkeeper:"Commerçant",
-"Giant robot":"Robot géant","Shield captain":"Capitaine au bouclier",Clay:"Argile",Sandstone:"Grès",Moss:"Mousse",Berry:"Baie","Blue china":"Porcelaine bleue","Glowing coal":"Cha\
-rbon ardent","Drop like a brick":"Tomber comme une brique","Dance sideways":"Danser de côté","Go and get glazed":"Se faire émailler","Argue with Nimbo":"Se disputer avec Nimbo",
-"Face and front":"Visage et devant","Wonder number eight":"Huitième merveille","One stone was still missing at the top":"Il manquait encore une pierre tout en haut","The steady ha\
-nd":"La main sûre","He only takes one. It is always the wrong one":"Il n’en prend qu’une. C’est toujours la mauvaise","One star, bad copper":"Une étoile, mauvais cuivre","T\
-he oldest complaint in the world has reached him":"La plus vieille réclamation du monde est arrivée chez lui","Guarded for two thousand years":"Gardé depuis deux mille ans","He \
-has a lot of cousins under a field":"Il a beaucoup de cousins sous un champ","The claw has chosen":"La pince a choisi","He looks up, and is full of hope":"Il lève les yeux, plein d\
-’espoir","The crabs are gone":"Les crabes sont partis","Somebody has to keep the beach dancing":"Quelqu’un doit continuer à faire danser la plage","His best friend floats away":"\
-Son meilleur ami s’éloigne sur l’eau","He has been on the island for too long":"Il est sur l’île depuis trop longtemps","Four red shoes":"Quatre souliers rouges","Follow th\
-e road. He has the shoes for it":"Suis la route. Il a les souliers pour ça","Just another one":"Juste une de plus","He did not need any education":"Il n’avait pas besoin d’éducati\
-on","Good for one coin":"Bon pour une pièce","He hangs around until somebody jumps":"Il reste là jusqu’à ce que quelqu’un saute","The word on his forehead":"Le mot sur son f\
-ront","An old story from Prague":"Une vieille histoire de Prague","Thinking since 1904":"Réfléchit depuis 1904","He sits down and turns into art":"Il s’assoit et devient une œuvr\
-e d’art","You cannot touch this":"Tu ne peux pas toucher ça","The trousers came first":"Le pantalon est arrivé en premier","Forty-three quintillion ways":"Quarante-trois trilli\
-ons de façons","And only one of them is right":"Et une seule est la bonne","The cube is his friend":"Le cube est son ami","Speedy thing goes in, speedy thing comes out":"Ce qui en\
-tre vite ressort vite","Two thousand years later":"Deux mille ans plus tard","Dig carefully, he is asleep":"Creuse doucement, il dort","Who pushed the first one?":"Qui a poussé le \
-premier ?","It started a long way from here":"Ça a commencé très loin d’ici","Harder than it looks":"Plus dur que ça en a l’air","In cartoons it always hits somebody":"Dans\
- les dessins animés, ça tombe toujours sur quelqu’un","A thousand degrees":"Mille degrés","He goes in dull and comes out shiny":"Il entre terne et ressort brillant","The one w\
-ith the screen":"Celui avec l’écran","There is somebody he does not like to talk about":"Il y a quelqu’un dont il n’aime pas parler","A straight tower":"Une tour bien droite",
-"Help him, with a steady finger":"Aide-le, d’un doigt sûr","Among friends":"Entre amis","Seen from very far away":"Vu de très loin","Bricks of snow":"Des briques de neige","A s\
-nowman with corners":"Un bonhomme de neige avec des coins","He never says no":"Il ne dit jamais non","Tell him that two and two is five":"Dis-lui que deux et deux font cinq","Manag\
-ement of a very small shop":"Gérant d’une toute petite boutique","He sells one thing, and it is heavy":"Il vend une seule chose, et elle est lourde","For one day he was a bridge":"\
-Un jour, il a été un pont","It is long, it is orange, and it is often in the fog":"Il est long, il est orange, et il est souvent dans le brouillard","Click, click":"Clic, clic","\
-See him snap his pincers 25 times":"Vois-le claquer des pinces 25 fois","You are what you eat":"On est ce qu’on mange","Give him 5 lumps of clay":"Donne-lui 5 boules d’argile",
-"Building permit":"Permis de construire","Give him small bricks 10 times":"Donne-lui de petites briques 10 fois","Free hugs":"Câlins gratuits","Give him the cactus 5 times":"Donne\
--lui le cactus 5 fois","A flat place for a hat":"Un endroit plat pour un chapeau","Flies like a brick":"Vole comme une brique","Throw him into the wall and into space":"Lance-le co\
-ntre le mur et dans l’espace","Museum piece":"Pièce de musée","Find the pyramid, the army, the thinker and the dig":"Trouve la pyramide, l’armée, le penseur et la fouille","\
-Every glaze":"Tous les émaux","It says: this side up.":"Ça dit : ce côté vers le haut.","I kept this one. It is flat.":"Celui-là, je l’ai gardé. Il est plat.","Measure twic\
-e. Then ask somebody.":"Mesure deux fois. Puis demande à quelqu’un.","A list of walls I like. It is long.":"Une liste de murs que j’aime. Elle est longue.","Good corners. That\
- is all it says.":"Jolis coins. C’est tout ce que ça dit.","Dear Brick, please get off my foot.":"Cher Brick, descends de mon pied, s’il te plaît.","I do not float.":"Je ne f\
-lotte pas.","Our take on ChatGPT: a small cloud with a screen for a face":"Notre version de ChatGPT : un petit nuage avec un écran en guise de visage","ChatGPT, and on the compani\
-on in the Codex app":"ChatGPT et le compagnon de l’application Codex",OpenAI:"OpenAI",Battery:"Pile","Charging cable":"Câble de recharge","Big drop of water":"Grosse goutte d’ea\
-u",Doughnut:"Donut","A very small cloud":"Un tout petit nuage","Bottled lightning":"Éclair en bouteille","Game pad":"Manette","Power bank":"Batterie externe",Pinwheel:"Moulin à ve\
-nt","Thirsty plant":"Plante assoiffée",Camera:"Appareil photo","Old chip":"Vieille puce","Lost USB stick":"Clé USB perdue","Just cloud":"Juste un nuage","Satellite dish":"Antenne\
- parabo­lique","Bright idea":"Idée lumineuse","Wizard hat":"Chapeau de magicien","Certainly not a goblin":"Certai­nement pas un gobelin",Headset:"Casque-micro","Sticky notes":"P\
-ense-bêtes","Lightning earrings":"Boucles d’oreilles éclair","Decorated antlers":"Bois décorés","Hit by an arrow":"Touché par une flèche","Weather frog":"Grenouille météo",
-"Three chicks":"Trois poussins","Flamingo on one leg":"Flamant sur une patte","Sleepy owl":"Chouette endormie","A very small ghost":"Un tout petit fantôme","Paper lantern":"Lanter\
-ne en papier","Candy floss":"Barbe à papa","End of the rainbow":"Bout de l’arc-en-ciel","Bush with hidden eggs":"Buisson aux œufs cachés","Scoop of ice cream":"Boule de glace",
-"Autumn gale":"Tempête d’automne","All brain, no jar":"Tout en cerveau, sans bocal","Father Christmas":"Père Noël","King of disco":"Roi du disco","Still in the box":"Encore da\
-ns sa boîte","Hero of lightning":"Héros de la foudre",Sky:"Ciel","Fair weather":"Beau temps",Storm:"Orage",Dusk:"Crépuscule",Terminal:"Terminal","Make it rain":"Faire pleuvoir",
-"One thunderclap":"Un coup de tonnerre","Argue with Brick":"Se disputer avec Brick","It only wants to help":"Il veut seulement aider","It looks like you are looking for a secret":"\
-On dirait que tu cherches un secret","The oldest colour of trouble":"La plus vieille couleur des ennuis","Have you tried turning him off and on again?":"As-tu essayé de l’éteindre \
-et de le rallumer ?","Get off the phone":"Raccroche le téléphone","A song from before the internet was quiet":"Une chanson d’avant l’Internet silencieux","A very personal que\
-stion":"Une question très personnelle","He has to prove that he is not one":"Il doit prouver qu’il n’en est pas un","The calmest voice on board":"La voix la plus calme à bord",
-"There is a door he would rather not open":"Il y a une porte qu’il préfère ne pas ouvrir","He will be back":"Il reviendra","It gets very hot at the end of the film":"Il fait tr\
-ès chaud à la fin du film","Somebody small needs a lift":"Quelqu’un de petit veut monter","Only the pure of heart can ride him":"Seuls les cœurs purs peuvent monter sur lui","\
-The management":"La direction","He gets a promotion, and a beard":"Il est promu, et reçoit une barbe","A man, a kite and a key":"Un homme, un cerf-volant et une clé","A bad day t\
-o be outside, a good day for science":"Un mauvais jour pour sortir, un bon jour pour la science","Four minutes past ten":"Dix heures quatre","Somebody needs exactly one bolt of lig\
-htning":"Quelqu’un a besoin d’exactement un éclair","There goes the farm":"Adieu la ferme","He turns round too fast":"Il se retourne trop vite","And tomorrow, more of him":"Et\
- demain, encore lui","It is right after the news":"C’est juste après les informations","The wind is from the east":"Le vent vient de l’est","Somebody comes down with a bag and\
- an umbrella":"Quelqu’un descend avec un sac et un parapluie","One of the flock":"Un du troupeau","Are they real, or do they run on batteries?":"Sont-ils vrais, ou marchent-ils à\
- piles ?","What do you see in him?":"Que vois-tu en lui ?","Lie on the grass and look up":"Allonge-toi dans l’herbe et regarde en haut","What he runs on":"Ce qui le fait marcher",
-"Look behind the screen":"Regarde derrière l’écran","The smallest garden":"Le plus petit jardin","Everybody played it on the bus":"Tout le monde y jouait dans le bus","That fam\
-ous night":"Cette fameuse nuit","The sky over a small town, in thick paint":"Le ciel au-dessus d’une petite ville, en peinture épaisse","Exactly in the corner":"Pile dans le coi\
-n","Everybody has waited for this in front of a television":"Tout le monde a attendu ça devant une télévision","The one with the corners":"Celui avec les coins","You have won no\
-thing":"Vous n’avez rien gagné","Close them all, quickly":"Ferme-les toutes, vite","Not a scratch":"Pas une égratignure","Higher than weather goes":"Plus haut que la météo","\
-It comes out white":"Il en ressort blanc","An angel with no shoulders":"Un ange sans épaules","A hard question about a berry":"Une question difficile sur un fruit","He can count. \
-Letters are something else":"Il sait compter. Les lettres, c’est autre chose","A word he may not say":"Un mot qu’il n’a pas le droit de dire","He was asked never to talk abou\
-t them":"On lui a demandé de ne jamais en parler","Bigger is a feeling":"Plus grand, c’est un sentiment","He has prepared a slide":"Il a préparé une diapo","Chance of rain":"R\
-isque de pluie","See him drizzle 25 times":"Vois-le bruiner 25 fois","Accept all":"Tout accepter","Give him 10 cookies":"Donne-lui 10 biscuits","Green fingers":"La main verte","Giv\
-e him the plant 5 times":"Donne-lui la plante 5 fois","High score":"Meilleur score","Give him the game pad 5 times":"Donne-lui la manette 5 fois","Head in the clouds":"La tête dans\
- les nuages","Cloud storage":"Stockage dans le cloud","Born in the nineties":"Né dans les années quatre-vingt-dix","Find the paperclip, the blue screen, the phone line and the sn\
-ake":"Trouve le trombone, l’écran bleu, la ligne téléphonique et le serpent","Every kind of weather":"Tous les temps","It says: out of memory.":"Ça dit : mémoire insuffisante.",
-"Holiday pictures. None of them is mine.":"Des photos de vacances. Aucune n’est à moi.",'A password. It is "password".':"Un mot de passe. C’est « motdepasse ».","Final versi\
-on 2, really final.":"Version finale 2, vraiment finale.","It is empty, but it feels backed up.":"Elle est vide, mais elle se sent sauvegardée.","One file: read me. I did.":"Un fi\
-chier : lisez-moi. C’est fait.","I made this.":"C’est moi qui l’ai fait.","No.":"Non.","It was blinking.":"Ça clignotait.","And now there are none.":"Et maintenant, il n’en \
-reste aucun.","WHO is small?":"QUI est petit ?","Wish received. I put it at the top of the queue.":"Vœu reçu. Je le mets en haut de la file.","Granted. Allow three to five eons f\
-or delivery.":"Accordé. Compter trois à cinq éons pour la livraison.","Game over. 00288":"Game over. 00288","A five!":"Tope là !","He is teething.":"Il fait ses dents.","Good w\
-all.":"Bon mur.","He was up there too.":"Il était là-haut aussi.","That one was a copy. Yours is boring.":"Celui-là était une copie. Le tien est ennuyeux.","Wrong flock.":"Pas \
-le bon vol.","You can keep it. I have hundreds.":"Tu peux la garder. J’en ai des centaines.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Quelqu’un a mangé m\
-a dernière crevette.","MOBY SMASH.":"MOBY TOUT CASSER.","It was me. I ate it.":"C’était moi. Je l’ai mangée.","It only wanted to hear the song.":"Il voulait juste entendre l\
-a chanson.","Do not tell the goose.":"Ne le dis pas à l’oie.","# of #. The rest got away.":"# sur #. Les autres se sont enfuies.","Those were my best bubbles.":"C’étaient mes me\
-illeures bulles.","All of them. I am a little bit proud.":"Toutes. Je suis un tout petit peu fier.","There is glass here. There is always glass.":"Il y a une vitre ici. Il y a touj\
-ours une vitre.","It is just like the sea. But nobody has shrimp.":"C’est exactement comme la mer. Mais personne n’a de crevettes.","Left a bit. No, the other left.":"Un peu à \
-gauche. Non, l’autre gauche.","And I am the last stone.":"Et je suis la dernière pierre.","Nobody told me that it was taken.":"Personne ne m’a dit que c’était pris.","Four \
-thousand years, and he still pays no rent.":"Quatre mille ans, et il ne paie toujours pas de loyer.","It is coming. Look happy.":"Elle arrive. Souriez.","Careful. I am not a prize.\
- Not yet.":"Doucement. Je ne suis pas un lot. Pas encore.","It has chosen the floor.":"Elle a choisi le sol.","He goes to a better place.":"Il part vers un monde meilleur.","My tur\
-n.":"À mon tour.","I weigh more than the machine. Everybody is free.":"Je pèse plus que la machine. Tout le monde est libre.","I weigh more than the machine.":"Je pèse plus que l\
-a machine.","The music has stopped.":"La musique s’est arrêtée.","He has not noticed.":"Il n’a rien remarqué.","Fine. One more.":"Bon. Encore une.","Do not touch anything.":"\
-Ne touche à rien.","Who was that?":"Qui c’était ?","It was never anybody.":"Ce n’était jamais personne.","One of them moved.":"L’un d’eux a bougé.","Click, and it falls\
-. Stack them straight.":"Clique, et elle tombe. Empile-les bien droit.","# of #. I would not live in it.":"# sur #. Je n’y habiterais pas.","That is not a tower. That is gravel.":"\
-Ce n’est pas une tour. C’est du gravier.","Good enough to live in.":"Assez bien pour y vivre.","Straight. I am moving in.":"Droite. J’emménage.","It leans. People will come \
-and take pictures.":"Elle penche. Les gens viendront prendre des photos.","He is not even here. That is so like him.":"Il n’est même pas là. C’est tout lui.","I was here firs\
-t.":"J’étais là avant.","Same time?":"À la même heure ?","This changes nothing.":"Ça ne change rien.","Hello, wall. You look well.":"Bonjour, mur. Tu as bonne mine.","From u\
-p there you can see one thing that people built. It was me.":"De là-haut, on voit une chose construite par des humains. C’était moi.","It got out.":"Il s’est échappé.","It \
-bit me. New high score, though.":"Il m’a mordu. Mais nouveau record.","I feel fast today.":"Je me sens rapide aujourd’hui.","Do not ask who does the work.":"Ne demande pas qui \
-fait le travail.","Turned me off and on again. A classic.":"M’a éteint et rallumé. Un classique.","And what do you want?":"Et toi, tu veux quoi ?","Promoted.":"Promu.","I only \
-clicked on one thing.":"J’ai juste cliqué sur un truc.","# of #. I have a new toolbar now.":"# sur #. J’ai une nouvelle barre d’outils maintenant.","I have won eleven teleph\
-ones.":"J’ai gagné onze téléphones.","All closed. You are my firewall.":"Toutes fermées. Tu es mon pare-feu.","The corner!":"Le coin !","He is offline. Typical.":"Il est hors\
- ligne. Typique.","Nice corners.":"Jolis coins.","Nice weather.":"Beau temps.","That tickled.":"Ça chatouillait.","We never speak of this.":"On n’en parle jamais.","My screen is\
- fine. Nobody asked, but it is fine.":"Mon écran va bien. Personne n’a demandé, mais il va bien.","Up there I am just fog.":"Là-haut, je ne suis que du brouillard.","Why did t\
-he magma leave the volcano? It needed to vent.":"Pourquoi le magma a-t-il quitté le volcan ? Il avait besoin de se défouler.","I would tell you a joke about sediment, but it take\
-s ages to settle.":"Je te raconterais bien une blague sur les sédiments, mais elle met un temps fou à se poser.","What does a rock call its best friend? A boulder brother.":"Comm\
-ent un caillou appelle-t-il son meilleur ami ? Mon pote en pierre.","My favourite music? Rock. My second favourite? Slower rock.":"Ma musique préférée ? Le rock. Et ensuite ? Le ro\
-ck plus lent.","I am not lazy. I am igneously resting.":"Je ne suis pas paresseux. Je suis en période glaciaire.","Typical.":"Typique.","I knew it.":"Je le savais.","Again?":"Enco\
-re ?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Hé !","Not me!":"Pas moi !","Ha!":"Ha !","Ohhh!":"Ohhh !","Aha!":"Ah ha !","Really?":"Vraiment ?","Case closed.":"Affaire classée.","Need h\
-elp?":"Besoin d’aide ?","Sorry!":"Pardon !","Oops!":"Oups !","Oh no!":"Oh non !","Good morning…":"Bonjour…","Yum!":"Miam !","BOO!":"BOUH !","That is two coins.":"Ça fait deux\
- pièces.","I nearly had it. Since 1904.":"Je l’avais presque. Depuis 1904.","The moon is a lamp.":"La lune est une lampe.","You owe me ten coins.":"Tu me dois dix pièces.","You\
- are always wrong.":"Tu as toujours tort.","Three.":"Trois.","Two.":"Deux.","Only for the pure of heart.":"Seulement pour les cœurs purs.","Four.":"Quatre.","Five.":"Cinq.","That \
-one is a bin.":"Celui-là est une poubelle.","It has a hat.":"Il a un chapeau.","It was never three.":"Ça n’a jamais été trois.","Finally we agree.":"Enfin d’accord.","I am \
-a brick.":"Je suis une brique.","I am the weather.":"Je suis la météo.","Was that the second one?":"C’était la deuxième ?","Missed again.":"Encore raté.","Missed.":"Raté.",
-"Got it!":"Je l’ai !","It was THIS big!":"Il était GRAND comme ça !","Me?!":"Moi ?!","It was YOU!":"C’était TOI !","Our take on OpenCode: a small house on two legs, and some\
-body is home":"Notre version d’OpenCode : une petite maison sur deux jambes, et il y a quelqu’un","the OpenCode logo":"le logo d’OpenCode","the OpenCode project":"le projet O\
-penCode","We have a pool now.":"On a une piscine, maintenant.","Pie from the window sill":"Tarte du rebord de fenêtre","Very big pickle":"Très gros cornichon",Sandwich:"Sandwich",
-"Soup of the day":"Soupe du jour","Noodles to take away":"Nouilles à emporter",Telescope:"Télescope","Watering can":"Arrosoir","His own key":"Sa propre clé","Welcome mat":"Paill\
-asson",Record:"Disque","Lost domino":"Domino perdu","Just the house":"Juste la maison",Weathercock:"Girouette",Aerial:"Antenne","A cat on the roof":"Un chat sur le toit","Washing d\
-ay":"Jour de lessive","House number":"Numéro de maison",Curtains:"Rideaux",Ivy:"Lierre","Open for business":"Ouvert au public","Somebody is stuck in the chimney":"Quelqu’un est co\
-incé dans la cheminée",Wreath:"Couronne","Lucky horseshoe":"Fer à cheval porte-bonheur",Lovebirds:"Tourtereaux","Stork and nest":"Cigogne et nid","Easter ears":"Oreilles de Pâqu\
-es",Parasol:"Parasol","Swallows, about to leave":"Hirondelles sur le départ","She missed the turn":"Elle a raté le virage","Firework stand":"Support à feux d’artifice","Love l\
-ock":"Cadenas d’amour",Birdhouse:"Nichoir","Easter rabbit":"Lapin de Pâques","Beach hut":"Cabine de plage","Tree house":"Cabane dans l’arbre","Haunted house":"Maison hantée",
-Igloo:"Igloo","Gingerbread house":"Maison en pain d’épices","Arcade machine":"Borne d’arcade","Fridge with a light in it":"Frigo avec de la lumière dedans","Safe house":"Mais\
-on forte",Paper:"Papier",Night:"Nuit",Oak:"Chêne",Barn:"Grange",Harbour:"Port",Plum:"Prune",Gold:"Or","Have somebody in":"Recevoir quelqu’un","Throw a house party":"Faire une fê\
-te à la maison","Take the train":"Prendre le train","Play the accordion":"Jouer de l’accordéon","Clear the path":"Dégager l’allée","Declare himself open":"Se déclarer ouver\
-t","He sees it now":"Il le voit, maintenant","It is raining, but only in there, and it is green":"Il pleut, mais seulement là-dedans, et c’est vert","A light for the ships":"Une\
- lumière pour les bateaux","Somebody out there is looking for the way home":"Quelqu’un, dehors, cherche le chemin du retour","How do I leave this":"Comment on sort d’ici","It \
-is easy to get in":"Entrer, c’est facile","The magic word":"Le mot magique","You have to ask properly":"Il faut demander correctement","Now there are two":"Maintenant, il y en a \
-deux","Open source means that anybody may do this to him":"Open source, ça veut dire que n’importe qui peut lui faire ça","Bigger on the inside":"Plus grand à l’intérieur",
-"How many fit in there?":"Combien peuvent tenir là-dedans ?","On chicken legs":"Sur des pattes de poule","He has a relative in the woods":"Il a de la famille dans les bois","Huff,\
- and also puff":"Je souffle, et puis je pouffe","His third cousin was made of straw":"Son cousin éloigné était en paille","Across the courtyard":"De l’autre côté de la cour",
-"It is hot, he has nothing to do, and there are other windows":"Il fait chaud, il n’a rien à faire, et il y a d’autres fenêtres","One of these times":"Un de ces jours","He is\
- quicker than a hammer":"Il est plus rapide qu’un marteau","He is behind you":"Il est derrière toi","The window is just the right size for a small theatre":"La fenêtre a juste l\
-a taille d’un petit théâtre","The window seat":"La place côté fenêtre","Not every house stays where it is":"Toutes les maisons ne restent pas en place","There are other tena\
-nts":"Il y a d’autres locataires","Going up?":"Vous montez ?","Forty degrees":"Quarante degrés","Somebody has to do the washing":"Il faut bien que quelqu’un fasse la lessive",
-"Indoor pool":"Piscine intérieure","He left the tap running":"Il a laissé le robinet ouvert","Whatever this is":"Quoi que ce soit","Somebody painted him with an apple in the way":"\
-Quelqu’un l’a peint avec une pomme devant","All the way down":"Jusqu’au bout","What does a house with somebody in it have in it?":"Qu’y a-t-il dans une maison où il y a quelq\
-u’un ?","Wait for it":"Attends un peu","There is a handle on the side, and a tune you know":"Il y a une manivelle sur le côté, et un air que tu connais","Read it before you pre\
-ss enter":"Lis avant d’appuyer sur Entrée","The shortest way to a very big garden":"Le plus court chemin vers un très grand jardin","The best colleague he has":"Son meilleur co\
-llègue","It never says a word, and it is always right":"Il ne dit jamais un mot, et il a toujours raison","Yes, it runs on him":"Oui, ça tourne sur lui","It runs on everything wi\
-th a screen":"Ça tourne sur tout ce qui a un écran","Can we have it back?":"On peut le récupérer ?","The children next door have a good left foot":"Les enfants d’à côté ont un \
-bon pied gauche",Wherefore:"Pourquoi es-tu Nook ?","A window, a moon, and somebody below with a lute":"Une fenêtre, une lune, et quelqu’un en bas avec un luth","We missed you to\
-day":"Nous vous avons manqué aujourd’hui","He was in the whole day":"Il était là toute la journée","Semi-detached":"Maison mitoyenne","A room with a view":"Une chambre avec v\
-ue","One for every day":"Une pour chaque jour","Dress him warmly, and count to twenty-four":"Habille-le chaudement et compte jusqu’à vingt-quatre","Through the wardrobe":"Par l’\
-armoire","In the cold months the wardrobe is longer than it looks":"Pendant les mois froids, l’armoire est plus profonde qu’elle n’en a l’air","Left out to cool":"Mise à re\
-froidir","Give him 10 pies":"Donne-lui 10 tartes","Ding dong ditch":"Sonner et filer","Ring his doorbell 25 times":"Sonne à sa porte 25 fois","Open house":"Portes ouvertes","Give \
-him the welcome mat 5 times":"Donne-lui le paillasson 5 fois","Best kept window box":"La plus belle jardinière","Give him the watering can 5 times":"Donne-lui l’arrosoir 5 fois",
-"Under one roof":"Sous un même toit","Try on everything for the roof":"Essaie tout ce qui va sur le toit","Moving house":"Déménagement","Read the manual":"Lis le manuel","Find h\
-ow to leave, how to ask, the other one and the empty lot":"Trouve comment sortir, comment demander, l’autre et le terrain vide","Seven coats of paint":"Sept couches de peinture",
-"On the roof":"Sur le toit","On the front":"Sur la façade","It ends well. They get a bigger kitchen.":"Ça finit bien. Ils ont une plus grande cuisine.","Chapter one: the door. Ch\
-apter two: the window.":"Chapitre un : la porte. Chapitre deux : la fenêtre.","The butler lived in the wall the whole time.":"Le majordome vivait dans le mur depuis le début.","A\
- thriller about damp. I could not put it down.":"Un thriller sur l’humidité. Impossible de le lâcher.","It says: location, location, location.":"Ça dit : l’emplacement, l’empla\
-cement, l’emplacement.","The cat did it. The one on the roof.":"C’est le chat. Celui du toit.","$! Behind you!":"$ ! Derrière toi !","Come in and sit down.":"Entre et assieds-\
-toi.","I saw everything.":"J’ai tout vu.","I had the light on.":"J’avais laissé la lumière allumée.","It is open. Mind the step.":"C’est ouvert. Attention à la marche.","\
-That was two tickets.":"Ça faisait deux billets.","That was not the bathroom.":"Ce n’était pas la salle de bains.","There is somebody in here.":"Il y a quelqu’un.","Semi-deta\
-ched. Very sought after.":"Mitoyenne. Très recherchée.","Lovely view up there. Terrible heating.":"Belle vue là-haut. Chauffage lamentable.","And no neighbours at all.":"Et pas \
-un seul voisin.","Nobody about. More soup for me.":"Personne. Plus de soupe pour moi.","Is this a bad time?":"Je dérange ?","Never. Mind the step.":"Jamais. Attention à la marche.",
-"This one is for you. It is not a hat. I checked.":"Celui-ci est pour toi. Ce n’est pas un chapeau. J’ai vérifié.","A small surprise, and it has your name on it.":"Une petite\
- surprise, et il y a ton nom dessus.","No rush. But there is a parcel for you.":"Rien ne presse. Mais il y a un colis pour toi.","Honk. Your parcel. I only bit it once.":"Honk. Ton\
- colis. Je ne l’ai mordu qu’une fois.","Your parcel. I did not swallow it. It was hard.":"Ton colis. Je ne l’ai pas avalé. C’était dur.","A parcel for you. Very good corn\
-ers.":"Un colis pour toi. De très beaux coins.","Air mail for you.":"Du courrier par avion pour toi.","It did not fit through my door. So it must be yours.":"Il ne passait pas par\
- ma porte. Il est donc à toi.","A parcel for you!":"Un colis pour toi !","A dragon! Stand behind me!":"Un dragon ! Restez derrière moi !","Woof!":"Ouaf !","Shoo!":"Ouste !","That\
- is not my lance.":"Ce n'est pas ma lance.","Good boy.":"Bon chien.","Oh! The king!":"Oh ! Le roi !","Halt! Who went there?":"Halte ! Qui est passé ?","Halt! Who goes there?":"Hal\
-te ! Qui va là ?","Oh, it is you. You may pass.":"Ah, c'est toi. Tu peux passer.","Me!":"Moi !","Arise! From now on you are a knight.":"Lève-toi ! Désormais, tu es chevalier.","\
-Fortune cookie":"Biscuit chinois","Paper hat":"Chapeau en papier","Palette cookie":"Biscuit palette","Paper clip":"Trombone",Beret:"Béret","Memory stick":"Barrette de RAM","Little\
- fan":"Petit ventilateur","Use every kind of thing you are given":"Utilise chaque sorte d’objet qu’on te donne","Click 100 times":"Clique 100 fois","Break off 10 naps":"Interro\
-mps 10 siestes","Team work":"Travail d’équipe","Hat trick":"Coup du chapeau","Photo finish":"Photo-finish","Win a race":"Gagne une course","Safe hands":"Mains sûres","Save a sh\
-ot at the goal":"Arrête un tir au but",Encore:"Une autre !","Play in the band":"Joue dans le groupe","Top heavy":"Lourd du haut","Be part of a tower":"Fais partie d’une tour","T\
-o the rescue":"À la rescousse","Be heroes together":"Soyez des héros ensemble","One more page":"Encore une page","Listen to a story together":"Écoutez une histoire ensemble","Ro\
-und the fire":"Autour du feu","Sit at the campfire with the others":"Assieds-toi au feu de camp avec les autres","A nest":"Un nid","That is MY nest.":"C'est MON nid.","Out. Now.":"\
-Dehors. Tout de suite.","I built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting.":"Encore chaud. Dégoûtant.","As\
- it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have a cushion.":"Très bien. J'ai un co\
-ussin.","I can wait.":"Je peux attendre.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A mallard with manners. He brings back what Gus took":"\
-Un colvert bien élevé. Il rapporte ce que Gus a pris","At last, a proper pond.":"Enfin un véritable étang.",Peas:"Petits pois","Cucumber sandwich":"Sandwich au concombre","Cher\
-ry tart":"Tartelette aux cerises","His post":"Son courrier","Long novel":"Long roman","Flat stone":"Pierre plate","Paper boat":"Bateau en papier","Croquet ball":"Boule de croquet",
-Brush:"Brosse",Cravat:"Foulard",Pearls:"Perles","Bowler hat":"Chapeau melon",Cap:"Casquette",Deerstalker:"Casquette de détective","Straw boater":"Canotier",Sparkler:"Cierge magiqu\
-e","A rose, held with care":"Une rose, tenue avec soin","A frog who likes it there":"Une grenouille qui s'y plaît","Egg cosy":"Couvre-œuf","Knotted handkerchief":"Mouchoir à nœud\
-s","A leaf that fell on him":"Une feuille qui lui est tombée dessus","A bat, asleep":"Une chauve-souris endormie","Bottle of bubbly":"Bouteille de mousseux","Jack of hearts":"Vale\
-t de cœur","A whole pond":"Tout un étang",Carrot:"Carotte","Bathing suit of 1900":"Maillot de bain de 1900",Scarecrow:"Épouvantail",Phantom:"Fantôme",Nutcracker:"Casse-noisette",
-"Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"As de l'aviation","Swan, one day":"Cygne, un jour","The masked mallard":"Le colvert masqué","Real devil":"Vrai diable","Duke \
-with a wig":"Duc à perruque",Mallard:"Colvert","Brown, like his mother":"Brun, comme sa mère",Tufted:"Morillon",Mandarin:"Mandarin","Play the violin":"Jouer du violon","Be the de\
-vil for once":"Être le diable pour une fois","Dive in":"Plonger","Walk the red carpet":"Marcher sur le tapis rouge","Have tea":"Prendre le thé","Throw down the glove":"Jeter le g\
-ant","Share his bread":"Partager son pain","Bring back what Gus took":"Rapporter ce que Gus a pris","Duck, or rabbit":"Canard ou lapin","An old picture has two answers":"Une vieill\
-e image a deux réponses","Made in 1739":"Fabriqué en 1739","Somebody in France built one that could eat":"Quelqu'un en France en a construit un qui mangeait","Lost at sea":"Perdu\
- en mer","A ship lost a box in 1992, and they are still arriving":"Un bateau a perdu une caisse en 1992, et ils arrivent encore","Number seven":"Numéro sept","There is a game like\
- this at the fair":"Il y a un jeu comme ça à la fête foraine","A dip before breakfast":"Un plongeon avant le petit-déjeuner","Some people keep it in the bank. He swims in it":"\
-Certains le mettent à la banque. Lui, il y nage","The name is Dunk":"Je m'appelle Dunk","Shaken, and he would rather not have been":"Secoué, et il s'en serait bien passé","She d\
-oes not say much":"Elle ne dit pas grand-chose","He has met somebody. She is a bit wooden":"Il a rencontré quelqu'un. Elle est un peu en bois","The case of the wet feet":"L'affair\
-e des pieds mouillés","Somebody has been here, and left tracks":"Quelqu'un est passé ici et a laissé des traces","The last plane":"Le dernier avion","There is fog, and somebody \
-has to stay":"Il y a du brouillard, et quelqu'un doit rester",Manners:"Les bonnes manières","He never goes out without his umbrella":"Il ne sort jamais sans son parapluie","He wen\
-t for a swim":"Il est allé nager","It is a hot day in Derbyshire":"Il fait chaud dans le Derbyshire","One more song":"Encore une chanson","The water is rising, and he plays on":"L\
-'eau monte, et il joue toujours","There was room for two":"Il y avait de la place pour deux","It is only a door, but it floats":"Ce n'est qu'une porte, mais elle flotte","The other\
- Dunk":"L'autre Dunk","Even a gentleman has another side. He keeps it in a bottle":"Même un gentleman a un autre côté. Le sien est dans une bouteille","The dance of the rolls":"\
-La danse des petits pains","Two forks, two rolls, and time until dinner":"Deux fourchettes, deux petits pains et du temps avant le dîner","A perfectly normal walk":"Une démarche t\
-out à fait normale","There is a ministry for this":"Il y a un ministère pour ça","No room, no room":"Plus de place, plus de place","It is always six o'clock there":"Là-bas, il e\
-st toujours six heures","After you":"Après toi","There is a puddle in the way of somebody small":"Une flaque barre la route à quelqu'un de petit","Things fall down":"Les choses t\
-ombent","He sits under a tree and thinks of nothing":"Il est assis sous un arbre et ne pense à rien","A mistake on the sign":"Une erreur sur le panneau","It is the season for some\
-thing. But for what?":"C'est la saison de quelque chose. Mais de quoi ?","The most famous photograph":"La photo la plus célèbre","Something has been seen in the loch":"On a vu qu\
-elque chose dans le loch","That is the question":"Telle est la question","He has an egg, a collar and a great deal to say":"Il a un œuf, une collerette et beaucoup à dire","The w\
-ind has turned":"Le vent a tourné","When it does, he takes his umbrella and goes":"Quand il tourne, il prend son parapluie et s'en va","Every day at eleven":"Tous les jours à onze\
- heures","It starts at the lift and ends at the fountain":"Ça commence à l'ascenseur et ça finit à la fontaine","Good heavens":"Bonté divine","Something large and yellow is in\
- the harbour":"Il y a quelque chose de grand et de jaune dans le port","Somebody said duck":"Quelqu'un a dit canard","Higher than ducks go":"Plus haut que ne vont les canards","One\
- of a kind":"Unique en son genre","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud, et un moment","The same, in white":"Le même, en blanc","Dres\
-s him for the snow, and he has company soon":"Habille-le pour la neige, et il aura bientôt de la compagnie","It was a puddle yesterday":"Hier, c'était une flaque","He needs somet\
-hing warm to wear, and he should have looked first":"Il lui faut quelque chose de chaud, et il aurait dû regarder avant","When the clock strikes twelve":"Quand sonne minuit","Dres\
-s him warmly, and wait until the toys wake up":"Habille-le chaudement et attends que les jouets se réveillent","One, two, three, and bow":"Un, deux, trois, et on salue","A duke ha\
-s to know the steps":"Un duc doit connaître les pas","Lost and found":"Objets trouvés","Let him bring back your key 5 times":"Laisse-le te rapporter ta clé 5 fois","Better than \
-bread":"Mieux que le pain","Give him 10 helpings of peas":"Donne-lui 10 portions de petits pois","Yours sincerely":"Veuillez agréer","Give him his post 5 times":"Donne-lui son cou\
-rrier 5 fois","Tea at four":"Le thé de quatre heures","Have tea with him 10 times":"Prends le thé avec lui 10 fois","I beg your pardon":"Je vous demande pardon","A life at sea":"\
-Une vie en mer","See him with the band, on the door and among the lost ones":"Vois-le avec l'orchestre, sur la porte et parmi les perdus","He takes it off to nobody":"Il ne l'enlèv\
-e devant personne","Every duck on the pond":"Tous les canards de l'étang","Dear sir, your goose is in my pond again.":"Cher monsieur, votre oie est encore dans mon étang.","My au\
-nt writes. She has been to a lake.":"Ma tante m'écrit. Elle est allée au bord d'un lac.","They thank me for the shoe. It was no trouble.":"On me remercie pour la chaussure. Ce n'\
-était rien.","With the kindest regards, and one feather.":"Avec mes salutations les plus cordiales, et une plume.","An invitation! It says to bring no bread.":"Une invitation ! Il\
- est écrit de ne pas apporter de pain.","It is from Gus. It says honk.":"C'est de Gus. Il est écrit honk.","This came for you. I have not opened it.":"C'est arrivé pour toi. Je n\
-e l'ai pas ouvert.","I signed for it. I hope that was all right.":"J'ai signé. J'espère que j'ai bien fait.","Ah yes. Wings.":"Ah oui. Les ailes.","I beg your pardon!":"Je vous d\
-emande pardon !","No harm done.":"Il n'y a pas de mal.","That was on purpose, was it?":"C'était exprès, n'est-ce pas ?","Oh?":"Oh ?","Pardon me! Behind you!":"Pardon ! Derrière t\
-oi !","Are you hurt?":"Tu t'es fait mal ?","Gus. Really.":"Gus. Enfin.","Well played.":"Bien joué.","Sir, this cannot go on.":"Monsieur, cela ne peut plus durer.","I brought a sec\
-ond one.":"J'en ai apporté un deuxième.","I shall take that as an apology.":"Je prendrai cela pour des excuses.","Would you care for some bread?":"Veux-tu un peu de pain ?","Plea\
-se, have mine as well.":"Je t'en prie, prends aussi le mien.","Why?":"Pourquoi ?","I have time.":"J'ai le temps.","Thank you, Gus.":"Merci, Gus.",Gus:"Gus","I believe this is yours\
-.":"Je crois que c'est à toi.","Same time tomorrow.":"Demain, même heure.","Good heavens.":"Bonté divine.","Lovely chap. Hardly said a word.":"Charmant garçon. Il a à peine dit \
-un mot.","Somebody said duck. I said: yes?":"Quelqu'un a dit canard. J'ai dit : oui ?","One does feel rather small up there.":"On se sent plutôt petit, là-haut.","I waved. Nobody\
- was in.":"J'ai fait signe. Il n'y avait personne.","Oh, a pond!":"Oh, un étang !","It was three centimetres deep.":"Il avait trois centimètres de profondeur."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+rmer un groupe",all_listen:"Écouter de la musique",all_housecall:"Visiter la petite maison",all_carol:"Chanter un chant de Noël",all_story:"Raconter une histoire qui fait peur",all_photo:"\
+Prendre une photo de groupe",all_yawn:"Se passer un bâillement",all_share:"Partager quelque chose",all_sit:"S’asseoir ensemble",all_huff:"Bouder",all_block:"Barrer le passage",all_unplug:"\
+Débrancher la prise",all_soak:"Pleuvoir sur quelqu’un",all_shock:"Donner une petite décharge",all_behind:"Taper sur l’épaule et se cacher",all_shove:"Pousser quelqu’un plus \
+loin",all_steal:"Voler la vedette",all_court:"Passer une journée à la cour",all_dragon:"Rencontrer le dragon",friendsWith:"Ami de {names}.",rivalsWith:"En froid avec {names}.",noTies:"\
+Personne n’est encore ami ou rival. Cela vient avec ce qu’ils font ensemble.",hush:"Silence pour l’instant, ils dépassent à peine du bord",unhush:"Fin du silence",stats:"No\
+urri {fed} fois, a joué {played} fois, jours d’affilée : {days}.",peckish:"Mangerait bien quelque chose.",content:"Bien nourri.",secrets:"Secrets",secretsHelp:"Ils arrivent tou\
+t seuls, ou quand tu fais quelque chose de malin. L’interrupteur dit si un secret peut se jouer tout seul.",secretsNone:"Ils arrivent tout seuls, ou quand tu fais quelque chose d\
+e malin. Voici un indice pour chacun.",toGo:"encore {n}",allFound:"Tous trouvés",play:"Jouer",byItself:"Tout seul",byItselfOf:"{name} se joue tout seul",replay:"Revoir {name}",achievements:"\
+Succès",achievementsHelp:"Chacun est une médaille. La plupart commencent en bronze, puis passent à l’argent et à l’or.",medal_none:"Pas encore obtenu",medal_bronze:"Bronze",
+medal_silver:"Argent",medal_gold:"Or",reached:"Atteint",progressOf:"{n} sur {all}",wardrobe:"Tenues",tryOn:"Essayer {name}",tryStop:"Enlever",sealed:"Un merci pour un pourboire",sealedTip:"\
+Pourboire",sealedGo:"Lire leur lettre",wearsNow:"Porte : {what}",tryHelp:"Clique sur quelque chose pour l’essayer. Tu ne paies que pour le garder.",pickHelp:"Un chapeau, une écha\
+rpe et d’autres choses vont ensemble.",rarity_common:"Commun",rarity_uncommon:"Peu commun",rarity_rare:"Rare",rarity_epic:"Épique",rarity_legendary:"Légendaire",wear_head:"Tête",
+wear_neck:"Cou",wear_hand:"Main",wear_full:"Costumes",colours:"Couleurs",backs:"Décors",backLook:"Voir {name}",backNow:"Décor : {what}",backHelp:"On le voit ici derrière elles. C\
+haque mascotte a le sien.",backTrip:"Un voyage se paie une fois, ensuite toutes peuvent y aller.",backStop:"Revenir",back_cave:"Grotte de lave",back_rainforest:"Forêt tropicale",back_spring:"\
+Source chaude",back_pond:"Mare du village",back_harbour:"Port",back_site:"Chantier",back_river:"Matin au bord de la rivière",back_clouds:"Au-dessus des nuages",back_street:"Rue le\
+ soir",back_room:"Chambre",back_meadow:"Prairie",back_beach:"Plage",back_city:"Toit en ville",back_desert:"Désert",back_woods:"Forêt magique",back_cabin:"Aurores boréales",back_seafloor:"\
+Fond de la mer",back_moon:"Lune",back_throne:"Salle du trône",hiddenNow:"Le mode calme les cache en ce moment.",group_who:"Mascottes",group_where:"Lieux",group_does:"Attitude",group_sound:"\
+Son",group_progress:"Progrès",group_app:"App",sWho:"Qui est là",sCredits:"Crédits",sTips:"Laisser un pourboire",letterTo:"Bonjour,",letter:"nous vivons ici gratuitement, et cela\
+ ne changera pas. DumiFlex nous dessine, fabrique nos jouets et range derrière Gus. Si tu aimes nous avoir près de toi, un pourboire nous rend tous très fiers.",letterFrom:"De n\
+ous tous",tipAsk:"Tu en as laissé un ? Alors on se fait beaux pour toi.",tipped:"J'ai laissé un pourboire",tipThanks:"Merci ! On a mis nos plus beaux habits : un costume royal po\
+ur chacun de nous, dans Tenues.",website:"Site web",problem:"Signaler un problème",impressum:"Impressum",sOwn:"Tes propres mascottes",ownHelp:"Ajoutes-en une que quelqu’un a faite\
+, ou fais-en une toi-même : une image avec quelques animations et une liste de ce qu’elle sait faire. Sans programmer.",ownAdd:"Ajouter une mascotte",ownDrop:"ou dépose son fich\
+ier ici : un .mascot, un animal de Codex ou une planche d’Aseprite avec son JSON",ownGuide:"Comment en faire une",ownLooking:"Lecture en cours…",ownBy:"par {name}",ownFrom_codex:"\
+D’un animal de Codex",ownFrom_aseprite:"D’Aseprite",ownHas:"Dessiné : {n} animations. Le reste se joue avec celles-ci.",ownHasOne:"Dessiné : 1 animation. Le reste se joue avec\
+ elle.",ownExtras:"Apporte : {list}.",ownN_wear:"tenues",ownN_things:"objets",ownN_foods:"friandises",ownN_secrets:"secrets",ownN_scenes:"scènes avec les autres",ownN_acts:"tours \
+spéciaux",ownShow:"Montrer",ownShow_idle:"Debout",ownShow_walk:"Marche",ownShow_writing:"Travaille",ownShow_waiting:"A besoin de toi",ownShow_done:"A terminé",ownShow_failed:"A é\
+choué",ownShow_asleep:"Dort",ownShow_party:"Danse",ownIn:"Faire entrer {name}",ownInstead:"Remplacer {name}",ownInsteadHelp:"{name} est déjà là. Le nouveau garde son niveau, ses f\
+riandises et ses secrets.",ownNo:"Pas maintenant",ownBad:"Celle-ci ne peut pas encore s’installer",ownBadHelp:"Corrige ceci dans le fichier, puis dépose-le à nouveau ici :",ownTips:"\
+Elle fonctionne. Quelque chose pourrait être mieux :",ownMore:"Et {n} de plus.",ownFull:"Impossible de la garder : {why}",ownHere:"Gardée seulement dans ce navigateur. Enregistre-\
+la dans un fichier pour l’utiliser ailleurs.",ownSave:"Enregistrer le fichier",ownSaveOf:"Enregistrer {name} dans un fichier",ownOut:"Retirer",ownOutOf:"Retirer {name}",ownSure:"\
+Retirer {name} ? Son niveau et ses secrets sont gardés au cas où elle reviendrait, pas le fichier.",ownYes:"Oui, retirer",ownKeep:"Garder",ownBroken:"{file} est gardé, mais ne pe\
+ut pas être utilisé :",sSound:"Son",soundOn:"Activer le son",soundOff:"Couper le son",sound:"Volume",soundHelp:"Le volume pour tous. Tout en bas, c’est coupé, et ils se taisent p\
+endant que tu écris ou en mode calme.",ears:"Stéréo ou simple",earsHelp:"En stéréo, le son vient du côté où ils sont. En simple, il est pareil dans les deux oreilles.",ears_stereo:"\
+Stéréo",ears_single:"Simple",volume:"Volume",size:"Taille",size_small:"Minuscule",size_compact:"Petite",size_medium:"Moyenne",size_large:"Grande",size_huge:"Énorme",places:"Où i\
+ls peuvent aller",place_box:"Zone de message",place_floor:"Bas de la fenêtre",place_sidebar:"Barre latérale",place_chat:"Tes messages dans le chat",place_cards:"Cartes de la page\
+ d’accueil et de la barre latérale",place_panel:"Cartes à côté du chat",place_ceiling:"Sous la barre de titre et les cartes à côté du chat (seulement ceux qui savent se suspe\
+ndre)",placesHelp:"Clique où ils peuvent aller. Les messages et la page d’accueil sont pour ceux qui volent, mais tu peux y mettre n’importe qui.",lastPlace:"Il leur faut au m\
+oins un endroit",map_box:"Zone de message",map_floor:"Bas de la fenêtre",map_sidebar:"Barre latérale",map_chat:"Messages",map_cards:"Accueil",map_panel:"À côté du chat",map_ceiling:"\
+Barre de titre",wander:"À quel point ils se baladent",wander_none:"Pas du tout",wander_little:"Un peu",wander_some:"Assez",wander_lots:"Partout",side:"Côté préféré",side_auto:"\
+Automatique",side_left:"Gauche",side_middle:"Milieu",side_right:"Droite",sideHelp:"Fais glisser une mascotte pour lui donner sa propre place.",things:"Objets qui traînent",thingsHelp:"\
+Toutes les mascottes ensemble.",shake:"Secouer aussi la fenêtre quand quelque chose de lourd tombe",shakeHelp:"Les mascottes sautent en l’air dans tous les cas.",panel:"Ouvrir c\
+e panneau dans",panel_side:"La barre latérale",panel_window:"Une petite fenêtre",panelHelp:"Sans chat ouvert, il n’y a pas de barre latérale : il s’ouvre donc dans une fenêtre.",
+tabTitle:"Mascottes",tabHelp:"Les nourrir, les habiller, voir leurs secrets",tidy:"Rangé après",helpers:"Assistants pour les sous-agents",min:"{n} min",never:"Jamais",surprisesOften:"\
+Les secrets arrivent",surprises_never:"Jamais",surprises_rarely:"Rarement",surprises_sometimes:"Parfois",surprises_often:"Souvent",quiet:"Mode calme",quiet_off:"Désactivé",quiet_calm:"\
+Rester assis",quiet_peek:"Juste dépasser",quiet_hidden:"Se cacher",quietTyping:"Ne pas bouger pendant que j’écris",quietHours:"Heures calmes",quietHoursHelp:"Entre ces heures, \
+ils dépassent à peine du bord.",from:"De",to:"À",bubbles:"Bulles",eyes:"Regarder le pointeur",company:"Me tenir compagnie pendant que j’écris",through:"Les clics passent au t\
+ravers",throughHelp:"Tu peux toujours ouvrir ceci depuis Plugins.",season:"S’habiller selon la saison",unlocked:"Tout ouvrir maintenant",unlockedHelp:"Toutes les mascottes, tenue\
+s, couleurs et friandises",snail:"Poste escargot",snailHelp:"Pendant que tu travailles, un escargot apporte un baluchon, deux fois par jour au plus. Le premier de la journée contie\
+nt ta pièce du jour.",snailLeft:"Le prochain baluchon est à {n} minutes actives d’ici.",snailReady:"Un baluchon attend d’être ouvert.",snailDone:"C’est tout pour aujourd’hui\
+. L’escargot repart demain.",snailNext:"Le baluchon {next} contient quelque chose qui ne s’achète pas. Tu en as eu {had} jusqu’ici.",snailOdds:"Toujours de {a} à {b} friandi\
+ses. En plus : pièces {coins} %, commun {common} %, peu commun {uncommon} %, rare {rare} %, épique {epic} %, légendaire {legendary} %. Rien n’arrive en double, et au moins un baluc\
+hon sur {sure} contient quelque chose à garder.",hunger:"Avoir un petit creux de temps en temps",earn:"Gagner des friandises",sleep:"S’endormir après",reset:"Réinitialiser les \
+réglages",resetHelp:"Comme au premier jour. Les mascottes et la progression restent.",resetDo:"Réinitialiser",sAgain:"Recommencer",againHelp:"Efface le niveau, les friandises, le\
+s tenues, les secrets et les succès. Les noms et les réglages restent. Recommencer avec toutes vide aussi la bourse et te laisse choisir à nouveau ta première.",againAll:"Toute\
+s",againSure:"Recommencer avec {name} ? C’est définitif.",againSureAll:"Recommencer avec toutes les mascottes ? C’est définitif.",againYes:"Oui, recommencer",againNo:"Tout ga\
+rder",basedOn:"{name} est une mascotte faite par des fans, inspirée par {what}. Aucun lien avec {owner}.",inspiredBy:"Certains tours de {name} sont inspirés par {what}. Aucun lien\
+ avec eux.",credits:"Beaucoup d’easter eggs et de costumes sont un clin d’œil à des films, des jeux et des mèmes.",creditsAll:"Tous les crédits",fromPlugin:"Du plugin {name\
+}",addons:"D’autres plugins",addonsHelp:"Désactivez-en un et il n’en reste rien ici. Vos achats sont conservés.",addonTells:"Leur dit ce qui se passe.",brings_places:"lieux",
+brings_outfits:"tenues",brings_colours:"couleurs",brings_snacks:"friandises",brings_tricks:"tours",brings_mascots:"mascottes",forget:"Tout le monde à la maison",forgetHelp:"Après \
+les avoir déplacés",forgetDo:"Renvoyer"},texts:{"A small boulder with a big hat":"Un petit rocher avec un grand chapeau","the mascot of Basalt":"la mascotte de Basalt","the Basal\
+t project":"le projet Basalt","Ember crystal":"Cristal de braise","Frost crystal":"Cristal de givre",Amethyst:"Améthyste","Slice of cake":"Part de gâteau","Mug of lava":"Tasse de\
+ lave",Scroll:"Parchemin",Marshmallow:"Marshmallow",Star:"Étoile",Present:"Cadeau",Book:"Livre","Strange mushroom":"Étrange champignon","Sleeping pebble":"Caillou endormi","Orang\
+e hat":"Chapeau orange","Woolly hat":"Bonnet de laine","Frost hat":"Chapeau de givre","Santa hat":"Bonnet de Noël","Straw hat":"Chapeau de paille","Party hat":"Chapeau de fête","\
+Apprentice hat":"Chapeau d’apprenti","Top hat":"Haut-de-forme","Miner helmet":"Casque de mineur","Pilgrim hat":"Chapeau de pèlerin",Flowers:"Fleurs",Crown:"Couronne","No hat":"S\
+ans chapeau","Midnight hat":"Chapeau de minuit","Meadow hat":"Chapeau des prés","Hat with ears":"Chapeau à oreilles","Hat of leaves":"Chapeau de feuilles","Pumpkin head":"Tête de\
+ citrouille","Blue scarf":"Écharpe bleue","Bow tie":"Nœud papillon",Amulet:"Amulette","Jester collar":"Col de bouffon",Neckerchief:"Foulard","Golden bell":"Grelot doré","Flower \
+garland":"Collier de fleurs","Potion on a cord":"Potion en pendentif","Long beard":"Longue barbe","Ember staff":"Bâton de braise","Lantern staff":"Bâton lanterne","Ice staff":"Bâ\
+ton de glace","Candy cane":"Sucre d’orge","Living staff":"Bâton vivant","Amethyst staff":"Bâton d’améthyste","Moon staff":"Bâton de lune","Heart staff":"Bâton cœur","Ice \
+lolly staff":"Bâton glace à l’eau",Overgrown:"Envahi par la mousse","Hooded knight":"Chevalier encapu­chonné","Rock hero":"Héros de pierre","Disco ball":"Boule disco","Rose \
+crystal":"Cristal rose","Cactus in bloom":"Cactus en fleurs","Fresh from the egg":"Tout juste sorti de l’œuf","Beach ball":"Ballon de plage",Acorn:"Gland","Bubbling cauldron":"C\
+haudron bouillon­nant",Snowman:"Bonhomme de neige","Christmas pudding":"Pudding de Noël","Star postie":"Facteur des étoiles","Court wizard":"Magicien de la cour","Court jester":"\
+Bouffon du roi","The king":"Le roi","Knight on a horse":"Chevalier à cheval",Admiral:"Amiral",Castle:"Château fort",Minstrel:"Ménestrel","Throne room":"Salle du trône","The oth\
+er end of it":"L’autre bout","A knight has to practise":"Un chevalier doit s’entraîner","Land in sight":"Terre en vue","The admiral is looking for an island":"L’amiral cherche\
+ une île","One shot for the king":"Un coup de canon pour le roi","A castle has its own way to say good day":"Un château dit bonjour à sa façon","Requests are not taken":"Pas de\
+ chansons à la demande","The minstrel only knows one song":"Le ménestrel ne connaît qu’une chanson","By order of the king":"Par ordre du roi","It is a very long letter":"C’est\
+ une très longue lettre","His Majesty is not impressed":"Sa Majesté n’est pas impressionnée","The bird has practised for days":"L’oiseau s’est entraîné pendant des jours",
+"Five at once":"Cinq à la fois","The jester has something up his sleeve":"Le bouffon cache quelque chose dans sa manche","He saw it coming":"Il l’avait vu venir","The ball on hi\
+s staff knows more than he does":"La boule de son bâton en sait plus que lui",Lava:"Lave","Blue flame":"Flamme bleue","Green flame":"Flamme verte","Violet flame":"Flamme violette",
+"Shake the ground":"Faire trembler le sol","Roll along":"Rouler","Be the boulder":"Être le rocher","Load a model":"Charger un modèle","Juggle sparks":"Jongler avec des étincelles",
+"Light a campfire":"Allumer un feu de camp","You shall not pass":"Vous ne passerez pas","On a bridge, long ago":"Sur un pont, il y a longtemps","Went the distance":"Est allé au bou\
+t","All those stairs":"Toutes ces marches","From an island":"Venu d’une île","It is, after all, an easter egg":"C’est un easter egg, après tout","The sword in the stone":"L’é\
+pée dans la pierre","Only one can pull it out":"Un seul peut la retirer","The temple of the boulder":"Le temple du rocher",Run:"Cours","The apprentice":"L’apprenti","He asked fo\
+r help with the cleaning":"Il a demandé de l’aide pour le ménage","An elegant staff":"Un bâton élégant","From a more civilized age":"D’une époque plus civilisée","All si\
+x stones":"Les six pierres","Perfectly balanced":"Un équilibre parfait","One must imagine him happy":"Il faut l’imaginer heureux","Almost at the top":"Presque en haut","Flew pas\
+t the moon":"A volé devant la lune","He phones home":"Il téléphone maison","Made a wish":"A fait un vœu","Catch it before it is gone":"Attrape-la avant qu’elle disparaisse","\
+Rock meets wall":"Un rocher rencontre un mur","Throw him at the side of the window, hard":"Lance-le fort contre le côté de la fenêtre","Went to space":"Est allé dans l’espace",
+"Throw him straight up, out of sight":"Lance-le tout droit vers le haut, hors de vue","Stop, thief":"Au voleur","Somebody wants his star":"Quelqu’un veut son étoile","Met the lo\
+dger":"A rencontré le locataire","Something lives in the hat":"Quelque chose vit dans le chapeau","Too hot":"Trop chaud","It gets warm in there":"Il fait chaud là-dedans","Hit by\
+ a snowball":"Touché par une boule de neige","He needs a winter hat":"Il lui faut un chapeau d’hiver","Threw a party":"A donné une fête","Everybody is invited":"Tout le monde \
+est invité","Really big":"Vraiment grand","He heard you call him small":"Il t’a entendu le traiter de petit","The scarf trick":"Le tour de l’écharpe","There is always more":"\
+Il y en a toujours plus","Heard a rock joke":"A entendu une blague de caillou","He has been practising":"Il s’est entraîné","Raining pebbles":"Il pleut des cailloux","Look up":"\
+Lève les yeux","What is inside":"Ce qu’il y a dedans","A crack in the rock":"Une fissure dans la roche","The floor is lava":"Le sol, c’est de la lave","Everybody else would mi\
+nd":"Ça dérangerait tous les autres","Behind you":"Derrière toi","Do you hear a fuse?":"Tu entends une mèche ?","Always the same":"Toujours pareil","Rock, paper, scissors":"Pie\
+rre, papier, ciseaux","The fifth one":"Le cinquième","There is still room in the mountain":"Il reste de la place dans la montagne","Under pressure":"Sous pression","What coal turn\
+s into":"Ce que devient le charbon","First secret":"Premier secret","Find one secret":"Trouve un secret","Halfway there":"À mi-chemin","Find half of the secrets":"Trouve la moitié\
+ des secrets","Nothing left to hide":"Plus rien à cacher","Find every secret":"Trouve tous les secrets","First meal":"Premier repas","Give one snack":"Donne une friandise","Good c\
+ook":"Bon cuisinier","Give 50 snacks":"Donne 50 friandises","Tried everything":"A tout goûté","Give every kind of snack":"Donne chaque sorte de friandise","Show and tell":"Regard\
+e ce que j’ai","Tickle fight":"Bataille de chatouilles","Good throw":"Bien lancé","Pass the ball 10 times":"Fais-lui 10 passes","Rude awakening":"Réveil brutal","Full house":"M\
+aison pleine","See five little helpers at once":"Vois cinq petits assistants à la fois","Finish 100 answers together":"Terminez 100 réponses ensemble","Party animal":"Fêtard","B\
+e at 5 parties with the others":"Participe à 5 fêtes avec les autres","Best friends":"Meilleurs amis","Become friends with one of the others":"Deviens ami avec l’un des autres",
+"Thank you, thank you":"Merci, merci","Steal the show in somebody else's secret":"Vole la vedette dans le secret d’un autre","Everybody say cheese":"Tout le monde sourit","Be in \
+3 group photos":"Sois sur 3 photos de groupe","Ready or not":"Prêt ou pas","Be the last one found at hide and seek":"Sois le dernier trouvé à cache-cache","Top scorer":"Meilleur\
+ buteur","Score 5 goals":"Marque 5 buts","Did not see it coming":"Ne l’a pas vu venir","Get bowled over by something big":"Se faire renverser par quelque chose de gros","Good com\
+pany":"Bonne compagnie","Meet on 7 days in a row":"Voyez-vous 7 jours d’affilée","Dressed for everything":"Habillé pour tout","Try on every outfit that is there all year":"Essa\
+ie chaque tenue disponible toute l’année","Finders keepers":"Qui trouve garde","Bring you 10 coins":"T’apporte 10 pièces","All grown up":"Devenu grand","Reach level 20":"Atte\
+ins le niveau 20","Film night":"Soirée cinéma","See all nine famous scenes":"Vois les neuf scènes célèbres","Served hot":"Servi brûlant","Give him 10 mugs of lava":"Donne-lui\
+ 10 tasses de lave","Campfire stories":"Histoires au coin du feu","Toast 5 marshmallows":"Fais griller 5 marshmallows","Pebble whisperer":"L’homme qui parlait aux cailloux","Wake\
+ 5 sleeping pebbles":"Réveille 5 cailloux endormis","Patience of a stone":"Une patience de pierre","Watch him stack stones 3 times":"Regarde-le empiler des pierres 3 fois","Rock a\
+nd throw":"Jet de pierre","Throw him into a wall and into space":"Lance-le contre un mur et dans l’espace","Whoever reads this is warm-hearted.":"Qui lit ceci a le cœur chaud.",
+"Water the moss one. It gets grumpy.":"Arrose celui avec la mousse. Il devient grognon.","A smaller model that fits beats a bigger one that swaps.":"Un petit modèle qui tient en mé\
+moire vaut mieux qu’un gros qui déborde.","Good answers cool slowly.":"Les bonnes réponses refroidissent lentement.","Commit before you experiment.":"Fais un commit avant d’exp\
+érimenter.","The bug is in the line you are sure about.":"Le bug est dans la ligne dont tu es sûr.","It is a shopping list. Hats, mostly.":"C’est une liste de courses. Surtout de\
+s chapeaux.","Rocks do not float.":"Les rochers ne flottent pas.","The Wildcard Pipeline chameleon":"Le caméléon de Wildcard Pipeline",Apple:"Pomme",Cookie:"Biscuit",Strawberry:"\
+Fraise",Chilli:"Piment","Mug of coffee":"Tasse de café","Pot of paint":"Pot de peinture",Radio:"Radio",Dice:"Dé",Wildcard:"Joker","Snow globe":"Boule à neige",Balloon:"Ballon",Mushroom:"\
+Champignon",Leaf:"Feuille","Just scales":"Juste des écailles","Striped scarf":"Écharpe rayée",Bandana:"Bandana",Bumblebee:"Bourdon","Propeller cap":"Casquette à hélice","Gold \
+medal":"Médaille d’or",Ninja:"Ninja","Spider suit":"Costume d’araignée","Star glasses":"Lunettes étoiles",Cupid:"Cupidon",Ladybird:"Coccinelle","Bunny ears":"Oreilles de lap\
+in","On holiday":"En vacances",Toadstool:"Amanite","Bare bones":"Que des os",Fireworks:"Feu d’artifice","Heart glasses":"Lunettes cœurs","Flower wreath":"Couronne de fleurs","Fr\
+eshly hatched":"Tout juste éclos","Flower necklace":"Collier de fleurs","Autumn leaves":"Feuilles d’automne","Witch hat":"Chapeau de sorcière",Reindeer:"Renne",Green:"Vert",Teal:"\
+Sarcelle",Amber:"Ambre",Pink:"Rose",Violet:"Violet",Coral:"Corail",Blue:"Bleu","Hang from the top":"Se suspendre en haut","Lose the yarn":"Perdre la pelote","Blow a bubble":"Faire \
+une bulle","Paint something":"Peindre quelque chose","Go fishing":"Aller à la pêche","Party blower":"Langue de belle-mère",Glasses:"Lunettes","Swings by":"Passe en se balançant",
+"Someone has been practising on his tail":"Quelqu’un s’est entraîné sur sa queue","Late for something":"En retard pour quelque chose","He was in a hurry":"Il était pressé",
+"Taken for a ride":"Emmené faire un tour","They only wanted to say hello":"Ils voulaient juste dire bonjour","A family outing":"Une sortie en famille","The last one is always late":"\
+Le dernier est toujours en retard","Built on his back":"Construit sur son dos","It was never going to hold":"Ça n’allait jamais tenir",Boo:"Bouh","Something creeps up behind him":"\
+Quelque chose se glisse derrière lui","Not a fly":"Pas une mouche","Keep your pointer close to him":"Garde ton pointeur près de lui","A strange egg":"Un œuf étrange","Who is in\
+ there?":"Qui est là-dedans ?","Runaway yarn":"Pelote en fuite","It is much bigger than he is":"Elle est bien plus grosse que lui","Snowed under":"Sous la neige","Give him the San\
+ta hat first":"Donne-lui d’abord le bonnet de Noël","Shark?":"Un requin ?","Look closer":"Regarde mieux","Out of the hat":"Sorti du chapeau","He does not know how either":"Il ne\
+ sait pas comment non plus","Lights out":"Lumières éteintes","Something shiny comes down":"Quelque chose de brillant descend","Paper plane":"Avion en papier","Two of them found y\
+our notes":"Deux d’entre eux ont trouvé tes notes","In a soap bubble":"Dans une bulle de savon","Up he goes":"Et hop, il monte","Rollo Claus":"Rollo Noël","The Santa hat on, an\
+d presents to bring":"Avec le bonnet de Noël et des cadeaux à livrer","Eyes in the dark":"Des yeux dans le noir","Someone is watching you":"Quelqu’un te regarde","Solid gold":"\
+En or massif","He is worth more today":"Il vaut plus cher aujourd’hui","That was not a fly":"Ce n’était pas une mouche","He should look before he eats":"Il devrait regarder av\
+ant de manger","That was not a rabbit":"Ce n’était pas un lapin","Never trust the hat (1 of 3)":"Ne te fie jamais au chapeau (1 sur 3)","It has arms":"Ça a des bras","Never tru\
+st the hat (2 of 3)":"Ne te fie jamais au chapeau (2 sur 3)","On a spring":"Sur un ressort","Never trust the hat (3 of 3)":"Ne te fie jamais au chapeau (3 sur 3)","Takes his time":"\
+Prend son temps","Everything gets very slow":"Tout devient très lent","Something enormous":"Quelque chose d’énorme","The ground shakes":"Le sol tremble","Through the pipe":"Par\
+ le tuyau","It comes out somewhere else":"Il ressort ailleurs","Eats all the dots":"Mange tous les points","Round and hungry":"Rond et affamé","No internet":"Pas d’Internet","Wh\
+at he does when the connection is gone":"Ce qu’il fait quand la connexion est coupée","Secret agent":"Agent secret","Nobody touches the floor":"Personne ne touche le sol","Well \
+dressed":"Bien habillé","Try on every hat":"Essaie chaque chapeau","Never trust the hat":"Ne te fie jamais au chapeau","See all three things that live in it":"Vois les trois chose\
+s qui y vivent","Coffee break":"Pause café","Give him 10 coffees":"Donne-lui 10 cafés","Something bit":"Ça a mordu","See him catch a fish":"Vois-le attraper un poisson","Not his\
+ day":"Pas son jour","See him catch nothing 5 times":"Vois-le ne rien attraper 5 fois","Every colour":"Toutes les couleurs","Try on all of his colours":"Essaie toutes ses couleurs",
+"Every wildcard is a small surprise.":"Chaque joker est une petite surprise.","If in doubt, change colour.":"Dans le doute, change de couleur.","Patience catches the fly.":"La pati\
+ence attrape la mouche.","A capybara, and the bird that lives on him":"Un capybara, et l’oiseau qui vit sur lui","Slice of melon":"Tranche de melon","Corn cob":"Épi de maïs",Grass:"\
+Herbe",Yuzu:"Yuzu","Bowl of tea":"Bol de thé","Bucket for a bath":"Seau pour un bain","Sheet of music":"Partition",Ball:"Balle","Water lily":"Nénuphar",Basket:"Panier","Just the \
+bird":"Juste l’oiseau","Yuzu on top":"Yuzu sur la tête","Woolly hats":"Bonnets de laine",Scarf:"Écharpe","Santa hats":"Bonnets de Noël","Straw hats":"Chapeaux de paille","Bath\
+ towels":"Serviettes de bain","Garland of flowers":"Guirlande de fleurs","Flower crowns":"Couronnes de fleurs","Top hats":"Hauts-de-forme","Little bell":"Petite cloche","Party hats":"\
+Chapeaux de fête","Cowboy hats":"Chapeaux de cow-boy",Crowns:"Couronnes","Golden bow tie":"Nœud papillon doré","A rose for two":"Une rose pour deux","Bird's nest":"Nid d’oiseau",
+"Easter basket":"Panier de Pâques","Swimming ring":"Bouée","Cape of leaves":"Cape de feuilles","Mummy and ghost":"Momie et fantôme","Frog suits":"Costumes de grenouille","Iron s\
+uits":"Armures de fer","Little horns":"Petites cornes","Lucky pig":"Cochon porte-bonheur","A present for you":"Un cadeau pour toi",Butterfly:"Papillon",Bunny:"Petit lapin",Watermelon:"\
+Pastèque",Hedgehog:"Hérisson",Sheep:"Mouton",Brown:"Brun",Sand:"Sable",Cocoa:"Cacao",Slate:"Ardoise",Mint:"Menthe",Rose:"Rose",Snow:"Neige","Run a bath":"Faire couler un bain","L\
+et the bird sing":"Faire chanter l’oiseau","Balance oranges":"Tenir des oranges en équilibre","Do nothing":"Ne rien faire","Build a tower":"Construire une tour","The bus is late":"\
+Le bus est en retard","Two of them wait in the rain":"Deux d’entre eux attendent sous la pluie","A box of chocolates":"Une boîte de chocolats","You never know what you are going\
+ to get":"On ne sait jamais sur quoi on va tomber","The big one":"La grande vague","He has waited for this wave all his life":"Il a attendu cette vague toute sa vie","What is he th\
+inking":"À quoi pense-t-il","Everybody comes to Paris to see him":"Tout le monde vient à Paris pour le voir","Adventure is up there":"L’aventure est là-haut","The bird bought \
+a few balloons":"L’oiseau a acheté quelques ballons","Two lines at once":"Deux lignes d’un coup","Somebody drops things on him, in the right order":"Quelqu’un lui laisse tombe\
+r des choses dessus, dans le bon ordre","A visitor from far away":"Un visiteur venu de loin","It is black, it is tall and it says nothing":"C’est noir, c’est grand et ça ne dit rie\
+n","Pulls up":"S’arrête devant","He has a car now":"Il a une voiture maintenant","One noodle, two ends":"Une nouille, deux bouts","A beautiful night for a plate of spaghetti":"U\
+ne belle nuit pour une assiette de spaghettis","Something is coming":"Quelque chose arrive","Watch the water in the glass":"Regarde l’eau dans le verre","A present for the city":"\
+Un cadeau pour la ville","Do not look inside":"Ne regarde pas dedans","An ancient wonder":"Une merveille antique","He has been lying there for a very long time":"Il est couché là d\
+epuis très longtemps","Never looks back":"Ne se retourne jamais","Cool capybaras do not":"Les capybaras cool ne le font pas","Everything is fine":"Tout va bien","It is a bit warm \
+in here":"Il fait un peu chaud ici","King of the pond":"Le roi de l’étang","On the front of a very big ship":"À l’avant d’un très grand bateau","Everything the light touch\
+es":"Tout ce que touche la lumière","One day all this will belong to the bird":"Un jour, tout ceci appartiendra à l’oiseau",Enlightened:"Éveillé","He has let go of everything":"\
+Il a lâché prise sur tout","Slow motion at the beach":"Ralenti sur la plage","He is on duty today":"Il est de service aujourd’hui","High noon":"Midi pile","This pond is not big\
+ enough for both":"Cet étang est trop petit pour deux","Dive, dive, dive":"Plongée, plongée, plongée","He goes below":"Il descend","The tower of yuzus":"La tour de yuzus","The \
+bird has a plan and he holds still":"L’oiseau a un plan et il ne bouge pas",Popular:"Populaire","The bird told its friends":"L’oiseau l’a dit à ses amis","High water":"Haute\
+s eaux","He does not mind at all":"Ça ne le dérange pas du tout","One in a hundred":"Un sur cent","It rains fruit. Catch the golden one":"Il pleut des fruits. Attrape le doré","\
+Made friends with the wall":"Ami avec le mur","Did not come back alone":"N’est pas revenu seul","A snowflake on his nose":"Un flocon sur le nez","He needs something warm to wear":"\
+Il lui faut quelque chose de chaud","Snowed in":"Enneigé","Dress him for a whole day in the snow":"Habille-le pour une journée entière dans la neige","Squeaky clean":"Tout propr\
+e","Run him 10 baths":"Fais-lui couler 10 bains","Tea time":"L’heure du thé","Give him 10 bowls of tea":"Donne-lui 10 bols de thé","Room for one more":"Encore une place","Open \
+5 baskets":"Ouvre 5 paniers","End of discussion":"Fin de la discussion","Make him sit down 5 times":"Fais-le s’asseoir 5 fois","Did not mind":"Ça ne l’a pas dérangé","Star o\
+f the show":"La vedette","See five of his famous scenes":"Vois cinq de ses scènes célèbres","Every coat":"Tous les pelages","Hats for two":"Des chapeaux pour deux","It will comp\
+ile when it compiles.":"Ça compilera quand ça compilera.","Have you tried sitting in warm water?":"As-tu essayé de t’asseoir dans l’eau chaude ?","The bird says hi.":"L’oise\
+au te salue.","No rush.":"Rien ne presse.","Everyone is welcome here.":"Tout le monde est le bienvenu ici.","He is not asleep. He is reviewing.":"Il ne dort pas. Il relit le code.",
+"A goose. He knows what he did":"Une oie. Il sait ce qu’il a fait","Desktop Goose and Untitled Goose Game":"Desktop Goose et Untitled Goose Game",Bread:"Pain",Fish:"Poisson","Som\
+ebody's shoe":"La chaussure de quelqu’un","A note":"Un mot",Feather:"Plume","An egg":"Un œuf","Bucket of water":"Seau d’eau","Your key":"Ta clé","Just feathers":"Juste des pl\
+umes","Office tie":"Cravate de bureau","Winter scarf":"Écharpe d’hiver","Sailor hat":"Béret de marin","Glitter top hat":"Haut-de-forme à paillettes","Love letters":"Lettres d’\
+amour","Rain hat and boots":"Chapeau de pluie et bottes","Egg shell":"Coquille d’œuf","Cap and sunglasses":"Casquette et lunettes de soleil","Flat cap and scarf":"Casquette plat\
+e et écharpe","Vampire cape":"Cape de vampire","Bee suit":"Costume d’abeille","Hero of the night":"Héros de la nuit",Peacock:"Paon","Dipped strawberry":"Fraise au chocolat",Daisy:"\
+Marguerite","Mother hen":"Mère poule",Flamingo:"Flamant rose","Fox in disguise":"Renard déguisé","Bed sheet ghost":"Fantôme en drap",Penguin:"Pingouin","Christmas tree":"Sapin \
+de Noël",White:"Blanc",Greylag:"Oie cendrée",Blossom:"Fleur de cerisier",Lilac:"Lilas","Black swan":"Cygne noir","Golden goose":"Oie dorée","Fly a round":"Faire un tour en vol",
+"Fly into the window":"Voler dans la vitre",HONK:"HONK",Dance:"Danser","Jump in a puddle":"Sauter dans une flaque","Chase somebody":"Poursuivre quelqu’un","Honk somebody awake":"\
+Réveiller quelqu’un en cacardant","Steal a fish":"Voler un poisson","Somebody's father":"Le père de quelqu’un","He breathes a bit heavily today":"Il respire un peu fort aujou\
+rd’hui","All the way to the north":"Tout droit vers le nord","A very small boy wants to see the country":"Un tout petit garçon veut voir le pays","Never going to give you up":"N\
+ever gonna give you up","You know the rules, and so does he":"Tu connais les règles, et lui aussi","Here is Gus":"Voici Gus","The door is locked. That will not stop him":"La porte\
+ est fermée à clé. Ça ne l’arrêtera pas","The crane kick":"Le coup de la grue","If he does it right, nobody can defend":"S’il le fait bien, personne ne peut se défendre",
+"His precious":"Son précieux","One ring to honk them all":"Un anneau pour les cacarder tous","One more try":"Encore un essai","Mind the gap":"Attention à l’espace","Singing in \
+the puddles":"Chantons dans les flaques","What a glorious feeling":"Quelle sensation merveilleuse","Make way":"Laissez passer","Somebody small has to cross the road":"Quelqu’un de \
+petit doit traverser la route","King of the skyline":"Roi des toits","He climbed the tallest building he could find":"Il a grimpé sur le plus haut immeuble qu’il a trouvé","A v\
+ery famous painting":"Un tableau très célèbre","It hangs in Oslo, usually without a goose":"Il est accroché à Oslo, d’habitude sans oie","He has your pointer":"Il a ton poin\
+teur","Do not leave things lying around":"Ne laisse rien traîner","Home delivery":"Livraison à domicile","He found it on the internet":"Il l’a trouvé sur Internet","Nobody kno\
+ws where he got it":"Personne ne sait où il l’a eu","Everybody stay calm":"Que tout le monde reste calme","Just a box":"Juste une boîte","Nothing to see here":"Circulez, il n’y\
+ a rien à voir","What he sees in the mirror":"Ce qu’il voit dans le miroir","He is very sure of himself":"Il est très sûr de lui","Swan for a day":"Cygne d’un jour","He has \
+always wanted to dance":"Il a toujours voulu danser","Talk to me, goose":"Parle-moi, Goose","He has a need for speed":"Il a besoin de vitesse","Launched at the pigs":"Lancé sur les\
+ cochons","They took the eggs":"Ils ont pris les œufs","It is laughing at you":"Ça se moque de toi","Something hides in the reeds":"Quelque chose se cache dans les roseaux","The \
+golden egg":"L’œuf d’or","An old story, and he is in it":"Une vieille histoire, et il est dedans","Wrong flock":"Pas le bon vol","Every autumn they fly past":"Chaque automne, \
+elles passent","The choir":"La chorale","They have been practising":"Ils ont répété","A feather for you":"Une plume pour toi","Catch it before it lands":"Attrape-la avant qu’ell\
+e touche le sol","Goose meets wall":"Une oie rencontre un mur","Higher than geese go":"Plus haut que ne vont les oies","First snow":"Première neige","A friend made of snow":"Un am\
+i de neige",Honk:"Honk","Hear him honk 25 times":"Entends-le cacarder 25 fois","Shoe collection":"Collection de chaussures","Give him 5 shoes":"Donne-lui 5 chaussures","Mother goos\
+e":"Maman oie","Hatch 5 eggs":"Fais éclore 5 œufs","Where are my keys":"Où sont mes clés","Let him bury your key 5 times":"Laisse-le enterrer ta clé 5 fois","Not that kind of \
+flying":"Pas ce genre de vol","A horrible day":"Une journée horrible","See him steal, sneak and wave a knife":"Vois-le voler, se faufiler et agiter un couteau","Every feather":"To\
+utes les plumes","Honk.":"Honk.","Your bread or your semicolons.":"Ton pain ou tes points-virgules.","I moved one of your brackets. Good luck.":"J’ai déplacé une de tes parenthèses\
+. Bonne chance.","It was like that when I got here.":"C’était déjà comme ça quand je suis arrivé.","Peace was never an option in this meeting.":"La paix n’a jamais été une o\
+ption dans cette réunion.","This desk is mine now.":"Ce bureau est à moi maintenant.","Oh. Right. Wings.":"Ah. Oui. Des ailes.","I can FLY?":"Je sais VOLER ?","Meant to do that.":"\
+C’était voulu.","Nearly forgot.":"J’ai failli oublier.","Who put that there?":"Qui a mis ça là ?","I meant to do that.":"Je l’ai fait exprès.","That air was hard.":"L’air\
+ était dur.","HONK. Move it.":"HONK. Pousse-toi.","Nobody saw that.":"Personne n’a vu ça.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Notre \
+version de DeepSeek : une petite baleine. Tout ce que tu perds est sans doute en elle","the DeepSeek whale":"la baleine de DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"la balein\
+e de Docker",Shrimp:"Crevette","Bowl of krill":"Bol de krill",Kelp:"Varech",Sushi:"Sushi","Ice cream":"Glace",Seashell:"Coquillage","Message in a bottle":"Message dans une bouteill\
+e","Toy boat":"Petit bateau","Rubber duck":"Canard en plastique",Starfish:"Étoile de mer",Anchor:"Ancre",Umbrella:"Parapluie","A clam":"Une palourde","Just whale":"Juste une balei\
+ne","Bow on his tail":"Nœud sur la queue",Snorkel:"Tuba","Tail scarf":"Écharpe de queue","Bobble hat":"Bonnet à pompon",Monocle:"Monocle","Life ring":"Bouée de sauvetage","Flow\
+ers on his tail":"Fleurs sur la queue","Pirate hat":"Chapeau de pirate",Octopus:"Pieuvre","Viking helmet":"Casque viking","King of whales":"Roi des baleines","Night of fireworks":"\
+Nuit de feu d’artifice","Cupid, hit by his own arrow":"Cupidon, touché par sa propre flèche","Meadow with a bee":"Pré avec une abeille","Painted egg":"Œuf peint","Desert isla\
+nd":"Île déserte","Toadstool with a snail":"Amanite avec un escargot",Skeleton:"Squelette","New Year rocket":"Fusée du Nouvel An","Three heart balloons":"Trois ballons cœurs","\
+Giant tulip":"Tulipe géante","Straw hat with a cocktail umbrella":"Chapeau de paille et ombrelle à cocktail","Autumn umbrella":"Parapluie d’automne",Gingerbread:"Pain d’épices",
+"Big green smasher":"Grand costaud vert","Yellow submarine":"Sous-marin jaune",Orca:"Orque",Beluga:"Béluga",Narwhal:"Narval",Lagoon:"Lagon","Deep sea":"Grands fonds","There he blo\
+ws":"Elle souffle","Belly flop":"Faire un plat","Sing something":"Chanter quelque chose","Face and tail":"Visage et queue","Call him Ishmael":"Appelez-le Ismaël","Somebody has bee\
+n looking for him for years":"Quelqu’un le cherche depuis des années","So that is where it went":"C’est donc là que c’était passé","He has eaten something large":"Il a ma\
+ngé quelque chose de gros","Somebody lives in there":"Quelqu’un vit là-dedans","There is a light on":"Il y a de la lumière","Oh no, not again":"Oh non, pas encore","He gets to\
+ think about life, briefly":"Il a le temps de réfléchir à la vie, brièvement","Free at last":"Enfin libre","One big jump, one small friend":"Un grand saut, un petit ami","Over \
+capacity":"En surcharge","Too many people came at once":"Trop de monde est arrivé d’un coup","Too much air":"Trop d’air","He holds his breath for too long":"Il retient son sou\
+ffle trop longtemps","A song you cannot get rid of":"Une chanson qui ne te lâche plus","It was everywhere in 2011":"Elle était partout en 2011","It was this big":"Il était grand \
+comme ça","He went fishing":"Il est allé à la pêche","The deepest voice":"La voix la plus grave","A great evening at the opera":"Une grande soirée à l’opéra","Somebody ans\
+wers":"Quelqu’un répond","He sings every night, to nobody":"Il chante chaque nuit, pour personne","You would not like him hungry":"Tu ne l’aimerais pas affamé","Somebody took\
+ the last shrimp":"Quelqu’un a pris la dernière crevette","It works on his back":"Ça tourne sur son dos","Somebody needed a place to stack things":"Quelqu’un avait besoin d’un \
+endroit où empiler des choses","The long one":"La longue","He is waiting for one special piece":"Il attend une pièce bien précise","Big in the city":"Énorme en ville","People r\
+un, and one helicopter comes":"Les gens courent, et un hélicoptère arrive","Somebody speaks whale":"Quelqu’un parle baleine","A small fish with a big accent":"Un petit poisson \
+avec un gros accent","He used to be a lamp":"Il a été une lampe","It happens right before the film":"Ça arrive juste avant le film","One move":"Un seul mouvement","An old master\
+ taught him to stand on one leg. He has none":"Un vieux maître lui a appris à tenir sur une jambe. Il n’en a pas","The night bus is late":"Le bus de nuit est en retard","It rai\
+ns, and he is not waiting alone":"Il pleut, et il n’attend pas seul","One noodle for two":"Une nouille pour deux","A dinner by candlelight, without the candle":"Un dîner aux chan\
+delles, sans la chandelle","Walk without rhythm":"Marche sans rythme","Something moves under the sand":"Quelque chose bouge sous le sable","The call was for him":"L’appel était pou\
+r lui","Something up there waits for an answer":"Quelque chose là-haut attend une réponse","The night whales fly":"La nuit où les baleines volent","It happens once a year, when \
+nobody looks":"Ça arrive une fois par an, quand personne ne regarde","Every last bubble":"Jusqu’à la dernière bulle","Do not let one of them get away":"N’en laisse pas filer u\
+ne seule","Whale meets glass":"Une baleine rencontre une vitre","The sea above the sea":"La mer au-dessus de la mer","It was colder than he thought":"Il faisait plus froid qu’il ne\
+ pensait","A whale made of snow":"Une baleine de neige","Thar he blows":"Elle souffle, là","See his fountain 25 times":"Vois son jet d’eau 25 fois","Only 40 million to go":"Plus\
+ que 40 millions","Give him 10 bowls of krill":"Donne-lui 10 bols de krill","Pen pals":"Correspondants","Give him 5 bottles":"Donne-lui 5 bouteilles","A whole pod":"Tout un banc","\
+Open 5 clams":"Ouvre 5 palourdes","A hat for every wave":"Un chapeau pour chaque vague","Bath time":"L’heure du bain","Give him the duck, the boat and the ball":"Donne-lui le can\
+ard, le bateau et la balle","Not a flying fish":"Pas un poisson volant","Throw him into the glass and into space":"Lance-le contre la vitre et dans l’espace","What is in there?":"\
+Qu’y a-t-il là-dedans ?","Find out what he has swallowed":"Découvre ce qu’il a avalé","Seven seas":"Sept mers","It says: send shrimp.":"Ça dit : envoyez des crevettes.","I \
+ate it. By accident.":"Je l’ai mangé. Par accident.","It is your own message. You wrote it on Tuesday.":"C’est ton propre message. Tu l’as écrit mardi.","Dear whale, please\
+ give the boat back.":"Chère baleine, rends-nous le bateau s’il te plaît.","It is empty. That is also an answer.":"Elle est vide. C’est aussi une réponse.","I looked into it\
+, deeply. It is deep.":"J’ai étudié ça en profondeur. C’est profond.","Finally.":"Enfin.","Our take on Claude: a small block of clay, solid in every sense":"Notre version de\
+ Claude : un petit bloc d’argile, solide à tous points de vue","Claude, and on Clawd, the mascot of Claude Code":"Claude et Clawd, la mascotte de Claude Code",Anthropic:"Anthrop\
+ic","Loaf of bread":"Miche de pain","Glass of water":"Verre d’eau",Cheese:"Fromage",Waffle:"Gaufre","Hot soup":"Soupe chaude","Lump of clay":"Boule d’argile","Small bricks":"Pe\
+tites briques",Dumbbell:"Haltère","Spirit level":"Niveau à bulle","Cup of tea":"Tasse de thé","Yo-yo":"Yo-yo",Cactus:"Cactus","Jar of notes":"Bocal de mots","Crooked bowl":"Bol \
+de travers","Just clay":"Juste de l’argile","Hard hat":"Casque de chantier","Traffic cone":"Cône de signali­sation","Chef hat":"Toque de chef","Tungsten cube":"Cube de tungstèn\
+e",Sunglasses:"Lunettes de soleil",Moustache:"Moustache",Medal:"Médaille","String of lights":"Guirlande lumineuse","Two bouncing hearts":"Deux cœurs qui rebondis­sent","Nest wit\
+h a robin":"Nid avec un rouge-gorge","Bitten chocolate bunny":"Lapin en chocolat croqué","Dropped ice cream":"Glace tombée","Squirrel with an acorn":"Écureuil avec un gland","Dr\
+ipping candle":"Bougie qui coule","Two minutes to midnight":"Minuit moins deux","Love letter":"Lettre d’amour","Window box":"Jardinière","Box of eggs":"Boîte d’œufs",Sandcastle:"\
+Château de sable","Harvest crate":"Caisse de récolte","Haunted television":"Télévision hantée","Chimney with a visitor":"Cheminée avec un visiteur","Slice of toast":"Tranche \
+de pain grillé",Shopkeeper:"Commerçant","Giant robot":"Robot géant","Shield captain":"Capitaine au bouclier",Clay:"Argile",Sandstone:"Grès",Moss:"Mousse",Berry:"Baie","Blue chi\
+na":"Porcelaine bleue","Glowing coal":"Charbon ardent","Drop like a brick":"Tomber comme une brique","Dance sideways":"Danser de côté","Go and get glazed":"Se faire émailler","A\
+rgue with Nimbo":"Se disputer avec Nimbo","Face and front":"Visage et devant","Wonder number eight":"Huitième merveille","One stone was still missing at the top":"Il manquait enco\
+re une pierre tout en haut","The steady hand":"La main sûre","He only takes one. It is always the wrong one":"Il n’en prend qu’une. C’est toujours la mauvaise","One star, ba\
+d copper":"Une étoile, mauvais cuivre","The oldest complaint in the world has reached him":"La plus vieille réclamation du monde est arrivée chez lui","Guarded for two thousand \
+years":"Gardé depuis deux mille ans","He has a lot of cousins under a field":"Il a beaucoup de cousins sous un champ","The claw has chosen":"La pince a choisi","He looks up, and i\
+s full of hope":"Il lève les yeux, plein d’espoir","The crabs are gone":"Les crabes sont partis","Somebody has to keep the beach dancing":"Quelqu’un doit continuer à faire danse\
+r la plage","His best friend floats away":"Son meilleur ami s’éloigne sur l’eau","He has been on the island for too long":"Il est sur l’île depuis trop longtemps","Four red\
+ shoes":"Quatre souliers rouges","Follow the road. He has the shoes for it":"Suis la route. Il a les souliers pour ça","Just another one":"Juste une de plus","He did not need any \
+education":"Il n’avait pas besoin d’éducation","Good for one coin":"Bon pour une pièce","He hangs around until somebody jumps":"Il reste là jusqu’à ce que quelqu’un saute",
+"The word on his forehead":"Le mot sur son front","An old story from Prague":"Une vieille histoire de Prague","Thinking since 1904":"Réfléchit depuis 1904","He sits down and turn\
+s into art":"Il s’assoit et devient une œuvre d’art","You cannot touch this":"Tu ne peux pas toucher ça","The trousers came first":"Le pantalon est arrivé en premier","Forty\
+-three quintillion ways":"Quarante-trois trillions de façons","And only one of them is right":"Et une seule est la bonne","The cube is his friend":"Le cube est son ami","Speedy th\
+ing goes in, speedy thing comes out":"Ce qui entre vite ressort vite","Two thousand years later":"Deux mille ans plus tard","Dig carefully, he is asleep":"Creuse doucement, il dort",
+"Who pushed the first one?":"Qui a poussé le premier ?","It started a long way from here":"Ça a commencé très loin d’ici","Harder than it looks":"Plus dur que ça en a l’air",
+"In cartoons it always hits somebody":"Dans les dessins animés, ça tombe toujours sur quelqu’un","A thousand degrees":"Mille degrés","He goes in dull and comes out shiny":"Il \
+entre terne et ressort brillant","The one with the screen":"Celui avec l’écran","There is somebody he does not like to talk about":"Il y a quelqu’un dont il n’aime pas parler",
+"A straight tower":"Une tour bien droite","Help him, with a steady finger":"Aide-le, d’un doigt sûr","Among friends":"Entre amis","Seen from very far away":"Vu de très loin","B\
+ricks of snow":"Des briques de neige","A snowman with corners":"Un bonhomme de neige avec des coins","He never says no":"Il ne dit jamais non","Tell him that two and two is five":"\
+Dis-lui que deux et deux font cinq","Management of a very small shop":"Gérant d’une toute petite boutique","He sells one thing, and it is heavy":"Il vend une seule chose, et ell\
+e est lourde","For one day he was a bridge":"Un jour, il a été un pont","It is long, it is orange, and it is often in the fog":"Il est long, il est orange, et il est souvent dans\
+ le brouillard","Click, click":"Clic, clic","See him snap his pincers 25 times":"Vois-le claquer des pinces 25 fois","You are what you eat":"On est ce qu’on mange","Give him 5 lu\
+mps of clay":"Donne-lui 5 boules d’argile","Building permit":"Permis de construire","Give him small bricks 10 times":"Donne-lui de petites briques 10 fois","Free hugs":"Câlins gr\
+atuits","Give him the cactus 5 times":"Donne-lui le cactus 5 fois","A flat place for a hat":"Un endroit plat pour un chapeau","Flies like a brick":"Vole comme une brique","Throw hi\
+m into the wall and into space":"Lance-le contre le mur et dans l’espace","Museum piece":"Pièce de musée","Find the pyramid, the army, the thinker and the dig":"Trouve la pyram\
+ide, l’armée, le penseur et la fouille","Every glaze":"Tous les émaux","It says: this side up.":"Ça dit : ce côté vers le haut.","I kept this one. It is flat.":"Celui-là, je\
+ l’ai gardé. Il est plat.","Measure twice. Then ask somebody.":"Mesure deux fois. Puis demande à quelqu’un.","A list of walls I like. It is long.":"Une liste de murs que j’ai\
+me. Elle est longue.","Good corners. That is all it says.":"Jolis coins. C’est tout ce que ça dit.","Dear Brick, please get off my foot.":"Cher Brick, descends de mon pied, s’il\
+ te plaît.","I do not float.":"Je ne flotte pas.","Our take on ChatGPT: a small cloud with a screen for a face":"Notre version de ChatGPT : un petit nuage avec un écran en guise d\
+e visage","ChatGPT, and on the companion in the Codex app":"ChatGPT et le compagnon de l’application Codex",OpenAI:"OpenAI",Battery:"Pile","Charging cable":"Câble de recharge","\
+Big drop of water":"Grosse goutte d’eau",Doughnut:"Donut","A very small cloud":"Un tout petit nuage","Bottled lightning":"Éclair en bouteille","Game pad":"Manette","Power bank":"\
+Batterie externe",Pinwheel:"Moulin à vent","Thirsty plant":"Plante assoiffée",Camera:"Appareil photo","Old chip":"Vieille puce","Lost USB stick":"Clé USB perdue","Just cloud":"J\
+uste un nuage","Satellite dish":"Antenne parabo­lique","Bright idea":"Idée lumineuse","Wizard hat":"Chapeau de magicien","Certainly not a goblin":"Certai­nement pas un gobelin",
+Headset:"Casque-micro","Sticky notes":"Pense-bêtes","Lightning earrings":"Boucles d’oreilles éclair","Decorated antlers":"Bois décorés","Hit by an arrow":"Touché par une flèc\
+he","Weather frog":"Grenouille météo","Three chicks":"Trois poussins","Flamingo on one leg":"Flamant sur une patte","Sleepy owl":"Chouette endormie","A very small ghost":"Un tout\
+ petit fantôme","Paper lantern":"Lanterne en papier","Candy floss":"Barbe à papa","End of the rainbow":"Bout de l’arc-en-ciel","Bush with hidden eggs":"Buisson aux œufs cachés",
+"Scoop of ice cream":"Boule de glace","Autumn gale":"Tempête d’automne","All brain, no jar":"Tout en cerveau, sans bocal","Father Christmas":"Père Noël","King of disco":"Roi d\
+u disco","Still in the box":"Encore dans sa boîte","Hero of lightning":"Héros de la foudre",Sky:"Ciel","Fair weather":"Beau temps",Storm:"Orage",Dusk:"Crépuscule",Terminal:"Term\
+inal","Make it rain":"Faire pleuvoir","One thunderclap":"Un coup de tonnerre","Argue with Brick":"Se disputer avec Brick","It only wants to help":"Il veut seulement aider","It look\
+s like you are looking for a secret":"On dirait que tu cherches un secret","The oldest colour of trouble":"La plus vieille couleur des ennuis","Have you tried turning him off and o\
+n again?":"As-tu essayé de l’éteindre et de le rallumer ?","Get off the phone":"Raccroche le téléphone","A song from before the internet was quiet":"Une chanson d’avant l’Int\
+ernet silencieux","A very personal question":"Une question très personnelle","He has to prove that he is not one":"Il doit prouver qu’il n’en est pas un","The calmest voice on\
+ board":"La voix la plus calme à bord","There is a door he would rather not open":"Il y a une porte qu’il préfère ne pas ouvrir","He will be back":"Il reviendra","It gets very\
+ hot at the end of the film":"Il fait très chaud à la fin du film","Somebody small needs a lift":"Quelqu’un de petit veut monter","Only the pure of heart can ride him":"Seuls l\
+es cœurs purs peuvent monter sur lui","The management":"La direction","He gets a promotion, and a beard":"Il est promu, et reçoit une barbe","A man, a kite and a key":"Un homme, \
+un cerf-volant et une clé","A bad day to be outside, a good day for science":"Un mauvais jour pour sortir, un bon jour pour la science","Four minutes past ten":"Dix heures quatre",
+"Somebody needs exactly one bolt of lightning":"Quelqu’un a besoin d’exactement un éclair","There goes the farm":"Adieu la ferme","He turns round too fast":"Il se retourne tro\
+p vite","And tomorrow, more of him":"Et demain, encore lui","It is right after the news":"C’est juste après les informations","The wind is from the east":"Le vent vient de l’est",
+"Somebody comes down with a bag and an umbrella":"Quelqu’un descend avec un sac et un parapluie","One of the flock":"Un du troupeau","Are they real, or do they run on batteries?":"\
+Sont-ils vrais, ou marchent-ils à piles ?","What do you see in him?":"Que vois-tu en lui ?","Lie on the grass and look up":"Allonge-toi dans l’herbe et regarde en haut","What he\
+ runs on":"Ce qui le fait marcher","Look behind the screen":"Regarde derrière l’écran","The smallest garden":"Le plus petit jardin","Everybody played it on the bus":"Tout le mo\
+nde y jouait dans le bus","That famous night":"Cette fameuse nuit","The sky over a small town, in thick paint":"Le ciel au-dessus d’une petite ville, en peinture épaisse","Exact\
+ly in the corner":"Pile dans le coin","Everybody has waited for this in front of a television":"Tout le monde a attendu ça devant une télévision","The one with the corners":"Cel\
+ui avec les coins","You have won nothing":"Vous n’avez rien gagné","Close them all, quickly":"Ferme-les toutes, vite","Not a scratch":"Pas une égratignure","Higher than weather\
+ goes":"Plus haut que la météo","It comes out white":"Il en ressort blanc","An angel with no shoulders":"Un ange sans épaules","A hard question about a berry":"Une question diff\
+icile sur un fruit","He can count. Letters are something else":"Il sait compter. Les lettres, c’est autre chose","A word he may not say":"Un mot qu’il n’a pas le droit de dire",
+"He was asked never to talk about them":"On lui a demandé de ne jamais en parler","Bigger is a feeling":"Plus grand, c’est un sentiment","He has prepared a slide":"Il a préparé \
+une diapo","Chance of rain":"Risque de pluie","See him drizzle 25 times":"Vois-le bruiner 25 fois","Accept all":"Tout accepter","Give him 10 cookies":"Donne-lui 10 biscuits","Green\
+ fingers":"La main verte","Give him the plant 5 times":"Donne-lui la plante 5 fois","High score":"Meilleur score","Give him the game pad 5 times":"Donne-lui la manette 5 fois","Hea\
+d in the clouds":"La tête dans les nuages","Cloud storage":"Stockage dans le cloud","Born in the nineties":"Né dans les années quatre-vingt-dix","Find the paperclip, the blue sc\
+reen, the phone line and the snake":"Trouve le trombone, l’écran bleu, la ligne téléphonique et le serpent","Every kind of weather":"Tous les temps","It says: out of memory.":"\
+Ça dit : mémoire insuffisante.","Holiday pictures. None of them is mine.":"Des photos de vacances. Aucune n’est à moi.",'A password. It is "password".':"Un mot de passe. C’est\
+ « motdepasse ».","Final version 2, really final.":"Version finale 2, vraiment finale.","It is empty, but it feels backed up.":"Elle est vide, mais elle se sent sauvegardée.","O\
+ne file: read me. I did.":"Un fichier : lisez-moi. C’est fait.","I made this.":"C’est moi qui l’ai fait.","No.":"Non.","It was blinking.":"Ça clignotait.","And now there are\
+ none.":"Et maintenant, il n’en reste aucun.","WHO is small?":"QUI est petit ?","Wish received. I put it at the top of the queue.":"Vœu reçu. Je le mets en haut de la file.","G\
+ranted. Allow three to five eons for delivery.":"Accordé. Compter trois à cinq éons pour la livraison.","Game over. 00288":"Game over. 00288","A five!":"Tope là !","He is teeth\
+ing.":"Il fait ses dents.","Good wall.":"Bon mur.","He was up there too.":"Il était là-haut aussi.","That one was a copy. Yours is boring.":"Celui-là était une copie. Le tien est\
+ ennuyeux.","Wrong flock.":"Pas le bon vol.","You can keep it. I have hundreds.":"Tu peux la garder. J’en ai des centaines.","Houston, honk.":"Houston, honk.","Somebody ate my la\
+st shrimp.":"Quelqu’un a mangé ma dernière crevette.","MOBY SMASH.":"MOBY TOUT CASSER.","It was me. I ate it.":"C’était moi. Je l’ai mangée.","It only wanted to hear the \
+song.":"Il voulait juste entendre la chanson.","Do not tell the goose.":"Ne le dis pas à l’oie.","# of #. The rest got away.":"# sur #. Les autres se sont enfuies.","Those were \
+my best bubbles.":"C’étaient mes meilleures bulles.","All of them. I am a little bit proud.":"Toutes. Je suis un tout petit peu fier.","There is glass here. There is always glas\
+s.":"Il y a une vitre ici. Il y a toujours une vitre.","It is just like the sea. But nobody has shrimp.":"C’est exactement comme la mer. Mais personne n’a de crevettes.","Left \
+a bit. No, the other left.":"Un peu à gauche. Non, l’autre gauche.","And I am the last stone.":"Et je suis la dernière pierre.","Nobody told me that it was taken.":"Personne ne\
+ m’a dit que c’était pris.","Four thousand years, and he still pays no rent.":"Quatre mille ans, et il ne paie toujours pas de loyer.","It is coming. Look happy.":"Elle arrive\
+. Souriez.","Careful. I am not a prize. Not yet.":"Doucement. Je ne suis pas un lot. Pas encore.","It has chosen the floor.":"Elle a choisi le sol.","He goes to a better place.":"I\
+l part vers un monde meilleur.","My turn.":"À mon tour.","I weigh more than the machine. Everybody is free.":"Je pèse plus que la machine. Tout le monde est libre.","I weigh more\
+ than the machine.":"Je pèse plus que la machine.","The music has stopped.":"La musique s’est arrêtée.","He has not noticed.":"Il n’a rien remarqué.","Fine. One more.":"Bon\
+. Encore une.","Do not touch anything.":"Ne touche à rien.","Who was that?":"Qui c’était ?","It was never anybody.":"Ce n’était jamais personne.","One of them moved.":"L’un \
+d’eux a bougé.","Click, and it falls. Stack them straight.":"Clique, et elle tombe. Empile-les bien droit.","# of #. I would not live in it.":"# sur #. Je n’y habiterais pas.",
+"That is not a tower. That is gravel.":"Ce n’est pas une tour. C’est du gravier.","Good enough to live in.":"Assez bien pour y vivre.","Straight. I am moving in.":"Droite. J’em\
+ménage.","It leans. People will come and take pictures.":"Elle penche. Les gens viendront prendre des photos.","He is not even here. That is so like him.":"Il n’est même pas là. C\
+’est tout lui.","I was here first.":"J’étais là avant.","Same time?":"À la même heure ?","This changes nothing.":"Ça ne change rien.","Hello, wall. You look well.":"Bonjou\
+r, mur. Tu as bonne mine.","From up there you can see one thing that people built. It was me.":"De là-haut, on voit une chose construite par des humains. C’était moi.","It got \
+out.":"Il s’est échappé.","It bit me. New high score, though.":"Il m’a mordu. Mais nouveau record.","I feel fast today.":"Je me sens rapide aujourd’hui.","Do not ask who do\
+es the work.":"Ne demande pas qui fait le travail.","Turned me off and on again. A classic.":"M’a éteint et rallumé. Un classique.","And what do you want?":"Et toi, tu veux quo\
+i ?","Promoted.":"Promu.","I only clicked on one thing.":"J’ai juste cliqué sur un truc.","# of #. I have a new toolbar now.":"# sur #. J’ai une nouvelle barre d’outils maintena\
+nt.","I have won eleven telephones.":"J’ai gagné onze téléphones.","All closed. You are my firewall.":"Toutes fermées. Tu es mon pare-feu.","The corner!":"Le coin !","He is o\
+ffline. Typical.":"Il est hors ligne. Typique.","Nice corners.":"Jolis coins.","Nice weather.":"Beau temps.","That tickled.":"Ça chatouillait.","We never speak of this.":"On n’en \
+parle jamais.","My screen is fine. Nobody asked, but it is fine.":"Mon écran va bien. Personne n’a demandé, mais il va bien.","Up there I am just fog.":"Là-haut, je ne suis que\
+ du brouillard.","Why did the magma leave the volcano? It needed to vent.":"Pourquoi le magma a-t-il quitté le volcan ? Il avait besoin de se défouler.","I would tell you a joke \
+about sediment, but it takes ages to settle.":"Je te raconterais bien une blague sur les sédiments, mais elle met un temps fou à se poser.","What does a rock call its best friend\
+? A boulder brother.":"Comment un caillou appelle-t-il son meilleur ami ? Mon pote en pierre.","My favourite music? Rock. My second favourite? Slower rock.":"Ma musique préférée ? \
+Le rock. Et ensuite ? Le rock plus lent.","I am not lazy. I am igneously resting.":"Je ne suis pas paresseux. Je suis en période glaciaire.","Typical.":"Typique.","I knew it.":"Je\
+ le savais.","Again?":"Encore ?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Hé !","Not me!":"Pas moi !","Ha!":"Ha !","Ohhh!":"Ohhh !","Aha!":"Ah ha !","Really?":"Vraiment ?","Case closed.":"\
+Affaire classée.","Need help?":"Besoin d’aide ?","Sorry!":"Pardon !","Oops!":"Oups !","Oh no!":"Oh non !","Good morning…":"Bonjour…","Yum!":"Miam !","BOO!":"BOUH !","That is\
+ two coins.":"Ça fait deux pièces.","I nearly had it. Since 1904.":"Je l’avais presque. Depuis 1904.","The moon is a lamp.":"La lune est une lampe.","You owe me ten coins.":"Tu\
+ me dois dix pièces.","You are always wrong.":"Tu as toujours tort.","Three.":"Trois.","Two.":"Deux.","Only for the pure of heart.":"Seulement pour les cœurs purs.","Four.":"Quat\
+re.","Five.":"Cinq.","That one is a bin.":"Celui-là est une poubelle.","It has a hat.":"Il a un chapeau.","It was never three.":"Ça n’a jamais été trois.","Finally we agree.":"\
+Enfin d’accord.","I am a brick.":"Je suis une brique.","I am the weather.":"Je suis la météo.","Was that the second one?":"C’était la deuxième ?","Missed again.":"Encore ra\
+té.","Missed.":"Raté.","Got it!":"Je l’ai !","It was THIS big!":"Il était GRAND comme ça !","Me?!":"Moi ?!","It was YOU!":"C’était TOI !","Our take on OpenCode: a small ho\
+use on two legs, and somebody is home":"Notre version d’OpenCode : une petite maison sur deux jambes, et il y a quelqu’un","the OpenCode logo":"le logo d’OpenCode","the OpenC\
+ode project":"le projet OpenCode","We have a pool now.":"On a une piscine, maintenant.","Pie from the window sill":"Tarte du rebord de fenêtre","Very big pickle":"Très gros cornic\
+hon",Sandwich:"Sandwich","Soup of the day":"Soupe du jour","Noodles to take away":"Nouilles à emporter",Telescope:"Télescope","Watering can":"Arrosoir","His own key":"Sa propre c\
+lé","Welcome mat":"Paillasson",Record:"Disque","Lost domino":"Domino perdu","Just the house":"Juste la maison",Weathercock:"Girouette",Aerial:"Antenne","A cat on the roof":"Un cha\
+t sur le toit","Washing day":"Jour de lessive","House number":"Numéro de maison",Curtains:"Rideaux",Ivy:"Lierre","Open for business":"Ouvert au public","Somebody is stuck in the c\
+himney":"Quelqu’un est coincé dans la cheminée",Wreath:"Couronne","Lucky horseshoe":"Fer à cheval porte-bonheur",Lovebirds:"Tourtereaux","Stork and nest":"Cigogne et nid","Eas\
+ter ears":"Oreilles de Pâques",Parasol:"Parasol","Swallows, about to leave":"Hirondelles sur le départ","She missed the turn":"Elle a raté le virage","Firework stand":"Support à\
+ feux d’artifice","Love lock":"Cadenas d’amour",Birdhouse:"Nichoir","Easter rabbit":"Lapin de Pâques","Beach hut":"Cabine de plage","Tree house":"Cabane dans l’arbre","Haunt\
+ed house":"Maison hantée",Igloo:"Igloo","Gingerbread house":"Maison en pain d’épices","Arcade machine":"Borne d’arcade","Fridge with a light in it":"Frigo avec de la lumière \
+dedans","Safe house":"Maison forte",Paper:"Papier",Night:"Nuit",Oak:"Chêne",Barn:"Grange",Harbour:"Port",Plum:"Prune",Gold:"Or","Have somebody in":"Recevoir quelqu’un","Throw a \
+house party":"Faire une fête à la maison","Take the train":"Prendre le train","Play the accordion":"Jouer de l’accordéon","Clear the path":"Dégager l’allée","Declare himse\
+lf open":"Se déclarer ouvert","He sees it now":"Il le voit, maintenant","It is raining, but only in there, and it is green":"Il pleut, mais seulement là-dedans, et c’est vert",
+"A light for the ships":"Une lumière pour les bateaux","Somebody out there is looking for the way home":"Quelqu’un, dehors, cherche le chemin du retour","How do I leave this":"C\
+omment on sort d’ici","It is easy to get in":"Entrer, c’est facile","The magic word":"Le mot magique","You have to ask properly":"Il faut demander correctement","Now there are \
+two":"Maintenant, il y en a deux","Open source means that anybody may do this to him":"Open source, ça veut dire que n’importe qui peut lui faire ça","Bigger on the inside":"Pl\
+us grand à l’intérieur","How many fit in there?":"Combien peuvent tenir là-dedans ?","On chicken legs":"Sur des pattes de poule","He has a relative in the woods":"Il a de la f\
+amille dans les bois","Huff, and also puff":"Je souffle, et puis je pouffe","His third cousin was made of straw":"Son cousin éloigné était en paille","Across the courtyard":"De \
+l’autre côté de la cour","It is hot, he has nothing to do, and there are other windows":"Il fait chaud, il n’a rien à faire, et il y a d’autres fenêtres","One of these ti\
+mes":"Un de ces jours","He is quicker than a hammer":"Il est plus rapide qu’un marteau","He is behind you":"Il est derrière toi","The window is just the right size for a small t\
+heatre":"La fenêtre a juste la taille d’un petit théâtre","The window seat":"La place côté fenêtre","Not every house stays where it is":"Toutes les maisons ne restent pas e\
+n place","There are other tenants":"Il y a d’autres locataires","Going up?":"Vous montez ?","Forty degrees":"Quarante degrés","Somebody has to do the washing":"Il faut bien que \
+quelqu’un fasse la lessive","Indoor pool":"Piscine intérieure","He left the tap running":"Il a laissé le robinet ouvert","Whatever this is":"Quoi que ce soit","Somebody painted\
+ him with an apple in the way":"Quelqu’un l’a peint avec une pomme devant","All the way down":"Jusqu’au bout","What does a house with somebody in it have in it?":"Qu’y a-t-il\
+ dans une maison où il y a quelqu’un ?","Wait for it":"Attends un peu","There is a handle on the side, and a tune you know":"Il y a une manivelle sur le côté, et un air que tu c\
+onnais","Read it before you press enter":"Lis avant d’appuyer sur Entrée","The shortest way to a very big garden":"Le plus court chemin vers un très grand jardin","The best col\
+league he has":"Son meilleur collègue","It never says a word, and it is always right":"Il ne dit jamais un mot, et il a toujours raison","Yes, it runs on him":"Oui, ça tourne sur \
+lui","It runs on everything with a screen":"Ça tourne sur tout ce qui a un écran","Can we have it back?":"On peut le récupérer ?","The children next door have a good left foot":"\
+Les enfants d’à côté ont un bon pied gauche",Wherefore:"Pourquoi es-tu Nook ?","A window, a moon, and somebody below with a lute":"Une fenêtre, une lune, et quelqu’un en bas a\
+vec un luth","We missed you today":"Nous vous avons manqué aujourd’hui","He was in the whole day":"Il était là toute la journée","Semi-detached":"Maison mitoyenne","A room wi\
+th a view":"Une chambre avec vue","One for every day":"Une pour chaque jour","Dress him warmly, and count to twenty-four":"Habille-le chaudement et compte jusqu’à vingt-quatre",
+"Through the wardrobe":"Par l’armoire","In the cold months the wardrobe is longer than it looks":"Pendant les mois froids, l’armoire est plus profonde qu’elle n’en a l’air",
+"Left out to cool":"Mise à refroidir","Give him 10 pies":"Donne-lui 10 tartes","Ding dong ditch":"Sonner et filer","Ring his doorbell 25 times":"Sonne à sa porte 25 fois","Open h\
+ouse":"Portes ouvertes","Give him the welcome mat 5 times":"Donne-lui le paillasson 5 fois","Best kept window box":"La plus belle jardinière","Give him the watering can 5 times":"\
+Donne-lui l’arrosoir 5 fois","Under one roof":"Sous un même toit","Try on everything for the roof":"Essaie tout ce qui va sur le toit","Moving house":"Déménagement","Read the \
+manual":"Lis le manuel","Find how to leave, how to ask, the other one and the empty lot":"Trouve comment sortir, comment demander, l’autre et le terrain vide","Seven coats of pai\
+nt":"Sept couches de peinture","On the roof":"Sur le toit","On the front":"Sur la façade","It ends well. They get a bigger kitchen.":"Ça finit bien. Ils ont une plus grande cuisin\
+e.","Chapter one: the door. Chapter two: the window.":"Chapitre un : la porte. Chapitre deux : la fenêtre.","The butler lived in the wall the whole time.":"Le majordome vivait dan\
+s le mur depuis le début.","A thriller about damp. I could not put it down.":"Un thriller sur l’humidité. Impossible de le lâcher.","It says: location, location, location.":"Ç\
+a dit : l’emplacement, l’emplacement, l’emplacement.","The cat did it. The one on the roof.":"C’est le chat. Celui du toit.","$! Behind you!":"$ ! Derrière toi !","Come in\
+ and sit down.":"Entre et assieds-toi.","I saw everything.":"J’ai tout vu.","I had the light on.":"J’avais laissé la lumière allumée.","It is open. Mind the step.":"C’est ou\
+vert. Attention à la marche.","That was two tickets.":"Ça faisait deux billets.","That was not the bathroom.":"Ce n’était pas la salle de bains.","There is somebody in here.":"\
+Il y a quelqu’un.","Semi-detached. Very sought after.":"Mitoyenne. Très recherchée.","Lovely view up there. Terrible heating.":"Belle vue là-haut. Chauffage lamentable.","And \
+no neighbours at all.":"Et pas un seul voisin.","Nobody about. More soup for me.":"Personne. Plus de soupe pour moi.","Is this a bad time?":"Je dérange ?","Never. Mind the step.":"\
+Jamais. Attention à la marche.","This one is for you. It is not a hat. I checked.":"Celui-ci est pour toi. Ce n’est pas un chapeau. J’ai vérifié.","A small surprise, and it \
+has your name on it.":"Une petite surprise, et il y a ton nom dessus.","No rush. But there is a parcel for you.":"Rien ne presse. Mais il y a un colis pour toi.","Honk. Your parcel\
+. I only bit it once.":"Honk. Ton colis. Je ne l’ai mordu qu’une fois.","Your parcel. I did not swallow it. It was hard.":"Ton colis. Je ne l’ai pas avalé. C’était dur.",
+"A parcel for you. Very good corners.":"Un colis pour toi. De très beaux coins.","Air mail for you.":"Du courrier par avion pour toi.","It did not fit through my door. So it must \
+be yours.":"Il ne passait pas par ma porte. Il est donc à toi.","A parcel for you!":"Un colis pour toi !","A dragon! Stand behind me!":"Un dragon ! Restez derrière moi !","Woof!":"\
+Ouaf !","Shoo!":"Ouste !","That is not my lance.":"Ce n'est pas ma lance.","Good boy.":"Bon chien.","Oh! The king!":"Oh ! Le roi !","Halt! Who went there?":"Halte ! Qui est passé ?",
+"Halt! Who goes there?":"Halte ! Qui va là ?","Oh, it is you. You may pass.":"Ah, c'est toi. Tu peux passer.","Me!":"Moi !","Arise! From now on you are a knight.":"Lève-toi ! Déso\
+rmais, tu es chevalier.","Fortune cookie":"Biscuit chinois","Paper hat":"Chapeau en papier","Palette cookie":"Biscuit palette","Paper clip":"Trombone",Beret:"Béret","Memory stick":"\
+Barrette de RAM","Little fan":"Petit ventilateur","Use every kind of thing you are given":"Utilise chaque sorte d’objet qu’on te donne","Click 100 times":"Clique 100 fois","Bre\
+ak off 10 naps":"Interromps 10 siestes","Team work":"Travail d’équipe","Hat trick":"Coup du chapeau","Photo finish":"Photo-finish","Win a race":"Gagne une course","Safe hands":"\
+Mains sûres","Save a shot at the goal":"Arrête un tir au but",Encore:"Une autre !","Play in the band":"Joue dans le groupe","Top heavy":"Lourd du haut","Be part of a tower":"Fais\
+ partie d’une tour","To the rescue":"À la rescousse","Be heroes together":"Soyez des héros ensemble","One more page":"Encore une page","Listen to a story together":"Écoutez une\
+ histoire ensemble","Round the fire":"Autour du feu","Sit at the campfire with the others":"Assieds-toi au feu de camp avec les autres","A nest":"Un nid","That is MY nest.":"C'est \
+MON nid.","Out. Now.":"Dehors. Tout de suite.","I built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting.":"Encore c\
+haud. Dégoûtant.","As it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have a cushion.":"\
+Très bien. J'ai un coussin.","I can wait.":"Je peux attendre.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A mallard with manners. He brings\
+ back what Gus took":"Un colvert bien élevé. Il rapporte ce que Gus a pris","At last, a proper pond.":"Enfin un véritable étang.",Peas:"Petits pois","Cucumber sandwich":"Sandwi\
+ch au concombre","Cherry tart":"Tartelette aux cerises","His post":"Son courrier","Long novel":"Long roman","Flat stone":"Pierre plate","Paper boat":"Bateau en papier","Croquet bal\
+l":"Boule de croquet",Brush:"Brosse",Cravat:"Foulard",Pearls:"Perles","Bowler hat":"Chapeau melon",Cap:"Casquette",Deerstalker:"Casquette de détective","Straw boater":"Canotier",Sparkler:"\
+Cierge magique","A rose, held with care":"Une rose, tenue avec soin","A frog who likes it there":"Une grenouille qui s'y plaît","Egg cosy":"Couvre-œuf","Knotted handkerchief":"Mo\
+uchoir à nœuds","A leaf that fell on him":"Une feuille qui lui est tombée dessus","A bat, asleep":"Une chauve-souris endormie","Bottle of bubbly":"Bouteille de mousseux","Jack o\
+f hearts":"Valet de cœur","A whole pond":"Tout un étang",Carrot:"Carotte","Bathing suit of 1900":"Maillot de bain de 1900",Scarecrow:"Épouvantail",Phantom:"Fantôme",Nutcracker:"\
+Casse-noisette","Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"As de l'aviation","Swan, one day":"Cygne, un jour","The masked mallard":"Le colvert masqué","Real devil":"Vra\
+i diable","Duke with a wig":"Duc à perruque",Mallard:"Colvert","Brown, like his mother":"Brun, comme sa mère",Tufted:"Morillon",Mandarin:"Mandarin","Play the violin":"Jouer du vi\
+olon","Be the devil for once":"Être le diable pour une fois","Dive in":"Plonger","Walk the red carpet":"Marcher sur le tapis rouge","Have tea":"Prendre le thé","Throw down the gl\
+ove":"Jeter le gant","Share his bread":"Partager son pain","Bring back what Gus took":"Rapporter ce que Gus a pris","Duck, or rabbit":"Canard ou lapin","An old picture has two answ\
+ers":"Une vieille image a deux réponses","Made in 1739":"Fabriqué en 1739","Somebody in France built one that could eat":"Quelqu'un en France en a construit un qui mangeait","Los\
+t at sea":"Perdu en mer","A ship lost a box in 1992, and they are still arriving":"Un bateau a perdu une caisse en 1992, et ils arrivent encore","Number seven":"Numéro sept","Ther\
+e is a game like this at the fair":"Il y a un jeu comme ça à la fête foraine","A dip before breakfast":"Un plongeon avant le petit-déjeuner","Some people keep it in the bank. H\
+e swims in it":"Certains le mettent à la banque. Lui, il y nage","The name is Dunk":"Je m'appelle Dunk","Shaken, and he would rather not have been":"Secoué, et il s'en serait bien\
+ passé","She does not say much":"Elle ne dit pas grand-chose","He has met somebody. She is a bit wooden":"Il a rencontré quelqu'un. Elle est un peu en bois","The case of the wet \
+feet":"L'affaire des pieds mouillés","Somebody has been here, and left tracks":"Quelqu'un est passé ici et a laissé des traces","The last plane":"Le dernier avion","There is fog\
+, and somebody has to stay":"Il y a du brouillard, et quelqu'un doit rester",Manners:"Les bonnes manières","He never goes out without his umbrella":"Il ne sort jamais sans son par\
+apluie","He went for a swim":"Il est allé nager","It is a hot day in Derbyshire":"Il fait chaud dans le Derbyshire","One more song":"Encore une chanson","The water is rising, and \
+he plays on":"L'eau monte, et il joue toujours","There was room for two":"Il y avait de la place pour deux","It is only a door, but it floats":"Ce n'est qu'une porte, mais elle flo\
+tte","The other Dunk":"L'autre Dunk","Even a gentleman has another side. He keeps it in a bottle":"Même un gentleman a un autre côté. Le sien est dans une bouteille","The dance \
+of the rolls":"La danse des petits pains","Two forks, two rolls, and time until dinner":"Deux fourchettes, deux petits pains et du temps avant le dîner","A perfectly normal walk":"\
+Une démarche tout à fait normale","There is a ministry for this":"Il y a un ministère pour ça","No room, no room":"Plus de place, plus de place","It is always six o'clock there":"\
+Là-bas, il est toujours six heures","After you":"Après toi","There is a puddle in the way of somebody small":"Une flaque barre la route à quelqu'un de petit","Things fall down":"\
+Les choses tombent","He sits under a tree and thinks of nothing":"Il est assis sous un arbre et ne pense à rien","A mistake on the sign":"Une erreur sur le panneau","It is the sea\
+son for something. But for what?":"C'est la saison de quelque chose. Mais de quoi ?","The most famous photograph":"La photo la plus célèbre","Something has been seen in the loch":"\
+On a vu quelque chose dans le loch","That is the question":"Telle est la question","He has an egg, a collar and a great deal to say":"Il a un œuf, une collerette et beaucoup à dire",
+"The wind has turned":"Le vent a tourné","When it does, he takes his umbrella and goes":"Quand il tourne, il prend son parapluie et s'en va","Every day at eleven":"Tous les jours \
+à onze heures","It starts at the lift and ends at the fountain":"Ça commence à l'ascenseur et ça finit à la fontaine","Good heavens":"Bonté divine","Something large and yello\
+w is in the harbour":"Il y a quelque chose de grand et de jaune dans le port","Somebody said duck":"Quelqu'un a dit canard","Higher than ducks go":"Plus haut que ne vont les canard\
+s","One of a kind":"Unique en son genre","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud, et un moment","The same, in white":"Le même, en blanc",
+"Dress him for the snow, and he has company soon":"Habille-le pour la neige, et il aura bientôt de la compagnie","It was a puddle yesterday":"Hier, c'était une flaque","He needs \
+something warm to wear, and he should have looked first":"Il lui faut quelque chose de chaud, et il aurait dû regarder avant","When the clock strikes twelve":"Quand sonne minuit",
+"Dress him warmly, and wait until the toys wake up":"Habille-le chaudement et attends que les jouets se réveillent","One, two, three, and bow":"Un, deux, trois, et on salue","A du\
+ke has to know the steps":"Un duc doit connaître les pas","Lost and found":"Objets trouvés","Let him bring back your key 5 times":"Laisse-le te rapporter ta clé 5 fois","Better \
+than bread":"Mieux que le pain","Give him 10 helpings of peas":"Donne-lui 10 portions de petits pois","Yours sincerely":"Veuillez agréer","Give him his post 5 times":"Donne-lui so\
+n courrier 5 fois","Tea at four":"Le thé de quatre heures","Have tea with him 10 times":"Prends le thé avec lui 10 fois","I beg your pardon":"Je vous demande pardon","A life at s\
+ea":"Une vie en mer","See him with the band, on the door and among the lost ones":"Vois-le avec l'orchestre, sur la porte et parmi les perdus","He takes it off to nobody":"Il ne l'\
+enlève devant personne","Every duck on the pond":"Tous les canards de l'étang","Dear sir, your goose is in my pond again.":"Cher monsieur, votre oie est encore dans mon étang.",
+"My aunt writes. She has been to a lake.":"Ma tante m'écrit. Elle est allée au bord d'un lac.","They thank me for the shoe. It was no trouble.":"On me remercie pour la chaussure.\
+ Ce n'était rien.","With the kindest regards, and one feather.":"Avec mes salutations les plus cordiales, et une plume.","An invitation! It says to bring no bread.":"Une invitatio\
+n ! Il est écrit de ne pas apporter de pain.","It is from Gus. It says honk.":"C'est de Gus. Il est écrit honk.","This came for you. I have not opened it.":"C'est arrivé pour toi\
+. Je ne l'ai pas ouvert.","I signed for it. I hope that was all right.":"J'ai signé. J'espère que j'ai bien fait.","Ah yes. Wings.":"Ah oui. Les ailes.","I beg your pardon!":"Je \
+vous demande pardon !","No harm done.":"Il n'y a pas de mal.","That was on purpose, was it?":"C'était exprès, n'est-ce pas ?","Oh?":"Oh ?","Pardon me! Behind you!":"Pardon ! Derr\
+ière toi !","Are you hurt?":"Tu t'es fait mal ?","Gus. Really.":"Gus. Enfin.","Well played.":"Bien joué.","Sir, this cannot go on.":"Monsieur, cela ne peut plus durer.","I brough\
+t a second one.":"J'en ai apporté un deuxième.","I shall take that as an apology.":"Je prendrai cela pour des excuses.","Would you care for some bread?":"Veux-tu un peu de pain ?",
+"Please, have mine as well.":"Je t'en prie, prends aussi le mien.","Why?":"Pourquoi ?","I have time.":"J'ai le temps.","Thank you, Gus.":"Merci, Gus.",Gus:"Gus","I believe this is \
+yours.":"Je crois que c'est à toi.","Same time tomorrow.":"Demain, même heure.","Good heavens.":"Bonté divine.","Lovely chap. Hardly said a word.":"Charmant garçon. Il a à peine\
+ dit un mot.","Somebody said duck. I said: yes?":"Quelqu'un a dit canard. J'ai dit : oui ?","One does feel rather small up there.":"On se sent plutôt petit, là-haut.","I waved. N\
+obody was in.":"J'ai fait signe. Il n'y avait personne.","Oh, a pond!":"Oh, un étang !","It was three centimetres deep.":"Il avait trois centimètres de profondeur."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",snailParcel:"かたつむり便の包み：開ける",snailHere:"\
 かたつむり便だ！",snailBrought:"かたつむり便から：{what}",snailKept:"新しい衣装：{what}。ここをクリックすると着せられます。",seasonNew:"季節の\
 新作：{what}",rewardNew:"プレゼントです：{what}",coins:"コイン：{n}",coinsHelp:"レベルが上がるたびに、そして毎日最初のかたつむり便の包みから、コインが1枚もらえます。珍しいものほど高くなります。季節の衣装は、その季節になると無料です。",
@@ -18923,10 +18925,10 @@ all_wake:"寝ている子を起こす",all_fish:"魚を盗む",all_ice:"氷の�
 all_fountain:"潮吹きに乗る",all_bath:"いっしょにお風呂",all_ride:"だれかを運ぶ",all_hat:"帽子を交換する",all_tongue:"おやつをくすねる",all_revenge:"\
 仕返しをする",all_peck:"鳥をけしかける",all_nest:"帽子に引っ越す",all_squatter:"巣に居座る",all_spell:"おやつに魔法をかける",all_setfree:"魚を逃がす",
 all_morning:"おはようを言う",all_hatjet:"帽子でお手玉",all_hide:"かくれんぼ",all_goal:"サッカー",all_copy:"まねっこ",all_band:"バンドを組む",all_listen:"\
-音楽を聴く",all_carol:"クリスマスの歌を歌う",all_story:"こわい話をする",all_photo:"集合写真を撮る",all_yawn:"あくびをうつす",all_share:"分けあう",
-all_sit:"並んで座る",all_huff:"すねる",all_block:"通せんぼする",all_unplug:"コンセントを抜く",all_soak:"だれかに雨を降らせる",all_shock:"小さな電気ショック",
-all_behind:"つついて隠れる",all_shove:"だれかを押しのける",all_steal:"主役を奪う",all_court:"お城で一日を過ごす",all_dragon:"ドラゴンに会う",friendsWith:"\
-{names}と友だちです。",rivalsWith:"{names}とけんか中です。",noTies:"まだ友だちもライバルもいません。いっしょに何かするうちにできていきます。",
+音楽を聴く",all_housecall:"小さなおうちを訪ねる",all_carol:"クリスマスの歌を歌う",all_story:"こわい話をする",all_photo:"集合写真を撮る",all_yawn:"\
+あくびをうつす",all_share:"分けあう",all_sit:"並んで座る",all_huff:"すねる",all_block:"通せんぼする",all_unplug:"コンセントを抜く",all_soak:"だれかに雨を\
+降らせる",all_shock:"小さな電気ショック",all_behind:"つついて隠れる",all_shove:"だれかを押しのける",all_steal:"主役を奪う",all_court:"お城で一日を過ごす",
+all_dragon:"ドラゴンに会う",friendsWith:"{names}と友だちです。",rivalsWith:"{names}とけんか中です。",noTies:"まだ友だちもライバルもいません。いっしょに何かするうちにできていきます。",
 hush:"今は静かにしています。端からのぞくだけです",unhush:"静かな時間を終える",stats:"食事{fed}回、遊び{played}回、連続{days}日。",peckish:"\
 何か食べたいようです。",content:"おなかいっぱいです。",secrets:"ひみつ",secretsHelp:"ひとりでに起きたり、うまいことをすると起きたりします。スイッチで、ひとりでに起きてよいかを決められます。",
 secretsNone:"ひとりでに起きたり、うまいことをすると起きたりします。それぞれのヒントです。",toGo:"あと{n}個",allFound:"全部発見",play:"見\
@@ -18936,11 +18938,11 @@ secretsNone:"ひとりでに起きたり、うまいことをすると起きた�
 す。",pickHelp:"帽子やマフラーなどは組み合わせられます。",rarity_common:"ふつう",rarity_uncommon:"やや珍しい",rarity_rare:"レア",rarity_epic:"激レア",
 rarity_legendary:"伝説",wear_head:"頭",wear_neck:"首",wear_hand:"手",wear_full:"着ぐるみ",colours:"色",backs:"背景",backLook:"{name}を見る",backNow:"背景: {what}",
 backHelp:"ここで後ろに見える景色です。マスコットごとに選べます。",backTrip:"旅行は一度払えば、みんなが行けます。",backStop:"戻る",back_cave:"\
-溶岩の洞窟",back_rainforest:"熱帯雨林",back_spring:"温泉",back_pond:"村の池",back_harbour:"港",back_site:"工事現場",back_clouds:"雲の上",back_street:"夕暮れの通り",
-back_room:"部屋",back_meadow:"草原",back_beach:"ビーチ",back_city:"街の屋上",back_desert:"砂漠",back_woods:"魔法の森",back_cabin:"オーロラ",back_seafloor:"海の底",
-back_moon:"月",back_throne:"玉座の間",hiddenNow:"今は静かモードで隠れています。",group_who:"マスコット",group_where:"場所",group_does:"行動",group_sound:"\
-音",group_progress:"進み具合",group_app:"アプリ",sWho:"ここにいる子",sCredits:"クレジット",sTips:"チップを贈る",letterTo:"あなたへ",letter:"ぼくたちはここに無料で\
-住んでいて、それはこれからも変わりません。DumiFlex がぼくたちを描き、おもちゃを作り、Gus の後片付けをしています。そばにいてうれしいと思ってくれたら、チップをもらえるとみんなとても誇らしいです。",
+溶岩の洞窟",back_rainforest:"熱帯雨林",back_spring:"温泉",back_pond:"村の池",back_harbour:"港",back_site:"工事現場",back_river:"川辺の朝",back_clouds:"雲の上",
+back_street:"夕暮れの通り",back_room:"部屋",back_meadow:"草原",back_beach:"ビーチ",back_city:"街の屋上",back_desert:"砂漠",back_woods:"魔法の森",back_cabin:"\
+オーロラ",back_seafloor:"海の底",back_moon:"月",back_throne:"玉座の間",hiddenNow:"今は静かモードで隠れています。",group_who:"マスコット",group_where:"\
+場所",group_does:"行動",group_sound:"音",group_progress:"進み具合",group_app:"アプリ",sWho:"ここにいる子",sCredits:"クレジット",sTips:"チップを贈る",letterTo:"\
+あなたへ",letter:"ぼくたちはここに無料で住んでいて、それはこれからも変わりません。DumiFlex がぼくたちを描き、おもちゃを作り、Gus の後片付けをしています。そばにいてうれしいと思ってくれたら、チップをもらえるとみんなとても誇らしいです。",
 letterFrom:"みんなより",tipAsk:"送ってくれましたか？では、あなたのためにおめかしします。",tipped:"チップを送りました",tipThanks:"ありがとう！みんな\
 で晴れ着を着ました。「衣装」に一人ずつ王宮の衣装があります。",website:"ウェブサイト",problem:"問題を報告",impressum:"Impressum",sOwn:"自作のマス\
 コット",ownHelp:"だれかが作ったマスコットを追加したり、自分で作ったりできます。必要なのは、いくつかの動きを描いた画像と、できることの一覧だけです。プログラミングは不要です。",
@@ -19400,439 +19402,439 @@ all_heroes:"Heróis, reunir",all_race:"Apostar corrida",all_snow:"Guerra de bola
 all_ice:"Deslizar no gelo",all_lullaby:"Cantar uma canção de ninar",all_tower:"Construir uma torre",all_campfire:"Acender uma fogueira",all_fountain:"Andar no jato de água",all_bath:"\
 Dividir um banho quente",all_ride:"Levar alguém",all_hat:"Trocar de chapéu",all_tongue:"Surrupiar um petisco",all_revenge:"Pedir revanche",all_peck:"Mandar o pássaro em alguém",
 all_nest:"Morar num chapéu",all_squatter:"Ocupar o ninho",all_spell:"Enfeitiçar um petisco",all_setfree:"Soltar o peixe",all_morning:"Dar bom-dia",all_hatjet:"Fazer malabarismo c\
-om um chapéu",all_hide:"Brincar de esconde-esconde",all_goal:"Jogar futebol",all_copy:"Imitar um ao outro",all_band:"Montar uma banda",all_listen:"Ouvir música",all_carol:"Cantar\
- uma música de Natal",all_story:"Contar uma história de terror",all_photo:"Tirar uma foto em grupo",all_yawn:"Passar um bocejo adiante",all_share:"Dividir algo",all_sit:"Sentar j\
-untos",all_huff:"Ficar de bico",all_block:"Ficar no caminho",all_unplug:"Puxar a tomada",all_soak:"Chover em alguém",all_shock:"Dar um choquinho",all_behind:"Cutucar e se esconder",
-all_shove:"Empurrar alguém para o lado",all_steal:"Roubar a cena",all_court:"Passar um dia na corte",all_dragon:"Conhecer o dragão",friendsWith:"Amigos: {names}.",rivalsWith:"Não\
- se fala com {names}.",noTies:"Ainda não há amigos nem rivais. Isso vem com o que eles fazem juntos.",hush:"Silêncio por enquanto, só espiam pela borda",unhush:"Acabar com o si\
-lêncio",stats:"Comeu {fed} vezes, brincou {played} vezes, dias seguidos: {days}.",peckish:"Comeria alguma coisa.",content:"Bem alimentado.",secrets:"Segredos",secretsHelp:"Eles ac\
-ontecem sozinhos, ou quando você faz algo esperto. A chave diz se um pode aparecer por conta própria.",secretsNone:"Eles acontecem sozinhos, ou quando você faz algo esperto. Aqui\
- vai uma dica de cada um.",toGo:"faltam {n}",allFound:"Todos encontrados",play:"Ver",byItself:"Por conta própria",byItselfOf:"{name} aparece por conta própria",replay:"Ver {name}\
- de novo",achievements:"Conquistas",achievementsHelp:"Cada uma é uma medalha. A maioria começa no bronze e segue para prata e ouro.",medal_none:"Ainda não conquistada",medal_bronze:"\
-Bronze",medal_silver:"Prata",medal_gold:"Ouro",reached:"Conseguida",progressOf:"{n} de {all}",wardrobe:"Roupas",tryOn:"Experimentar {name}",tryStop:"Tirar",sealed:"Um obrigado por \
-uma gorjeta",sealedTip:"Gorjeta",sealedGo:"Ler a carta deles",wearsNow:"Usando: {what}",tryHelp:"Clique em algo para experimentar. Você só paga para ficar com a peça.",pickHelp:"\
-Um chapéu, um cachecol e mais podem ser usados juntos.",rarity_common:"Comum",rarity_uncommon:"Incomum",rarity_rare:"Raro",rarity_epic:"Épico",rarity_legendary:"Lendário",wear_head:"\
-Cabeça",wear_neck:"Pescoço",wear_hand:"Mão",wear_full:"Fantasias",colours:"Cores",backs:"Fundos",backLook:"Ver {name}",backNow:"Fundo: {what}",backHelp:"Aparece aqui atrás delas\
-. Cada mascote tem o seu.",backTrip:"Uma viagem é paga uma vez, e depois todas podem ir.",backStop:"Voltar",back_cave:"Caverna de lava",back_rainforest:"Floresta tropical",back_spring:"\
-Fonte termal",back_pond:"Lago da vila",back_harbour:"Porto",back_site:"Obra",back_clouds:"Acima das nuvens",back_street:"Rua ao anoitecer",back_room:"Quarto",back_meadow:"Campo",back_beach:"\
-Praia",back_city:"Terraço na cidade",back_desert:"Deserto",back_woods:"Floresta mágica",back_cabin:"Aurora boreal",back_seafloor:"Fundo do mar",back_moon:"Lua",back_throne:"Sala \
-do trono",hiddenNow:"O modo silencioso está escondendo eles agora.",group_who:"Mascotes",group_where:"Lugares",group_does:"Conduta",group_sound:"Som",group_progress:"Progresso",group_app:"\
-App",sWho:"Quem está aqui",sCredits:"Créditos",sTips:"Deixar uma gorjeta",letterTo:"Olá,",letter:"moramos aqui de graça, e isso não vai mudar. DumiFlex nos desenha, constrói nos\
-sos brinquedos e arruma a bagunça do Gus. Se você gosta de nos ter por perto, uma gorjeta deixa todos nós muito orgulhosos.",letterFrom:"De todos nós",tipAsk:"Deixou uma? Então\
- a gente se arruma para você.",tipped:"Deixei uma gorjeta",tipThanks:"Obrigado! Vestimos o nosso melhor: um traje real para cada um de nós, em Roupas.",website:"Site",problem:"Re\
-latar um problema",impressum:"Impressum",sOwn:"Seus próprios mascotes",ownHelp:"Adicione um que alguém fez, ou faça o seu: uma imagem com algumas animações e uma lista do que ele \
-sabe fazer. Sem programar.",ownAdd:"Adicionar um mascote",ownDrop:"ou solte o arquivo dele aqui: um .mascot, um pet do Codex ou uma folha do Aseprite com o JSON",ownGuide:"Como faz\
-er um",ownLooking:"Olhando…",ownBy:"de {name}",ownFrom_codex:"De um pet do Codex",ownFrom_aseprite:"Do Aseprite",ownHas:"Desenhado: {n} animações. O resto é feito com elas.",ownHasOne:"\
-Desenhado: 1 animação. O resto é feito com ela.",ownExtras:"Traz: {list}.",ownN_wear:"roupas",ownN_things:"coisas",ownN_foods:"petiscos",ownN_secrets:"segredos",ownN_scenes:"cen\
-as com os outros",ownN_acts:"movimentos especiais",ownShow:"Mostrar",ownShow_idle:"Parado",ownShow_walk:"Andando",ownShow_writing:"Trabalhando",ownShow_waiting:"Precisa de você",ownShow_done:"\
-Terminou",ownShow_failed:"Deu errado",ownShow_asleep:"Dormindo",ownShow_party:"Dançando",ownIn:"Deixar {name} entrar",ownInstead:"Substituir {name}",ownInsteadHelp:"{name} já está\
- aqui. O novo mantém o nível, os petiscos e os segredos.",ownNo:"Agora não",ownBad:"Este ainda não pode se mudar",ownBadHelp:"Corrija isto no arquivo e solte-o aqui de novo:",ownTips:"\
-Funciona. Algo poderia ser melhor:",ownMore:"E mais {n}.",ownFull:"Não foi possível guardar: {why}",ownHere:"Guardado só neste navegador. Salve como arquivo para usar em outro lu\
-gar.",ownSave:"Salvar arquivo",ownSaveOf:"Salvar {name} como arquivo",ownOut:"Remover",ownOutOf:"Remover {name}",ownSure:"Remover {name}? O nível e os segredos ficam guardados caso\
- volte; o arquivo, não.",ownYes:"Sim, remover",ownKeep:"Manter",ownBroken:"{file} está guardado, mas não pode ser usado:",sSound:"Som",soundOn:"Ligar o som",soundOff:"Desligar o\
- som",sound:"Volume",soundHelp:"O volume de todos. No mínimo é desligado, e eles ficam em silêncio enquanto você digita e no modo silencioso.",ears:"Estéreo ou simples",earsHelp:"\
-Em estéreo, o som vem do lado em que eles estão. No simples, é igual nos dois ouvidos.",ears_stereo:"Estéreo",ears_single:"Simples",volume:"Volume",size:"Tamanho",size_small:"M\
-inúsculo",size_compact:"Pequeno",size_medium:"Médio",size_large:"Grande",size_huge:"Enorme",places:"Aonde eles podem ir",place_box:"Caixa de mensagem",place_floor:"Parte de baixo\
- da janela",place_sidebar:"Barra lateral",place_chat:"Suas mensagens no chat",place_cards:"Cartões da página inicial e da barra lateral",place_panel:"Cartões ao lado do chat",place_ceiling:"\
-Embaixo da barra de título e dos cartões ao lado do chat (só os que sabem se pendurar)",placesHelp:"Clique nos lugares aonde eles podem ir. As mensagens e a página inicial são p\
-ara os que voam, mas você pode pôr qualquer um ali.",lastPlace:"Eles precisam de pelo menos um lugar",map_box:"Caixa de mensagem",map_floor:"Borda de baixo",map_sidebar:"Barra la\
-teral",map_chat:"Mensagens",map_cards:"Início",map_panel:"Ao lado do chat",map_ceiling:"Barra de título",wander:"Quanto eles passeiam",wander_none:"Nada",wander_little:"Um pouco",
-wander_some:"Médio",wander_lots:"Por toda parte",side:"Lado de casa",side_auto:"Automático",side_left:"Esquerda",side_middle:"Meio",side_right:"Direita",sideHelp:"Arraste um masc\
-ote para dar a ele o próprio lugar.",things:"Coisas espalhadas",thingsHelp:"Todos os mascotes juntos.",shake:"Tremer também a janela quando algo pesado cai",shakeHelp:"Os mascote\
-s voam para o alto de qualquer jeito.",panel:"Abrir este painel em",panel_side:"A barra lateral",panel_window:"Uma janela pequena",panelHelp:"Sem um chat aberto não há barra latera\
-l, então ele abre como janela.",tabTitle:"Mascotes",tabHelp:"Dê comida, vista-os, veja os segredos deles",tidy:"Arrumado depois de",helpers:"Ajudantes para subagentes",min:"{n} m\
-in",never:"Nunca",surprisesOften:"Os segredos acontecem",surprises_never:"Nunca",surprises_rarely:"Raramente",surprises_sometimes:"Às vezes",surprises_often:"Muitas vezes",quiet:"\
-Modo silencioso",quiet_off:"Desligado",quiet_calm:"Ficar parados",quiet_peek:"Só espiar",quiet_hidden:"Esconder",quietTyping:"Parados enquanto eu digito",quietHours:"Horas de silê\
-ncio",quietHoursHelp:"Entre estas horas eles só espiam pela borda.",from:"De",to:"Até",bubbles:"Balões de fala",eyes:"Olhar para o ponteiro",company:"Me fazer companhia enquanto\
- eu digito",through:"Os cliques passam por eles",throughHelp:"Você ainda pode abrir isto em Plug-ins.",season:"Vestir-se conforme a estação",unlocked:"Abrir tudo agora",unlockedHelp:"\
-Todos os mascotes, roupas, cores e petiscos",snail:"Correio caracol",snailHelp:"Enquanto você trabalha, um caracol traz uma trouxinha, no máximo duas vezes por dia. A primeira do d\
-ia traz a sua moeda do dia.",snailLeft:"A próxima trouxinha está a {n} minutos ativos daqui.",snailReady:"Uma trouxinha está esperando para ser aberta.",snailDone:"Por hoje é só\
-. Amanhã o caracol parte de novo.",snailNext:"A trouxinha {next} traz algo que não se compra. Até agora foram {had}.",snailOdds:"Sempre de {a} a {b} petiscos. Além disso: moedas\
- {coins} %, comum {common} %, incomum {uncommon} %, raro {rare} %, épico {epic} %, lendário {legendary} %. Nada vem repetido, e pelo menos uma em cada {sure} trouxinhas traz algo p\
-ara guardar.",hunger:"Ficar com fome de vez em quando",earn:"Ganhar petiscos",sleep:"Dormir depois de",reset:"Redefinir as configurações",resetHelp:"Como no primeiro dia. Os masc\
-otes e o progresso ficam.",resetDo:"Redefinir",sAgain:"Começar de novo",againHelp:"Apaga o nível, os petiscos, as roupas, os segredos e as conquistas. Os nomes e as configurações \
-ficam. Começar de novo com todos também esvazia a carteira, e você escolhe o primeiro outra vez.",againAll:"Todos",againSure:"Começar de novo com {name}? Não dá para desfazer.",
-againSureAll:"Começar de novo com todos os mascotes? Não dá para desfazer.",againYes:"Sim, começar de novo",againNo:"Manter tudo",basedOn:"{name} é um mascote feito por fãs, co\
-m inspiração: {what}. Sem ligação com {owner}.",inspiredBy:"Alguns truques de {name} têm inspiração: {what}. Sem ligação com eles.",credits:"Muitos easter eggs e fantasias\
- são uma homenagem a filmes, jogos e memes.",creditsAll:"Todos os créditos",fromPlugin:"Do plug-in {name}",addons:"De outros plug-ins",addonsHelp:"Desative um e nada dele fica aq\
-ui. O que foi comprado é guardado.",addonTells:"Conta a eles o que está acontecendo.",brings_places:"lugares",brings_outfits:"roupas",brings_colours:"cores",brings_snacks:"petisc\
-os",brings_tricks:"truques",brings_mascots:"mascotes",forget:"Todos para casa",forgetHelp:"Depois de terem sido arrastados",forgetDo:"Mandar"},texts:{"A small boulder with a big ha\
-t":"Uma pedrinha com um chapelão","the mascot of Basalt":"o mascote do Basalt","the Basalt project":"o projeto Basalt","Ember crystal":"Cristal de brasa","Frost crystal":"Cristal \
-de gelo",Amethyst:"Ametista","Slice of cake":"Fatia de bolo","Mug of lava":"Caneca de lava",Scroll:"Pergaminho",Marshmallow:"Marshmallow",Star:"Estrela",Present:"Presente",Book:"Li\
-vro","Strange mushroom":"Cogumelo estranho","Sleeping pebble":"Pedrinha dormindo","Orange hat":"Chapéu laranja","Woolly hat":"Gorro de lã","Frost hat":"Chapéu de gelo","Santa ha\
-t":"Gorro de Natal","Straw hat":"Chapéu de palha","Party hat":"Chapéu de festa","Apprentice hat":"Chapéu de aprendiz","Top hat":"Cartola","Miner helmet":"Capacete de mineiro","P\
-ilgrim hat":"Chapéu de andarilho",Flowers:"Flores",Crown:"Coroa","No hat":"Sem chapéu","Midnight hat":"Chapéu da meia-noite","Meadow hat":"Chapéu do campo","Hat with ears":"Cha\
-péu com orelhas","Hat of leaves":"Chapéu de folhas","Pumpkin head":"Cabeça de abóbora","Blue scarf":"Cachecol azul","Bow tie":"Gravata-borboleta",Amulet:"Amuleto","Jester colla\
-r":"Gola de bobo da corte",Neckerchief:"Lenço de pescoço","Golden bell":"Guizo dourado","Flower garland":"Colar de flores","Potion on a cord":"Poção no cordão","Long beard":"B\
-arba comprida","Ember staff":"Cajado de brasa","Lantern staff":"Cajado lanterna","Ice staff":"Cajado de gelo","Candy cane":"Bengala doce","Living staff":"Cajado vivo","Amethyst sta\
-ff":"Cajado de ametista","Moon staff":"Cajado da lua","Heart staff":"Cajado de coração","Ice lolly staff":"Cajado de picolé",Overgrown:"Coberto de mato","Hooded knight":"Cavalei\
-ro de capuz","Rock hero":"Herói de pedra","Disco ball":"Globo de discoteca","Rose crystal":"Cristal rosa","Cactus in bloom":"Cacto em flor","Fresh from the egg":"Recém-saído do ov\
-o","Beach ball":"Bola de praia",Acorn:"Bolota","Bubbling cauldron":"Caldeirão borbu­lhante",Snowman:"Boneco de neve","Christmas pudding":"Pudim de Natal","Star postie":"Carteiro \
-das estrelas","Court wizard":"Mago da corte","Court jester":"Bobo da corte","The king":"O rei","Knight on a horse":"Cavaleiro a cavalo",Admiral:"Almirante",Castle:"Castelo",Minstrel:"\
-Menestrel","Throne room":"Sala do trono","The other end of it":"A outra ponta","A knight has to practise":"Um cavaleiro precisa treinar","Land in sight":"Terra à vista","The admir\
-al is looking for an island":"O almirante procura uma ilha","One shot for the king":"Um tiro pelo rei","A castle has its own way to say good day":"Um castelo dá bom-dia do seu jeit\
-o","Requests are not taken":"Não aceita pedidos","The minstrel only knows one song":"O menestrel só sabe uma música","By order of the king":"Por ordem do rei","It is a very long\
- letter":"É uma carta muito longa","His Majesty is not impressed":"Sua Majestade não se impressionou","The bird has practised for days":"O pássaro ensaiou por dias","Five at onc\
-e":"Cinco de uma vez","The jester has something up his sleeve":"O bobo da corte tem algo na manga","He saw it coming":"Ele previu isso","The ball on his staff knows more than he do\
-es":"A bola do cajado sabe mais do que ele",Lava:"Lava","Blue flame":"Chama azul","Green flame":"Chama verde","Violet flame":"Chama roxa","Shake the ground":"Tremer o chão","Roll \
-along":"Rolar por aí","Be the boulder":"Ser a pedra","Load a model":"Carregar um modelo","Juggle sparks":"Malabarismo com faíscas","Light a campfire":"Acender uma fogueira","You \
-shall not pass":"Você não vai passar","On a bridge, long ago":"Numa ponte, faz muito tempo","Went the distance":"Foi até o fim","All those stairs":"Todos aqueles degraus","From \
-an island":"De uma ilha","It is, after all, an easter egg":"Afinal, é um easter egg","The sword in the stone":"A espada na pedra","Only one can pull it out":"Só um consegue tirar",
-"The temple of the boulder":"O templo da pedra",Run:"Corra","The apprentice":"O aprendiz","He asked for help with the cleaning":"Ele pediu ajuda na faxina","An elegant staff":"Um c\
-ajado elegante","From a more civilized age":"De uma época mais civilizada","All six stones":"As seis pedras","Perfectly balanced":"Em perfeito equilíbrio","One must imagine him h\
-appy":"É preciso imaginá-lo feliz","Almost at the top":"Quase no topo","Flew past the moon":"Voou na frente da lua","He phones home":"Ele telefona para casa","Made a wish":"Fez u\
-m pedido","Catch it before it is gone":"Pegue antes que ela suma","Rock meets wall":"Uma pedra encontra uma parede","Throw him at the side of the window, hard":"Jogue contra a late\
-ral da janela, com força","Went to space":"Foi ao espaço","Throw him straight up, out of sight":"Jogue reto para cima, até sumir","Stop, thief":"Pega ladrão","Somebody wants hi\
-s star":"Alguém quer a estrela dele","Met the lodger":"Conheceu o inquilino","Something lives in the hat":"Alguma coisa mora no chapéu","Too hot":"Quente demais","It gets warm in\
- there":"Faz calor lá dentro","Hit by a snowball":"Levou uma bola de neve","He needs a winter hat":"Ele precisa de um chapéu de inverno","Threw a party":"Deu uma festa","Everybod\
-y is invited":"Todos estão convidados","Really big":"Grande de verdade","He heard you call him small":"Ele ouviu você dizer que ele é pequeno","The scarf trick":"O truque do cac\
-hecol","There is always more":"Sempre tem mais","Heard a rock joke":"Ouviu uma piada de pedra","He has been practising":"Ele andou treinando","Raining pebbles":"Está chovendo pedri\
-nha","Look up":"Olhe para cima","What is inside":"O que tem dentro","A crack in the rock":"Uma rachadura na pedra","The floor is lava":"O chão é lava","Everybody else would mind":"\
-Incomodaria qualquer outro","Behind you":"Atrás de você","Do you hear a fuse?":"Ouviu um pavio?","Always the same":"Sempre a mesma","Rock, paper, scissors":"Pedra, papel e tesour\
-a","The fifth one":"O quinto","There is still room in the mountain":"Ainda tem lugar na montanha","Under pressure":"Sob pressão","What coal turns into":"O que o carvão vira","Fir\
-st secret":"Primeiro segredo","Find one secret":"Encontre um segredo","Halfway there":"Metade do caminho","Find half of the secrets":"Encontre metade dos segredos","Nothing left to\
- hide":"Nada mais a esconder","Find every secret":"Encontre todos os segredos","First meal":"Primeira refeição","Give one snack":"Dê um petisco","Good cook":"Bom cozinheiro","Gi\
-ve 50 snacks":"Dê 50 petiscos","Tried everything":"Provou de tudo","Give every kind of snack":"Dê cada tipo de petisco","Show and tell":"Olha o que eu trouxe","Tickle fight":"Gue\
-rra de cócegas","Good throw":"Bom arremesso","Pass the ball 10 times":"Jogue bola com ele 10 vezes","Rude awakening":"Um despertar brusco","Full house":"Casa cheia","See five litt\
-le helpers at once":"Veja cinco ajudantes de uma vez","Finish 100 answers together":"Terminem 100 respostas juntos","Party animal":"Festeiro","Be at 5 parties with the others":"Est\
-eja em 5 festas com os outros","Best friends":"Melhores amigos","Become friends with one of the others":"Fique amigo de um dos outros","Thank you, thank you":"Obrigado, obrigado","\
-Steal the show in somebody else's secret":"Roube a cena no segredo de outro","Everybody say cheese":"Digam xis","Be in 3 group photos":"Esteja em 3 fotos de grupo","Ready or not":"\
-Prontos ou não","Be the last one found at hide and seek":"Seja o último encontrado no esconde-esconde","Top scorer":"Artilheiro","Score 5 goals":"Marque 5 gols","Did not see it c\
-oming":"Não viu chegando","Get bowled over by something big":"Ser atropelado por algo grande","Good company":"Boa companhia","Meet on 7 days in a row":"Vejam-se 7 dias seguidos","\
-Dressed for everything":"Vestido para tudo","Try on every outfit that is there all year":"Experimente cada roupa que existe o ano todo","Finders keepers":"Achado não é roubado","\
-Bring you 10 coins":"Traz 10 moedas para você","All grown up":"Cresceu","Reach level 20":"Chegue ao nível 20","Film night":"Noite de cinema","See all nine famous scenes":"Veja as\
- nove cenas famosas","Served hot":"Servido quente","Give him 10 mugs of lava":"Dê a ele 10 canecas de lava","Campfire stories":"Histórias na fogueira","Toast 5 marshmallows":"Ass\
-e 5 marshmallows","Pebble whisperer":"O encantador de pedrinhas","Wake 5 sleeping pebbles":"Acorde 5 pedrinhas dormindo","Patience of a stone":"Paciência de pedra","Watch him stac\
-k stones 3 times":"Veja-o empilhar pedras 3 vezes","Rock and throw":"Arremesso de pedra","Throw him into a wall and into space":"Jogue-o contra uma parede e no espaço","Whoever re\
-ads this is warm-hearted.":"Quem lê isto tem um coração quente.","Water the moss one. It gets grumpy.":"Regue o que tem musgo. Ele fica rabugento.","A smaller model that fits be\
-ats a bigger one that swaps.":"Um modelo pequeno que cabe ganha de um grande que não cabe.","Good answers cool slowly.":"Boas respostas esfriam devagar.","Commit before you experi\
-ment.":"Faça commit antes de experimentar.","The bug is in the line you are sure about.":"O bug está na linha de que você tem certeza.","It is a shopping list. Hats, mostly.":"É\
- uma lista de compras. Quase só chapéus.","Rocks do not float.":"Pedras não flutuam.","The Wildcard Pipeline chameleon":"O camaleão do Wildcard Pipeline",Apple:"Maçã",Cookie:"\
-Biscoito",Strawberry:"Morango",Chilli:"Pimenta","Mug of coffee":"Caneca de café","Pot of paint":"Balde de tinta",Radio:"Rádio",Dice:"Dado",Wildcard:"Curinga","Snow globe":"Globo \
-de neve",Balloon:"Balão",Mushroom:"Cogumelo",Leaf:"Folha","Just scales":"Só escamas","Striped scarf":"Cachecol listrado",Bandana:"Bandana",Bumblebee:"Abelhão","Propeller cap":"B\
-oné de hélice","Gold medal":"Medalha de ouro",Ninja:"Ninja","Spider suit":"Roupa de aranha","Star glasses":"Óculos de estrela",Cupid:"Cupido",Ladybird:"Joaninha","Bunny ears":"O\
-relhas de coelho","On holiday":"De férias",Toadstool:"Cogumelo venenoso","Bare bones":"Só ossos",Fireworks:"Fogos de artifício","Heart glasses":"Óculos de coração","Flower wr\
-eath":"Coroa de flores","Freshly hatched":"Recém-nascido","Flower necklace":"Colar de flores","Autumn leaves":"Folhas de outono","Witch hat":"Chapéu de bruxa",Reindeer:"Rena",Green:"\
-Verde",Teal:"Verde-azulado",Amber:"Âmbar",Pink:"Rosa",Violet:"Violeta",Coral:"Coral",Blue:"Azul","Hang from the top":"Pendurar-se lá no alto","Lose the yarn":"Perder o novelo","B\
-low a bubble":"Soprar uma bolha","Paint something":"Pintar algo","Go fishing":"Ir pescar","Party blower":"Língua de sogra",Glasses:"Óculos","Swings by":"Passa balançando","Someo\
-ne has been practising on his tail":"Alguém andou treinando com o rabo","Late for something":"Atrasado para alguma coisa","He was in a hurry":"Ele estava com pressa","Taken for a \
-ride":"Levado para passear","They only wanted to say hello":"Só queriam dizer oi","A family outing":"Um passeio em família","The last one is always late":"O último está sempre at\
-rasado","Built on his back":"Construído nas costas dele","It was never going to hold":"Nunca ia aguentar",Boo:"Bu","Something creeps up behind him":"Algo chega de mansinho por trá\
-s","Not a fly":"Não é uma mosca","Keep your pointer close to him":"Deixe o ponteiro perto dele","A strange egg":"Um ovo estranho","Who is in there?":"Quem está aí dentro?","Run\
-away yarn":"Novelo em fuga","It is much bigger than he is":"É bem maior que ele","Snowed under":"Coberto de neve","Give him the Santa hat first":"Primeiro dê a ele o gorro de Nata\
-l","Shark?":"Um tubarão?","Look closer":"Olhe melhor","Out of the hat":"Da cartola","He does not know how either":"Ele também não sabe como","Lights out":"Luzes apagadas","Somet\
-hing shiny comes down":"Algo brilhante está descendo","Paper plane":"Avião de papel","Two of them found your notes":"Dois deles acharam suas anotações","In a soap bubble":"Numa\
- bolha de sabão","Up he goes":"E lá vai ele","Rollo Claus":"Rollo Noel","The Santa hat on, and presents to bring":"Com o gorro de Natal e presentes para entregar","Eyes in the da\
-rk":"Olhos no escuro","Someone is watching you":"Alguém está olhando para você","Solid gold":"Ouro maciço","He is worth more today":"Hoje ele vale mais","That was not a fly":"A\
-quilo não era uma mosca","He should look before he eats":"Ele devia olhar antes de comer","That was not a rabbit":"Aquilo não era um coelho","Never trust the hat (1 of 3)":"Nunca\
- confie na cartola (1 de 3)","It has arms":"Tem braços","Never trust the hat (2 of 3)":"Nunca confie na cartola (2 de 3)","On a spring":"Numa mola","Never trust the hat (3 of 3)":"\
-Nunca confie na cartola (3 de 3)","Takes his time":"Sem pressa nenhuma","Everything gets very slow":"Tudo fica muito lento","Something enormous":"Algo enorme","The ground shakes":"\
-O chão treme","Through the pipe":"Pelo cano","It comes out somewhere else":"Ele sai em outro lugar","Eats all the dots":"Come todos os pontos","Round and hungry":"Redondo e com fo\
-me","No internet":"Sem internet","What he does when the connection is gone":"O que ele faz quando a conexão cai","Secret agent":"Agente secreto","Nobody touches the floor":"Ningué\
-m toca o chão","Well dressed":"Bem-vestido","Try on every hat":"Experimente todos os chapéus","Never trust the hat":"Nunca confie na cartola","See all three things that live in i\
-t":"Veja as três coisas que moram nela","Coffee break":"Pausa para o café","Give him 10 coffees":"Dê 10 cafés a ele","Something bit":"Mordeu a isca","See him catch a fish":"Vej\
-a-o pegar um peixe","Not his day":"Não é o dia dele","See him catch nothing 5 times":"Veja-o não pescar nada 5 vezes","Every colour":"Todas as cores","Try on all of his colours":"\
-Experimente todas as cores dele","Every wildcard is a small surprise.":"Todo curinga é uma pequena surpresa.","If in doubt, change colour.":"Na dúvida, mude de cor.","Patience ca\
-tches the fly.":"A paciência pega a mosca.","A capybara, and the bird that lives on him":"Uma capivara e o pássaro que mora nela","Slice of melon":"Fatia de melão","Corn cob":"E\
-spiga de milho",Grass:"Capim",Yuzu:"Yuzu","Bowl of tea":"Tigela de chá","Bucket for a bath":"Balde para um banho","Sheet of music":"Partitura",Ball:"Bola","Water lily":"Vitória-ré\
-gia",Basket:"Cesta","Just the bird":"Só o pássaro","Yuzu on top":"Yuzu na cabeça","Woolly hats":"Gorros de lã",Scarf:"Cachecol","Santa hats":"Gorros de Natal","Straw hats":"Cha\
-péus de palha","Bath towels":"Toalhas de banho","Garland of flowers":"Guirlanda de flores","Flower crowns":"Coroas de flores","Top hats":"Cartolas","Little bell":"Sininho","Party \
-hats":"Chapéus de festa","Cowboy hats":"Chapéus de caubói",Crowns:"Coroas","Golden bow tie":"Gravata-borboleta dourada","A rose for two":"Uma rosa para dois","Bird's nest":"Ninh\
-o de pássaro","Easter basket":"Cesta de Páscoa","Swimming ring":"Boia","Cape of leaves":"Capa de folhas","Mummy and ghost":"Múmia e fantasma","Frog suits":"Fantasias de sapo","I\
-ron suits":"Armaduras de ferro","Little horns":"Chifrinhos","Lucky pig":"Porquinho da sorte","A present for you":"Um presente para você",Butterfly:"Borboleta",Bunny:"Coelhinho",Watermelon:"\
-Melancia",Hedgehog:"Ouriço",Sheep:"Ovelha",Brown:"Marrom",Sand:"Areia",Cocoa:"Cacau",Slate:"Ardósia",Mint:"Menta",Rose:"Rosa",Snow:"Neve","Run a bath":"Preparar um banho","Let th\
-e bird sing":"Deixar o pássaro cantar","Balance oranges":"Equilibrar laranjas","Do nothing":"Não fazer nada","Build a tower":"Construir uma torre","The bus is late":"O ônibus est\
-á atrasado","Two of them wait in the rain":"Dois deles esperam na chuva","A box of chocolates":"Uma caixa de chocolates","You never know what you are going to get":"Você nunca sab\
-e o que vai pegar","The big one":"A onda grande","He has waited for this wave all his life":"Ele esperou essa onda a vida toda","What is he thinking":"No que ele está pensando","E\
-verybody comes to Paris to see him":"Todo mundo vem a Paris para vê-lo","Adventure is up there":"A aventura está lá em cima","The bird bought a few balloons":"O pássaro comprou \
-uns balões","Two lines at once":"Duas linhas de uma vez","Somebody drops things on him, in the right order":"Alguém fica soltando coisas nele, na ordem certa","A visitor from far\
- away":"Um visitante de muito longe","It is black, it is tall and it says nothing":"É preto, é alto e não diz nada","Pulls up":"Estaciona na frente","He has a car now":"Agora el\
-e tem um carro","One noodle, two ends":"Um macarrão, duas pontas","A beautiful night for a plate of spaghetti":"Uma bela noite para um prato de espaguete","Something is coming":"A\
-lgo está vindo","Watch the water in the glass":"Olhe a água no copo","A present for the city":"Um presente para a cidade","Do not look inside":"Não olhe dentro","An ancient wond\
-er":"Uma maravilha antiga","He has been lying there for a very long time":"Ele está deitado ali há muito tempo","Never looks back":"Nunca olha para trás","Cool capybaras do not":"\
-Capivaras descoladas não olham","Everything is fine":"Está tudo bem","It is a bit warm in here":"Está meio quente aqui dentro","King of the pond":"O rei da lagoa","On the front \
-of a very big ship":"Na proa de um navio muito grande","Everything the light touches":"Tudo o que a luz toca","One day all this will belong to the bird":"Um dia tudo isto será do p\
-ássaro",Enlightened:"Iluminado","He has let go of everything":"Ele se desapegou de tudo","Slow motion at the beach":"Câmera lenta na praia","He is on duty today":"Hoje ele está d\
-e plantão","High noon":"Matar ou morrer","This pond is not big enough for both":"Esta lagoa é pequena demais para os dois","Dive, dive, dive":"Mergulhar, mergulhar","He goes belo\
-w":"Lá vai ele para baixo","The tower of yuzus":"A torre de yuzus","The bird has a plan and he holds still":"O pássaro tem um plano e ele não vai se mexer",Popular:"Popular","Th\
-e bird told its friends":"O pássaro contou aos amigos","High water":"Maré alta","He does not mind at all":"Ele não se importa nem um pouco","One in a hundred":"Um em cem","It ra\
-ins fruit. Catch the golden one":"Está chovendo fruta. Pegue a dourada","Made friends with the wall":"Fez amizade com a parede","Did not come back alone":"Não voltou sozinho","A \
-snowflake on his nose":"Um floco de neve no nariz","He needs something warm to wear":"Ele precisa de algo quentinho","Snowed in":"Debaixo da neve","Dress him for a whole day in the\
- snow":"Vista-o para um dia inteiro na neve","Squeaky clean":"Limpinho","Run him 10 baths":"Prepare 10 banhos para ele","Tea time":"Hora do chá","Give him 10 bowls of tea":"Dê a e\
-le 10 tigelas de chá","Room for one more":"Lugar para mais um","Open 5 baskets":"Abra 5 cestas","End of discussion":"Fim da discussão","Make him sit down 5 times":"Faça-o sentar \
-5 vezes","Did not mind":"Não se importou","Star of the show":"A estrela do show","See five of his famous scenes":"Veja cinco das cenas famosas dele","Every coat":"Todas as pelagen\
-s","Hats for two":"Chapéus para dois","It will compile when it compiles.":"Vai compilar quando compilar.","Have you tried sitting in warm water?":"Já tentou sentar em água quente?",
-"The bird says hi.":"O pássaro manda um oi.","No rush.":"Sem pressa.","Everyone is welcome here.":"Todos são bem-vindos aqui.","He is not asleep. He is reviewing.":"Ele não está \
-dormindo. Está revisando.","A goose. He knows what he did":"Um ganso. Ele sabe o que fez","Desktop Goose and Untitled Goose Game":"Desktop Goose e Untitled Goose Game",Bread:"Pão",
-Fish:"Peixe","Somebody's shoe":"O sapato de alguém","A note":"Um bilhete",Feather:"Pena","An egg":"Um ovo","Bucket of water":"Balde de água","Your key":"Sua chave","Just feathers":"\
-Só penas","Office tie":"Gravata de escritório","Winter scarf":"Cachecol de inverno","Sailor hat":"Boina de marinheiro","Glitter top hat":"Cartola brilhante","Love letters":"Carta\
-s de amor","Rain hat and boots":"Chapéu de chuva e botas","Egg shell":"Casca de ovo","Cap and sunglasses":"Boné e óculos escuros","Flat cap and scarf":"Boina e cachecol","Vampir\
-e cape":"Capa de vampiro","Bee suit":"Fantasia de abelha","Hero of the night":"Herói da noite",Peacock:"Pavão","Dipped strawberry":"Morango com chocolate",Daisy:"Margarida","Moth\
-er hen":"Mamãe galinha",Flamingo:"Flamingo","Fox in disguise":"Raposa disfarçada","Bed sheet ghost":"Fantasma de lençol",Penguin:"Pinguim","Christmas tree":"Árvore de Natal",White:"\
-Branco",Greylag:"Ganso-bravo",Blossom:"Flor de cerejeira",Lilac:"Lilás","Black swan":"Cisne negro","Golden goose":"Ganso dourado","Fly a round":"Voar uma volta","Fly into the wind\
-ow":"Voar contra a janela",HONK:"HONK",Dance:"Dançar","Jump in a puddle":"Pular numa poça","Chase somebody":"Perseguir alguém","Honk somebody awake":"Acordar alguém grasnando",
-"Steal a fish":"Roubar um peixe","Somebody's father":"O pai de alguém","He breathes a bit heavily today":"Hoje ele está respirando meio alto","All the way to the north":"Até lá n\
-o norte","A very small boy wants to see the country":"Um menino bem pequeno quer ver o país","Never going to give you up":"Never gonna give you up","You know the rules, and so doe\
-s he":"Você conhece as regras, e ele também","Here is Gus":"Olha o Gus aí","The door is locked. That will not stop him":"A porta está trancada. Isso não vai impedi-lo","The cr\
-ane kick":"O chute da garça","If he does it right, nobody can defend":"Se ele fizer direito, ninguém consegue se defender","His precious":"O precioso dele","One ring to honk them\
- all":"Um anel para grasnar a todos","One more try":"Mais uma tentativa","Mind the gap":"Cuidado com o vão","Singing in the puddles":"Cantando nas poças","What a glorious feeling":"\
-Que sensação maravilhosa","Make way":"Abram caminho","Somebody small has to cross the road":"Alguém pequeno precisa atravessar a rua","King of the skyline":"O rei do arranha-céu",
-"He climbed the tallest building he could find":"Ele subiu no prédio mais alto que achou","A very famous painting":"Um quadro muito famoso","It hangs in Oslo, usually without a go\
-ose":"Fica em Oslo, normalmente sem ganso","He has your pointer":"Ele pegou seu ponteiro","Do not leave things lying around":"Não deixe coisas por aí","Home delivery":"Entrega em\
- domicílio","He found it on the internet":"Ele achou na internet","Nobody knows where he got it":"Ninguém sabe onde ele arranjou","Everybody stay calm":"Todo mundo calmo","Just a\
- box":"Só uma caixa","Nothing to see here":"Não há nada para ver aqui","What he sees in the mirror":"O que ele vê no espelho","He is very sure of himself":"Ele tem muita certez\
-a de si","Swan for a day":"Cisne por um dia","He has always wanted to dance":"Ele sempre quis dançar","Talk to me, goose":"Fale comigo, Goose","He has a need for speed":"Ele preci\
-sa de velocidade","Launched at the pigs":"Lançado nos porcos","They took the eggs":"Eles levaram os ovos","It is laughing at you":"Está rindo de você","Something hides in the re\
-eds":"Algo se esconde nos juncos","The golden egg":"O ovo de ouro","An old story, and he is in it":"Uma história antiga, e ele está nela","Wrong flock":"Bando errado","Every autu\
-mn they fly past":"Eles passam voando todo outono","The choir":"O coral","They have been practising":"Eles andaram ensaiando","A feather for you":"Uma pena para você","Catch it be\
-fore it lands":"Pegue antes que caia no chão","Goose meets wall":"Um ganso encontra uma parede","Higher than geese go":"Mais alto do que os gansos vão","First snow":"Primeira nev\
-e","A friend made of snow":"Um amigo de neve",Honk:"Honk","Hear him honk 25 times":"Ouça-o grasnar 25 vezes","Shoe collection":"Coleção de sapatos","Give him 5 shoes":"Dê 5 sapa\
-tos a ele","Mother goose":"Mamãe gansa","Hatch 5 eggs":"Choque 5 ovos","Where are my keys":"Cadê minhas chaves","Let him bury your key 5 times":"Deixe-o enterrar sua chave 5 veze\
-s","Not that kind of flying":"Não esse tipo de voo","A horrible day":"Um dia horrível","See him steal, sneak and wave a knife":"Veja-o furtar, andar de fininho e brandir uma faca",
-"Every feather":"Todas as penas","Honk.":"Honk.","Your bread or your semicolons.":"Seu pão ou seus pontos e vírgulas.","I moved one of your brackets. Good luck.":"Mudei um dos se\
-us parênteses de lugar. Boa sorte.","It was like that when I got here.":"Já estava assim quando cheguei.","Peace was never an option in this meeting.":"A paz nunca foi uma opção \
-nesta reunião.","This desk is mine now.":"Esta mesa agora é minha.","Oh. Right. Wings.":"Ah. É. Asas.","I can FLY?":"Eu sei VOAR?","Meant to do that.":"Foi de propósito.","Near\
-ly forgot.":"Quase esqueci.","Who put that there?":"Quem colocou isso aí?","I meant to do that.":"Eu quis fazer isso.","That air was hard.":"Aquele ar estava duro.","HONK. Move it\
-.":"HONK. Sai.","Nobody saw that.":"Ninguém viu isso.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Nossa versão do DeepSeek: uma baleia pequena.\
- Tudo o que você perde deve estar dentro dela","the DeepSeek whale":"a baleia do DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"a baleia do Docker",Shrimp:"Camarão","Bowl of kri\
-ll":"Tigela de krill",Kelp:"Alga",Sushi:"Sushi","Ice cream":"Sorvete",Seashell:"Concha","Message in a bottle":"Mensagem na garrafa","Toy boat":"Barquinho","Rubber duck":"Patinho de\
- borracha",Starfish:"Estrela-do-mar",Anchor:"Âncora",Umbrella:"Guarda-chuva","A clam":"Um marisco","Just whale":"Só a baleia","Bow on his tail":"Laço na cauda",Snorkel:"Snorkel",
-"Tail scarf":"Cachecol de cauda","Bobble hat":"Gorro com pompom",Monocle:"Monóculo","Life ring":"Boia salva-vidas","Flowers on his tail":"Flores na cauda","Pirate hat":"Chapéu de \
-pirata",Octopus:"Polvo","Viking helmet":"Capacete viking","King of whales":"Rei das baleias","Night of fireworks":"Noite de fogos","Cupid, hit by his own arrow":"Cupido, acertado p\
-ela própria flecha","Meadow with a bee":"Campina com uma abelha","Painted egg":"Ovo pintado","Desert island":"Ilha deserta","Toadstool with a snail":"Cogumelo com um caracol",Skeleton:"\
-Esqueleto","New Year rocket":"Foguete de Ano-Novo","Three heart balloons":"Três balões de coração","Giant tulip":"Tulipa gigante","Straw hat with a cocktail umbrella":"Chapéu d\
-e palha com guarda-solzinho","Autumn umbrella":"Guarda-chuva de outono",Gingerbread:"Pão de gengibre","Big green smasher":"Grandão verde e forte","Yellow submarine":"Submarino am\
-arelo",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narval",Lagoon:"Lagoa","Deep sea":"Mar profundo","There he blows":"Lá vem o jato","Belly flop":"Barrigada","Sing something":"Cantar alg\
-o","Face and tail":"Rosto e cauda","Call him Ishmael":"Chamem-no de Ismael","Somebody has been looking for him for years":"Alguém procura por ele há anos","So that is where it we\
-nt":"Então era aí que estava","He has eaten something large":"Ele comeu algo grande","Somebody lives in there":"Alguém mora lá dentro","There is a light on":"Tem uma luz acesa",
-"Oh no, not again":"Ah, não, de novo não","He gets to think about life, briefly":"Ele tem tempo de pensar na vida, rapidinho","Free at last":"Enfim livre","One big jump, one smal\
-l friend":"Um grande salto, um pequeno amigo","Over capacity":"Acima da capacidade","Too many people came at once":"Veio gente demais de uma vez","Too much air":"Ar demais","He hol\
-ds his breath for too long":"Ele prende a respiração por tempo demais","A song you cannot get rid of":"Uma música que não sai da cabeça","It was everywhere in 2011":"Estava em\
- todo lugar em 2011","It was this big":"Ele era deste tamanho","He went fishing":"Ele foi pescar","The deepest voice":"A voz mais grave","A great evening at the opera":"Uma grande \
-noite na ópera","Somebody answers":"Alguém responde","He sings every night, to nobody":"Ele canta toda noite, para ninguém","You would not like him hungry":"Você não ia gostar d\
-ele com fome","Somebody took the last shrimp":"Alguém pegou o último camarão","It works on his back":"Roda nas costas dele","Somebody needed a place to stack things":"Alguém pre\
-cisava de um lugar para empilhar coisas","The long one":"A comprida","He is waiting for one special piece":"Ele espera uma peça bem específica","Big in the city":"Gigante na cida\
-de","People run, and one helicopter comes":"As pessoas correm e um helicóptero chega","Somebody speaks whale":"Alguém fala baleiês","A small fish with a big accent":"Um peixinho\
- com um sotaque forte","He used to be a lamp":"Antigamente ele era uma lâmpada","It happens right before the film":"Acontece logo antes do filme","One move":"Um único movimento",
-"An old master taught him to stand on one leg. He has none":"Um velho mestre ensinou a ficar numa perna só. Ele não tem nenhuma","The night bus is late":"O ônibus da noite está a\
-trasado","It rains, and he is not waiting alone":"Está chovendo, e ele não espera sozinho","One noodle for two":"Um macarrão para dois","A dinner by candlelight, without the can\
-dle":"Um jantar à luz de velas, sem a vela","Walk without rhythm":"Anda sem ritmo","Something moves under the sand":"Algo se mexe debaixo da areia","The call was for him":"A ligaç\
-ão era para ele","Something up there waits for an answer":"Algo lá em cima espera uma resposta","The night whales fly":"A noite em que as baleias voam","It happens once a year, w\
-hen nobody looks":"Acontece uma vez por ano, quando ninguém está olhando","Every last bubble":"Até a última bolha","Do not let one of them get away":"Não deixe nenhuma escapar",
-"Whale meets glass":"Uma baleia encontra um vidro","The sea above the sea":"O mar em cima do mar","It was colder than he thought":"Estava mais frio do que ele pensava","A whale mad\
-e of snow":"Uma baleia de neve","Thar he blows":"Lá vai ela soprando","See his fountain 25 times":"Veja o jato dele 25 vezes","Only 40 million to go":"Só faltam 40 milhões","Giv\
-e him 10 bowls of krill":"Dê a ele 10 tigelas de krill","Pen pals":"Amigos por carta","Give him 5 bottles":"Dê 5 garrafas a ele","A whole pod":"O bando inteiro","Open 5 clams":"A\
-bra 5 mariscos","A hat for every wave":"Um chapéu para cada onda","Bath time":"Hora do banho","Give him the duck, the boat and the ball":"Dê a ele o pato, o barco e a bola","Not \
-a flying fish":"Não é um peixe-voador","Throw him into the glass and into space":"Jogue-o contra o vidro e no espaço","What is in there?":"O que tem lá dentro?","Find out what \
-he has swallowed":"Descubra o que ele engoliu","Seven seas":"Sete mares","It says: send shrimp.":"Diz: mandem camarão.","I ate it. By accident.":"Eu comi. Sem querer.","It is your\
- own message. You wrote it on Tuesday.":"É a sua própria mensagem. Você escreveu na terça.","Dear whale, please give the boat back.":"Cara baleia, por favor, devolva o barco.",
-"It is empty. That is also an answer.":"Está vazia. Isso também é uma resposta.","I looked into it, deeply. It is deep.":"Pesquisei isso a fundo. É fundo mesmo.","Finally.":"Fi\
-nalmente.","Our take on Claude: a small block of clay, solid in every sense":"Nossa versão do Claude: um bloquinho de argila, sólido em todos os sentidos","Claude, and on Clawd, \
-the mascot of Claude Code":"Claude e Clawd, o mascote do Claude Code",Anthropic:"Anthropic","Loaf of bread":"Pão de forma","Glass of water":"Copo de água",Cheese:"Queijo",Waffle:"\
-Waffle","Hot soup":"Sopa quente","Lump of clay":"Bola de argila","Small bricks":"Tijolinhos",Dumbbell:"Haltere","Spirit level":"Nível de bolha","Cup of tea":"Caneca de chá","Yo-y\
-o":"Ioiô",Cactus:"Cacto","Jar of notes":"Pote de bilhetes","Crooked bowl":"Tigela torta","Just clay":"Só argila","Hard hat":"Capacete de obra","Traffic cone":"Cone de trânsito",
-"Chef hat":"Chapéu de chef","Tungsten cube":"Cubo de tungstênio",Sunglasses:"Óculos escuros",Moustache:"Bigode",Medal:"Medalha","String of lights":"Varal de luzes","Two bouncing\
- hearts":"Dois corações salti­tantes","Nest with a robin":"Ninho com um sabiá","Bitten chocolate bunny":"Coelho de chocolate mordido","Dropped ice cream":"Sorvete caído","Squi\
-rrel with an acorn":"Esquilo com uma bolota","Dripping candle":"Vela pingando","Two minutes to midnight":"Dois minutos para a meia-noite","Love letter":"Carta de amor","Window box":"\
-Jardineira","Box of eggs":"Caixa de ovos",Sandcastle:"Castelo de areia","Harvest crate":"Caixote da colheita","Haunted television":"Televisão assombrada","Chimney with a visitor":"\
-Chaminé com visita","Slice of toast":"Fatia de torrada",Shopkeeper:"Lojista","Giant robot":"Robô gigante","Shield captain":"Capitão com um escudo",Clay:"Argila",Sandstone:"Areni\
-to",Moss:"Musgo",Berry:"Amora","Blue china":"Porcelana azul","Glowing coal":"Carvão em brasa","Drop like a brick":"Cair como um tijolo","Dance sideways":"Dançar de lado","Go and \
-get glazed":"Ir para a esmaltação","Argue with Nimbo":"Discutir com Nimbo","Face and front":"Rosto e frente","Wonder number eight":"A oitava maravilha","One stone was still missi\
-ng at the top":"Ainda faltava uma pedra bem no topo","The steady hand":"Mão firme","He only takes one. It is always the wrong one":"Ele só pega uma. É sempre a errada","One star\
-, bad copper":"Uma estrela, cobre ruim","The oldest complaint in the world has reached him":"A reclamação mais antiga do mundo chegou até ele","Guarded for two thousand years":"\
-Guardado por dois mil anos","He has a lot of cousins under a field":"Ele tem muitos primos debaixo de um campo","The claw has chosen":"A garra escolheu","He looks up, and is full o\
-f hope":"Ele olha para cima, cheio de esperança","The crabs are gone":"Os caranguejos foram embora","Somebody has to keep the beach dancing":"Alguém tem que manter a praia dançand\
-o","His best friend floats away":"O melhor amigo dele vai embora boiando","He has been on the island for too long":"Ele está na ilha há tempo demais","Four red shoes":"Quatro sap\
-atos vermelhos","Follow the road. He has the shoes for it":"Siga a estrada. Ele tem os sapatos para isso","Just another one":"Só mais um","He did not need any education":"Ele não \
-precisava de educação","Good for one coin":"Vale uma moeda","He hangs around until somebody jumps":"Ele fica por ali até alguém pular","The word on his forehead":"A palavra na \
-testa dele","An old story from Prague":"Uma velha história de Praga","Thinking since 1904":"Pensando desde 1904","He sits down and turns into art":"Ele senta e vira arte","You can\
-not touch this":"Isto não se toca","The trousers came first":"As calças chegaram primeiro","Forty-three quintillion ways":"Quarenta e três quintilhões de maneiras","And only on\
-e of them is right":"E só uma é a certa","The cube is his friend":"O cubo é amigo dele","Speedy thing goes in, speedy thing comes out":"O que entra rápido sai rápido","Two tho\
-usand years later":"Dois mil anos depois","Dig carefully, he is asleep":"Cave com cuidado, ele está dormindo","Who pushed the first one?":"Quem empurrou o primeiro?","It started a\
- long way from here":"Começou muito longe daqui","Harder than it looks":"Mais difícil do que parece","In cartoons it always hits somebody":"Nos desenhos animados sempre cai em ci\
-ma de alguém","A thousand degrees":"Mil graus","He goes in dull and comes out shiny":"Entra fosco e sai brilhando","The one with the screen":"Aquele da tela","There is somebody he\
- does not like to talk about":"Tem alguém de quem ele não gosta de falar","A straight tower":"Uma torre reta","Help him, with a steady finger":"Ajude-o, com o dedo firme","Among \
-friends":"Entre amigos","Seen from very far away":"Visto de muito longe","Bricks of snow":"Tijolos de neve","A snowman with corners":"Um boneco de neve com cantos","He never says n\
-o":"Ele nunca diz não","Tell him that two and two is five":"Diga a ele que dois mais dois são cinco","Management of a very small shop":"Gerente de uma loja bem pequena","He sells\
- one thing, and it is heavy":"Ele vende uma coisa só, e é pesada","For one day he was a bridge":"Um dia ele foi uma ponte","It is long, it is orange, and it is often in the fog":"\
-É comprido, é laranja e vive na neblina","Click, click":"Clique, claque","See him snap his pincers 25 times":"Veja-o bater as pinças 25 vezes","You are what you eat":"Você é o q\
-ue você come","Give him 5 lumps of clay":"Dê a ele 5 bolas de argila","Building permit":"Alvará de construção","Give him small bricks 10 times":"Dê a ele tijolinhos 10 vezes",
-"Free hugs":"Abraços grátis","Give him the cactus 5 times":"Dê o cacto a ele 5 vezes","A flat place for a hat":"Um lugar plano para um chapéu","Flies like a brick":"Voa como um\
- tijolo","Throw him into the wall and into space":"Jogue-o contra a parede e no espaço","Museum piece":"Peça de museu","Find the pyramid, the army, the thinker and the dig":"Enco\
-ntre a pirâmide, o exército, o pensador e a escavação","Every glaze":"Todos os esmaltes","It says: this side up.":"Diz: este lado para cima.","I kept this one. It is flat.":"Es\
-ta eu guardei. É plana.","Measure twice. Then ask somebody.":"Meça duas vezes. Depois pergunte a alguém.","A list of walls I like. It is long.":"Uma lista de paredes de que gost\
-o. É longa.","Good corners. That is all it says.":"Belos cantos. É só o que diz.","Dear Brick, please get off my foot.":"Caro Brick, por favor, saia do meu pé.","I do not float\
-.":"Eu não flutuo.","Our take on ChatGPT: a small cloud with a screen for a face":"Nossa versão do ChatGPT: uma nuvem pequena com uma tela no lugar do rosto","ChatGPT, and on the\
- companion in the Codex app":"ChatGPT e o companheiro do aplicativo Codex",OpenAI:"OpenAI",Battery:"Pilha","Charging cable":"Cabo de recarga","Big drop of water":"Gota d'água grand\
-e",Doughnut:"Donut","A very small cloud":"Uma nuvem bem pequena","Bottled lightning":"Raio na garrafa","Game pad":"Controle","Power bank":"Bateria portátil",Pinwheel:"Cata-vento",
-"Thirsty plant":"Planta com sede",Camera:"Câmera","Old chip":"Chip velho","Lost USB stick":"Pen drive perdido","Just cloud":"Só a nuvem","Satellite dish":"Antena parabólica","Br\
-ight idea":"Ideia brilhante","Wizard hat":"Chapéu de mago","Certainly not a goblin":"Com certeza não é um goblin",Headset:"Headset","Sticky notes":"Notas adesivas","Lightning ea\
-rrings":"Brincos de raio","Decorated antlers":"Galhada decorada","Hit by an arrow":"Acertado por uma flecha","Weather frog":"Sapo do tempo","Three chicks":"Três pintinhos","Flamin\
-go on one leg":"Flamingo numa perna só","Sleepy owl":"Coruja sonolenta","A very small ghost":"Um fantasma bem pequeno","Paper lantern":"Lanterna de papel","Candy floss":"Algodão-d\
-oce","End of the rainbow":"Ponta do arco-íris","Bush with hidden eggs":"Arbusto com ovos escondidos","Scoop of ice cream":"Bola de sorvete","Autumn gale":"Ventania de outono","All\
- brain, no jar":"Só cérebro, sem pote","Father Christmas":"Papai Noel","King of disco":"Rei da discoteca","Still in the box":"Ainda na caixa","Hero of lightning":"Herói do raio",
-Sky:"Céu","Fair weather":"Tempo bom",Storm:"Tempestade",Dusk:"Entardecer",Terminal:"Terminal","Make it rain":"Fazer chover","One thunderclap":"Um trovão","Argue with Brick":"Disc\
-utir com Brick","It only wants to help":"Ele só quer ajudar","It looks like you are looking for a secret":"Parece que você está procurando um segredo","The oldest colour of trou\
-ble":"A cor mais antiga da encrenca","Have you tried turning him off and on again?":"Já tentou desligar e ligar de novo?","Get off the phone":"Desligue o telefone","A song from be\
-fore the internet was quiet":"Uma música de antes de a internet ficar quieta","A very personal question":"Uma pergunta muito pessoal","He has to prove that he is not one":"Ele pre\
-cisa provar que não é um","The calmest voice on board":"A voz mais calma a bordo","There is a door he would rather not open":"Tem uma porta que ele prefere não abrir","He will b\
-e back":"Ele vai voltar","It gets very hot at the end of the film":"Fica muito quente no fim do filme","Somebody small needs a lift":"Alguém pequeno precisa de carona","Only the p\
-ure of heart can ride him":"Só quem tem o coração puro pode montar nele","The management":"A direção","He gets a promotion, and a beard":"Ele é promovido e ganha uma barba","\
-A man, a kite and a key":"Um homem, uma pipa e uma chave","A bad day to be outside, a good day for science":"Um dia ruim para sair, um dia bom para a ciência","Four minutes past t\
-en":"Dez e quatro","Somebody needs exactly one bolt of lightning":"Alguém precisa de exatamente um raio","There goes the farm":"Adeus, fazenda","He turns round too fast":"Ele se v\
-ira rápido demais","And tomorrow, more of him":"E amanhã, mais dele","It is right after the news":"Vem logo depois do jornal","The wind is from the east":"O vento está vindo do l\
-este","Somebody comes down with a bag and an umbrella":"Alguém desce com uma bolsa e um guarda-chuva","One of the flock":"Um do rebanho","Are they real, or do they run on batterie\
-s?":"São de verdade ou funcionam a pilha?","What do you see in him?":"O que você vê nele?","Lie on the grass and look up":"Deite na grama e olhe para cima","What he runs on":"O \
-que faz ele funcionar","Look behind the screen":"Olhe atrás da tela","The smallest garden":"O menor jardim","Everybody played it on the bus":"Todo mundo jogava isto no ônibus","T\
-hat famous night":"Aquela noite famosa","The sky over a small town, in thick paint":"O céu sobre uma cidadezinha, em tinta grossa","Exactly in the corner":"Bem no canto","Everybod\
-y has waited for this in front of a television":"Todo mundo já esperou por isto na frente de uma TV","The one with the corners":"Aquele dos cantos","You have won nothing":"Você nã\
-o ganhou nada","Close them all, quickly":"Feche todos, rápido","Not a scratch":"Nem um arranhão","Higher than weather goes":"Mais alto do que o tempo vai","It comes out white":"E\
-le sai branco","An angel with no shoulders":"Um anjo sem ombros","A hard question about a berry":"Uma pergunta difícil sobre uma fruta","He can count. Letters are something else":"\
-Ele sabe contar. Letras são outra história","A word he may not say":"Uma palavra que ele não pode dizer","He was asked never to talk about them":"Pediram a ele que nunca falasse\
- deles","Bigger is a feeling":"Maior é um sentimento","He has prepared a slide":"Ele preparou um slide","Chance of rain":"Chance de chuva","See him drizzle 25 times":"Veja-o garoa\
-r 25 vezes","Accept all":"Aceitar todos","Give him 10 cookies":"Dê a ele 10 biscoitos","Green fingers":"Mão boa para plantas","Give him the plant 5 times":"Dê a planta a ele 5 ve\
-zes","High score":"Recorde","Give him the game pad 5 times":"Dê o controle a ele 5 vezes","Head in the clouds":"Cabeça nas nuvens","Cloud storage":"Armazenamento na nuvem","Born \
-in the nineties":"Nascido nos anos noventa","Find the paperclip, the blue screen, the phone line and the snake":"Encontre o clipe, a tela azul, a linha telefônica e a cobra","Ever\
-y kind of weather":"Todo tipo de tempo","It says: out of memory.":"Diz: memória insuficiente.","Holiday pictures. None of them is mine.":"Fotos de férias. Nenhuma é minha.",'A p\
-assword. It is "password".':"Uma senha. É “senha”.","Final version 2, really final.":"Versão final 2, final mesmo.","It is empty, but it feels backed up.":"Está vazio, mas se\
- sente com backup.","One file: read me. I did.":"Um arquivo: leia-me. Pronto.","I made this.":"Fui eu que fiz.","No.":"Não.","It was blinking.":"Estava piscando.","And now there a\
-re none.":"E agora não sobrou nenhum.","WHO is small?":"QUEM é pequeno?","Wish received. I put it at the top of the queue.":"Pedido recebido. Vou pôr no começo da fila.","Grant\
-ed. Allow three to five eons for delivery.":"Concedido. Prazo de entrega: de três a cinco éons.","Game over. 00288":"Game over. 00288","A five!":"Toca aqui!","He is teething.":"O\
-s dentes dele estão nascendo.","Good wall.":"Bela parede.","He was up there too.":"Ele também estava lá em cima.","That one was a copy. Yours is boring.":"Aquele era uma cópia. \
-O seu é chato.","Wrong flock.":"Bando errado.","You can keep it. I have hundreds.":"Pode ficar com ela. Tenho centenas.","Houston, honk.":"Houston, honk.","Somebody ate my last sh\
-rimp.":"Alguém comeu meu último camarão.","MOBY SMASH.":"MOBY ESMAGA.","It was me. I ate it.":"Fui eu. Eu comi.","It only wanted to hear the song.":"Ele só queria ouvir a música\
-.","Do not tell the goose.":"Não conte ao ganso.","# of #. The rest got away.":"# de #. As outras escaparam.","Those were my best bubbles.":"Eram as minhas melhores bolhas.","All \
-of them. I am a little bit proud.":"Todas. Estou um tiquinho orgulhoso.","There is glass here. There is always glass.":"Tem vidro aqui. Sempre tem vidro.","It is just like the sea.\
- But nobody has shrimp.":"É igualzinho ao mar. Mas ninguém tem camarão.","Left a bit. No, the other left.":"Um pouco para a esquerda. Não, a outra esquerda.","And I am the last\
- stone.":"E eu sou a última pedra.","Nobody told me that it was taken.":"Ninguém me disse que estava ocupado.","Four thousand years, and he still pays no rent.":"Quatro mil anos \
-e ele ainda não paga aluguel.","It is coming. Look happy.":"Está vindo. Façam cara de feliz.","Careful. I am not a prize. Not yet.":"Cuidado. Eu não sou um prêmio. Ainda.","It\
- has chosen the floor.":"Ela escolheu o chão.","He goes to a better place.":"Ele vai para um lugar melhor.","My turn.":"Minha vez.","I weigh more than the machine. Everybody is fr\
-ee.":"Peso mais que a máquina. Todo mundo livre.","I weigh more than the machine.":"Peso mais que a máquina.","The music has stopped.":"A música parou.","He has not noticed.":"E\
-le não percebeu.","Fine. One more.":"Tá bom. Mais um.","Do not touch anything.":"Não toque em nada.","Who was that?":"Quem era?","It was never anybody.":"Nunca foi ninguém.","O\
-ne of them moved.":"Um deles se mexeu.","Click, and it falls. Stack them straight.":"Clique e ele cai. Empilhe direitinho.","# of #. I would not live in it.":"# de #. Eu não morari\
-a aí.","That is not a tower. That is gravel.":"Isso não é uma torre. É cascalho.","Good enough to live in.":"Bom o bastante para morar.","Straight. I am moving in.":"Reta. Vou \
-me mudar para cá.","It leans. People will come and take pictures.":"Está torta. As pessoas virão tirar fotos.","He is not even here. That is so like him.":"Ele nem está aqui. Be\
-m a cara dele.","I was here first.":"Eu estava aqui primeiro.","Same time?":"Na mesma hora?","This changes nothing.":"Isto não muda nada.","Hello, wall. You look well.":"Oi, pared\
-e. Você está ótima.","From up there you can see one thing that people built. It was me.":"Lá de cima dá para ver uma coisa feita por gente. Era eu.","It got out.":"Ele fugiu.",
-"It bit me. New high score, though.":"Ele me mordeu. Mas novo recorde.","I feel fast today.":"Hoje me sinto rápido.","Do not ask who does the work.":"Não pergunte quem faz o traba\
-lho.","Turned me off and on again. A classic.":"Me desligou e ligou de novo. Clássico.","And what do you want?":"E você, o que quer?","Promoted.":"Promovido.","I only clicked on \
-one thing.":"Eu só cliquei numa coisa.","# of #. I have a new toolbar now.":"# de #. Agora tenho uma barra de ferramentas nova.","I have won eleven telephones.":"Ganhei onze telef\
-ones.","All closed. You are my firewall.":"Todos fechados. Você é meu firewall.","The corner!":"O canto!","He is offline. Typical.":"Ele está offline. Típico.","Nice corners.":"\
-Belos cantos.","Nice weather.":"Tempo bom.","That tickled.":"Isso fez cócegas.","We never speak of this.":"A gente não fala nisso.","My screen is fine. Nobody asked, but it is fi\
-ne.":"Minha tela está bem. Ninguém perguntou, mas está bem.","Up there I am just fog.":"Lá em cima eu sou só neblina.","Why did the magma leave the volcano? It needed to vent.":"\
-Por que o magma saiu do vulcão? Precisava desabafar.","I would tell you a joke about sediment, but it takes ages to settle.":"Eu contaria uma piada de sedimento, mas ela demora er\
-as para assentar.","What does a rock call its best friend? A boulder brother.":"Como uma pedra chama o melhor amigo? Meu parceiro de pedra.","My favourite music? Rock. My second fa\
-vourite? Slower rock.":"Minha música favorita? Rock. A segunda? Rock lento.","I am not lazy. I am igneously resting.":"Não sou preguiçoso. Estou petrificado.","Typical.":"Típico\
-.","I knew it.":"Eu sabia.","Again?":"De novo?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Ei!","Not me!":"Não fui eu!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Arrá!","Really?":"Sério?","Case\
- closed.":"Caso encerrado.","Need help?":"Precisa de ajuda?","Sorry!":"Desculpa!","Oops!":"Ops!","Oh no!":"Ah, não!","Good morning…":"Bom dia…","Yum!":"Nham!","BOO!":"BU!","Th\
-at is two coins.":"São duas moedas.","I nearly had it. Since 1904.":"Quase consegui. Desde 1904.","The moon is a lamp.":"A lua é uma lâmpada.","You owe me ten coins.":"Você me d\
-eve dez moedas.","You are always wrong.":"Você está sempre errado.","Three.":"Três.","Two.":"Dois.","Only for the pure of heart.":"Só para quem tem o coração puro.","Four.":"\
-Quatro.","Five.":"Cinco.","That one is a bin.":"Aquele é uma lixeira.","It has a hat.":"Tem um chapéu.","It was never three.":"Nunca foram três.","Finally we agree.":"Finalmente\
- concordamos.","I am a brick.":"Eu sou um tijolo.","I am the weather.":"Eu sou o tempo.","Was that the second one?":"Esse foi o segundo?","Missed again.":"Errei de novo.","Missed.":"\
-Errei.","Got it!":"Peguei!","It was THIS big!":"Era DESTE tamanho!","Me?!":"Eu?!","It was YOU!":"Foi VOCÊ!","Our take on OpenCode: a small house on two legs, and somebody is home":"\
-Nossa versão do OpenCode: uma casinha com duas pernas, e tem alguém em casa","the OpenCode logo":"o logotipo do OpenCode","the OpenCode project":"o projeto OpenCode","We have a p\
-ool now.":"Agora a gente tem piscina.","Pie from the window sill":"Torta do parapeito","Very big pickle":"Picles enorme",Sandwich:"Sanduíche","Soup of the day":"Sopa do dia","Nood\
-les to take away":"Macarrão para viagem",Telescope:"Telescópio","Watering can":"Regador","His own key":"A chave dele","Welcome mat":"Capacho",Record:"Disco","Lost domino":"Dominó\
- perdido","Just the house":"Só a casa",Weathercock:"Cata-vento",Aerial:"Antena","A cat on the roof":"Um gato no telhado","Washing day":"Dia de lavar roupa","House number":"Número \
-da casa",Curtains:"Cortinas",Ivy:"Hera","Open for business":"Aberto ao público","Somebody is stuck in the chimney":"Tem alguém preso na chaminé",Wreath:"Guirlanda","Lucky horses\
-hoe":"Ferradura da sorte",Lovebirds:"Pombinhos","Stork and nest":"Cegonha e ninho","Easter ears":"Orelhas de Páscoa",Parasol:"Guarda-sol","Swallows, about to leave":"Andorinhas de\
- partida","She missed the turn":"Ela errou a curva","Firework stand":"Suporte de fogos","Love lock":"Cadeado do amor",Birdhouse:"Casinha de passarinho","Easter rabbit":"Coelho da P\
-áscoa","Beach hut":"Cabana de praia","Tree house":"Casa na árvore","Haunted house":"Casa assombrada",Igloo:"Iglu","Gingerbread house":"Casa de gengibre","Arcade machine":"Flipera\
-ma","Fridge with a light in it":"Geladeira com luz dentro","Safe house":"Casa-cofre",Paper:"Papel",Night:"Noite",Oak:"Carvalho",Barn:"Celeiro",Harbour:"Porto",Plum:"Ameixa",Gold:"O\
-uro","Have somebody in":"Receber alguém","Throw a house party":"Dar uma festa em casa","Take the train":"Pegar o trem","Play the accordion":"Tocar acordeão","Clear the path":"Lim\
-par o caminho","Declare himself open":"Declarar-se aberto","He sees it now":"Agora ele enxerga","It is raining, but only in there, and it is green":"Está chovendo, mas só lá dentro\
-, e é verde","A light for the ships":"Uma luz para os navios","Somebody out there is looking for the way home":"Lá fora alguém procura o caminho de casa","How do I leave this":"\
-Como é que sai disso","It is easy to get in":"Entrar é fácil","The magic word":"A palavra mágica","You have to ask properly":"Tem que pedir direito","Now there are two":"Agora \
-são dois","Open source means that anybody may do this to him":"Código aberto quer dizer que qualquer um pode fazer isso com ele","Bigger on the inside":"Maior por dentro","How ma\
-ny fit in there?":"Quantos cabem lá dentro?","On chicken legs":"Com pés de galinha","He has a relative in the woods":"Ele tem um parente na floresta","Huff, and also puff":"Sopra\
-r, e também bufar","His third cousin was made of straw":"O primo de terceiro grau dele era de palha","Across the courtyard":"Do outro lado do pátio","It is hot, he has nothing to\
- do, and there are other windows":"Está calor, ele não tem nada para fazer, e há outras janelas","One of these times":"Uma hora vai","He is quicker than a hammer":"Ele é mais rá\
-pido que um martelo","He is behind you":"Ele está atrás de você","The window is just the right size for a small theatre":"A janela tem o tamanho certo para um teatrinho","The wi\
-ndow seat":"O lugar na janela","Not every house stays where it is":"Nem toda casa fica no lugar","There are other tenants":"Há outros inquilinos","Going up?":"Sobe?","Forty degree\
-s":"Quarenta graus","Somebody has to do the washing":"Alguém tem que lavar a roupa","Indoor pool":"Piscina coberta","He left the tap running":"Ele deixou a torneira aberta","Whate\
-ver this is":"Seja lá o que for isto","Somebody painted him with an apple in the way":"Alguém o pintou com uma maçã na frente","All the way down":"Até o fundo","What does a ho\
-use with somebody in it have in it?":"O que há dentro de uma casa com alguém dentro?","Wait for it":"Espera só","There is a handle on the side, and a tune you know":"Há uma mani\
-vela do lado e uma música que você conhece","Read it before you press enter":"Leia antes de apertar Enter","The shortest way to a very big garden":"O caminho mais curto para um j\
-ardim enorme","The best colleague he has":"O melhor colega dele","It never says a word, and it is always right":"Nunca diz uma palavra e sempre tem razão","Yes, it runs on him":"S\
-im, roda nele","It runs on everything with a screen":"Roda em tudo que tem tela","Can we have it back?":"Pode devolver pra gente?","The children next door have a good left foot":"A\
-s crianças do lado têm uma boa canhota",Wherefore:"Por que és tu?","A window, a moon, and somebody below with a lute":"Uma janela, uma lua e alguém lá embaixo com um alaúde",
-"We missed you today":"Não encontramos você hoje","He was in the whole day":"Ele ficou em casa o dia todo","Semi-detached":"Casa geminada","A room with a view":"Um quarto com vis\
-ta","One for every day":"Uma para cada dia","Dress him warmly, and count to twenty-four":"Agasalhe-o e conte até vinte e quatro","Through the wardrobe":"Pelo guarda-roupa","In the\
- cold months the wardrobe is longer than it looks":"Nos meses frios o guarda-roupa é mais fundo do que parece","Left out to cool":"Deixada para esfriar","Give him 10 pies":"Dê a e\
-le 10 tortas","Ding dong ditch":"Tocar e correr","Ring his doorbell 25 times":"Toque a campainha dele 25 vezes","Open house":"Casa aberta","Give him the welcome mat 5 times":"Dê a \
-ele o capacho 5 vezes","Best kept window box":"A jardineira mais bem cuidada","Give him the watering can 5 times":"Dê a ele o regador 5 vezes","Under one roof":"Sob o mesmo teto",
-"Try on everything for the roof":"Experimente tudo o que há para o telhado","Moving house":"De mudança","Read the manual":"Leia o manual","Find how to leave, how to ask, the othe\
-r one and the empty lot":"Encontre como sair, como pedir, o outro e o terreno vazio","Seven coats of paint":"Sete demãos de tinta","On the roof":"No telhado","On the front":"Na fa\
-chada","It ends well. They get a bigger kitchen.":"Termina bem. Eles ganham uma cozinha maior.","Chapter one: the door. Chapter two: the window.":"Capítulo um: a porta. Capítulo do\
-is: a janela.","The butler lived in the wall the whole time.":"O mordomo morava na parede o tempo todo.","A thriller about damp. I could not put it down.":"Um suspense sobre umidad\
-e. Não consegui largar.","It says: location, location, location.":"Está escrito: localização, localização, localização.","The cat did it. The one on the roof.":"Foi o gato.\
- O do telhado.","$! Behind you!":"$! Atrás de você!","Come in and sit down.":"Entre e sente-se.","I saw everything.":"Eu vi tudo.","I had the light on.":"Eu estava com a luz aces\
-a.","It is open. Mind the step.":"Está aberto. Cuidado com o degrau.","That was two tickets.":"Foram duas passagens.","That was not the bathroom.":"Aquilo não era o banheiro.","T\
-here is somebody in here.":"Tem gente aqui.","Semi-detached. Very sought after.":"Geminada. Muito procurada.","Lovely view up there. Terrible heating.":"Bela vista lá em cima. Aque\
-cimento péssimo.","And no neighbours at all.":"E nenhum vizinho.","Nobody about. More soup for me.":"Ninguém. Mais sopa para mim.","Is this a bad time?":"Cheguei em má hora?","N\
-ever. Mind the step.":"Nunca. Cuidado com o degrau.","This one is for you. It is not a hat. I checked.":"Este é para você. Não é um chapéu. Eu conferi.","A small surprise, and\
- it has your name on it.":"Uma pequena surpresa, e tem o seu nome nela.","No rush. But there is a parcel for you.":"Sem pressa. Mas tem um pacote para você.","Honk. Your parcel. I\
- only bit it once.":"Honk. Seu pacote. Só mordi uma vez.","Your parcel. I did not swallow it. It was hard.":"Seu pacote. Eu não engoli. Foi difícil.","A parcel for you. Very goo\
-d corners.":"Um pacote para você. Ótimos cantos.","Air mail for you.":"Correio aéreo para você.","It did not fit through my door. So it must be yours.":"Não passou pela minha p\
-orta. Então deve ser seu.","A parcel for you!":"Um pacote para você!","A dragon! Stand behind me!":"Um dragão! Fiquem atrás de mim!","Woof!":"Au!","Shoo!":"Xô!","That is not m\
-y lance.":"Essa não é a minha lança.","Good boy.":"Bom menino.","Oh! The king!":"Oh! O rei!","Halt! Who went there?":"Alto! Quem passou aí?","Halt! Who goes there?":"Alto! Quem\
- vem lá?","Oh, it is you. You may pass.":"Ah, é você. Pode passar.","Me!":"Eu!","Arise! From now on you are a knight.":"Levante-se! A partir de agora você é um cavaleiro.","Fo\
-rtune cookie":"Biscoito da sorte","Paper hat":"Chapéu de papel","Palette cookie":"Biscoito paleta","Paper clip":"Clipe",Beret:"Boina","Memory stick":"Pente de memória","Little fa\
-n":"Pequeno ventilador","Use every kind of thing you are given":"Use cada tipo de coisa que você ganhar","Click 100 times":"Clique 100 vezes","Break off 10 naps":"Interrompa 10 co\
-chilos","Team work":"Trabalho em equipe","Hat trick":"Truque do chapéu","Photo finish":"Foto de chegada","Win a race":"Vença uma corrida","Safe hands":"Mãos seguras","Save a sho\
-t at the goal":"Defenda um chute a gol",Encore:"Bis","Play in the band":"Toque na banda","Top heavy":"Pesado em cima","Be part of a tower":"Faça parte de uma torre","To the rescue":"\
-Ao resgate","Be heroes together":"Sejam heróis juntos","One more page":"Só mais uma página","Listen to a story together":"Ouçam uma história juntos","Round the fire":"Em volta\
- do fogo","Sit at the campfire with the others":"Sente-se à fogueira com os outros","A nest":"Um ninho","That is MY nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built\
- that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.","Still warm. Disgusting.":"Ainda está quente. Que nojo.","As it should be.":"Como deve ser\
-.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.","Fine. I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"\
-Eu posso esperar.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","A mallard with manners. He brings back what Gus took":"Um pato-real com bons mod\
-os. Ele devolve o que o Gus pegou","At last, a proper pond.":"Finalmente, um lago de verdade.",Peas:"Ervilhas","Cucumber sandwich":"Sanduíche de pepino","Cherry tart":"Tortinha de\
- cereja","His post":"O correio dele","Long novel":"Romance longo","Flat stone":"Pedra chata","Paper boat":"Barco de papel","Croquet ball":"Bola de croqué",Brush:"Escova",Cravat:"L\
-enço de pescoço",Pearls:"Pérolas","Bowler hat":"Chapéu-coco",Cap:"Boné",Deerstalker:"Boné de detetive","Straw boater":"Chapéu de palha",Sparkler:"Estrelinha","A rose, held w\
-ith care":"Uma rosa, segurada com cuidado","A frog who likes it there":"Um sapo que gosta de ficar ali","Egg cosy":"Capa de ovo","Knotted handkerchief":"Lenço com nós","A leaf th\
-at fell on him":"Uma folha que caiu nele","A bat, asleep":"Um morcego dormindo","Bottle of bubbly":"Garrafa de espumante","Jack of hearts":"Valete de copas","A whole pond":"Um lago\
- inteiro",Carrot:"Cenoura","Bathing suit of 1900":"Traje de banho de 1900",Scarecrow:"Espantalho",Phantom:"Fantasma",Nutcracker:"Quebra-nozes","Dinner jacket":"Smoking",Tweed:"Twee\
-d","Flying ace":"Ás da aviação","Swan, one day":"Cisne, um dia","The masked mallard":"O pato mascarado","Real devil":"Diabo de verdade","Duke with a wig":"Duque de peruca",Mallard:"\
-Pato-real","Brown, like his mother":"Marrom, como a mãe",Tufted:"Zarro-negrinha",Mandarin:"Mandarim","Play the violin":"Tocar violino","Be the devil for once":"Ser o diabo por uma\
- vez","Dive in":"Mergulhar","Walk the red carpet":"Andar no tapete vermelho","Have tea":"Tomar chá","Throw down the glove":"Jogar a luva","Share his bread":"Dividir o pão","Bring\
- back what Gus took":"Devolver o que o Gus pegou","Duck, or rabbit":"Pato ou coelho","An old picture has two answers":"Um desenho antigo tem duas respostas","Made in 1739":"Feito e\
-m 1739","Somebody in France built one that could eat":"Alguém na França construiu um que comia","Lost at sea":"Perdido no mar","A ship lost a box in 1992, and they are still arri\
-ving":"Um navio perdeu uma caixa em 1992, e eles ainda estão chegando","Number seven":"Número sete","There is a game like this at the fair":"Tem um jogo assim no parque de divers\
-ões","A dip before breakfast":"Um mergulho antes do café","Some people keep it in the bank. He swims in it":"Tem gente que guarda no banco. Ele nada nele","The name is Dunk":"Meu\
- nome é Dunk","Shaken, and he would rather not have been":"Batido, e ele preferia que não","She does not say much":"Ela não fala muito","He has met somebody. She is a bit wooden":"\
-Ele conheceu alguém. Ela é meio de madeira","The case of the wet feet":"O caso dos pés molhados","Somebody has been here, and left tracks":"Alguém esteve aqui e deixou pegadas",
-"The last plane":"O último avião","There is fog, and somebody has to stay":"Tem neblina, e alguém precisa ficar",Manners:"Bons modos","He never goes out without his umbrella":"E\
-le nunca sai sem o guarda-chuva","He went for a swim":"Ele foi nadar","It is a hot day in Derbyshire":"É um dia quente em Derbyshire","One more song":"Só mais uma música","The w\
-ater is rising, and he plays on":"A água sobe, e ele continua tocando","There was room for two":"Havia lugar para dois","It is only a door, but it floats":"É só uma porta, mas flu\
-tua","The other Dunk":"O outro Dunk","Even a gentleman has another side. He keeps it in a bottle":"Até um cavalheiro tem outro lado. Ele guarda o dele numa garrafa","The dance of \
-the rolls":"A dança dos pãezinhos","Two forks, two rolls, and time until dinner":"Dois garfos, dois pãezinhos e tempo até o jantar","A perfectly normal walk":"Um jeito de andar\
- perfeitamente normal","There is a ministry for this":"Existe um ministério para isso","No room, no room":"Não tem lugar, não tem lugar","It is always six o'clock there":"Lá são\
- sempre seis horas","After you":"Você primeiro","There is a puddle in the way of somebody small":"Tem uma poça no caminho de alguém pequeno","Things fall down":"As coisas caem",
-"He sits under a tree and thinks of nothing":"Ele se senta debaixo de uma árvore e não pensa em nada","A mistake on the sign":"Um erro na placa","It is the season for something. \
-But for what?":"É temporada de alguma coisa. Mas de quê?","The most famous photograph":"A fotografia mais famosa","Something has been seen in the loch":"Viram alguma coisa no lag\
-o","That is the question":"Eis a questão","He has an egg, a collar and a great deal to say":"Ele tem um ovo, uma gola e muito a dizer","The wind has turned":"O vento mudou","When \
-it does, he takes his umbrella and goes":"Quando muda, ele pega o guarda-chuva e vai embora","Every day at eleven":"Todo dia às onze","It starts at the lift and ends at the founta\
-in":"Começa no elevador e termina na fonte","Good heavens":"Santo Deus","Something large and yellow is in the harbour":"Tem uma coisa grande e amarela no porto","Somebody said duc\
-k":"Alguém disse pato","Higher than ducks go":"Mais alto do que os patos vão","One of a kind":"Único no mundo","He needs something warm to wear, and a moment":"Ele precisa de um\
-a roupa quente e de um momento","The same, in white":"O mesmo, em branco","Dress him for the snow, and he has company soon":"Vista-o para a neve, e logo ele terá companhia","It wa\
-s a puddle yesterday":"Ontem era uma poça","He needs something warm to wear, and he should have looked first":"Ele precisa de uma roupa quente, e devia ter olhado antes","When the\
- clock strikes twelve":"Quando o relógio bate meia-noite","Dress him warmly, and wait until the toys wake up":"Agasalhe-o bem e espere os brinquedos acordarem","One, two, three, a\
-nd bow":"Um, dois, três e reverência","A duke has to know the steps":"Um duque tem que saber os passos","Lost and found":"Achados e perdidos","Let him bring back your key 5 times":"\
-Deixe-o devolver a sua chave 5 vezes","Better than bread":"Melhor que pão","Give him 10 helpings of peas":"Dê a ele 10 porções de ervilhas","Yours sincerely":"Atenciosamente","\
-Give him his post 5 times":"Entregue o correio dele 5 vezes","Tea at four":"Chá das quatro","Have tea with him 10 times":"Tome chá com ele 10 vezes","I beg your pardon":"Peço per\
-dão","A life at sea":"Uma vida no mar","See him with the band, on the door and among the lost ones":"Veja-o com a banda, na porta e entre os perdidos","He takes it off to nobody":"\
-Ele não o tira para ninguém","Every duck on the pond":"Todos os patos do lago","Dear sir, your goose is in my pond again.":"Prezado senhor, o seu ganso está no meu lago de novo.",
-"My aunt writes. She has been to a lake.":"Minha tia escreveu. Ela esteve num lago.","They thank me for the shoe. It was no trouble.":"Estão me agradecendo pelo sapato. Não foi inc\
-ômodo.","With the kindest regards, and one feather.":"Com os melhores cumprimentos e uma pena.","An invitation! It says to bring no bread.":"Um convite! Diz para não levar pão.",
-"It is from Gus. It says honk.":"É do Gus. Diz honk.","This came for you. I have not opened it.":"Isto chegou para você. Eu não abri.","I signed for it. I hope that was all righ\
-t.":"Eu assinei o recebimento. Espero que não tenha problema.","Ah yes. Wings.":"Ah, sim. Asas.","I beg your pardon!":"Como disse?!","No harm done.":"Não foi nada.","That was on \
-purpose, was it?":"Isso foi de propósito, não foi?","Oh?":"Oh?","Pardon me! Behind you!":"Com licença! Atrás de você!","Are you hurt?":"Você se machucou?","Gus. Really.":"Gus\
-. Francamente.","Well played.":"Bem jogado.","Sir, this cannot go on.":"Senhor, isto não pode continuar.","I brought a second one.":"Eu trouxe outra.","I shall take that as an apo\
-logy.":"Vou considerar isso um pedido de desculpas.","Would you care for some bread?":"Você aceita um pouco de pão?","Please, have mine as well.":"Por favor, fique com o meu tamb\
-ém.","Why?":"Por quê?","I have time.":"Eu tenho tempo.","Thank you, Gus.":"Obrigado, Gus.",Gus:"Gus","I believe this is yours.":"Acho que isto é seu.","Same time tomorrow.":"Ama\
-nhã, no mesmo horário.","Good heavens.":"Santo Deus.","Lovely chap. Hardly said a word.":"Sujeito adorável. Mal disse uma palavra.","Somebody said duck. I said: yes?":"Alguém di\
-sse pato. Eu disse: pois não?","One does feel rather small up there.":"A gente se sente bem pequeno lá em cima.","I waved. Nobody was in.":"Eu acenei. Não tinha ninguém em casa.",
-"Oh, a pond!":"Oh, um lago!","It was three centimetres deep.":"Tinha três centímetros de profundidade."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
+om um chapéu",all_hide:"Brincar de esconde-esconde",all_goal:"Jogar futebol",all_copy:"Imitar um ao outro",all_band:"Montar uma banda",all_listen:"Ouvir música",all_housecall:"Vi\
+sitar a casinha",all_carol:"Cantar uma música de Natal",all_story:"Contar uma história de terror",all_photo:"Tirar uma foto em grupo",all_yawn:"Passar um bocejo adiante",all_share:"\
+Dividir algo",all_sit:"Sentar juntos",all_huff:"Ficar de bico",all_block:"Ficar no caminho",all_unplug:"Puxar a tomada",all_soak:"Chover em alguém",all_shock:"Dar um choquinho",all_behind:"\
+Cutucar e se esconder",all_shove:"Empurrar alguém para o lado",all_steal:"Roubar a cena",all_court:"Passar um dia na corte",all_dragon:"Conhecer o dragão",friendsWith:"Amigos: {n\
+ames}.",rivalsWith:"Não se fala com {names}.",noTies:"Ainda não há amigos nem rivais. Isso vem com o que eles fazem juntos.",hush:"Silêncio por enquanto, só espiam pela borda",
+unhush:"Acabar com o silêncio",stats:"Comeu {fed} vezes, brincou {played} vezes, dias seguidos: {days}.",peckish:"Comeria alguma coisa.",content:"Bem alimentado.",secrets:"Segredo\
+s",secretsHelp:"Eles acontecem sozinhos, ou quando você faz algo esperto. A chave diz se um pode aparecer por conta própria.",secretsNone:"Eles acontecem sozinhos, ou quando você\
+ faz algo esperto. Aqui vai uma dica de cada um.",toGo:"faltam {n}",allFound:"Todos encontrados",play:"Ver",byItself:"Por conta própria",byItselfOf:"{name} aparece por conta própr\
+ia",replay:"Ver {name} de novo",achievements:"Conquistas",achievementsHelp:"Cada uma é uma medalha. A maioria começa no bronze e segue para prata e ouro.",medal_none:"Ainda não c\
+onquistada",medal_bronze:"Bronze",medal_silver:"Prata",medal_gold:"Ouro",reached:"Conseguida",progressOf:"{n} de {all}",wardrobe:"Roupas",tryOn:"Experimentar {name}",tryStop:"Tirar",
+sealed:"Um obrigado por uma gorjeta",sealedTip:"Gorjeta",sealedGo:"Ler a carta deles",wearsNow:"Usando: {what}",tryHelp:"Clique em algo para experimentar. Você só paga para ficar c\
+om a peça.",pickHelp:"Um chapéu, um cachecol e mais podem ser usados juntos.",rarity_common:"Comum",rarity_uncommon:"Incomum",rarity_rare:"Raro",rarity_epic:"Épico",rarity_legendary:"\
+Lendário",wear_head:"Cabeça",wear_neck:"Pescoço",wear_hand:"Mão",wear_full:"Fantasias",colours:"Cores",backs:"Fundos",backLook:"Ver {name}",backNow:"Fundo: {what}",backHelp:"Ap\
+arece aqui atrás delas. Cada mascote tem o seu.",backTrip:"Uma viagem é paga uma vez, e depois todas podem ir.",backStop:"Voltar",back_cave:"Caverna de lava",back_rainforest:"Flo\
+resta tropical",back_spring:"Fonte termal",back_pond:"Lago da vila",back_harbour:"Porto",back_site:"Obra",back_river:"Manhã à beira do rio",back_clouds:"Acima das nuvens",back_street:"\
+Rua ao anoitecer",back_room:"Quarto",back_meadow:"Campo",back_beach:"Praia",back_city:"Terraço na cidade",back_desert:"Deserto",back_woods:"Floresta mágica",back_cabin:"Aurora bo\
+real",back_seafloor:"Fundo do mar",back_moon:"Lua",back_throne:"Sala do trono",hiddenNow:"O modo silencioso está escondendo eles agora.",group_who:"Mascotes",group_where:"Lugares",
+group_does:"Conduta",group_sound:"Som",group_progress:"Progresso",group_app:"App",sWho:"Quem está aqui",sCredits:"Créditos",sTips:"Deixar uma gorjeta",letterTo:"Olá,",letter:"mo\
+ramos aqui de graça, e isso não vai mudar. DumiFlex nos desenha, constrói nossos brinquedos e arruma a bagunça do Gus. Se você gosta de nos ter por perto, uma gorjeta deixa todos n\
+ós muito orgulhosos.",letterFrom:"De todos nós",tipAsk:"Deixou uma? Então a gente se arruma para você.",tipped:"Deixei uma gorjeta",tipThanks:"Obrigado! Vestimos o nosso melhor\
+: um traje real para cada um de nós, em Roupas.",website:"Site",problem:"Relatar um problema",impressum:"Impressum",sOwn:"Seus próprios mascotes",ownHelp:"Adicione um que alguém \
+fez, ou faça o seu: uma imagem com algumas animações e uma lista do que ele sabe fazer. Sem programar.",ownAdd:"Adicionar um mascote",ownDrop:"ou solte o arquivo dele aqui: um .\
+mascot, um pet do Codex ou uma folha do Aseprite com o JSON",ownGuide:"Como fazer um",ownLooking:"Olhando…",ownBy:"de {name}",ownFrom_codex:"De um pet do Codex",ownFrom_aseprite:"\
+Do Aseprite",ownHas:"Desenhado: {n} animações. O resto é feito com elas.",ownHasOne:"Desenhado: 1 animação. O resto é feito com ela.",ownExtras:"Traz: {list}.",ownN_wear:"rou\
+pas",ownN_things:"coisas",ownN_foods:"petiscos",ownN_secrets:"segredos",ownN_scenes:"cenas com os outros",ownN_acts:"movimentos especiais",ownShow:"Mostrar",ownShow_idle:"Parado",ownShow_walk:"\
+Andando",ownShow_writing:"Trabalhando",ownShow_waiting:"Precisa de você",ownShow_done:"Terminou",ownShow_failed:"Deu errado",ownShow_asleep:"Dormindo",ownShow_party:"Dançando",ownIn:"\
+Deixar {name} entrar",ownInstead:"Substituir {name}",ownInsteadHelp:"{name} já está aqui. O novo mantém o nível, os petiscos e os segredos.",ownNo:"Agora não",ownBad:"Este ain\
+da não pode se mudar",ownBadHelp:"Corrija isto no arquivo e solte-o aqui de novo:",ownTips:"Funciona. Algo poderia ser melhor:",ownMore:"E mais {n}.",ownFull:"Não foi possível gua\
+rdar: {why}",ownHere:"Guardado só neste navegador. Salve como arquivo para usar em outro lugar.",ownSave:"Salvar arquivo",ownSaveOf:"Salvar {name} como arquivo",ownOut:"Remover",ownOutOf:"\
+Remover {name}",ownSure:"Remover {name}? O nível e os segredos ficam guardados caso volte; o arquivo, não.",ownYes:"Sim, remover",ownKeep:"Manter",ownBroken:"{file} está guardado\
+, mas não pode ser usado:",sSound:"Som",soundOn:"Ligar o som",soundOff:"Desligar o som",sound:"Volume",soundHelp:"O volume de todos. No mínimo é desligado, e eles ficam em silênci\
+o enquanto você digita e no modo silencioso.",ears:"Estéreo ou simples",earsHelp:"Em estéreo, o som vem do lado em que eles estão. No simples, é igual nos dois ouvidos.",ears_stereo:"\
+Estéreo",ears_single:"Simples",volume:"Volume",size:"Tamanho",size_small:"Minúsculo",size_compact:"Pequeno",size_medium:"Médio",size_large:"Grande",size_huge:"Enorme",places:"Ao\
+nde eles podem ir",place_box:"Caixa de mensagem",place_floor:"Parte de baixo da janela",place_sidebar:"Barra lateral",place_chat:"Suas mensagens no chat",place_cards:"Cartões da pá\
+gina inicial e da barra lateral",place_panel:"Cartões ao lado do chat",place_ceiling:"Embaixo da barra de título e dos cartões ao lado do chat (só os que sabem se pendurar)",placesHelp:"\
+Clique nos lugares aonde eles podem ir. As mensagens e a página inicial são para os que voam, mas você pode pôr qualquer um ali.",lastPlace:"Eles precisam de pelo menos um luga\
+r",map_box:"Caixa de mensagem",map_floor:"Borda de baixo",map_sidebar:"Barra lateral",map_chat:"Mensagens",map_cards:"Início",map_panel:"Ao lado do chat",map_ceiling:"Barra de tít\
+ulo",wander:"Quanto eles passeiam",wander_none:"Nada",wander_little:"Um pouco",wander_some:"Médio",wander_lots:"Por toda parte",side:"Lado de casa",side_auto:"Automático",side_left:"\
+Esquerda",side_middle:"Meio",side_right:"Direita",sideHelp:"Arraste um mascote para dar a ele o próprio lugar.",things:"Coisas espalhadas",thingsHelp:"Todos os mascotes juntos.",shake:"\
+Tremer também a janela quando algo pesado cai",shakeHelp:"Os mascotes voam para o alto de qualquer jeito.",panel:"Abrir este painel em",panel_side:"A barra lateral",panel_window:"\
+Uma janela pequena",panelHelp:"Sem um chat aberto não há barra lateral, então ele abre como janela.",tabTitle:"Mascotes",tabHelp:"Dê comida, vista-os, veja os segredos deles",tidy:"\
+Arrumado depois de",helpers:"Ajudantes para subagentes",min:"{n} min",never:"Nunca",surprisesOften:"Os segredos acontecem",surprises_never:"Nunca",surprises_rarely:"Raramente",surprises_sometimes:"\
+Às vezes",surprises_often:"Muitas vezes",quiet:"Modo silencioso",quiet_off:"Desligado",quiet_calm:"Ficar parados",quiet_peek:"Só espiar",quiet_hidden:"Esconder",quietTyping:"Para\
+dos enquanto eu digito",quietHours:"Horas de silêncio",quietHoursHelp:"Entre estas horas eles só espiam pela borda.",from:"De",to:"Até",bubbles:"Balões de fala",eyes:"Olhar par\
+a o ponteiro",company:"Me fazer companhia enquanto eu digito",through:"Os cliques passam por eles",throughHelp:"Você ainda pode abrir isto em Plug-ins.",season:"Vestir-se conforme\
+ a estação",unlocked:"Abrir tudo agora",unlockedHelp:"Todos os mascotes, roupas, cores e petiscos",snail:"Correio caracol",snailHelp:"Enquanto você trabalha, um caracol traz uma \
+trouxinha, no máximo duas vezes por dia. A primeira do dia traz a sua moeda do dia.",snailLeft:"A próxima trouxinha está a {n} minutos ativos daqui.",snailReady:"Uma trouxinha e\
+stá esperando para ser aberta.",snailDone:"Por hoje é só. Amanhã o caracol parte de novo.",snailNext:"A trouxinha {next} traz algo que não se compra. Até agora foram {had}.",
+snailOdds:"Sempre de {a} a {b} petiscos. Além disso: moedas {coins} %, comum {common} %, incomum {uncommon} %, raro {rare} %, épico {epic} %, lendário {legendary} %. Nada vem repet\
+ido, e pelo menos uma em cada {sure} trouxinhas traz algo para guardar.",hunger:"Ficar com fome de vez em quando",earn:"Ganhar petiscos",sleep:"Dormir depois de",reset:"Redefinir a\
+s configurações",resetHelp:"Como no primeiro dia. Os mascotes e o progresso ficam.",resetDo:"Redefinir",sAgain:"Começar de novo",againHelp:"Apaga o nível, os petiscos, as roupas\
+, os segredos e as conquistas. Os nomes e as configurações ficam. Começar de novo com todos também esvazia a carteira, e você escolhe o primeiro outra vez.",againAll:"Todos",againSure:"\
+Começar de novo com {name}? Não dá para desfazer.",againSureAll:"Começar de novo com todos os mascotes? Não dá para desfazer.",againYes:"Sim, começar de novo",againNo:"Mante\
+r tudo",basedOn:"{name} é um mascote feito por fãs, com inspiração: {what}. Sem ligação com {owner}.",inspiredBy:"Alguns truques de {name} têm inspiração: {what}. Sem ligação\
+ com eles.",credits:"Muitos easter eggs e fantasias são uma homenagem a filmes, jogos e memes.",creditsAll:"Todos os créditos",fromPlugin:"Do plug-in {name}",addons:"De outros pl\
+ug-ins",addonsHelp:"Desative um e nada dele fica aqui. O que foi comprado é guardado.",addonTells:"Conta a eles o que está acontecendo.",brings_places:"lugares",brings_outfits:"r\
+oupas",brings_colours:"cores",brings_snacks:"petiscos",brings_tricks:"truques",brings_mascots:"mascotes",forget:"Todos para casa",forgetHelp:"Depois de terem sido arrastados",forgetDo:"\
+Mandar"},texts:{"A small boulder with a big hat":"Uma pedrinha com um chapelão","the mascot of Basalt":"o mascote do Basalt","the Basalt project":"o projeto Basalt","Ember crystal":"\
+Cristal de brasa","Frost crystal":"Cristal de gelo",Amethyst:"Ametista","Slice of cake":"Fatia de bolo","Mug of lava":"Caneca de lava",Scroll:"Pergaminho",Marshmallow:"Marshmallow",
+Star:"Estrela",Present:"Presente",Book:"Livro","Strange mushroom":"Cogumelo estranho","Sleeping pebble":"Pedrinha dormindo","Orange hat":"Chapéu laranja","Woolly hat":"Gorro de lã",
+"Frost hat":"Chapéu de gelo","Santa hat":"Gorro de Natal","Straw hat":"Chapéu de palha","Party hat":"Chapéu de festa","Apprentice hat":"Chapéu de aprendiz","Top hat":"Cartola",
+"Miner helmet":"Capacete de mineiro","Pilgrim hat":"Chapéu de andarilho",Flowers:"Flores",Crown:"Coroa","No hat":"Sem chapéu","Midnight hat":"Chapéu da meia-noite","Meadow hat":"\
+Chapéu do campo","Hat with ears":"Chapéu com orelhas","Hat of leaves":"Chapéu de folhas","Pumpkin head":"Cabeça de abóbora","Blue scarf":"Cachecol azul","Bow tie":"Gravata-bor\
+boleta",Amulet:"Amuleto","Jester collar":"Gola de bobo da corte",Neckerchief:"Lenço de pescoço","Golden bell":"Guizo dourado","Flower garland":"Colar de flores","Potion on a cord":"\
+Poção no cordão","Long beard":"Barba comprida","Ember staff":"Cajado de brasa","Lantern staff":"Cajado lanterna","Ice staff":"Cajado de gelo","Candy cane":"Bengala doce","Living\
+ staff":"Cajado vivo","Amethyst staff":"Cajado de ametista","Moon staff":"Cajado da lua","Heart staff":"Cajado de coração","Ice lolly staff":"Cajado de picolé",Overgrown:"Cobert\
+o de mato","Hooded knight":"Cavaleiro de capuz","Rock hero":"Herói de pedra","Disco ball":"Globo de discoteca","Rose crystal":"Cristal rosa","Cactus in bloom":"Cacto em flor","Fre\
+sh from the egg":"Recém-saído do ovo","Beach ball":"Bola de praia",Acorn:"Bolota","Bubbling cauldron":"Caldeirão borbu­lhante",Snowman:"Boneco de neve","Christmas pudding":"Pud\
+im de Natal","Star postie":"Carteiro das estrelas","Court wizard":"Mago da corte","Court jester":"Bobo da corte","The king":"O rei","Knight on a horse":"Cavaleiro a cavalo",Admiral:"\
+Almirante",Castle:"Castelo",Minstrel:"Menestrel","Throne room":"Sala do trono","The other end of it":"A outra ponta","A knight has to practise":"Um cavaleiro precisa treinar","Land\
+ in sight":"Terra à vista","The admiral is looking for an island":"O almirante procura uma ilha","One shot for the king":"Um tiro pelo rei","A castle has its own way to say good d\
+ay":"Um castelo dá bom-dia do seu jeito","Requests are not taken":"Não aceita pedidos","The minstrel only knows one song":"O menestrel só sabe uma música","By order of the king":"\
+Por ordem do rei","It is a very long letter":"É uma carta muito longa","His Majesty is not impressed":"Sua Majestade não se impressionou","The bird has practised for days":"O pás\
+saro ensaiou por dias","Five at once":"Cinco de uma vez","The jester has something up his sleeve":"O bobo da corte tem algo na manga","He saw it coming":"Ele previu isso","The ball\
+ on his staff knows more than he does":"A bola do cajado sabe mais do que ele",Lava:"Lava","Blue flame":"Chama azul","Green flame":"Chama verde","Violet flame":"Chama roxa","Shake \
+the ground":"Tremer o chão","Roll along":"Rolar por aí","Be the boulder":"Ser a pedra","Load a model":"Carregar um modelo","Juggle sparks":"Malabarismo com faíscas","Light a cam\
+pfire":"Acender uma fogueira","You shall not pass":"Você não vai passar","On a bridge, long ago":"Numa ponte, faz muito tempo","Went the distance":"Foi até o fim","All those sta\
+irs":"Todos aqueles degraus","From an island":"De uma ilha","It is, after all, an easter egg":"Afinal, é um easter egg","The sword in the stone":"A espada na pedra","Only one can \
+pull it out":"Só um consegue tirar","The temple of the boulder":"O templo da pedra",Run:"Corra","The apprentice":"O aprendiz","He asked for help with the cleaning":"Ele pediu ajud\
+a na faxina","An elegant staff":"Um cajado elegante","From a more civilized age":"De uma época mais civilizada","All six stones":"As seis pedras","Perfectly balanced":"Em perfeito\
+ equilíbrio","One must imagine him happy":"É preciso imaginá-lo feliz","Almost at the top":"Quase no topo","Flew past the moon":"Voou na frente da lua","He phones home":"Ele tel\
+efona para casa","Made a wish":"Fez um pedido","Catch it before it is gone":"Pegue antes que ela suma","Rock meets wall":"Uma pedra encontra uma parede","Throw him at the side of t\
+he window, hard":"Jogue contra a lateral da janela, com força","Went to space":"Foi ao espaço","Throw him straight up, out of sight":"Jogue reto para cima, até sumir","Stop, thi\
+ef":"Pega ladrão","Somebody wants his star":"Alguém quer a estrela dele","Met the lodger":"Conheceu o inquilino","Something lives in the hat":"Alguma coisa mora no chapéu","Too \
+hot":"Quente demais","It gets warm in there":"Faz calor lá dentro","Hit by a snowball":"Levou uma bola de neve","He needs a winter hat":"Ele precisa de um chapéu de inverno","Thr\
+ew a party":"Deu uma festa","Everybody is invited":"Todos estão convidados","Really big":"Grande de verdade","He heard you call him small":"Ele ouviu você dizer que ele é pequeno",
+"The scarf trick":"O truque do cachecol","There is always more":"Sempre tem mais","Heard a rock joke":"Ouviu uma piada de pedra","He has been practising":"Ele andou treinando","Rai\
+ning pebbles":"Está chovendo pedrinha","Look up":"Olhe para cima","What is inside":"O que tem dentro","A crack in the rock":"Uma rachadura na pedra","The floor is lava":"O chão é \
+lava","Everybody else would mind":"Incomodaria qualquer outro","Behind you":"Atrás de você","Do you hear a fuse?":"Ouviu um pavio?","Always the same":"Sempre a mesma","Rock, pape\
+r, scissors":"Pedra, papel e tesoura","The fifth one":"O quinto","There is still room in the mountain":"Ainda tem lugar na montanha","Under pressure":"Sob pressão","What coal turn\
+s into":"O que o carvão vira","First secret":"Primeiro segredo","Find one secret":"Encontre um segredo","Halfway there":"Metade do caminho","Find half of the secrets":"Encontre me\
+tade dos segredos","Nothing left to hide":"Nada mais a esconder","Find every secret":"Encontre todos os segredos","First meal":"Primeira refeição","Give one snack":"Dê um petisco",
+"Good cook":"Bom cozinheiro","Give 50 snacks":"Dê 50 petiscos","Tried everything":"Provou de tudo","Give every kind of snack":"Dê cada tipo de petisco","Show and tell":"Olha o qu\
+e eu trouxe","Tickle fight":"Guerra de cócegas","Good throw":"Bom arremesso","Pass the ball 10 times":"Jogue bola com ele 10 vezes","Rude awakening":"Um despertar brusco","Full ho\
+use":"Casa cheia","See five little helpers at once":"Veja cinco ajudantes de uma vez","Finish 100 answers together":"Terminem 100 respostas juntos","Party animal":"Festeiro","Be at\
+ 5 parties with the others":"Esteja em 5 festas com os outros","Best friends":"Melhores amigos","Become friends with one of the others":"Fique amigo de um dos outros","Thank you, t\
+hank you":"Obrigado, obrigado","Steal the show in somebody else's secret":"Roube a cena no segredo de outro","Everybody say cheese":"Digam xis","Be in 3 group photos":"Esteja em 3 \
+fotos de grupo","Ready or not":"Prontos ou não","Be the last one found at hide and seek":"Seja o último encontrado no esconde-esconde","Top scorer":"Artilheiro","Score 5 goals":"\
+Marque 5 gols","Did not see it coming":"Não viu chegando","Get bowled over by something big":"Ser atropelado por algo grande","Good company":"Boa companhia","Meet on 7 days in a r\
+ow":"Vejam-se 7 dias seguidos","Dressed for everything":"Vestido para tudo","Try on every outfit that is there all year":"Experimente cada roupa que existe o ano todo","Finders kee\
+pers":"Achado não é roubado","Bring you 10 coins":"Traz 10 moedas para você","All grown up":"Cresceu","Reach level 20":"Chegue ao nível 20","Film night":"Noite de cinema","See \
+all nine famous scenes":"Veja as nove cenas famosas","Served hot":"Servido quente","Give him 10 mugs of lava":"Dê a ele 10 canecas de lava","Campfire stories":"Histórias na foguei\
+ra","Toast 5 marshmallows":"Asse 5 marshmallows","Pebble whisperer":"O encantador de pedrinhas","Wake 5 sleeping pebbles":"Acorde 5 pedrinhas dormindo","Patience of a stone":"Paciê\
+ncia de pedra","Watch him stack stones 3 times":"Veja-o empilhar pedras 3 vezes","Rock and throw":"Arremesso de pedra","Throw him into a wall and into space":"Jogue-o contra uma pa\
+rede e no espaço","Whoever reads this is warm-hearted.":"Quem lê isto tem um coração quente.","Water the moss one. It gets grumpy.":"Regue o que tem musgo. Ele fica rabugento.",
+"A smaller model that fits beats a bigger one that swaps.":"Um modelo pequeno que cabe ganha de um grande que não cabe.","Good answers cool slowly.":"Boas respostas esfriam devaga\
+r.","Commit before you experiment.":"Faça commit antes de experimentar.","The bug is in the line you are sure about.":"O bug está na linha de que você tem certeza.","It is a sho\
+pping list. Hats, mostly.":"É uma lista de compras. Quase só chapéus.","Rocks do not float.":"Pedras não flutuam.","The Wildcard Pipeline chameleon":"O camaleão do Wildcard Pip\
+eline",Apple:"Maçã",Cookie:"Biscoito",Strawberry:"Morango",Chilli:"Pimenta","Mug of coffee":"Caneca de café","Pot of paint":"Balde de tinta",Radio:"Rádio",Dice:"Dado",Wildcard:"\
+Curinga","Snow globe":"Globo de neve",Balloon:"Balão",Mushroom:"Cogumelo",Leaf:"Folha","Just scales":"Só escamas","Striped scarf":"Cachecol listrado",Bandana:"Bandana",Bumblebee:"\
+Abelhão","Propeller cap":"Boné de hélice","Gold medal":"Medalha de ouro",Ninja:"Ninja","Spider suit":"Roupa de aranha","Star glasses":"Óculos de estrela",Cupid:"Cupido",Ladybird:"\
+Joaninha","Bunny ears":"Orelhas de coelho","On holiday":"De férias",Toadstool:"Cogumelo venenoso","Bare bones":"Só ossos",Fireworks:"Fogos de artifício","Heart glasses":"Óculos \
+de coração","Flower wreath":"Coroa de flores","Freshly hatched":"Recém-nascido","Flower necklace":"Colar de flores","Autumn leaves":"Folhas de outono","Witch hat":"Chapéu de bru\
+xa",Reindeer:"Rena",Green:"Verde",Teal:"Verde-azulado",Amber:"Âmbar",Pink:"Rosa",Violet:"Violeta",Coral:"Coral",Blue:"Azul","Hang from the top":"Pendurar-se lá no alto","Lose the\
+ yarn":"Perder o novelo","Blow a bubble":"Soprar uma bolha","Paint something":"Pintar algo","Go fishing":"Ir pescar","Party blower":"Língua de sogra",Glasses:"Óculos","Swings by":"\
+Passa balançando","Someone has been practising on his tail":"Alguém andou treinando com o rabo","Late for something":"Atrasado para alguma coisa","He was in a hurry":"Ele estava \
+com pressa","Taken for a ride":"Levado para passear","They only wanted to say hello":"Só queriam dizer oi","A family outing":"Um passeio em família","The last one is always late":"\
+O último está sempre atrasado","Built on his back":"Construído nas costas dele","It was never going to hold":"Nunca ia aguentar",Boo:"Bu","Something creeps up behind him":"Algo \
+chega de mansinho por trás","Not a fly":"Não é uma mosca","Keep your pointer close to him":"Deixe o ponteiro perto dele","A strange egg":"Um ovo estranho","Who is in there?":"Qu\
+em está aí dentro?","Runaway yarn":"Novelo em fuga","It is much bigger than he is":"É bem maior que ele","Snowed under":"Coberto de neve","Give him the Santa hat first":"Primeir\
+o dê a ele o gorro de Natal","Shark?":"Um tubarão?","Look closer":"Olhe melhor","Out of the hat":"Da cartola","He does not know how either":"Ele também não sabe como","Lights o\
+ut":"Luzes apagadas","Something shiny comes down":"Algo brilhante está descendo","Paper plane":"Avião de papel","Two of them found your notes":"Dois deles acharam suas anotações",
+"In a soap bubble":"Numa bolha de sabão","Up he goes":"E lá vai ele","Rollo Claus":"Rollo Noel","The Santa hat on, and presents to bring":"Com o gorro de Natal e presentes para e\
+ntregar","Eyes in the dark":"Olhos no escuro","Someone is watching you":"Alguém está olhando para você","Solid gold":"Ouro maciço","He is worth more today":"Hoje ele vale mais",
+"That was not a fly":"Aquilo não era uma mosca","He should look before he eats":"Ele devia olhar antes de comer","That was not a rabbit":"Aquilo não era um coelho","Never trust t\
+he hat (1 of 3)":"Nunca confie na cartola (1 de 3)","It has arms":"Tem braços","Never trust the hat (2 of 3)":"Nunca confie na cartola (2 de 3)","On a spring":"Numa mola","Never t\
+rust the hat (3 of 3)":"Nunca confie na cartola (3 de 3)","Takes his time":"Sem pressa nenhuma","Everything gets very slow":"Tudo fica muito lento","Something enormous":"Algo enorm\
+e","The ground shakes":"O chão treme","Through the pipe":"Pelo cano","It comes out somewhere else":"Ele sai em outro lugar","Eats all the dots":"Come todos os pontos","Round and h\
+ungry":"Redondo e com fome","No internet":"Sem internet","What he does when the connection is gone":"O que ele faz quando a conexão cai","Secret agent":"Agente secreto","Nobody to\
+uches the floor":"Ninguém toca o chão","Well dressed":"Bem-vestido","Try on every hat":"Experimente todos os chapéus","Never trust the hat":"Nunca confie na cartola","See all th\
+ree things that live in it":"Veja as três coisas que moram nela","Coffee break":"Pausa para o café","Give him 10 coffees":"Dê 10 cafés a ele","Something bit":"Mordeu a isca","S\
+ee him catch a fish":"Veja-o pegar um peixe","Not his day":"Não é o dia dele","See him catch nothing 5 times":"Veja-o não pescar nada 5 vezes","Every colour":"Todas as cores","T\
+ry on all of his colours":"Experimente todas as cores dele","Every wildcard is a small surprise.":"Todo curinga é uma pequena surpresa.","If in doubt, change colour.":"Na dúvida, \
+mude de cor.","Patience catches the fly.":"A paciência pega a mosca.","A capybara, and the bird that lives on him":"Uma capivara e o pássaro que mora nela","Slice of melon":"Fati\
+a de melão","Corn cob":"Espiga de milho",Grass:"Capim",Yuzu:"Yuzu","Bowl of tea":"Tigela de chá","Bucket for a bath":"Balde para um banho","Sheet of music":"Partitura",Ball:"Bola",
+"Water lily":"Vitória-régia",Basket:"Cesta","Just the bird":"Só o pássaro","Yuzu on top":"Yuzu na cabeça","Woolly hats":"Gorros de lã",Scarf:"Cachecol","Santa hats":"Gorros d\
+e Natal","Straw hats":"Chapéus de palha","Bath towels":"Toalhas de banho","Garland of flowers":"Guirlanda de flores","Flower crowns":"Coroas de flores","Top hats":"Cartolas","Litt\
+le bell":"Sininho","Party hats":"Chapéus de festa","Cowboy hats":"Chapéus de caubói",Crowns:"Coroas","Golden bow tie":"Gravata-borboleta dourada","A rose for two":"Uma rosa para\
+ dois","Bird's nest":"Ninho de pássaro","Easter basket":"Cesta de Páscoa","Swimming ring":"Boia","Cape of leaves":"Capa de folhas","Mummy and ghost":"Múmia e fantasma","Frog sui\
+ts":"Fantasias de sapo","Iron suits":"Armaduras de ferro","Little horns":"Chifrinhos","Lucky pig":"Porquinho da sorte","A present for you":"Um presente para você",Butterfly:"Borbo\
+leta",Bunny:"Coelhinho",Watermelon:"Melancia",Hedgehog:"Ouriço",Sheep:"Ovelha",Brown:"Marrom",Sand:"Areia",Cocoa:"Cacau",Slate:"Ardósia",Mint:"Menta",Rose:"Rosa",Snow:"Neve","Run\
+ a bath":"Preparar um banho","Let the bird sing":"Deixar o pássaro cantar","Balance oranges":"Equilibrar laranjas","Do nothing":"Não fazer nada","Build a tower":"Construir uma to\
+rre","The bus is late":"O ônibus está atrasado","Two of them wait in the rain":"Dois deles esperam na chuva","A box of chocolates":"Uma caixa de chocolates","You never know what \
+you are going to get":"Você nunca sabe o que vai pegar","The big one":"A onda grande","He has waited for this wave all his life":"Ele esperou essa onda a vida toda","What is he th\
+inking":"No que ele está pensando","Everybody comes to Paris to see him":"Todo mundo vem a Paris para vê-lo","Adventure is up there":"A aventura está lá em cima","The bird boug\
+ht a few balloons":"O pássaro comprou uns balões","Two lines at once":"Duas linhas de uma vez","Somebody drops things on him, in the right order":"Alguém fica soltando coisas nel\
+e, na ordem certa","A visitor from far away":"Um visitante de muito longe","It is black, it is tall and it says nothing":"É preto, é alto e não diz nada","Pulls up":"Estaciona n\
+a frente","He has a car now":"Agora ele tem um carro","One noodle, two ends":"Um macarrão, duas pontas","A beautiful night for a plate of spaghetti":"Uma bela noite para um prato \
+de espaguete","Something is coming":"Algo está vindo","Watch the water in the glass":"Olhe a água no copo","A present for the city":"Um presente para a cidade","Do not look insid\
+e":"Não olhe dentro","An ancient wonder":"Uma maravilha antiga","He has been lying there for a very long time":"Ele está deitado ali há muito tempo","Never looks back":"Nunca ol\
+ha para trás","Cool capybaras do not":"Capivaras descoladas não olham","Everything is fine":"Está tudo bem","It is a bit warm in here":"Está meio quente aqui dentro","King of t\
+he pond":"O rei da lagoa","On the front of a very big ship":"Na proa de um navio muito grande","Everything the light touches":"Tudo o que a luz toca","One day all this will belong \
+to the bird":"Um dia tudo isto será do pássaro",Enlightened:"Iluminado","He has let go of everything":"Ele se desapegou de tudo","Slow motion at the beach":"Câmera lenta na praia",
+"He is on duty today":"Hoje ele está de plantão","High noon":"Matar ou morrer","This pond is not big enough for both":"Esta lagoa é pequena demais para os dois","Dive, dive, div\
+e":"Mergulhar, mergulhar","He goes below":"Lá vai ele para baixo","The tower of yuzus":"A torre de yuzus","The bird has a plan and he holds still":"O pássaro tem um plano e ele nã\
+o vai se mexer",Popular:"Popular","The bird told its friends":"O pássaro contou aos amigos","High water":"Maré alta","He does not mind at all":"Ele não se importa nem um pouco",
+"One in a hundred":"Um em cem","It rains fruit. Catch the golden one":"Está chovendo fruta. Pegue a dourada","Made friends with the wall":"Fez amizade com a parede","Did not come \
+back alone":"Não voltou sozinho","A snowflake on his nose":"Um floco de neve no nariz","He needs something warm to wear":"Ele precisa de algo quentinho","Snowed in":"Debaixo da ne\
+ve","Dress him for a whole day in the snow":"Vista-o para um dia inteiro na neve","Squeaky clean":"Limpinho","Run him 10 baths":"Prepare 10 banhos para ele","Tea time":"Hora do chá",
+"Give him 10 bowls of tea":"Dê a ele 10 tigelas de chá","Room for one more":"Lugar para mais um","Open 5 baskets":"Abra 5 cestas","End of discussion":"Fim da discussão","Make hi\
+m sit down 5 times":"Faça-o sentar 5 vezes","Did not mind":"Não se importou","Star of the show":"A estrela do show","See five of his famous scenes":"Veja cinco das cenas famosas \
+dele","Every coat":"Todas as pelagens","Hats for two":"Chapéus para dois","It will compile when it compiles.":"Vai compilar quando compilar.","Have you tried sitting in warm water\
+?":"Já tentou sentar em água quente?","The bird says hi.":"O pássaro manda um oi.","No rush.":"Sem pressa.","Everyone is welcome here.":"Todos são bem-vindos aqui.","He is not \
+asleep. He is reviewing.":"Ele não está dormindo. Está revisando.","A goose. He knows what he did":"Um ganso. Ele sabe o que fez","Desktop Goose and Untitled Goose Game":"Deskto\
+p Goose e Untitled Goose Game",Bread:"Pão",Fish:"Peixe","Somebody's shoe":"O sapato de alguém","A note":"Um bilhete",Feather:"Pena","An egg":"Um ovo","Bucket of water":"Balde de \
+água","Your key":"Sua chave","Just feathers":"Só penas","Office tie":"Gravata de escritório","Winter scarf":"Cachecol de inverno","Sailor hat":"Boina de marinheiro","Glitter top\
+ hat":"Cartola brilhante","Love letters":"Cartas de amor","Rain hat and boots":"Chapéu de chuva e botas","Egg shell":"Casca de ovo","Cap and sunglasses":"Boné e óculos escuros",
+"Flat cap and scarf":"Boina e cachecol","Vampire cape":"Capa de vampiro","Bee suit":"Fantasia de abelha","Hero of the night":"Herói da noite",Peacock:"Pavão","Dipped strawberry":"\
+Morango com chocolate",Daisy:"Margarida","Mother hen":"Mamãe galinha",Flamingo:"Flamingo","Fox in disguise":"Raposa disfarçada","Bed sheet ghost":"Fantasma de lençol",Penguin:"P\
+inguim","Christmas tree":"Árvore de Natal",White:"Branco",Greylag:"Ganso-bravo",Blossom:"Flor de cerejeira",Lilac:"Lilás","Black swan":"Cisne negro","Golden goose":"Ganso dourado",
+"Fly a round":"Voar uma volta","Fly into the window":"Voar contra a janela",HONK:"HONK",Dance:"Dançar","Jump in a puddle":"Pular numa poça","Chase somebody":"Perseguir alguém","\
+Honk somebody awake":"Acordar alguém grasnando","Steal a fish":"Roubar um peixe","Somebody's father":"O pai de alguém","He breathes a bit heavily today":"Hoje ele está respirando\
+ meio alto","All the way to the north":"Até lá no norte","A very small boy wants to see the country":"Um menino bem pequeno quer ver o país","Never going to give you up":"Never \
+gonna give you up","You know the rules, and so does he":"Você conhece as regras, e ele também","Here is Gus":"Olha o Gus aí","The door is locked. That will not stop him":"A port\
+a está trancada. Isso não vai impedi-lo","The crane kick":"O chute da garça","If he does it right, nobody can defend":"Se ele fizer direito, ninguém consegue se defender","His \
+precious":"O precioso dele","One ring to honk them all":"Um anel para grasnar a todos","One more try":"Mais uma tentativa","Mind the gap":"Cuidado com o vão","Singing in the puddl\
+es":"Cantando nas poças","What a glorious feeling":"Que sensação maravilhosa","Make way":"Abram caminho","Somebody small has to cross the road":"Alguém pequeno precisa atravessa\
+r a rua","King of the skyline":"O rei do arranha-céu","He climbed the tallest building he could find":"Ele subiu no prédio mais alto que achou","A very famous painting":"Um quadr\
+o muito famoso","It hangs in Oslo, usually without a goose":"Fica em Oslo, normalmente sem ganso","He has your pointer":"Ele pegou seu ponteiro","Do not leave things lying around":"\
+Não deixe coisas por aí","Home delivery":"Entrega em domicílio","He found it on the internet":"Ele achou na internet","Nobody knows where he got it":"Ninguém sabe onde ele arran\
+jou","Everybody stay calm":"Todo mundo calmo","Just a box":"Só uma caixa","Nothing to see here":"Não há nada para ver aqui","What he sees in the mirror":"O que ele vê no espelho",
+"He is very sure of himself":"Ele tem muita certeza de si","Swan for a day":"Cisne por um dia","He has always wanted to dance":"Ele sempre quis dançar","Talk to me, goose":"Fale c\
+omigo, Goose","He has a need for speed":"Ele precisa de velocidade","Launched at the pigs":"Lançado nos porcos","They took the eggs":"Eles levaram os ovos","It is laughing at you":"\
+Está rindo de você","Something hides in the reeds":"Algo se esconde nos juncos","The golden egg":"O ovo de ouro","An old story, and he is in it":"Uma história antiga, e ele está \
+nela","Wrong flock":"Bando errado","Every autumn they fly past":"Eles passam voando todo outono","The choir":"O coral","They have been practising":"Eles andaram ensaiando","A feath\
+er for you":"Uma pena para você","Catch it before it lands":"Pegue antes que caia no chão","Goose meets wall":"Um ganso encontra uma parede","Higher than geese go":"Mais alto do \
+que os gansos vão","First snow":"Primeira neve","A friend made of snow":"Um amigo de neve",Honk:"Honk","Hear him honk 25 times":"Ouça-o grasnar 25 vezes","Shoe collection":"Coleç\
+ão de sapatos","Give him 5 shoes":"Dê 5 sapatos a ele","Mother goose":"Mamãe gansa","Hatch 5 eggs":"Choque 5 ovos","Where are my keys":"Cadê minhas chaves","Let him bury your k\
+ey 5 times":"Deixe-o enterrar sua chave 5 vezes","Not that kind of flying":"Não esse tipo de voo","A horrible day":"Um dia horrível","See him steal, sneak and wave a knife":"Veja\
+-o furtar, andar de fininho e brandir uma faca","Every feather":"Todas as penas","Honk.":"Honk.","Your bread or your semicolons.":"Seu pão ou seus pontos e vírgulas.","I moved on\
+e of your brackets. Good luck.":"Mudei um dos seus parênteses de lugar. Boa sorte.","It was like that when I got here.":"Já estava assim quando cheguei.","Peace was never an opti\
+on in this meeting.":"A paz nunca foi uma opção nesta reunião.","This desk is mine now.":"Esta mesa agora é minha.","Oh. Right. Wings.":"Ah. É. Asas.","I can FLY?":"Eu sei VOA\
+R?","Meant to do that.":"Foi de propósito.","Nearly forgot.":"Quase esqueci.","Who put that there?":"Quem colocou isso aí?","I meant to do that.":"Eu quis fazer isso.","That air \
+was hard.":"Aquele ar estava duro.","HONK. Move it.":"HONK. Sai.","Nobody saw that.":"Ninguém viu isso.","Our take on DeepSeek: a small whale. Everything you lose is probably in h\
+im":"Nossa versão do DeepSeek: uma baleia pequena. Tudo o que você perde deve estar dentro dela","the DeepSeek whale":"a baleia do DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"\
+a baleia do Docker",Shrimp:"Camarão","Bowl of krill":"Tigela de krill",Kelp:"Alga",Sushi:"Sushi","Ice cream":"Sorvete",Seashell:"Concha","Message in a bottle":"Mensagem na garrafa",
+"Toy boat":"Barquinho","Rubber duck":"Patinho de borracha",Starfish:"Estrela-do-mar",Anchor:"Âncora",Umbrella:"Guarda-chuva","A clam":"Um marisco","Just whale":"Só a baleia","Bow\
+ on his tail":"Laço na cauda",Snorkel:"Snorkel","Tail scarf":"Cachecol de cauda","Bobble hat":"Gorro com pompom",Monocle:"Monóculo","Life ring":"Boia salva-vidas","Flowers on his\
+ tail":"Flores na cauda","Pirate hat":"Chapéu de pirata",Octopus:"Polvo","Viking helmet":"Capacete viking","King of whales":"Rei das baleias","Night of fireworks":"Noite de fogos",
+"Cupid, hit by his own arrow":"Cupido, acertado pela própria flecha","Meadow with a bee":"Campina com uma abelha","Painted egg":"Ovo pintado","Desert island":"Ilha deserta","Toads\
+tool with a snail":"Cogumelo com um caracol",Skeleton:"Esqueleto","New Year rocket":"Foguete de Ano-Novo","Three heart balloons":"Três balões de coração","Giant tulip":"Tulipa \
+gigante","Straw hat with a cocktail umbrella":"Chapéu de palha com guarda-solzinho","Autumn umbrella":"Guarda-chuva de outono",Gingerbread:"Pão de gengibre","Big green smasher":"\
+Grandão verde e forte","Yellow submarine":"Submarino amarelo",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narval",Lagoon:"Lagoa","Deep sea":"Mar profundo","There he blows":"Lá vem o jato",
+"Belly flop":"Barrigada","Sing something":"Cantar algo","Face and tail":"Rosto e cauda","Call him Ishmael":"Chamem-no de Ismael","Somebody has been looking for him for years":"Algu\
+ém procura por ele há anos","So that is where it went":"Então era aí que estava","He has eaten something large":"Ele comeu algo grande","Somebody lives in there":"Alguém mora l\
+á dentro","There is a light on":"Tem uma luz acesa","Oh no, not again":"Ah, não, de novo não","He gets to think about life, briefly":"Ele tem tempo de pensar na vida, rapidinho",
+"Free at last":"Enfim livre","One big jump, one small friend":"Um grande salto, um pequeno amigo","Over capacity":"Acima da capacidade","Too many people came at once":"Veio gente d\
+emais de uma vez","Too much air":"Ar demais","He holds his breath for too long":"Ele prende a respiração por tempo demais","A song you cannot get rid of":"Uma música que não sai \
+da cabeça","It was everywhere in 2011":"Estava em todo lugar em 2011","It was this big":"Ele era deste tamanho","He went fishing":"Ele foi pescar","The deepest voice":"A voz mais \
+grave","A great evening at the opera":"Uma grande noite na ópera","Somebody answers":"Alguém responde","He sings every night, to nobody":"Ele canta toda noite, para ninguém","Yo\
+u would not like him hungry":"Você não ia gostar dele com fome","Somebody took the last shrimp":"Alguém pegou o último camarão","It works on his back":"Roda nas costas dele","\
+Somebody needed a place to stack things":"Alguém precisava de um lugar para empilhar coisas","The long one":"A comprida","He is waiting for one special piece":"Ele espera uma peça\
+ bem específica","Big in the city":"Gigante na cidade","People run, and one helicopter comes":"As pessoas correm e um helicóptero chega","Somebody speaks whale":"Alguém fala bale\
+iês","A small fish with a big accent":"Um peixinho com um sotaque forte","He used to be a lamp":"Antigamente ele era uma lâmpada","It happens right before the film":"Acontece log\
+o antes do filme","One move":"Um único movimento","An old master taught him to stand on one leg. He has none":"Um velho mestre ensinou a ficar numa perna só. Ele não tem nenhuma",
+"The night bus is late":"O ônibus da noite está atrasado","It rains, and he is not waiting alone":"Está chovendo, e ele não espera sozinho","One noodle for two":"Um macarrão pa\
+ra dois","A dinner by candlelight, without the candle":"Um jantar à luz de velas, sem a vela","Walk without rhythm":"Anda sem ritmo","Something moves under the sand":"Algo se mexe\
+ debaixo da areia","The call was for him":"A ligação era para ele","Something up there waits for an answer":"Algo lá em cima espera uma resposta","The night whales fly":"A noite\
+ em que as baleias voam","It happens once a year, when nobody looks":"Acontece uma vez por ano, quando ninguém está olhando","Every last bubble":"Até a última bolha","Do not le\
+t one of them get away":"Não deixe nenhuma escapar","Whale meets glass":"Uma baleia encontra um vidro","The sea above the sea":"O mar em cima do mar","It was colder than he though\
+t":"Estava mais frio do que ele pensava","A whale made of snow":"Uma baleia de neve","Thar he blows":"Lá vai ela soprando","See his fountain 25 times":"Veja o jato dele 25 vezes",
+"Only 40 million to go":"Só faltam 40 milhões","Give him 10 bowls of krill":"Dê a ele 10 tigelas de krill","Pen pals":"Amigos por carta","Give him 5 bottles":"Dê 5 garrafas a el\
+e","A whole pod":"O bando inteiro","Open 5 clams":"Abra 5 mariscos","A hat for every wave":"Um chapéu para cada onda","Bath time":"Hora do banho","Give him the duck, the boat and \
+the ball":"Dê a ele o pato, o barco e a bola","Not a flying fish":"Não é um peixe-voador","Throw him into the glass and into space":"Jogue-o contra o vidro e no espaço","What i\
+s in there?":"O que tem lá dentro?","Find out what he has swallowed":"Descubra o que ele engoliu","Seven seas":"Sete mares","It says: send shrimp.":"Diz: mandem camarão.","I ate \
+it. By accident.":"Eu comi. Sem querer.","It is your own message. You wrote it on Tuesday.":"É a sua própria mensagem. Você escreveu na terça.","Dear whale, please give the boa\
+t back.":"Cara baleia, por favor, devolva o barco.","It is empty. That is also an answer.":"Está vazia. Isso também é uma resposta.","I looked into it, deeply. It is deep.":"Pes\
+quisei isso a fundo. É fundo mesmo.","Finally.":"Finalmente.","Our take on Claude: a small block of clay, solid in every sense":"Nossa versão do Claude: um bloquinho de argila, só\
+lido em todos os sentidos","Claude, and on Clawd, the mascot of Claude Code":"Claude e Clawd, o mascote do Claude Code",Anthropic:"Anthropic","Loaf of bread":"Pão de forma","Glass\
+ of water":"Copo de água",Cheese:"Queijo",Waffle:"Waffle","Hot soup":"Sopa quente","Lump of clay":"Bola de argila","Small bricks":"Tijolinhos",Dumbbell:"Haltere","Spirit level":"N\
+ível de bolha","Cup of tea":"Caneca de chá","Yo-yo":"Ioiô",Cactus:"Cacto","Jar of notes":"Pote de bilhetes","Crooked bowl":"Tigela torta","Just clay":"Só argila","Hard hat":"Ca\
+pacete de obra","Traffic cone":"Cone de trânsito","Chef hat":"Chapéu de chef","Tungsten cube":"Cubo de tungstênio",Sunglasses:"Óculos escuros",Moustache:"Bigode",Medal:"Medalha",
+"String of lights":"Varal de luzes","Two bouncing hearts":"Dois corações salti­tantes","Nest with a robin":"Ninho com um sabiá","Bitten chocolate bunny":"Coelho de chocolate mo\
+rdido","Dropped ice cream":"Sorvete caído","Squirrel with an acorn":"Esquilo com uma bolota","Dripping candle":"Vela pingando","Two minutes to midnight":"Dois minutos para a meia-\
+noite","Love letter":"Carta de amor","Window box":"Jardineira","Box of eggs":"Caixa de ovos",Sandcastle:"Castelo de areia","Harvest crate":"Caixote da colheita","Haunted television":"\
+Televisão assombrada","Chimney with a visitor":"Chaminé com visita","Slice of toast":"Fatia de torrada",Shopkeeper:"Lojista","Giant robot":"Robô gigante","Shield captain":"Capit\
+ão com um escudo",Clay:"Argila",Sandstone:"Arenito",Moss:"Musgo",Berry:"Amora","Blue china":"Porcelana azul","Glowing coal":"Carvão em brasa","Drop like a brick":"Cair como um ti\
+jolo","Dance sideways":"Dançar de lado","Go and get glazed":"Ir para a esmaltação","Argue with Nimbo":"Discutir com Nimbo","Face and front":"Rosto e frente","Wonder number eight":"\
+A oitava maravilha","One stone was still missing at the top":"Ainda faltava uma pedra bem no topo","The steady hand":"Mão firme","He only takes one. It is always the wrong one":"E\
+le só pega uma. É sempre a errada","One star, bad copper":"Uma estrela, cobre ruim","The oldest complaint in the world has reached him":"A reclamação mais antiga do mundo chegou \
+até ele","Guarded for two thousand years":"Guardado por dois mil anos","He has a lot of cousins under a field":"Ele tem muitos primos debaixo de um campo","The claw has chosen":"A\
+ garra escolheu","He looks up, and is full of hope":"Ele olha para cima, cheio de esperança","The crabs are gone":"Os caranguejos foram embora","Somebody has to keep the beach dan\
+cing":"Alguém tem que manter a praia dançando","His best friend floats away":"O melhor amigo dele vai embora boiando","He has been on the island for too long":"Ele está na ilha h\
+á tempo demais","Four red shoes":"Quatro sapatos vermelhos","Follow the road. He has the shoes for it":"Siga a estrada. Ele tem os sapatos para isso","Just another one":"Só mais u\
+m","He did not need any education":"Ele não precisava de educação","Good for one coin":"Vale uma moeda","He hangs around until somebody jumps":"Ele fica por ali até alguém pular",
+"The word on his forehead":"A palavra na testa dele","An old story from Prague":"Uma velha história de Praga","Thinking since 1904":"Pensando desde 1904","He sits down and turns i\
+nto art":"Ele senta e vira arte","You cannot touch this":"Isto não se toca","The trousers came first":"As calças chegaram primeiro","Forty-three quintillion ways":"Quarenta e trê\
+s quintilhões de maneiras","And only one of them is right":"E só uma é a certa","The cube is his friend":"O cubo é amigo dele","Speedy thing goes in, speedy thing comes out":"O\
+ que entra rápido sai rápido","Two thousand years later":"Dois mil anos depois","Dig carefully, he is asleep":"Cave com cuidado, ele está dormindo","Who pushed the first one?":"\
+Quem empurrou o primeiro?","It started a long way from here":"Começou muito longe daqui","Harder than it looks":"Mais difícil do que parece","In cartoons it always hits somebody":"\
+Nos desenhos animados sempre cai em cima de alguém","A thousand degrees":"Mil graus","He goes in dull and comes out shiny":"Entra fosco e sai brilhando","The one with the screen":"\
+Aquele da tela","There is somebody he does not like to talk about":"Tem alguém de quem ele não gosta de falar","A straight tower":"Uma torre reta","Help him, with a steady finger":"\
+Ajude-o, com o dedo firme","Among friends":"Entre amigos","Seen from very far away":"Visto de muito longe","Bricks of snow":"Tijolos de neve","A snowman with corners":"Um boneco de\
+ neve com cantos","He never says no":"Ele nunca diz não","Tell him that two and two is five":"Diga a ele que dois mais dois são cinco","Management of a very small shop":"Gerente \
+de uma loja bem pequena","He sells one thing, and it is heavy":"Ele vende uma coisa só, e é pesada","For one day he was a bridge":"Um dia ele foi uma ponte","It is long, it is or\
+ange, and it is often in the fog":"É comprido, é laranja e vive na neblina","Click, click":"Clique, claque","See him snap his pincers 25 times":"Veja-o bater as pinças 25 vezes",
+"You are what you eat":"Você é o que você come","Give him 5 lumps of clay":"Dê a ele 5 bolas de argila","Building permit":"Alvará de construção","Give him small bricks 10 ti\
+mes":"Dê a ele tijolinhos 10 vezes","Free hugs":"Abraços grátis","Give him the cactus 5 times":"Dê o cacto a ele 5 vezes","A flat place for a hat":"Um lugar plano para um chapé\
+u","Flies like a brick":"Voa como um tijolo","Throw him into the wall and into space":"Jogue-o contra a parede e no espaço","Museum piece":"Peça de museu","Find the pyramid, the \
+army, the thinker and the dig":"Encontre a pirâmide, o exército, o pensador e a escavação","Every glaze":"Todos os esmaltes","It says: this side up.":"Diz: este lado para cima.",
+"I kept this one. It is flat.":"Esta eu guardei. É plana.","Measure twice. Then ask somebody.":"Meça duas vezes. Depois pergunte a alguém.","A list of walls I like. It is long.":"\
+Uma lista de paredes de que gosto. É longa.","Good corners. That is all it says.":"Belos cantos. É só o que diz.","Dear Brick, please get off my foot.":"Caro Brick, por favor, s\
+aia do meu pé.","I do not float.":"Eu não flutuo.","Our take on ChatGPT: a small cloud with a screen for a face":"Nossa versão do ChatGPT: uma nuvem pequena com uma tela no lugar\
+ do rosto","ChatGPT, and on the companion in the Codex app":"ChatGPT e o companheiro do aplicativo Codex",OpenAI:"OpenAI",Battery:"Pilha","Charging cable":"Cabo de recarga","Big dr\
+op of water":"Gota d'água grande",Doughnut:"Donut","A very small cloud":"Uma nuvem bem pequena","Bottled lightning":"Raio na garrafa","Game pad":"Controle","Power bank":"Bateria p\
+ortátil",Pinwheel:"Cata-vento","Thirsty plant":"Planta com sede",Camera:"Câmera","Old chip":"Chip velho","Lost USB stick":"Pen drive perdido","Just cloud":"Só a nuvem","Satellit\
+e dish":"Antena parabólica","Bright idea":"Ideia brilhante","Wizard hat":"Chapéu de mago","Certainly not a goblin":"Com certeza não é um goblin",Headset:"Headset","Sticky notes":"\
+Notas adesivas","Lightning earrings":"Brincos de raio","Decorated antlers":"Galhada decorada","Hit by an arrow":"Acertado por uma flecha","Weather frog":"Sapo do tempo","Three chic\
+ks":"Três pintinhos","Flamingo on one leg":"Flamingo numa perna só","Sleepy owl":"Coruja sonolenta","A very small ghost":"Um fantasma bem pequeno","Paper lantern":"Lanterna de pa\
+pel","Candy floss":"Algodão-doce","End of the rainbow":"Ponta do arco-íris","Bush with hidden eggs":"Arbusto com ovos escondidos","Scoop of ice cream":"Bola de sorvete","Autumn g\
+ale":"Ventania de outono","All brain, no jar":"Só cérebro, sem pote","Father Christmas":"Papai Noel","King of disco":"Rei da discoteca","Still in the box":"Ainda na caixa","Hero \
+of lightning":"Herói do raio",Sky:"Céu","Fair weather":"Tempo bom",Storm:"Tempestade",Dusk:"Entardecer",Terminal:"Terminal","Make it rain":"Fazer chover","One thunderclap":"Um tr\
+ovão","Argue with Brick":"Discutir com Brick","It only wants to help":"Ele só quer ajudar","It looks like you are looking for a secret":"Parece que você está procurando um segred\
+o","The oldest colour of trouble":"A cor mais antiga da encrenca","Have you tried turning him off and on again?":"Já tentou desligar e ligar de novo?","Get off the phone":"Desligu\
+e o telefone","A song from before the internet was quiet":"Uma música de antes de a internet ficar quieta","A very personal question":"Uma pergunta muito pessoal","He has to prove\
+ that he is not one":"Ele precisa provar que não é um","The calmest voice on board":"A voz mais calma a bordo","There is a door he would rather not open":"Tem uma porta que ele p\
+refere não abrir","He will be back":"Ele vai voltar","It gets very hot at the end of the film":"Fica muito quente no fim do filme","Somebody small needs a lift":"Alguém pequeno pr\
+ecisa de carona","Only the pure of heart can ride him":"Só quem tem o coração puro pode montar nele","The management":"A direção","He gets a promotion, and a beard":"Ele é pro\
+movido e ganha uma barba","A man, a kite and a key":"Um homem, uma pipa e uma chave","A bad day to be outside, a good day for science":"Um dia ruim para sair, um dia bom para a ciê\
+ncia","Four minutes past ten":"Dez e quatro","Somebody needs exactly one bolt of lightning":"Alguém precisa de exatamente um raio","There goes the farm":"Adeus, fazenda","He turns\
+ round too fast":"Ele se vira rápido demais","And tomorrow, more of him":"E amanhã, mais dele","It is right after the news":"Vem logo depois do jornal","The wind is from the east":"\
+O vento está vindo do leste","Somebody comes down with a bag and an umbrella":"Alguém desce com uma bolsa e um guarda-chuva","One of the flock":"Um do rebanho","Are they real, or\
+ do they run on batteries?":"São de verdade ou funcionam a pilha?","What do you see in him?":"O que você vê nele?","Lie on the grass and look up":"Deite na grama e olhe para cim\
+a","What he runs on":"O que faz ele funcionar","Look behind the screen":"Olhe atrás da tela","The smallest garden":"O menor jardim","Everybody played it on the bus":"Todo mundo jo\
+gava isto no ônibus","That famous night":"Aquela noite famosa","The sky over a small town, in thick paint":"O céu sobre uma cidadezinha, em tinta grossa","Exactly in the corner":"\
+Bem no canto","Everybody has waited for this in front of a television":"Todo mundo já esperou por isto na frente de uma TV","The one with the corners":"Aquele dos cantos","You hav\
+e won nothing":"Você não ganhou nada","Close them all, quickly":"Feche todos, rápido","Not a scratch":"Nem um arranhão","Higher than weather goes":"Mais alto do que o tempo vai",
+"It comes out white":"Ele sai branco","An angel with no shoulders":"Um anjo sem ombros","A hard question about a berry":"Uma pergunta difícil sobre uma fruta","He can count. Lette\
+rs are something else":"Ele sabe contar. Letras são outra história","A word he may not say":"Uma palavra que ele não pode dizer","He was asked never to talk about them":"Pediram\
+ a ele que nunca falasse deles","Bigger is a feeling":"Maior é um sentimento","He has prepared a slide":"Ele preparou um slide","Chance of rain":"Chance de chuva","See him drizzle\
+ 25 times":"Veja-o garoar 25 vezes","Accept all":"Aceitar todos","Give him 10 cookies":"Dê a ele 10 biscoitos","Green fingers":"Mão boa para plantas","Give him the plant 5 times":"\
+Dê a planta a ele 5 vezes","High score":"Recorde","Give him the game pad 5 times":"Dê o controle a ele 5 vezes","Head in the clouds":"Cabeça nas nuvens","Cloud storage":"Armazen\
+amento na nuvem","Born in the nineties":"Nascido nos anos noventa","Find the paperclip, the blue screen, the phone line and the snake":"Encontre o clipe, a tela azul, a linha telef\
+ônica e a cobra","Every kind of weather":"Todo tipo de tempo","It says: out of memory.":"Diz: memória insuficiente.","Holiday pictures. None of them is mine.":"Fotos de férias. N\
+enhuma é minha.",'A password. It is "password".':"Uma senha. É “senha”.","Final version 2, really final.":"Versão final 2, final mesmo.","It is empty, but it feels backed up\
+.":"Está vazio, mas se sente com backup.","One file: read me. I did.":"Um arquivo: leia-me. Pronto.","I made this.":"Fui eu que fiz.","No.":"Não.","It was blinking.":"Estava pisc\
+ando.","And now there are none.":"E agora não sobrou nenhum.","WHO is small?":"QUEM é pequeno?","Wish received. I put it at the top of the queue.":"Pedido recebido. Vou pôr no co\
+meço da fila.","Granted. Allow three to five eons for delivery.":"Concedido. Prazo de entrega: de três a cinco éons.","Game over. 00288":"Game over. 00288","A five!":"Toca aqui!",
+"He is teething.":"Os dentes dele estão nascendo.","Good wall.":"Bela parede.","He was up there too.":"Ele também estava lá em cima.","That one was a copy. Yours is boring.":"Aq\
+uele era uma cópia. O seu é chato.","Wrong flock.":"Bando errado.","You can keep it. I have hundreds.":"Pode ficar com ela. Tenho centenas.","Houston, honk.":"Houston, honk.","So\
+mebody ate my last shrimp.":"Alguém comeu meu último camarão.","MOBY SMASH.":"MOBY ESMAGA.","It was me. I ate it.":"Fui eu. Eu comi.","It only wanted to hear the song.":"Ele só \
+queria ouvir a música.","Do not tell the goose.":"Não conte ao ganso.","# of #. The rest got away.":"# de #. As outras escaparam.","Those were my best bubbles.":"Eram as minhas m\
+elhores bolhas.","All of them. I am a little bit proud.":"Todas. Estou um tiquinho orgulhoso.","There is glass here. There is always glass.":"Tem vidro aqui. Sempre tem vidro.","It\
+ is just like the sea. But nobody has shrimp.":"É igualzinho ao mar. Mas ninguém tem camarão.","Left a bit. No, the other left.":"Um pouco para a esquerda. Não, a outra esquerda\
+.","And I am the last stone.":"E eu sou a última pedra.","Nobody told me that it was taken.":"Ninguém me disse que estava ocupado.","Four thousand years, and he still pays no ren\
+t.":"Quatro mil anos e ele ainda não paga aluguel.","It is coming. Look happy.":"Está vindo. Façam cara de feliz.","Careful. I am not a prize. Not yet.":"Cuidado. Eu não sou um \
+prêmio. Ainda.","It has chosen the floor.":"Ela escolheu o chão.","He goes to a better place.":"Ele vai para um lugar melhor.","My turn.":"Minha vez.","I weigh more than the mach\
+ine. Everybody is free.":"Peso mais que a máquina. Todo mundo livre.","I weigh more than the machine.":"Peso mais que a máquina.","The music has stopped.":"A música parou.","He \
+has not noticed.":"Ele não percebeu.","Fine. One more.":"Tá bom. Mais um.","Do not touch anything.":"Não toque em nada.","Who was that?":"Quem era?","It was never anybody.":"Nun\
+ca foi ninguém.","One of them moved.":"Um deles se mexeu.","Click, and it falls. Stack them straight.":"Clique e ele cai. Empilhe direitinho.","# of #. I would not live in it.":"#\
+ de #. Eu não moraria aí.","That is not a tower. That is gravel.":"Isso não é uma torre. É cascalho.","Good enough to live in.":"Bom o bastante para morar.","Straight. I am mo\
+ving in.":"Reta. Vou me mudar para cá.","It leans. People will come and take pictures.":"Está torta. As pessoas virão tirar fotos.","He is not even here. That is so like him.":"\
+Ele nem está aqui. Bem a cara dele.","I was here first.":"Eu estava aqui primeiro.","Same time?":"Na mesma hora?","This changes nothing.":"Isto não muda nada.","Hello, wall. You \
+look well.":"Oi, parede. Você está ótima.","From up there you can see one thing that people built. It was me.":"Lá de cima dá para ver uma coisa feita por gente. Era eu.","It \
+got out.":"Ele fugiu.","It bit me. New high score, though.":"Ele me mordeu. Mas novo recorde.","I feel fast today.":"Hoje me sinto rápido.","Do not ask who does the work.":"Não pe\
+rgunte quem faz o trabalho.","Turned me off and on again. A classic.":"Me desligou e ligou de novo. Clássico.","And what do you want?":"E você, o que quer?","Promoted.":"Promovid\
+o.","I only clicked on one thing.":"Eu só cliquei numa coisa.","# of #. I have a new toolbar now.":"# de #. Agora tenho uma barra de ferramentas nova.","I have won eleven telephon\
+es.":"Ganhei onze telefones.","All closed. You are my firewall.":"Todos fechados. Você é meu firewall.","The corner!":"O canto!","He is offline. Typical.":"Ele está offline. Típi\
+co.","Nice corners.":"Belos cantos.","Nice weather.":"Tempo bom.","That tickled.":"Isso fez cócegas.","We never speak of this.":"A gente não fala nisso.","My screen is fine. Nobo\
+dy asked, but it is fine.":"Minha tela está bem. Ninguém perguntou, mas está bem.","Up there I am just fog.":"Lá em cima eu sou só neblina.","Why did the magma leave the volca\
+no? It needed to vent.":"Por que o magma saiu do vulcão? Precisava desabafar.","I would tell you a joke about sediment, but it takes ages to settle.":"Eu contaria uma piada de sed\
+imento, mas ela demora eras para assentar.","What does a rock call its best friend? A boulder brother.":"Como uma pedra chama o melhor amigo? Meu parceiro de pedra.","My favourite \
+music? Rock. My second favourite? Slower rock.":"Minha música favorita? Rock. A segunda? Rock lento.","I am not lazy. I am igneously resting.":"Não sou preguiçoso. Estou petrifica\
+do.","Typical.":"Típico.","I knew it.":"Eu sabia.","Again?":"De novo?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Ei!","Not me!":"Não fui eu!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Arrá!","\
+Really?":"Sério?","Case closed.":"Caso encerrado.","Need help?":"Precisa de ajuda?","Sorry!":"Desculpa!","Oops!":"Ops!","Oh no!":"Ah, não!","Good morning…":"Bom dia…","Yum!":"\
+Nham!","BOO!":"BU!","That is two coins.":"São duas moedas.","I nearly had it. Since 1904.":"Quase consegui. Desde 1904.","The moon is a lamp.":"A lua é uma lâmpada.","You owe me\
+ ten coins.":"Você me deve dez moedas.","You are always wrong.":"Você está sempre errado.","Three.":"Três.","Two.":"Dois.","Only for the pure of heart.":"Só para quem tem o cor\
+ação puro.","Four.":"Quatro.","Five.":"Cinco.","That one is a bin.":"Aquele é uma lixeira.","It has a hat.":"Tem um chapéu.","It was never three.":"Nunca foram três.","Finally\
+ we agree.":"Finalmente concordamos.","I am a brick.":"Eu sou um tijolo.","I am the weather.":"Eu sou o tempo.","Was that the second one?":"Esse foi o segundo?","Missed again.":"Er\
+rei de novo.","Missed.":"Errei.","Got it!":"Peguei!","It was THIS big!":"Era DESTE tamanho!","Me?!":"Eu?!","It was YOU!":"Foi VOCÊ!","Our take on OpenCode: a small house on two le\
+gs, and somebody is home":"Nossa versão do OpenCode: uma casinha com duas pernas, e tem alguém em casa","the OpenCode logo":"o logotipo do OpenCode","the OpenCode project":"o pro\
+jeto OpenCode","We have a pool now.":"Agora a gente tem piscina.","Pie from the window sill":"Torta do parapeito","Very big pickle":"Picles enorme",Sandwich:"Sanduíche","Soup of t\
+he day":"Sopa do dia","Noodles to take away":"Macarrão para viagem",Telescope:"Telescópio","Watering can":"Regador","His own key":"A chave dele","Welcome mat":"Capacho",Record:"D\
+isco","Lost domino":"Dominó perdido","Just the house":"Só a casa",Weathercock:"Cata-vento",Aerial:"Antena","A cat on the roof":"Um gato no telhado","Washing day":"Dia de lavar ro\
+upa","House number":"Número da casa",Curtains:"Cortinas",Ivy:"Hera","Open for business":"Aberto ao público","Somebody is stuck in the chimney":"Tem alguém preso na chaminé",Wreath:"\
+Guirlanda","Lucky horseshoe":"Ferradura da sorte",Lovebirds:"Pombinhos","Stork and nest":"Cegonha e ninho","Easter ears":"Orelhas de Páscoa",Parasol:"Guarda-sol","Swallows, about \
+to leave":"Andorinhas de partida","She missed the turn":"Ela errou a curva","Firework stand":"Suporte de fogos","Love lock":"Cadeado do amor",Birdhouse:"Casinha de passarinho","Eas\
+ter rabbit":"Coelho da Páscoa","Beach hut":"Cabana de praia","Tree house":"Casa na árvore","Haunted house":"Casa assombrada",Igloo:"Iglu","Gingerbread house":"Casa de gengibre","\
+Arcade machine":"Fliperama","Fridge with a light in it":"Geladeira com luz dentro","Safe house":"Casa-cofre",Paper:"Papel",Night:"Noite",Oak:"Carvalho",Barn:"Celeiro",Harbour:"Port\
+o",Plum:"Ameixa",Gold:"Ouro","Have somebody in":"Receber alguém","Throw a house party":"Dar uma festa em casa","Take the train":"Pegar o trem","Play the accordion":"Tocar acordeão",
+"Clear the path":"Limpar o caminho","Declare himself open":"Declarar-se aberto","He sees it now":"Agora ele enxerga","It is raining, but only in there, and it is green":"Está chove\
+ndo, mas só lá dentro, e é verde","A light for the ships":"Uma luz para os navios","Somebody out there is looking for the way home":"Lá fora alguém procura o caminho de casa",
+"How do I leave this":"Como é que sai disso","It is easy to get in":"Entrar é fácil","The magic word":"A palavra mágica","You have to ask properly":"Tem que pedir direito","Now\
+ there are two":"Agora são dois","Open source means that anybody may do this to him":"Código aberto quer dizer que qualquer um pode fazer isso com ele","Bigger on the inside":"Ma\
+ior por dentro","How many fit in there?":"Quantos cabem lá dentro?","On chicken legs":"Com pés de galinha","He has a relative in the woods":"Ele tem um parente na floresta","Huff\
+, and also puff":"Soprar, e também bufar","His third cousin was made of straw":"O primo de terceiro grau dele era de palha","Across the courtyard":"Do outro lado do pátio","It is\
+ hot, he has nothing to do, and there are other windows":"Está calor, ele não tem nada para fazer, e há outras janelas","One of these times":"Uma hora vai","He is quicker than a\
+ hammer":"Ele é mais rápido que um martelo","He is behind you":"Ele está atrás de você","The window is just the right size for a small theatre":"A janela tem o tamanho certo p\
+ara um teatrinho","The window seat":"O lugar na janela","Not every house stays where it is":"Nem toda casa fica no lugar","There are other tenants":"Há outros inquilinos","Going u\
+p?":"Sobe?","Forty degrees":"Quarenta graus","Somebody has to do the washing":"Alguém tem que lavar a roupa","Indoor pool":"Piscina coberta","He left the tap running":"Ele deixou \
+a torneira aberta","Whatever this is":"Seja lá o que for isto","Somebody painted him with an apple in the way":"Alguém o pintou com uma maçã na frente","All the way down":"Até \
+o fundo","What does a house with somebody in it have in it?":"O que há dentro de uma casa com alguém dentro?","Wait for it":"Espera só","There is a handle on the side, and a tun\
+e you know":"Há uma manivela do lado e uma música que você conhece","Read it before you press enter":"Leia antes de apertar Enter","The shortest way to a very big garden":"O cam\
+inho mais curto para um jardim enorme","The best colleague he has":"O melhor colega dele","It never says a word, and it is always right":"Nunca diz uma palavra e sempre tem razão",
+"Yes, it runs on him":"Sim, roda nele","It runs on everything with a screen":"Roda em tudo que tem tela","Can we have it back?":"Pode devolver pra gente?","The children next door h\
+ave a good left foot":"As crianças do lado têm uma boa canhota",Wherefore:"Por que és tu?","A window, a moon, and somebody below with a lute":"Uma janela, uma lua e alguém lá em\
+baixo com um alaúde","We missed you today":"Não encontramos você hoje","He was in the whole day":"Ele ficou em casa o dia todo","Semi-detached":"Casa geminada","A room with a vi\
+ew":"Um quarto com vista","One for every day":"Uma para cada dia","Dress him warmly, and count to twenty-four":"Agasalhe-o e conte até vinte e quatro","Through the wardrobe":"Pelo\
+ guarda-roupa","In the cold months the wardrobe is longer than it looks":"Nos meses frios o guarda-roupa é mais fundo do que parece","Left out to cool":"Deixada para esfriar","Giv\
+e him 10 pies":"Dê a ele 10 tortas","Ding dong ditch":"Tocar e correr","Ring his doorbell 25 times":"Toque a campainha dele 25 vezes","Open house":"Casa aberta","Give him the welc\
+ome mat 5 times":"Dê a ele o capacho 5 vezes","Best kept window box":"A jardineira mais bem cuidada","Give him the watering can 5 times":"Dê a ele o regador 5 vezes","Under one r\
+oof":"Sob o mesmo teto","Try on everything for the roof":"Experimente tudo o que há para o telhado","Moving house":"De mudança","Read the manual":"Leia o manual","Find how to lea\
+ve, how to ask, the other one and the empty lot":"Encontre como sair, como pedir, o outro e o terreno vazio","Seven coats of paint":"Sete demãos de tinta","On the roof":"No telhad\
+o","On the front":"Na fachada","It ends well. They get a bigger kitchen.":"Termina bem. Eles ganham uma cozinha maior.","Chapter one: the door. Chapter two: the window.":"Capítulo \
+um: a porta. Capítulo dois: a janela.","The butler lived in the wall the whole time.":"O mordomo morava na parede o tempo todo.","A thriller about damp. I could not put it down.":"\
+Um suspense sobre umidade. Não consegui largar.","It says: location, location, location.":"Está escrito: localização, localização, localização.","The cat did it. The one on\
+ the roof.":"Foi o gato. O do telhado.","$! Behind you!":"$! Atrás de você!","Come in and sit down.":"Entre e sente-se.","I saw everything.":"Eu vi tudo.","I had the light on.":"\
+Eu estava com a luz acesa.","It is open. Mind the step.":"Está aberto. Cuidado com o degrau.","That was two tickets.":"Foram duas passagens.","That was not the bathroom.":"Aquilo \
+não era o banheiro.","There is somebody in here.":"Tem gente aqui.","Semi-detached. Very sought after.":"Geminada. Muito procurada.","Lovely view up there. Terrible heating.":"Bel\
+a vista lá em cima. Aquecimento péssimo.","And no neighbours at all.":"E nenhum vizinho.","Nobody about. More soup for me.":"Ninguém. Mais sopa para mim.","Is this a bad time?":"\
+Cheguei em má hora?","Never. Mind the step.":"Nunca. Cuidado com o degrau.","This one is for you. It is not a hat. I checked.":"Este é para você. Não é um chapéu. Eu conferi.",
+"A small surprise, and it has your name on it.":"Uma pequena surpresa, e tem o seu nome nela.","No rush. But there is a parcel for you.":"Sem pressa. Mas tem um pacote para você.",
+"Honk. Your parcel. I only bit it once.":"Honk. Seu pacote. Só mordi uma vez.","Your parcel. I did not swallow it. It was hard.":"Seu pacote. Eu não engoli. Foi difícil.","A par\
+cel for you. Very good corners.":"Um pacote para você. Ótimos cantos.","Air mail for you.":"Correio aéreo para você.","It did not fit through my door. So it must be yours.":"Nã\
+o passou pela minha porta. Então deve ser seu.","A parcel for you!":"Um pacote para você!","A dragon! Stand behind me!":"Um dragão! Fiquem atrás de mim!","Woof!":"Au!","Shoo!":"\
+Xô!","That is not my lance.":"Essa não é a minha lança.","Good boy.":"Bom menino.","Oh! The king!":"Oh! O rei!","Halt! Who went there?":"Alto! Quem passou aí?","Halt! Who goes\
+ there?":"Alto! Quem vem lá?","Oh, it is you. You may pass.":"Ah, é você. Pode passar.","Me!":"Eu!","Arise! From now on you are a knight.":"Levante-se! A partir de agora você é \
+um cavaleiro.","Fortune cookie":"Biscoito da sorte","Paper hat":"Chapéu de papel","Palette cookie":"Biscoito paleta","Paper clip":"Clipe",Beret:"Boina","Memory stick":"Pente de me\
+mória","Little fan":"Pequeno ventilador","Use every kind of thing you are given":"Use cada tipo de coisa que você ganhar","Click 100 times":"Clique 100 vezes","Break off 10 naps":"\
+Interrompa 10 cochilos","Team work":"Trabalho em equipe","Hat trick":"Truque do chapéu","Photo finish":"Foto de chegada","Win a race":"Vença uma corrida","Safe hands":"Mãos segur\
+as","Save a shot at the goal":"Defenda um chute a gol",Encore:"Bis","Play in the band":"Toque na banda","Top heavy":"Pesado em cima","Be part of a tower":"Faça parte de uma torre",
+"To the rescue":"Ao resgate","Be heroes together":"Sejam heróis juntos","One more page":"Só mais uma página","Listen to a story together":"Ouçam uma história juntos","Round th\
+e fire":"Em volta do fogo","Sit at the campfire with the others":"Sente-se à fogueira com os outros","A nest":"Um ninho","That is MY nest.":"Esse ninho é MEU.","Out. Now.":"Fora.\
+ Agora.","I built that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.","Still warm. Disgusting.":"Ainda está quente. Que nojo.","As it should be\
+.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.","Fine. I have a cushion.":"Está bem. Tenho uma almofad\
+a.","I can wait.":"Eu posso esperar.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","A mallard with manners. He brings back what Gus took":"Um pat\
+o-real com bons modos. Ele devolve o que o Gus pegou","At last, a proper pond.":"Finalmente, um lago de verdade.",Peas:"Ervilhas","Cucumber sandwich":"Sanduíche de pepino","Cherry\
+ tart":"Tortinha de cereja","His post":"O correio dele","Long novel":"Romance longo","Flat stone":"Pedra chata","Paper boat":"Barco de papel","Croquet ball":"Bola de croqué",Brush:"\
+Escova",Cravat:"Lenço de pescoço",Pearls:"Pérolas","Bowler hat":"Chapéu-coco",Cap:"Boné",Deerstalker:"Boné de detetive","Straw boater":"Chapéu de palha",Sparkler:"Estrelinha",
+"A rose, held with care":"Uma rosa, segurada com cuidado","A frog who likes it there":"Um sapo que gosta de ficar ali","Egg cosy":"Capa de ovo","Knotted handkerchief":"Lenço com nó\
+s","A leaf that fell on him":"Uma folha que caiu nele","A bat, asleep":"Um morcego dormindo","Bottle of bubbly":"Garrafa de espumante","Jack of hearts":"Valete de copas","A whole p\
+ond":"Um lago inteiro",Carrot:"Cenoura","Bathing suit of 1900":"Traje de banho de 1900",Scarecrow:"Espantalho",Phantom:"Fantasma",Nutcracker:"Quebra-nozes","Dinner jacket":"Smoking",
+Tweed:"Tweed","Flying ace":"Ás da aviação","Swan, one day":"Cisne, um dia","The masked mallard":"O pato mascarado","Real devil":"Diabo de verdade","Duke with a wig":"Duque de pe\
+ruca",Mallard:"Pato-real","Brown, like his mother":"Marrom, como a mãe",Tufted:"Zarro-negrinha",Mandarin:"Mandarim","Play the violin":"Tocar violino","Be the devil for once":"Ser \
+o diabo por uma vez","Dive in":"Mergulhar","Walk the red carpet":"Andar no tapete vermelho","Have tea":"Tomar chá","Throw down the glove":"Jogar a luva","Share his bread":"Dividir\
+ o pão","Bring back what Gus took":"Devolver o que o Gus pegou","Duck, or rabbit":"Pato ou coelho","An old picture has two answers":"Um desenho antigo tem duas respostas","Made in\
+ 1739":"Feito em 1739","Somebody in France built one that could eat":"Alguém na França construiu um que comia","Lost at sea":"Perdido no mar","A ship lost a box in 1992, and they\
+ are still arriving":"Um navio perdeu uma caixa em 1992, e eles ainda estão chegando","Number seven":"Número sete","There is a game like this at the fair":"Tem um jogo assim no p\
+arque de diversões","A dip before breakfast":"Um mergulho antes do café","Some people keep it in the bank. He swims in it":"Tem gente que guarda no banco. Ele nada nele","The nam\
+e is Dunk":"Meu nome é Dunk","Shaken, and he would rather not have been":"Batido, e ele preferia que não","She does not say much":"Ela não fala muito","He has met somebody. She \
+is a bit wooden":"Ele conheceu alguém. Ela é meio de madeira","The case of the wet feet":"O caso dos pés molhados","Somebody has been here, and left tracks":"Alguém esteve aqui \
+e deixou pegadas","The last plane":"O último avião","There is fog, and somebody has to stay":"Tem neblina, e alguém precisa ficar",Manners:"Bons modos","He never goes out withou\
+t his umbrella":"Ele nunca sai sem o guarda-chuva","He went for a swim":"Ele foi nadar","It is a hot day in Derbyshire":"É um dia quente em Derbyshire","One more song":"Só mais um\
+a música","The water is rising, and he plays on":"A água sobe, e ele continua tocando","There was room for two":"Havia lugar para dois","It is only a door, but it floats":"É só u\
+ma porta, mas flutua","The other Dunk":"O outro Dunk","Even a gentleman has another side. He keeps it in a bottle":"Até um cavalheiro tem outro lado. Ele guarda o dele numa garrafa",
+"The dance of the rolls":"A dança dos pãezinhos","Two forks, two rolls, and time until dinner":"Dois garfos, dois pãezinhos e tempo até o jantar","A perfectly normal walk":"Um \
+jeito de andar perfeitamente normal","There is a ministry for this":"Existe um ministério para isso","No room, no room":"Não tem lugar, não tem lugar","It is always six o'clock \
+there":"Lá são sempre seis horas","After you":"Você primeiro","There is a puddle in the way of somebody small":"Tem uma poça no caminho de alguém pequeno","Things fall down":"\
+As coisas caem","He sits under a tree and thinks of nothing":"Ele se senta debaixo de uma árvore e não pensa em nada","A mistake on the sign":"Um erro na placa","It is the season\
+ for something. But for what?":"É temporada de alguma coisa. Mas de quê?","The most famous photograph":"A fotografia mais famosa","Something has been seen in the loch":"Viram alg\
+uma coisa no lago","That is the question":"Eis a questão","He has an egg, a collar and a great deal to say":"Ele tem um ovo, uma gola e muito a dizer","The wind has turned":"O ven\
+to mudou","When it does, he takes his umbrella and goes":"Quando muda, ele pega o guarda-chuva e vai embora","Every day at eleven":"Todo dia às onze","It starts at the lift and en\
+ds at the fountain":"Começa no elevador e termina na fonte","Good heavens":"Santo Deus","Something large and yellow is in the harbour":"Tem uma coisa grande e amarela no porto","S\
+omebody said duck":"Alguém disse pato","Higher than ducks go":"Mais alto do que os patos vão","One of a kind":"Único no mundo","He needs something warm to wear, and a moment":"E\
+le precisa de uma roupa quente e de um momento","The same, in white":"O mesmo, em branco","Dress him for the snow, and he has company soon":"Vista-o para a neve, e logo ele terá co\
+mpanhia","It was a puddle yesterday":"Ontem era uma poça","He needs something warm to wear, and he should have looked first":"Ele precisa de uma roupa quente, e devia ter olhado a\
+ntes","When the clock strikes twelve":"Quando o relógio bate meia-noite","Dress him warmly, and wait until the toys wake up":"Agasalhe-o bem e espere os brinquedos acordarem","One\
+, two, three, and bow":"Um, dois, três e reverência","A duke has to know the steps":"Um duque tem que saber os passos","Lost and found":"Achados e perdidos","Let him bring back y\
+our key 5 times":"Deixe-o devolver a sua chave 5 vezes","Better than bread":"Melhor que pão","Give him 10 helpings of peas":"Dê a ele 10 porções de ervilhas","Yours sincerely":"\
+Atenciosamente","Give him his post 5 times":"Entregue o correio dele 5 vezes","Tea at four":"Chá das quatro","Have tea with him 10 times":"Tome chá com ele 10 vezes","I beg your \
+pardon":"Peço perdão","A life at sea":"Uma vida no mar","See him with the band, on the door and among the lost ones":"Veja-o com a banda, na porta e entre os perdidos","He takes \
+it off to nobody":"Ele não o tira para ninguém","Every duck on the pond":"Todos os patos do lago","Dear sir, your goose is in my pond again.":"Prezado senhor, o seu ganso está no\
+ meu lago de novo.","My aunt writes. She has been to a lake.":"Minha tia escreveu. Ela esteve num lago.","They thank me for the shoe. It was no trouble.":"Estão me agradecendo pelo\
+ sapato. Não foi incômodo.","With the kindest regards, and one feather.":"Com os melhores cumprimentos e uma pena.","An invitation! It says to bring no bread.":"Um convite! Diz p\
+ara não levar pão.","It is from Gus. It says honk.":"É do Gus. Diz honk.","This came for you. I have not opened it.":"Isto chegou para você. Eu não abri.","I signed for it. I \
+hope that was all right.":"Eu assinei o recebimento. Espero que não tenha problema.","Ah yes. Wings.":"Ah, sim. Asas.","I beg your pardon!":"Como disse?!","No harm done.":"Não foi\
+ nada.","That was on purpose, was it?":"Isso foi de propósito, não foi?","Oh?":"Oh?","Pardon me! Behind you!":"Com licença! Atrás de você!","Are you hurt?":"Você se machucou?",
+"Gus. Really.":"Gus. Francamente.","Well played.":"Bem jogado.","Sir, this cannot go on.":"Senhor, isto não pode continuar.","I brought a second one.":"Eu trouxe outra.","I shall \
+take that as an apology.":"Vou considerar isso um pedido de desculpas.","Would you care for some bread?":"Você aceita um pouco de pão?","Please, have mine as well.":"Por favor, f\
+ique com o meu também.","Why?":"Por quê?","I have time.":"Eu tenho tempo.","Thank you, Gus.":"Obrigado, Gus.",Gus:"Gus","I believe this is yours.":"Acho que isto é seu.","Same t\
+ime tomorrow.":"Amanhã, no mesmo horário.","Good heavens.":"Santo Deus.","Lovely chap. Hardly said a word.":"Sujeito adorável. Mal disse uma palavra.","Somebody said duck. I sai\
+d: yes?":"Alguém disse pato. Eu disse: pois não?","One does feel rather small up there.":"A gente se sente bem pequeno lá em cima.","I waved. Nobody was in.":"Eu acenei. Não tin\
+ha ninguém em casa.","Oh, a pond!":"Oh, um lago!","It was three centimetres deep.":"Tinha três centímetros de profundidade."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
 levelCoins:"Уровень {n}! Монеты для тебя: {coins}",coin:"Монета",coinTip:"Нажми, чтобы поднять",coinToday:"Твоя монета за сегодня",
 coinFound:"Смотри, что я нашёл!",snailParcel:"Узелок от улиточной почты: открыть",snailHere:"Улиточная почта!",snailBrought:"\
 От улиточной почты: {what}",snailKept:"Новое среди нарядов: {what}. Нажми сюда, чтобы надеть.",seasonNew:"Новое к сезону: {what\
@@ -19868,38 +19870,38 @@ all_race:"Бежать наперегонки",all_snow:"Бой снежками
 ся шляпой",all_tongue:"Стащить угощение",all_revenge:"Взять реванш",all_peck:"Наслать птицу на кого-то",all_nest:"Поселиться в\
  шляпе",all_squatter:"Занять гнездо",all_spell:"Заколдовать угощение",all_setfree:"Отпустить рыбу",all_morning:"Поздороваться утром",
 all_hatjet:"Жонглировать шляпой",all_hide:"Играть в прятки",all_goal:"Играть в футбол",all_copy:"Повторять друг за другом",
-all_band:"Собрать группу",all_listen:"Послушать музыку",all_carol:"Спеть рождественскую песню",all_story:"Рассказать страшную ис\
-торию",all_photo:"Сделать общее фото",all_yawn:"Передать зевок",all_share:"Поделиться",all_sit:"Посидеть вместе",all_huff:"\
-Дуться",all_block:"Встать на пути",all_unplug:"Выдернуть шнур",all_soak:"Полить кого-то дождём",all_shock:"Легонько ударить током",
-all_behind:"Тронуть и спрятаться",all_shove:"Оттолкнуть кого-то",all_steal:"Украсть всё внимание",all_court:"Провести день при д\
-воре",all_dragon:"Встретить дракона",friendsWith:"Друзья: {names}.",rivalsWith:"В ссоре: {names}.",noTies:"Пока нет ни друзей, ни соперников. Это пр\
-иходит с тем, что они делают вместе.",hush:"Пока тихо, они только выглядывают из-за края",unhush:"Закончить тишину",
-stats:"Кормили: {fed}, играли: {played}, дней подряд: {days}.",peckish:"Не прочь перекусить.",content:"Сыт.",secrets:"Секреты",secretsHelp:"\
-Они случаются сами или когда ты делаешь что-то хитрое. Переключатель решает, может ли секрет появляться сам.",
-secretsNone:"Они случаются сами или когда ты делаешь что-то хитрое. Вот подсказка к каждому.",toGo:"осталось {n}",
-allFound:"Все найдены",play:"Показать",byItself:"Сам по себе",byItselfOf:"«{name}» появляется сам по себе",replay:"Посмотреть снова:\
- {name}",achievements:"Достижения",achievementsHelp:"Каждое — это медаль. Большинство начинается с бронзы, а дальше идут серебро и золото.",
-medal_none:"Ещё не получено",medal_bronze:"Бронза",medal_silver:"Серебро",medal_gold:"Золото",reached:"Получено",progressOf:"{n} из {all}",
-wardrobe:"Наряды",tryOn:"Примерить: {name}",tryStop:"Снять",sealed:"Спасибо за чаевые",sealedTip:"Чаевые",sealedGo:"Прочитать их письмо",
-wearsNow:"На нём: {what}",tryHelp:"Нажми на вещь, чтобы примерить. Платить нужно, только чтобы оставить её.",pickHelp:"\
-Шляпу, шарф и другое можно носить вместе.",rarity_common:"Обычное",rarity_uncommon:"Необычное",rarity_rare:"Редкое",rarity_epic:"\
-Эпическое",rarity_legendary:"Легендарное",wear_head:"Голова",wear_neck:"Шея",wear_hand:"Рука",wear_full:"Костюмы",colours:"Цвета",backs:"\
-Фоны",backLook:"Посмотреть: {name}",backNow:"Фон: {what}",backHelp:"Он виден здесь за ними. У каждого маскота свой.",backTrip:"\
-За поездку платят один раз, и потом туда могут все.",backStop:"Вернуться",back_cave:"Лавовая пещера",back_rainforest:"\
-Тропический лес",back_spring:"Горячий источник",back_pond:"Деревенский пруд",back_harbour:"Гавань",back_site:"Стройка",back_clouds:"\
-Над облаками",back_street:"Вечерняя улица",back_room:"Комната",back_meadow:"Луг",back_beach:"Пляж",back_city:"Крыша в городе",back_desert:"\
-Пустыня",back_woods:"Волшебный лес",back_cabin:"Северное сияние",back_seafloor:"Морское дно",back_moon:"Луна",back_throne:"Тронный за\
-л",hiddenNow:"Сейчас их скрывает тихий режим.",group_who:"Маскоты",group_where:"Места",group_does:"Поведение",group_sound:"Звук",
-group_progress:"Прогресс",group_app:"Окно",sWho:"Кто здесь",sCredits:"Благодарности",sTips:"Оставить чаевые",letterTo:"Привет!",
-letter:"Мы живём здесь бесплатно, и так будет всегда. DumiFlex рисует нас, мастерит нам игрушки и убирает за Gus. Если тебе с нами хорошо, чаевые сделают всех нас очень гордыми.",
-letterFrom:"От всех нас",tipAsk:"Уже оставили? Тогда мы нарядимся для вас.",tipped:"Чаевые оставлены",tipThanks:"Спасибо! М\
-ы надели лучшее: у каждого из нас теперь есть королевский костюм, он в разделе «Наряды».",website:"Сайт",
-problem:"Сообщить о проблеме",impressum:"Impressum",sOwn:"Твои собственные маскоты",ownHelp:"Добавь маскота, которого кто-то сделал, или сдел\
-ай своего: картинка с несколькими анимациями и список того, что он умеет. Без программирования.",ownAdd:"\
-Добавить маскота",ownDrop:"или перетащи сюда его файл: .mascot, питомца Codex или лист Aseprite вместе с JSON",ownGuide:"К\
-ак сделать своего",ownLooking:"Смотрю…",ownBy:"автор: {name}",ownFrom_codex:"Из питомца Codex",ownFrom_aseprite:"Из Aseprite",ownHas:"Нарисов\
-ано анимаций: {n}. Остальное собрано из них.",ownHasOne:"Нарисована 1 анимация. Остальное собрано из неё.",ownExtras:"\
-Приносит: {list}.",ownN_wear:"наряды",ownN_things:"вещи",ownN_foods:"угощения",ownN_secrets:"секреты",ownN_scenes:"сценки с другими",
+all_band:"Собрать группу",all_listen:"Послушать музыку",all_housecall:"Зайти в маленький домик",all_carol:"Спеть рождественскую песн\
+ю",all_story:"Рассказать страшную историю",all_photo:"Сделать общее фото",all_yawn:"Передать зевок",all_share:"Поделиться",
+all_sit:"Посидеть вместе",all_huff:"Дуться",all_block:"Встать на пути",all_unplug:"Выдернуть шнур",all_soak:"Полить кого-то дождём",
+all_shock:"Легонько ударить током",all_behind:"Тронуть и спрятаться",all_shove:"Оттолкнуть кого-то",all_steal:"Украсть всё вни\
+мание",all_court:"Провести день при дворе",all_dragon:"Встретить дракона",friendsWith:"Друзья: {names}.",rivalsWith:"В ссоре: {names}\
+.",noTies:"Пока нет ни друзей, ни соперников. Это приходит с тем, что они делают вместе.",hush:"Пока тихо, они только вы\
+глядывают из-за края",unhush:"Закончить тишину",stats:"Кормили: {fed}, играли: {played}, дней подряд: {days}.",peckish:"Не пр\
+очь перекусить.",content:"Сыт.",secrets:"Секреты",secretsHelp:"Они случаются сами или когда ты делаешь что-то хитрое. Переключатель решает, может ли секрет п\
+оявляться сам.",secretsNone:"Они случаются сами или когда ты делаешь что-то хитрое. Вот подсказка к каждому.",
+toGo:"осталось {n}",allFound:"Все найдены",play:"Показать",byItself:"Сам по себе",byItselfOf:"«{name}» появляется сам по себе",
+replay:"Посмотреть снова: {name}",achievements:"Достижения",achievementsHelp:"Каждое — это медаль. Большинство начинается с бронзы, а дальше идут серебро и\
+ золото.",medal_none:"Ещё не получено",medal_bronze:"Бронза",medal_silver:"Серебро",medal_gold:"Золото",reached:"Получено",progressOf:"\
+{n} из {all}",wardrobe:"Наряды",tryOn:"Примерить: {name}",tryStop:"Снять",sealed:"Спасибо за чаевые",sealedTip:"Чаевые",sealedGo:"Прочита\
+ть их письмо",wearsNow:"На нём: {what}",tryHelp:"Нажми на вещь, чтобы примерить. Платить нужно, только чтобы оставить её.",
+pickHelp:"Шляпу, шарф и другое можно носить вместе.",rarity_common:"Обычное",rarity_uncommon:"Необычное",rarity_rare:"Редкое",
+rarity_epic:"Эпическое",rarity_legendary:"Легендарное",wear_head:"Голова",wear_neck:"Шея",wear_hand:"Рука",wear_full:"Костюмы",colours:"Цвет\
+а",backs:"Фоны",backLook:"Посмотреть: {name}",backNow:"Фон: {what}",backHelp:"Он виден здесь за ними. У каждого маскота свой.",
+backTrip:"За поездку платят один раз, и потом туда могут все.",backStop:"Вернуться",back_cave:"Лавовая пещера",back_rainforest:"\
+Тропический лес",back_spring:"Горячий источник",back_pond:"Деревенский пруд",back_harbour:"Гавань",back_site:"Стройка",back_river:"\
+Утро у реки",back_clouds:"Над облаками",back_street:"Вечерняя улица",back_room:"Комната",back_meadow:"Луг",back_beach:"Пляж",back_city:"\
+Крыша в городе",back_desert:"Пустыня",back_woods:"Волшебный лес",back_cabin:"Северное сияние",back_seafloor:"Морское дно",back_moon:"\
+Луна",back_throne:"Тронный зал",hiddenNow:"Сейчас их скрывает тихий режим.",group_who:"Маскоты",group_where:"Места",group_does:"\
+Поведение",group_sound:"Звук",group_progress:"Прогресс",group_app:"Окно",sWho:"Кто здесь",sCredits:"Благодарности",sTips:"Оставить чае\
+вые",letterTo:"Привет!",letter:"Мы живём здесь бесплатно, и так будет всегда. DumiFlex рисует нас, мастерит нам игрушки и убирает за Gus. Если тебе с нами хорошо, чаевые с\
+делают всех нас очень гордыми.",letterFrom:"От всех нас",tipAsk:"Уже оставили? Тогда мы нарядимся для вас.",tipped:"\
+Чаевые оставлены",tipThanks:"Спасибо! Мы надели лучшее: у каждого из нас теперь есть королевский костюм, он в разделе «Наряды».",
+website:"Сайт",problem:"Сообщить о проблеме",impressum:"Impressum",sOwn:"Твои собственные маскоты",ownHelp:"Добавь маскота, которого кто-\
+то сделал, или сделай своего: картинка с несколькими анимациями и список того, что он умеет. Без программирования.",
+ownAdd:"Добавить маскота",ownDrop:"или перетащи сюда его файл: .mascot, питомца Codex или лист Aseprite вместе с JSON",ownGuide:"\
+Как сделать своего",ownLooking:"Смотрю…",ownBy:"автор: {name}",ownFrom_codex:"Из питомца Codex",ownFrom_aseprite:"Из Aseprite",ownHas:"Нарис\
+овано анимаций: {n}. Остальное собрано из них.",ownHasOne:"Нарисована 1 анимация. Остальное собрано из неё.",
+ownExtras:"Приносит: {list}.",ownN_wear:"наряды",ownN_things:"вещи",ownN_foods:"угощения",ownN_secrets:"секреты",ownN_scenes:"сценки с другими",
 ownN_acts:"особые движения",ownShow:"Показать",ownShow_idle:"Стоит",ownShow_walk:"Идёт",ownShow_writing:"Работает",ownShow_waiting:"Ты нужен",
 ownShow_done:"Готово",ownShow_failed:"Не получилось",ownShow_asleep:"Спит",ownShow_party:"Танцует",ownIn:"Впустить: {name}",ownInstead:"Заменит\
 ь: {name}",ownInsteadHelp:"{name} уже здесь. Новый сохранит его уровень, угощения и секреты.",ownNo:"Не сейчас",ownBad:"Этот\
@@ -20439,24 +20441,24 @@ kind_yours:"你的",all_party:"开派对",all_heroes:"英雄集合",all_race:"�
 在冰上滑",all_lullaby:"唱摇篮曲",all_tower:"搭高塔",all_campfire:"点篝火",all_fountain:"骑喷泉",all_bath:"一起泡澡",all_ride:"驮着谁走",all_hat:"换帽子",
 all_tongue:"顺走零食",all_revenge:"报一箭之仇",all_peck:"放鸟去闹谁",all_nest:"搬进帽子里",all_squatter:"占别人的窝",all_spell:"给零食施魔法",all_setfree:"\
 把鱼放走",all_morning:"说早安",all_hatjet:"抛帽子",all_hide:"玩捉迷藏",all_goal:"踢足球",all_copy:"学对方的动作",all_band:"组乐队",all_listen:"一起听音乐",
-all_carol:"唱圣诞歌",all_story:"讲鬼故事",all_photo:"拍合照",all_yawn:"传染哈欠",all_share:"分享东西",all_sit:"坐在一起",all_huff:"生闷气",all_block:"挡路",
-all_unplug:"拔插头",all_soak:"给谁下场雨",all_shock:"轻轻电一下",all_behind:"戳一下就躲",all_shove:"把谁推开",all_steal:"抢风头",all_court:"在宫廷度过一天",
-all_dragon:"遇见巨龙",friendsWith:"和{names}是朋友。",rivalsWith:"和{names}闹别扭。",noTies:"还没有朋友或对手。一起做的事多了，自然就有了。",hush:"\
-现在很安静，它们只从边上探头",unhush:"结束安静",stats:"吃过 {fed} 次，玩过 {played} 次，连续 {days} 天。",peckish:"想吃点东西。",content:"吃饱了。",
-secrets:"秘密",secretsHelp:"它们会自己发生，或在你做了巧妙的事时发生。开关决定某个秘密能不能自己出现。",secretsNone:"它们会自己发生，或在你做了巧妙的事时发生。这里给\
-每个一条提示。",toGo:"还有 {n} 个",allFound:"全部找到",play:"播放",byItself:"自动出现",byItselfOf:"{name}自动出现",replay:"再看一次{name}",achievements:"\
-成就",achievementsHelp:"每一项都是一枚奖牌。大多从铜牌开始，还能升到银牌和金牌。",medal_none:"尚未获得",medal_bronze:"铜牌",medal_silver:"银牌",
-medal_gold:"金牌",reached:"已达成",progressOf:"{n}／{all}",wardrobe:"服装",tryOn:"试穿{name}",tryStop:"脱下",sealed:"打赏的谢礼",sealedTip:"打赏",sealedGo:"读读它们的\
-信",wearsNow:"穿着：{what}",tryHelp:"点击就能试穿。想留下才需要付钱。",pickHelp:"帽子、围巾等可以搭配着穿。",rarity_common:"普通",rarity_uncommon:"\
-少见",rarity_rare:"稀有",rarity_epic:"史诗",rarity_legendary:"传说",wear_head:"头",wear_neck:"脖子",wear_hand:"手",wear_full:"套装",colours:"颜色",backs:"背景",backLook:"\
-看看{name}",backNow:"背景：{what}",backHelp:"在这里显示在它们身后。每个宠物都有自己的背景。",backTrip:"旅行只需付一次，之后大家都能去。",
-backStop:"返回",back_cave:"熔岩洞",back_rainforest:"雨林",back_spring:"温泉",back_pond:"村里的池塘",back_harbour:"港口",back_site:"建筑工地",back_clouds:"云层之上",
-back_street:"傍晚的街道",back_room:"房间",back_meadow:"草地",back_beach:"海滩",back_city:"城市屋顶",back_desert:"沙漠",back_woods:"魔法森林",back_cabin:"北极光",
-back_seafloor:"海底",back_moon:"月球",back_throne:"王座厅",hiddenNow:"安静模式正把它们藏起来。",group_who:"宠物",group_where:"位置",group_does:"行为",group_sound:"\
-声音",group_progress:"进度",group_app:"应用",sWho:"谁在这里",sCredits:"致谢",sTips:"打赏",letterTo:"亲爱的你：",letter:"我们免费住在这里，以后也一样。DumiFlex 画我们、做我们的玩具，还跟在 Gu\
-s 后面收拾。如果你喜欢有我们陪着，一份打赏会让我们大家都很自豪。",letterFrom:"我们大家",tipAsk:"已经打赏了吗？那我们就为你盛装打扮。",
-tipped:"我已经打赏了",tipThanks:"谢谢！我们换上了最好的衣服：每位都有一套皇家服装，就在“服装”里。",website:"网站",problem:"报告问题",
-impressum:"Impressum",sOwn:"你自己的宠物",ownHelp:"添加别人做的宠物，或自己做一只：一张带几个动画的图片，加上一份它会做什么的清单。不用编程。",
+all_housecall:"去小房子做客",all_carol:"唱圣诞歌",all_story:"讲鬼故事",all_photo:"拍合照",all_yawn:"传染哈欠",all_share:"分享东西",all_sit:"坐在一起",all_huff:"\
+生闷气",all_block:"挡路",all_unplug:"拔插头",all_soak:"给谁下场雨",all_shock:"轻轻电一下",all_behind:"戳一下就躲",all_shove:"把谁推开",all_steal:"抢风头",
+all_court:"在宫廷度过一天",all_dragon:"遇见巨龙",friendsWith:"和{names}是朋友。",rivalsWith:"和{names}闹别扭。",noTies:"还没有朋友或对手。一起做的事多了，自然就有了。",
+hush:"现在很安静，它们只从边上探头",unhush:"结束安静",stats:"吃过 {fed} 次，玩过 {played} 次，连续 {days} 天。",peckish:"想吃点东西。",content:"\
+吃饱了。",secrets:"秘密",secretsHelp:"它们会自己发生，或在你做了巧妙的事时发生。开关决定某个秘密能不能自己出现。",secretsNone:"它们会自己发生，或在\
+你做了巧妙的事时发生。这里给每个一条提示。",toGo:"还有 {n} 个",allFound:"全部找到",play:"播放",byItself:"自动出现",byItselfOf:"{name}自动出现",
+replay:"再看一次{name}",achievements:"成就",achievementsHelp:"每一项都是一枚奖牌。大多从铜牌开始，还能升到银牌和金牌。",medal_none:"尚未获得",
+medal_bronze:"铜牌",medal_silver:"银牌",medal_gold:"金牌",reached:"已达成",progressOf:"{n}／{all}",wardrobe:"服装",tryOn:"试穿{name}",tryStop:"脱下",sealed:"打赏的谢礼",
+sealedTip:"打赏",sealedGo:"读读它们的信",wearsNow:"穿着：{what}",tryHelp:"点击就能试穿。想留下才需要付钱。",pickHelp:"帽子、围巾等可以搭配着穿。",
+rarity_common:"普通",rarity_uncommon:"少见",rarity_rare:"稀有",rarity_epic:"史诗",rarity_legendary:"传说",wear_head:"头",wear_neck:"脖子",wear_hand:"手",wear_full:"套装",
+colours:"颜色",backs:"背景",backLook:"看看{name}",backNow:"背景：{what}",backHelp:"在这里显示在它们身后。每个宠物都有自己的背景。",backTrip:"旅行只需付一次\
+，之后大家都能去。",backStop:"返回",back_cave:"熔岩洞",back_rainforest:"雨林",back_spring:"温泉",back_pond:"村里的池塘",back_harbour:"港口",back_site:"建筑工地",
+back_river:"河边的清晨",back_clouds:"云层之上",back_street:"傍晚的街道",back_room:"房间",back_meadow:"草地",back_beach:"海滩",back_city:"城市屋顶",back_desert:"\
+沙漠",back_woods:"魔法森林",back_cabin:"北极光",back_seafloor:"海底",back_moon:"月球",back_throne:"王座厅",hiddenNow:"安静模式正把它们藏起来。",group_who:"\
+宠物",group_where:"位置",group_does:"行为",group_sound:"声音",group_progress:"进度",group_app:"应用",sWho:"谁在这里",sCredits:"致谢",sTips:"打赏",letterTo:"亲爱的你\
+：",letter:"我们免费住在这里，以后也一样。DumiFlex 画我们、做我们的玩具，还跟在 Gus 后面收拾。如果你喜欢有我们陪着，一份打赏会让我们大家都很自豪。",
+letterFrom:"我们大家",tipAsk:"已经打赏了吗？那我们就为你盛装打扮。",tipped:"我已经打赏了",tipThanks:"谢谢！我们换上了最好的衣服：每位都有一套皇家服装，就在“服装”里。",
+website:"网站",problem:"报告问题",impressum:"Impressum",sOwn:"你自己的宠物",ownHelp:"添加别人做的宠物，或自己做一只：一张带几个动画的图片，加上一份它会做什么的清单。不用编程。",
 ownAdd:"添加宠物",ownDrop:"或把它的文件拖到这里：.mascot、Codex 宠物，或带 JSON 的 Aseprite 图集",ownGuide:"怎么做一只",ownLooking:"正在查看…",ownBy:"\
 作者：{name}",ownFrom_codex:"来自 Codex 宠物",ownFrom_aseprite:"来自 Aseprite",ownHas:"画了 {n} 个动画。其余动作由它们完成。",ownHasOne:"画了 1 个动画。其余动作由它完成。",
 ownExtras:"自带：{list}。",ownN_wear:"服装",ownN_things:"物品",ownN_foods:"零食",ownN_secrets:"秘密",ownN_scenes:"和其他宠物的场景",ownN_acts:"特别动作",ownShow:"\

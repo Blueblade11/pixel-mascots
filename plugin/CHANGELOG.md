@@ -3,6 +3,8 @@
 ## Unreleased
 
 - New: Dunk, a mallard with manners and the cousin of Gus. He bows, he knocks, he has tea, plays the violin, and gives back what Gus took. He has 32 secrets, 41 looks (one of them a real devil), a river and a parlour to stand in, and three scenes against Gus: a duel with a glove, a slice of bread that is to be shared fairly, and a shoe that finds its way home. Gus wins most of them. Dunk stays polite.
+- Fixed: switching to another mascot in the panel could stop the picture at the top, now and then.
+- Fixed: one button under **Everybody** had no proper name. It is **Visit the small house**, for a visit to Nook.
 
 ## 1.4.0 — 2026-12-28
 
