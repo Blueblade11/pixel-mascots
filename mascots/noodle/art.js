@@ -671,6 +671,7 @@ Object.assign(SUITS, {
 });
 /* a round flask with a small galaxy in it; (x, y) is where it stands */
 }
+SLOTS.full.push('court'); OUTFITS.push('court');
 /* ---- how he moves ---- */
 /* one foot at frame k: st of n frames it stands on the ground and goes against the way he walks, then it swings forward */
 const pawAt = (k, v, n, st, lift) => { k = ((k % n) + n) % n; const h = n * st; return k < h ? [v * (k - h / 2), 0] : (t => [v * h * (.5 - ease(t)), -lift * Math.sin(Math.PI * t)])((k - h) / (n - h)); };
