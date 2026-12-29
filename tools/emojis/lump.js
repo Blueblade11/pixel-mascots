@@ -57,6 +57,7 @@ const m = (module.exports = {
   iris: '#7cc443',
   skins: st => (st.heat ? FUR.map(c => mix(c, '#ff2f22', st.heat)) : FUR),
   hand: ['#d9c7ae', '#fffaf0'],
+  arm: FUR, // the paw is white, what it hangs on is not
   eyes: [
     [37, 60, 14],
     [91, 60, 14],
