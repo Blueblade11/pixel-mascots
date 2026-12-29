@@ -54,7 +54,7 @@ try {
     !!floors.some(f => f.x0 >= two.x0 && f.y === two.work.y1) && floors.some(f => f.x1 <= one.x1),
   );
   /* asked again when something else took them away in the middle of it */
-  const go = async (id, x) => (await until(async () => (await hop(id, x)) && [true], 15000)) !== null,
+  const go = async (id, x) => (await until(async () => (await hop(id, x)) && [true], 50000)) !== null,
     hop = (id, x) =>
       page.run(
         async (id, x) => {
@@ -62,8 +62,10 @@ try {
             p = store.pet(id),
             s = store.world.surfaces().find(q => desk.lineOf(q.el)?.kind === 'floor' && q.x0 <= x && q.x1 >= x);
           p.go(() => p.jump(s, x));
-          await new Promise(ok => setTimeout(ok, 3500));
-          return p.key === s.key && Math.abs(p.y - s.y) < 2;
+          /* it walks to where the two screens meet and hops across there, and that is a long way */
+          const there = () => p.key === s.key && Math.abs(p.y - s.y) < 2 && Math.abs(p.x - x) < 40;
+          for (let i = 0; i < 200 && !there(); i++) await new Promise(ok => setTimeout(ok, 100));
+          return there();
         },
         id,
         x,
@@ -85,7 +87,8 @@ try {
       p = store.pet('rollo'),
       s = store.world.surfaces().find(q => desk.lineOf(q.el)?.win === id);
     p.go(() => p.jump(s, (s.x0 + s.x1) / 2));
-    await new Promise(ok => setTimeout(ok, 3000));
+    for (let i = 0; i < 200 && (p.key !== s.key || Math.abs(p.y - s.y) > 1); i++) await new Promise(ok => setTimeout(ok, 100));
+    await new Promise(ok => setTimeout(ok, 1500));
   }, there.id);
   await shot('2-window');
 

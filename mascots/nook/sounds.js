@@ -252,6 +252,8 @@
       football: { 34: 'thump', 44: 'crack', 46: 'crash', 58: 'cheep', 84: 'grumble', 112: 'whoosh', 130: 'cheep', 158: 'blind', 164: 'thump', 174: 'thump', 198: 'blindup' }, // prettier-ignore
       balcony: { 14: 'blind', 26: 'romance', 58: 'blindup', 72: 'happy', 112: 'whoosh', 126: 'cheep', 142: 'romance' },
       parcel: { 34: 'happy', 66: 'cheep', 86: 'rustle', 128: 'hm', 150: 'grumble', 186: 'rustle' },
+      lawn: { 1: 'creak', 74: 'happy' },
+      unlawn: { 70: 'creak' },
       'steal-wire': { 20: 'snip', 36: 'snip', 52: 'snip', 66: 'happy' },
       'steal-door': { 6: 'blind', 36: 'crack', 54: 'crack', 72: 'crack', 96: 'blindup', 106: 'grumble', 150: 'patter' },
       'steal-hal': { 8: 'space', 30: 'cheep', 64: 'blindup', 72: 'happy', 118: 'boing', 128: 'cheep' },

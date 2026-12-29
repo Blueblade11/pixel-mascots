@@ -1397,4 +1397,5 @@ function stageOf(scene,w,h,{feet=h-7,middle=w>>1,on=1,flip=!1}={}){let half=Math
 7),on,flip}),p=new Picture2(w,h),left=(a.w>>1)-middle,top=Math.max(0,feet-97)+97-feet;for(let y=0;y<h;y++)p.data.set(a.data.subarray(((y+top)*a.w+left)*4,((y+top)*a.w+left+w)*4),y*
 w*4);return p}export{__export,Pieces,deflate,inflate,chunk,joined,begin,breaks,ONE,times,fonts,setTimeout,setInterval,clearTimeout,clearInterval,requestAnimationFrame,cancelAnimationFrame,due,run,
 addEventListener,removeEventListener,emit,DOMMatrix,Image,ImageData,letters,Element,layer,under,document,getComputedStyle,devicePixelRatio,setDensity,matchMedia,cupboard,localStorage,
-dots,point,OWN,NAMES,nameOf,TRIPS,REWARDS,backsOf,WIDE,HIGH,FEET,INK,hash,mix,tones,Picture2 as Picture,stone,SPEED,SCENES,backdrop,moving2 as moving,cut,STAGES,stageOf,backgrounds_exports};
+dots,point,OWN,NAMES,nameOf,TRIPS,REWARDS,backsOf,WIDE,HIGH,FEET,INK,hash,mix,tones,Picture2 as Picture,puff,crown,stone,SPEED,SCENES,backdrop,moving2 as moving,cut,STAGES,stageOf,
+backgrounds_exports};

@@ -14,19 +14,31 @@ import { AMONG } from './order.js';
 import { face } from './pranks.js';
 import { TUB } from './spots/tub.js';
 import { CAMP } from './spots/camp.js';
+import { LAMP } from './spots/lamp.js';
+import { POOL } from './spots/pool.js';
+import { WALL } from './spots/wall.js';
+import { CLOUD } from './spots/cloud.js';
+import { GARDEN } from './spots/garden.js';
 
 const GRAVITY = 2600;
 /* what doesn't get anybody out of it: he does that sitting down */
 const STAYS = ['nest', 'tap', 'sleep', 'thrown', 'held', 'leave'];
 /* the ones that are drawn here. Gus has his nest among his own drawings: he builds it by hand */
-const KINDS = { tub: TUB, camp: CAMP };
+const KINDS = { tub: TUB, camp: CAMP, lamp: LAMP, pool: POOL, wall: WALL, cloud: CLOUD, garden: GARDEN };
 const MOST = 2,
   PACE = 150; // ms a picture stays while it only stands there
 /* what a nest measures, in drawn pixels. ends: how far it reaches to each side of its middle; wall: how high its near side is;
    hop: how high they jump to get in; seats: where they sit, and how far up */
 const PLAIN = { ends: [22, 22], wall: high => high, hop: 16, seats: [{ x: 0 }], sound: 'rustle' };
 const NONE = { w: 1, h: 1, px: new Uint32Array(1), x: 0, y: 0 };
+const arch = t => (t > 0 && t < 1 ? Math.min(1, 6 * t * (1 - t)) : 0);
 const some = ([a, b]) => a + Math.random() * (b - a);
+
+/* how far in front somebody is while he sits in one, or gets in or out: '' for where he always is. He keeps to it himself (Pet.draw) */
+const raise = (p, z = '') => {
+  p.inFront = z;
+  if (p.root) p.root.style.zIndex = z;
+};
 
 export class Spot {
   constructor(world) {
@@ -40,7 +52,7 @@ export class Spot {
     this.flies?.el.remove();
     const l = [...(this.sat?.keys() || [])],
       mid = this.held || this.falls;
-    for (const { p } of this.hops || []) p.root?.style.removeProperty('z-index');
+    for (const { p } of this.hops || []) raise(p);
     Object.assign(this, {
       on: false,
       owner: null,
@@ -48,6 +60,10 @@ export class Spot {
       hops: [], // who is just getting in or out
       going: null, // it is being brought or taken away: { k: 'in' or 'out', t0 }
       flies: null, // what one of them throws to another
+      mood: '', // what somebody has done to it: the light is on, the flowers are gone
+      moodTill: 0,
+      flick: 0, // since when he has his tongue at the switch
+      sinks: 0, // how far somebody who bounces on it has pushed it down
       keeps: null,
       far: null,
       near: null,
@@ -61,7 +77,7 @@ export class Spot {
     });
     for (const p of l) {
       p.perch = 0;
-      p.root?.style.removeProperty('z-index');
+      raise(p);
       if (mid && p.held) this.spill(p);
     }
   }
@@ -214,11 +230,14 @@ export class Spot {
     /* it goes round, and every picture of it is drawn only once */
     const low = !!w.calm() || this.owner.asleep,
       f = w.still ? 0 : Math.floor(w.last / PACE) % d.loop,
-      key = `${low}${f}`;
+      flick = this.flick && d.flicks ? Math.round(6 * arch((w.last - this.flick) / d.flicks.ms)) / 6 : 0,
+      asleep = !!this.owner.asleep,
+      { mood, sinks } = this,
+      key = [low, f, mood, sinks, flick, asleep].join();
     if (this.shown === key) return;
     this.shown = key;
     const kept = (d.kept ??= {}),
-      { far, near } = (kept[key] ??= d.pic({ f, low }));
+      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep }));
     this.paint(far, near, true);
   }
   /* far, near: { w, h, px, x, y }, with the ground under its middle at (x, y). none for one without a pixel in it */
@@ -465,8 +484,8 @@ export class Spot {
       how = [all.map(p => p.id), l.length, z].join();
     if (how === this.at) return;
     this.at = how;
-    for (const p of this.raised || []) if (!ahead.includes(p)) p.root.style.removeProperty('z-index');
-    for (const p of ahead) p.root.style.zIndex = z + (l.includes(p) ? 1 : 2);
+    for (const p of this.raised || []) if (!ahead.includes(p)) raise(p);
+    for (const p of ahead) raise(p, z + (l.includes(p) ? 1 : 2));
     this.raised = ahead;
     this.far.style.zIndex = z;
     this.near.style.zIndex = l.length && ahead.length ? z + 1 : z;
@@ -491,15 +510,16 @@ export class Spot {
       feet = this.owner.pack.feet.x, // from the left end of his own picture, so the two never lie half a pixel apart
       x = crisp(this.x - feet * u) + feet * u,
       base = this.y - this.alt,
-      key = [x, base, u, !!hide].join();
+      hit = typeof d.hit === 'function' ? d.hit(!!this.sitter) : d.hit,
+      key = [x, base, u, !!hide, hit].join();
     if (key === this.drawn && this.near.style.transform) return;
     if (key !== this.was) this.world.stirred = now();
     this.drawn = this.was = key;
     const [far, near] = this.pics,
       at = (px, py) => `translate(${x + px * u}px,${crisp(base - py * u)}px)`,
-      [m, n, r, b] = d.hit || [];
+      [m, n, r, b] = hit || [];
     this.far.style.transform = at(-far.x, far.y);
-    if (d.hit) {
+    if (hit) {
       /* only what is solid of it can be clicked, not the steam above it */
       Object.assign(this.near.style, { width: (r - m) * u + 'px', height: (b - n) * u + 'px', transform: at(m, -n) });
       this.front.style.transform = `translate(${(-near.x - m) * u}px,${(-near.y - n) * u}px)`;
@@ -563,12 +583,14 @@ export class Spot {
         /* they move up for each other */
         const step = 45 * this.u * dt;
         p.x = Math.abs(p.x - x) <= Math.max(step, 0.5) || w.still ? x : p.x + Math.sign(x - p.x) * step;
-        p.perch = this.lift(p);
+        p.perch = this.lift(p) + (this.springs(p) ? this.bounces(p) : 0);
       }
     }
+    if (this.sinks && !this.inside.some(p => this.springs(p))) this.sinks = 0;
+    if (this.moodTill && w.last > this.moodTill) this.settles();
     this.hops = this.hops.filter(h => {
       const over = h.p.dead || (!(h.p.air || h.p.held) && now() - h.t0 > 60);
-      if (over && !this.sat.has(h.p)) h.p.root.style.removeProperty('z-index');
+      if (over && !this.sat.has(h.p)) raise(h.p);
       return !over;
     });
     /* one that was never finished: he goes on with it as soon as he sits in it */
@@ -582,6 +604,89 @@ export class Spot {
     this.show();
     this.order();
     this.put();
+  }
+  /* everybody but whoever it belongs to, on one that gives */
+  springs(p) {
+    return this.def.bounces && p !== this.owner && !this.seat(p).beside;
+  }
+  /* He jumps up and down on it, each time a little lower, and after a while once more. How high he is, and it gives under him */
+  bounces(p) {
+    const w = this.world,
+      high = this.def.bounces,
+      at = this.sat.get(p),
+      ms = w.last - (at.t0 ??= w.last),
+      n = Math.floor(ms / 640),
+      k = (ms % 640) / 640,
+      round = n % 18;
+    if (w.still || w.calm() || p.busy !== 'nest' || p.asleep || round > 6) {
+      this.sinks = 0;
+      at.n = n;
+      return 0;
+    }
+    if (at.n !== n) {
+      at.n = n;
+      w.sounds.effect('boing', { by: p, x: p.x, loud: 0.5 - round * 0.06 });
+    }
+    const low = 0.16, // this part of it he is down on it
+      tall = high * 0.84 ** round;
+    this.sinks = k < low ? Math.round(5 * 0.84 ** round * 4 * (k / low) * (1 - k / low)) : 0;
+    w.stirred = now();
+    if (k < low) return -this.sinks * 0.6 * this.u;
+    const t = (k - low) / (1 - low);
+    return tall * 4 * t * (1 - t) * this.u;
+  }
+  /* what somebody did to it is over */
+  settles() {
+    const o = this.owner,
+      d = this.def;
+    this.moodTill = 0;
+    if (d.flicks && this.mood === 'lit' && this.sat.has(o) && o.asleep && this.world.free(o, true)) {
+      o.go(async () => {
+        await this.flicks(o);
+        o.sleep();
+      }, 'nest');
+      return;
+    }
+    this.mood = '';
+  }
+  /* he reaches for the switch with his tongue, and it goes off */
+  async flicks(p) {
+    const { plays, ms, off, cue } = this.def.flicks,
+      w = this.world;
+    this.mood = 'lit';
+    this.flick = w.last;
+    p.player.play(plays, { dir: p.dir, cycles: 0, laid: true });
+    await p.each(() => w.last - this.flick > ms * off || !this.on);
+    this.mood = 'off';
+    this.moodTill = w.last + 4000;
+    w.sounds.effect(cue, { by: p, x: this.x, loud: 0.8 });
+    await p.each(() => w.last - this.flick > ms || !this.on);
+    this.flick = 0;
+  }
+  /* Somebody can't leave it alone (`tease` of its kind) */
+  teases(p) {
+    const d = this.def.tease,
+      far = d.x * this.u,
+      [a, b] = p.range(),
+      reach = (p.pack.mouth?.[0] ?? p.pack.body.w / 2) * 1.35 * p.cell,
+      to = this.x + far + reach;
+    if (to < a || to > b || this.world.crowded(p, to, p.ground)) return false;
+    p.go(async () => {
+      await p.walk(to);
+      for (let i = 0; i < d.times; i++) {
+        if (!this.on || this.busy || p.key !== this.key || Math.abs(this.x + far + reach - p.x) > 8 * this.u) return;
+        p.dir = -1;
+        const done = p.player.play(d.plays, { dir: -1 });
+        await p.each(() => p.player.id !== d.plays || p.player.f >= d.at);
+        if (p.player.id !== d.plays || !this.on) return;
+        this.world.sounds.effect(d.cue, { by: p, x: p.x, loud: 0.7 });
+        this.mood = d.mood;
+        if (this.def.flicks) this.moodTill = this.world.last + 6000;
+        await p._(done);
+      }
+      await p.act('done');
+    }, 'act');
+    return true;
   }
   /* it is on its way here or away: what that sounds like, and when it is over */
   arrives() {
@@ -721,6 +826,11 @@ export class Spot {
     else await p.walk(from);
     if (!this.on || this.held || this.falls || this.going || this.free(p) < 0) return false;
     if (p.key !== this.key || Math.abs(this.x - p.x) > gap(side) * 1.5) return this.enter(p); // you moved it meanwhile
+    if (this.def.walks) {
+      await p.walk(this.x + seat.x * this.u);
+      if (this.on && !this.held && !this.falls && Math.abs(p.x - this.x) < 8 * this.u) this.sits(p, i);
+      return this.sat.has(p);
+    }
     this.hops.push({ p, into: true, inside: false, t0: now() });
     /* whoever has his seat moves up */
     const q = p === this.owner && [...this.sat.keys()].find(q => this.sat.get(q).i === 0);
@@ -762,6 +872,11 @@ export class Spot {
       l = by ? [by, -by] : side ? [side, -side] : [p.dir, -p.dir],
       k = l.find(free) ?? l.find(fits) ?? l[0];
     this.sat.delete(p);
+    if (this.def.walks) {
+      p.perch = 0;
+      this.empty();
+      return void (await p.walk(this.x + k * far(k)));
+    }
     this.hops.push({ p, into: false, inside: true, t0: now() });
     this.empty();
     await p.jump(p.ground, this.x + k * far(k), { high: this.def.hop * this.u, seat: 0 });
@@ -788,7 +903,12 @@ export class Spot {
           const id = this.def.sits[n % this.def.sits.length],
             round = (p.pack.anims[id] && p.pack.total(id, 2) - p.pack.total(id, 1)) / p.pack.fps(id);
           if (n || p.player.id !== id) p.loop(id, { at: p.pack.intro(id), laid: true });
-          await p.wait(round * 1000 * (n % 2 ? 2 : 1));
+          const { tends } = this.def;
+          if (tends?.plays === id && this.mood) {
+            await p.wait(round * 1000 * tends.at);
+            this.mood = '';
+            await p.wait(round * 1000 * (1 - tends.at));
+          } else await p.wait(round * 1000 * (n % 2 ? 2 : 1));
         } else {
           p.loop(p.pick(['quiet', 'idle', 'asleep'][n % 3]));
           await p.wait(9000 + Math.random() * 9000);
@@ -1038,7 +1158,12 @@ export class Spot {
       if (p.busy === 'sleep') return true;
       const { sleep } = w.settings;
       if (sleep && t - w.touched > sleep * 60000) {
-        p.sleep();
+        if (mine && this.def.flicks && !w.calm())
+          p.go(async () => {
+            await this.flicks(p);
+            p.sleep();
+          }, 'nest');
+        else p.sleep();
         return true;
       }
       if (w.calm()) return true;
@@ -1065,6 +1190,18 @@ export class Spot {
         else await this.enter(p);
       }, 'nest');
       return true;
+    }
+    const { tease } = this.def;
+    if (
+      tease?.by === p.id &&
+      p.key === this.key &&
+      !this.busy &&
+      !this.sat.has(p) &&
+      odds.t > (this.teased ?? 0) &&
+      tease.when({ mood: this.mood, dark: !!this.owner.asleep && this.sat.has(this.owner) && this.mood !== 'lit' })
+    ) {
+      this.teased = odds.t + some(NEST.teases) * 60;
+      if (this.teases(p)) return true;
     }
     /* warm, soft, and nobody in it */
     if (p.key !== this.key || odds.t < this.guest || this.free(p) < 0 || (this.def.build && this.high < this.def.rim))

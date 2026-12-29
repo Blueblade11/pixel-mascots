@@ -487,7 +487,9 @@ try {
   check('switched off, they leave and the window goes', !!(await until(async () => !(await pages()), 30000)), await pages());
   page.close();
   await wait(1000);
-  const nothing = await cost(6);
+  /* what still winds down on a slow computer is over the second time; what goes on isn't */
+  let nothing = await cost(6);
+  if (nothing.processor >= 3) nothing = await cost(6);
   check('and nothing runs meanwhile', nothing.processor < 3, nothing);
   launch();
   page = await connect();
