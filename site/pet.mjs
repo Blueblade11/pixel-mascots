@@ -146,6 +146,16 @@ export const PLAYS = {
     jumping: 'hearts',
     waving: 'wave',
   },
+  noodle: {
+    rest: 'idle',
+    tricks: ['ears', 'unfinished', 'harp'],
+    running: 'work',
+    waiting: 'knock',
+    review: 'dance',
+    failed: 'red',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
 };
 /* These hold up a bubble or a sign of their own, and one is enough */
 const TALKS = {
@@ -160,6 +170,7 @@ const TALKS = {
   dunk: ['think', 'ponder', 'ask', 'card'],
   mop: ['think', 'ponder', 'ask'],
   lump: ['think', 'ponder', 'ask', 'sign'],
+  noodle: ['think', 'ponder', 'ask', 'sign', 'listen', 'queue', 'beg', 'chew', 'greet', 'tummy'],
 };
 
 /* ---- the signs: all of one size, and in one place for as long as an animation is on ---- */

@@ -1036,4 +1036,54 @@ export const DOUBLES = {
       await s.all(all.map((p, i) => tell(p, x => x.wait(i * 90).then(() => x.act('party', { rate: 1.2 })))));
     },
   }),
+  /* one yawn is enough for all of them. And nobody wants to be the first to get up */
+  yawns: kind('noodle', 3, {
+    longest: 90000,
+    play: async s => {
+      const c = crew(s, 7),
+        { all, tell } = c,
+        n = all.length;
+      await line(s, c, 62, () => 1, 40);
+      let down = 0, // so many of them have lain down
+        up = false;
+      const naps = all.map((p, i) =>
+        tell(
+          p,
+          async x => {
+            x.loop('idle');
+            await x.wait(700 + i * 420);
+            await x.play('yawn');
+            await x.wait(300);
+            x.loop('sleep');
+            down++;
+            await x.every(() => up);
+          },
+          80000,
+        ),
+      );
+      while (down < n) await s.wait(100);
+      s.shade(0.45);
+      s.sound('cricket', { loud: 0.4 });
+      await s.wait(2600);
+      const say = async (i, text, ms, as = 'hm') => {
+        s.says(all[i % n], text, 1700, { as });
+        await s.wait(ms);
+      };
+      await say(0, 'Are you asleep?', 2100);
+      for (let i = 1; i < n; i++) await say(i, i < n - 1 ? 'Yes.' : 'Me too.', i < n - 1 ? 900 : 2300);
+      await say(0, 'Good.', 2200);
+      s.sound('cricket', { loud: 0.4 });
+      await s.wait(1800);
+      s.shade(0);
+      s.sound('tada', { loud: 0.25, pitch: 1.3 });
+      await s.wait(1000);
+      await say(1, 'Is it morning?', 2100);
+      await say(n - 1, 'Five more minutes.', 2000, 'mutter');
+      await say(0, 'Ten.', 1500, 'mutter');
+      await say(1, 'Until spring.', 2400, 'mutter');
+      up = true;
+      await s.all(naps);
+      await s.all(all.map((p, i) => tell(p, x => x.wait(i * 160).then(() => x.act('waking')))));
+    },
+  }),
 };

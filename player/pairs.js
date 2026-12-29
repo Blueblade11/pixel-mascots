@@ -3,7 +3,7 @@
 import { clamp, one } from './rules.js';
 import { ease, hill, lerp, now } from './util.js';
 import { back, brief, carries, fetches, has, hearts, INK, pairUp, rnd, sulk, takesAway } from './friends.js';
-import { face, hop, jet, pic, sketch, splash, teller, until } from './plays.js';
+import { face, hop, jet, pic, sketch, splash, stand, teller, until } from './plays.js';
 
 const two = (a, b, play, o) => ({
   lead: p => [a, b].includes(p.pack.id),
@@ -141,6 +141,50 @@ const ARROW = sketch(
   '..kk.............kkk....',
 );
 
+/* The alarm clock of the sleeping contest, and the board that counts its rounds */
+const CLOCK = sketch(
+  { k: INK, r: '#e2495b', p: '#ff8f97', y: '#ffc83d', w: '#fff8e8', g: '#d9cdb8' },
+  '.kkk.....kkk.',
+  'kyyykkkkkyyyk',
+  'kyykrrrrrkyyk',
+  '.kkrpwwwrrkk.',
+  '..krwwkwwrk..',
+  '.krwwwkwwwrk.',
+  '.krwwwkkkwrk.',
+  '.krwwwwwwwrk.',
+  '..krwwwwwrk..',
+  '..kkrgggrkk..',
+  '.kykkrrrkkyk.',
+  '.kk..kkk..kk.',
+);
+const ZED = sketch({ z: '#cfc0ff' }, 'zzzz', '..z.', '.z..', 'zzzz');
+const DIGITS = [
+  [7, 5, 5, 5, 7],
+  [2, 6, 2, 2, 7],
+  [7, 1, 7, 4, 7],
+  [7, 1, 7, 1, 7],
+  [5, 5, 7, 1, 1],
+  [7, 4, 7, 1, 7],
+  [7, 4, 7, 5, 7],
+  [7, 1, 1, 2, 2],
+  [7, 5, 7, 5, 7],
+  [7, 5, 7, 1, 7],
+];
+/* fold: how far the last card has turned over, 0 to 1 */
+const rounds = (n, fold = 1) =>
+  pic(25, 46, (x, y) => {
+    if (y > 14) return x === 11 || x === 13 ? INK : x === 12 ? '#a06a3a' : null;
+    if (!x || x === 24 || !y || y === 14) return INK;
+    if (x === 1 || x === 23 || y === 1 || y === 13) return '#c08a4e';
+    const i = Math.floor((x - 2) / 7),
+      a = (x - 2) % 7,
+      b = y - 2;
+    if (i > 2 || a === 6 || (i === 2 && fold < 1 && Math.abs(b - 5) > 5 * Math.abs(1 - 2 * fold))) return '#3a2c48';
+    const row = DIGITS[+String(n)[i]][Math.floor((b - 0.5) / 2)],
+      on = a > 0 && a < 5 && b > 0 && b < 11 && row !== undefined && (row >> (2 - Math.floor(((a - 1) * 3) / 4))) & 1;
+    return on ? '#2a1a22' : b === 5 ? '#d9cdb8' : '#fff8e8';
+  });
+
 export const PAIRS = {
   /* He is hot, and Moby pours. Everybody else sees only fog */
   sauna: two('cobble', 'moby', async (s, c, m, tell, g) => {
@@ -260,6 +304,87 @@ export const PAIRS = {
     up = false;
     await nap;
     await tell(b, x => x.act('waking', { rate: 1.2 }));
+  }),
+  /* Who sleeps longer. This is round 214, and even the alarm clock gives up */
+  contest: two('lump', 'noodle', async (s, l, n, tell, g) => {
+    const u = s.u;
+    await pairUp(s, g, 42, { room: 12 });
+    const at = (l.x + Math.sign(n.x - l.x) * l.half + n.x - Math.sign(n.x - l.x) * n.half) / 2,
+      board = stand(s, rounds(214), at, 'pxm-back'),
+      clock = stand(s, CLOCK, at, 'pxm-front');
+    tell(l, x => face(x, at));
+    tell(n, x => face(x, at));
+    s.sound('pop', { x: at });
+    clock.up();
+    await board.up();
+    await s.wait(700);
+    s.says(l, 'Ready?', 1300);
+    await s.wait(1500);
+    s.says(n, 'Goodnight.', 1200);
+    await s.wait(900);
+    let over = false;
+    const sleeps = x =>
+      tell(
+        x,
+        async q => {
+          q.loop('sleep');
+          await until(q, () => over, 40000);
+        },
+        42000,
+      );
+    sleeps(n);
+    await s.wait(250);
+    sleeps(l);
+    s.sound('bell', { x: at, loud: 0.4 });
+    await s.wait(2600);
+    /* it rings, louder each time, and hops about. Nobody hears it */
+    for (const [ms, high, loud] of [
+      [900, 3, 0.35],
+      [1300, 7, 0.55],
+      [1700, 13, 0.75],
+    ]) {
+      s.sound('buzz', { x: at, loud });
+      s.sound('bell', { x: at, loud, pitch: 1.6 });
+      await s.carry(ms, t => {
+        const k = (t * ms) / 130;
+        clock.at(
+          at + Math.sin(k * 5) * u,
+          s.ground.y - high * u * Math.abs(Math.sin(k)) * hill(t),
+          0,
+          Math.sin(k * 3) * 0.16 * hill(t),
+        );
+      });
+      clock.at(at, s.ground.y);
+      await s.wait(900);
+    }
+    /* so it lies down as well */
+    s.sound('powerdown', { x: at, loud: 0.4 });
+    await s.carry(700, t => clock.at(at, s.ground.y + 1 * u * t, 0, -1.45 * ease(t)));
+    s.sound('snooze', { x: at, loud: 0.3, pitch: 1.6 });
+    s.best?.([l, n], board);
+    for (let i = 0; i < 4; i++) {
+      const z = s.prop(ZED, at, s.ground.y - 12 * u, 'pxm-front');
+      s.carry(1700, t => {
+        z.at(at + (3 * Math.sin(t * 5) + 3 * t) * u, s.ground.y - (12 + 15 * t) * u);
+        z.el.style.opacity = 1 - ease(Math.max(0, t * 2 - 1));
+      }).then(() => z.away(0));
+      await s.wait(1050);
+    }
+    /* nobody has lost: next round */
+    s.sound('snap', { x: at, loud: 0.6 });
+    await s.carry(420, t => board.show(rounds(t < 0.5 ? 214 : 215, t).px));
+    s.react('laugh');
+    await s.wait(2200);
+    over = true;
+    s.world.count(l, 'contest');
+    tell(l, x => x.act('waking', { rate: 1.3 }));
+    await tell(n, x => x.act('waking', { rate: 1.3 }));
+    s.says(n, 'Who won?', 1500);
+    await s.wait(1700);
+    s.says(l, 'The clock.', 1700);
+    await s.wait(1300);
+    clock.away();
+    await board.down();
   }),
   /* Moby spouts it up, and Nimbo rains it down again */
   cycle: two('nimbo', 'moby', async (s, n, m, tell, g) => {

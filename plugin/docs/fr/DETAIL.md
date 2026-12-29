@@ -13,6 +13,7 @@ De petites mascottes en pixels qui vivent dans ta fenêtre. Elles se tiennent su
 - **Dunk**, un colvert très bien élevé, qui rapporte ce que Gus a pris
 - **Mop**, un lama avec la laine dans les yeux, qui salue le porte-manteau et appelle tout le monde par le mauvais nom
 - **Lump**, un chat qui n'a jamais fait un pas, porté par trois souris
+- **Noodle**, un fennec aux oreilles aussi grandes que lui, qui entend tout et préférerait s'allonger
 
 Commence avec une, tu finiras avec toutes à la fois.
 
@@ -43,6 +44,6 @@ Il marche tout seul et à côté du plugin Claude Code Style.
 
 Il lit l'état de tes chats dans cette fenêtre (en cours, en attente, fini), pas ce qui y est écrit. Les réglages et les progrès restent dans ton profil DSH et dans ce navigateur. Une fois par jour, il fait demander à npm par DSH quelle est la version la plus récente ; **Réglages › App** permet de le désactiver. À part cela, il n'envoie rien. Les mascottes que tu ajoutes sont gardées dans `pixel-mascots`, dans ton dossier DSH, ou dans ce navigateur.
 
-Salty est une mascotte de fan d'après la mascotte de [Basalt](https://github.com/jesdga95/basalt). Sans lien avec le projet Basalt. Moby est une mascotte de fan d'après la baleine de DeepSeek. Sans lien avec DeepSeek. Brick est une mascotte de fan d'après Claude, et d'après Clawd, la mascotte de Claude Code. Sans lien avec Anthropic. Nimbo est une mascotte de fan d'après ChatGPT, et d'après le compagnon de l'app Codex. Sans lien avec OpenAI. Nook est une mascotte de fan d'après le logo d'OpenCode. Sans lien avec le projet OpenCode.
+Salty est une mascotte de fan d'après la mascotte de [Basalt](https://github.com/jesdga95/basalt). Sans lien avec le projet Basalt. Moby est une mascotte de fan d'après la baleine de DeepSeek. Sans lien avec DeepSeek. Brick est une mascotte de fan d'après Claude, et d'après Clawd, la mascotte de Claude Code. Sans lien avec Anthropic. Nimbo est une mascotte de fan d'après ChatGPT, et d'après le compagnon de l'app Codex. Sans lien avec OpenAI. Nook est une mascotte de fan d'après le logo d'OpenCode. Sans lien avec le projet OpenCode. Noodle est une mascotte de fan d'après ComfyUI, et d'après le fennec que ses utilisateurs aiment bien. Sans lien avec Comfy Org.
 
 Certains tours de Gus s'inspirent de Desktop Goose et d'Untitled Goose Game. Sans lien avec eux. Certains tours de Moby s'inspirent de la baleine de Docker. Sans lien avec eux.

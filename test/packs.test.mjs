@@ -10,6 +10,7 @@ import { pail } from '../player/pail.js';
 import { PRANKS } from '../player/pranks.js';
 import { GENTLE } from '../player/gentleman.js';
 import { BLIND } from '../player/blind.js';
+import { DROWSY } from '../player/drowsy.js';
 import { PLAYS } from '../player/plays.js';
 import { PESKY } from '../player/pesky.js';
 import { MISCHIEF } from '../player/mischief.js';
@@ -98,7 +99,17 @@ for (const p of [...packs, (await starter()).pack])
     await t.test('what it starts with the others', () => {
       for (const id in p.pranks || {})
         assert.ok(
-          (PRANKS[id] || PLAYS[id] || PESKY[id] || MISCHIEF[id] || HOUSECALLS[id] || GENTLE[id] || BLIND[id] || SEDAN[id])?.lead({
+          (
+            PRANKS[id] ||
+            PLAYS[id] ||
+            PESKY[id] ||
+            MISCHIEF[id] ||
+            HOUSECALLS[id] ||
+            GENTLE[id] ||
+            BLIND[id] ||
+            SEDAN[id] ||
+            DROWSY[id]
+          )?.lead({
             pack: p,
           }),
           `no scene called ${id}`,

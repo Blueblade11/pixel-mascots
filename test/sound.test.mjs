@@ -20,7 +20,7 @@ const QUIET = [
   'sing',
   ...['over', 'peek'], // over the edge in the quiet hours
   ...['walk', 'carry', 'pace', 'hang-walk'], // no footsteps, see below
-  ...['mic', 'guitar', 'marimba', 'trumpet', 'tuba', 'drums', 'keys', 'squeeze', 'fiddle', 'flute', 'triangle'].map(
+  ...['mic', 'guitar', 'marimba', 'trumpet', 'tuba', 'drums', 'keys', 'squeeze', 'fiddle', 'flute', 'triangle', 'harp'].map(
     i => `${i}-wait`,
   ),
 ];

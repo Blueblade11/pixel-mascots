@@ -422,6 +422,8 @@ const PIECES = {
         band: '#2f6fb0',
         deep: 2,
       }),
+    /* it nearly lifts him, with the ears */
+    noodle: () => propeller({ w: 12, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#4fd0e8', '#ffd45e'], band: '#a82c47', deep: 3 }), // prettier-ignore
   },
   'comfy-chat:beret': {
     /* flat and wide, and slipping down behind his eye. From the front it stays between his eyes */
@@ -482,6 +484,7 @@ const PIECES = {
     dunk: () => beret({ w: 15, h: 7, deep: 2 }),
     mop: () => beret({ w: 21, h: 9, hang: 1.5, deep: 5 }),
     lump: () => beret({ w: 21, h: 8, hang: 1.5, deep: 2 }),
+    noodle: () => beret({ w: 12, h: 6, hang: 1, deep: 3 }),
   },
   'clean-paste:hat': {
     rollo: () => paper({ w: 14, h: 8, out: 1 }),
@@ -496,6 +499,7 @@ const PIECES = {
     dunk: () => paper({ w: 15, h: 7, out: 1, deep: 2 }),
     mop: () => paper({ w: 19, h: 12, out: 1, brim: 4, news: '#6b7690', deep: 6 }),
     lump: () => paper({ w: 22, h: 10, brim: 4, news: '#6b7690', deep: 2 }),
+    noodle: () => paper({ w: 11, h: 8, out: 0, brim: 3, news: '#6b7690', deep: 3 }),
   },
   /* what the chest in the story has for everybody (story.js); Moby has one of his own */
   'story:pirate': {
@@ -545,6 +549,7 @@ const PIECES = {
     dunk: () => ({ ...camera({ w: 11, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
     mop: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
     lump: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#35b5ac', '#1f7f7a'] } }),
+    noodle: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
   },
   'hwmon:fan': {
     rollo: () =>
@@ -571,6 +576,8 @@ const PIECES = {
     /* he has two of these at home, and they are never off */
     mop: () => ({ ...fan({ size: 11 }), cord: { colours: ['#5fc0c8', '#2c7f8a'] } }),
     lump: () => ({ ...fan({ size: 11 }), cord: { colours: ['#4fa8e8', '#2f6fb0'] } }),
+    /* for hot ears */
+    noodle: () => ({ ...fan({ size: 11 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
   'clean-paste:clip': {
     rollo: () =>
@@ -601,6 +608,7 @@ const PIECES = {
     dunk: () => ({ ...clip({ w: 8, h: 8, wide: 4, long: 6, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
     mop: () => ({ ...clip({ w: 10, h: 10 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
     lump: () => ({ ...clip({ w: 11, h: 9, long: 7 }), cord: { colours: ['#e2495b', '#a82c47'] } }),
+    noodle: () => ({ ...clip({ w: 10, h: 9, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
 };
 
@@ -703,7 +711,20 @@ const SNACKS = {
     COOKIE,
   ],
 };
-const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, dunk: 1, mop: 1, lump: 2 };
+const MOUTH = {
+  rollo: 0,
+  gus: 1,
+  cobble: 1,
+  bruno: 2,
+  moby: 2,
+  brick: 2,
+  nimbo: 2,
+  nook: 1,
+  dunk: 1,
+  mop: 1,
+  lump: 2,
+  noodle: 1,
+};
 
 /* how much a head slopes when it looks to the side */
 const SLOPE = { bruno: -0.14, rollo: 0.12 };

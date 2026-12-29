@@ -1,4 +1,4 @@
-/* Cuts the takes of film.mjs into the banner. Needs ffmpeg, and takes filmed at --fps 30 --scale 4 (as they are by default).
+/* Cuts the takes of film.mjs into the banner. Needs ffmpeg and python3 (numpy, pillow), and takes filmed at --fps 30 --scale 4 (as they are by default).
    node tools/film/edit.mjs takes-folder out-folder [banner|long ...]
    The same film twice. banner: silent and ends where it began, for the README, as .gif and .mp4.
    long: with sound, and the name once more at the end, for sharing. */
@@ -7,7 +7,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const FPS = 30,
-  W = 2600,
+  W = 2880,
   H = 492; // the takes are twice as large, so a close-up of 2 still shows whole pixels
 
 /* from, to: seconds of the take, always at its real speed: to make it shorter, cut. zoom: 1 or 4/3, so that a drawn pixel
@@ -15,10 +15,10 @@ const FPS = 30,
    title: seconds into this shot when the name leaves, or stay: true. */
 const FILM = [
   { take: 'wire', from: 1.2, to: 9.2, title: 1.8 },
-  { take: 'wire', from: 11, to: 15.1, zoom: 4 / 3, x: 0.2, up: 48 },
+  { take: 'wire', from: 11, to: 15.1, zoom: 4 / 3, x: 0, up: 48 },
   { take: 'wire', from: 15.1, to: 29.4 },
   { take: 'boulder', from: 2.8, to: 9.4 },
-  { take: 'photo', from: 4.4, to: 9 },
+  { take: 'photo', from: 6, to: 10.8 },
 ];
 const CUTS = {
   banner: { shots: FILM, gif: true },
@@ -88,12 +88,14 @@ for (const name of names.length ? names : Object.keys(CUTS)) {
       mp4,
     ],
   ]);
-  if (gif)
+  if (gif) {
+    const colours = join(out, `${name}-colours.png`),
+      r = spawnSync('python3', [join(import.meta.dirname, 'palette.py'), mp4, colours], { stdio: 'inherit' });
+    if (r.status) throw new Error('palette.py failed: it needs numpy and pillow');
     run([
-      '-i',
-      mp4,
-      '-vf',
-      'fps=15,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+      ...['-i', mp4, '-i', colours, '-filter_complex'],
+      'fps=15[b];[b][1:v]paletteuse=dither=none:diff_mode=rectangle',
       join(out, `${name}.gif`),
     ]);
+  }
 }

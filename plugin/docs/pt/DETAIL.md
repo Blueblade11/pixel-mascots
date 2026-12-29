@@ -13,6 +13,7 @@ Pequenos mascotes de pixel que vivem na sua janela. Eles ficam na caixa de mensa
 - **Dunk**, um pato-real com ótimos modos, que devolve o que o Gus pegou
 - **Mop**, uma lhama com lã nos olhos, que cumprimenta o cabideiro e chama todo mundo pelo nome errado
 - **Lump**, um gato que nunca deu um passo, carregado por três ratos
+- **Noodle**, um feneco com orelhas do tamanho dele, que ouve tudo e preferia estar deitado
 
 Comece com um, acabe com todos de uma vez.
 
@@ -43,6 +44,6 @@ Funciona sozinho e ao lado do plug-in Claude Code Style.
 
 Ele lê o estado dos seus chats nesta janela (em andamento, esperando, pronto), não o que está escrito neles. As configurações e o progresso ficam no seu perfil do DSH e neste navegador. Uma vez por dia, ele faz o DSH perguntar ao npm qual é a versão mais recente; dá para desligar em **Ajustes › App**. Fora isso, não envia nada. Os mascotes que você adiciona ficam em `pixel-mascots`, na sua pasta do DSH, ou neste navegador.
 
-Salty é um mascote feito por fãs e baseado no mascote do [Basalt](https://github.com/jesdga95/basalt). Sem ligação com o projeto Basalt. Moby é um mascote feito por fãs e baseado na baleia do DeepSeek. Sem ligação com a DeepSeek. Brick é um mascote feito por fãs e baseado no Claude, e no Clawd, o mascote do Claude Code. Sem ligação com a Anthropic. Nimbo é um mascote feito por fãs e baseado no ChatGPT, e no companheiro do app Codex. Sem ligação com a OpenAI. Nook é um mascote feito por fãs e baseado no logotipo do OpenCode. Sem ligação com o projeto OpenCode.
+Salty é um mascote feito por fãs e baseado no mascote do [Basalt](https://github.com/jesdga95/basalt). Sem ligação com o projeto Basalt. Moby é um mascote feito por fãs e baseado na baleia do DeepSeek. Sem ligação com a DeepSeek. Brick é um mascote feito por fãs e baseado no Claude, e no Clawd, o mascote do Claude Code. Sem ligação com a Anthropic. Nimbo é um mascote feito por fãs e baseado no ChatGPT, e no companheiro do app Codex. Sem ligação com a OpenAI. Nook é um mascote feito por fãs e baseado no logotipo do OpenCode. Sem ligação com o projeto OpenCode. Noodle é um mascote feito por fãs e baseado no ComfyUI, e no feneco de que gosta quem o usa. Sem ligação com a Comfy Org.
 
 Alguns truques do Gus são inspirados em Desktop Goose e Untitled Goose Game. Sem ligação com eles. Alguns truques do Moby são inspirados na baleia do Docker. Sem ligação com eles.

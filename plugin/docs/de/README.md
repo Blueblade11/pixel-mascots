@@ -1,10 +1,10 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="Alle elf Maskottchen in einer Reihe, sie führen nichts Gutes im Schilde"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="https://mascots.dumiflex.dev/site/banner.gif" width="100%" alt="Alle zwölf Maskottchen in einer Reihe, sie führen nichts Gutes im Schilde"></a>
 
 # Pixel-Maskottchen für DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · **Deutsch** · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Elf kleine Maskottchen, die auf deinem Nachrichtenfeld leben. Sie zeigen, was deine Chats tun, sagen dir, wenn einer dich braucht, und zwischendurch essen, wachsen und spielen sie und stellen Unfug an.
+Zwölf kleine Maskottchen, die auf deinem Nachrichtenfeld leben. Sie zeigen, was deine Chats tun, sagen dir, wenn einer dich braucht, und zwischendurch essen, wachsen und spielen sie und stellen Unfug an.
 
 ## Installation
 
@@ -27,19 +27,20 @@ Du brauchst DSH 0.2.2 oder neuer. Gibt es eine neue Version, bringt dir ein Mask
 
 ## Wer einzieht
 
-|                                                                            |                                                      |                                                                                                    |
-| -------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html) | ein kleiner Felsbrocken mit einem großen Hut                                                       |
-| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://mascots.dumiflex.dev/rollo.html) | ein Chamäleon, das auch an der Titelleiste hängt                                                   |
-| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://mascots.dumiflex.dev/bruno.html) | ein Capybara und der Vogel, der die ganze Arbeit macht                                             |
-| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt="">    | [**Gus**](https://mascots.dumiflex.dev/gus.html)     | eine Gans, die Dinge nimmt, die ihr nicht gehören                                                  |
-| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt="">   | [**Moby**](https://mascots.dumiflex.dev/moby.html)   | unsere Version von DeepSeek: ein kleiner Wal, der das meiste verschluckt hat, was du verloren hast |
-| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html) | unsere Version von Claude: ein kleiner Block aus Ton                                               |
-| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html) | unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm                      |
-| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)   | unsere Version von OpenCode: ein kleines Haus, und es ist jemand zu Hause                          |
-| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)   | eine Stockente mit Manieren, die zurückbringt, was Gus genommen hat                                |
-| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)     | ein Lama mit Wolle in den Augen, das alle kennt, nur beim falschen Namen                           |
-| <img src="https://mascots.dumiflex.dev/site/lump.svg" width="40" alt="">   | [**Lump**](https://mascots.dumiflex.dev/lump.html)   | eine Katze, die noch nie einen Schritt gegangen ist, und die drei Mäuse, die das Kissen tragen     |
+|                                                                            |                                                        |                                                                                                    |
+| -------------------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html)   | ein kleiner Felsbrocken mit einem großen Hut                                                       |
+| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://mascots.dumiflex.dev/rollo.html)   | ein Chamäleon, das auch an der Titelleiste hängt                                                   |
+| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://mascots.dumiflex.dev/bruno.html)   | ein Capybara und der Vogel, der die ganze Arbeit macht                                             |
+| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt="">    | [**Gus**](https://mascots.dumiflex.dev/gus.html)       | eine Gans, die Dinge nimmt, die ihr nicht gehören                                                  |
+| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt="">   | [**Moby**](https://mascots.dumiflex.dev/moby.html)     | unsere Version von DeepSeek: ein kleiner Wal, der das meiste verschluckt hat, was du verloren hast |
+| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html)   | unsere Version von Claude: ein kleiner Block aus Ton                                               |
+| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html)   | unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm                      |
+| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)     | unsere Version von OpenCode: ein kleines Haus, und es ist jemand zu Hause                          |
+| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)     | eine Stockente mit Manieren, die zurückbringt, was Gus genommen hat                                |
+| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)       | ein Lama mit Wolle in den Augen, das alle kennt, nur beim falschen Namen                           |
+| <img src="https://mascots.dumiflex.dev/site/lump.svg" width="40" alt="">   | [**Lump**](https://mascots.dumiflex.dev/lump.html)     | eine Katze, die noch nie einen Schritt gegangen ist, und die drei Mäuse, die das Kissen tragen     |
+| <img src="https://mascots.dumiflex.dev/site/noodle.svg" width="40" alt=""> | [**Noodle**](https://mascots.dumiflex.dev/noodle.html) | unsere Version von ComfyUI: ein Fennek, vor allem Ohren, der sich gleich hinlegt                   |
 
 Das erste suchst du aus. Die anderen folgen, wenn es Level aufsteigt, oder mit einer Einstellung alle auf einmal.
 
@@ -104,7 +105,7 @@ Um es aus dem Repository zu nutzen, klone es und füge den Ordner `plugin` hinzu
 
 ## Danksagung
 
-Salty ist ein Fan-Maskottchen nach dem Vorbild des Maskottchens von [Basalt](https://github.com/jesdga95/basalt). Keine Verbindung zum Basalt-Projekt. Moby ist ein Fan-Maskottchen nach dem Vorbild des DeepSeek-Wals. Keine Verbindung zu DeepSeek. Brick ist ein Fan-Maskottchen nach dem Vorbild von Claude und von Clawd, dem Maskottchen von Claude Code. Keine Verbindung zu Anthropic. Nimbo ist ein Fan-Maskottchen nach dem Vorbild von ChatGPT und des Begleiters in der Codex-App. Keine Verbindung zu OpenAI. Nook ist ein Fan-Maskottchen nach dem Vorbild des OpenCode-Logos. Keine Verbindung zum OpenCode-Projekt.
+Salty ist ein Fan-Maskottchen nach dem Vorbild des Maskottchens von [Basalt](https://github.com/jesdga95/basalt). Keine Verbindung zum Basalt-Projekt. Moby ist ein Fan-Maskottchen nach dem Vorbild des DeepSeek-Wals. Keine Verbindung zu DeepSeek. Brick ist ein Fan-Maskottchen nach dem Vorbild von Claude und von Clawd, dem Maskottchen von Claude Code. Keine Verbindung zu Anthropic. Nimbo ist ein Fan-Maskottchen nach dem Vorbild von ChatGPT und des Begleiters in der Codex-App. Keine Verbindung zu OpenAI. Nook ist ein Fan-Maskottchen nach dem Vorbild des OpenCode-Logos. Keine Verbindung zum OpenCode-Projekt. Noodle ist ein Fan-Maskottchen nach dem Vorbild von ComfyUI und von dem Fennek, den seine Nutzer gern haben. Keine Verbindung zu Comfy Org.
 
 Einige Tricks von Gus sind von Desktop Goose und Untitled Goose Game inspiriert. Keine Verbindung zu ihnen. Einige Tricks von Moby sind vom Wal von Docker inspiriert. Keine Verbindung dazu. Viele Easter Eggs und Kostüme sind eine Verbeugung vor Filmen, Spielen und Memes, alle in unseren eigenen Zeichnungen: siehe die [Danksagungen](https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md) (Englisch).
 

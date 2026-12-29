@@ -13,6 +13,7 @@
 - **Dunk**、とても礼儀正しいマガモ。Gus が取ったものを返しに来ます
 - **Mop**、毛が目にかかったラマ。コート掛けにあいさつし、みんなの名前をまちがえて呼びます
 - **Lump**、一歩も歩いたことのないネコ。3匹のネズミが運びます
+- **Noodle**、自分と同じくらい大きな耳のフェネック。何でも聞こえて、できれば横になっていたい
 
 1体から始めて、最後は全員そろいます。
 
@@ -43,6 +44,6 @@ Gus、Moby、Brick、Nimbo はメッセージやサイドバーのカードま�
 
 このウィンドウのチャットの状態（実行中、待機中、完了）を読みます。書かれている内容は読みません。設定と進みぐあいは、DSH のプロファイルとこのブラウザーに保存されます。1日に1回、DSH を通して npm に最新のバージョンを確認します（**設定 › アプリ** でオフにできます）。それ以外は何も送りません。追加したマスコットは、DSH のホームフォルダーの `pixel-mascots` か、このブラウザーに保存されます。
 
-Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。
+Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。Noodle は ComfyUI と、それを使う人たちに愛されているフェネックをもとにしたファンメイドのマスコットです。Comfy Org とは関係ありません。
 
 Gus のいたずらの一部は Desktop Goose と Untitled Goose Game から着想を得ています。どちらとも関係ありません。Moby の芸の一部は Docker のクジラから着想を得ています。Docker とは関係ありません。

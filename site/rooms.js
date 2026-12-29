@@ -1701,7 +1701,162 @@ function lump(p) {
   dim(p, 0.42);
 }
 
-export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump };
+/* ---- Noodle: a bed, a clock he doesn't look at, and wires that go somewhere ---- */
+const lead = (p, pts, [ink, c, light]) => {
+  /* a wire that hangs through these points, with its outline */
+  const l = [];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [x0, y0] = pts[i],
+      [x1, y1, sag = 0] = pts[i + 1],
+      n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) + sag) * 2;
+    for (let j = 0; j <= n; j++) {
+      const t = j / n;
+      l.push([Math.round(x0 + (x1 - x0) * t), Math.round(y0 + (y1 - y0) * t + sag * 4 * t * (1 - t))]);
+    }
+  }
+  for (const [x, y] of l) p.rect(x - 1, y - 1, 4, 4, ink);
+  for (const [x, y] of l) p.rect(x, y, 2, 2, c);
+  for (const [x, y] of l) p.rect(x, y, 1, 1, light);
+};
+function noodle(p) {
+  shell(p, {
+    wall: [
+      '#b87660',
+      q => {
+        /* clay, in layers, as in a den */
+        for (let r = 0; r < 7; r++)
+          for (let x = 0; x < W; x++) {
+            const y = Math.round(r * 13 + 5 + 2.4 * Math.sin(x / 13 + r * 1.9) + 1.2 * Math.sin(x / 5.5 + r));
+            q.rect(x, y, 1, 1, '#a5654f');
+            q.rect(x, y + 1, 1, 1, '#cd8d74');
+          }
+        for (let i = 0; i < 40; i++)
+          q.rect(hash(i + 21) * W, hash(i + 63) * WALL, 2 + hash(i) * 4, 1, i % 2 ? '#a5654f' : '#cd8d74');
+      },
+    ],
+    skirt: '#d8a487',
+    floor: '#9c6a4c',
+  });
+  beam(p, '#6a4a3a');
+  /* where he comes from, at night. It is quiet there */
+  pane(p, 40, 13, 44, 38, '#e0cfa8', t => {
+    sky(t, ['#1c2450', '#2c3a72', '#4a5492', '#7a6a9c', '#b8848c']);
+    for (const [x, y] of [[4, 4], [11, 9], [17, 3], [24, 12], [36, 6], [8, 15], [30, 3]]) t.rect(x, y, 1, 1, '#fff6d8'); // prettier-ignore
+    t.ell(31, 9, 4.4, 4.4, '#fff2c4');
+    t.ell(29.4, 8, 3.8, 3.8, '#ffffff');
+    for (let x = 0; x < 40; x++) {
+      const a = Math.round(21 + 3 * Math.sin(x / 7 + 1)),
+        b = Math.round(26 + 3 * Math.sin(x / 9 + 4));
+      t.rect(x, a, 1, 34 - a, '#a86a58');
+      t.rect(x, a, 1, 1, '#e09a70');
+      t.rect(x, b, 1, 34 - b, '#d8935c');
+      t.rect(x, b, 1, 1, '#ffd08a');
+    }
+    t.rect(9, 23, 2, 6, '#3f6a58');
+    t.rect(7, 25, 2, 1, '#3f6a58');
+    t.rect(7, 23, 1, 2, '#3f6a58');
+    t.rect(11, 26, 2, 1, '#3f6a58');
+    t.rect(12, 24, 1, 2, '#3f6a58');
+  });
+  /* the harp. Forty-seven strings, and there is room for nine */
+  under(p, 7, 83, 27);
+  p.part(t => {
+    const [a, b, c] = tones('#e0a63a');
+    for (let j = 0; j < 46; j++) (t.rect(9 + j * 0.03, 36 + j, 3, 1, b), t.rect(9 + j * 0.03, 36 + j, 1, 1, c));
+    for (let j = 0; j < 40; j++) {
+      const x = 32 - j * 0.42 + Math.sin((j / 40) * Math.PI) * 3;
+      t.rect(x, 42 + j, 4, 1, b);
+      t.rect(x + 3, 42 + j, 1, 1, a);
+    }
+    for (let i = 0; i < 27; i++) {
+      const y = 34 + Math.sin((i / 26) * Math.PI * 1.4) * 5 + i * 0.32;
+      t.rect(8 + i, y, 1, 4, b);
+      t.rect(8 + i, y, 1, 1, c);
+    }
+    t.rect(8, 79, 18, 4, b);
+    t.rect(8, 79, 18, 1, c);
+    t.rect(8, 82, 18, 1, a);
+    t.ell(10, 34, 3, 3, c);
+  });
+  for (let i = 0; i < 7; i++) {
+    const x = 14 + i * 2.6,
+      top = Math.round(41 + Math.sin(((x - 8) / 26) * Math.PI * 1.4) * 5 + (x - 8) * 0.32) - 3,
+      low = Math.round(78 - i * 5.2);
+    p.rect(x, top, 1, low - top, i % 3 === 0 ? '#ff8f8f' : '#f4ecd0');
+  }
+  /* a shelf with what he brought along */
+  p.wood(93, 34, 36, 3, '#a87148');
+  p.rect(97, 37, 2, 3, INK);
+  p.rect(123, 37, 2, 3, INK);
+  p.part(t => {
+    for (let j = 0; j < 8; j++) t.rect(96 + j * 0.25, 26 + j, 10 - j * 0.5, 1, '#e0574f');
+    t.rect(96, 26, 10, 1, '#ff8a7c');
+    t.ell(101, 26, 4, 2.4, '#ffd98a');
+  });
+  p.part(t => {
+    t.rect(109, 28, 8, 6, '#8b62e0');
+    t.rect(109, 28, 8, 1, '#c9b2ff');
+    t.rect(117, 30, 2, 1, '#e0a63a');
+    t.rect(119, 28, 1, 3, '#e0a63a');
+    t.rect(112, 25, 2, 3, '#ffd45e');
+  });
+  p.part(t => {
+    t.art(122, 28, ['.gg...', '.gggg.', 'gggg..', 'gggggg', 'ggggg.', '.g.gg.'], { g: '#5cc0a8' });
+  });
+  /* the bed. It is made whenever he is in it */
+  under(p, 78, 85, 54);
+  p.wood(125, 50, 6, 34, '#7a4a34');
+  p.wood(79, 64, 5, 20, '#7a4a34');
+  p.wood(82, 76, 45, 6, '#8f5a3c');
+  p.part(t => {
+    t.rect(84, 69, 42, 8, '#f4ead6');
+    t.rect(84, 69, 42, 1, '#ffffff');
+    t.rect(84, 76, 42, 1, '#cdbfa4');
+  });
+  p.part(t => {
+    t.ell(116, 64, 9, 6, '#ffffff');
+    t.rect(110, 67, 14, 3, '#d8d4e6');
+  });
+  p.part(t => {
+    const SQUARES = ['#5b8cff', '#ff9fb6', '#ffd45e', '#6fd0b8', '#a07cf4', '#ff9a5c'];
+    for (let x = 81; x < 112; x++) {
+      const top = Math.round(63 - 4 * Math.sin(((x - 81) / 31) * Math.PI)),
+        low = 79 + Math.round(Math.sin(x / 3.2));
+      for (let y = top; y < low; y++) {
+        const i = Math.floor((x - 81) / 8),
+          r = Math.floor((y - 56) / 7),
+          c = SQUARES[(i + r * 2 + 6) % 6];
+        t.put(x, y, y === top ? mix(c, '#ffffff', 0.55) : (x - 81) % 8 === 0 || (y - 56) % 7 === 0 ? mix(c, '#17131c', 0.32) : c);
+      }
+    }
+  });
+  /* the clock, turned to the wall. It still knows */
+  p.part(t => {
+    t.ell(92, 53, 5, 5, '#e0574f');
+    t.ell(92, 53, 3.6, 3.6, '#b83c44');
+    t.rect(87, 47, 3, 2, '#ffd45e');
+    t.rect(94, 47, 3, 2, '#ffd45e');
+  });
+  /* wires: out of the wall, over the floor, and into nothing much */
+  p.block(45, 62, 11, 9, '#f0ead8');
+  for (const x of [47, 51]) p.rect(x, 65, 2, 3, INK);
+  lead(p, [[48, 68], [44, 84, 3], [30, 88, 2], [20, 92, 3]], ['#2a1a4a', '#8b62e0', '#c9b2ff']); // prettier-ignore
+  lead(p, [[52, 68], [60, 86, 4], [84, 90, 3], [104, 91, -2]], ['#0f3a3a', '#3fa7a0', '#9be8dc']); // prettier-ignore
+  p.block(14, 89, 8, 7, '#8b62e0');
+  p.block(104, 88, 8, 7, '#3fa7a0');
+  /* a string of small lights, for reading. He has never got past page two */
+  for (let x = 6; x < W - 4; x++) {
+    const y = Math.round(7 + 4 * Math.abs(Math.sin((x - 6) / 14)));
+    p.rect(x, y, 1, 1, '#2a2c4a');
+    if ((x - 6) % 11 === 5) {
+      p.rect(x - 1, y + 1, 3, 3, ['#ffe08a', '#ffb0c8', '#a8ecd8'][Math.floor(x / 11) % 3]);
+      p.glow(x, y + 3, 10, 10, '#ffe2a0', 0.3);
+    }
+  }
+  dim(p, 0.4);
+}
+
+export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump, noodle };
 export function room(id) {
   const p = new Picture(W, H);
   ROOMS[id](p);

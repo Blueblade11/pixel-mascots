@@ -91,6 +91,7 @@ const FIRST = {
     dunk: 'bow',
     mop: 'greet',
     lump: 'yawn',
+    noodle: 'yawn',
   },
   pets = () => [...worlds.values()].map(w => w.world?.pets[0]).filter(Boolean);
 function moveIn(e, { createMascots, packs }) {
@@ -167,6 +168,7 @@ const ANSWERS = {
     dunk: 'Do come in!',
     mop: 'Who said that?',
     lump: 'Carry yourself in.',
+    noodle: 'I heard you.',
   },
   bell = $('bell'),
   calm = matchMedia('(prefers-reduced-motion: reduce)');

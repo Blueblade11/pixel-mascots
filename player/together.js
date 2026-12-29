@@ -26,6 +26,7 @@ import { PAIRS } from './pairs.js';
 import { GENTLE } from './gentleman.js';
 import { BLIND } from './blind.js';
 import { TWISTS } from './twists.js';
+import { DROWSY } from './drowsy.js';
 
 const COLOURS = ['#ff5f6d', '#ffd45e', '#5fd0c0', '#c39bff', '#7fd46a', '#6cc4ec'];
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -387,6 +388,7 @@ const SCENES = {
   ...KINGS,
   ...DRAGON,
   ...NESTS,
+  ...DROWSY,
   ...GENTLE,
   ...BLIND,
   ...SEDAN,
@@ -453,7 +455,7 @@ const MEMORY = {
   ...Object.fromEntries(['band', 'listen', 'carol'].map(id => [id, 'music'])),
   ...Object.fromEntries(['ride', 'fountain', 'setfree', 'spell'].map(id => [id, 'help'])),
   share: 'share',
-  ...Object.fromEntries(['sauna', 'siesta', 'cycle'].map(id => [id, 'cosy'])),
+  ...Object.fromEntries(['sauna', 'siesta', 'cycle', 'contest'].map(id => [id, 'cosy'])),
   repairs: 'help',
   hotel: 'cosy',
   staff: 'cosy',

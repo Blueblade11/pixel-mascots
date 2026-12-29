@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="11体のマスコットが一列に並んでいます。Rollo がクッキーを取りにワイヤーで降りてきて、Brick がワイヤーを切り、Gus が疑われてクッキーを食べます。大きな岩がほとんどのみんなの上を転がり、最後に集合写真を撮ります。"></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="12体のマスコットが一列に並んでいます。Rollo がクッキーを取りにワイヤーで降りてきて、Brick がワイヤーを切り、Gus が疑われてクッキーを食べます。大きな岩がほとんどのみんなの上を転がり、最後に集合写真を撮ります。"></a>
 
 # ピクセルマスコット
 
@@ -18,7 +18,7 @@
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-**[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**、**[Dunk](https://mascots.dumiflex.dev/dunk.html)**、**[Mop](https://mascots.dumiflex.dev/mop.html)**、**[Lump](https://mascots.dumiflex.dev/lump.html)** を実際に見るか、**[全員をまとめて](https://mascots.dumiflex.dev/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
+**[Salty](https://mascots.dumiflex.dev/salty.html)**、**[Rollo](https://mascots.dumiflex.dev/rollo.html)**、**[Bruno](https://mascots.dumiflex.dev/bruno.html)**、**[Gus](https://mascots.dumiflex.dev/gus.html)**、**[Moby](https://mascots.dumiflex.dev/moby.html)**、**[Brick](https://mascots.dumiflex.dev/brick.html)**、**[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**、**[Nook](https://mascots.dumiflex.dev/nook.html)**、**[Dunk](https://mascots.dumiflex.dev/dunk.html)**、**[Mop](https://mascots.dumiflex.dev/mop.html)**、**[Lump](https://mascots.dumiflex.dev/lump.html)**、**[Noodle](https://mascots.dumiflex.dev/noodle.html)** を実際に見るか、**[全員をまとめて](https://mascots.dumiflex.dev/together.html)** 見てみましょう。クリックする、投げる、メッセージを送る、持ってきたものをクリックする、または放っておいて眺めるだけでも楽しめます。
 
 ## どこで暮らすか
 
@@ -126,6 +126,14 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 アニメーションは 148 種類あり、どれも [`mascots/lump/gifs/`](../../mascots/lump/gifs) に GIF があります。
 
+## Noodle
+
+私たちが考えた ComfyUI です。フェネックで、ほとんど耳です。何でも聞こえて、おかげで眠れず、できれば横になったままでいたいのです。ときどきワイヤーを食べます。
+
+<p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="ワイヤーを食べる"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="ハープをひく"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="砂のお城を作る"></p>
+
+アニメーションは 166 種類あり、どれも [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) に GIF があります。
+
 ## 自分のマスコット
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="スターターファイルのキノコ、Morel の上で跳ねる Gus"></p>
@@ -138,7 +146,7 @@ DeepSeek Harness で働く Moby。自分のマスコットも仲間に入れら�
 
 ステッカーもあります。128 x 128 ピクセルで、1体につき22枚。各ページから1枚ずつ、または zip でまとめて入手できます。
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="杖を持ち、だれも通さない Salty"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="石の頭になった Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="驚く Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="虹色で笑う Rollo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="考える Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="頭にゆずをのせた Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="ナイフを持つ Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="ガーと鳴く Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="泣く Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="炎に囲まれ、マグカップを持つ Moby"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="はさみをカチカチさせる Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="れんがの壁の前の Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="雨を降らせる Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="画面がクラッシュした Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="ブラインドを下ろした Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="スーツケースを持って走る Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="ごきげんようと言う Dunk"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="小さな悪魔の Dunk"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="壁を見つけた Mop"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="つばを吐く Mop"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="食パンのような Lump"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="3匹のネズミに運ばれる、王冠をかぶった Lump"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="杖を持ち、だれも通さない Salty"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="石の頭になった Salty"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="驚く Rollo"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="虹色で笑う Rollo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="考える Bruno"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="頭にゆずをのせた Bruno"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="ナイフを持つ Gus"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="ガーと鳴く Gus"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="泣く Moby"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="炎に囲まれ、マグカップを持つ Moby"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="はさみをカチカチさせる Brick"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="れんがの壁の前の Brick"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="雨を降らせる Nimbo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="画面がクラッシュした Nimbo"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="ブラインドを下ろした Nook"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="スーツケースを持って走る Nook"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="ごきげんようと言う Dunk"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="小さな悪魔の Dunk"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="壁を見つけた Mop"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="つばを吐く Mop"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="食パンのような Lump"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="3匹のネズミに運ばれる、王冠をかぶった Lump"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="ワイヤーをくわえた Noodle"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="ふとんで眠る Noodle"></p>
 
 ## ページで使う
 
@@ -202,7 +210,7 @@ node tools/film/edit.mjs takes out              # 編集する: banner.gif（sit
 
 ## クレジット
 
-Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。
+Salty は [Basalt](https://github.com/jesdga95/basalt) のマスコットをもとにしたファンメイドのマスコットです。Basalt プロジェクトとは関係ありません。Moby は DeepSeek のクジラをもとにしたファンメイドのマスコットです。DeepSeek とは関係ありません。Brick は Claude と、Claude Code のマスコット Clawd をもとにしたファンメイドのマスコットです。Anthropic とは関係ありません。Nimbo は ChatGPT と、Codex アプリの相棒をもとにしたファンメイドのマスコットです。OpenAI とは関係ありません。Nook は OpenCode のロゴをもとにしたファンメイドのマスコットです。OpenCode プロジェクトとは関係ありません。Noodle は ComfyUI と、それを使う人たちに愛されているフェネックをもとにしたファンメイドのマスコットです。Comfy Org とは関係ありません。
 
 Gus のいたずらの一部は Desktop Goose と Untitled Goose Game から着想を得ています。どちらとも関係ありません。Moby の芸の一部は Docker のクジラから着想を得ています。Docker とは関係ありません。イースターエッグや衣装の多くは映画、ゲーム、ミームへのオマージュで、絵はすべて自分たちで描いています。[クレジット](../../CREDITS.md)（英語）を見てください。
 

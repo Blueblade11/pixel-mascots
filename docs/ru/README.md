@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Все одиннадцать маскотов в ряд. Rollo спускается на тросе за печеньем, Brick перерезает трос, виноватым считают Gus, и он съедает печенье. Валун прокатывается почти по всем, а в конце общая фотография."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Все двенадцать маскотов в ряд. Rollo спускается на тросе за печеньем, Brick перерезает трос, виноватым считают Gus, и он съедает печенье. Валун прокатывается почти по всем, а в конце общая фотография."></a>
 
 # Пиксельные маскоты
 
@@ -18,7 +18,7 @@
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Посмотри на **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)** и **[Mop](https://mascots.dumiflex.dev/mop.html)** и **[Lump](https://mascots.dumiflex.dev/lump.html)** вживую или на **[всех сразу](https://mascots.dumiflex.dev/together.html)**: нажимай, бросай, отправь сообщение, нажми на то, что тебе принесли, или оставь их в покое и наблюдай.
+Посмотри на **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)**, **[Mop](https://mascots.dumiflex.dev/mop.html)**, **[Lump](https://mascots.dumiflex.dev/lump.html)** и **[Noodle](https://mascots.dumiflex.dev/noodle.html)** вживую или на **[всех сразу](https://mascots.dumiflex.dev/together.html)**: нажимай, бросай, отправь сообщение, нажми на то, что тебе принесли, или оставь их в покое и наблюдай.
 
 ## Где они живут
 
@@ -126,6 +126,14 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 Анимаций: 148, каждая есть и в виде GIF в [`mascots/lump/gifs/`](../../mascots/lump/gifs).
 
+## Noodle
+
+Наш взгляд на ComfyUI: фенек, и в основном уши. Он слышит всё, ничего не может проспать и предпочёл бы заниматься этим лёжа. Время от времени он съедает провод.
+
+<p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Ест провод"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Играет на арфе"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Строит замок из песка"></p>
+
+Анимаций: 166, каждая есть и в виде GIF в [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+
 ## Свои маскоты
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus прыгает на Morel, грибе из файла-заготовки"></p>
@@ -138,7 +146,7 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 Есть и стикеры, 128 x 128 пикселей, по 22 на каждого маскота. На страницах они лежат по одному или в zip.
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty с посохом, никого не пропускает"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty в виде каменной головы"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo поражён"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo в цветах радуги, смеётся"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno думает"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno с юдзу на голове"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus с ножом"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus гогочет"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby плачет"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby с кружкой, вокруг огонь"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick щёлкает клешнями"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick перед кирпичной стеной"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo льёт дождь"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo с зависшим экраном"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook с опущенными жалюзи"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook убегает с чемоданом"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk желает доброго дня"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk в виде чертёнка"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop нашёл стену"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop плюётся"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="Lump в виде буханки"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="Lump в короне, на руках у трёх мышей"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty с посохом, никого не пропускает"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty в виде каменной головы"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo поражён"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo в цветах радуги, смеётся"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno думает"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno с юдзу на голове"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus с ножом"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus гогочет"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby плачет"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby с кружкой, вокруг огонь"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick щёлкает клешнями"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick перед кирпичной стеной"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo льёт дождь"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo с зависшим экраном"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook с опущенными жалюзи"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook убегает с чемоданом"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk желает доброго дня"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk в виде чертёнка"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop нашёл стену"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop плюётся"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="Lump в виде буханки"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="Lump в короне, на руках у трёх мышей"> <img src="../../mascots/noodle/emojis/noodle_wire.png" width="64" alt="Noodle с проводом во рту"> <img src="../../mascots/noodle/emojis/noodle_nap.png" width="64" alt="Noodle спит под одеялом"></p>
 
 ## Маскот на странице
 
@@ -202,7 +210,7 @@ node tools/film/edit.mjs takes out              # и монтирует их: ba
 
 ## Благодарности
 
-Salty — фанатский маскот по мотивам маскота [Basalt](https://github.com/jesdga95/basalt). Не связан с проектом Basalt. Moby — фанатский маскот по мотивам кита DeepSeek. Не связан с DeepSeek. Brick — фанатский маскот по мотивам Claude и Clawd, маскота Claude Code. Не связан с Anthropic. Nimbo — фанатский маскот по мотивам ChatGPT и компаньона из приложения Codex. Не связан с OpenAI. Nook — фанатский маскот по мотивам логотипа OpenCode. Не связан с проектом OpenCode.
+Salty — фанатский маскот по мотивам маскота [Basalt](https://github.com/jesdga95/basalt). Не связан с проектом Basalt. Moby — фанатский маскот по мотивам кита DeepSeek. Не связан с DeepSeek. Brick — фанатский маскот по мотивам Claude и Clawd, маскота Claude Code. Не связан с Anthropic. Nimbo — фанатский маскот по мотивам ChatGPT и компаньона из приложения Codex. Не связан с OpenAI. Nook — фанатский маскот по мотивам логотипа OpenCode. Не связан с проектом OpenCode. Noodle — фанатский маскот по мотивам ComfyUI и фенека, которого любят его пользователи. Не связан с Comfy Org.
 
 Некоторые выходки Gus вдохновлены Desktop Goose и Untitled Goose Game. Мы с ними не связаны. Некоторые трюки Moby вдохновлены китом Docker. Мы с ними не связаны. Многие пасхалки и костюмы отсылают к фильмам, играм и мемам, и всё нарисовано нами: смотри [благодарности](../../CREDITS.md) (на английском).
 

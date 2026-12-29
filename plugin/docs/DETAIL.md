@@ -13,6 +13,7 @@ Little pixel mascots that live in your window. They stand on the message box, sh
 - **Dunk**, a mallard with very good manners, who brings back what Gus took
 - **Mop**, a llama with his wool in his eyes, who greets the coat stand and knows everybody by the wrong name
 - **Lump**, a cat who has never walked a step, carried around by three mice
+- **Noodle**, a fennec with ears as big as he is, who hears everything and would rather lie down
 
 Start with one, end up with all of them at once.
 
@@ -43,6 +44,6 @@ It works on its own and next to the Claude Code Style plugin.
 
 It reads the state of your chats in this window (running, waiting, done), not what is written in them. Settings and progress are kept in your DSH profile and in this browser. Once a day it has DSH ask npm for the newest version, which **Settings › App** can turn off. Apart from that it sends nothing anywhere. Mascots you add are kept in `pixel-mascots` in your DSH home, or in this browser.
 
-Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project. Mop is a fan-made mascot based on Llama and Ollama. Not affiliated with Meta or Ollama.
+Salty is a fan-made mascot based on the mascot of [Basalt](https://github.com/jesdga95/basalt). Not affiliated with the Basalt project. Moby is a fan-made mascot based on the DeepSeek whale. Not affiliated with DeepSeek. Brick is a fan-made mascot based on Claude, and on Clawd, the mascot of Claude Code. Not affiliated with Anthropic. Nimbo is a fan-made mascot based on ChatGPT, and on the companion in the Codex app. Not affiliated with OpenAI. Nook is a fan-made mascot based on the OpenCode logo. Not affiliated with the OpenCode project. Mop is a fan-made mascot based on Llama and Ollama. Not affiliated with Meta or Ollama. Noodle is a fan-made mascot based on ComfyUI, and on the fennec its users are fond of. Not affiliated with Comfy Org.
 
 Some of Gus's tricks are inspired by Desktop Goose and Untitled Goose Game. Not affiliated with them. Some of Moby's tricks are inspired by Docker's whale. Not affiliated with them.

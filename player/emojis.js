@@ -38,6 +38,7 @@ const OWN = {
   nook: { home: 'Nobody home', move: 'Moving out' },
   mop: { bonk: 'Into the wall', spit: 'Spitting' },
   dunk: { goodday: 'Good day', devil: 'A bit of a devil' },
+  noodle: { nap: 'Taking a nap', wire: 'Not a noodle' },
 };
 const EGGS = [3, 8];
 const made = (id, name, how = {}) => ({ id, name, ...how, price: COSTS[how.rarity] || 0 });

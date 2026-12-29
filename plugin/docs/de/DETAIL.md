@@ -13,6 +13,7 @@ Kleine Pixel-Maskottchen, die in deinem Fenster leben. Sie stehen auf dem Nachri
 - **Dunk**, eine Stockente mit sehr guten Manieren, die zurückbringt, was Gus genommen hat
 - **Mop**, ein Lama mit Wolle in den Augen, das den Kleiderständer grüßt und alle beim falschen Namen nennt
 - **Lump**, eine Katze, die noch nie einen Schritt gegangen ist und von drei Mäusen getragen wird
+- **Noodle**, ein Fennek mit Ohren so groß wie er selbst, der alles hört und lieber liegen würde
 
 Fang mit einem an, am Ende sind alle auf einmal da.
 
@@ -43,6 +44,6 @@ Es funktioniert allein und neben dem Plugin Claude Code Style.
 
 Es liest den Zustand deiner Chats in diesem Fenster (läuft, wartet, fertig), nicht, was darin steht. Einstellungen und Fortschritt bleiben in deinem DSH-Profil und in diesem Browser. Einmal am Tag lässt es DSH bei npm nach der neuesten Version fragen; **Einstellungen › App** kann das abschalten. Sonst sendet es nichts. Maskottchen, die du hinzufügst, liegen in `pixel-mascots` in deinem DSH-Ordner oder in diesem Browser.
 
-Salty ist ein Fan-Maskottchen nach dem Vorbild des Maskottchens von [Basalt](https://github.com/jesdga95/basalt). Keine Verbindung zum Basalt-Projekt. Moby ist ein Fan-Maskottchen nach dem Vorbild des DeepSeek-Wals. Keine Verbindung zu DeepSeek. Brick ist ein Fan-Maskottchen nach dem Vorbild von Claude und von Clawd, dem Maskottchen von Claude Code. Keine Verbindung zu Anthropic. Nimbo ist ein Fan-Maskottchen nach dem Vorbild von ChatGPT und des Begleiters in der Codex-App. Keine Verbindung zu OpenAI. Nook ist ein Fan-Maskottchen nach dem Vorbild des OpenCode-Logos. Keine Verbindung zum OpenCode-Projekt.
+Salty ist ein Fan-Maskottchen nach dem Vorbild des Maskottchens von [Basalt](https://github.com/jesdga95/basalt). Keine Verbindung zum Basalt-Projekt. Moby ist ein Fan-Maskottchen nach dem Vorbild des DeepSeek-Wals. Keine Verbindung zu DeepSeek. Brick ist ein Fan-Maskottchen nach dem Vorbild von Claude und von Clawd, dem Maskottchen von Claude Code. Keine Verbindung zu Anthropic. Nimbo ist ein Fan-Maskottchen nach dem Vorbild von ChatGPT und des Begleiters in der Codex-App. Keine Verbindung zu OpenAI. Nook ist ein Fan-Maskottchen nach dem Vorbild des OpenCode-Logos. Keine Verbindung zum OpenCode-Projekt. Noodle ist ein Fan-Maskottchen nach dem Vorbild von ComfyUI und von dem Fennek, den seine Nutzer gern haben. Keine Verbindung zu Comfy Org.
 
 Einige Tricks von Gus sind von Desktop Goose und Untitled Goose Game inspiriert. Keine Verbindung zu ihnen. Einige Tricks von Moby sind vom Wal von Docker inspiriert. Keine Verbindung dazu.

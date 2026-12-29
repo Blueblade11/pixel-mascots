@@ -1353,6 +1353,147 @@ function mop(p) {
   dim(p, 0.36);
 }
 
+/* ---- Noodle: a den under the dunes, where everything is a bed. Also the desk ---- */
+/* the boxes on the wall and what joins them: [x, y, w, h, colour of the top], [from, to] */
+const cushion = (p, x, y, w, h, c) =>
+  p.part(t => {
+    const [a, b, d] = tones(c);
+    t.ell(x, y - h / 2, w / 2, h / 2, b);
+    t.rect(x - w * 0.34, y - h * 0.62, w * 0.68, h * 0.4, b);
+    t.rect(x - w * 0.3, y - h + 1, w * 0.5, 1, d);
+    t.rect(x - w * 0.26, y - 1, w * 0.6, 1, a);
+    t.put(x, y - h / 2, a);
+    for (const m of [-1, 1]) t.rect(x + m * (w / 2) - (m > 0 ? 0 : 1), y - h / 2 - 1, 1, 2, '#ffd86a');
+  });
+export const NOODLES = [
+  ['#ff8fb0', [[57, 19], [61, 19], [63, 27], [67, 27]]], // prettier-ignore
+  ['#ffd45e', [[57, 34], [61, 34], [63, 30], [67, 30]]], // prettier-ignore
+  ['#6cc4f4', [[82, 28], [86, 28], [87, 21], [91, 21]]], // prettier-ignore
+];
+function noodle(p) {
+  shell(p, 'noodle', {
+    tile: 20,
+    wall: [
+      '#c98f74',
+      (q, k) => {
+        /* sand that has been pressed for a long time: it lies in bands */
+        for (let r = 0; r < 4; r++)
+          for (let x = 0; x < W; x++) {
+            const y = r * 20 + 9 + Math.round(Math.sin(x / 17 + r * 2) * 2 + Math.sin(x / 7) * 0.8);
+            q.rect(x, y, 1, 3, '#d8a184');
+            q.put(x, y + 3, '#a9715f');
+          }
+        for (let i = 0; i < W * 0.7; i++)
+          q.rect(hash(i * 3 + 2) * W, hash(i * 7 + 4) * WALL, 1 + hash(i) * 3, 1, i % 3 ? '#b87f69' : '#e4b496');
+        if (k) return;
+        q.rect(0, 64, W, 16, '#a56c60');
+        for (let x = 0; x < W; x++) q.rect(x, 62 + Math.round(Math.sin(x / 11) * 1.5), 1, 3, '#b67a68');
+      },
+    ],
+    skirt: '#8c564e',
+    floor: '#b57a62',
+  });
+  beam(p, '#7a4a48');
+  /* small lights on a cord. It was the shortest way to the socket */
+  for (let x = -30; x < 164; x++) p.put(x, 11 + Math.round(Math.abs(Math.sin((x + 30) / 14)) * 5), '#4a2c3c');
+  for (let i = 0; i < 14; i++) {
+    const x = -23 + i * 14,
+      y = 12 + Math.round(Math.abs(Math.sin((x + 30) / 14)) * 5);
+    p.rect(x - 1, y, 2, 3, ['#ffd86a', '#ff9ab8', '#8fd8ff', '#b8f0a0'][i % 4]);
+    p.glow(x, y + 2, 9, 9, '#ffd890', 0.4);
+  }
+  night(p, 25, 31);
+  /* a plan on the wall: boxes, and noodles between them. It works. He doesn't know why either */
+  p.wood(42, 9, 74, 38, '#8a5a40');
+  p.rect(44, 11, 70, 34, '#343045');
+  for (let y = 13; y < 45; y += 4) for (let x = 46; x < 114; x += 4) p.put(x, y, '#454059');
+  for (const [x, y, w, h, c] of [
+    [46, 14, 11, 9, '#b85a8a'],
+    [46, 29, 11, 9, '#c8963c'],
+    [68, 23, 14, 12, '#5a6ac0'],
+    [92, 15, 18, 19, '#4a9a78'],
+  ]) {
+    p.part(t => (t.rect(x, y, w, h, '#5c5872'), t.rect(x, y, w, 3, c)), '#1c1828');
+    if (w < 18) for (let j = y + 5; j < y + h - 1; j += 2) p.rect(x + 2, j, w - 5, 1, '#827e9c');
+  }
+  /* what comes out of it is a picture of him, asleep */
+  p.rect(94, 20, 14, 12, '#2a3a6a');
+  p.art(
+    95,
+    23,
+    ['..f....f....', '.fpf..fpf...', '.ffffffff...', '.ffffffffff.', '.fkkffkkffff', '.wwwwwwfffff', '..wwwwffffff'],
+    {
+      f: '#f0bf7c',
+      p: '#f0a090',
+      k: INK,
+      w: '#fff4e0',
+    },
+  );
+  for (const [c, l] of NOODLES) {
+    p.line(
+      l.map(([x, y]) => [x, y + 1]),
+      '#1c1828',
+    );
+    p.line(l, c);
+    for (const [x, y] of [l[0], l[3]]) p.rect(x - 1, y - 1, 2, 2, c);
+  }
+  p.block(66, 38, 18, 5, '#e0705a');
+  p.rect(70, 40, 10, 1, '#fff0d8');
+  /* the bed: everything soft there is, in a heap, and a duvet over it */
+  under(p, 28, 86, 78);
+  for (const [x, y, w, h, c] of [
+    [41, 76, 24, 14, '#2f8f98'],
+    [62, 71, 26, 15, '#e0705a'],
+    [84, 74, 26, 15, '#6f9a5c'],
+    [52, 81, 24, 13, '#e8b84a'],
+    [94, 82, 22, 13, '#c86a94'],
+    [36, 86, 20, 11, '#8a6ad0'],
+  ])
+    cushion(p, x, y, w, h, c);
+  p.part(t => {
+    const cols = ['#8264cf', '#64b5f6', '#8264cf', '#ff7a7a', '#ffd24a'];
+    for (let x = 44; x < 99; x++) {
+      const u = (x - 44) / 55,
+        top = 77 - Math.sin(u * Math.PI) * 6 + Math.sin(x / 5) * 0.8;
+      for (let y = Math.round(top); y < 87 + Math.round(Math.sin(x / 4) * 0.8); y++) {
+        const i = Math.floor((x - 44) / 11),
+          j = Math.max(0, Math.floor((y - top) / 7)),
+          c = cols[(i * 2 + j * 3) % 5];
+        t.put(
+          x,
+          y,
+          (x - 44) % 11 === 0 || Math.floor(y - top) % 7 === 6
+            ? mix(c, '#2a1c58', 0.4)
+            : y < top + 1
+              ? mix(c, '#ffffff', 0.45)
+              : c,
+        );
+      }
+    }
+  });
+  /* the computer keeps his feet warm, so it is allowed to stay */
+  under(p, 108, 84, 26);
+  p.block(110, 66, 22, 18, '#8a5a40');
+  p.rect(112, 74, 18, 1, '#5c3a34');
+  p.block(111, 47, 20, 16, '#e4d8c8');
+  p.rect(113, 49, 16, 11, '#1c1830');
+  p.block(118, 63, 6, 3, '#c4b4a4');
+  p.glow(121, 55, 26, 22, '#a8c8ff', 0.35);
+  /* a bowl of noodles on top of it all */
+  p.part(t => (t.rect(114, 41, 14, 2, '#e0483c'), t.rect(115, 43, 12, 2, '#e0483c'), t.rect(117, 45, 8, 1, '#a82c34')));
+  p.rect(115, 42, 12, 1, '#fff0d8');
+  p.part(t => (t.rect(115, 39, 12, 2, '#ffdf9a'), t.line([[125, 39], [130, 33]], '#a8703c'))); // prettier-ignore
+  for (let x = 116; x < 126; x += 2) p.put(x, 39, '#e8b45e');
+  /* the number that is up now. His is 407 */
+  p.block(3, 52, 18, 11, '#3c3a48');
+  p.rect(5, 54, 14, 7, '#1c1018');
+  p.art(8, 55, ['.r.rrr', 'rr...r', '.r.rrr', '.r.r..', 'rrrrrr'], { r: '#ff5a4a' });
+  p.glow(12, 58, 16, 12, '#ff6a5a', 0.3);
+  p.wood(-1, 63, 26, 3, '#8a5a40');
+  rug(p, 68, 62, '#4a4690', '#ffd890');
+  dim(p, 0.4);
+}
+
 /* ---- what stands to the left and right of it all ---- */
 /* ---- Lump: a palace, as far as Lump is concerned ---- */
 function lump(p) {
@@ -1725,6 +1866,33 @@ const EXTRA = {
           t.put(149 + i, 73 + j, j < 2 ? d : (Math.floor(i / 3) + Math.floor(j / 2)) % 2 ? b : a);
     });
   },
+  noodle(p) {
+    /* a harp, bigger than he is */
+    under(p, -27, 86, 25);
+    p.part(t => {
+      const [a, b, d] = tones('#d8a03c');
+      for (let j = 0; j < 46; j++) t.rect(-25, 39 + j, 3, 1, j % 9 === 4 ? d : b);
+      for (let i = 0; i < 20; i++) t.rect(-24 + i, 38 + Math.round(Math.sin(i / 4.2) * 3.4), 1, 4, i % 3 ? b : a);
+      for (let j = 0; j < 40; j++) t.rect(-5 - j * 0.42, 42 + j, 4, 1, j % 2 ? b : a);
+      t.rect(-27, 83, 15, 3, a);
+      t.ell(-24, 37, 3, 3, d);
+    });
+    for (let i = 0; i < 7; i++) p.rect(-20 + i * 2, 43 + Math.round(Math.sin((i * 2 + 4) / 4.2) * 3.4), 1, 34 - i * 5, '#fff4d8');
+    /* a cupboard for wires. They are sorted, by colour */
+    under(p, 138, 86, 24);
+    p.wood(139, 34, 22, 52, '#8a5a40');
+    for (let r = 0; r < 4; r++) {
+      const y = 37 + r * 12;
+      p.rect(141, y, 18, 9, '#4a2c34');
+      p.rect(141, y + 9, 18, 1, '#b8805a');
+      for (let i = 0; i < 2; i++) {
+        const c = ['#ff8fb0', '#6cc4f4', '#ffd45e', '#8fd08a', '#b89aff', '#ff9a5a', '#6cc4f4', '#ff8fb0'][r * 2 + i],
+          x = 145.5 + i * 9;
+        p.part(t => (t.ell(x, y + 5, 3.6, 3.4, c), t.ell(x, y + 5, 1.4, 1.4, '#4a2c34')));
+        p.rect(x - 2, y + 2, 3, 1, mix(c, '#ffffff', 0.5));
+      }
+    }
+  },
   nook(p) {
     /* coats, and an umbrella */
     under(p, -21, 85, 14);
@@ -1805,7 +1973,7 @@ const EXTRA = {
     });
   },
 };
-const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump };
+const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump, noodle };
 export const rooms = Object.fromEntries(
   Object.entries(ROOMS).map(([id, draw]) => [
     id,

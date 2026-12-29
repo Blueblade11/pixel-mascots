@@ -11,7 +11,7 @@ const need = createRequire(import.meta.url),
     return need(file);
   };
 
-for (const name of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'mop', 'lump'])
+for (const name of ['bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'dunk', 'mop', 'lump', 'noodle'])
   test(`${name} carries whole things, also after getting them out`, () => {
     const used = fresh(name),
       items = Object.keys(used.ITEMS);

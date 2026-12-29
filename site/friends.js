@@ -132,4 +132,15 @@ export const FRIENDS = {
       'There. Three of us worked very hard, and I was the fourth.',
     ],
   },
+  noodle: {
+    hello: 'I heard you coming. Hello.',
+    helpers: 'Asking the little ones, quietly',
+    answers: [
+      'Done. I had a nap in the middle. You did not notice.',
+      'It works. It was a wire. It wriggled, so I caught it.',
+      'Finished. All red now. No, wait. All green.',
+      'Found it. I could hear it from here.',
+      'Ready. It took four hundred and seven tries, but I was lying down.',
+    ],
+  },
 };

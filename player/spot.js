@@ -22,6 +22,7 @@ import { BOX } from './spots/box.js';
 import { GARDEN } from './spots/garden.js';
 import { POND } from './spots/pond.js';
 import { COATS } from './spots/coats.js';
+import { WIRES } from './spots/wires.js';
 
 const GRAVITY = 2600;
 /* what doesn't get anybody out of it: he does that sitting down */
@@ -38,6 +39,7 @@ const KINDS = {
   pond: POND,
   coats: COATS,
   box: BOX,
+  wires: WIRES,
 };
 const MOST = 2,
   PACE = 150; // ms a picture stays while it only stands there
@@ -1088,8 +1090,9 @@ export class Spot {
     this.put();
   }
   async watches(p, k) {
-    const { id, ...o } = this.def.calls(p, k);
-    p.player.play(id, { dir: p.dir, cycles: 0, ...o, brings: true });
+    const { id, dir = p.dir, ...o } = this.def.calls(p, k);
+    p.dir = dir; // some work with their back to it
+    p.player.play(id, { dir, cycles: 0, ...o, brings: true });
     await p.each(() => !this.going);
   }
   /* everybody gets out, and it goes back where it came from */
