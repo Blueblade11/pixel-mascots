@@ -1,6 +1,6 @@
 /* What is filmed: real scenes, started the way the buttons on the pages start them.
    cast: who is there, from left to right. before: how long they just stand there first. */
-const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'moby', 'gus', 'dunk', 'lump'],
+const LINE = ['rollo', 'brick', 'nimbo', 'cobble', 'bruno', 'nook', 'dunk', 'moby', 'gus', 'lump'],
   together = id => `film.world.together.play('${id}', null, true)`;
 export const TAKES = {
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
