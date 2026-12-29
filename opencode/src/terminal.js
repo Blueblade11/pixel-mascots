@@ -267,10 +267,14 @@ export default Plugin.define({
     /* a cheap sampled fingerprint of what OpenCode has drawn behind the band, as the screen holds it now (#8) */
     const sample = (band, top) => {
       try {
+        const wall = band.wall ? page.x + band.wall / grain()[0] : 0;
         let sig = '';
-        renderer.currentRenderBuffer?.withBuffers?.(b => {
-          sig = visualSig(b, page, band, top, band.wall ? page.x + band.wall / grain()[0] : 0);
-        });
+        const buf = pixels.clean;
+        if (buf) sig = visualSig(buf, page, band, top, wall);
+        else
+          renderer.currentRenderBuffer?.withBuffers?.(b => {
+            sig = visualSig(b, page, band, top, wall);
+          });
         return sig;
       } catch {
         /* nothing to read: the geometry key alone, as it was */
@@ -284,6 +288,27 @@ export default Plugin.define({
         pictures = look() === 'pictures',
         band = paintedBand; // the band of the sheet as it was built, not of what lies there now, so its edges do not flicker (#3)
       if (!band) return;
+      try {
+        const b = buf;
+        let src = b;
+        if (b && typeof b.withBuffers === 'function') {
+          let inner = null;
+          try {
+            b.withBuffers(x => {
+              inner = x;
+            });
+          } catch {}
+          if (inner) src = inner;
+        }
+        if (src && src.width) {
+          pixels.clean = {
+            width: src.width,
+            char: src.char?.slice?.() ?? src.char,
+            bg: src.bg?.slice?.() ?? src.bg,
+            fg: src.fg?.slice?.() ?? src.fg,
+          };
+        }
+      } catch {}
       const [cw, ch] = grain().map(v => v * steps()),
         wall = band.wall ? x + band.wall / grain()[0] : 0,
         low = from ? band.bottom : band.low,
@@ -532,7 +557,7 @@ export default Plugin.define({
         }
         lay(box);
         if (side) lay(side, bar()?.x || 0);
-        if (moves) box.requestRender();
+        if (moves || (pictures && pieces.length)) box.requestRender();
         if (!stored.greeted && stage.store && !stored.settings?.pets?.length) {
           /* new here: the panel asks who moves in. Only once, and after that there is /mascots */
           store(d => (d.greeted = true));

@@ -15,6 +15,7 @@ export function createPixels(ctx) {
   const { renderer } = ctx,
     images = new Map();
   let letters = { key: '', at: new Map() }; // those built out of blocks, by cell
+  let clean = null; // clean background snapshot taken in draw() before pieces are stamped (#11)
   const cell = () => {
     const r = renderer.resolution;
     return r && r.width > 0 && r.height > 0 ? [r.width / renderer.terminalWidth, r.height / renderer.terminalHeight] : null;
@@ -43,6 +44,8 @@ export function createPixels(ctx) {
   };
   return {
     cell,
+    get clean() { return clean; },
+    set clean(v) { clean = v; },
     /* whether this terminal can show pictures */
     get ready() {
       return !!cell() && ['kitty', 'sixel'].includes(core.resolveImageRenderProtocol?.('auto', renderer.capabilities, true));
@@ -60,18 +63,31 @@ export function createPixels(ctx) {
         const [r, g, b, a] = core.RGBA.fromArray(from.subarray(n * 4, n * 4 + 4)).toInts();
         return a > 250 ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : 0;
       };
-      try {
-        renderer.currentRenderBuffer.withBuffers(b => {
-          wide = b.width;
-          const [from, to] = [Math.max(0, y0) * wide, Math.min(b.char.length, Math.max(0, y0 + h) * wide)];
-          bg = b.bg.slice(from * 4, to * 4);
-          for (let i = from; i < to; i++) {
-            const c = b.char[i];
-            if (c >= PICTURE) continue;
-            if (filled(c, 0, 0) === null) known.delete(i - from);
-            else known.set(i - from, [c, colour(b.fg, i)]);
+      const read = b => {
+        wide = b.width;
+        const [from, to] = [Math.max(0, y0) * wide, Math.min(b.char.length, Math.max(0, y0 + h) * wide)];
+        bg = b.bg.slice(from * 4, to * 4);
+        for (let i = from; i < to; i++) {
+          const c = b.char[i];
+          const rel = i - from;
+          if (c >= PICTURE) {
+            known.delete(rel);
+            const off = rel * 4;
+            if (bg && off + 3 < bg.length) {
+              bg[off] = 0;
+              bg[off + 1] = 0;
+              bg[off + 2] = 0;
+              bg[off + 3] = 0;
+            }
+            continue;
           }
-        });
+          if (filled(c, 0, 0) === null) known.delete(rel);
+          else known.set(rel, [c, colour(b.fg, i)]);
+        }
+      };
+      try {
+        if (clean) read(clean);
+        else renderer.currentRenderBuffer.withBuffers(b => read(b));
       } catch {
         /* then it is the colour of the theme */
       }
