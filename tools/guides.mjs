@@ -40,6 +40,17 @@ export const PLACES = [
     'windows',
   ],
   [
+    'mac',
+    'mac',
+    '#8a6fb0',
+    'Mac',
+    [
+      ['Download for Apple silicon', DESKTOP, 'arm64'],
+      ['For Intel', DESKTOP, 'x64'],
+    ],
+    'mac',
+  ],
+  [
     'linux',
     'linux',
     '#6b8a3e',
