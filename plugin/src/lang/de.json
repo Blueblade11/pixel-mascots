@@ -205,6 +205,7 @@
     "back_river": "Morgen am Fluss",
     "back_clouds": "Über den Wolken",
     "back_street": "Straße am Abend",
+    "back_pasture": "Bergweide",
     "back_room": "Zimmer",
     "back_meadow": "Wiese",
     "back_beach": "Strand",
@@ -396,8 +397,7 @@
     "brings_mascots": "Maskottchen",
     "forget": "Alle zurück nach Hause",
     "forgetHelp": "Nachdem du sie herumgezogen hast",
-    "forgetDo": "Schicken",
-    "back_pasture": "Bergweide"
+    "forgetDo": "Schicken"
   },
   "texts": {
     "A small boulder with a big hat": "Ein kleiner Felsbrocken mit einem großen Hut",

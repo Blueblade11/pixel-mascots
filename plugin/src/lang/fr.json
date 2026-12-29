@@ -205,6 +205,7 @@
     "back_river": "Matin au bord de la rivière",
     "back_clouds": "Au-dessus des nuages",
     "back_street": "Rue le soir",
+    "back_pasture": "Alpage",
     "back_room": "Chambre",
     "back_meadow": "Prairie",
     "back_beach": "Plage",
@@ -396,8 +397,7 @@
     "brings_mascots": "mascottes",
     "forget": "Tout le monde à la maison",
     "forgetHelp": "Après les avoir déplacés",
-    "forgetDo": "Renvoyer",
-    "back_pasture": "Alpage"
+    "forgetDo": "Renvoyer"
   },
   "texts": {
     "A small boulder with a big hat": "Un petit rocher avec un grand chapeau",

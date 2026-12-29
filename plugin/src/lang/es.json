@@ -205,6 +205,7 @@
     "back_river": "Mañana junto al río",
     "back_clouds": "Sobre las nubes",
     "back_street": "Calle al anochecer",
+    "back_pasture": "Pasto de montaña",
     "back_room": "Habitación",
     "back_meadow": "Prado",
     "back_beach": "Playa",
@@ -396,8 +397,7 @@
     "brings_mascots": "mascotas",
     "forget": "Todos a casa",
     "forgetHelp": "Después de haberlos arrastrado",
-    "forgetDo": "Mandar",
-    "back_pasture": "Pasto de montaña"
+    "forgetDo": "Mandar"
   },
   "texts": {
     "A small boulder with a big hat": "Una roca pequeña con un sombrero grande",

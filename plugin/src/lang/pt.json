@@ -205,6 +205,7 @@
     "back_river": "Manhã à beira do rio",
     "back_clouds": "Acima das nuvens",
     "back_street": "Rua ao anoitecer",
+    "back_pasture": "Pasto na montanha",
     "back_room": "Quarto",
     "back_meadow": "Campo",
     "back_beach": "Praia",
@@ -396,8 +397,7 @@
     "brings_mascots": "mascotes",
     "forget": "Todos para casa",
     "forgetHelp": "Depois de terem sido arrastados",
-    "forgetDo": "Mandar",
-    "back_pasture": "Pasto na montanha"
+    "forgetDo": "Mandar"
   },
   "texts": {
     "A small boulder with a big hat": "Uma pedrinha com um chapelão",

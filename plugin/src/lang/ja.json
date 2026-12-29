@@ -205,6 +205,7 @@
     "back_river": "川辺の朝",
     "back_clouds": "雲の上",
     "back_street": "夕暮れの通り",
+    "back_pasture": "山の牧場",
     "back_room": "部屋",
     "back_meadow": "草原",
     "back_beach": "ビーチ",
@@ -396,8 +397,7 @@
     "brings_mascots": "マスコット",
     "forget": "みんな帰る",
     "forgetHelp": "ドラッグで動かしたあとに",
-    "forgetDo": "帰す",
-    "back_pasture": "山の牧場"
+    "forgetDo": "帰す"
   },
   "texts": {
     "A small boulder with a big hat": "大きな帽子をかぶった小さな岩",

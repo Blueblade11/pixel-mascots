@@ -205,6 +205,7 @@
     "back_river": "Утро у реки",
     "back_clouds": "Над облаками",
     "back_street": "Вечерняя улица",
+    "back_pasture": "Горное пастбище",
     "back_room": "Комната",
     "back_meadow": "Луг",
     "back_beach": "Пляж",
@@ -396,8 +397,7 @@
     "brings_mascots": "маскоты",
     "forget": "Все домой",
     "forgetHelp": "После того как их перетащили",
-    "forgetDo": "Отправить",
-    "back_pasture": "Горное пастбище"
+    "forgetDo": "Отправить"
   },
   "texts": {
     "A small boulder with a big hat": "Маленький камень в большой шляпе",

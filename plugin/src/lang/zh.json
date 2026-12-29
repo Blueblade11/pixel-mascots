@@ -205,6 +205,7 @@
     "back_river": "河边的清晨",
     "back_clouds": "云层之上",
     "back_street": "傍晚的街道",
+    "back_pasture": "高山牧场",
     "back_room": "房间",
     "back_meadow": "草地",
     "back_beach": "海滩",
@@ -396,8 +397,7 @@
     "brings_mascots": "宠物",
     "forget": "全员回家",
     "forgetHelp": "拖动过它们之后",
-    "forgetDo": "送回",
-    "back_pasture": "高山牧场"
+    "forgetDo": "送回"
   },
   "texts": {
     "A small boulder with a big hat": "戴着大帽子的小石头",
