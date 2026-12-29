@@ -19,7 +19,10 @@ export const REST = 10 * 60e3, // ms between two pictures nobody asked for, twic
 
 const TAKES = ['photo', 'selfie'], // they take one themselves
   /* what all of them do together, or what there is only now and then: the first time counts as it does for an easter egg */
-  BIG = 'party heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal'.split(' ');
+  BIG =
+    'party heroes race snow campfire fountain bath tower band carol story lullaby ice ride hide goal standoff bathhouse pile tilt vee heist wall shimmer street tempest fountains taller'.split(
+      ' ',
+    );
 
 /* who could walk up with a camera: nobody who is in it, asleep, busy or somewhere else */
 export const free = (w, on) =>
@@ -81,6 +84,12 @@ export class Photographer {
   }
   start() {
     this.timer ||= setInterval(() => this.step(), 250);
+  }
+  stop() {
+    this.timer = clearInterval(this.timer);
+    this.runs.clear();
+    this.owed = [];
+    this.hits = [];
   }
   /* What was found just now. Against a wall or up in the sky that is written down before there is anything to see of it. Several at
      once are no finds: a backup was brought back */
@@ -294,7 +303,7 @@ export class Photographer {
         let quiet = began;
         await bird.over(0, () => {
           const t = this.clock();
-          if (p.bubble) quiet = t;
+          if (p.bubble && !p.bubble.cloud) quiet = t; // a wish stays for minutes
           return t - quiet > 600 || t - began > HEARS;
         });
         this.show(BIRD, on, { shots, who: () => bird, r });

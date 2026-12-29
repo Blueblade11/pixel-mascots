@@ -3,6 +3,7 @@ const own = PIXEL_MASCOTS.nook, { kit, COLOURS: SKINS, W: PIC_W, H: PIC_H, OX: L
 const { lerp } = kit, SNOWY = ['beanie', 'santa', 'scarf', 'stuck'], LOOKS = own.SLOTS;
 const hats = LOOKS.head.filter(c => !['beanie', 'santa', 'stuck', 'horseshoe', 'lovebirds', 'stork', 'ears', 'parasol', 'swallows', 'witch'].includes(c));
 Object.assign(own, {
+  wish: { act: 'invite', pic: 'rings-25' }, // what only he wishes for
   about: 'Our take on OpenCode: a small house on two legs, and somebody is home', basedOn: { what: 'the OpenCode logo', owner: 'the OpenCode project' }, feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 4, w: 31, h: 37, over: 8, reach: 24 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => kit.frame(id, f, o), intro: kit.introOf, outro: kit.outroOf, hold: id => ANIM[id]?.up, stands: id => ANIM[id]?.at && (38.5 - ANIM[id].at[0]) * kit.SIZE, fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 6, patience: 18 }, // how he looks at the pointer, see player/gaze.js. He goes to that side of the window
@@ -41,6 +42,7 @@ Object.assign(own, {
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -1], hook: [0, 2], up: true, whole: kit.whole, cell: kit.cell }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [3, 15], swim: { id: 'walk', deep: 12, say: 'We have a pool now.' },
   watches: { notice: ['lounge'], warn: ['wave', '$! Behind you!'], ouch: ['scared', 'Come in and sit down.'], blame: ['blinds', 'I saw everything.'], gotcha: ['switch', 'I had the light on.'], laugh: ['ruffle'] }, // what he does while others are on stage: he is the neighbour at the window
+  games: { hand: 'changes', bite: [2, 13, 10] }, // when it plays with you, see mascots/README.md
   onlooker: { wakes: 0.6, nosy: 0.6, shy: 0.1, own: ['dusting', 'blinds', 'mouse', 'water'] }, // while others are on stage: he sees it all, in between the housework
   crowd: { bigbad: 'scared', baba: 'scared', whack: 'laugh', puppet: 'laugh', jack: 'scared', football: 'laugh', rmrf: 'scared', tap: 'laugh', rooms: 'laugh', lift: 'laugh' }, // how the others take his easter eggs
   shake: { bits: dress => { const c = SKINS[dress?.colour] || SKINS.paper; return [c.f[1], c.s[1], '#c98f56']; }, after: 'hammer' },
@@ -59,6 +61,7 @@ Object.assign(own, {
     { id: 'decree', name: 'By order of the king', hint: 'It is a very long letter', wear: ['court'], reward: 'tip' },
   ],
   /* whose easter egg he can take over, and what he makes of it */
+  stages: { lighthouse: { scene: 'nightsea', up: [0, 16], down: [156, 174], high: 80 }, baba: { scene: 'birches', up: [0, 16], down: [172, 190] } },   // the scenes behind his easter eggs (player/staged.js)
   copies: { 'gus:door': 'steal-door', 'nimbo:hal': 'steal-hal', 'cobble:pass': 'steal-pass', 'brick:qblock': 'steal-qblock' },
   achievements: [
     { id: 'pies-10', name: 'Left out to cool', how: 'Give him 10 pies', when: { count: 'feed:pie', of: 10 } }, { id: 'rings-25', name: 'Ding dong ditch', how: 'Ring his doorbell 25 times', when: { count: 'anim:ring', of: 25 } }, { id: 'mats-5', name: 'Open house', how: 'Give him the welcome mat 5 times', when: { count: 'item:mat', of: 5 } }, { id: 'garden-5', name: 'Best kept window box', how: 'Give him the watering can 5 times', when: { count: 'item:can', of: 5 } },

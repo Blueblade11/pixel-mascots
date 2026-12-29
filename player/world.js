@@ -4,7 +4,7 @@ import { sharpen } from './animator.js';
 import { listen, nap } from './nap.js';
 import { NEAR } from './gaze.js';
 import { density, el, now, unitOf } from './util.js';
-import { LUCKY, MAX_SNACKS, TOOLS, XP, bought, carriedAlong, levelCoins, levelOf, one, quietMode } from './rules.js';
+import { LUCKY, MAX_SNACKS, TOOLS, XP, bought, carriedAlong, levelCoins, levelOf, one, quietMode, visiting } from './rules.js';
 import { coinIcon } from './coin.js';
 import { collect, watched } from './book.js';
 import { icon } from './icons.js';
@@ -22,6 +22,8 @@ import { Odds } from './odds.js';
 import { order } from './order.js';
 import { Nest } from './nest.js';
 import { Post } from './post.js';
+import { Games } from './games.js';
+import { Wishes } from './wishes.js';
 
 const STEP = 28, // px between two cards they just step over
   LIFT = 6; // px a card may rise or grow under the pointer
@@ -49,6 +51,8 @@ export class World {
               is covered is no longer there to stand on, but whoever stands on the rest isn't pushed along
        shut   [left, right] of an element: whether something is in the way at that end, so nobody comes or goes there
        apart  two of them side by side stay two ledges, also when there is hardly a gap: each can move on its own
+     What elements() gives needn't be an element: a page that paints everything on one canvas hands in objects with `drawn: true`,
+     isConnected, contains() and getBoundingClientRect(), and says itself what can be seen. The same goes for avoid().
      'floor' and 'ceiling' are the edges of the layer, unless their place finds elements of its own.
      screens() for a layer over several screens: [{ x0, y0, x1, y1 }] of each, in pixels of the layer. Without it the layer
                is one page. heard() says whether they may be heard, instead of whether the page is in front. */
@@ -73,10 +77,14 @@ export class World {
     screens,
     heard,
     avoid = () => [],
+    taken = null,
     mail = null,
     parcels = null,
     naps = null,
     glides = true,
+    points = true,
+    invites,
+    clouds = true,
   }) {
     Object.assign(this, {
       layer,
@@ -98,11 +106,15 @@ export class World {
       screens,
       heard,
       avoid,
+      taken, // for a host that knows what is where: (x0, y0, x1, y1) => is something of its own in this box of the window?
       naps, // for a host that calls wake() itself for whatever moves: () => how many ms before a frame it has to be asked for one, or false for no naps
+      points, // false: nobody says where the pointer is while it is on something else, so no games that follow it
       glides, // false: the host lets them glide from one place to the next by itself
+      clouds, // false: what somebody wishes for is said in words, where a picture in a cloud would be too coarse
       stirred: now(),
       pets: [],
       parting: new Set(), // switched off, and on their way out
+      friends: new Map(), // mascots that are only visiting, by id: { id, pack, own, of }
       littles: new Set(),
       toy: null,
       gone: false,
@@ -135,6 +147,8 @@ export class World {
     this.manners = new Manners(this);
     this.sounds = new Sounds(this);
     this.company = new Company(this);
+    this.games = new Games(this, invites); // invites: () => may one of them ask you for a game by itself now
+    this.wishes = new Wishes(this);
     this.offs = [];
     const on = (name, fn, o) => {
         addEventListener(name, fn, o);
@@ -164,6 +178,7 @@ export class World {
       e => {
         touch();
         this.tag.press();
+        this.games.press(e);
         const b = layer.getBoundingClientRect(); // a tap on what one of them says sends it away; what is under it gets the tap as well
         for (const p of this.pets) {
           const s = p.bubble && !p.asking && p.said;
@@ -272,21 +287,30 @@ export class World {
     this.layer.classList.toggle('pxm-hidden', this.mode() === 'hidden');
     this.measured = 0;
     for (const p of [...this.pets])
-      if (!pets.includes(p.id)) {
+      if (p.friend ? this.empty || this.friends.get(p.id) !== p.friend : !pets.includes(p.id)) {
         for (const t of this.things.all) if (t.by === p) this.together.put(t);
         this.parting.add(p);
         p.leave();
         this.pets.splice(this.pets.indexOf(p), 1);
         for (const t of [...this.things.set, ...this.things.meals]) if (t.pet === p) this.things.lift(t, true);
       }
-    for (const pack of this.packs)
-      if (pets.includes(pack.id) && !this.pets.some(p => p.id === pack.id)) {
+    /* in the order they moved in, not the one they are listed in */
+    for (const pack of pets.map(id => this.packs.find(p => p.id === id)))
+      if (pack && !this.pets.some(p => p.id === pack.id)) {
         for (const q of [...this.parting]) if (q.id === pack.id) q.remove(); // it changed its mind
         const p = new Pet(this, pack);
         this.pets.push(p);
         p.x = p.free(p.homeX());
         if (this.last - this.born > 5000) setTimeout(() => this.greet(p), 2600);
       }
+    if (!this.empty)
+      for (const f of this.friends.values())
+        if (!this.pets.some(p => p.friend === f)) {
+          const p = new Pet(this, f.pack, f);
+          this.pets.push(p);
+          p.x = p.free(p.homeX());
+          setTimeout(() => this.greet(p), 2600);
+        }
     for (const p of this.pets) {
       p.dressUp();
       if (!s.bubbles && !p.asking) p.hush();
@@ -295,6 +319,32 @@ export class World {
     this.things.trim(this.empty ? 0 : s.things);
     if (!this.sounds.on) this.sounds.close();
     this.sync();
+  }
+  /* those who live here */
+  get family() {
+    return this.pets.filter(p => !p.friend);
+  }
+  /* Somebody comes to visit, and there may be one of the same kind already. id: a name of its own, 'bruno@mila'. pack: which
+     mascot. of: whose it is. how: { name, xp, wear, colour, place, at }. Nothing of it is ever saved. Gives the mascot, or
+     nothing when nobody is out or that pack isn't here */
+  welcome(id, pack, { of = '', ...how } = {}) {
+    const p = this.packs.find(q => q.id === pack);
+    if (!p || this.empty || this.packs.some(q => q.id === id)) return null;
+    const f = this.friends.get(id);
+    if (f?.pack === p) {
+      /* it is here already, and has changed at home */
+      Object.assign(f, { of, own: visiting(p, how) });
+      for (const q of this.pets) if (q.friend === f) q.dressUp();
+    } else if (!f) {
+      this.friends.set(id, { id, pack: p, of, own: visiting(p, how) });
+      this.apply(this.settings);
+    }
+    return this.pets.find(q => q.id === id) || null;
+  }
+  /* and goes home, by the side like everybody who leaves. Without an id: all of them */
+  farewell(id) {
+    for (const k of [...this.friends.keys()]) if (!id || k === id) this.friends.delete(k);
+    this.apply(this.settings);
   }
   /* a mascot was added or taken out while the page is open */
   know() {
@@ -324,7 +374,10 @@ export class World {
   }
   /* asked: you clicked something, so you are done typing */
   calm(asked) {
-    return this.mode() !== 'off' || (!asked && this.settings.quietTyping && now() - this.typed < 2500);
+    return (
+      this.mode() !== 'off' ||
+      (!asked && (now() < this.wishes.hushed || (this.settings.quietTyping && now() - this.typed < 2500)))
+    );
   }
   /* ---- places, measured once per screen frame ---- */
   surfaces() {
@@ -357,7 +410,7 @@ export class World {
         const r = e.isConnected && this.shown(e) ? e.getBoundingClientRect() : null;
         if (
           !r ||
-          this.off.some(q => q.e !== e && q.e.contains(e)) ||
+          (!e.drawn && this.off.some(q => q.e !== e && q.e.contains(e))) ||
           r.width < 60 ||
           r.right < b.left + 60 ||
           r.left > b.right - 60
@@ -421,6 +474,7 @@ export class World {
   /* Another page may lie over an element that is still there, or it is only hidden: nobody stands on that. A small menu
      over a part of it doesn't count. Looked at a few times a second. */
   shown(e) {
+    if (e.drawn) return true;
     const was = this.seen.get(e);
     if (was && this.last - was.at < 250) return was.ok;
     const r = e.getBoundingClientRect(),
@@ -583,7 +637,20 @@ export class World {
       l = [];
     for (let x = a; x <= b; x += 24) l.push(x);
     l.sort((m, n) => Math.abs(m - near) - Math.abs(n - near));
-    const free = talk => l.find(x => !this.covers(p, x, s, talk) && !this.crowded(p, x, s));
+    /* Asking the page what is at a point takes long on one with thousands of elements. A host that says itself what is taken
+       leaves only a few spots to be looked at */
+    const { left, top } = this.layer.getBoundingClientRect(),
+      full = x =>
+        this.taken?.(
+          x - p.half + left,
+          (s.hang ? s.y + 2 : s.y - p.high) + top,
+          x + p.half + left,
+          (s.hang ? s.y + p.high : s.y - 2) + top,
+        );
+    const free = talk => {
+      let tries = this.taken ? 3 : Infinity;
+      return l.find(x => !this.crowded(p, x, s) && !full(x) && tries-- > 0 && !this.covers(p, x, s, talk));
+    };
     return free(true) ?? free(false);
   }
   crowded(p, x, s) {
@@ -667,18 +734,21 @@ export class World {
     return one(p.pack.foods.filter(x => bought('foods', x, p.own, this.settings)));
   }
   snack(p, f = this.treat(p)) {
+    if (p.friend) return '';
     p.own.snacks[f.id] = Math.min(MAX_SNACKS, p.own.snacks[f.id] + 1);
     this.store();
     return this.t('snack', { name: f.name });
   }
   /* A coin for the purse. It counts at once; who found it brings it as soon as there is a moment for that. */
   coin(p, text) {
+    if (p.friend) return;
     this.save.purse.found++;
     this.store();
     this.count(p, 'coin');
     const bring = (tries = 0) => {
       if (this.gone || p.dead) return;
       if (this.still || this.mode() !== 'off' || tries > 40) this.news(p, text, 'looks', coinIcon);
+      else if (now() < this.wishes.hushed) setTimeout(() => bring(tries), 1500);
       else if (p.held || p.air || p.silent || p.status !== 'idle' || (p.busy && p.busy !== 'sleep'))
         setTimeout(() => bring(tries + 1), 1500);
       else p.coin(text);
@@ -692,22 +762,33 @@ export class World {
     purse.lucky++;
     return true;
   }
+  /* what a visitor does and finds here counts at home, not in your save */
   count(p, what) {
+    if (p.friend) return;
     p.own.n[what] = (p.own.n[what] || 0) + 1;
     this.check(p);
+    this.wishes?.saw(p, what);
   }
   most(p, what, n) {
-    if (n > (p.own.n[what] || 0)) {
+    if (!p.friend && n > (p.own.n[what] || 0)) {
       p.own.n[what] = n;
       this.check(p);
     }
   }
   found(p, s) {
-    if (p.own.secrets.includes(s.id)) return;
+    if (p.friend || p.own.secrets.includes(s.id)) return;
     p.own.secrets.push(s.id);
     this.earn(p, 'secret');
     this.news(p, this.t('found', { name: p.called(s.name) }));
     this.check(p);
+  }
+  /* the easter eggs that could play by themselves right now, and how many were found in all: for the clocks in odds.js */
+  eggs() {
+    let known = 0,
+      fresh = 0;
+    for (const p of this.pets.filter(q => !q.friend))
+      for (const s of p.secrets()) p.own.secrets.includes(s.id) ? known++ : fresh++;
+    return { known, fresh, found: Object.values(this.save.pets).reduce((n, p) => n + (p.secrets?.length || 0), 0) };
   }
   /* has it time for something? busy: also while it works, but never while it waits for you */
   free(p, busy = false) {
@@ -736,6 +817,7 @@ export class World {
     return true;
   }
   check(p) {
+    if (p.friend) return;
     const l = collect(p.pack, p.own);
     for (const a of l) {
       if (a.earns) this.earn(p, 'badge');
@@ -745,6 +827,7 @@ export class World {
   }
   /* news waits for its turn, so nothing talks over anything. act: what a click does, else it opens the panel; false: nothing */
   news(p, text, tab = 'finds', pic = '', act = null) {
+    if (p.friend) return;
     (p.queue ??= []).push([text, tab, pic, act]);
     if (p.telling) return;
     p.telling = true;
@@ -765,6 +848,7 @@ export class World {
     setTimeout(next, 700);
   }
   earn(p, kind) {
+    if (p.friend) return;
     const own = p.own,
       a = levelOf(own.xp);
     own.xp += XP[kind] || 0;
@@ -851,7 +935,7 @@ export class World {
   }
   /* you want something from this one: the host's own quick menu, or else the panel. keys: asked with the keyboard */
   menu(p, keys = false) {
-    if (!this.onMenu(p.id, keys)) this.onPanel(p.id);
+    if (!this.onMenu(p.id, keys) && !p.friend) this.onPanel(p.id);
   }
   /* two of them walk up to each other and have a moment */
   meet() {
@@ -924,9 +1008,11 @@ export class World {
     for (const p of this.pets) this.safely(() => p.think(t), p);
     this.safely(() => this.manners.step());
     this.safely(() => this.company.step(t));
+    this.safely(() => this.games.think());
     this.ask();
     this.safely(() => this.post.step(t));
     this.safely(() => this.snailpost.think(t));
+    this.safely(() => this.wishes.think(t));
     if (this.settings.tidy) this.things.old(this.settings.tidy * 60000);
     const hidden = this.mode() === 'hidden';
     if (hidden !== this.layer.classList.contains('pxm-hidden')) {
