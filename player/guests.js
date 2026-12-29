@@ -513,7 +513,7 @@ const PIECES = {
     noodle: () => pirate({ w: 13, h: 10, deep: 3 }),
     mop: () => pirate({ w: 21, h: 14, deep: 5 }),
     dunk: () => pirate({ w: 16, h: 10, deep: 2 }),
-    lump: () => pirate({ w: 23, h: 14, deep: 2 }),
+    lump: () => pirate({ w: 23, h: 14, deep: -1 }),
   },
   'comfy-chat:camera': {
     rollo: () =>
