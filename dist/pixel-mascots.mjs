@@ -3757,8 +3757,8 @@ roof?this.pack.hang?.states[state]:this.pack.states[state])}pick(state){return s
 this.roof&&this.pack.hang?.states[state]||this.pack.states[state]||this.pack.states.idle)}idle(){return this.pick(this.world.calm()||this.world.together?.hush?.open?"quiet":"idle")}quietly(){
 return!!this.world.calm()&&!(this.scene||this.cast||this.part)}rest(){if(this.world.gone)return;let under2=this.world.spots.under(this);under2?under2.rest(this):this.loop(this.idle())}loop(id3,o={}){
 let had=o.item&&o.item===this.item;this.player.play(id3,{dir:this.dir,...had&&{had,steady:!0},...this.empty(id3===this.pack.moves.carry?.id,o),cycles:0})}empty(holds2,o={}){return holds2&&
-!o.item&&this.pack.hands?{...o,item:lend2(this.pack,"nothing")}:o}async play(id3,o={}){this.settles(id3,o)&&await this.nests(o)||(this.pack.chains?.[this.player.id]?.includes(id3)||
-await this.away(),this.seen(id3),await this._(this.player.play(id3,{dir:this.dir,...o})))}settles(id3,o){let{spot:spot2}=this.pack;return!!spot2&&(id3===spot2.build||!!spot2.leads?.
+!o.item&&this.pack.hands?{...o,item:lend2(this.pack,"nothing")}:o}async play(id3,o={}){this.nestles(id3,o)&&await this.nests(o)||(this.pack.chains?.[this.player.id]?.includes(id3)||
+await this.away(),this.seen(id3),await this._(this.player.play(id3,{dir:this.dir,...o})))}nestles(id3,o){let{spot:spot2}=this.pack;return!!spot2&&(id3===spot2.build||!!spot2.leads?.
 includes(id3)&&!o.skip&&!o.item&&!["secret","group"].includes(this.busy))}async nests(o){let n=this.world.spots.of(this);if(n.on&&(n.def.tools&&n.sitter?n.sitter===this:n.reached(this)))
 await n.enter(this);else if(!await n.build(this))return o.cycles??=4,!1;return o.cycles&&await this.wait(4e3),!0}away(){return this.player.finish()?this._(new Promise(ok=>{this.player.
 done=ok})):this._()}reaction(on2,q,what2){let l=this.pack.reacts?.filter(x=>x.on===on2&&(!x.of||x.of===q?.id||x.of===`${q?.id}:${what2}`)&&Math.random()<x.often&&(!x.if||this.pack.
@@ -8710,7 +8710,7 @@ glad"},"hat-on":{25:"rustle",40:"coo"},"cap-off":{25:"rustle"},give:{7:"coo",23:
 accordion",25:"coo",44:"twinkle",68:"colours",90:"glad"},"steal-fine":{5:"fire",21:"crackle",29:"coo",36:"fire",50:"crackle",63:"sad"},"steal-saber":{6:"saber",27:"tongue",49:"sabe\
 r",79:"giggle"},"steal-snap":{11:"twinkle",25:"pop",46:"wind",66:"splat",85:"giggle"},"hang-dangle":{9:"creak",19:"creak",30:"creak",41:"eek"},"egg-spider":{4:"temple",6:"whoosh",30:"\
 hello"},"egg-spin":{5:"whoosh"},"hang-shiver":{4:"eek",16:"tick",30:"tick",42:"tick"},"egg-run":{1:"chase",2:"eek",24:"step"},"egg-hit":{3:"splat",14:"snow",25:"sad"},"egg-nose":{13:"\
-coo",30:"gulp"},"egg-lick":{13:"slurp"},lamp:{70:"happy"},unlamp:{},flick:{1:"whoosh"},"egg-ew":{8:"splat",20:"eek",34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{
+coo",30:"gulp"},"egg-lick":{13:"slurp"},lamp:{70:"glad"},unlamp:{},flick:{1:"whoosh"},"egg-ew":{8:"splat",20:"eek",34:"sad"},"egg-egg":{13:"crack",24:"crack",35:"crack"},"egg-yarn":{
 4:"roll",20:"roll",36:"roll"},"egg-snowed":{1:"snow",13:"thump",30:"eek"},"egg-fin":{2:"tiptoe"},"egg-land":{9:"boom",25:"heroic"},"egg-rocket":{3:"fire",15:"fire",27:"fire",33:"gl\
 ad",40:"fire"},"egg-ufo":{5:"ufo",28:"eek"},"egg-saucer":{4:"space",5:"ufo"},"egg-chute":{2:"wind",4:"romance",30:"glad"},"egg-canopy":{4:"wind",5:"romance"},"egg-sleigh":{2:"snowt\
 une",5:"bell",28:"bell",36:"glad"},"egg-firefly":{5:"buzz",25:"tongue",39:"twinkle"},"egg-rein":{2:"snowtune",4:"bell",28:"bell"},"egg-bubble":{1:"bubbles",4:"musicbox",36:"pop"},"\

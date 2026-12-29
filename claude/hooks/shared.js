@@ -2115,8 +2115,8 @@ moves.push({frames:t,ok:e}),this.world.wake?.()}))}has(t){return!!(this.roof?thi
 this.pack.hang?.states.idle||this.pack.states.idle)[0]:st(this.roof&&this.pack.hang?.states[t]||this.pack.states[t]||this.pack.states.idle)}idle(){return this.pick(this.world.calm()||
 this.world.together?.hush?.open?"quiet":"idle")}quietly(){return!!this.world.calm()&&!(this.scene||this.cast||this.part)}rest(){if(this.world.gone)return;let t=this.world.spots.under(
 this);t?t.rest(this):this.loop(this.idle())}loop(t,e={}){let o=e.item&&e.item===this.item;this.player.play(t,{dir:this.dir,...o&&{had:o,steady:!0},...this.empty(t===this.pack.moves.
-carry?.id,e),cycles:0})}empty(t,e={}){return t&&!e.item&&this.pack.hands?{...e,item:Qa(this.pack,"nothing")}:e}async play(t,e={}){this.settles(t,e)&&await this.nests(e)||(this.pack.
-chains?.[this.player.id]?.includes(t)||await this.away(),this.seen(t),await this._(this.player.play(t,{dir:this.dir,...e})))}settles(t,e){let{spot:o}=this.pack;return!!o&&(t===o.build||
+carry?.id,e),cycles:0})}empty(t,e={}){return t&&!e.item&&this.pack.hands?{...e,item:Qa(this.pack,"nothing")}:e}async play(t,e={}){this.nestles(t,e)&&await this.nests(e)||(this.pack.
+chains?.[this.player.id]?.includes(t)||await this.away(),this.seen(t),await this._(this.player.play(t,{dir:this.dir,...e})))}nestles(t,e){let{spot:o}=this.pack;return!!o&&(t===o.build||
 !!o.leads?.includes(t)&&!e.skip&&!e.item&&!["secret","group"].includes(this.busy))}async nests(t){let e=this.world.spots.of(this);if(e.on&&(e.def.tools&&e.sitter?e.sitter===this:e.
 reached(this)))await e.enter(this);else if(!await e.build(this))return t.cycles??=4,!1;return t.cycles&&await this.wait(4e3),!0}away(){return this.player.finish()?this._(new Promise(
 t=>{this.player.done=t})):this._()}reaction(t,e,o){let i=this.pack.reacts?.filter(s=>s.on===t&&(!s.of||s.of===e?.id||s.of===`${e?.id}:${o}`)&&Math.random()<s.often&&(!s.if||this.pack.

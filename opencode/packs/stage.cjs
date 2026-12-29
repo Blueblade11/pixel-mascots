@@ -3328,8 +3328,8 @@ this.pack.states[state])}pick(state){return state==="quiet"&&!this.quietly()?(th
 this.pack.states[state]||this.pack.states.idle)}idle(){return this.pick(this.world.calm()||this.world.together?.hush?.open?"quiet":"idle")}quietly(){return!!this.world.calm()&&!(this.
 scene||this.cast||this.part)}rest(){if(this.world.gone)return;let under3=this.world.spots.under(this);under3?under3.rest(this):this.loop(this.idle())}loop(id3,o={}){let had=o.item&&
 o.item===this.item;this.player.play(id3,{dir:this.dir,...had&&{had,steady:!0},...this.empty(id3===this.pack.moves.carry?.id,o),cycles:0})}empty(holds2,o={}){return holds2&&!o.item&&
-this.pack.hands?{...o,item:lend2(this.pack,"nothing")}:o}async play(id3,o={}){this.settles(id3,o)&&await this.nests(o)||(this.pack.chains?.[this.player.id]?.includes(id3)||await this.
-away(),this.seen(id3),await this._(this.player.play(id3,{dir:this.dir,...o})))}settles(id3,o){let{spot:spot2}=this.pack;return!!spot2&&(id3===spot2.build||!!spot2.leads?.includes(id3)&&
+this.pack.hands?{...o,item:lend2(this.pack,"nothing")}:o}async play(id3,o={}){this.nestles(id3,o)&&await this.nests(o)||(this.pack.chains?.[this.player.id]?.includes(id3)||await this.
+away(),this.seen(id3),await this._(this.player.play(id3,{dir:this.dir,...o})))}nestles(id3,o){let{spot:spot2}=this.pack;return!!spot2&&(id3===spot2.build||!!spot2.leads?.includes(id3)&&
 !o.skip&&!o.item&&!["secret","group"].includes(this.busy))}async nests(o){let n=this.world.spots.of(this);if(n.on&&(n.def.tools&&n.sitter?n.sitter===this:n.reached(this)))await n.enter(
 this);else if(!await n.build(this))return o.cycles??=4,!1;return o.cycles&&await this.wait(4e3),!0}away(){return this.player.finish()?this._(new Promise(ok=>{this.player.done=ok})):
 this._()}reaction(on2,q,what2){let l=this.pack.reacts?.filter(x=>x.on===on2&&(!x.of||x.of===q?.id||x.of===`${q?.id}:${what2}`)&&Math.random()<x.often&&(!x.if||this.pack.ok(x.if,this,
