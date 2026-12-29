@@ -162,7 +162,7 @@ static NSString *obey(NSArray<NSString *> *c, NSString *dir) {
       NSRect r = forms[k].frame;
       [l addObject:@{ @"name" : k, @"id" : @(forms[k].windowNumber), @"x" : @(r.origin.x), @"y" : @(high() - NSMaxY(r)) }];
     }
-    return json(@{ @"clicks" : @(clicks), @"typed" : @(typed), @"front" : @(NSApp.active ? NSApp.keyWindow.windowNumber : 0), @"forms" : l });
+    return json(@{ @"clicks" : @(clicks), @"typed" : @(typed), @"who" : NSWorkspace.sharedWorkspace.frontmostApplication.localizedName ?: @"nobody", @"key" : @(NSApp.keyWindow.windowNumber), @"front" : @(NSApp.active ? NSApp.keyWindow.windowNumber : 0), @"forms" : l });
   } else if ([what isEqual:@"quit"]) dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2e8), dispatch_get_main_queue(), ^{ exit(0); });
   else return [@"failed: what is " stringByAppendingString:what];
   return @"ok";

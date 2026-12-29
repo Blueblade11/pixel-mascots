@@ -135,12 +135,14 @@ try {
   await tell(`mouse ${Math.round(px.x * px.dpr)} ${Math.round(px.y * px.dpr)}`);
   await wait(500);
   const front = (await ask()).front;
+  if (can.mac) console.log('in front:', (await ask()).who);
   await tell('down');
   await tell('up');
   await wait(600);
   const now = await ask(),
     taps = await page.run(() => pixelMascots.store.pet('cobble').own.n.tap || 0);
   check('a click on him tickles him', taps === px.taps + 1, [px, taps]);
+  if (can.mac) console.log('and then:', now.who, now.key);
   check('and doesn’t take the keyboard away from your window', now.front === front && front !== 0, [front, now.front]);
   await tell(`mouse ${one.x + 120} ${one.y + 90 + 200}`);
   await wait(500);
@@ -461,6 +463,7 @@ try {
   await page.run(() => pixelMascots.store.show(null));
   await wait(900);
   const last = await ask();
+  if (can.mac) console.log('closed:', last.who, last.key);
   check('closed, the keyboard is yours again', last.front !== 0 && last.forms.some(f => f.id === last.front), last.front);
   if (can.mac) {
     await tell('keys ab');

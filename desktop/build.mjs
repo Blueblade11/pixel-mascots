@@ -44,7 +44,7 @@ const drawn = (w, box, inside) =>
     drawn(
       22 * n,
       '0.5 1.5 11 9',
-      '<path shape-rendering="crispEdges" fill-rule="evenodd" d="M3 2h6v1h1v1h1v5h-1v1H2V9H1V4h1V3h1zM3 4v3h1V5h1V4zM7 4v3h1V5h1V4z"/>',
+      '<path shape-rendering="crispEdges" fill-rule="evenodd" d="M3 2h6v1h1v1h1v5h-1v1H2V9H1V4h1V3h1zM3 4v3h2V4zM7 4v3h2V4z"/>',
     );
 const ico = sizes => {
   const pics = sizes.map(png),

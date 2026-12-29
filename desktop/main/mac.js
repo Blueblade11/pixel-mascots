@@ -59,6 +59,7 @@ const listWindows = graphics.func('intptr_t CGWindowListCopyWindowInfo(uint32_t 
   ends = objc.func('void objc_autoreleasePoolPop(intptr_t pool)'),
   say = objc.func('objc_msgSend', 'intptr_t', ['intptr_t', 'intptr_t']),
   sayWith = objc.func('objc_msgSend', 'intptr_t', ['intptr_t', 'intptr_t', 'intptr_t']),
+  sayYes = objc.func('objc_msgSend', 'intptr_t', ['intptr_t', 'intptr_t', 'bool']),
   sayInt = objc.func('objc_msgSend', 'int32_t', ['intptr_t', 'intptr_t']),
   audioSize = audio.func(
     'int32_t AudioObjectGetPropertyDataSize(uint32_t object, _In_ AudioAddress *what, uint32_t n, intptr_t more, _Out_ uint32_t *size)',
@@ -244,7 +245,12 @@ export const unit = () => 1,
 /* In front of the Dock and behind the menu bar and its menus. On every desktop, but a program in full screen has its screen
    to itself */
 export const modest = id => {
-  const win = windowsOf.get(id);
+  const win = windowsOf.get(id),
+    /* A click on a mascot leaves your program the one in front. A panel is made for that, but AppKit forgets it as soon as
+       something about the window changes, unless it is told like this */
+    panel = say(Number(win.getNativeWindowHandle().readBigInt64LE()), sel('window')),
+    only = sel('_setPreventsActivation:');
+  if (panel && sayWith(panel, sel('respondsToSelector:'), only) & 1) sayYes(panel, only, true);
   win.setAlwaysOnTop(true, 'main-menu', -1);
   win.setVisibleOnAllWorkspaces(true, { skipTransformProcessType: true });
 };
