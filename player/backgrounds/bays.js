@@ -1,7 +1,22 @@
 /* The rooms in wide and in tall pictures: more of the same room to both sides, and what hangs up high on the wall.
    Everything is drawn around x = 0 and moved to where it belongs. */
 import { INK, T, mix, tones } from './brushes.js';
-import { barrel, board, books, frame, hole, lantern, night, pane, plant, rack, shelves, under, view } from './furniture.js';
+import {
+  barrel,
+  board,
+  books,
+  frame,
+  hole,
+  lantern,
+  night,
+  pane,
+  plant,
+  portrait,
+  rack,
+  shelves,
+  under,
+  view,
+} from './furniture.js';
 
 const MIDDLE = 67,
   FIRST = 153,
@@ -336,6 +351,23 @@ const UP = {
       p.rect(x, -21, 1, long, '#6a5a48');
       p.part(t => t.rect(x - 1, -21 + long, 3, 6, '#7a5a34'));
     }
+  },
+  dunk(p, main) {
+    /* the whole family, down to the one without a hat, and a chandelier that is dusted every Friday */
+    portrait(p, -44, -24, '#5a3a3a');
+    portrait(p, -23, -30, '#3f5a7a');
+    portrait(p, 24, -30, '#4a6a4c', false);
+    portrait(p, 45, -24, '#7a5a86');
+    const y = main ? -14 : -20;
+    cord(p, 0, y - 6, '#d8a83c');
+    p.part(t => {
+      t.rect(-1, y - 6, 3, 9, '#e8c05a');
+      for (let i = -12; i <= 12; i++) t.rect(i, y + 2 - Math.round((Math.abs(i) / 12) ** 2 * 4), 1, 2, '#e8c05a');
+      t.ell(0.5, y + 6, 2, 2, '#c8f0ff');
+    });
+    for (const i of [-13, -7, 5, 11]) candle(p, i, y - (Math.abs(i) > 8 ? 2 : 0), 5);
+    for (const i of [-10, -5, 5, 10]) p.rect(i, y + 4, 1, 3, '#d8f4ff');
+    p.glow(0, y - 2, 40, 28, '#ffe0a0', 0.3);
   },
 };
 
@@ -721,6 +753,77 @@ const BAYS = {
       p.wood(-19, 80, 3, 6, '#7a4a2e');
       p.wood(-2, 80, 3, 6, '#7a4a2e');
       p.part(t => (t.rect(-21, 72, 24, 8, '#b8564a'), t.rect(-21, 72, 24, 2, '#dc8070')));
+    },
+  ],
+  dunk: [
+    p => {
+      pane(p, -12, 14, 34, 32, '#f6eeda', hills);
+      curtains(p, -17, 12, 44, 38, '#7a2f45');
+      /* an armchair for guests, who go first */
+      under(p, 16, 86, 34);
+      p.part(t => {
+        const [a, b, d] = tones('#3f6f86');
+        t.ell(33, 54, 13, 8, b);
+        t.rect(20, 54, 27, 24, b);
+        t.rect(22, 50, 3, 22, d);
+        t.rect(43, 54, 3, 20, a);
+        t.rect(20, 72, 27, 8, mix(b, d, 0.5));
+        t.rect(20, 79, 27, 1, a);
+      });
+      for (const x of [15, 44]) p.block(x, 65, 6, 17, '#4a7e96');
+      for (const x of [17, 45]) p.block(x, 82, 3, 4, '#6e4429');
+      for (const [x, y] of [
+        [28, 56],
+        [37, 56],
+        [33, 63],
+      ])
+        p.rect(x, y, 1, 1, '#e8c05a');
+      /* hats on a stand, one for each occasion */
+      under(p, -45, 86, 16);
+      p.part(t => {
+        t.rect(-38, 34, 2, 51, '#7a4a2e');
+        t.rect(-44, 83, 14, 2, '#7a4a2e');
+        t.rect(-45, 44, 16, 2, '#7a4a2e');
+        t.rect(-45, 41, 2, 4, '#7a4a2e');
+        t.rect(-31, 41, 2, 4, '#7a4a2e');
+      });
+      p.part(t => {
+        t.rect(-41, 24, 8, 9, '#2f2c3e');
+        t.rect(-40, 24, 2, 9, '#55526c');
+        t.rect(-41, 30, 8, 2, '#b8564a');
+        t.rect(-44, 33, 14, 2, '#2f2c3e');
+      });
+      p.part(t => (t.ell(-44, 40, 4, 4, '#7a5a40'), t.rect(-50, 41, 12, 2, '#5e432e')));
+      p.part(t => (t.rect(-33, 37, 7, 4, '#ecd8a0'), t.rect(-33, 39, 7, 1, '#34506e'), t.rect(-36, 41, 13, 1, '#ecd8a0')));
+    },
+    p => {
+      /* books, all of them his own */
+      shelves(p, -46, 18, 38, 64, '#7a4a2e', [
+        (x, y, w) => books(p, x + 1, y, w - 2, 14),
+        (x, y, w) => books(p, x + 1, y, w - 2, 39),
+        (x, y, w) => books(p, x + 1, y, w - 9, 58),
+        (x, y, w) => books(p, x + 1, y, w - 2, 92),
+      ]);
+      portrait(p, 12, 30, '#6a3f3a');
+      frame(p, 28, 19, 24, 19, '#c8963c', t => {
+        view(t, ['#b4c8dc', '#f0dcc0', '#5f97b8', '#4886b0']);
+        t.rect(3, 6, 14, 3, '#b8a792');
+        t.ell(7, 10, 2, 2, '#5f97b8');
+        t.ell(13, 10, 2, 2, '#5f97b8');
+      });
+      /* a clock that is right */
+      under(p, 6, 86, 16);
+      p.wood(7, 48, 14, 37, '#6e4429');
+      p.part(t => {
+        for (let j = 0; j < 5; j++) t.rect(12 - j * 1.4, 43 + j, 4 + j * 2.8, 1, j < 2 ? '#a87048' : '#8a5736');
+      });
+      p.part(t => t.ell(13.5, 54, 4.6, 4.6, '#fff8e8'), '#d8a83c');
+      p.rect(13, 51, 1, 4, INK);
+      p.rect(13, 54, 3, 1, INK);
+      p.block(10, 62, 8, 18, '#3a241a');
+      p.rect(13, 62, 1, 11, '#e8c05a');
+      p.ell(13.5, 74, 2, 2, '#ffd86a');
+      plant(p, 40, 87, '#34506e', '#6f9a5c', 28, 4);
     },
   ],
 };

@@ -324,6 +324,34 @@ export const live = {
     });
     gull(p, f, 1, 24);
   },
+  river(p, f, below) {
+    within(p, below, water, () => sea(p, f, 12, 66, 84, '#dcecf0'));
+    /* the last of the mist */
+    for (let i = 0; i < across(5); i++) {
+      const long = R - L + 60,
+        x = L - 40 + mod(f * 0.22 + i * 47 + hash(i) * 30, long),
+        y = 63 + hash(i + 4) * 9;
+      p.ell(x, y, 17 + hash(i + 7) * 9, 1.6, '#fff4e02c');
+      p.ell(x + 6, y + 1, 10, 1, '#fff4e03c');
+    }
+    /* a duck takes her ducklings across, all in one line */
+    const x = R + 12 - mod(f * 0.5, R - L + 70);
+    within(p, below, water, () => {
+      for (let i = 0; i < 6; i++) {
+        const at = Math.round(x + (i ? 8 + i * 6 : 0)),
+          y = 75 + (mod(Math.floor(f / 3) + i, 4) < 2 ? 0 : 1);
+        if (i) p.art(at, y - 2, ['.yy.', 'oyyy', '.yyy'], { y: i % 2 ? '#ffd95e' : '#f2c648', o: '#e8862c' });
+        else
+          p.art(at, y - 5, ['.bbb.......', 'obkb.......', '.bbb.....b.', '..bbdddbbb.', '..bbbdddbb.', '...bbbbbb..'], {
+            b: '#a8794e',
+            d: '#7d5638',
+            k: INK,
+            o: '#e8a02c',
+          });
+        p.rect(at + (i ? 4 : 10), y + 1, i ? 2 : 5, 1, '#dcecf0');
+      }
+    });
+  },
   street(p, f, below) {
     within(p, below, night, () => twinkle(p, f, 18, 40, '#ffffff', 31));
     smoke(p, f, 24, 32 - floors(0), '#a8a4d0', 18);
@@ -580,6 +608,17 @@ const inside = {
       for (let i = 0; i < 2; i++) p.put(cx + 5 - i * 9 + Math.sin(f / 4 + i), 40 - mod(f / 3 + i * 6 + s, 13), '#d8f6ff');
     }
     if (mod(f, 20) < 3) p.rect(27 - mod(f, 20) * 5, 60 + mod(f, 2), 1, 1, '#ffffff');
+  },
+  dunk(p, f) {
+    /* the tap still drips, and what swims below it nods */
+    const u = mod(f, 14);
+    if (u < 5) p.rect(-9, 61 + u * 1.6, 1, 2, '#b8e4f4');
+    else if (u < 8) p.rect(-10 - (u - 5), 69, 3 + (u - 5) * 2, 1, '#eafaff');
+    /* tea, as it should be */
+    for (let i = 0; i < 2; i++) fumes(p, f, 98 + i * 2, 56, 9, i, '#ffffff');
+    /* and somebody goes by outside */
+    const x = mod(f / 3, 90);
+    if (x < 26) p.art(53 + x, 36, ['...gg', '...gg', 'bbbb.', '.bbb.'], { g: '#2f8a5c', b: '#a07a58' });
   },
   brick(p, f) {
     flame(p, f, 100, 79, 7, 2.5, 11);
