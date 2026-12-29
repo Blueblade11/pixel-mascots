@@ -87,6 +87,11 @@ try {
   });
   const there = key =>
     page.run(key => pixelMascots.desk.places.some(p => p.elements().some(e => pixelMascots.desk.lineOf(e).key === key)), key);
+  /* gone, and it stands on something else: on the floor, or on a window that happens to be below */
+  const down = async (id, key) => {
+    const at = await on(id);
+    return !!at && at !== key && !(await there(key));
+  };
   check('the frame has an edge to stand on', !!(await until(() => there('frame'), 10000)));
   check(
     'somebody comes to see it',
@@ -137,10 +142,7 @@ try {
   await shot('5-heavy');
   check('and it rocks under him', await page.run(() => (clearInterval(window.look), window.rocked)));
   await page.run(() => desktop.say('own', { frame: false }));
-  check(
-    'put away, he falls to the floor',
-    !!(await until(async () => /^f/.test((await on('cobble')) || '') && !(await there('frame')), 8000)),
-  );
+  check('put away, he falls down', !!(await until(async () => await down('cobble', 'frame'), 8000)));
 
   /* the panel */
   await page.run(() => pixelMascots.store.show('rollo', 'care'));
@@ -164,7 +166,7 @@ try {
   await page.run(() => pixelMascots.store.show(null));
   check(
     'it closes, and down it goes',
-    !!(await until(async () => !(await there('panel')) && /^f/.test((await on('rollo')) || ''), 8000)),
+    !!(await until(async () => await down('rollo', 'panel'), 8000)),
     await page.run(() => {
       const { store, desk } = pixelMascots,
         { x, y, on, air, busy, held } = store.pet('rollo');
