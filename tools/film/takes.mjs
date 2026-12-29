@@ -61,6 +61,63 @@ export const TAKES = {
     seconds: 93.5,
     start: together('dragon'),
   },
+  /* things of their own that stay (player/spot.js). Bruno's bird brings the tub, he gets in, Gus joins him, and it is packed up */
+  tub: {
+    cast: ['bruno', 'gus', 'rollo'],
+    at: { bruno: 0.3, gus: 0.7, rollo: 0.88 },
+    before: 1,
+    seconds: 44,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), b = film.pet('bruno'), g = film.pet('gus'), n = w.spots.of(b);
+      b.go(() => b.play('bath'), 'act');
+      await wait(15000);
+      g.go(() => n.enter(g), 'nest');
+      await wait(12000);
+      n.press();
+      await wait(4000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Salty unpacks his camp, and the others sit down around the fire */
+  camp: {
+    cast: ['nook', 'cobble', 'moby', 'rollo'],
+    at: { cobble: 0.4, moby: 0.62, nook: 0.08, rollo: 0.92 },
+    before: 1,
+    seconds: 58,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), c = film.pet('cobble'), n = w.spots.of(c);
+      c.go(() => c.play('marshmallow'), 'act');
+      await wait(13000);
+      for (const id of ['moby', 'rollo', 'nook']) {
+        const p = film.pet(id);
+        p.go(() => n.enter(p), 'nest');
+        await wait(5000);
+      }
+      await wait(18000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* both on one page, and your hand moves them, with whoever sits in them */
+  carried: {
+    cast: ['cobble', 'bruno', 'gus'],
+    at: { cobble: 0.35, bruno: 0.7, gus: 0.95 },
+    before: 1,
+    seconds: 40,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), c = film.pet('cobble'), b = film.pet('bruno'), n = w.spots.of(c), m = w.spots.of(b);
+      c.go(() => c.play('marshmallow'), 'act');
+      await wait(10000);
+      b.go(() => b.play('soak'), 'act');
+      await wait(12000);
+      for (const [q, dx] of [[n, -60], [m, 50]]) {
+        const { x, y } = q;
+        q.lifted();
+        for (let i = 0; i <= 30; i++) { q.moved(x + (dx * i) / 30, y - 70 * Math.sin((i / 30) * 1.8)); await wait(50); }
+        q.letGo();
+        await wait(2500);
+      }
+    })()`,
+  },
   /* the same on a message box, which ends long before the screen does: --width 1200 --height 380 */
   'dragon-box': {
     cast: ['moby', 'cobble', 'bruno', 'gus'],

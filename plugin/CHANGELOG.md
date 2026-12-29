@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Bruno has a tub, and Salty a campfire.** They stay on the page, like Gus's nest. Bruno's bird flies off, dives and hauls the tub up on a rope, all by itself, and there is room in the warm water for one more. Salty's whole camp comes out of his hat: a log, stones, wood, a kettle. The others sit down around the fire, and he toasts a marshmallow for each of them. Click it to get in or out, drag it somewhere else with everybody in it, right-click and it is packed up. There are never more than two of these things at once.
 - **Little wishes.** Now and then one of them would like something: a picture with a friend, a dance, a snack, its hat on, or just five quiet minutes. A small cloud over its head shows what, and the pointer on it tells you in words. Click it, and it happens and brings a coin. Doing it yourself counts too. It is one wish a day for all of them together, only for what they have already, and when you do nothing it goes away by itself. The switch is **Wish for something now and then**, under **Settings**.
 - Fixed: the story by the fire stopped at once when neither Bruno nor Brick was listening.
 - **The website has moved** to [mascots.dumiflex.dev](https://mascots.dumiflex.dev/). Old links bring you there, and what your mascots learnt there and what you made in the workshop can come along with one click.

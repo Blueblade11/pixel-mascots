@@ -42,7 +42,7 @@ try {
   const now = () =>
       page.run(() => {
         const { store } = pixelMascots,
-          n = store.world.nest,
+          n = store.world.spots.of(store.pet('gus')),
           r = n.near?.getBoundingClientRect();
         if (!r) return { on: false };
         const x = r.left + r.width / 2,
