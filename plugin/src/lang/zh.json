@@ -294,6 +294,7 @@
     "back_river": "河边的清晨",
     "back_clouds": "云层之上",
     "back_street": "傍晚的街道",
+    "back_pasture": "高山牧场",
     "back_room": "房间",
     "back_meadow": "草地",
     "back_beach": "海滩",
@@ -602,8 +603,7 @@
     "savedNot": "没有成功。换个文件夹试试。",
     "copied": "已复制。粘贴到聊天或图片里吧。",
     "copiedNot": "没有成功。试试保存。",
-    "share": "分享",
-    "back_pasture": "高山牧场"
+    "share": "分享"
   },
   "texts": {
     "A small boulder with a big hat": "戴着大帽子的小石头",

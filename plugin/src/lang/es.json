@@ -294,6 +294,7 @@
     "back_river": "Mañana junto al río",
     "back_clouds": "Sobre las nubes",
     "back_street": "Calle al anochecer",
+    "back_pasture": "Pasto de montaña",
     "back_room": "Habitación",
     "back_meadow": "Prado",
     "back_beach": "Playa",
@@ -602,8 +603,7 @@
     "savedNot": "No ha funcionado. Prueba otra carpeta.",
     "copied": "Copiado. Pégalo en un chat o una imagen.",
     "copiedNot": "No ha funcionado. Prueba con Guardar.",
-    "share": "Compartir",
-    "back_pasture": "Pasto de montaña"
+    "share": "Compartir"
   },
   "texts": {
     "A small boulder with a big hat": "Una roca pequeña con un sombrero grande",

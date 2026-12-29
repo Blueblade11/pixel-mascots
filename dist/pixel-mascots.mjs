@@ -758,7 +758,7 @@ return{...a2.all!==b.all?a2.all>b.all?a2:b:a2.day!==b.day?a2.day>b.day?a2:b:a2.s
 each[n];return s.since?{k:1,ready:!0,left:0}:need===void 0?null:{k:Math.min(1,s.sec/need),ready:s.sec>=need,left:Math.max(0,need-s.sec)}}function gather(s,sec,today){return!wayTo(s,
 today)||s.since||(s.sec+=sec,!wayTo(s,today).ready)?!1:(s.since=today,!0)}function used(s,today,found){let day2=s.since||today,n=s.day===day2?s.n:0;return Object.assign(s,{sec:0,since:"",
 day:s.day>day2?s.day:day2,all:s.all+1,dry:found===null?s.dry:found?0:s.dry+1}),s.day===day2&&(s.n=n+1),!n}var owned=(save,{pack,kind:kind2,thing})=>{save.pets[pack.id].bought[keyOf(
-kind2,thing.id)]=0};function topUp(save,coins){if(save.snail.topped)return 0;let more=Math.ceil(coins*PARCELS.topUp);return save.snail.topped=!0,save.purse.made+=more,more}var DAILY=[2,1],FEUDS=2,COOLS=7,FORGETS=10,RESTS=5,TRIES=3,pair2=(a2,b)=>[a2,b].sort().join("|"),BORN={"brick|nimbo":-6,"brick|nook":4,"dunk|gus":-5,"mop|nook":4,"nimbo|nook":2},KINDS_OF_MEMORY=[
+kind2,thing.id)]=0};function topUp(save,coins){if(save.snail.topped)return 0;let more=Math.ceil(coins*PARCELS.topUp);return save.snail.topped=!0,save.purse.made+=more,more}var DAILY=[2,1],FEUDS=2,COOLS=7,FORGETS=10,RESTS=5,TRIES=3,pair2=(a2,b)=>[a2,b].sort().join("|"),BORN={"brick|nimbo":-6,"brick|nook":4,"mop|nook":4,"nimbo|nook":2},KINDS_OF_MEMORY=[
 "play","cosy","share","music","help","trick","rob","stage","sorry","over"],DAY2=864e5,isDay2=d=>typeof d=="string"&&/^\d{4}-\d\d-\d\d$/.test(d),isId=x=>typeof x=="string"&&/^[a-z][\w-]{0,40}$/i.
 test(x),clamp=(n,a2,b)=>Math.max(a2,Math.min(b,n)),whole=(n,most2)=>Number.isFinite(n)?clamp(Math.floor(n),0,most2):0,since=(day2,today)=>Math.round((Date.parse(today)-Date.parse(day2))/
 DAY2),plain=raw=>raw&&typeof raw=="object"?raw:{},bondOf=(save,k)=>save.bonds[k]??BORN[k]??0,tieOf=(save,k)=>save.ties?.[k],feudOf=(save,k)=>bondOf(save,k)<=-5?tieOf(save,k)?.f||{by:"",
@@ -1178,7 +1178,7 @@ hill(t)}),spin:t=>({spin:TAU*t*t*(3-2*t),up:14*hill(t)}),duck:t=>({sy:1-.68*Math
 .015*Math.sin(t*TAU)}),munch:t=>({sy:1-.07*Math.abs(Math.sin(t*TAU*2)),sx:1+.04*Math.abs(Math.sin(t*TAU*2))})},mover=({W:W7,H:H7,fx:fx2,fy,faces,bw,bh})=>(src,{up=0,side:side2=0,sx=1,
 sy=1,turn:turn2=0,spin=0})=>{let out=new Array(W7*H7).fill(null),a2=-(turn2+spin)*faces,c=Math.cos(a2),s=Math.sin(a2),cy2=spin?bh/2:0,lift=up+Math.abs(Math.sin(turn2))*bw*.42;for(let y=0;y<
 H7;y++)for(let x=0;x<W7;x++){let p=x+.5-fx2-side2,q=y+.5-fy+lift+cy2,u=Math.floor((p*c-q*s)/sx+fx2),v=Math.floor((p*s+q*c-cy2)/sy+fy);u>=0&&v>=0&&u<W7&&v<H7&&(out[y*W7+x]=src[v*W7+
-u])}return out};var CLOTHES="clothes.json",SIZES2={head:[44,32],neck:[44,32]},HEADS={gus:11,rollo:13,bruno:18,moby:21,nook:23,cobble:25,nimbo:25,brick:27},{bad:bad2,tip:tip2,text:text3,whole:whole3,
+u])}return out};var CLOTHES="clothes.json",SIZES2={head:[44,32],neck:[44,32]},HEADS={gus:11,rollo:13,bruno:18,mop:18,moby:21,nook:23,cobble:25,nimbo:25,brick:27},{bad:bad2,tip:tip2,text:text3,whole:whole3,
 colour:colour2,id:id2,list:list2,some:some2,map:map2,object:object2}=types,INK3="#17131f",KEYS2={check:(k,at3,c)=>[...k].length===1&&!". ".includes(k)?k:bad2(c,at3,"should be one l\
 etter")},one2=object2({rows:[list2(text3(SIZES2.head[0]),SIZES2.head[1],1),"The picture: a letter is a pixel, a dot is nothing",!0],pin:[some2(2,whole3(-20,60),"two whole numbers l\
 ike [8, 11]"),"The pixel that sits on top of the head, or at the throat",!0]},"a drawing");one2.fields.rows[0]={...one2.fields.rows[0],check:(v,at3,c)=>{if(!Array.isArray(v)||!v.length||

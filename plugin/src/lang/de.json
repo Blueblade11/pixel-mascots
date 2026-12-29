@@ -294,6 +294,7 @@
     "back_river": "Morgen am Fluss",
     "back_clouds": "Über den Wolken",
     "back_street": "Straße am Abend",
+    "back_pasture": "Bergweide",
     "back_room": "Zimmer",
     "back_meadow": "Wiese",
     "back_beach": "Strand",
@@ -602,8 +603,7 @@
     "savedNot": "Das hat nicht geklappt. Versuch einen anderen Ordner.",
     "copied": "Kopiert. Füg es in einen Chat oder ein Bild ein.",
     "copiedNot": "Das hat nicht geklappt. Versuch Speichern.",
-    "share": "Teilen",
-    "back_pasture": "Bergweide"
+    "share": "Teilen"
   },
   "texts": {
     "A small boulder with a big hat": "Ein kleiner Felsbrocken mit einem großen Hut",

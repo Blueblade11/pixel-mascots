@@ -27,18 +27,18 @@ Du brauchst DSH 0.2.2 oder neuer. Gibt es eine neue Version, bringt dir ein Mask
 
 ## Wer einzieht
 
-| | | |
-| --- | --- | --- |
-| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html) | ein kleiner Felsbrocken mit einem großen Hut |
-| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt=""> | [**Rollo**](https://mascots.dumiflex.dev/rollo.html) | ein Chamäleon, das auch an der Titelleiste hängt |
-| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt=""> | [**Bruno**](https://mascots.dumiflex.dev/bruno.html) | ein Capybara und der Vogel, der die ganze Arbeit macht |
-| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt=""> | [**Gus**](https://mascots.dumiflex.dev/gus.html) | eine Gans, die Dinge nimmt, die ihr nicht gehören |
-| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt=""> | [**Moby**](https://mascots.dumiflex.dev/moby.html) | unsere Version von DeepSeek: ein kleiner Wal, der das meiste verschluckt hat, was du verloren hast |
-| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt=""> | [**Brick**](https://mascots.dumiflex.dev/brick.html) | unsere Version von Claude: ein kleiner Block aus Ton |
-| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt=""> | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html) | unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm |
-| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt=""> | [**Nook**](https://mascots.dumiflex.dev/nook.html) | unsere Version von OpenCode: ein kleines Haus, und es ist jemand zu Hause |
-| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt=""> | [**Dunk**](https://mascots.dumiflex.dev/dunk.html) | eine Stockente mit Manieren, die zurückbringt, was Gus genommen hat |
-| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt=""> | [**Mop**](https://mascots.dumiflex.dev/mop.html) | ein Lama mit Wolle in den Augen, das alle kennt, nur beim falschen Namen |
+|                                                                            |                                                      |                                                                                                    |
+| -------------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html) | ein kleiner Felsbrocken mit einem großen Hut                                                       |
+| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://mascots.dumiflex.dev/rollo.html) | ein Chamäleon, das auch an der Titelleiste hängt                                                   |
+| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://mascots.dumiflex.dev/bruno.html) | ein Capybara und der Vogel, der die ganze Arbeit macht                                             |
+| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt="">    | [**Gus**](https://mascots.dumiflex.dev/gus.html)     | eine Gans, die Dinge nimmt, die ihr nicht gehören                                                  |
+| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt="">   | [**Moby**](https://mascots.dumiflex.dev/moby.html)   | unsere Version von DeepSeek: ein kleiner Wal, der das meiste verschluckt hat, was du verloren hast |
+| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html) | unsere Version von Claude: ein kleiner Block aus Ton                                               |
+| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html) | unsere Version von ChatGPT: eine Wolke mit einem Gesicht auf einem Bildschirm                      |
+| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)   | unsere Version von OpenCode: ein kleines Haus, und es ist jemand zu Hause                          |
+| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)   | eine Stockente mit Manieren, die zurückbringt, was Gus genommen hat                                |
+| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)     | ein Lama mit Wolle in den Augen, das alle kennt, nur beim falschen Namen                           |
 
 Das erste suchst du aus. Die anderen folgen, wenn es Level aufsteigt, oder mit einer Einstellung alle auf einmal.
 

@@ -294,6 +294,7 @@
     "back_river": "Matin au bord de la rivière",
     "back_clouds": "Au-dessus des nuages",
     "back_street": "Rue le soir",
+    "back_pasture": "Alpage",
     "back_room": "Chambre",
     "back_meadow": "Prairie",
     "back_beach": "Plage",
@@ -602,8 +603,7 @@
     "savedNot": "Ça n’a pas marché. Essaie un autre dossier.",
     "copied": "Copié. Colle-le dans un chat ou une image.",
     "copiedNot": "Ça n’a pas marché. Essaie Enregistrer.",
-    "share": "Partager",
-    "back_pasture": "Alpage"
+    "share": "Partager"
   },
   "texts": {
     "A small boulder with a big hat": "Un petit rocher avec un grand chapeau",

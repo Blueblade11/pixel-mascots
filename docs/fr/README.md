@@ -22,17 +22,17 @@ Regarde **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://
 
 ## Où elles vivent
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Où | Ce qu'elles y font | État | |
-| --- | --- | --- | --- | --- |
-| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a> | **DeepSeek Harness** | Sur la zone de message. Elles suivent tes chats, mangent, grandissent, jouent et ont des secrets à trouver | Prêt, sur npm | [Guide](guides/deepseek-harness.md) |
-| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a> | **Claude** | Sur la zone de message, dans l'onglet Code de l'app de bureau. Elles réagissent à ce que fait Claude | Prêt, une commande suffit | [Guide](guides/claude.md) |
-| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a> | **ChatGPT** | L'une d'elles, habillée par toi, flotte au-dessus de tes fenêtres et réagit à tes chats | Prêt, se fait sur le site | [Guide](guides/chatgpt.md) |
-| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode** | Sur la zone de message, dans l'app de bureau et dans le terminal | Prêt, sur npm | [Guide](guides/opencode.md) |
-| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a> | **Pi** | Sur la zone de message, dans n'importe quel terminal. Elles suivent tes chats | Prêt, sur npm | [Guide](guides/pi.md) |
-| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a> | **ComfyUI** | Sur tes nœuds et le long des bords du canevas. Elles vont au nœud qui travaille | Prête, dans le Manager | [Guide](guides/comfyui.md) |
-| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a> | **Windows** | Le long de la barre des tâches et des bords de tes fenêtres, avec n'importe quel programme | Version de test, à télécharger | [Guide](guides/windows.md) |
-| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a> | **Mac** | Sur le Dock et à côté, et le long des bords de tes fenêtres | Version de test, à télécharger | [Guide](guides/mac.md) |
-| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a> | **Linux** | En bas de l’écran et, là où le bureau le permet, le long des bords de tes fenêtres | Version de test, à télécharger | [Guide](guides/linux.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                                                                                                                                                                               | Où                   | Ce qu'elles y font                                                                                         | État                           |                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------- |
+| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a>                                                                                   | **DeepSeek Harness** | Sur la zone de message. Elles suivent tes chats, mangent, grandissent, jouent et ont des secrets à trouver | Prêt, sur npm                  | [Guide](guides/deepseek-harness.md) |
+| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a>                                                                                                                   | **Claude**           | Sur la zone de message, dans l'onglet Code de l'app de bureau. Elles réagissent à ce que fait Claude       | Prêt, une commande suffit      | [Guide](guides/claude.md)           |
+| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | L'une d'elles, habillée par toi, flotte au-dessus de tes fenêtres et réagit à tes chats                    | Prêt, se fait sur le site      | [Guide](guides/chatgpt.md)          |
+| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | Sur la zone de message, dans l'app de bureau et dans le terminal                                           | Prêt, sur npm                  | [Guide](guides/opencode.md)         |
+| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Sur la zone de message, dans n'importe quel terminal. Elles suivent tes chats                              | Prêt, sur npm                  | [Guide](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Sur tes nœuds et le long des bords du canevas. Elles vont au nœud qui travaille                            | Prête, dans le Manager         | [Guide](guides/comfyui.md)          |
+| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Le long de la barre des tâches et des bords de tes fenêtres, avec n'importe quel programme                 | Version de test, à télécharger | [Guide](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Sur le Dock et à côté, et le long des bords de tes fenêtres                                                | Version de test, à télécharger | [Guide](guides/mac.md)              |
+| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | En bas de l’écran et, là où le bureau le permet, le long des bords de tes fenêtres                         | Version de test, à télécharger | [Guide](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby sur la zone de message de DeepSeek Harness : il tombe dessus quand une question part, souffle un jet d'eau pendant que la réponse s'écrit et chante quand elle est finie"></p>
 
@@ -157,23 +157,23 @@ Il y a aussi des autocollants, 128 x 128 pixels, 22 par mascotte. Les pages les 
 
 ## Dossiers
 
-| Dossier | Ce qu'il contient |
-| --- | --- |
-| [`mascots/`](../../mascots) | Un dossier par mascotte : `art.js` (dessins), `pack.js` (ce que le lecteur doit savoir), `secrets.js`, `gifs/`, `emojis/`. [Comment en ajouter une](../MASCOTS.md) |
-| [`player/`](../../player) | Ce qui les fait vivre sur une page : bouger, réagir, niveaux, sauvegarde. Pas de bibliothèques |
-| [`plugin/`](../../plugin) | Le plugin pour DeepSeek Harness |
-| [`claude/`](../../claude) | Le plugin pour Claude, pour l'onglet Code de l'app de bureau |
-| [`opencode/`](../../opencode) | Le plugin pour OpenCode, pour l'app de bureau et le terminal |
-| [`pi/`](../../pi) | L'extension pour Pi, pour le terminal |
-| [`comfyui/`](../../comfyui) | L'extension pour ComfyUI, pour le canevas et le mode App |
-| [`desktop/`](../../desktop) | L'app pour le bureau Windows |
-| [`relay/`](../../relay) | Le petit serveur par lequel les mascottes des amis se rendent visite |
-| [`docs/`](..) | [Guides](guides/README.md) pour chaque endroit où elles vivent, [la règle pour nos mascottes](../MASCOTS.md) (en anglais), et comment se passent les versions |
-| [`starter/`](../../starter) | Une mascotte faite d'images pour commencer la tienne, et tous les champs du format |
-| [`dist/`](../../dist) | Le lecteur et toutes les mascottes dans un seul fichier, produit par `npm run build` |
-| [`test/`](../../test) | Les tests, à lancer avec `npm test` |
-| [`site/`](../../site) | Le site : ses pages dans `pages/`, et leurs scripts, styles et images |
-| [`tools/`](../../tools) | Construit les fichiers ci-dessus, cherche les sauts et les coupures dans une animation, dessine des planches contact, fait les GIFs |
+| Dossier                       | Ce qu'il contient                                                                                                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`mascots/`](../../mascots)   | Un dossier par mascotte : `art.js` (dessins), `pack.js` (ce que le lecteur doit savoir), `secrets.js`, `gifs/`, `emojis/`. [Comment en ajouter une](../MASCOTS.md) |
+| [`player/`](../../player)     | Ce qui les fait vivre sur une page : bouger, réagir, niveaux, sauvegarde. Pas de bibliothèques                                                                     |
+| [`plugin/`](../../plugin)     | Le plugin pour DeepSeek Harness                                                                                                                                    |
+| [`claude/`](../../claude)     | Le plugin pour Claude, pour l'onglet Code de l'app de bureau                                                                                                       |
+| [`opencode/`](../../opencode) | Le plugin pour OpenCode, pour l'app de bureau et le terminal                                                                                                       |
+| [`pi/`](../../pi)             | L'extension pour Pi, pour le terminal                                                                                                                              |
+| [`comfyui/`](../../comfyui)   | L'extension pour ComfyUI, pour le canevas et le mode App                                                                                                           |
+| [`desktop/`](../../desktop)   | L'app pour le bureau Windows                                                                                                                                       |
+| [`relay/`](../../relay)       | Le petit serveur par lequel les mascottes des amis se rendent visite                                                                                               |
+| [`docs/`](..)                 | [Guides](guides/README.md) pour chaque endroit où elles vivent, [la règle pour nos mascottes](../MASCOTS.md) (en anglais), et comment se passent les versions      |
+| [`starter/`](../../starter)   | Une mascotte faite d'images pour commencer la tienne, et tous les champs du format                                                                                 |
+| [`dist/`](../../dist)         | Le lecteur et toutes les mascottes dans un seul fichier, produit par `npm run build`                                                                               |
+| [`test/`](../../test)         | Les tests, à lancer avec `npm test`                                                                                                                                |
+| [`site/`](../../site)         | Le site : ses pages dans `pages/`, et leurs scripts, styles et images                                                                                              |
+| [`tools/`](../../tools)       | Construit les fichiers ci-dessus, cherche les sauts et les coupures dans une animation, dessine des planches contact, fait les GIFs                                |
 
 Pour voir le site sur ton ordinateur, lance `npm start` (il faut Node) et ouvre l'adresse affichée.
 

@@ -22,17 +22,17 @@ Sieh dir **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https:/
 
 ## Wo sie leben
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Wo | Was sie dort tun | Stand | |
-| --- | --- | --- | --- | --- |
-| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a> | **DeepSeek Harness** | Auf dem Nachrichtenfeld. Sie folgen deinen Chats, essen, wachsen, spielen und haben Geheimnisse zu entdecken | Fertig, auf npm | [Anleitung](guides/deepseek-harness.md) |
-| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a> | **Claude** | Auf dem Nachrichtenfeld im Code-Tab der Desktop-App. Sie reagieren auf das, was Claude tut | Fertig, ein Befehl genügt | [Anleitung](guides/claude.md) |
-| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a> | **ChatGPT** | Eines von ihnen, von dir angezogen, schwebt über deinen Fenstern und reagiert auf deine Chats | Fertig, wird auf der Website gemacht | [Anleitung](guides/chatgpt.md) |
-| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode** | Auf dem Nachrichtenfeld, in der Desktop-App und im Terminal | Fertig, auf npm | [Anleitung](guides/opencode.md) |
-| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a> | **Pi** | Auf dem Nachrichtenfeld, in jedem Terminal. Sie folgen deinen Chats | Fertig, auf npm | [Anleitung](guides/pi.md) |
-| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a> | **ComfyUI** | Auf deinen Nodes und an den Rändern der Arbeitsfläche. Sie gehen zu dem Node, der gerade arbeitet | Fertig, im Manager | [Anleitung](guides/comfyui.md) |
-| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a> | **Windows** | Auf der Taskleiste und den Kanten deiner Fenster, mit jedem Programm | Testversion zum Herunterladen | [Anleitung](guides/windows.md) |
-| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a> | **Mac** | Auf dem Dock und daneben, und auf den Kanten deiner Fenster | Testversion zum Herunterladen | [Anleitung](guides/mac.md) |
-| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a> | **Linux** | Am unteren Bildschirmrand und, wo der Desktop es erlaubt, auf den Kanten deiner Fenster | Testversion zum Herunterladen | [Anleitung](guides/linux.md) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                                                                                                                                                                               | Wo                   | Was sie dort tun                                                                                             | Stand                                |                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------ | --------------------------------------- |
+| <a href="guides/deepseek-harness.md" title="DeepSeek Harness"><img src="../icons/deepseek.svg" height="22" alt="DeepSeek Harness"></a>                                                                                   | **DeepSeek Harness** | Auf dem Nachrichtenfeld. Sie folgen deinen Chats, essen, wachsen, spielen und haben Geheimnisse zu entdecken | Fertig, auf npm                      | [Anleitung](guides/deepseek-harness.md) |
+| <a href="guides/claude.md" title="Claude"><img src="../icons/claude.svg" height="22" alt="Claude"></a>                                                                                                                   | **Claude**           | Auf dem Nachrichtenfeld im Code-Tab der Desktop-App. Sie reagieren auf das, was Claude tut                   | Fertig, ein Befehl genügt            | [Anleitung](guides/claude.md)           |
+| <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | Eines von ihnen, von dir angezogen, schwebt über deinen Fenstern und reagiert auf deine Chats                | Fertig, wird auf der Website gemacht | [Anleitung](guides/chatgpt.md)          |
+| <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | Auf dem Nachrichtenfeld, in der Desktop-App und im Terminal                                                  | Fertig, auf npm                      | [Anleitung](guides/opencode.md)         |
+| <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Auf dem Nachrichtenfeld, in jedem Terminal. Sie folgen deinen Chats                                          | Fertig, auf npm                      | [Anleitung](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Auf deinen Nodes und an den Rändern der Arbeitsfläche. Sie gehen zu dem Node, der gerade arbeitet            | Fertig, im Manager                   | [Anleitung](guides/comfyui.md)          |
+| <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Auf der Taskleiste und den Kanten deiner Fenster, mit jedem Programm                                         | Testversion zum Herunterladen        | [Anleitung](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Auf dem Dock und daneben, und auf den Kanten deiner Fenster                                                  | Testversion zum Herunterladen        | [Anleitung](guides/mac.md)              |
+| <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | Am unteren Bildschirmrand und, wo der Desktop es erlaubt, auf den Kanten deiner Fenster                      | Testversion zum Herunterladen        | [Anleitung](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby auf dem Nachrichtenfeld von DeepSeek Harness: Er plumpst darauf, wenn eine Frage abgeschickt wird, bläst eine Fontäne, während die Antwort geschrieben wird, und singt, wenn sie fertig ist"></p>
 
@@ -157,23 +157,23 @@ Du brauchst nur [`mascots/cobble/art.js`](../../mascots/cobble/art.js).
 
 ## Ordner
 
-| Ordner | Was darin ist |
-| --- | --- |
-| [`mascots/`](../../mascots) | Ein Ordner pro Maskottchen: `art.js` (Zeichnungen), `pack.js` (was der Player wissen muss), `secrets.js`, `gifs/`, `emojis/`. [So fügst du eines hinzu](../MASCOTS.md) |
-| [`player/`](../../player) | Was sie auf einer Seite lebendig macht: bewegen, reagieren, Level, speichern. Keine Bibliotheken |
-| [`plugin/`](../../plugin) | Das Plugin für DeepSeek Harness |
-| [`claude/`](../../claude) | Das Plugin für Claude, für den Code-Tab der Desktop-App |
-| [`opencode/`](../../opencode) | Das Plugin für OpenCode, für die Desktop-App und das Terminal |
-| [`pi/`](../../pi) | Die Erweiterung für Pi, für das Terminal |
-| [`comfyui/`](../../comfyui) | Die Erweiterung für ComfyUI, für die Arbeitsfläche und den App-Modus |
-| [`desktop/`](../../desktop) | Die App für den Windows-Desktop |
-| [`relay/`](../../relay) | Der kleine Server, über den sich die Maskottchen von Freunden besuchen |
-| [`docs/`](..) | [Anleitungen](guides/README.md) für jeden Ort, an dem sie leben, [der Standard für unsere Maskottchen](../MASCOTS.md) (Englisch), und wie Releases ablaufen |
-| [`starter/`](../../starter) | Ein Maskottchen aus Bildern, mit dem du dein eigenes anfangen kannst, und jedes Feld des Formats |
-| [`dist/`](../../dist) | Der Player und alle Maskottchen in einer Datei, erzeugt mit `npm run build` |
-| [`test/`](../../test) | Tests, ausgeführt mit `npm test` |
-| [`site/`](../../site) | Die Website: ihre Seiten in `pages/` und deren Skripte, Stile und Bilder |
-| [`tools/`](../../tools) | Baut die Dateien oben, prüft Animationen auf Sprünge und Abschneiden, zeichnet Übersichtsbögen, macht die GIFs |
+| Ordner                        | Was darin ist                                                                                                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`mascots/`](../../mascots)   | Ein Ordner pro Maskottchen: `art.js` (Zeichnungen), `pack.js` (was der Player wissen muss), `secrets.js`, `gifs/`, `emojis/`. [So fügst du eines hinzu](../MASCOTS.md) |
+| [`player/`](../../player)     | Was sie auf einer Seite lebendig macht: bewegen, reagieren, Level, speichern. Keine Bibliotheken                                                                       |
+| [`plugin/`](../../plugin)     | Das Plugin für DeepSeek Harness                                                                                                                                        |
+| [`claude/`](../../claude)     | Das Plugin für Claude, für den Code-Tab der Desktop-App                                                                                                                |
+| [`opencode/`](../../opencode) | Das Plugin für OpenCode, für die Desktop-App und das Terminal                                                                                                          |
+| [`pi/`](../../pi)             | Die Erweiterung für Pi, für das Terminal                                                                                                                               |
+| [`comfyui/`](../../comfyui)   | Die Erweiterung für ComfyUI, für die Arbeitsfläche und den App-Modus                                                                                                   |
+| [`desktop/`](../../desktop)   | Die App für den Windows-Desktop                                                                                                                                        |
+| [`relay/`](../../relay)       | Der kleine Server, über den sich die Maskottchen von Freunden besuchen                                                                                                 |
+| [`docs/`](..)                 | [Anleitungen](guides/README.md) für jeden Ort, an dem sie leben, [der Standard für unsere Maskottchen](../MASCOTS.md) (Englisch), und wie Releases ablaufen            |
+| [`starter/`](../../starter)   | Ein Maskottchen aus Bildern, mit dem du dein eigenes anfangen kannst, und jedes Feld des Formats                                                                       |
+| [`dist/`](../../dist)         | Der Player und alle Maskottchen in einer Datei, erzeugt mit `npm run build`                                                                                            |
+| [`test/`](../../test)         | Tests, ausgeführt mit `npm test`                                                                                                                                       |
+| [`site/`](../../site)         | Die Website: ihre Seiten in `pages/` und deren Skripte, Stile und Bilder                                                                                               |
+| [`tools/`](../../tools)       | Baut die Dateien oben, prüft Animationen auf Sprünge und Abschneiden, zeichnet Übersichtsbögen, macht die GIFs                                                         |
 
 Um die Website auf deinem Computer zu sehen, starte `npm start` (braucht Node) und öffne die Adresse, die ausgegeben wird.
 

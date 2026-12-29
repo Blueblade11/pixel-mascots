@@ -27,18 +27,18 @@ Necesitas DSH 0.2.2 o más reciente. Cuando hay una versión nueva, una mascota 
 
 ## Quién se muda
 
-| | | |
-| --- | --- | --- |
-| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html) | una pequeña roca con un sombrero grande |
-| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt=""> | [**Rollo**](https://mascots.dumiflex.dev/rollo.html) | un camaleón que también se cuelga de la barra de título |
-| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt=""> | [**Bruno**](https://mascots.dumiflex.dev/bruno.html) | un capibara, y el pájaro que hace todo el trabajo |
-| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt=""> | [**Gus**](https://mascots.dumiflex.dev/gus.html) | un ganso que se lleva cosas que no son suyas |
-| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt=""> | [**Moby**](https://mascots.dumiflex.dev/moby.html) | nuestra versión de DeepSeek: una ballena pequeña que se tragó casi todo lo que perdiste |
-| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt=""> | [**Brick**](https://mascots.dumiflex.dev/brick.html) | nuestra versión de Claude: un pequeño bloque de arcilla |
-| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt=""> | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html) | nuestra versión de ChatGPT: una nube con una cara en una pantalla |
-| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt=""> | [**Nook**](https://mascots.dumiflex.dev/nook.html) | nuestra versión de OpenCode: una casita, y hay alguien en casa |
-| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt=""> | [**Dunk**](https://mascots.dumiflex.dev/dunk.html) | un ánade real con modales, que devuelve lo que se llevó Gus |
-| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt=""> | [**Mop**](https://mascots.dumiflex.dev/mop.html) | una llama con la lana en los ojos, que conoce a todos por el nombre equivocado |
+|                                                                            |                                                      |                                                                                         |
+| -------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| <img src="https://mascots.dumiflex.dev/site/cobble.svg" width="40" alt=""> | [**Salty**](https://mascots.dumiflex.dev/salty.html) | una pequeña roca con un sombrero grande                                                 |
+| <img src="https://mascots.dumiflex.dev/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://mascots.dumiflex.dev/rollo.html) | un camaleón que también se cuelga de la barra de título                                 |
+| <img src="https://mascots.dumiflex.dev/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://mascots.dumiflex.dev/bruno.html) | un capibara, y el pájaro que hace todo el trabajo                                       |
+| <img src="https://mascots.dumiflex.dev/site/gus.svg" width="40" alt="">    | [**Gus**](https://mascots.dumiflex.dev/gus.html)     | un ganso que se lleva cosas que no son suyas                                            |
+| <img src="https://mascots.dumiflex.dev/site/moby.svg" width="40" alt="">   | [**Moby**](https://mascots.dumiflex.dev/moby.html)   | nuestra versión de DeepSeek: una ballena pequeña que se tragó casi todo lo que perdiste |
+| <img src="https://mascots.dumiflex.dev/site/brick.svg" width="40" alt="">  | [**Brick**](https://mascots.dumiflex.dev/brick.html) | nuestra versión de Claude: un pequeño bloque de arcilla                                 |
+| <img src="https://mascots.dumiflex.dev/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://mascots.dumiflex.dev/nimbo.html) | nuestra versión de ChatGPT: una nube con una cara en una pantalla                       |
+| <img src="https://mascots.dumiflex.dev/site/nook.svg" width="40" alt="">   | [**Nook**](https://mascots.dumiflex.dev/nook.html)   | nuestra versión de OpenCode: una casita, y hay alguien en casa                          |
+| <img src="https://mascots.dumiflex.dev/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://mascots.dumiflex.dev/dunk.html)   | un ánade real con modales, que devuelve lo que se llevó Gus                             |
+| <img src="https://mascots.dumiflex.dev/site/mop.svg" width="40" alt="">    | [**Mop**](https://mascots.dumiflex.dev/mop.html)     | una llama con la lana en los ojos, que conoce a todos por el nombre equivocado          |
 
 Tú eliges la primera. Las demás llegan cuando sube de nivel, o todas a la vez con un ajuste.
 

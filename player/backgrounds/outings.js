@@ -1,5 +1,25 @@
 /* Three more scenes for easter eggs, in the manner of stages.js: a zebra crossing, some ruins on a mountain, a town in the west */
-import { B, INK, L, R, T, cell, crown, disc, full, hash, high, mix, mod, puff, rough, sheet, sky, tones, tree } from './brushes.js';
+import {
+  B,
+  INK,
+  L,
+  R,
+  T,
+  cell,
+  crown,
+  disc,
+  full,
+  hash,
+  high,
+  mix,
+  mod,
+  puff,
+  rough,
+  sheet,
+  sky,
+  tones,
+  tree,
+} from './brushes.js';
 import { chain, mountains, pebbles, ripples, tufts } from './nature.js';
 
 const WHITE = '#ffffff',
@@ -321,7 +341,17 @@ export function western(more, { up, down, flip } = {}) {
         p.put(
           x + i,
           j,
-          j === y ? d : crack ? mix(b, a, 0.7) : i > half * 0.3 ? a : i < -half * 0.65 ? mix(b, d, 0.6) : band ? mix(b, a, 0.25) : b,
+          j === y
+            ? d
+            : crack
+              ? mix(b, a, 0.7)
+              : i > half * 0.3
+                ? a
+                : i < -half * 0.65
+                  ? mix(b, d, 0.6)
+                  : band
+                    ? mix(b, a, 0.25)
+                    : b,
         );
       }
     }
@@ -374,7 +404,8 @@ export function western(more, { up, down, flip } = {}) {
       p.rect(x + i + 2, m + 6, 1, 6, a);
     }
     p.part(t => {
-      for (let j = 0; j < 3; j++) t.rect(x - 2 - (j >> 1), m + j, w + 4 + (j >> 1) * 2, 1, j ? mix(trim, INK, j * 0.14) : mix(trim, WHITE, 0.3));
+      for (let j = 0; j < 3; j++)
+        t.rect(x - 2 - (j >> 1), m + j, w + 4 + (j >> 1) * 2, 1, j ? mix(trim, INK, j * 0.14) : mix(trim, WHITE, 0.3));
     });
     for (const i of [-1, w - 1]) p.rect(x + i, m + 4, 2, base - m - 3, a);
     p.rect(x - 2, base, w + 4, 1, a);

@@ -294,6 +294,7 @@
     "back_river": "川辺の朝",
     "back_clouds": "雲の上",
     "back_street": "夕暮れの通り",
+    "back_pasture": "山の牧場",
     "back_room": "部屋",
     "back_meadow": "草原",
     "back_beach": "ビーチ",
@@ -602,8 +603,7 @@
     "savedNot": "うまくいきませんでした。別のフォルダーで試してください。",
     "copied": "コピーしました。チャットや画像に貼り付けられます。",
     "copiedNot": "うまくいきませんでした。保存を試してください。",
-    "share": "共有",
-    "back_pasture": "山の牧場"
+    "share": "共有"
   },
   "texts": {
     "A small boulder with a big hat": "大きな帽子をかぶった小さな岩",
