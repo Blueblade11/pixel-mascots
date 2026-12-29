@@ -32,6 +32,10 @@ canvas#front {
   image-rendering: pixelated;
   pointer-events: none;
 }
+/* the name of a viewer can be read whoever stands in front of them */
+.cheer.tag {
+  z-index: 4;
+}
 /* one of them is in the air, or all of them are on the stage */
 .elsewhere,
 .behind {

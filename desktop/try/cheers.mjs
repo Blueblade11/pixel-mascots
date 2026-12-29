@@ -45,6 +45,7 @@ server.on('upgrade', (q, s) => {
         text = Buffer.from(left.subarray(at + 4, at + 4 + n).map((c, i) => c ^ mask[i % 4])),
         op = left[0] & 15;
       left = left.subarray(at + 4 + n);
+      if (op === 8) return s.end(Buffer.from([0x88, 0])); // goodbye, as every server answers it
       if (op !== 1) continue;
       const m = JSON.parse(text.toString());
       if (m.request === 'Authenticate') {
