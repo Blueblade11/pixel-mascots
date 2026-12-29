@@ -351,13 +351,13 @@ const PIECES = {
     dunk: () => propeller({ w: 13, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 1 }),
     mop: () =>
       propeller({
-        w: 11,
-        h: 7,
-        blade: 6,
+        w: 17,
+        h: 8,
+        blade: 8,
         panels: ['#2f9a9a', '#fff3d6'],
         blades: ['#e2495b', '#ffd45e'],
         band: '#20757a',
-        deep: 2,
+        deep: 4,
       }),
   },
   'comfy-chat:beret': {
@@ -417,7 +417,7 @@ const PIECES = {
     nook: () => beret({ w: 23, h: 9, deep: 2 }),
     /* straight, as one wears it */
     dunk: () => beret({ w: 14, h: 6, deep: 1 }),
-    mop: () => beret({ w: 11, h: 5, hang: 0.5, deep: 1 }),
+    mop: () => beret({ w: 18, h: 7, hang: 0.5, deep: 3 }),
   },
   'clean-paste:hat': {
     rollo: () => paper({ w: 14, h: 8, out: 1 }),
@@ -430,7 +430,7 @@ const PIECES = {
     nimbo: () => paper({ w: 27, h: 12, brim: 5, news: '#e2495b', deep: 6 }),
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
     dunk: () => paper({ w: 13, h: 7, out: 1, deep: 1 }),
-    mop: () => paper({ w: 10, h: 8, out: 0, brim: 3, news: '#6b7690', deep: 2 }),
+    mop: () => paper({ w: 17, h: 9, out: 1, brim: 4, news: '#6b7690', deep: 4 }),
   },
   'comfy-chat:camera': {
     rollo: () =>
