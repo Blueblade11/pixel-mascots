@@ -507,39 +507,41 @@ f8a3d","#fff3d6"],blades:["#4fd0e8","#e2495b"]}),cobble:()=>propeller({w:25,h:10
 gus:()=>propeller({w:11,h:5,blade:6,peak:3,deep:1}),moby:()=>propeller({w:21,h:9,blade:9,panels:["#ffb02e","#fff3d6"],blades:["#e2495b","#35c26a"],band:"#e2495b",deep:3}),brick:()=>propeller(
 {w:27,h:10,blade:11,panels:["#2f9a9a","#eef3f6"],blades:["#ffd45e","#5b8cff"],band:"#20757a",deep:3}),nimbo:()=>propeller({w:27,h:10,blade:11,panels:["#2fb457","#2fb457","#ffd45e"],
 blades:["#ffffff","#e2495b"],band:"#1f8a40",deep:6}),nook:()=>propeller({w:23,h:9,blade:10,band:"#1f8a40",deep:2}),dunk:()=>propeller({w:13,h:6,blade:7,panels:["#e2495b","#fff3d6"],
-blades:["#5b8cff","#ffd45e"],deep:1})},"comfy-chat:beret":{rollo:()=>own([".......dm...........","....mmmmmmmm........","..mlllmmmmmmmmm.....",".mllmmmmmmmmmmmmm...",".mmmmmmmmmmmm\
-mmmmmd.","..dmmmmmmmmmmmmmmddd","...bbbbbbbbbmmmddddd","...........dddddddd.",".............dddd..."],[9,6],{flat:!0,front:own([".........d.........","........mm.........",".....mm\
-mmmmmmmm....","..mmmllmmmmmmmmmm..","mmmllmmmmmmmmmmmmm.","mmmmmmmmmmmmmmmmmd.","mmmmmmmmmmmmmmdddd.",".ddddmmmmmdddddd...","....bbbbbbbbbb....."],[8,6])}),cobble:()=>beret({w:25,h:10,
-hang:1.5,deep:3}),bruno:()=>beret({w:18,h:8,deep:1}),gus:()=>own(["......dm.....","..mmmmmmmmm..",".mllmmmmmmmm.","mllmmmmmmmmmd","mmmmmmmmmmmdd",".bbbbbbbbdddd","..........dd."],[
-6,2]),moby:()=>beret({w:21,h:9,aside:2,badge:"#ffd45e",deep:3}),brick:()=>beret({w:27,h:10,hang:1.5,c:{light:"#7f9bff",mid:"#3f5fd0",dark:"#2a3f96",band:"#1d2c6b"},deep:3}),nimbo:()=>beret(
-{w:27,h:11,hang:1.5,deep:6}),nook:()=>beret({w:23,h:9,deep:2}),dunk:()=>beret({w:14,h:6,deep:1})},"clean-paste:hat":{rollo:()=>paper({w:14,h:8,out:1}),cobble:()=>paper({w:26,h:13,brim:5,
-news:"#e2495b",deep:3}),bruno:()=>paper({w:19,h:10,brim:4,news:"#6b7690",deep:1}),gus:()=>paper({w:11,h:7,out:1,deep:1}),moby:()=>paper({w:20,h:8,out:4,brim:5,boat:"#e2495b",deep:3}),
-brick:()=>paper({w:28,h:13,brim:5,news:"#6b7690",deep:3}),nimbo:()=>paper({w:27,h:12,brim:5,news:"#e2495b",deep:6}),nook:()=>paper({w:26,h:11,out:1,brim:4,news:"#6b7690",deep:2}),dunk:()=>paper(
-{w:13,h:7,out:1,deep:1})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(14,3,7,1),pin:[0,1]}),bruno:()=>({
-...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),gus:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),moby:()=>({...camera({w:13,h:8,c:{light:"#ffe58a",
-mid:"#ffc62e",dark:"#c98a12",metal:"#fff1b8",shade:"#e0a52a"},pin:[0,4]}),back:{x:48,y:40,strap:"#ff8a3d"}}),brick:()=>({...camera({w:13,h:9}),cord:{at:[5,4.4],colours:["#ffd45e","\
-#d99526"]}}),nimbo:()=>camera({w:15,h:8,strap:V(16,2,7,1),pin:[0,3]}),nook:()=>camera({w:11,h:7,lens:2,pin:[0,-1]}),dunk:()=>({...camera({w:13,h:8}),cord:{colours:["#ffd45e","#d995\
-26"]}})},"hwmon:fan":{rollo:()=>fan({size:9,strap:[[[9,-9],[3,0]]],pin:[1,1]}),cobble:()=>fan({size:11,strap:V(14,3,5,1),pin:[0,3]}),bruno:()=>({...fan({size:11}),cord:{colours:["#\
-e2495b","#a82c47"]}}),gus:()=>({...fan({size:11,pin:[0,2]}),cord:{colours:["#e2495b","#a82c47"]}}),moby:()=>fan({size:15,bare:!0,c:["#a82c47","#e2495b","#ff8f9c"],back:"#1f5f9e",pin:[
-0,4]}),brick:()=>({...fan({size:11}),cord:{at:[5,3],colours:["#e2495b","#a82c47"]}}),nimbo:()=>fan({size:11,strap:V(16,2,5,1),pin:[0,4],c:["#8a3fc4","#c77dff","#f0d6ff"]}),nook:()=>fan(
-{size:11,pin:[-14,7]}),dunk:()=>({...fan({size:11,pin:[0,2]}),cord:{colours:["#e2495b","#a82c47"]}})},"clean-paste:clip":{rollo:()=>clip({w:8,h:9,wide:4,long:6,strap:[[[9,-9],[3,0]]],
-pin:[1,1]}),cobble:()=>clip({w:12,h:9,long:7,strap:V(14,3,5,1),pin:[0,1]}),bruno:()=>({...clip({w:10,h:11}),cord:{colours:["#6cb4f0","#2f6fb0"]}}),gus:()=>({...clip({w:9,h:9,c:{...SLIP,
-page:"#ffe98a",shade:"#e0b83e",ink:"#c49a2c"},at:2}),cord:{colours:["#6cb4f0","#2f6fb0"]}}),moby:()=>({...clip({w:11,h:10}),back:{x:50,y:37}}),brick:()=>({...clip({w:9,h:8,long:6,pin:[
-1,0]}),cord:{at:[5,3],colours:["#7ddb8f","#2f9a55"]}}),nimbo:()=>clip({w:12,h:10,long:7,strap:V(16,2,5,1),pin:[0,3]}),nook:()=>clip({w:10,h:8,long:6,pin:[0,-2]}),dunk:()=>({...clip(
-{w:9,h:9,at:2}),cord:{colours:["#6cb4f0","#2f6fb0"]}})}},INK="#17131f",rows=(l,key)=>{let w=l[0].length,of={k:INK,...key};return{w,h:l.length,px:l.flatMap(r2=>[...r2].map(c=>of[c]||
-null))}},RAM={g:"#2fb457",G:"#1f8a40",d:"#2f3440",D:"#4d5566",y:"#ffd45e"},PAINTS={o:"#d9a05f",O:"#b87b3c",l:"#f0c083",r:"#e2495b",y:"#ffd45e",b:"#4fa8e8",g:"#4fb963",w:"#ffffff"},
-COOKIE={o:"#e8b566",l:"#ffdf9e",O:"#c08a3e",w:"#ffffff",r:"#e2495b"},SNACKS={"hwmon:ram":[["kkkkkkkkkkk","kgggggggggk","kgddgddgddk","kgddgddgddk","kyykyyyyyyk",".kkkkkkkkk."],["kk\
-kkkkkkkkkkkk","kggggggggggggk","kgDDdgDDdgDDdk","kgdddgdddgdddk","kgdddgdddgdddk","kGGGGGGGGGGGGk","kyykyyyyyykyyk",".kkkkkkkkkkkk."],["kkkkkkkkkkkkkkk","kgggggggggggggk","kggggggg\
-ggggggk","kgDDdgDDdgDDdgk","kgDddgDddgDddgk","kgdddgdddgdddgk","kgdddgdddgdddgk","kGGGGGGGGGGGGGk","kyykyykyykyykyk","kyykyykyykyykyk",".kkkkkkkkkkkkk."],RAM],"comfy-chat:palette":[
-["..kkkkkk..",".klooooook","klrroyyook","korroyyobk","koooooobbk","kokkoggoOk",".kkkoggOk.","...kkkkk.."],["...kkkkkkk...",".kklllllookk.","klloyyoorrook","kloyyyyorrrok","koooyyoo\
-oooOk","kobbooooggoOk","kobbbookkggOk",".koooookkoOk.","..kkOOOOOkk..","....kkkkk...."],["....kkkkkkk....","..kklllllookk..",".kllooyyoooook.","kllooyyyyorrrok","klobboyyoorwrok","\
-kobbbbooooorrOk","kobwbooooooooOk","koobbokkkoggoOk",".koooookkgggOk.",".kkOoooooggOkk.","...kkOOOOOkk...",".....kkkkk....."],PAINTS],"clean-paste:cookie":[["...kkkkk..",".kklloook\
-k","kloooooook","kooookoooO","kooOkkkoOk",".kkkwwkkk.","...kwrwk..","....kkkk.."],["....kkkkk....","..kklllookk..",".kllooooooOk.","klloooooooOOk","koooookoooOOk","kooookkkooOOk","\
-kOOOkwwwkOOk.",".kkkkwrrwkk..","....kwwwwk...",".....kkkk...."],[".....kkkkkk....","...kkllllookk..","..kllloooooOOk.",".klloooooooooOk","klloooookoooOOk","klooooookkooOOk","kooooo\
-okkkooOOk","koooOkwwwwkOOk.",".kOOkkwrrrwkk..","..kkk.kwwwwwk..","......kwrrwwk..",".......kkkkk..."],COOKIE]},MOUTH={rollo:0,gus:1,cobble:1,bruno:2,moby:2,brick:2,nimbo:2,nook:1,dunk:1},
-SLOPE={bruno:-.14,rollo:.12},made=new Map;function fitted(thing,mascot){let key=`${thing}/${mascot}`;if(!made.has(key)){let own3=Object.hasOwn(PIECES,thing)&&PIECES[thing][mascot],
-bite=Object.hasOwn(SNACKS,thing)&&Object.hasOwn(MOUTH,mascot)&&SNACKS[thing],p=own3?own3():bite?rows(bite[MOUTH[mascot]],bite[3]):null,head=/propeller|beret|hat$/.test(thing);made.
-set(key,p&&head&&!p.flat&&SLOPE[mascot]?{...sloped(p,SLOPE[mascot]),front:p}:p)}return made.get(key)}var FITTED=[...Object.keys(PIECES),...Object.keys(SNACKS)];var kitchens=new WeakMap;function kitchen(pack){if(kitchens.has(pack))return kitchens.get(pack);let food=Object.create(null),{draw:draw3,thing}=pack,[base,stands2]=pack.tailor?.bite||
+blades:["#5b8cff","#ffd45e"],deep:1}),fringe:()=>propeller({w:17,h:7,blade:8,panels:["#2f9a9a","#fff3d6"],blades:["#e2495b","#ffd45e"],band:"#20757a",deep:2})},"comfy-chat:beret":{
+rollo:()=>own([".......dm...........","....mmmmmmmm........","..mlllmmmmmmmmm.....",".mllmmmmmmmmmmmmm...",".mmmmmmmmmmmmmmmmmd.","..dmmmmmmmmmmmmmmddd","...bbbbbbbbbmmmddddd","...\
+........dddddddd.",".............dddd..."],[9,6],{flat:!0,front:own([".........d.........","........mm.........",".....mmmmmmmmmm....","..mmmllmmmmmmmmmm..","mmmllmmmmmmmmmmmmm.","\
+mmmmmmmmmmmmmmmmmd.","mmmmmmmmmmmmmmdddd.",".ddddmmmmmdddddd...","....bbbbbbbbbb....."],[8,6])}),cobble:()=>beret({w:25,h:10,hang:1.5,deep:3}),bruno:()=>beret({w:18,h:8,deep:1}),gus:()=>own(
+["......dm.....","..mmmmmmmmm..",".mllmmmmmmmm.","mllmmmmmmmmmd","mmmmmmmmmmmdd",".bbbbbbbbdddd","..........dd."],[6,2]),moby:()=>beret({w:21,h:9,aside:2,badge:"#ffd45e",deep:3}),brick:()=>beret(
+{w:27,h:10,hang:1.5,c:{light:"#7f9bff",mid:"#3f5fd0",dark:"#2a3f96",band:"#1d2c6b"},deep:3}),nimbo:()=>beret({w:27,h:11,hang:1.5,deep:6}),nook:()=>beret({w:23,h:9,deep:2}),dunk:()=>beret(
+{w:14,h:6,deep:1}),fringe:()=>beret({w:18,h:7,hang:1.5,deep:2})},"clean-paste:hat":{rollo:()=>paper({w:14,h:8,out:1}),cobble:()=>paper({w:26,h:13,brim:5,news:"#e2495b",deep:3}),bruno:()=>paper(
+{w:19,h:10,brim:4,news:"#6b7690",deep:1}),gus:()=>paper({w:11,h:7,out:1,deep:1}),moby:()=>paper({w:20,h:8,out:4,brim:5,boat:"#e2495b",deep:3}),brick:()=>paper({w:28,h:13,brim:5,news:"\
+#6b7690",deep:3}),nimbo:()=>paper({w:27,h:12,brim:5,news:"#e2495b",deep:6}),nook:()=>paper({w:26,h:11,out:1,brim:4,news:"#6b7690",deep:2}),dunk:()=>paper({w:13,h:7,out:1,deep:1}),fringe:()=>paper(
+{w:17,h:9,out:1,brim:3,news:"#6b7690",deep:2})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(14,3,
+7,1),pin:[0,1]}),bruno:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),gus:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),moby:()=>({...camera(
+{w:13,h:8,c:{light:"#ffe58a",mid:"#ffc62e",dark:"#c98a12",metal:"#fff1b8",shade:"#e0a52a"},pin:[0,4]}),back:{x:48,y:40,strap:"#ff8a3d"}}),brick:()=>({...camera({w:13,h:9}),cord:{at:[
+5,4.4],colours:["#ffd45e","#d99526"]}}),nimbo:()=>camera({w:15,h:8,strap:V(16,2,7,1),pin:[0,3]}),nook:()=>camera({w:11,h:7,lens:2,pin:[0,-1]}),dunk:()=>({...camera({w:13,h:8}),cord:{
+colours:["#ffd45e","#d99526"]}}),fringe:()=>({...camera({w:13,h:8}),cord:{colours:["#5fc0c8","#2c7f8a"]}})},"hwmon:fan":{rollo:()=>fan({size:9,strap:[[[9,-9],[3,0]]],pin:[1,1]}),cobble:()=>fan(
+{size:11,strap:V(14,3,5,1),pin:[0,3]}),bruno:()=>({...fan({size:11}),cord:{colours:["#e2495b","#a82c47"]}}),gus:()=>({...fan({size:11,pin:[0,2]}),cord:{colours:["#e2495b","#a82c47"]}}),
+moby:()=>fan({size:15,bare:!0,c:["#a82c47","#e2495b","#ff8f9c"],back:"#1f5f9e",pin:[0,4]}),brick:()=>({...fan({size:11}),cord:{at:[5,3],colours:["#e2495b","#a82c47"]}}),nimbo:()=>fan(
+{size:11,strap:V(16,2,5,1),pin:[0,4],c:["#8a3fc4","#c77dff","#f0d6ff"]}),nook:()=>fan({size:11,pin:[-14,7]}),dunk:()=>({...fan({size:11,pin:[0,2]}),cord:{colours:["#e2495b","#a82c4\
+7"]}}),fringe:()=>({...fan({size:11}),cord:{colours:["#5fc0c8","#2c7f8a"]}})},"clean-paste:clip":{rollo:()=>clip({w:8,h:9,wide:4,long:6,strap:[[[9,-9],[3,0]]],pin:[1,1]}),cobble:()=>clip(
+{w:12,h:9,long:7,strap:V(14,3,5,1),pin:[0,1]}),bruno:()=>({...clip({w:10,h:11}),cord:{colours:["#6cb4f0","#2f6fb0"]}}),gus:()=>({...clip({w:9,h:9,c:{...SLIP,page:"#ffe98a",shade:"#\
+e0b83e",ink:"#c49a2c"},at:2}),cord:{colours:["#6cb4f0","#2f6fb0"]}}),moby:()=>({...clip({w:11,h:10}),back:{x:50,y:37}}),brick:()=>({...clip({w:9,h:8,long:6,pin:[1,0]}),cord:{at:[5,
+3],colours:["#7ddb8f","#2f9a55"]}}),nimbo:()=>clip({w:12,h:10,long:7,strap:V(16,2,5,1),pin:[0,3]}),nook:()=>clip({w:10,h:8,long:6,pin:[0,-2]}),dunk:()=>({...clip({w:9,h:9,at:2}),cord:{
+colours:["#6cb4f0","#2f6fb0"]}}),fringe:()=>({...clip({w:10,h:10}),cord:{colours:["#6cb4f0","#2f6fb0"]}})}},INK="#17131f",rows=(l,key)=>{let w=l[0].length,of={k:INK,...key};return{
+w,h:l.length,px:l.flatMap(r2=>[...r2].map(c=>of[c]||null))}},RAM={g:"#2fb457",G:"#1f8a40",d:"#2f3440",D:"#4d5566",y:"#ffd45e"},PAINTS={o:"#d9a05f",O:"#b87b3c",l:"#f0c083",r:"#e2495\
+b",y:"#ffd45e",b:"#4fa8e8",g:"#4fb963",w:"#ffffff"},COOKIE={o:"#e8b566",l:"#ffdf9e",O:"#c08a3e",w:"#ffffff",r:"#e2495b"},SNACKS={"hwmon:ram":[["kkkkkkkkkkk","kgggggggggk","kgddgddg\
+ddk","kgddgddgddk","kyykyyyyyyk",".kkkkkkkkk."],["kkkkkkkkkkkkkk","kggggggggggggk","kgDDdgDDdgDDdk","kgdddgdddgdddk","kgdddgdddgdddk","kGGGGGGGGGGGGk","kyykyyyyyykyyk",".kkkkkkkkkk\
+kk."],["kkkkkkkkkkkkkkk","kgggggggggggggk","kgggggggggggggk","kgDDdgDDdgDDdgk","kgDddgDddgDddgk","kgdddgdddgdddgk","kgdddgdddgdddgk","kGGGGGGGGGGGGGk","kyykyykyykyykyk","kyykyykyyk\
+yykyk",".kkkkkkkkkkkkk."],RAM],"comfy-chat:palette":[["..kkkkkk..",".klooooook","klrroyyook","korroyyobk","koooooobbk","kokkoggoOk",".kkkoggOk.","...kkkkk.."],["...kkkkkkk...",".kk\
+lllllookk.","klloyyoorrook","kloyyyyorrrok","koooyyoooooOk","kobbooooggoOk","kobbbookkggOk",".koooookkoOk.","..kkOOOOOkk..","....kkkkk...."],["....kkkkkkk....","..kklllllookk..",".\
+kllooyyoooook.","kllooyyyyorrrok","klobboyyoorwrok","kobbbbooooorrOk","kobwbooooooooOk","koobbokkkoggoOk",".koooookkgggOk.",".kkOoooooggOkk.","...kkOOOOOkk...",".....kkkkk....."],PAINTS],
+"clean-paste:cookie":[["...kkkkk..",".kklloookk","kloooooook","kooookoooO","kooOkkkoOk",".kkkwwkkk.","...kwrwk..","....kkkk.."],["....kkkkk....","..kklllookk..",".kllooooooOk.","kl\
+loooooooOOk","koooookoooOOk","kooookkkooOOk","kOOOkwwwkOOk.",".kkkkwrrwkk..","....kwwwwk...",".....kkkk...."],[".....kkkkkk....","...kkllllookk..","..kllloooooOOk.",".klloooooooooO\
+k","klloooookoooOOk","klooooookkooOOk","kooooookkkooOOk","koooOkwwwwkOOk.",".kOOkkwrrrwkk..","..kkk.kwwwwwk..","......kwrrwwk..",".......kkkkk..."],COOKIE]},MOUTH={rollo:0,gus:1,cobble:1,
+bruno:2,moby:2,brick:2,nimbo:2,nook:1,dunk:1,fringe:1},SLOPE={bruno:-.14,rollo:.12},made=new Map;function fitted(thing,mascot){let key=`${thing}/${mascot}`;if(!made.has(key)){let own3=Object.
+hasOwn(PIECES,thing)&&PIECES[thing][mascot],bite=Object.hasOwn(SNACKS,thing)&&Object.hasOwn(MOUTH,mascot)&&SNACKS[thing],p=own3?own3():bite?rows(bite[MOUTH[mascot]],bite[3]):null,head=/propeller|beret|hat$/.
+test(thing);made.set(key,p&&head&&!p.flat&&SLOPE[mascot]?{...sloped(p,SLOPE[mascot]),front:p}:p)}return made.get(key)}var FITTED=[...Object.keys(PIECES),...Object.keys(SNACKS)];var kitchens=new WeakMap;function kitchen(pack){if(kitchens.has(pack))return kitchens.get(pack);let food=Object.create(null),{draw:draw3,thing}=pack,[base,stands2]=pack.tailor?.bite||
 [];pack.draw=(n,f,o={})=>{let items=pack.hands?.items;if(n!==base||!stands2||!food[o.item]||!items?.[o.item])return draw3(n,f,o);let mine=items[stands2];items[stands2]=items[o.item];
 try{return draw3(n,f,o)}finally{items[stands2]=mine}},pack.thing=(n,o)=>food[n]||thing(n,o);let k={food,base};return kitchens.set(pack,k),k}function serve(pack,x,pic2){let{food,base}=kitchen(
 pack),items=!pack.custom&&pack.hands?.items,own3=pack.foods.find(f=>f.eat===base)||pack.foods[0],snack=Object.assign(x,{eat:base||own3.eat,...own3.skip&&{skip:!0}});if(food[x.id]=pic2,
@@ -2130,8 +2132,8 @@ col2=Math.floor(at3+shape.foot);col2<0||col2>=shape.w||!shape.on[row3*shape.w+co
 w*p.pack.body.h,back=p=>(p.pack.body.h-(p.pack.body.over||0))*p.cell*.86,runs=p=>p.pack.moves.flee||p.pack.moves.run||p.pack.moves.walk,face3=(p,x)=>{p.dir=x<p.x?-1:1},mix3=l=>l.map(
 x=>[Math.random(),x]).sort((a2,b)=>a2[0]-b[0]).map(x=>x[1]);var until2=(p,ok,most=8e3)=>{let t0=now();return p.every(()=>ok()||now()-t0>most)},teller=(s,l)=>{let line3=Promise.resolve();return(p,fn2,most)=>p===s.pet?line3=line3.then(()=>s._(
 fn2(p))):l.find(g=>g.pet===p)?.do(fn2,most)??Promise.resolve()},heights=l=>Object.fromEntries(l.map(q=>[q.pack.id,q.pack.sounds?.tone])),everyone=(s,l)=>[s.pet,...l.map(g=>g.pet)],
-STAND2={gus:[16,0],moby:[24,0],rollo:[10,0],cobble:[9,0],brick:[6,16],bruno:[2,0],dunk:[14,0]},lineUp=(all2,singer,{x0,x1},u)=>{let row3=all2.filter(q=>q!==singer).sort((a2,b)=>a2.
-x-b.x),mid=row3.length>>1;singer&&row3.splice(mid,0,singer);let dirs=new Map(row3.map((q,i)=>[q,i<mid||q===singer&&row3.length>1?1:-1])),parts2=row3.map(q=>{let[front,back3]=STAND2[q.
+STAND2={gus:[16,0],moby:[24,0],rollo:[10,0],cobble:[9,0],brick:[6,16],bruno:[2,0],dunk:[14,0],fringe:[8,0]},lineUp=(all2,singer,{x0,x1},u)=>{let row3=all2.filter(q=>q!==singer).sort(
+(a2,b)=>a2.x-b.x),mid=row3.length>>1;singer&&row3.splice(mid,0,singer);let dirs=new Map(row3.map((q,i)=>[q,i<mid||q===singer&&row3.length>1?1:-1])),parts2=row3.map(q=>{let[front,back3]=STAND2[q.
 pack.id]||q.pack.stand||[0,0],[a2,b]=dirs.get(q)>0?[back3,front]:[front,back3];return[q,q.half*1.15+a2*u,q.half*1.15+b*u]}),wide3=parts2.reduce((n,[,a2,b])=>n+a2+b,0),k=Math.min(1,
 (x1-x0)/wide3),spots3=new Map,x=(x0+x1-wide3*k)/2;for(let[q,a2,b]of parts2)spots3.set(q,x+a2*k),x+=(a2+b)*k;return{spots:spots3,dirs}},come=async(x,s,to,kind="run")=>{x.key!==s.pet.
 key?await x.jump(s.ground,to):await x.walk(to,kind)},hop=async(x,to,y,high2,ms=620)=>{let x0=x.x,y0=x.y;face3(x,to),x.air=!0,x.on="",x.loop(x.pick("leap")),await x.over(ms,t=>{x.x=
@@ -18623,24 +18625,24 @@ sealedTip:"Trinkgeld",sealedGo:"Ihren Brief lesen",wearsNow:"Trägt: {what}",try
 wear_neck:"Hals",wear_hand:"Hand",wear_full:"Kostüme",colours:"Farben",backs:"Hintergründe",backLook:"{name} ansehen",backNow:"Hintergrund: {what}",backHelp:"Er ist hier hinter i\
 hnen zu sehen. Jedes Maskottchen hat seinen eigenen.",backTrip:"Eine Reise bezahlst du einmal, dann können alle hin.",backStop:"Zurück",back_cave:"Lavahöhle",back_rainforest:"Re\
 genwald",back_spring:"Heiße Quelle",back_pond:"Dorfteich",back_harbour:"Hafen",back_site:"Baustelle",back_river:"Morgen am Fluss",back_clouds:"Über den Wolken",back_street:"Straß\
-e am Abend",back_room:"Zimmer",back_meadow:"Wiese",back_beach:"Strand",back_city:"Dach in der Stadt",back_desert:"Wüste",back_woods:"Zauberwald",back_cabin:"Nordlichter",back_seafloor:"\
-Meeresgrund",back_moon:"Mond",back_throne:"Thronsaal",hiddenNow:"Der Ruhemodus versteckt sie gerade.",group_who:"Maskottchen",group_where:"Orte",group_does:"Verhalten",group_sound:"\
-Ton",group_progress:"Fortschritt",group_app:"App",sWho:"Wer hier ist",sCredits:"Mitwirkende",sTips:"Trinkgeld geben",letterTo:"Hallo du,",letter:"wir wohnen hier umsonst, und das b\
-leibt so. DumiFlex zeichnet uns, baut unser Spielzeug und räumt hinter Gus her. Wenn du uns gern um dich hast, macht uns ein Trinkgeld alle sehr stolz.",letterFrom:"Von uns allen",
-tipAsk:"Hast du eins gegeben? Dann machen wir uns fein für dich.",tipped:"Ich habe Trinkgeld gegeben",tipThanks:"Danke! Wir haben uns fein gemacht: ein königliches Kostüm für jede\
-n von uns, unter Outfits.",website:"Website",problem:"Problem melden",impressum:"Impressum",sOwn:"Deine eigenen Maskottchen",ownHelp:"Füge eines hinzu, das jemand gemacht hat, oder\
- mach selbst eines: ein Bild mit ein paar Animationen und eine Liste, was es kann. Ohne Programmieren.",ownAdd:"Maskottchen hinzufügen",ownDrop:"oder zieh seine Datei hierher: ein\
- .mascot, ein Codex-Pet oder ein Sheet aus Aseprite mit seinem JSON",ownGuide:"So macht man eines",ownLooking:"Wird angesehen …",ownBy:"von {name}",ownFrom_codex:"Aus einem Codex\
--Pet",ownFrom_aseprite:"Aus Aseprite",ownHas:"Gezeichnet: {n} Animationen. Der Rest wird mit diesen gespielt.",ownHasOne:"Gezeichnet: 1 Animation. Der Rest wird mit ihr gespielt.",
-ownExtras:"Bringt mit: {list}.",ownN_wear:"Outfits",ownN_things:"Dinge",ownN_foods:"Snacks",ownN_secrets:"Geheimnisse",ownN_scenes:"Szenen mit den anderen",ownN_acts:"besondere Kun\
-ststücke",ownShow:"Zeigen",ownShow_idle:"Steht",ownShow_walk:"Geht",ownShow_writing:"Arbeitet",ownShow_waiting:"Braucht dich",ownShow_done:"Fertig",ownShow_failed:"Schiefgegangen",
-ownShow_asleep:"Schläft",ownShow_party:"Tanzt",ownIn:"{name} einziehen lassen",ownInstead:"{name} ersetzen",ownInsteadHelp:"{name} ist schon hier. Level, Snacks und Geheimnisse ge\
-hen auf den Neuen über.",ownNo:"Jetzt nicht",ownBad:"Dieses kann noch nicht einziehen",ownBadHelp:"Ändere das in der Datei und zieh sie dann noch einmal hierher:",ownTips:"Es fun\
-ktioniert. Etwas könnte besser sein:",ownMore:"Und {n} weitere.",ownFull:"Es konnte nicht gespeichert werden: {why}",ownHere:"Nur in diesem Browser gespeichert. Speichere es als D\
-atei, um es woanders zu verwenden.",ownSave:"Als Datei speichern",ownSaveOf:"{name} als Datei speichern",ownOut:"Entfernen",ownOutOf:"{name} entfernen",ownSure:"{name} entfernen? L\
-evel und Geheimnisse bleiben erhalten, falls es zurückkommt, die Datei nicht.",ownYes:"Ja, entfernen",ownKeep:"Behalten",ownBroken:"{file} bleibt gespeichert, kann aber nicht verw\
-endet werden:",sSound:"Ton",soundOn:"Ton einschalten",soundOff:"Ton ausschalten",sound:"Lautstärke",soundHelp:"Wie laut sie alle sind. Ganz unten ist aus. Während du tippst und im\
- Ruhemodus sind sie still.",ears:"Stereo oder einfach",earsHelp:"Stereo kommt von der Seite, auf der sie sind. Einfach klingt auf beiden Ohren gleich.",ears_stereo:"Stereo",ears_single:"\
+e am Abend",back_pasture:"Bergweide",back_room:"Zimmer",back_meadow:"Wiese",back_beach:"Strand",back_city:"Dach in der Stadt",back_desert:"Wüste",back_woods:"Zauberwald",back_cabin:"\
+Nordlichter",back_seafloor:"Meeresgrund",back_moon:"Mond",back_throne:"Thronsaal",hiddenNow:"Der Ruhemodus versteckt sie gerade.",group_who:"Maskottchen",group_where:"Orte",group_does:"\
+Verhalten",group_sound:"Ton",group_progress:"Fortschritt",group_app:"App",sWho:"Wer hier ist",sCredits:"Mitwirkende",sTips:"Trinkgeld geben",letterTo:"Hallo du,",letter:"wir wohnen\
+ hier umsonst, und das bleibt so. DumiFlex zeichnet uns, baut unser Spielzeug und räumt hinter Gus her. Wenn du uns gern um dich hast, macht uns ein Trinkgeld alle sehr stolz.",letterFrom:"\
+Von uns allen",tipAsk:"Hast du eins gegeben? Dann machen wir uns fein für dich.",tipped:"Ich habe Trinkgeld gegeben",tipThanks:"Danke! Wir haben uns fein gemacht: ein königliches \
+Kostüm für jeden von uns, unter Outfits.",website:"Website",problem:"Problem melden",impressum:"Impressum",sOwn:"Deine eigenen Maskottchen",ownHelp:"Füge eines hinzu, das jemand \
+gemacht hat, oder mach selbst eines: ein Bild mit ein paar Animationen und eine Liste, was es kann. Ohne Programmieren.",ownAdd:"Maskottchen hinzufügen",ownDrop:"oder zieh seine D\
+atei hierher: ein .mascot, ein Codex-Pet oder ein Sheet aus Aseprite mit seinem JSON",ownGuide:"So macht man eines",ownLooking:"Wird angesehen …",ownBy:"von {name}",ownFrom_codex:"\
+Aus einem Codex-Pet",ownFrom_aseprite:"Aus Aseprite",ownHas:"Gezeichnet: {n} Animationen. Der Rest wird mit diesen gespielt.",ownHasOne:"Gezeichnet: 1 Animation. Der Rest wird mit \
+ihr gespielt.",ownExtras:"Bringt mit: {list}.",ownN_wear:"Outfits",ownN_things:"Dinge",ownN_foods:"Snacks",ownN_secrets:"Geheimnisse",ownN_scenes:"Szenen mit den anderen",ownN_acts:"\
+besondere Kunststücke",ownShow:"Zeigen",ownShow_idle:"Steht",ownShow_walk:"Geht",ownShow_writing:"Arbeitet",ownShow_waiting:"Braucht dich",ownShow_done:"Fertig",ownShow_failed:"Sc\
+hiefgegangen",ownShow_asleep:"Schläft",ownShow_party:"Tanzt",ownIn:"{name} einziehen lassen",ownInstead:"{name} ersetzen",ownInsteadHelp:"{name} ist schon hier. Level, Snacks und \
+Geheimnisse gehen auf den Neuen über.",ownNo:"Jetzt nicht",ownBad:"Dieses kann noch nicht einziehen",ownBadHelp:"Ändere das in der Datei und zieh sie dann noch einmal hierher:",ownTips:"\
+Es funktioniert. Etwas könnte besser sein:",ownMore:"Und {n} weitere.",ownFull:"Es konnte nicht gespeichert werden: {why}",ownHere:"Nur in diesem Browser gespeichert. Speichere es\
+ als Datei, um es woanders zu verwenden.",ownSave:"Als Datei speichern",ownSaveOf:"{name} als Datei speichern",ownOut:"Entfernen",ownOutOf:"{name} entfernen",ownSure:"{name} entfer\
+nen? Level und Geheimnisse bleiben erhalten, falls es zurückkommt, die Datei nicht.",ownYes:"Ja, entfernen",ownKeep:"Behalten",ownBroken:"{file} bleibt gespeichert, kann aber nich\
+t verwendet werden:",sSound:"Ton",soundOn:"Ton einschalten",soundOff:"Ton ausschalten",sound:"Lautstärke",soundHelp:"Wie laut sie alle sind. Ganz unten ist aus. Während du tippst \
+und im Ruhemodus sind sie still.",ears:"Stereo oder einfach",earsHelp:"Stereo kommt von der Seite, auf der sie sind. Einfach klingt auf beiden Ohren gleich.",ears_stereo:"Stereo",ears_single:"\
 Einfach",volume:"Lautstärke",size:"Größe",size_small:"Winzig",size_compact:"Klein",size_medium:"Mittel",size_large:"Groß",size_huge:"Riesig",places:"Wohin sie dürfen",place_box:"\
 Nachrichtenfeld",place_floor:"Unterer Rand des Fensters",place_sidebar:"Seitenleiste",place_chat:"Deine Nachrichten im Chat",place_cards:"Karten auf der Startseite und in der Seite\
 nleiste",place_panel:"Karten neben dem Chat",place_ceiling:"Unter der Titelleiste und den Karten neben dem Chat (nur wer hängen kann)",placesHelp:"Klick an, wohin sie dürfen. Nach\
@@ -18666,435 +18668,435 @@ ig machen.",againYes:"Ja, neu anfangen",againNo:"Alles behalten",basedOn:"{name}
 Einige Streiche von {name} sind angeregt durch: {what}. Keine Verbindung zu ihnen.",credits:"Viele Easter Eggs und Kostüme sind eine Anspielung auf Filme, Spiele und Memes.",creditsAll:"\
 Alle Mitwirkenden",fromPlugin:"Vom Plugin {name}",addons:"Von anderen Plugins",addonsHelp:"Ausgeschaltet ist nichts davon da. Gekauftes bleibt dir erhalten.",addonTells:"Sagt ihnen\
 , was gerade los ist.",brings_places:"Orte",brings_outfits:"Outfits",brings_colours:"Farben",brings_snacks:"Snacks",brings_tricks:"Kunststücke",brings_mascots:"Maskottchen",forget:"\
-Alle zurück nach Hause",forgetHelp:"Nachdem du sie herumgezogen hast",forgetDo:"Schicken",back_pasture:"Bergweide"},texts:{"A small boulder with a big hat":"Ein kleiner Felsbrocke\
-n mit einem großen Hut","the mascot of Basalt":"das Maskottchen von Basalt","the Basalt project":"dem Projekt Basalt","Ember crystal":"Glut­kristall","Frost crystal":"Frost­krist\
-all",Amethyst:"Amethyst","Slice of cake":"Stück Kuchen","Mug of lava":"Becher Lava",Scroll:"Schriftrolle",Marshmallow:"Marshmallow",Star:"Stern",Present:"Geschenk",Book:"Buch","St\
-range mushroom":"Seltsamer Pilz","Sleeping pebble":"Schlafender Kiesel","Orange hat":"Oranger Hut","Woolly hat":"Wollmütze","Frost hat":"Frosthut","Santa hat":"Weihnachts­mütze",
-"Straw hat":"Strohhut","Party hat":"Partyhut","Apprentice hat":"Lehrlings­hut","Top hat":"Zylinder","Miner helmet":"Grubenhelm","Pilgrim hat":"Pilgerhut",Flowers:"Blumen",Crown:"K\
-rone","No hat":"Kein Hut","Midnight hat":"Mitternachts­hut","Meadow hat":"Wiesenhut","Hat with ears":"Hut mit Ohren","Hat of leaves":"Blätterhut","Pumpkin head":"Kürbiskopf","Bl\
-ue scarf":"Blauer Schal","Bow tie":"Fliege",Amulet:"Amulett","Jester collar":"Narrenkragen",Neckerchief:"Halstuch","Golden bell":"Goldglöckchen","Flower garland":"Blumenkranz","Po\
-tion on a cord":"Trank an der Schnur","Long beard":"Langer Bart","Ember staff":"Glutstab","Lantern staff":"Laternen­stab","Ice staff":"Eisstab","Candy cane":"Zucker­stange","Livi\
-ng staff":"Lebender Stab","Amethyst staff":"Amethyst­stab","Moon staff":"Mondstab","Heart staff":"Herzstab","Ice lolly staff":"Eis-am-Stiel-Stab",Overgrown:"Zu­gewachsen","Hooded\
- knight":"Ritter mit Kapuze","Rock hero":"Felsenheld","Disco ball":"Discokugel","Rose crystal":"Rosen­kristall","Cactus in bloom":"Blühender Kaktus","Fresh from the egg":"Frisch \
-aus dem Ei","Beach ball":"Wasserball",Acorn:"Eichel","Bubbling cauldron":"Brodelnder Kessel",Snowman:"Schneemann","Christmas pudding":"Plum­pudding","Star postie":"Sternen­bote",
-"Court wizard":"Hofzauberer","Court jester":"Hofnarr","The king":"Der König","Knight on a horse":"Ritter zu Pferd",Admiral:"Admiral",Castle:"Burg",Minstrel:"Spielmann","Throne roo\
-m":"Thronsaal","The other end of it":"Das andere Ende","A knight has to practise":"Ein Ritter muss üben","Land in sight":"Land in Sicht","The admiral is looking for an island":"De\
-r Admiral sucht eine Insel","One shot for the king":"Ein Schuss für den König","A castle has its own way to say good day":"Eine Burg sagt auf ihre Art Guten Tag","Requests are no\
-t taken":"Keine Musikwünsche","The minstrel only knows one song":"Der Spielmann kann nur ein Lied","By order of the king":"Auf Befehl des Königs","It is a very long letter":"Es i\
-st ein sehr langer Brief","His Majesty is not impressed":"Seine Majestät ist nicht beeindruckt","The bird has practised for days":"Der Vogel hat tagelang geübt","Five at once":"F\
-ünf auf einmal","The jester has something up his sleeve":"Der Hofnarr hat etwas im Ärmel","He saw it coming":"Er hat es kommen sehen","The ball on his staff knows more than he do\
-es":"Die Kugel auf seinem Stab weiß mehr als er",Lava:"Lava","Blue flame":"Blaue Flamme","Green flame":"Grüne Flamme","Violet flame":"Violette Flamme","Shake the ground":"Den Bod\
-en erschüttern","Roll along":"Losrollen","Be the boulder":"Der Felsbrocken sein","Load a model":"Ein Modell laden","Juggle sparks":"Funken jonglieren","Light a campfire":"Ein Lage\
-rfeuer machen","You shall not pass":"Du kommst nicht vorbei","On a bridge, long ago":"Auf einer Brücke, vor langer Zeit","Went the distance":"Über die volle Distanz","All those s\
-tairs":"All diese Stufen","From an island":"Von einer Insel","It is, after all, an easter egg":"Es ist schließlich ein Osterei","The sword in the stone":"Das Schwert im Stein","On\
-ly one can pull it out":"Nur einer kann es herausziehen","The temple of the boulder":"Der Tempel des Felsbrockens",Run:"Lauf","The apprentice":"Der Lehrling","He asked for help wit\
-h the cleaning":"Er hat um Hilfe beim Putzen gebeten","An elegant staff":"Ein eleganter Stab","From a more civilized age":"Aus zivilisierteren Tagen","All six stones":"Alle sechs S\
-teine","Perfectly balanced":"Perfekt ausbalanciert","One must imagine him happy":"Man muss ihn sich glücklich vorstellen","Almost at the top":"Fast oben","Flew past the moon":"Am \
-Mond vorbeigeflogen","He phones home":"Er telefoniert nach Hause","Made a wish":"Hat sich etwas gewünscht","Catch it before it is gone":"Fang sie, bevor sie weg ist","Rock meets w\
-all":"Fels trifft Wand","Throw him at the side of the window, hard":"Wirf ihn gegen die Seite des Fensters, mit Schwung","Went to space":"War im Weltraum","Throw him straight up, o\
-ut of sight":"Wirf ihn senkrecht nach oben, bis er weg ist","Stop, thief":"Haltet den Dieb","Somebody wants his star":"Jemand will seinen Stern","Met the lodger":"Den Untermieter g\
-etroffen","Something lives in the hat":"In dem Hut wohnt etwas","Too hot":"Zu heiß","It gets warm in there":"Es wird warm da drin","Hit by a snowball":"Vom Schneeball getroffen","\
-He needs a winter hat":"Er braucht einen Winterhut","Threw a party":"Hat eine Party gegeben","Everybody is invited":"Alle sind eingeladen","Really big":"Richtig groß","He heard yo\
-u call him small":"Er hat gehört, dass du ihn klein genannt hast","The scarf trick":"Der Trick mit dem Schal","There is always more":"Da kommt immer noch mehr","Heard a rock joke":"\
-Einen Steinwitz gehört","He has been practising":"Er hat geübt","Raining pebbles":"Es regnet Kiesel","Look up":"Schau nach oben","What is inside":"Was drinsteckt","A crack in the\
- rock":"Ein Riss im Fels","The floor is lava":"Der Boden ist Lava","Everybody else would mind":"Alle anderen würde es stören","Behind you":"Hinter dir","Do you hear a fuse?":"Hör\
-st du eine Zündschnur?","Always the same":"Immer dasselbe","Rock, paper, scissors":"Stein, Schere, Papier","The fifth one":"Der Fünfte","There is still room in the mountain":"Im \
-Berg ist noch Platz","Under pressure":"Unter Druck","What coal turns into":"Was aus Kohle wird","First secret":"Erstes Geheimnis","Find one secret":"Finde ein Geheimnis","Halfway t\
-here":"Halbzeit","Find half of the secrets":"Finde die Hälfte der Geheimnisse","Nothing left to hide":"Nichts mehr zu verbergen","Find every secret":"Finde jedes Geheimnis","First\
- meal":"Erste Mahlzeit","Give one snack":"Gib einen Snack","Good cook":"Guter Koch","Give 50 snacks":"Gib 50 Snacks","Tried everything":"Alles probiert","Give every kind of snack":"\
-Gib jede Sorte Snack","Show and tell":"Zeig mal her","Tickle fight":"Kitzelschlacht","Good throw":"Guter Wurf","Pass the ball 10 times":"Spiel den Ball 10-mal zu","Rude awakening":"\
-Unsanft geweckt","Full house":"Volles Haus","See five little helpers at once":"Sieh fünf kleine Helfer auf einmal","Finish 100 answers together":"Beendet zusammen 100 Antworten","\
-Party animal":"Partylöwe","Be at 5 parties with the others":"Sei mit den anderen auf 5 Partys","Best friends":"Beste Freunde","Become friends with one of the others":"Freunde dich\
- mit einem der anderen an","Thank you, thank you":"Danke, danke","Steal the show in somebody else's secret":"Stiehl jemandem in seinem Geheimnis die Show","Everybody say cheese":"A\
-lle mal lächeln","Be in 3 group photos":"Sei auf 3 Gruppenfotos","Ready or not":"Ich komme","Be the last one found at hide and seek":"Werde beim Verstecken als Letzter gefunden","\
-Top scorer":"Torschützenkönig","Score 5 goals":"Schieß 5 Tore","Did not see it coming":"Nicht kommen sehen","Get bowled over by something big":"Lass dich von etwas Großem umroll\
-en","Good company":"Gute Gesellschaft","Meet on 7 days in a row":"Trefft euch 7 Tage in Folge","Dressed for everything":"Für alles angezogen","Try on every outfit that is there al\
-l year":"Probiere jedes Outfit an, das es das ganze Jahr gibt","Finders keepers":"Wer es findet, dem gehört es","Bring you 10 coins":"Bringt dir 10 Münzen","All grown up":"Ganz e\
-rwachsen","Reach level 20":"Erreiche Level 20","Film night":"Filmabend","See all nine famous scenes":"Sieh alle neun berühmten Szenen","Served hot":"Heiß serviert","Give him 10 m\
-ugs of lava":"Gib ihm 10 Becher Lava","Campfire stories":"Lagerfeuergeschichten","Toast 5 marshmallows":"Röste 5 Marshmallows","Pebble whisperer":"Kieselflüsterer","Wake 5 sleepi\
-ng pebbles":"Weck 5 schlafende Kiesel","Patience of a stone":"Geduldig wie ein Stein","Watch him stack stones 3 times":"Sieh ihm 3-mal beim Steinestapeln zu","Rock and throw":"Stei\
-nwurf","Throw him into a wall and into space":"Wirf ihn gegen eine Wand und in den Weltraum","Whoever reads this is warm-hearted.":"Wer das liest, hat ein warmes Herz.","Water the \
-moss one. It gets grumpy.":"Gieß den mit dem Moos. Der wird sonst mürrisch.","A smaller model that fits beats a bigger one that swaps.":"Ein kleineres Modell, das passt, schlägt \
-ein größeres, das auslagert.","Good answers cool slowly.":"Gute Antworten kühlen langsam ab.","Commit before you experiment.":"Erst committen, dann experimentieren.","The bug is\
- in the line you are sure about.":"Der Fehler steckt in der Zeile, bei der du sicher bist.","It is a shopping list. Hats, mostly.":"Es ist eine Einkaufsliste. Vor allem Hüte.","Ro\
-cks do not float.":"Steine schwimmen nicht.","The Wildcard Pipeline chameleon":"Das Chamäleon der Wildcard Pipeline",Apple:"Apfel",Cookie:"Keks",Strawberry:"Erdbeere",Chilli:"Chil\
-i","Mug of coffee":"Becher Kaffee","Pot of paint":"Farbtopf",Radio:"Radio",Dice:"Würfel",Wildcard:"Wildcard","Snow globe":"Schneekugel",Balloon:"Ballon",Mushroom:"Pilz",Leaf:"Blat\
-t","Just scales":"Nur Schuppen","Striped scarf":"Gestreifter Schal",Bandana:"Halstuch",Bumblebee:"Hummel","Propeller cap":"Propeller­mütze","Gold medal":"Gold­medaille",Ninja:"N\
-inja","Spider suit":"Spinnen­anzug","Star glasses":"Sternen­brille",Cupid:"Amor",Ladybird:"Marien­käfer","Bunny ears":"Hasenohren","On holiday":"Im Urlaub",Toadstool:"Fliegen­p\
-ilz","Bare bones":"Nur Knochen",Fireworks:"Feuerwerk","Heart glasses":"Herzbrille","Flower wreath":"Blumen­kranz","Freshly hatched":"Frisch geschlüpft","Flower necklace":"Blumen­\
-kette","Autumn leaves":"Herbstlaub","Witch hat":"Hexenhut",Reindeer:"Rentier",Green:"Grün",Teal:"Petrol",Amber:"Bernstein",Pink:"Rosa",Violet:"Violett",Coral:"Koralle",Blue:"Blau",
-"Hang from the top":"Von oben hängen","Lose the yarn":"Das Garn verlieren","Blow a bubble":"Eine Blase machen","Paint something":"Etwas malen","Go fishing":"Angeln gehen","Party b\
-lower":"Luftrüssel",Glasses:"Brille","Swings by":"Schwingt vorbei","Someone has been practising on his tail":"Jemand hat an seinem Schwanz geübt","Late for something":"Zu spät dr\
-an","He was in a hurry":"Er hatte es eilig","Taken for a ride":"Auf einen Ausflug mitgenommen","They only wanted to say hello":"Sie wollten nur Hallo sagen","A family outing":"Ein \
-Familienausflug","The last one is always late":"Der Letzte ist immer zu spät","Built on his back":"Auf seinem Rücken gebaut","It was never going to hold":"Das konnte nie halten",
-Boo:"Buh","Something creeps up behind him":"Etwas schleicht sich von hinten an","Not a fly":"Keine Fliege","Keep your pointer close to him":"Halte deinen Mauszeiger nah bei ihm","A\
- strange egg":"Ein seltsames Ei","Who is in there?":"Wer ist da drin?","Runaway yarn":"Ausgerissenes Garn","It is much bigger than he is":"Es ist viel größer als er","Snowed unde\
-r":"Eingeschneit","Give him the Santa hat first":"Gib ihm zuerst die Weihnachtsmütze","Shark?":"Hai?","Look closer":"Schau genauer hin","Out of the hat":"Aus dem Hut","He does not\
- know how either":"Er weiß auch nicht, wie","Lights out":"Licht aus","Something shiny comes down":"Etwas Glänzendes kommt herunter","Paper plane":"Papierflieger","Two of them fou\
-nd your notes":"Zwei von ihnen haben deine Notizen gefunden","In a soap bubble":"In einer Seifenblase","Up he goes":"Und aufwärts","Rollo Claus":"Rollo Claus","The Santa hat on, a\
-nd presents to bring":"Mit Weihnachtsmütze und Geschenken im Gepäck","Eyes in the dark":"Augen im Dunkeln","Someone is watching you":"Jemand beobachtet dich","Solid gold":"Reines\
- Gold","He is worth more today":"Heute ist er mehr wert","That was not a fly":"Das war keine Fliege","He should look before he eats":"Er sollte hinsehen, bevor er frisst","That was\
- not a rabbit":"Das war kein Kaninchen","Never trust the hat (1 of 3)":"Trau nie dem Hut (1 von 3)","It has arms":"Es hat Arme","Never trust the hat (2 of 3)":"Trau nie dem Hut (2 \
-von 3)","On a spring":"Auf einer Feder","Never trust the hat (3 of 3)":"Trau nie dem Hut (3 von 3)","Takes his time":"Lässt sich Zeit","Everything gets very slow":"Alles wird ganz\
- langsam","Something enormous":"Etwas Riesiges","The ground shakes":"Der Boden bebt","Through the pipe":"Durch die Röhre","It comes out somewhere else":"Woanders kommt es wieder h\
-eraus","Eats all the dots":"Frisst alle Punkte","Round and hungry":"Rund und hungrig","No internet":"Kein Internet","What he does when the connection is gone":"Was er macht, wenn d\
-ie Verbindung weg ist","Secret agent":"Geheimagent","Nobody touches the floor":"Niemand berührt den Boden","Well dressed":"Gut angezogen","Try on every hat":"Probiere jeden Hut an",
-"Never trust the hat":"Trau nie dem Hut","See all three things that live in it":"Sieh alle drei Dinge, die darin wohnen","Coffee break":"Kaffeepause","Give him 10 coffees":"Gib ihm\
- 10 Kaffee","Something bit":"Etwas hat angebissen","See him catch a fish":"Sieh zu, wie er einen Fisch fängt","Not his day":"Nicht sein Tag","See him catch nothing 5 times":"Sieh \
-5-mal, wie er nichts fängt","Every colour":"Jede Farbe","Try on all of his colours":"Probiere alle seine Farben an","Every wildcard is a small surprise.":"Jede Wildcard ist eine k\
-leine Überraschung.","If in doubt, change colour.":"Im Zweifel die Farbe wechseln.","Patience catches the fly.":"Geduld fängt die Fliege.","A capybara, and the bird that lives on\
- him":"Ein Capybara und der Vogel, der auf ihm wohnt","Slice of melon":"Stück Melone","Corn cob":"Maiskolben",Grass:"Gras",Yuzu:"Yuzu","Bowl of tea":"Schale Tee","Bucket for a bat\
-h":"Eimer für ein Bad","Sheet of music":"Notenblatt",Ball:"Ball","Water lily":"Seerose",Basket:"Korb","Just the bird":"Nur der Vogel","Yuzu on top":"Yuzu obendrauf","Woolly hats":"\
-Wollmützen",Scarf:"Schal","Santa hats":"Weihnachts­mützen","Straw hats":"Strohhüte","Bath towels":"Badetücher","Garland of flowers":"Blumen­girlande","Flower crowns":"Blumen­\
-kronen","Top hats":"Zylinder","Little bell":"Glöckchen","Party hats":"Partyhüte","Cowboy hats":"Cowboyhüte",Crowns:"Kronen","Golden bow tie":"Goldene Fliege","A rose for two":"E\
-ine Rose für zwei","Bird's nest":"Vogelnest","Easter basket":"Osterkorb","Swimming ring":"Schwimm­ring","Cape of leaves":"Umhang aus Blättern","Mummy and ghost":"Mumie und Gespe\
-nst","Frog suits":"Frosch­anzüge","Iron suits":"Eisen­anzüge","Little horns":"Kleine Hörner","Lucky pig":"Glücks­schwein","A present for you":"Ein Geschenk für dich",Butterfly:"\
-Schmetter­ling",Bunny:"Häschen",Watermelon:"Wasser­melone",Hedgehog:"Igel",Sheep:"Schaf",Brown:"Braun",Sand:"Sand",Cocoa:"Kakao",Slate:"Schiefer",Mint:"Minze",Rose:"Rose",Snow:"\
-Schnee","Run a bath":"Ein Bad einlassen","Let the bird sing":"Den Vogel singen lassen","Balance oranges":"Orangen balancieren","Do nothing":"Nichts tun","Build a tower":"Einen Turm\
- bauen","The bus is late":"Der Bus hat Verspätung","Two of them wait in the rain":"Zwei von ihnen warten im Regen","A box of chocolates":"Eine Schachtel Pralinen","You never know \
-what you are going to get":"Man weiß nie, was man kriegt","The big one":"Die große Welle","He has waited for this wave all his life":"Auf diese Welle hat er sein Leben lang gewar\
-tet","What is he thinking":"Was denkt er wohl","Everybody comes to Paris to see him":"Alle kommen nach Paris, um ihn zu sehen","Adventure is up there":"Dort oben wartet das Abenteu\
-er","The bird bought a few balloons":"Der Vogel hat ein paar Ballons gekauft","Two lines at once":"Zwei Reihen auf einmal","Somebody drops things on him, in the right order":"Jeman\
-d lässt Dinge auf ihn fallen, in der richtigen Reihenfolge","A visitor from far away":"Ein Besucher von weit her","It is black, it is tall and it says nothing":"Er ist schwarz, er\
- ist groß und er sagt nichts","Pulls up":"Fährt vor","He has a car now":"Er hat jetzt ein Auto","One noodle, two ends":"Eine Nudel, zwei Enden","A beautiful night for a plate of \
-spaghetti":"Eine schöne Nacht für einen Teller Spaghetti","Something is coming":"Etwas kommt näher","Watch the water in the glass":"Achte auf das Wasser im Glas","A present for \
-the city":"Ein Geschenk für die Stadt","Do not look inside":"Schau nicht hinein","An ancient wonder":"Ein antikes Wunder","He has been lying there for a very long time":"Er liegt \
-da schon sehr lange","Never looks back":"Schaut nie zurück","Cool capybaras do not":"Coole Capybaras tun das nicht","Everything is fine":"Alles ist gut","It is a bit warm in here":"\
-Es ist ein bisschen warm hier drin","King of the pond":"König des Teichs","On the front of a very big ship":"Ganz vorn auf einem sehr großen Schiff","Everything the light touches":"\
-Alles, was das Licht berührt","One day all this will belong to the bird":"Eines Tages wird all das dem Vogel gehören",Enlightened:"Erleuchtet","He has let go of everything":"Er h\
-at alles losgelassen","Slow motion at the beach":"Zeitlupe am Strand","He is on duty today":"Er hat heute Dienst","High noon":"Zwölf Uhr mittags","This pond is not big enough for \
-both":"Dieser Teich ist zu klein für beide","Dive, dive, dive":"Tauchen, tauchen, tauchen","He goes below":"Er geht nach unten","The tower of yuzus":"Der Yuzu-Turm","The bird has \
-a plan and he holds still":"Der Vogel hat einen Plan, und er hält still",Popular:"Beliebt","The bird told its friends":"Der Vogel hat es seinen Freunden erzählt","High water":"Ho\
-chwasser","He does not mind at all":"Es stört ihn überhaupt nicht","One in a hundred":"Eine von hundert","It rains fruit. Catch the golden one":"Es regnet Früchte. Fang die golde\
-ne","Made friends with the wall":"Hat sich mit der Wand angefreundet","Did not come back alone":"Kam nicht allein zurück","A snowflake on his nose":"Eine Schneeflocke auf der Nase",
-"He needs something warm to wear":"Er braucht etwas Warmes zum Anziehen","Snowed in":"Eingeschneit","Dress him for a whole day in the snow":"Zieh ihn für einen ganzen Tag im Schnee\
- an","Squeaky clean":"Blitzsauber","Run him 10 baths":"Lass ihm 10 Bäder ein","Tea time":"Teezeit","Give him 10 bowls of tea":"Gib ihm 10 Schalen Tee","Room for one more":"Noch Pl\
-atz für einen","Open 5 baskets":"Öffne 5 Körbe","End of discussion":"Ende der Diskussion","Make him sit down 5 times":"Bring ihn 5-mal zum Hinsetzen","Did not mind":"Hat ihn nic\
-ht gestört","Star of the show":"Star der Show","See five of his famous scenes":"Sieh fünf seiner berühmten Szenen","Every coat":"Jedes Fell","Hats for two":"Hüte für zwei","It\
- will compile when it compiles.":"Es kompiliert, wenn es kompiliert.","Have you tried sitting in warm water?":"Hast du schon versucht, in warmem Wasser zu sitzen?","The bird says h\
-i.":"Der Vogel sagt Hallo.","No rush.":"Keine Eile.","Everyone is welcome here.":"Hier ist jeder willkommen.","He is not asleep. He is reviewing.":"Er schläft nicht. Er macht ein R\
-eview.","A goose. He knows what he did":"Eine Gans. Er weiß, was er getan hat","Desktop Goose and Untitled Goose Game":"Desktop Goose und Untitled Goose Game",Bread:"Brot",Fish:"F\
-isch","Somebody's shoe":"Jemandes Schuh","A note":"Ein Zettel",Feather:"Feder","An egg":"Ein Ei","Bucket of water":"Eimer Wasser","Your key":"Dein Schlüssel","Just feathers":"Nur \
-Federn","Office tie":"Büro­krawatte","Winter scarf":"Winter­schal","Sailor hat":"Matrosen­mütze","Glitter top hat":"Glitzer­zylinder","Love letters":"Liebes­briefe","Rain ha\
-t and boots":"Regenhut und Stiefel","Egg shell":"Eierschale","Cap and sunglasses":"Kappe und Sonnen­brille","Flat cap and scarf":"Schieber­mütze und Schal","Vampire cape":"Vampi\
-r­umhang","Bee suit":"Bienen­kostüm","Hero of the night":"Held der Nacht",Peacock:"Pfau","Dipped strawberry":"Erdbeere in Schokolade",Daisy:"Gänse­blümchen","Mother hen":"Glu\
-cke",Flamingo:"Flamingo","Fox in disguise":"Ver­kleideter Fuchs","Bed sheet ghost":"Bettlaken­gespenst",Penguin:"Pinguin","Christmas tree":"Weihnachts­baum",White:"Weiß",Greylag:"\
-Graugans",Blossom:"Blüte",Lilac:"Flieder","Black swan":"Schwarzer Schwan","Golden goose":"Goldene Gans","Fly a round":"Eine Runde fliegen","Fly into the window":"Gegen das Fenster\
- fliegen",HONK:"HONK",Dance:"Tanzen","Jump in a puddle":"In eine Pfütze springen","Chase somebody":"Jemanden jagen","Honk somebody awake":"Jemanden wachhupen","Steal a fish":"Eine\
-n Fisch klauen","Somebody's father":"Jemandes Vater","He breathes a bit heavily today":"Er atmet heute etwas schwer","All the way to the north":"Den ganzen Weg nach Norden","A very\
- small boy wants to see the country":"Ein sehr kleiner Junge möchte das Land sehen","Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Du\
- kennst die Regeln, und er auch","Here is Gus":"Hier ist Gus","The door is locked. That will not stop him":"Die Tür ist abgeschlossen. Das hält ihn nicht auf","The crane kick":"D\
-er Kranichtritt","If he does it right, nobody can defend":"Wenn er ihn richtig macht, kann sich niemand wehren","His precious":"Sein Schatz","One ring to honk them all":"Ein Ring, \
-sie alle zu honken","One more try":"Noch ein Versuch","Mind the gap":"Vorsicht, Lücke","Singing in the puddles":"Singen in den Pfützen","What a glorious feeling":"Was für ein her\
-rliches Gefühl","Make way":"Platz da","Somebody small has to cross the road":"Jemand Kleines muss über die Straße","King of the skyline":"König der Skyline","He climbed the tal\
-lest building he could find":"Er ist auf das höchste Haus geklettert, das er finden konnte","A very famous painting":"Ein sehr berühmtes Gemälde","It hangs in Oslo, usually with\
-out a goose":"Es hängt in Oslo, meistens ohne Gans","He has your pointer":"Er hat deinen Mauszeiger","Do not leave things lying around":"Lass nichts herumliegen","Home delivery":"\
-Lieferung nach Hause","He found it on the internet":"Er hat es im Internet gefunden","Nobody knows where he got it":"Niemand weiß, woher er es hat","Everybody stay calm":"Alle gan\
-z ruhig bleiben","Just a box":"Nur eine Kiste","Nothing to see here":"Hier gibt es nichts zu sehen","What he sees in the mirror":"Was er im Spiegel sieht","He is very sure of himse\
-lf":"Er ist sehr von sich überzeugt","Swan for a day":"Schwan für einen Tag","He has always wanted to dance":"Er wollte schon immer tanzen","Talk to me, goose":"Sprich mit mir, G\
-oose","He has a need for speed":"Er braucht Geschwindigkeit","Launched at the pigs":"Auf die Schweine geschossen","They took the eggs":"Sie haben die Eier geklaut","It is laughing \
-at you":"Es lacht dich aus","Something hides in the reeds":"Etwas versteckt sich im Schilf","The golden egg":"Das goldene Ei","An old story, and he is in it":"Eine alte Geschichte,\
- und er kommt darin vor","Wrong flock":"Falscher Schwarm","Every autumn they fly past":"Jeden Herbst fliegen sie vorbei","The choir":"Der Chor","They have been practising":"Sie hab\
-en geübt","A feather for you":"Eine Feder für dich","Catch it before it lands":"Fang sie, bevor sie landet","Goose meets wall":"Gans trifft Wand","Higher than geese go":"Höher, a\
-ls Gänse fliegen","First snow":"Erster Schnee","A friend made of snow":"Ein Freund aus Schnee",Honk:"Honk","Hear him honk 25 times":"Hör ihn 25-mal honken","Shoe collection":"Sch\
-uhsammlung","Give him 5 shoes":"Gib ihm 5 Schuhe","Mother goose":"Gänsemutter","Hatch 5 eggs":"Brüte 5 Eier aus","Where are my keys":"Wo sind meine Schlüssel","Let him bury your\
- key 5 times":"Lass ihn 5-mal deinen Schlüssel vergraben","Not that kind of flying":"So war das mit dem Fliegen nicht gemeint","A horrible day":"Ein schrecklicher Tag","See him st\
-eal, sneak and wave a knife":"Sieh ihn klauen, schleichen und mit einem Messer wedeln","Every feather":"Jede Feder","Honk.":"Honk.","Your bread or your semicolons.":"Dein Brot oder\
- deine Semikolons.","I moved one of your brackets. Good luck.":"Ich habe eine deiner Klammern verschoben. Viel Glück.","It was like that when I got here.":"Das war schon so, als i\
-ch kam.","Peace was never an option in this meeting.":"Frieden war in diesem Meeting nie eine Option.","This desk is mine now.":"Dieser Schreibtisch gehört jetzt mir.","Oh. Right.\
- Wings.":"Oh. Stimmt. Flügel.","I can FLY?":"Ich kann FLIEGEN?","Meant to do that.":"Das war Absicht.","Nearly forgot.":"Fast vergessen.","Who put that there?":"Wer hat das da hin\
-gestellt?","I meant to do that.":"Das wollte ich so.","That air was hard.":"Die Luft war hart.","HONK. Move it.":"HONK. Weg da.","Nobody saw that.":"Das hat keiner gesehen.","Our t\
-ake on DeepSeek: a small whale. Everything you lose is probably in him":"Unsere Version von DeepSeek: ein kleiner Wal. Alles, was du verlierst, ist vermutlich in ihm","the DeepSeek\
- whale":"der Wal von DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"Dockers Wal",Shrimp:"Garnele","Bowl of krill":"Schale Krill",Kelp:"Seetang",Sushi:"Sushi","Ice cream":"Eis",Seashell:"\
-Muschel","Message in a bottle":"Flaschenpost","Toy boat":"Spielzeugboot","Rubber duck":"Badeente",Starfish:"Seestern",Anchor:"Anker",Umbrella:"Regenschirm","A clam":"Eine Venusmusc\
-hel","Just whale":"Nur Wal","Bow on his tail":"Schleife am Schwanz",Snorkel:"Schnorchel","Tail scarf":"Schwanz­schal","Bobble hat":"Bommel­mütze",Monocle:"Monokel","Life ring":"\
-Rettungs­ring","Flowers on his tail":"Blumen am Schwanz","Pirate hat":"Piratenhut",Octopus:"Oktopus","Viking helmet":"Wikinger­helm","King of whales":"König der Wale","Night of \
-fireworks":"Feuerwerks­nacht","Cupid, hit by his own arrow":"Amor, vom eigenen Pfeil getroffen","Meadow with a bee":"Wiese mit Biene","Painted egg":"Bemaltes Ei","Desert island":"\
-Einsame Insel","Toadstool with a snail":"Fliegen­pilz mit Schnecke",Skeleton:"Skelett","New Year rocket":"Neujahrs­rakete","Three heart balloons":"Drei Herz­ballons","Giant tuli\
-p":"Riesen­tulpe","Straw hat with a cocktail umbrella":"Strohhut mit Cocktail­schirmchen","Autumn umbrella":"Herbst­schirm",Gingerbread:"Lebkuchen","Big green smasher":"Großer g\
-rüner Haudrauf","Yellow submarine":"Gelbes U-Boot",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narwal",Lagoon:"Lagune","Deep sea":"Tiefsee","There he blows":"Wal, da bläst er","Belly fl\
-op":"Bauchklatscher","Sing something":"Etwas singen","Face and tail":"Gesicht und Schwanz","Call him Ishmael":"Nenn ihn Ismael","Somebody has been looking for him for years":"Jeman\
-d sucht ihn seit Jahren","So that is where it went":"Da ist es also geblieben","He has eaten something large":"Er hat etwas Großes gefressen","Somebody lives in there":"Da drin wo\
-hnt jemand","There is a light on":"Da brennt Licht","Oh no, not again":"O nein, nicht schon wieder","He gets to think about life, briefly":"Er kann kurz über das Leben nachdenken",
-"Free at last":"Endlich frei","One big jump, one small friend":"Ein großer Sprung, ein kleiner Freund","Over capacity":"Überlastet","Too many people came at once":"Zu viele Leute\
- kamen auf einmal","Too much air":"Zu viel Luft","He holds his breath for too long":"Er hält zu lange die Luft an","A song you cannot get rid of":"Ein Lied, das man nicht loswird",
-"It was everywhere in 2011":"2011 war es überall","It was this big":"Er war so groß","He went fishing":"Er war angeln","The deepest voice":"Die tiefste Stimme","A great evening a\
-t the opera":"Ein großer Abend in der Oper","Somebody answers":"Jemand antwortet","He sings every night, to nobody":"Er singt jede Nacht, für niemanden","You would not like him h\
-ungry":"Hungrig würdest du ihn nicht mögen","Somebody took the last shrimp":"Jemand hat die letzte Garnele genommen","It works on his back":"Auf seinem Rücken läuft es","Somebo\
-dy needed a place to stack things":"Jemand brauchte einen Platz zum Stapeln","The long one":"Der Lange","He is waiting for one special piece":"Er wartet auf ein ganz bestimmtes Tei\
-l","Big in the city":"Groß in der Stadt","People run, and one helicopter comes":"Die Leute rennen, und ein Hubschrauber kommt","Somebody speaks whale":"Jemand spricht Walisch","A \
-small fish with a big accent":"Ein kleiner Fisch mit großem Akzent","He used to be a lamp":"Er war einmal eine Lampe","It happens right before the film":"Es passiert kurz vor dem \
-Film","One move":"Eine Bewegung","An old master taught him to stand on one leg. He has none":"Ein alter Meister lehrte ihn, auf einem Bein zu stehen. Er hat keins","The night bus i\
-s late":"Der Nachtbus hat Verspätung","It rains, and he is not waiting alone":"Es regnet, und er wartet nicht allein","One noodle for two":"Eine Nudel für zwei","A dinner by cand\
-lelight, without the candle":"Ein Abendessen bei Kerzenschein, ohne Kerze","Walk without rhythm":"Geh ohne Rhythmus","Something moves under the sand":"Unter dem Sand bewegt sich et\
-was","The call was for him":"Der Anruf war für ihn","Something up there waits for an answer":"Etwas da oben wartet auf eine Antwort","The night whales fly":"Die Nacht, in der Wale\
- fliegen","It happens once a year, when nobody looks":"Es passiert einmal im Jahr, wenn niemand hinsieht","Every last bubble":"Jede einzelne Blase","Do not let one of them get away":"\
-Lass keine einzige entkommen","Whale meets glass":"Wal trifft Glas","The sea above the sea":"Das Meer über dem Meer","It was colder than he thought":"Es war kälter, als er dachte",
-"A whale made of snow":"Ein Wal aus Schnee","Thar he blows":"Da bläst er","See his fountain 25 times":"Sieh seine Fontäne 25-mal","Only 40 million to go":"Nur noch 40 Millionen",
-"Give him 10 bowls of krill":"Gib ihm 10 Schalen Krill","Pen pals":"Brieffreunde","Give him 5 bottles":"Gib ihm 5 Flaschen","A whole pod":"Eine ganze Schule","Open 5 clams":"Öffne \
-5 Venusmuscheln","A hat for every wave":"Ein Hut für jede Welle","Bath time":"Badezeit","Give him the duck, the boat and the ball":"Gib ihm die Ente, das Boot und den Ball","Not a\
- flying fish":"Kein fliegender Fisch","Throw him into the glass and into space":"Wirf ihn gegen das Glas und in den Weltraum","What is in there?":"Was ist da drin?","Find out what \
-he has swallowed":"Finde heraus, was er verschluckt hat","Seven seas":"Sieben Meere","It says: send shrimp.":"Da steht: Schickt Garnelen.","I ate it. By accident.":"Ich habe es gef\
-ressen. Aus Versehen.","It is your own message. You wrote it on Tuesday.":"Es ist deine eigene Nachricht. Du hast sie am Dienstag geschrieben.","Dear whale, please give the boat ba\
-ck.":"Lieber Wal, bitte gib das Boot zurück.","It is empty. That is also an answer.":"Sie ist leer. Auch das ist eine Antwort.","I looked into it, deeply. It is deep.":"Ich bin de\
-r Sache auf den Grund gegangen. Er ist tief.","Finally.":"Endlich.","Our take on Claude: a small block of clay, solid in every sense":"Unsere Version von Claude: ein kleiner Block \
-aus Ton, in jeder Hinsicht solide","Claude, and on Clawd, the mascot of Claude Code":"Claude und Clawd, das Maskottchen von Claude Code",Anthropic:"Anthropic","Loaf of bread":"Brot\
-laib","Glass of water":"Glas Wasser",Cheese:"Käse",Waffle:"Waffel","Hot soup":"Heiße Suppe","Lump of clay":"Klumpen Ton","Small bricks":"Kleine Ziegel",Dumbbell:"Hantel","Spirit \
-level":"Wasserwaage","Cup of tea":"Tasse Tee","Yo-yo":"Jo-Jo",Cactus:"Kaktus","Jar of notes":"Glas voller Zettel","Crooked bowl":"Schiefe Schüssel","Just clay":"Nur Ton","Hard hat":"\
-Bauhelm","Traffic cone":"Verkehrs­hütchen","Chef hat":"Kochmütze","Tungsten cube":"Wolfram­würfel",Sunglasses:"Sonnen­brille",Moustache:"Schnurr­bart",Medal:"Medaille","Stri\
-ng of lights":"Lichter­kette","Two bouncing hearts":"Zwei wippende Herzen","Nest with a robin":"Nest mit Rot­kehlchen","Bitten chocolate bunny":"An­gebissener Schokohase","Dropp\
-ed ice cream":"Herunter­gefallenes Eis","Squirrel with an acorn":"Eich­hörnchen mit Eichel","Dripping candle":"Tropfende Kerze","Two minutes to midnight":"Zwei vor zwölf","Love\
- letter":"Liebes­brief","Window box":"Blumen­kasten","Box of eggs":"Eierkarton",Sandcastle:"Sandburg","Harvest crate":"Erntekiste","Haunted television":"Spukender Fernseher","Chi\
-mney with a visitor":"Schorn­stein mit Besuch","Slice of toast":"Scheibe Toast",Shopkeeper:"Laden­besitzer","Giant robot":"Riesen­roboter","Shield captain":"Captain mit Schild",
-Clay:"Ton",Sandstone:"Sandstein",Moss:"Moos",Berry:"Beere","Blue china":"Blaues Porzellan","Glowing coal":"Glühende Kohle","Drop like a brick":"Fallen wie ein Ziegel","Dance sidew\
-ays":"Seitwärts tanzen","Go and get glazed":"Sich glasieren lassen","Argue with Nimbo":"Mit Nimbo streiten","Face and front":"Gesicht und Vorderseite","Wonder number eight":"Das a\
-chte Weltwunder","One stone was still missing at the top":"Ganz oben fehlte noch ein Stein","The steady hand":"Die ruhige Hand","He only takes one. It is always the wrong one":"Er \
-nimmt nur einen. Es ist immer der falsche","One star, bad copper":"Ein Stern, schlechtes Kupfer","The oldest complaint in the world has reached him":"Die älteste Beschwerde der Wel\
-t hat ihn erreicht","Guarded for two thousand years":"Seit zweitausend Jahren bewacht","He has a lot of cousins under a field":"Er hat viele Cousins unter einem Feld","The claw has\
- chosen":"Der Greifer hat gewählt","He looks up, and is full of hope":"Er schaut nach oben und ist voller Hoffnung","The crabs are gone":"Die Krebse sind weg","Somebody has to kee\
-p the beach dancing":"Jemand muss den Strand am Tanzen halten","His best friend floats away":"Sein bester Freund treibt davon","He has been on the island for too long":"Er ist scho\
-n zu lange auf der Insel","Four red shoes":"Vier rote Schuhe","Follow the road. He has the shoes for it":"Folge der Straße. Die Schuhe dafür hat er","Just another one":"Nur noch \
-einer","He did not need any education":"Er brauchte keine Erziehung","Good for one coin":"Gut für eine Münze","He hangs around until somebody jumps":"Er hängt herum, bis jemand s\
-pringt","The word on his forehead":"Das Wort auf seiner Stirn","An old story from Prague":"Eine alte Geschichte aus Prag","Thinking since 1904":"Denkt seit 1904","He sits down and \
-turns into art":"Er setzt sich hin und wird zu Kunst","You cannot touch this":"Das kannst du nicht anfassen","The trousers came first":"Zuerst war die Hose da","Forty-three quintil\
-lion ways":"Dreiundvierzig Trillionen Möglichkeiten","And only one of them is right":"Und nur eine davon ist richtig","The cube is his friend":"Der Würfel ist sein Freund","Speed\
-y thing goes in, speedy thing comes out":"Schnelles Ding geht rein, schnelles Ding kommt raus","Two thousand years later":"Zweitausend Jahre später","Dig carefully, he is asleep":"\
-Grab vorsichtig, er schläft","Who pushed the first one?":"Wer hat den ersten angestoßen?","It started a long way from here":"Es fing weit weg von hier an","Harder than it looks":"\
-Schwerer, als es aussieht","In cartoons it always hits somebody":"In Zeichentrickfilmen trifft es immer jemanden","A thousand degrees":"Tausend Grad","He goes in dull and comes out\
- shiny":"Er geht matt hinein und kommt glänzend heraus","The one with the screen":"Der mit dem Bildschirm","There is somebody he does not like to talk about":"Es gibt jemanden, üb\
-er den er nicht gern redet","A straight tower":"Ein gerader Turm","Help him, with a steady finger":"Hilf ihm, mit ruhigem Finger","Among friends":"Unter Freunden","Seen from very f\
-ar away":"Aus großer Ferne gesehen","Bricks of snow":"Ziegel aus Schnee","A snowman with corners":"Ein Schneemann mit Ecken","He never says no":"Er sagt nie Nein","Tell him that t\
-wo and two is five":"Sag ihm, dass zwei und zwei fünf ist","Management of a very small shop":"Leitung eines sehr kleinen Ladens","He sells one thing, and it is heavy":"Er verkauft\
- nur eines, und es ist schwer","For one day he was a bridge":"Einen Tag lang war er eine Brücke","It is long, it is orange, and it is often in the fog":"Sie ist lang, sie ist oran\
-ge, und sie steht oft im Nebel","Click, click":"Klick, klick","See him snap his pincers 25 times":"Sieh ihn 25-mal mit den Zangen schnappen","You are what you eat":"Du bist, was du\
- isst","Give him 5 lumps of clay":"Gib ihm 5 Klumpen Ton","Building permit":"Baugenehmigung","Give him small bricks 10 times":"Gib ihm 10-mal kleine Ziegel","Free hugs":"Umarmungen\
- gratis","Give him the cactus 5 times":"Gib ihm 5-mal den Kaktus","A flat place for a hat":"Ein flacher Platz für einen Hut","Flies like a brick":"Fliegt wie ein Ziegel","Throw hi\
-m into the wall and into space":"Wirf ihn gegen die Wand und in den Weltraum","Museum piece":"Museumsstück","Find the pyramid, the army, the thinker and the dig":"Finde die Pyrami\
-de, die Armee, den Denker und die Ausgrabung","Every glaze":"Jede Glasur","It says: this side up.":"Da steht: Diese Seite nach oben.","I kept this one. It is flat.":"Den habe ich b\
-ehalten. Er ist flach.","Measure twice. Then ask somebody.":"Zweimal messen. Dann jemanden fragen.","A list of walls I like. It is long.":"Eine Liste von Mauern, die ich mag. Sie i\
-st lang.","Good corners. That is all it says.":"Gute Ecken. Mehr steht da nicht.","Dear Brick, please get off my foot.":"Lieber Brick, bitte geh von meinem Fuß.","I do not float.":"\
-Ich schwimme nicht.","Our take on ChatGPT: a small cloud with a screen for a face":"Unsere Version von ChatGPT: eine kleine Wolke mit einem Bildschirm als Gesicht","ChatGPT, and on\
- the companion in the Codex app":"ChatGPT und der Begleiter in der Codex-App",OpenAI:"OpenAI",Battery:"Batterie","Charging cable":"Ladekabel","Big drop of water":"Großer Wasser­tro\
-pfen",Doughnut:"Donut","A very small cloud":"Eine sehr kleine Wolke","Bottled lightning":"Blitz in der Flasche","Game pad":"Gamepad","Power bank":"Powerbank",Pinwheel:"Windrad","Th\
-irsty plant":"Durstige Pflanze",Camera:"Kamera","Old chip":"Alter Chip","Lost USB stick":"Verlorener USB-Stick","Just cloud":"Nur Wolke","Satellite dish":"Satelliten­schüssel","B\
-right idea":"Geistes­blitz","Wizard hat":"Zauberer­hut","Certainly not a goblin":"Ganz sicher kein Goblin",Headset:"Headset","Sticky notes":"Klebe­zettel","Lightning earrings":"\
-Blitz­ohrringe","Decorated antlers":"Ge­schmücktes Geweih","Hit by an arrow":"Von einem Pfeil getroffen","Weather frog":"Wetter­frosch","Three chicks":"Drei Küken","Flamingo o\
-n one leg":"Flamingo auf einem Bein","Sleepy owl":"Müde Eule","A very small ghost":"Ein sehr kleines Gespenst","Paper lantern":"Papier­laterne","Candy floss":"Zucker­watte","End\
- of the rainbow":"Ende des Regen­bogens","Bush with hidden eggs":"Busch mit ver­steckten Eiern","Scoop of ice cream":"Kugel Eis","Autumn gale":"Herbst­sturm","All brain, no jar":"\
-Nur Gehirn, kein Glas","Father Christmas":"Weihnachts­mann","King of disco":"Discokönig","Still in the box":"Noch in der Schachtel","Hero of lightning":"Held der Blitze",Sky:"Him\
-mel","Fair weather":"Schön­wetter",Storm:"Sturm",Dusk:"Dämmerung",Terminal:"Terminal","Make it rain":"Regnen lassen","One thunderclap":"Ein Donnerschlag","Argue with Brick":"Mit\
- Brick streiten","It only wants to help":"Sie will nur helfen","It looks like you are looking for a secret":"Es sieht so aus, als würdest du ein Geheimnis suchen","The oldest colo\
-ur of trouble":"Die älteste Farbe des Ärgers","Have you tried turning him off and on again?":"Hast du schon versucht, ihn aus- und wieder einzuschalten?","Get off the phone":"Leg\
- das Telefon auf","A song from before the internet was quiet":"Ein Lied aus der Zeit, als das Internet noch laut war","A very personal question":"Eine sehr persönliche Frage","He \
-has to prove that he is not one":"Er muss beweisen, dass er keiner ist","The calmest voice on board":"Die ruhigste Stimme an Bord","There is a door he would rather not open":"Es gi\
-bt eine Tür, die er lieber nicht öffnet","He will be back":"Er kommt wieder","It gets very hot at the end of the film":"Am Ende des Films wird es sehr heiß","Somebody small need\
-s a lift":"Jemand Kleines will mit","Only the pure of heart can ride him":"Nur wer reinen Herzens ist, kann auf ihm reiten","The management":"Die Leitung","He gets a promotion, and\
- a beard":"Er wird befördert und bekommt einen Bart","A man, a kite and a key":"Ein Mann, ein Drachen und ein Schlüssel","A bad day to be outside, a good day for science":"Ein sc\
-hlechter Tag für draußen, ein guter für die Wissenschaft","Four minutes past ten":"Vier Minuten nach zehn","Somebody needs exactly one bolt of lightning":"Jemand braucht genau e\
-inen Blitz","There goes the farm":"Da fliegt die Farm","He turns round too fast":"Er dreht sich zu schnell um","And tomorrow, more of him":"Und morgen mehr von ihm","It is right af\
-ter the news":"Es kommt gleich nach den Nachrichten","The wind is from the east":"Der Wind kommt aus Osten","Somebody comes down with a bag and an umbrella":"Jemand schwebt mit Tas\
-che und Regenschirm herab","One of the flock":"Einer aus der Herde","Are they real, or do they run on batteries?":"Sind sie echt, oder laufen sie mit Batterien?","What do you see i\
-n him?":"Was siehst du in ihm?","Lie on the grass and look up":"Leg dich ins Gras und schau nach oben","What he runs on":"Womit er läuft","Look behind the screen":"Schau hinter de\
-n Bildschirm","The smallest garden":"Der kleinste Garten","Everybody played it on the bus":"Alle haben es im Bus gespielt","That famous night":"Diese berühmte Nacht","The sky over\
- a small town, in thick paint":"Der Himmel über einer kleinen Stadt, in dicker Farbe","Exactly in the corner":"Genau in die Ecke","Everybody has waited for this in front of a tele\
-vision":"Darauf haben alle schon vor einem Fernseher gewartet","The one with the corners":"Der mit den Ecken","You have won nothing":"Sie haben nichts gewonnen","Close them all, qu\
-ickly":"Schließ sie alle, schnell","Not a scratch":"Kein Kratzer","Higher than weather goes":"Höher, als das Wetter reicht","It comes out white":"Es kommt weiß heraus","An angel\
- with no shoulders":"Ein Engel ohne Schultern","A hard question about a berry":"Eine schwere Frage über eine Beere","He can count. Letters are something else":"Zählen kann er. Buc\
-hstaben sind etwas anderes","A word he may not say":"Ein Wort, das er nicht sagen darf","He was asked never to talk about them":"Er wurde gebeten, nie über sie zu reden","Bigger i\
-s a feeling":"Größer ist ein Gefühl","He has prepared a slide":"Er hat eine Folie vorbereitet","Chance of rain":"Regenrisiko","See him drizzle 25 times":"Sieh ihn 25-mal nieseln",
-"Accept all":"Alle akzeptieren","Give him 10 cookies":"Gib ihm 10 Kekse","Green fingers":"Grüner Daumen","Give him the plant 5 times":"Gib ihm 5-mal die Pflanze","High score":"Hig\
-hscore","Give him the game pad 5 times":"Gib ihm 5-mal das Gamepad","Head in the clouds":"Kopf in den Wolken","Cloud storage":"Cloud-Speicher","Born in the nineties":"Kind der Neun\
-ziger","Find the paperclip, the blue screen, the phone line and the snake":"Finde die Büroklammer, den blauen Bildschirm, die Telefonleitung und die Schlange","Every kind of weath\
-er":"Jedes Wetter","It says: out of memory.":"Da steht: Kein Speicher mehr.","Holiday pictures. None of them is mine.":"Urlaubsfotos. Keins davon ist meins.",'A password. It is "pa\
-ssword".':"Ein Passwort. Es lautet „Passwort“.","Final version 2, really final.":"Endversion 2, wirklich endgültig.","It is empty, but it feels backed up.":"Er ist leer, fühlt\
- sich aber gesichert an.","One file: read me. I did.":"Eine Datei: Lies mich. Habe ich.","I made this.":"Das habe ich gemacht.","No.":"Nein.","It was blinking.":"Es hat geblinkt.",
-"And now there are none.":"Und jetzt ist keiner mehr da.","WHO is small?":"WER ist klein?","Wish received. I put it at the top of the queue.":"Wunsch eingegangen. Ich setze ihn gan\
-z oben auf die Liste.","Granted. Allow three to five eons for delivery.":"Gewährt. Lieferzeit: drei bis fünf Äonen.","Game over. 00288":"Game over. 00288","A five!":"Fünf!","He\
- is teething.":"Er zahnt gerade.","Good wall.":"Gute Wand.","He was up there too.":"Er war auch da oben.","That one was a copy. Yours is boring.":"Das war eine Kopie. Deiner ist la\
-ngweilig.","Wrong flock.":"Falscher Schwarm.","You can keep it. I have hundreds.":"Kannst du behalten. Ich habe Hunderte.","Houston, honk.":"Houston, honk.","Somebody ate my last s\
-hrimp.":"Jemand hat meine letzte Garnele gefressen.","MOBY SMASH.":"MOBY ZERSCHMETTERN.","It was me. I ate it.":"Ich war es. Ich habe sie gefressen.","It only wanted to hear the so\
-ng.":"Es wollte nur das Lied hören.","Do not tell the goose.":"Sag es nicht der Gans.","# of #. The rest got away.":"# von #. Der Rest ist entwischt.","Those were my best bubbles.":"\
-Das waren meine besten Blasen.","All of them. I am a little bit proud.":"Alle. Ich bin ein kleines bisschen stolz.","There is glass here. There is always glass.":"Hier ist Glas. Da\
- ist immer Glas.","It is just like the sea. But nobody has shrimp.":"Es ist genau wie im Meer. Aber keiner hat Garnelen.","Left a bit. No, the other left.":"Etwas nach links. Nein,\
- das andere Links.","And I am the last stone.":"Und ich bin der letzte Stein.","Nobody told me that it was taken.":"Niemand hat mir gesagt, dass es schon vergeben ist.","Four thous\
-and years, and he still pays no rent.":"Viertausend Jahre, und er zahlt immer noch keine Miete.","It is coming. Look happy.":"Er kommt. Schaut fröhlich.","Careful. I am not a priz\
-e. Not yet.":"Vorsicht. Ich bin kein Preis. Noch nicht.","It has chosen the floor.":"Er hat den Boden gewählt.","He goes to a better place.":"Er kommt an einen besseren Ort.","My \
-turn.":"Ich bin dran.","I weigh more than the machine. Everybody is free.":"Ich wiege mehr als der Automat. Alle sind frei.","I weigh more than the machine.":"Ich wiege mehr als de\
-r Automat.","The music has stopped.":"Die Musik ist aus.","He has not noticed.":"Er hat es nicht gemerkt.","Fine. One more.":"Na gut. Noch eins.","Do not touch anything.":"Fass nic\
-hts an.","Who was that?":"Wer war das?","It was never anybody.":"Es war nie jemand.","One of them moved.":"Einer davon hat sich bewegt.","Click, and it falls. Stack them straight.":"\
-Klick, und er fällt. Stapel sie gerade.","# of #. I would not live in it.":"# von #. Da würde ich nicht wohnen.","That is not a tower. That is gravel.":"Das ist kein Turm. Das is\
-t Schotter.","Good enough to live in.":"Zum Wohnen gut genug.","Straight. I am moving in.":"Gerade. Ich ziehe ein.","It leans. People will come and take pictures.":"Er ist schief. \
-Die Leute werden kommen und Fotos machen.","He is not even here. That is so like him.":"Er ist nicht mal da. Typisch.","I was here first.":"Ich war zuerst hier.","Same time?":"Glei\
-che Zeit?","This changes nothing.":"Das ändert gar nichts.","Hello, wall. You look well.":"Hallo, Wand. Du siehst gut aus.","From up there you can see one thing that people built.\
- It was me.":"Von da oben sieht man eine Sache, die Menschen gebaut haben. Mich.","It got out.":"Sie ist entwischt.","It bit me. New high score, though.":"Sie hat mich gebissen. Ab\
-er neuer Highscore.","I feel fast today.":"Heute fühle ich mich schnell.","Do not ask who does the work.":"Frag nicht, wer die Arbeit macht.","Turned me off and on again. A classi\
-c.":"Hat mich aus- und wieder eingeschaltet. Ein Klassiker.","And what do you want?":"Und was willst du?","Promoted.":"Befördert.","I only clicked on one thing.":"Ich habe nur auf\
- eine Sache geklickt.","# of #. I have a new toolbar now.":"# von #. Ich habe jetzt eine neue Toolbar.","I have won eleven telephones.":"Ich habe elf Telefone gewonnen.","All close\
-d. You are my firewall.":"Alle zu. Du bist meine Firewall.","The corner!":"Die Ecke!","He is offline. Typical.":"Er ist offline. Typisch.","Nice corners.":"Schöne Ecken.","Nice we\
-ather.":"Schönes Wetter.","That tickled.":"Das hat gekitzelt.","We never speak of this.":"Wir reden nie darüber.","My screen is fine. Nobody asked, but it is fine.":"Meinem Bilds\
-chirm geht es gut. Hat keiner gefragt, aber es geht ihm gut.","Up there I am just fog.":"Da oben bin ich nur Nebel.","Why did the magma leave the volcano? It needed to vent.":"Waru\
-m hat das Magma den Vulkan verlassen? Es musste mal Dampf ablassen.","I would tell you a joke about sediment, but it takes ages to settle.":"Ich würde dir einen Witz über Sediment \
-erzählen, aber es dauert ewig, bis er sich setzt.","What does a rock call its best friend? A boulder brother.":"Wie nennt ein Stein seinen besten Freund? Kiesel-Kumpel.","My favou\
-rite music? Rock. My second favourite? Slower rock.":"Meine Lieblingsmusik? Rock. Danach? Langsamer Rock.","I am not lazy. I am igneously resting.":"Ich bin nicht faul. Ich bin nur\
- versteinert.","Typical.":"Typisch.","I knew it.":"Ich wusste es.","Again?":"Schon wieder?","Hm.":"Hm.","Oh.":"Oh.","Hey!":"He!","Not me!":"Ich war das nicht!","Ha!":"Ha!","Ohhh!":"\
-Ohhh!","Aha!":"Aha!","Really?":"Wirklich?","Case closed.":"Fall gelöst.","Need help?":"Brauchst du Hilfe?","Sorry!":"Tut mir leid!","Oops!":"Hoppla!","Oh no!":"O nein!","Good morn\
-ing…":"Guten Morgen …","Yum!":"Lecker!","BOO!":"BUH!","That is two coins.":"Das macht zwei Münzen.","I nearly had it. Since 1904.":"Ich hatte es fast. Seit 1904.","The moon is\
- a lamp.":"Der Mond ist eine Lampe.","You owe me ten coins.":"Du schuldest mir zehn Münzen.","You are always wrong.":"Du hast immer unrecht.","Three.":"Drei.","Two.":"Zwei.","Only\
- for the pure of heart.":"Nur für die, die reinen Herzens sind.","Four.":"Vier.","Five.":"Fünf.","That one is a bin.":"Das da ist ein Mülleimer.","It has a hat.":"Es hat einen H\
-ut.","It was never three.":"Es waren nie drei.","Finally we agree.":"Endlich sind wir uns einig.","I am a brick.":"Ich bin ein Ziegel.","I am the weather.":"Ich bin das Wetter.","W\
-as that the second one?":"War das der zweite?","Missed again.":"Wieder daneben.","Missed.":"Daneben.","Got it!":"Ich hab ihn!","It was THIS big!":"SO groß war er!","Me?!":"Ich?!",
-"It was YOU!":"DU warst das!","Our take on OpenCode: a small house on two legs, and somebody is home":"Unsere Version von OpenCode: ein kleines Haus auf zwei Beinen, und es ist jem\
-and zu Hause","the OpenCode logo":"das Logo von OpenCode","the OpenCode project":"dem OpenCode-Projekt","We have a pool now.":"Wir haben jetzt einen Pool.","Pie from the window sil\
-l":"Kuchen von der Fensterbank","Very big pickle":"Sehr große Gurke",Sandwich:"Sandwich","Soup of the day":"Tagessuppe","Noodles to take away":"Nudeln zum Mitnehmen",Telescope:"Te\
-leskop","Watering can":"Gießkanne","His own key":"Sein eigener Schlüssel","Welcome mat":"Fußmatte",Record:"Schallplatte","Lost domino":"Verlorener Domino","Just the house":"Nur \
-das Haus",Weathercock:"Wetterhahn",Aerial:"Antenne","A cat on the roof":"Eine Katze auf dem Dach","Washing day":"Waschtag","House number":"Hausnummer",Curtains:"Vorhänge",Ivy:"Efe\
-u","Open for business":"Geöffnet","Somebody is stuck in the chimney":"Jemand steckt im Schornstein",Wreath:"Kranz","Lucky horseshoe":"Glückshufeisen",Lovebirds:"Turteltauben","St\
-ork and nest":"Storch mit Nest","Easter ears":"Osterohren",Parasol:"Sonnenschirm","Swallows, about to leave":"Schwalben kurz vor dem Abflug","She missed the turn":"Sie hat die Kurv\
-e nicht gekriegt","Firework stand":"Feuerwerksständer","Love lock":"Liebesschloss",Birdhouse:"Vogelhaus","Easter rabbit":"Osterhase","Beach hut":"Strandhütte","Tree house":"Baumh\
-aus","Haunted house":"Spukhaus",Igloo:"Iglu","Gingerbread house":"Lebkuchenhaus","Arcade machine":"Spielautomat","Fridge with a light in it":"Kühlschrank mit Licht drin","Safe hou\
-se":"Tresorhaus",Paper:"Papier",Night:"Nacht",Oak:"Eiche",Barn:"Scheune",Harbour:"Hafen",Plum:"Pflaume",Gold:"Gold","Have somebody in":"Jemanden hereinbitten","Throw a house party":"\
-Eine Hausparty geben","Take the train":"Mit dem Zug fahren","Play the accordion":"Akkordeon spielen","Clear the path":"Den Weg räumen","Declare himself open":"Sich für eröffnet er\
-klären","He sees it now":"Jetzt sieht er es","It is raining, but only in there, and it is green":"Es regnet, aber nur da drin, und zwar grün","A light for the ships":"Ein Licht f\
-ür die Schiffe","Somebody out there is looking for the way home":"Da draußen sucht jemand den Weg nach Hause","How do I leave this":"Wie komme ich hier raus","It is easy to get i\
-n":"Reinkommen ist leicht","The magic word":"Das Zauberwort","You have to ask properly":"Man muss richtig fragen","Now there are two":"Jetzt gibt es zwei","Open source means that a\
-nybody may do this to him":"Open Source heißt, dass das jeder mit ihm machen darf","Bigger on the inside":"Innen größer","How many fit in there?":"Wie viele passen da rein?","On\
- chicken legs":"Auf Hühnerbeinen","He has a relative in the woods":"Er hat eine Verwandte im Wald","Huff, and also puff":"Husten und auch prusten","His third cousin was made of st\
-raw":"Sein Cousin dritten Grades war aus Stroh","Across the courtyard":"Über den Hof hinweg","It is hot, he has nothing to do, and there are other windows":"Es ist heiß, er hat ni\
-chts zu tun, und es gibt noch andere Fenster","One of these times":"Irgendwann klappt es","He is quicker than a hammer":"Er ist schneller als ein Hammer","He is behind you":"Er ist\
- hinter dir","The window is just the right size for a small theatre":"Das Fenster ist genau richtig für ein kleines Theater","The window seat":"Der Fensterplatz","Not every house \
-stays where it is":"Nicht jedes Haus bleibt, wo es ist","There are other tenants":"Es gibt noch andere Mieter","Going up?":"Fährst du hoch?","Forty degrees":"Vierzig Grad","Somebo\
-dy has to do the washing":"Einer muss ja die Wäsche machen","Indoor pool":"Hallenbad","He left the tap running":"Er hat den Hahn laufen lassen","Whatever this is":"Was auch immer \
-das ist","Somebody painted him with an apple in the way":"Jemand hat ihn gemalt, mit einem Apfel davor","All the way down":"Immer weiter hinein","What does a house with somebody in\
- it have in it?":"Was ist in einem Haus, in dem jemand ist?","Wait for it":"Warte nur","There is a handle on the side, and a tune you know":"An der Seite ist eine Kurbel, und die M\
-elodie kennst du","Read it before you press enter":"Lies es, bevor du Enter drückst","The shortest way to a very big garden":"Der kürzeste Weg zu einem sehr großen Garten","The \
-best colleague he has":"Sein bester Kollege","It never says a word, and it is always right":"Sagt nie ein Wort und hat immer recht","Yes, it runs on him":"Ja, es läuft auf ihm","I\
-t runs on everything with a screen":"Es läuft auf allem, was einen Bildschirm hat","Can we have it back?":"Können wir ihn wiederhaben?","The children next door have a good left f\
-oot":"Die Nachbarskinder haben einen guten linken Fuß",Wherefore:"Warum bist du Nook?","A window, a moon, and somebody below with a lute":"Ein Fenster, ein Mond und unten jemand m\
-it einer Laute","We missed you today":"Wir haben dich heute verpasst","He was in the whole day":"Er war den ganzen Tag da","Semi-detached":"Doppelhaushälfte","A room with a view":"\
-Zimmer mit Aussicht","One for every day":"Für jeden Tag eins","Dress him warmly, and count to twenty-four":"Zieh ihn warm an und zähl bis vierundzwanzig","Through the wardrobe":"\
-Durch den Schrank","In the cold months the wardrobe is longer than it looks":"In den kalten Monaten ist der Schrank tiefer, als er aussieht","Left out to cool":"Zum Abkühlen rausge\
-stellt","Give him 10 pies":"Gib ihm 10 Kuchen","Ding dong ditch":"Klingelstreich","Ring his doorbell 25 times":"Klingle 25-mal bei ihm","Open house":"Tag der offenen Tür","Give hi\
-m the welcome mat 5 times":"Gib ihm 5-mal die Fußmatte","Best kept window box":"Der schönste Blumenkasten","Give him the watering can 5 times":"Gib ihm 5-mal die Gießkanne","Und\
-er one roof":"Unter einem Dach","Try on everything for the roof":"Probiere alles fürs Dach an","Moving house":"Umzug","Read the manual":"Lies das Handbuch","Find how to leave, how\
- to ask, the other one and the empty lot":"Finde, wie man rauskommt, wie man fragt, den anderen und das leere Grundstück","Seven coats of paint":"Sieben Schichten Farbe","On the r\
-oof":"Auf dem Dach","On the front":"An der Fassade","It ends well. They get a bigger kitchen.":"Es geht gut aus. Sie kriegen eine größere Küche.","Chapter one: the door. Chapter\
- two: the window.":"Kapitel eins: die Tür. Kapitel zwei: das Fenster.","The butler lived in the wall the whole time.":"Der Butler wohnte die ganze Zeit in der Wand.","A thriller a\
-bout damp. I could not put it down.":"Ein Thriller über Feuchtigkeit. Ich konnte ihn nicht weglegen.","It says: location, location, location.":"Da steht: Lage, Lage, Lage.","The c\
-at did it. The one on the roof.":"Die Katze war es. Die auf dem Dach.","$! Behind you!":"$! Hinter dir!","Come in and sit down.":"Komm rein und setz dich.","I saw everything.":"Ich\
- hab alles gesehen.","I had the light on.":"Ich hatte das Licht an.","It is open. Mind the step.":"Es ist offen. Vorsicht, Stufe.","That was two tickets.":"Das waren zwei Fahrkarte\
-n.","That was not the bathroom.":"Das war nicht das Badezimmer.","There is somebody in here.":"Hier ist jemand drin.","Semi-detached. Very sought after.":"Doppelhaushälfte. Sehr ge\
-fragt.","Lovely view up there. Terrible heating.":"Schöne Aussicht da oben. Furchtbare Heizung.","And no neighbours at all.":"Und gar keine Nachbarn.","Nobody about. More soup for\
- me.":"Keiner da. Mehr Suppe für mich.","Is this a bad time?":"Komme ich ungelegen?","Never. Mind the step.":"Nie. Vorsicht, Stufe.","This one is for you. It is not a hat. I check\
-ed.":"Das ist für dich. Es ist kein Hut. Ich hab nachgesehen.","A small surprise, and it has your name on it.":"Eine kleine Überraschung, und dein Name steht drauf.","No rush. Bu\
-t there is a parcel for you.":"Keine Eile. Aber da ist ein Päckchen für dich.","Honk. Your parcel. I only bit it once.":"Honk. Dein Päckchen. Ich hab nur einmal reingebissen.","\
-Your parcel. I did not swallow it. It was hard.":"Dein Päckchen. Ich hab es nicht verschluckt. Das war schwer.","A parcel for you. Very good corners.":"Ein Päckchen für dich. Sehr\
- gute Ecken.","Air mail for you.":"Luftpost für dich.","It did not fit through my door. So it must be yours.":"Es passte nicht durch meine Tür. Dann ist es wohl deins.","A parcel\
- for you!":"Ein Päckchen für dich!","A dragon! Stand behind me!":"Ein Drache! Stellt euch hinter mich!","Woof!":"Wuff!","Shoo!":"Husch!","That is not my lance.":"Das ist nicht me\
-ine Lanze.","Good boy.":"Guter Junge.","Oh! The king!":"Oh! Der König!","Halt! Who went there?":"Halt! Wer war da?","Halt! Who goes there?":"Halt! Wer da?","Oh, it is you. You may\
- pass.":"Oh, du bist es. Du darfst durch.","Me!":"Ich!","Arise! From now on you are a knight.":"Erhebe dich! Von nun an bist du ein Ritter.","Fortune cookie":"Glückskeks","Paper h\
-at":"Papierhut","Palette cookie":"Palettenkeks","Paper clip":"Büroklammer",Beret:"Baskenmütze","Memory stick":"RAM-Riegel","Little fan":"Kleiner Ventilator","Use every kind of th\
-ing you are given":"Benutze jede Sorte Ding, die du bekommst","Click 100 times":"Klicke 100 Mal","Break off 10 naps":"Unterbrich 10 Nickerchen","Team work":"Teamarbeit","Hat trick":"\
-Hattrick","Photo finish":"Fotofinish","Win a race":"Gewinne ein Rennen","Safe hands":"Sichere Hände","Save a shot at the goal":"Halte einen Schuss aufs Tor",Encore:"Zugabe","Play \
-in the band":"Spiele in der Band mit","Top heavy":"Kopflastig","Be part of a tower":"Sei Teil eines Turms","To the rescue":"Zur Rettung","Be heroes together":"Seid zusammen Helden",
-"One more page":"Noch eine Seite","Listen to a story together":"Hört zusammen eine Geschichte","Round the fire":"Rund ums Feuer","Sit at the campfire with the others":"Sitze mit d\
-en anderen am Lagerfeuer","A nest":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort.","I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excus\
-e me?":"Wie bitte?","Mine.":"Meins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My\
- nest, my rules.":"Mein Nest, meine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","I was just leaving.":"Ich wollte gera\
-de gehen.","Hm. Nobody.":"Hm. Niemand da.","A mallard with manners. He brings back what Gus took":"Eine Stockente mit Manieren. Er bringt zurück, was Gus genommen hat","At last, a\
- proper pond.":"Endlich ein ordentlicher Teich.",Peas:"Erbsen","Cucumber sandwich":"Gurkensandwich","Cherry tart":"Kirschtörtchen","His post":"Seine Post","Long novel":"Langer Rom\
-an","Flat stone":"Flacher Stein","Paper boat":"Papierboot","Croquet ball":"Krocketkugel",Brush:"Bürste",Cravat:"Krawattentuch",Pearls:"Perlen","Bowler hat":"Melone",Cap:"Schirmmüt\
-ze",Deerstalker:"Deerstalker","Straw boater":"Strohhut",Sparkler:"Wunderkerze","A rose, held with care":"Eine Rose, vorsichtig gehalten","A frog who likes it there":"Ein Frosch, de\
-m es dort gefällt","Egg cosy":"Eierwärmer","Knotted handkerchief":"Taschentuch mit Knoten","A leaf that fell on him":"Ein Blatt, das auf ihn gefallen ist","A bat, asleep":"Eine F\
-ledermaus, sie schläft","Bottle of bubbly":"Flasche Sekt","Jack of hearts":"Herzbube","A whole pond":"Ein ganzer Teich",Carrot:"Karotte","Bathing suit of 1900":"Badeanzug von 1900",
-Scarecrow:"Vogelscheuche",Phantom:"Phantom",Nutcracker:"Nussknacker","Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"Fliegerass","Swan, one day":"Schwan, eines Tages","The ma\
-sked mallard":"Der maskierte Erpel","Real devil":"Echter Teufel","Duke with a wig":"Herzog mit Perücke",Mallard:"Stockente","Brown, like his mother":"Braun, wie seine Mutter",Tufted:"\
-Reiherente",Mandarin:"Mandarinente","Play the violin":"Geige spielen","Be the devil for once":"Einmal der Teufel sein","Dive in":"Hineinspringen","Walk the red carpet":"Über den ro\
-ten Teppich gehen","Have tea":"Tee trinken","Throw down the glove":"Den Handschuh hinwerfen","Share his bread":"Sein Brot teilen","Bring back what Gus took":"Zurückbringen, was Gus\
- genommen hat","Duck, or rabbit":"Ente oder Hase","An old picture has two answers":"Ein altes Bild hat zwei Antworten","Made in 1739":"Gebaut 1739","Somebody in France built one th\
-at could eat":"Jemand in Frankreich baute eine, die fressen konnte","Lost at sea":"Auf See verloren","A ship lost a box in 1992, and they are still arriving":"Ein Schiff verlor 199\
-2 eine Kiste, und sie kommen immer noch an","Number seven":"Nummer sieben","There is a game like this at the fair":"So ein Spiel gibt es auf dem Jahrmarkt","A dip before breakfast":"\
-Ein Bad vor dem Frühstück","Some people keep it in the bank. He swims in it":"Manche bringen es auf die Bank. Er schwimmt darin","The name is Dunk":"Mein Name ist Dunk","Shaken, \
-and he would rather not have been":"Geschüttelt, und das wäre er lieber nicht gewesen","She does not say much":"Sie sagt nicht viel","He has met somebody. She is a bit wooden":"E\
-r hat jemanden kennengelernt. Sie ist etwas hölzern","The case of the wet feet":"Der Fall der nassen Füße","Somebody has been here, and left tracks":"Jemand war hier und hat Spu\
-ren hinterlassen","The last plane":"Das letzte Flugzeug","There is fog, and somebody has to stay":"Es ist neblig, und jemand muss bleiben",Manners:"Manieren","He never goes out wit\
-hout his umbrella":"Ohne seinen Schirm geht er nie aus dem Haus","He went for a swim":"Er ging schwimmen","It is a hot day in Derbyshire":"Es ist ein heißer Tag in Derbyshire","On\
-e more song":"Noch ein Lied","The water is rising, and he plays on":"Das Wasser steigt, und er spielt weiter","There was room for two":"Es war Platz für zwei","It is only a door, \
-but it floats":"Es ist nur eine Tür, aber sie schwimmt","The other Dunk":"Der andere Dunk","Even a gentleman has another side. He keeps it in a bottle":"Auch ein Gentleman hat ein\
-e andere Seite. Er hat sie in einer Flasche","The dance of the rolls":"Der Tanz der Brötchen","Two forks, two rolls, and time until dinner":"Zwei Gabeln, zwei Brötchen und Zeit bi\
-s zum Essen","A perfectly normal walk":"Ein völlig normaler Gang","There is a ministry for this":"Dafür gibt es ein Ministerium","No room, no room":"Kein Platz, kein Platz","It i\
-s always six o'clock there":"Dort ist es immer sechs Uhr","After you":"Nach dir","There is a puddle in the way of somebody small":"Eine Pfütze ist jemand Kleinem im Weg","Things f\
-all down":"Dinge fallen herunter","He sits under a tree and thinks of nothing":"Er sitzt unter einem Baum und denkt an nichts","A mistake on the sign":"Ein Fehler auf dem Schild","\
-It is the season for something. But for what?":"Es ist Saison für etwas. Aber wofür?","The most famous photograph":"Das berühmteste Foto","Something has been seen in the loch":"\
-Im See wurde etwas gesehen","That is the question":"Das ist die Frage","He has an egg, a collar and a great deal to say":"Er hat ein Ei, einen Kragen und sehr viel zu sagen","The w\
-ind has turned":"Der Wind hat gedreht","When it does, he takes his umbrella and goes":"Wenn er das tut, nimmt er seinen Schirm und geht","Every day at eleven":"Jeden Tag um elf","I\
-t starts at the lift and ends at the fountain":"Es beginnt am Aufzug und endet am Brunnen","Good heavens":"Du meine Güte","Something large and yellow is in the harbour":"Etwas Gro\
-ßes und Gelbes ist im Hafen","Somebody said duck":"Jemand hat Ente gesagt","Higher than ducks go":"Höher, als Enten fliegen","One of a kind":"Einzigartig","He needs something war\
-m to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","The same, in white":"Dasselbe in Weiß","Dress him for the snow, and he has company soon":"Zieh ih\
-n für den Schnee an, und bald hat er Gesellschaft","It was a puddle yesterday":"Gestern war es noch eine Pfütze","He needs something warm to wear, and he should have looked first":"\
-Er braucht etwas Warmes zum Anziehen und hätte vorher hinsehen sollen","When the clock strikes twelve":"Wenn die Uhr zwölf schlägt","Dress him warmly, and wait until the toys wa\
-ke up":"Zieh ihn warm an und warte, bis die Spielsachen aufwachen","One, two, three, and bow":"Eins, zwei, drei und verbeugen","A duke has to know the steps":"Ein Herzog muss die S\
-chritte kennen","Lost and found":"Fundbüro","Let him bring back your key 5 times":"Lass dir 5-mal deinen Schlüssel von ihm zurückbringen","Better than bread":"Besser als Brot","\
-Give him 10 helpings of peas":"Gib ihm 10 Portionen Erbsen","Yours sincerely":"Hochachtungsvoll","Give him his post 5 times":"Gib ihm 5-mal seine Post","Tea at four":"Tee um vier",
-"Have tea with him 10 times":"Trink 10-mal Tee mit ihm","I beg your pardon":"Ich bitte um Verzeihung","A life at sea":"Ein Leben auf See","See him with the band, on the door and am\
-ong the lost ones":"Sieh ihn mit der Kapelle, auf der Tür und unter den Verlorenen","He takes it off to nobody":"Er zieht ihn vor niemandem","Every duck on the pond":"Jede Ente au\
-f dem Teich","Dear sir, your goose is in my pond again.":"Sehr geehrter Herr, Ihre Gans ist schon wieder in meinem Teich.","My aunt writes. She has been to a lake.":"Meine Tante sc\
-hreibt. Sie war an einem See.","They thank me for the shoe. It was no trouble.":"Man dankt mir für den Schuh. Es war keine Mühe.","With the kindest regards, and one feather.":"Mi\
-t den herzlichsten Grüßen und einer Feder.","An invitation! It says to bring no bread.":"Eine Einladung! Man soll kein Brot mitbringen.","It is from Gus. It says honk.":"Sie ist \
-von Gus. Da steht: Honk.","This came for you. I have not opened it.":"Das kam für dich an. Ich habe es nicht geöffnet.","I signed for it. I hope that was all right.":"Ich habe da\
-für unterschrieben. Ich hoffe, das war recht.","Ah yes. Wings.":"Ach ja. Flügel.","I beg your pardon!":"Ich muss doch sehr bitten!","No harm done.":"Nichts passiert.","That was o\
-n purpose, was it?":"Das war Absicht, ja?","Oh?":"Oh?","Pardon me! Behind you!":"Verzeihung! Hinter dir!","Are you hurt?":"Bist du verletzt?","Gus. Really.":"Gus. Also wirklich.","\
-Well played.":"Gut gespielt.","Sir, this cannot go on.":"Mein Herr, so geht das nicht weiter.","I brought a second one.":"Ich habe einen zweiten mitgebracht.","I shall take that as\
- an apology.":"Ich werte das als Entschuldigung.","Would you care for some bread?":"Möchtest du etwas Brot?","Please, have mine as well.":"Bitte, nimm meins auch noch.","Why?":"Wa\
-rum?","I have time.":"Ich habe Zeit.","Thank you, Gus.":"Danke, Gus.",Gus:"Gus","I believe this is yours.":"Ich glaube, das gehört dir.","Same time tomorrow.":"Morgen um dieselbe \
-Zeit.","Good heavens.":"Du meine Güte.","Lovely chap. Hardly said a word.":"Netter Kerl. Hat kaum ein Wort gesagt.","Somebody said duck. I said: yes?":"Jemand hat Ente gesagt. Ich\
- sagte: ja, bitte?","One does feel rather small up there.":"Man fühlt sich recht klein dort oben.","I waved. Nobody was in.":"Ich habe gewinkt. Es war niemand da.","Oh, a pond!":"\
-Oh, ein Teich!","It was three centimetres deep.":"Er war drei Zentimeter tief.","A llama who sees nothing, and knows the way":"Ein Lama, das nichts sieht und den Weg kennt","Is it \
-raining?":"Regnet es?",Hay:"Heu",Popcorn:"Popcorn",Comb:"Kamm","Hair clip":"Haarspange",Torch:"Taschenlampe","Thick book":"Dickes Buch",Dart:"Dartpfeil","Pan pipes":"Panflöte","Ol\
-d map":"Alte Landkarte","Just wool":"Nur Wolle",Bell:"Glocke",Tie:"Krawatte",Pompoms:"Bommeln","Sunglasses, to be safe":"Sonnenbrille, zur Sicherheit",Bow:"Schleife",Lampshade:"Lam\
-penschirm",Curlers:"Lockenwickler",Headlamp:"Stirnlampe","Hat from the Andes":"Mütze aus den Anden","A bird who lives there now":"Ein Vogel, der jetzt dort wohnt","More ears":"Noc\
-h mehr Ohren","Acorn cap":"Eichelhut","Mirror ball":"Discokugel",Bee:"Biene","Easter egg":"Osterei","Ghost, holes in the wrong place":"Gespenst, Löcher an der falschen Stelle","Ru\
-g from the old palace":"Teppich aus dem alten Palast","Fresh from the barber":"Frisch vom Friseur","In disguise":"Verkleidet",Piñata:"Piñata",Astronaut:"Astronaut","Captain Whats\
-that":"Captain Wasndas","The guard":"Der Wachmann",Rust:"Rost",Cream:"Creme","Milk and chocolate":"Milch und Schokolade",Grey:"Grau",Coal:"Kohle","Play the pan pipes":"Panflöte spi\
-elen","Get the carpet out":"Den Teppich holen","Sing the king's songs":"Die Lieder des Königs singen",Spit:"Spucken","Show us your eyes":"Zeig uns deine Augen","Walk backwards":"R\
-ückwärts gehen","Lead the way":"Vorangehen","Say hello to somebody":"Jemanden begrüßen","Play blind man's buff":"Blinde Kuh spielen","Aim at nobody":"Auf niemanden zielen","A r\
-elative of somebody":"Irgendwessen Verwandter","Some families have one like this, and nobody can follow a word":"In manchen Familien gibt es so einen, und niemand versteht ein Wort",
-"He used to be somebody":"Er war einmal jemand","He was important once, until he drank from the wrong bottle":"Früher war er wichtig, bis er aus der falschen Flasche trank","The b\
-est player of 1997":"Der beste Spieler von 1997","It really was good at one thing, and it was not kind to him":"Eins konnte es wirklich gut, und nett zu ihm war es nicht","Those re\
-sponsible":"Die Verantwortlichen","They have been replaced at great expense":"Sie wurden unter großem Aufwand ersetzt","Such a drama":"So ein Drama","Every group chat has one of t\
-hese":"In jeder Chatgruppe gibt es so einen","Which way?":"Wo geht es lang?","A doctor who talked to animals knew one with two heads":"Ein Doktor, der mit Tieren sprach, kannte ein\
-s mit zwei Köpfen","Blind, as it should be":"Blind, wie es sich gehört","She stands on the courthouse, and she can't see either":"Sie steht auf dem Gericht und kann auch nichts s\
-ehen","Three goes":"Drei Versuche","There is a party, and something colourful hangs over it":"Es ist ein Fest, und etwas Buntes hängt darüber","Across the road":"Über die Straße",
-"Four of them, a zebra crossing, and a street in London":"Vier von ihnen, ein Zebrastreifen und eine Straße in London","They came for the ruins":"Sie kamen wegen der Ruinen","A fa\
-mous old city in the mountains. Somebody is in the way":"Eine berühmte alte Stadt in den Bergen. Jemand steht im Bild","It still flies":"Er fliegt noch","It is somewhere under his\
- fringe, rolled up":"Er liegt irgendwo unter seinen Fransen, aufgerollt","Somebody had to":"Einer musste es tun","Has the floor always been so clean?":"War der Boden schon immer so\
- sauber?","Let it down":"Lass es herunter","There is a tower without stairs":"Es gibt einen Turm ohne Treppe","Only the ends, please":"Nur die Spitzen, bitte","It would take somebo\
-dy small, and very quick":"Dafür müsste jemand klein sein, und sehr schnell","Nobody told him":"Niemand hat es ihm gesagt","You only fall once you look down":"Man fällt erst, wen\
-n man nach unten schaut","A nice quiet walk":"Ein schöner ruhiger Spaziergang","He has never had an accident, he says":"Er hatte noch nie einen Unfall, sagt er","More of it":"Mehr\
- davon","There is a fever, and only one thing helps":"Es gibt ein Fieber, und nur eins hilft dagegen","He has left the building":"Er hat das Haus verlassen","That fringe goes the o\
-ther way, too":"Die Fransen gehen auch andersherum","One loose end":"Ein loser Faden","It should have been left alone":"Man hätte ihn in Ruhe lassen sollen","This town is not big \
-enough for him and a cactus":"Diese Stadt ist zu klein für ihn und einen Kaktus","Somebody was born, and everybody has to see it":"Jemand wurde geboren, und alle müssen es sehen",
-"Without looking":"Ohne hinzusehen","Grandmasters do it with a blindfold":"Großmeister machen es mit verbundenen Augen","The first line, please":"Die erste Zeile, bitte","He has a\
-n appointment about his eyes":"Er hat einen Termin wegen seiner Augen","Pin it on":"Steck ihn an","A game for birthdays, and he is good at the first half":"Ein Spiel für Geburtstag\
-e, und in der ersten Hälfte ist er gut","It was dark up there":"Es war dunkel da oben","One landed on him":"Eins ist auf ihm gelandet","Every single gate":"Jedes einzelne Tor","Dr\
-ess him for the snow, and keep out of the way":"Zieh ihn für den Schnee an und geh aus dem Weg","They told him not to":"Sie haben ihn gewarnt","Something warm to wear, a lamp post\
-, and hard frost":"Etwas Warmes zum Anziehen, eine Laterne und strenger Frost","On duty":"Im Dienst","They are not allowed to laugh":"Sie dürfen nicht lachen","It is in there some\
-where":"Er steckt da irgendwo drin","Give him a comb 5 times":"Gib ihm 5-mal einen Kamm","It tickles":"Es kitzelt","Feed him 10 cactuses":"Füttere ihn mit 10 Kakteen","So that is \
-what it looks like":"So sieht das also aus","Give him a hair clip 5 times":"Gib ihm 5-mal eine Haarspange","From the high mountains":"Vom hohen Gebirge","Have him play the pan pipe\
-s 10 times":"Lass ihn 10-mal Panflöte spielen","What was that?":"Was war das?","With his eyes shut":"Mit geschlossenen Augen","See him play chess, judge and swing a stick":"Sieh i\
-hn Schach spielen, richten und einen Stock schwingen","He says they all look the same":"Er sagt, sie sehen alle gleich aus","The whole herd":"Die ganze Herde","It smells like a sad\
- ending.":"Es riecht nach einem traurigen Ende.","Chapter one: paper. Chapter two: more paper.":"Kapitel eins: Papier. Kapitel zwei: mehr Papier.","I read it twice. It was a menu.":"\
-Ich habe es zweimal gelesen. Es war eine Speisekarte.","Very moving. I may have held it upside down.":"Sehr ergreifend. Vielleicht hielt ich es verkehrt herum.","It is about a llam\
-a. They all are.":"Es geht um ein Lama. Das tun sie alle.","A good book. A little dry.":"Ein gutes Buch. Ein bisschen trocken.","Here. I think it is a letter. Or a cat.":"Hier. Ich\
- glaube, es ist ein Brief. Oder eine Katze.","This was in front of my nose. It is yours, probably.":"Das lag vor meiner Nase. Es gehört dir, vermutlich.","Is something on?":"Läuft\
- gerade etwas?","Behind you! Or in front!":"Hinter dir! Oder vor dir!","That was the lamp.":"Das war die Lampe.","I saw that coming.":"Das habe ich kommen sehen.","Everybody behind\
- me. I know the way.":"Alle hinter mich. Ich kenne den Weg.","So. Here we are.":"So. Da sind wir.","This is a wall.":"Das ist eine Wand.","And what a wall!":"Und was für eine Wand!",
-"Good day, $!":"Guten Tag, $!","I am $.":"Ich bin $.","Yes. $. You have changed.":"Ja. $. Du hast dich verändert.","I give up.":"Ich gebe auf.","And if you see $, say hello.":"Und\
- wenn du $ siehst, sag schöne Grüße.","$! There you are.":"$! Da bist du ja.","You there! I have had enough.":"Du da! Mir reicht es.","Let that be a lesson to you.":"Lass dir da\
-s eine Lehre sein.","I am it. No peeking!":"Ich bin dran. Nicht gucken!","Ready or not!":"Ich komme!","Hm. A cushion.":"Hm. Ein Kissen.","Somebody left a coat here.":"Da hat jemand\
- einen Mantel liegen lassen.","Got you, $!":"Hab dich, $!","You are very quiet today.":"Du bist heute sehr still.","Pin the tail on it, they said.":"Steck den Schwanz dran, haben s\
-ie gesagt.","There. A perfect fit.":"So. Passt genau.","What did I pin it on?":"Woran habe ich ihn gesteckt?","Ah. That is where I left it.":"Ah. Da habe ich ihn also gelassen.","S\
-till there.":"Noch da.","Very dark up there. As usual.":"Sehr dunkel da oben. Wie immer.","Somebody should put a lamp up.":"Jemand sollte da oben eine Lampe aufhängen.","I can see\
- my house from here!":"Ich kann mein Haus von hier sehen!","It was a very nice house.":"Es war ein sehr schönes Haus.","Nobody noticed.":"Niemand hat es gemerkt."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+Alle zurück nach Hause",forgetHelp:"Nachdem du sie herumgezogen hast",forgetDo:"Schicken"},texts:{"A small boulder with a big hat":"Ein kleiner Felsbrocken mit einem großen Hut",
+"the mascot of Basalt":"das Maskottchen von Basalt","the Basalt project":"dem Projekt Basalt","Ember crystal":"Glut­kristall","Frost crystal":"Frost­kristall",Amethyst:"Amethyst",
+"Slice of cake":"Stück Kuchen","Mug of lava":"Becher Lava",Scroll:"Schriftrolle",Marshmallow:"Marshmallow",Star:"Stern",Present:"Geschenk",Book:"Buch","Strange mushroom":"Seltsame\
+r Pilz","Sleeping pebble":"Schlafender Kiesel","Orange hat":"Oranger Hut","Woolly hat":"Wollmütze","Frost hat":"Frosthut","Santa hat":"Weihnachts­mütze","Straw hat":"Strohhut","\
+Party hat":"Partyhut","Apprentice hat":"Lehrlings­hut","Top hat":"Zylinder","Miner helmet":"Grubenhelm","Pilgrim hat":"Pilgerhut",Flowers:"Blumen",Crown:"Krone","No hat":"Kein Hut",
+"Midnight hat":"Mitternachts­hut","Meadow hat":"Wiesenhut","Hat with ears":"Hut mit Ohren","Hat of leaves":"Blätterhut","Pumpkin head":"Kürbiskopf","Blue scarf":"Blauer Schal","\
+Bow tie":"Fliege",Amulet:"Amulett","Jester collar":"Narrenkragen",Neckerchief:"Halstuch","Golden bell":"Goldglöckchen","Flower garland":"Blumenkranz","Potion on a cord":"Trank an \
+der Schnur","Long beard":"Langer Bart","Ember staff":"Glutstab","Lantern staff":"Laternen­stab","Ice staff":"Eisstab","Candy cane":"Zucker­stange","Living staff":"Lebender Stab",
+"Amethyst staff":"Amethyst­stab","Moon staff":"Mondstab","Heart staff":"Herzstab","Ice lolly staff":"Eis-am-Stiel-Stab",Overgrown:"Zu­gewachsen","Hooded knight":"Ritter mit Kapuz\
+e","Rock hero":"Felsenheld","Disco ball":"Discokugel","Rose crystal":"Rosen­kristall","Cactus in bloom":"Blühender Kaktus","Fresh from the egg":"Frisch aus dem Ei","Beach ball":"\
+Wasserball",Acorn:"Eichel","Bubbling cauldron":"Brodelnder Kessel",Snowman:"Schneemann","Christmas pudding":"Plum­pudding","Star postie":"Sternen­bote","Court wizard":"Hofzaubere\
+r","Court jester":"Hofnarr","The king":"Der König","Knight on a horse":"Ritter zu Pferd",Admiral:"Admiral",Castle:"Burg",Minstrel:"Spielmann","Throne room":"Thronsaal","The other \
+end of it":"Das andere Ende","A knight has to practise":"Ein Ritter muss üben","Land in sight":"Land in Sicht","The admiral is looking for an island":"Der Admiral sucht eine Insel",
+"One shot for the king":"Ein Schuss für den König","A castle has its own way to say good day":"Eine Burg sagt auf ihre Art Guten Tag","Requests are not taken":"Keine Musikwünsche",
+"The minstrel only knows one song":"Der Spielmann kann nur ein Lied","By order of the king":"Auf Befehl des Königs","It is a very long letter":"Es ist ein sehr langer Brief","His \
+Majesty is not impressed":"Seine Majestät ist nicht beeindruckt","The bird has practised for days":"Der Vogel hat tagelang geübt","Five at once":"Fünf auf einmal","The jester ha\
+s something up his sleeve":"Der Hofnarr hat etwas im Ärmel","He saw it coming":"Er hat es kommen sehen","The ball on his staff knows more than he does":"Die Kugel auf seinem Stab \
+weiß mehr als er",Lava:"Lava","Blue flame":"Blaue Flamme","Green flame":"Grüne Flamme","Violet flame":"Violette Flamme","Shake the ground":"Den Boden erschüttern","Roll along":"\
+Losrollen","Be the boulder":"Der Felsbrocken sein","Load a model":"Ein Modell laden","Juggle sparks":"Funken jonglieren","Light a campfire":"Ein Lagerfeuer machen","You shall not p\
+ass":"Du kommst nicht vorbei","On a bridge, long ago":"Auf einer Brücke, vor langer Zeit","Went the distance":"Über die volle Distanz","All those stairs":"All diese Stufen","From\
+ an island":"Von einer Insel","It is, after all, an easter egg":"Es ist schließlich ein Osterei","The sword in the stone":"Das Schwert im Stein","Only one can pull it out":"Nur ei\
+ner kann es herausziehen","The temple of the boulder":"Der Tempel des Felsbrockens",Run:"Lauf","The apprentice":"Der Lehrling","He asked for help with the cleaning":"Er hat um Hilf\
+e beim Putzen gebeten","An elegant staff":"Ein eleganter Stab","From a more civilized age":"Aus zivilisierteren Tagen","All six stones":"Alle sechs Steine","Perfectly balanced":"Pe\
+rfekt ausbalanciert","One must imagine him happy":"Man muss ihn sich glücklich vorstellen","Almost at the top":"Fast oben","Flew past the moon":"Am Mond vorbeigeflogen","He phones\
+ home":"Er telefoniert nach Hause","Made a wish":"Hat sich etwas gewünscht","Catch it before it is gone":"Fang sie, bevor sie weg ist","Rock meets wall":"Fels trifft Wand","Throw \
+him at the side of the window, hard":"Wirf ihn gegen die Seite des Fensters, mit Schwung","Went to space":"War im Weltraum","Throw him straight up, out of sight":"Wirf ihn senkrech\
+t nach oben, bis er weg ist","Stop, thief":"Haltet den Dieb","Somebody wants his star":"Jemand will seinen Stern","Met the lodger":"Den Untermieter getroffen","Something lives in t\
+he hat":"In dem Hut wohnt etwas","Too hot":"Zu heiß","It gets warm in there":"Es wird warm da drin","Hit by a snowball":"Vom Schneeball getroffen","He needs a winter hat":"Er brau\
+cht einen Winterhut","Threw a party":"Hat eine Party gegeben","Everybody is invited":"Alle sind eingeladen","Really big":"Richtig groß","He heard you call him small":"Er hat gehör\
+t, dass du ihn klein genannt hast","The scarf trick":"Der Trick mit dem Schal","There is always more":"Da kommt immer noch mehr","Heard a rock joke":"Einen Steinwitz gehört","He h\
+as been practising":"Er hat geübt","Raining pebbles":"Es regnet Kiesel","Look up":"Schau nach oben","What is inside":"Was drinsteckt","A crack in the rock":"Ein Riss im Fels","The\
+ floor is lava":"Der Boden ist Lava","Everybody else would mind":"Alle anderen würde es stören","Behind you":"Hinter dir","Do you hear a fuse?":"Hörst du eine Zündschnur?","Alw\
+ays the same":"Immer dasselbe","Rock, paper, scissors":"Stein, Schere, Papier","The fifth one":"Der Fünfte","There is still room in the mountain":"Im Berg ist noch Platz","Under p\
+ressure":"Unter Druck","What coal turns into":"Was aus Kohle wird","First secret":"Erstes Geheimnis","Find one secret":"Finde ein Geheimnis","Halfway there":"Halbzeit","Find half o\
+f the secrets":"Finde die Hälfte der Geheimnisse","Nothing left to hide":"Nichts mehr zu verbergen","Find every secret":"Finde jedes Geheimnis","First meal":"Erste Mahlzeit","Give\
+ one snack":"Gib einen Snack","Good cook":"Guter Koch","Give 50 snacks":"Gib 50 Snacks","Tried everything":"Alles probiert","Give every kind of snack":"Gib jede Sorte Snack","Show \
+and tell":"Zeig mal her","Tickle fight":"Kitzelschlacht","Good throw":"Guter Wurf","Pass the ball 10 times":"Spiel den Ball 10-mal zu","Rude awakening":"Unsanft geweckt","Full hous\
+e":"Volles Haus","See five little helpers at once":"Sieh fünf kleine Helfer auf einmal","Finish 100 answers together":"Beendet zusammen 100 Antworten","Party animal":"Partylöwe",
+"Be at 5 parties with the others":"Sei mit den anderen auf 5 Partys","Best friends":"Beste Freunde","Become friends with one of the others":"Freunde dich mit einem der anderen an",
+"Thank you, thank you":"Danke, danke","Steal the show in somebody else's secret":"Stiehl jemandem in seinem Geheimnis die Show","Everybody say cheese":"Alle mal lächeln","Be in 3 \
+group photos":"Sei auf 3 Gruppenfotos","Ready or not":"Ich komme","Be the last one found at hide and seek":"Werde beim Verstecken als Letzter gefunden","Top scorer":"Torschützenkön\
+ig","Score 5 goals":"Schieß 5 Tore","Did not see it coming":"Nicht kommen sehen","Get bowled over by something big":"Lass dich von etwas Großem umrollen","Good company":"Gute Ges\
+ellschaft","Meet on 7 days in a row":"Trefft euch 7 Tage in Folge","Dressed for everything":"Für alles angezogen","Try on every outfit that is there all year":"Probiere jedes Outf\
+it an, das es das ganze Jahr gibt","Finders keepers":"Wer es findet, dem gehört es","Bring you 10 coins":"Bringt dir 10 Münzen","All grown up":"Ganz erwachsen","Reach level 20":"\
+Erreiche Level 20","Film night":"Filmabend","See all nine famous scenes":"Sieh alle neun berühmten Szenen","Served hot":"Heiß serviert","Give him 10 mugs of lava":"Gib ihm 10 Bec\
+her Lava","Campfire stories":"Lagerfeuergeschichten","Toast 5 marshmallows":"Röste 5 Marshmallows","Pebble whisperer":"Kieselflüsterer","Wake 5 sleeping pebbles":"Weck 5 schlafen\
+de Kiesel","Patience of a stone":"Geduldig wie ein Stein","Watch him stack stones 3 times":"Sieh ihm 3-mal beim Steinestapeln zu","Rock and throw":"Steinwurf","Throw him into a wal\
+l and into space":"Wirf ihn gegen eine Wand und in den Weltraum","Whoever reads this is warm-hearted.":"Wer das liest, hat ein warmes Herz.","Water the moss one. It gets grumpy.":"\
+Gieß den mit dem Moos. Der wird sonst mürrisch.","A smaller model that fits beats a bigger one that swaps.":"Ein kleineres Modell, das passt, schlägt ein größeres, das auslagert.",
+"Good answers cool slowly.":"Gute Antworten kühlen langsam ab.","Commit before you experiment.":"Erst committen, dann experimentieren.","The bug is in the line you are sure about.":"\
+Der Fehler steckt in der Zeile, bei der du sicher bist.","It is a shopping list. Hats, mostly.":"Es ist eine Einkaufsliste. Vor allem Hüte.","Rocks do not float.":"Steine schwimme\
+n nicht.","The Wildcard Pipeline chameleon":"Das Chamäleon der Wildcard Pipeline",Apple:"Apfel",Cookie:"Keks",Strawberry:"Erdbeere",Chilli:"Chili","Mug of coffee":"Becher Kaffee",
+"Pot of paint":"Farbtopf",Radio:"Radio",Dice:"Würfel",Wildcard:"Wildcard","Snow globe":"Schneekugel",Balloon:"Ballon",Mushroom:"Pilz",Leaf:"Blatt","Just scales":"Nur Schuppen","St\
+riped scarf":"Gestreifter Schal",Bandana:"Halstuch",Bumblebee:"Hummel","Propeller cap":"Propeller­mütze","Gold medal":"Gold­medaille",Ninja:"Ninja","Spider suit":"Spinnen­anzug",
+"Star glasses":"Sternen­brille",Cupid:"Amor",Ladybird:"Marien­käfer","Bunny ears":"Hasenohren","On holiday":"Im Urlaub",Toadstool:"Fliegen­pilz","Bare bones":"Nur Knochen",Fireworks:"\
+Feuerwerk","Heart glasses":"Herzbrille","Flower wreath":"Blumen­kranz","Freshly hatched":"Frisch geschlüpft","Flower necklace":"Blumen­kette","Autumn leaves":"Herbstlaub","Witch\
+ hat":"Hexenhut",Reindeer:"Rentier",Green:"Grün",Teal:"Petrol",Amber:"Bernstein",Pink:"Rosa",Violet:"Violett",Coral:"Koralle",Blue:"Blau","Hang from the top":"Von oben hängen","L\
+ose the yarn":"Das Garn verlieren","Blow a bubble":"Eine Blase machen","Paint something":"Etwas malen","Go fishing":"Angeln gehen","Party blower":"Luftrüssel",Glasses:"Brille","Sw\
+ings by":"Schwingt vorbei","Someone has been practising on his tail":"Jemand hat an seinem Schwanz geübt","Late for something":"Zu spät dran","He was in a hurry":"Er hatte es eil\
+ig","Taken for a ride":"Auf einen Ausflug mitgenommen","They only wanted to say hello":"Sie wollten nur Hallo sagen","A family outing":"Ein Familienausflug","The last one is always\
+ late":"Der Letzte ist immer zu spät","Built on his back":"Auf seinem Rücken gebaut","It was never going to hold":"Das konnte nie halten",Boo:"Buh","Something creeps up behind hi\
+m":"Etwas schleicht sich von hinten an","Not a fly":"Keine Fliege","Keep your pointer close to him":"Halte deinen Mauszeiger nah bei ihm","A strange egg":"Ein seltsames Ei","Who is\
+ in there?":"Wer ist da drin?","Runaway yarn":"Ausgerissenes Garn","It is much bigger than he is":"Es ist viel größer als er","Snowed under":"Eingeschneit","Give him the Santa ha\
+t first":"Gib ihm zuerst die Weihnachtsmütze","Shark?":"Hai?","Look closer":"Schau genauer hin","Out of the hat":"Aus dem Hut","He does not know how either":"Er weiß auch nicht, w\
+ie","Lights out":"Licht aus","Something shiny comes down":"Etwas Glänzendes kommt herunter","Paper plane":"Papierflieger","Two of them found your notes":"Zwei von ihnen haben dein\
+e Notizen gefunden","In a soap bubble":"In einer Seifenblase","Up he goes":"Und aufwärts","Rollo Claus":"Rollo Claus","The Santa hat on, and presents to bring":"Mit Weihnachtsmütz\
+e und Geschenken im Gepäck","Eyes in the dark":"Augen im Dunkeln","Someone is watching you":"Jemand beobachtet dich","Solid gold":"Reines Gold","He is worth more today":"Heute ist\
+ er mehr wert","That was not a fly":"Das war keine Fliege","He should look before he eats":"Er sollte hinsehen, bevor er frisst","That was not a rabbit":"Das war kein Kaninchen","N\
+ever trust the hat (1 of 3)":"Trau nie dem Hut (1 von 3)","It has arms":"Es hat Arme","Never trust the hat (2 of 3)":"Trau nie dem Hut (2 von 3)","On a spring":"Auf einer Feder","N\
+ever trust the hat (3 of 3)":"Trau nie dem Hut (3 von 3)","Takes his time":"Lässt sich Zeit","Everything gets very slow":"Alles wird ganz langsam","Something enormous":"Etwas Ries\
+iges","The ground shakes":"Der Boden bebt","Through the pipe":"Durch die Röhre","It comes out somewhere else":"Woanders kommt es wieder heraus","Eats all the dots":"Frisst alle Pu\
+nkte","Round and hungry":"Rund und hungrig","No internet":"Kein Internet","What he does when the connection is gone":"Was er macht, wenn die Verbindung weg ist","Secret agent":"Geh\
+eimagent","Nobody touches the floor":"Niemand berührt den Boden","Well dressed":"Gut angezogen","Try on every hat":"Probiere jeden Hut an","Never trust the hat":"Trau nie dem Hut",
+"See all three things that live in it":"Sieh alle drei Dinge, die darin wohnen","Coffee break":"Kaffeepause","Give him 10 coffees":"Gib ihm 10 Kaffee","Something bit":"Etwas hat an\
+gebissen","See him catch a fish":"Sieh zu, wie er einen Fisch fängt","Not his day":"Nicht sein Tag","See him catch nothing 5 times":"Sieh 5-mal, wie er nichts fängt","Every colou\
+r":"Jede Farbe","Try on all of his colours":"Probiere alle seine Farben an","Every wildcard is a small surprise.":"Jede Wildcard ist eine kleine Überraschung.","If in doubt, chang\
+e colour.":"Im Zweifel die Farbe wechseln.","Patience catches the fly.":"Geduld fängt die Fliege.","A capybara, and the bird that lives on him":"Ein Capybara und der Vogel, der au\
+f ihm wohnt","Slice of melon":"Stück Melone","Corn cob":"Maiskolben",Grass:"Gras",Yuzu:"Yuzu","Bowl of tea":"Schale Tee","Bucket for a bath":"Eimer für ein Bad","Sheet of music":"\
+Notenblatt",Ball:"Ball","Water lily":"Seerose",Basket:"Korb","Just the bird":"Nur der Vogel","Yuzu on top":"Yuzu obendrauf","Woolly hats":"Wollmützen",Scarf:"Schal","Santa hats":"\
+Weihnachts­mützen","Straw hats":"Strohhüte","Bath towels":"Badetücher","Garland of flowers":"Blumen­girlande","Flower crowns":"Blumen­kronen","Top hats":"Zylinder","Little be\
+ll":"Glöckchen","Party hats":"Partyhüte","Cowboy hats":"Cowboyhüte",Crowns:"Kronen","Golden bow tie":"Goldene Fliege","A rose for two":"Eine Rose für zwei","Bird's nest":"Vogel\
+nest","Easter basket":"Osterkorb","Swimming ring":"Schwimm­ring","Cape of leaves":"Umhang aus Blättern","Mummy and ghost":"Mumie und Gespenst","Frog suits":"Frosch­anzüge","Iro\
+n suits":"Eisen­anzüge","Little horns":"Kleine Hörner","Lucky pig":"Glücks­schwein","A present for you":"Ein Geschenk für dich",Butterfly:"Schmetter­ling",Bunny:"Häschen",Watermelon:"\
+Wasser­melone",Hedgehog:"Igel",Sheep:"Schaf",Brown:"Braun",Sand:"Sand",Cocoa:"Kakao",Slate:"Schiefer",Mint:"Minze",Rose:"Rose",Snow:"Schnee","Run a bath":"Ein Bad einlassen","Let \
+the bird sing":"Den Vogel singen lassen","Balance oranges":"Orangen balancieren","Do nothing":"Nichts tun","Build a tower":"Einen Turm bauen","The bus is late":"Der Bus hat Verspät\
+ung","Two of them wait in the rain":"Zwei von ihnen warten im Regen","A box of chocolates":"Eine Schachtel Pralinen","You never know what you are going to get":"Man weiß nie, was m\
+an kriegt","The big one":"Die große Welle","He has waited for this wave all his life":"Auf diese Welle hat er sein Leben lang gewartet","What is he thinking":"Was denkt er wohl","\
+Everybody comes to Paris to see him":"Alle kommen nach Paris, um ihn zu sehen","Adventure is up there":"Dort oben wartet das Abenteuer","The bird bought a few balloons":"Der Vogel \
+hat ein paar Ballons gekauft","Two lines at once":"Zwei Reihen auf einmal","Somebody drops things on him, in the right order":"Jemand lässt Dinge auf ihn fallen, in der richtigen R\
+eihenfolge","A visitor from far away":"Ein Besucher von weit her","It is black, it is tall and it says nothing":"Er ist schwarz, er ist groß und er sagt nichts","Pulls up":"Fährt \
+vor","He has a car now":"Er hat jetzt ein Auto","One noodle, two ends":"Eine Nudel, zwei Enden","A beautiful night for a plate of spaghetti":"Eine schöne Nacht für einen Teller Spa\
+ghetti","Something is coming":"Etwas kommt näher","Watch the water in the glass":"Achte auf das Wasser im Glas","A present for the city":"Ein Geschenk für die Stadt","Do not look\
+ inside":"Schau nicht hinein","An ancient wonder":"Ein antikes Wunder","He has been lying there for a very long time":"Er liegt da schon sehr lange","Never looks back":"Schaut nie \
+zurück","Cool capybaras do not":"Coole Capybaras tun das nicht","Everything is fine":"Alles ist gut","It is a bit warm in here":"Es ist ein bisschen warm hier drin","King of the p\
+ond":"König des Teichs","On the front of a very big ship":"Ganz vorn auf einem sehr großen Schiff","Everything the light touches":"Alles, was das Licht berührt","One day all thi\
+s will belong to the bird":"Eines Tages wird all das dem Vogel gehören",Enlightened:"Erleuchtet","He has let go of everything":"Er hat alles losgelassen","Slow motion at the beach":"\
+Zeitlupe am Strand","He is on duty today":"Er hat heute Dienst","High noon":"Zwölf Uhr mittags","This pond is not big enough for both":"Dieser Teich ist zu klein für beide","Dive\
+, dive, dive":"Tauchen, tauchen, tauchen","He goes below":"Er geht nach unten","The tower of yuzus":"Der Yuzu-Turm","The bird has a plan and he holds still":"Der Vogel hat einen Pl\
+an, und er hält still",Popular:"Beliebt","The bird told its friends":"Der Vogel hat es seinen Freunden erzählt","High water":"Hochwasser","He does not mind at all":"Es stört ihn \
+überhaupt nicht","One in a hundred":"Eine von hundert","It rains fruit. Catch the golden one":"Es regnet Früchte. Fang die goldene","Made friends with the wall":"Hat sich mit der\
+ Wand angefreundet","Did not come back alone":"Kam nicht allein zurück","A snowflake on his nose":"Eine Schneeflocke auf der Nase","He needs something warm to wear":"Er braucht et\
+was Warmes zum Anziehen","Snowed in":"Eingeschneit","Dress him for a whole day in the snow":"Zieh ihn für einen ganzen Tag im Schnee an","Squeaky clean":"Blitzsauber","Run him 10 \
+baths":"Lass ihm 10 Bäder ein","Tea time":"Teezeit","Give him 10 bowls of tea":"Gib ihm 10 Schalen Tee","Room for one more":"Noch Platz für einen","Open 5 baskets":"Öffne 5 Körbe",
+"End of discussion":"Ende der Diskussion","Make him sit down 5 times":"Bring ihn 5-mal zum Hinsetzen","Did not mind":"Hat ihn nicht gestört","Star of the show":"Star der Show","Se\
+e five of his famous scenes":"Sieh fünf seiner berühmten Szenen","Every coat":"Jedes Fell","Hats for two":"Hüte für zwei","It will compile when it compiles.":"Es kompiliert, we\
+nn es kompiliert.","Have you tried sitting in warm water?":"Hast du schon versucht, in warmem Wasser zu sitzen?","The bird says hi.":"Der Vogel sagt Hallo.","No rush.":"Keine Eile.",
+"Everyone is welcome here.":"Hier ist jeder willkommen.","He is not asleep. He is reviewing.":"Er schläft nicht. Er macht ein Review.","A goose. He knows what he did":"Eine Gans. \
+Er weiß, was er getan hat","Desktop Goose and Untitled Goose Game":"Desktop Goose und Untitled Goose Game",Bread:"Brot",Fish:"Fisch","Somebody's shoe":"Jemandes Schuh","A note":"E\
+in Zettel",Feather:"Feder","An egg":"Ein Ei","Bucket of water":"Eimer Wasser","Your key":"Dein Schlüssel","Just feathers":"Nur Federn","Office tie":"Büro­krawatte","Winter scarf":"\
+Winter­schal","Sailor hat":"Matrosen­mütze","Glitter top hat":"Glitzer­zylinder","Love letters":"Liebes­briefe","Rain hat and boots":"Regenhut und Stiefel","Egg shell":"Eiersc\
+hale","Cap and sunglasses":"Kappe und Sonnen­brille","Flat cap and scarf":"Schieber­mütze und Schal","Vampire cape":"Vampir­umhang","Bee suit":"Bienen­kostüm","Hero of the ni\
+ght":"Held der Nacht",Peacock:"Pfau","Dipped strawberry":"Erdbeere in Schokolade",Daisy:"Gänse­blümchen","Mother hen":"Glucke",Flamingo:"Flamingo","Fox in disguise":"Ver­kleidet\
+er Fuchs","Bed sheet ghost":"Bettlaken­gespenst",Penguin:"Pinguin","Christmas tree":"Weihnachts­baum",White:"Weiß",Greylag:"Graugans",Blossom:"Blüte",Lilac:"Flieder","Black swa\
+n":"Schwarzer Schwan","Golden goose":"Goldene Gans","Fly a round":"Eine Runde fliegen","Fly into the window":"Gegen das Fenster fliegen",HONK:"HONK",Dance:"Tanzen","Jump in a puddl\
+e":"In eine Pfütze springen","Chase somebody":"Jemanden jagen","Honk somebody awake":"Jemanden wachhupen","Steal a fish":"Einen Fisch klauen","Somebody's father":"Jemandes Vater",
+"He breathes a bit heavily today":"Er atmet heute etwas schwer","All the way to the north":"Den ganzen Weg nach Norden","A very small boy wants to see the country":"Ein sehr kleine\
+r Junge möchte das Land sehen","Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Du kennst die Regeln, und er auch","Here is Gus":"Hier \
+ist Gus","The door is locked. That will not stop him":"Die Tür ist abgeschlossen. Das hält ihn nicht auf","The crane kick":"Der Kranichtritt","If he does it right, nobody can def\
+end":"Wenn er ihn richtig macht, kann sich niemand wehren","His precious":"Sein Schatz","One ring to honk them all":"Ein Ring, sie alle zu honken","One more try":"Noch ein Versuch",
+"Mind the gap":"Vorsicht, Lücke","Singing in the puddles":"Singen in den Pfützen","What a glorious feeling":"Was für ein herrliches Gefühl","Make way":"Platz da","Somebody smal\
+l has to cross the road":"Jemand Kleines muss über die Straße","King of the skyline":"König der Skyline","He climbed the tallest building he could find":"Er ist auf das höchste \
+Haus geklettert, das er finden konnte","A very famous painting":"Ein sehr berühmtes Gemälde","It hangs in Oslo, usually without a goose":"Es hängt in Oslo, meistens ohne Gans","\
+He has your pointer":"Er hat deinen Mauszeiger","Do not leave things lying around":"Lass nichts herumliegen","Home delivery":"Lieferung nach Hause","He found it on the internet":"E\
+r hat es im Internet gefunden","Nobody knows where he got it":"Niemand weiß, woher er es hat","Everybody stay calm":"Alle ganz ruhig bleiben","Just a box":"Nur eine Kiste","Nothin\
+g to see here":"Hier gibt es nichts zu sehen","What he sees in the mirror":"Was er im Spiegel sieht","He is very sure of himself":"Er ist sehr von sich überzeugt","Swan for a day":"\
+Schwan für einen Tag","He has always wanted to dance":"Er wollte schon immer tanzen","Talk to me, goose":"Sprich mit mir, Goose","He has a need for speed":"Er braucht Geschwindigk\
+eit","Launched at the pigs":"Auf die Schweine geschossen","They took the eggs":"Sie haben die Eier geklaut","It is laughing at you":"Es lacht dich aus","Something hides in the reed\
+s":"Etwas versteckt sich im Schilf","The golden egg":"Das goldene Ei","An old story, and he is in it":"Eine alte Geschichte, und er kommt darin vor","Wrong flock":"Falscher Schwarm",
+"Every autumn they fly past":"Jeden Herbst fliegen sie vorbei","The choir":"Der Chor","They have been practising":"Sie haben geübt","A feather for you":"Eine Feder für dich","Cat\
+ch it before it lands":"Fang sie, bevor sie landet","Goose meets wall":"Gans trifft Wand","Higher than geese go":"Höher, als Gänse fliegen","First snow":"Erster Schnee","A friend\
+ made of snow":"Ein Freund aus Schnee",Honk:"Honk","Hear him honk 25 times":"Hör ihn 25-mal honken","Shoe collection":"Schuhsammlung","Give him 5 shoes":"Gib ihm 5 Schuhe","Mother\
+ goose":"Gänsemutter","Hatch 5 eggs":"Brüte 5 Eier aus","Where are my keys":"Wo sind meine Schlüssel","Let him bury your key 5 times":"Lass ihn 5-mal deinen Schlüssel vergraben",
+"Not that kind of flying":"So war das mit dem Fliegen nicht gemeint","A horrible day":"Ein schrecklicher Tag","See him steal, sneak and wave a knife":"Sieh ihn klauen, schleichen u\
+nd mit einem Messer wedeln","Every feather":"Jede Feder","Honk.":"Honk.","Your bread or your semicolons.":"Dein Brot oder deine Semikolons.","I moved one of your brackets. Good luc\
+k.":"Ich habe eine deiner Klammern verschoben. Viel Glück.","It was like that when I got here.":"Das war schon so, als ich kam.","Peace was never an option in this meeting.":"Frie\
+den war in diesem Meeting nie eine Option.","This desk is mine now.":"Dieser Schreibtisch gehört jetzt mir.","Oh. Right. Wings.":"Oh. Stimmt. Flügel.","I can FLY?":"Ich kann FLIE\
+GEN?","Meant to do that.":"Das war Absicht.","Nearly forgot.":"Fast vergessen.","Who put that there?":"Wer hat das da hingestellt?","I meant to do that.":"Das wollte ich so.","That\
+ air was hard.":"Die Luft war hart.","HONK. Move it.":"HONK. Weg da.","Nobody saw that.":"Das hat keiner gesehen.","Our take on DeepSeek: a small whale. Everything you lose is prob\
+ably in him":"Unsere Version von DeepSeek: ein kleiner Wal. Alles, was du verlierst, ist vermutlich in ihm","the DeepSeek whale":"der Wal von DeepSeek",DeepSeek:"DeepSeek","Docker'\
+s whale":"Dockers Wal",Shrimp:"Garnele","Bowl of krill":"Schale Krill",Kelp:"Seetang",Sushi:"Sushi","Ice cream":"Eis",Seashell:"Muschel","Message in a bottle":"Flaschenpost","Toy b\
+oat":"Spielzeugboot","Rubber duck":"Badeente",Starfish:"Seestern",Anchor:"Anker",Umbrella:"Regenschirm","A clam":"Eine Venusmuschel","Just whale":"Nur Wal","Bow on his tail":"Schle\
+ife am Schwanz",Snorkel:"Schnorchel","Tail scarf":"Schwanz­schal","Bobble hat":"Bommel­mütze",Monocle:"Monokel","Life ring":"Rettungs­ring","Flowers on his tail":"Blumen am Sch\
+wanz","Pirate hat":"Piratenhut",Octopus:"Oktopus","Viking helmet":"Wikinger­helm","King of whales":"König der Wale","Night of fireworks":"Feuerwerks­nacht","Cupid, hit by his ow\
+n arrow":"Amor, vom eigenen Pfeil getroffen","Meadow with a bee":"Wiese mit Biene","Painted egg":"Bemaltes Ei","Desert island":"Einsame Insel","Toadstool with a snail":"Fliegen­pil\
+z mit Schnecke",Skeleton:"Skelett","New Year rocket":"Neujahrs­rakete","Three heart balloons":"Drei Herz­ballons","Giant tulip":"Riesen­tulpe","Straw hat with a cocktail umbrell\
+a":"Strohhut mit Cocktail­schirmchen","Autumn umbrella":"Herbst­schirm",Gingerbread:"Lebkuchen","Big green smasher":"Großer grüner Haudrauf","Yellow submarine":"Gelbes U-Boot",
+Orca:"Orca",Beluga:"Beluga",Narwhal:"Narwal",Lagoon:"Lagune","Deep sea":"Tiefsee","There he blows":"Wal, da bläst er","Belly flop":"Bauchklatscher","Sing something":"Etwas singen",
+"Face and tail":"Gesicht und Schwanz","Call him Ishmael":"Nenn ihn Ismael","Somebody has been looking for him for years":"Jemand sucht ihn seit Jahren","So that is where it went":"\
+Da ist es also geblieben","He has eaten something large":"Er hat etwas Großes gefressen","Somebody lives in there":"Da drin wohnt jemand","There is a light on":"Da brennt Licht","\
+Oh no, not again":"O nein, nicht schon wieder","He gets to think about life, briefly":"Er kann kurz über das Leben nachdenken","Free at last":"Endlich frei","One big jump, one sma\
+ll friend":"Ein großer Sprung, ein kleiner Freund","Over capacity":"Überlastet","Too many people came at once":"Zu viele Leute kamen auf einmal","Too much air":"Zu viel Luft","He\
+ holds his breath for too long":"Er hält zu lange die Luft an","A song you cannot get rid of":"Ein Lied, das man nicht loswird","It was everywhere in 2011":"2011 war es überall",
+"It was this big":"Er war so groß","He went fishing":"Er war angeln","The deepest voice":"Die tiefste Stimme","A great evening at the opera":"Ein großer Abend in der Oper","Someb\
+ody answers":"Jemand antwortet","He sings every night, to nobody":"Er singt jede Nacht, für niemanden","You would not like him hungry":"Hungrig würdest du ihn nicht mögen","Some\
+body took the last shrimp":"Jemand hat die letzte Garnele genommen","It works on his back":"Auf seinem Rücken läuft es","Somebody needed a place to stack things":"Jemand brauchte\
+ einen Platz zum Stapeln","The long one":"Der Lange","He is waiting for one special piece":"Er wartet auf ein ganz bestimmtes Teil","Big in the city":"Groß in der Stadt","People r\
+un, and one helicopter comes":"Die Leute rennen, und ein Hubschrauber kommt","Somebody speaks whale":"Jemand spricht Walisch","A small fish with a big accent":"Ein kleiner Fisch mi\
+t großem Akzent","He used to be a lamp":"Er war einmal eine Lampe","It happens right before the film":"Es passiert kurz vor dem Film","One move":"Eine Bewegung","An old master tau\
+ght him to stand on one leg. He has none":"Ein alter Meister lehrte ihn, auf einem Bein zu stehen. Er hat keins","The night bus is late":"Der Nachtbus hat Verspätung","It rains, a\
+nd he is not waiting alone":"Es regnet, und er wartet nicht allein","One noodle for two":"Eine Nudel für zwei","A dinner by candlelight, without the candle":"Ein Abendessen bei Ke\
+rzenschein, ohne Kerze","Walk without rhythm":"Geh ohne Rhythmus","Something moves under the sand":"Unter dem Sand bewegt sich etwas","The call was for him":"Der Anruf war für ihn",
+"Something up there waits for an answer":"Etwas da oben wartet auf eine Antwort","The night whales fly":"Die Nacht, in der Wale fliegen","It happens once a year, when nobody looks":"\
+Es passiert einmal im Jahr, wenn niemand hinsieht","Every last bubble":"Jede einzelne Blase","Do not let one of them get away":"Lass keine einzige entkommen","Whale meets glass":"W\
+al trifft Glas","The sea above the sea":"Das Meer über dem Meer","It was colder than he thought":"Es war kälter, als er dachte","A whale made of snow":"Ein Wal aus Schnee","Thar \
+he blows":"Da bläst er","See his fountain 25 times":"Sieh seine Fontäne 25-mal","Only 40 million to go":"Nur noch 40 Millionen","Give him 10 bowls of krill":"Gib ihm 10 Schalen K\
+rill","Pen pals":"Brieffreunde","Give him 5 bottles":"Gib ihm 5 Flaschen","A whole pod":"Eine ganze Schule","Open 5 clams":"Öffne 5 Venusmuscheln","A hat for every wave":"Ein Hut \
+für jede Welle","Bath time":"Badezeit","Give him the duck, the boat and the ball":"Gib ihm die Ente, das Boot und den Ball","Not a flying fish":"Kein fliegender Fisch","Throw him \
+into the glass and into space":"Wirf ihn gegen das Glas und in den Weltraum","What is in there?":"Was ist da drin?","Find out what he has swallowed":"Finde heraus, was er verschluc\
+kt hat","Seven seas":"Sieben Meere","It says: send shrimp.":"Da steht: Schickt Garnelen.","I ate it. By accident.":"Ich habe es gefressen. Aus Versehen.","It is your own message. Y\
+ou wrote it on Tuesday.":"Es ist deine eigene Nachricht. Du hast sie am Dienstag geschrieben.","Dear whale, please give the boat back.":"Lieber Wal, bitte gib das Boot zurück.","I\
+t is empty. That is also an answer.":"Sie ist leer. Auch das ist eine Antwort.","I looked into it, deeply. It is deep.":"Ich bin der Sache auf den Grund gegangen. Er ist tief.","Fi\
+nally.":"Endlich.","Our take on Claude: a small block of clay, solid in every sense":"Unsere Version von Claude: ein kleiner Block aus Ton, in jeder Hinsicht solide","Claude, and o\
+n Clawd, the mascot of Claude Code":"Claude und Clawd, das Maskottchen von Claude Code",Anthropic:"Anthropic","Loaf of bread":"Brotlaib","Glass of water":"Glas Wasser",Cheese:"Käse",
+Waffle:"Waffel","Hot soup":"Heiße Suppe","Lump of clay":"Klumpen Ton","Small bricks":"Kleine Ziegel",Dumbbell:"Hantel","Spirit level":"Wasserwaage","Cup of tea":"Tasse Tee","Yo-yo":"\
+Jo-Jo",Cactus:"Kaktus","Jar of notes":"Glas voller Zettel","Crooked bowl":"Schiefe Schüssel","Just clay":"Nur Ton","Hard hat":"Bauhelm","Traffic cone":"Verkehrs­hütchen","Chef h\
+at":"Kochmütze","Tungsten cube":"Wolfram­würfel",Sunglasses:"Sonnen­brille",Moustache:"Schnurr­bart",Medal:"Medaille","String of lights":"Lichter­kette","Two bouncing hearts":"\
+Zwei wippende Herzen","Nest with a robin":"Nest mit Rot­kehlchen","Bitten chocolate bunny":"An­gebissener Schokohase","Dropped ice cream":"Herunter­gefallenes Eis","Squirrel wit\
+h an acorn":"Eich­hörnchen mit Eichel","Dripping candle":"Tropfende Kerze","Two minutes to midnight":"Zwei vor zwölf","Love letter":"Liebes­brief","Window box":"Blumen­kasten",
+"Box of eggs":"Eierkarton",Sandcastle:"Sandburg","Harvest crate":"Erntekiste","Haunted television":"Spukender Fernseher","Chimney with a visitor":"Schorn­stein mit Besuch","Slice \
+of toast":"Scheibe Toast",Shopkeeper:"Laden­besitzer","Giant robot":"Riesen­roboter","Shield captain":"Captain mit Schild",Clay:"Ton",Sandstone:"Sandstein",Moss:"Moos",Berry:"Bee\
+re","Blue china":"Blaues Porzellan","Glowing coal":"Glühende Kohle","Drop like a brick":"Fallen wie ein Ziegel","Dance sideways":"Seitwärts tanzen","Go and get glazed":"Sich glas\
+ieren lassen","Argue with Nimbo":"Mit Nimbo streiten","Face and front":"Gesicht und Vorderseite","Wonder number eight":"Das achte Weltwunder","One stone was still missing at the to\
+p":"Ganz oben fehlte noch ein Stein","The steady hand":"Die ruhige Hand","He only takes one. It is always the wrong one":"Er nimmt nur einen. Es ist immer der falsche","One star, b\
+ad copper":"Ein Stern, schlechtes Kupfer","The oldest complaint in the world has reached him":"Die älteste Beschwerde der Welt hat ihn erreicht","Guarded for two thousand years":"\
+Seit zweitausend Jahren bewacht","He has a lot of cousins under a field":"Er hat viele Cousins unter einem Feld","The claw has chosen":"Der Greifer hat gewählt","He looks up, and \
+is full of hope":"Er schaut nach oben und ist voller Hoffnung","The crabs are gone":"Die Krebse sind weg","Somebody has to keep the beach dancing":"Jemand muss den Strand am Tanzen\
+ halten","His best friend floats away":"Sein bester Freund treibt davon","He has been on the island for too long":"Er ist schon zu lange auf der Insel","Four red shoes":"Vier rote \
+Schuhe","Follow the road. He has the shoes for it":"Folge der Straße. Die Schuhe dafür hat er","Just another one":"Nur noch einer","He did not need any education":"Er brauchte ke\
+ine Erziehung","Good for one coin":"Gut für eine Münze","He hangs around until somebody jumps":"Er hängt herum, bis jemand springt","The word on his forehead":"Das Wort auf sein\
+er Stirn","An old story from Prague":"Eine alte Geschichte aus Prag","Thinking since 1904":"Denkt seit 1904","He sits down and turns into art":"Er setzt sich hin und wird zu Kunst",
+"You cannot touch this":"Das kannst du nicht anfassen","The trousers came first":"Zuerst war die Hose da","Forty-three quintillion ways":"Dreiundvierzig Trillionen Möglichkeiten",
+"And only one of them is right":"Und nur eine davon ist richtig","The cube is his friend":"Der Würfel ist sein Freund","Speedy thing goes in, speedy thing comes out":"Schnelles Di\
+ng geht rein, schnelles Ding kommt raus","Two thousand years later":"Zweitausend Jahre später","Dig carefully, he is asleep":"Grab vorsichtig, er schläft","Who pushed the first o\
+ne?":"Wer hat den ersten angestoßen?","It started a long way from here":"Es fing weit weg von hier an","Harder than it looks":"Schwerer, als es aussieht","In cartoons it always hi\
+ts somebody":"In Zeichentrickfilmen trifft es immer jemanden","A thousand degrees":"Tausend Grad","He goes in dull and comes out shiny":"Er geht matt hinein und kommt glänzend hera\
+us","The one with the screen":"Der mit dem Bildschirm","There is somebody he does not like to talk about":"Es gibt jemanden, über den er nicht gern redet","A straight tower":"Ein \
+gerader Turm","Help him, with a steady finger":"Hilf ihm, mit ruhigem Finger","Among friends":"Unter Freunden","Seen from very far away":"Aus großer Ferne gesehen","Bricks of snow":"\
+Ziegel aus Schnee","A snowman with corners":"Ein Schneemann mit Ecken","He never says no":"Er sagt nie Nein","Tell him that two and two is five":"Sag ihm, dass zwei und zwei fünf i\
+st","Management of a very small shop":"Leitung eines sehr kleinen Ladens","He sells one thing, and it is heavy":"Er verkauft nur eines, und es ist schwer","For one day he was a bri\
+dge":"Einen Tag lang war er eine Brücke","It is long, it is orange, and it is often in the fog":"Sie ist lang, sie ist orange, und sie steht oft im Nebel","Click, click":"Klick, k\
+lick","See him snap his pincers 25 times":"Sieh ihn 25-mal mit den Zangen schnappen","You are what you eat":"Du bist, was du isst","Give him 5 lumps of clay":"Gib ihm 5 Klumpen Ton",
+"Building permit":"Baugenehmigung","Give him small bricks 10 times":"Gib ihm 10-mal kleine Ziegel","Free hugs":"Umarmungen gratis","Give him the cactus 5 times":"Gib ihm 5-mal den \
+Kaktus","A flat place for a hat":"Ein flacher Platz für einen Hut","Flies like a brick":"Fliegt wie ein Ziegel","Throw him into the wall and into space":"Wirf ihn gegen die Wand u\
+nd in den Weltraum","Museum piece":"Museumsstück","Find the pyramid, the army, the thinker and the dig":"Finde die Pyramide, die Armee, den Denker und die Ausgrabung","Every glaze":"\
+Jede Glasur","It says: this side up.":"Da steht: Diese Seite nach oben.","I kept this one. It is flat.":"Den habe ich behalten. Er ist flach.","Measure twice. Then ask somebody.":"\
+Zweimal messen. Dann jemanden fragen.","A list of walls I like. It is long.":"Eine Liste von Mauern, die ich mag. Sie ist lang.","Good corners. That is all it says.":"Gute Ecken. M\
+ehr steht da nicht.","Dear Brick, please get off my foot.":"Lieber Brick, bitte geh von meinem Fuß.","I do not float.":"Ich schwimme nicht.","Our take on ChatGPT: a small cloud wi\
+th a screen for a face":"Unsere Version von ChatGPT: eine kleine Wolke mit einem Bildschirm als Gesicht","ChatGPT, and on the companion in the Codex app":"ChatGPT und der Begleiter\
+ in der Codex-App",OpenAI:"OpenAI",Battery:"Batterie","Charging cable":"Ladekabel","Big drop of water":"Großer Wasser­tropfen",Doughnut:"Donut","A very small cloud":"Eine sehr kl\
+eine Wolke","Bottled lightning":"Blitz in der Flasche","Game pad":"Gamepad","Power bank":"Powerbank",Pinwheel:"Windrad","Thirsty plant":"Durstige Pflanze",Camera:"Kamera","Old chip":"\
+Alter Chip","Lost USB stick":"Verlorener USB-Stick","Just cloud":"Nur Wolke","Satellite dish":"Satelliten­schüssel","Bright idea":"Geistes­blitz","Wizard hat":"Zauberer­hut","C\
+ertainly not a goblin":"Ganz sicher kein Goblin",Headset:"Headset","Sticky notes":"Klebe­zettel","Lightning earrings":"Blitz­ohrringe","Decorated antlers":"Ge­schmücktes Geweih",
+"Hit by an arrow":"Von einem Pfeil getroffen","Weather frog":"Wetter­frosch","Three chicks":"Drei Küken","Flamingo on one leg":"Flamingo auf einem Bein","Sleepy owl":"Müde Eule",
+"A very small ghost":"Ein sehr kleines Gespenst","Paper lantern":"Papier­laterne","Candy floss":"Zucker­watte","End of the rainbow":"Ende des Regen­bogens","Bush with hidden egg\
+s":"Busch mit ver­steckten Eiern","Scoop of ice cream":"Kugel Eis","Autumn gale":"Herbst­sturm","All brain, no jar":"Nur Gehirn, kein Glas","Father Christmas":"Weihnachts­mann",
+"King of disco":"Discokönig","Still in the box":"Noch in der Schachtel","Hero of lightning":"Held der Blitze",Sky:"Himmel","Fair weather":"Schön­wetter",Storm:"Sturm",Dusk:"Dämm\
+erung",Terminal:"Terminal","Make it rain":"Regnen lassen","One thunderclap":"Ein Donnerschlag","Argue with Brick":"Mit Brick streiten","It only wants to help":"Sie will nur helfen",
+"It looks like you are looking for a secret":"Es sieht so aus, als würdest du ein Geheimnis suchen","The oldest colour of trouble":"Die älteste Farbe des Ärgers","Have you tried\
+ turning him off and on again?":"Hast du schon versucht, ihn aus- und wieder einzuschalten?","Get off the phone":"Leg das Telefon auf","A song from before the internet was quiet":"\
+Ein Lied aus der Zeit, als das Internet noch laut war","A very personal question":"Eine sehr persönliche Frage","He has to prove that he is not one":"Er muss beweisen, dass er kei\
+ner ist","The calmest voice on board":"Die ruhigste Stimme an Bord","There is a door he would rather not open":"Es gibt eine Tür, die er lieber nicht öffnet","He will be back":"E\
+r kommt wieder","It gets very hot at the end of the film":"Am Ende des Films wird es sehr heiß","Somebody small needs a lift":"Jemand Kleines will mit","Only the pure of heart can\
+ ride him":"Nur wer reinen Herzens ist, kann auf ihm reiten","The management":"Die Leitung","He gets a promotion, and a beard":"Er wird befördert und bekommt einen Bart","A man, a\
+ kite and a key":"Ein Mann, ein Drachen und ein Schlüssel","A bad day to be outside, a good day for science":"Ein schlechter Tag für draußen, ein guter für die Wissenschaft","F\
+our minutes past ten":"Vier Minuten nach zehn","Somebody needs exactly one bolt of lightning":"Jemand braucht genau einen Blitz","There goes the farm":"Da fliegt die Farm","He turn\
+s round too fast":"Er dreht sich zu schnell um","And tomorrow, more of him":"Und morgen mehr von ihm","It is right after the news":"Es kommt gleich nach den Nachrichten","The wind \
+is from the east":"Der Wind kommt aus Osten","Somebody comes down with a bag and an umbrella":"Jemand schwebt mit Tasche und Regenschirm herab","One of the flock":"Einer aus der He\
+rde","Are they real, or do they run on batteries?":"Sind sie echt, oder laufen sie mit Batterien?","What do you see in him?":"Was siehst du in ihm?","Lie on the grass and look up":"\
+Leg dich ins Gras und schau nach oben","What he runs on":"Womit er läuft","Look behind the screen":"Schau hinter den Bildschirm","The smallest garden":"Der kleinste Garten","Every\
+body played it on the bus":"Alle haben es im Bus gespielt","That famous night":"Diese berühmte Nacht","The sky over a small town, in thick paint":"Der Himmel über einer kleinen St\
+adt, in dicker Farbe","Exactly in the corner":"Genau in die Ecke","Everybody has waited for this in front of a television":"Darauf haben alle schon vor einem Fernseher gewartet","T\
+he one with the corners":"Der mit den Ecken","You have won nothing":"Sie haben nichts gewonnen","Close them all, quickly":"Schließ sie alle, schnell","Not a scratch":"Kein Kratzer",
+"Higher than weather goes":"Höher, als das Wetter reicht","It comes out white":"Es kommt weiß heraus","An angel with no shoulders":"Ein Engel ohne Schultern","A hard question abo\
+ut a berry":"Eine schwere Frage über eine Beere","He can count. Letters are something else":"Zählen kann er. Buchstaben sind etwas anderes","A word he may not say":"Ein Wort, das\
+ er nicht sagen darf","He was asked never to talk about them":"Er wurde gebeten, nie über sie zu reden","Bigger is a feeling":"Größer ist ein Gefühl","He has prepared a slide":"\
+Er hat eine Folie vorbereitet","Chance of rain":"Regenrisiko","See him drizzle 25 times":"Sieh ihn 25-mal nieseln","Accept all":"Alle akzeptieren","Give him 10 cookies":"Gib ihm 10\
+ Kekse","Green fingers":"Grüner Daumen","Give him the plant 5 times":"Gib ihm 5-mal die Pflanze","High score":"Highscore","Give him the game pad 5 times":"Gib ihm 5-mal das Gamepa\
+d","Head in the clouds":"Kopf in den Wolken","Cloud storage":"Cloud-Speicher","Born in the nineties":"Kind der Neunziger","Find the paperclip, the blue screen, the phone line and t\
+he snake":"Finde die Büroklammer, den blauen Bildschirm, die Telefonleitung und die Schlange","Every kind of weather":"Jedes Wetter","It says: out of memory.":"Da steht: Kein Spei\
+cher mehr.","Holiday pictures. None of them is mine.":"Urlaubsfotos. Keins davon ist meins.",'A password. It is "password".':"Ein Passwort. Es lautet „Passwort“.","Final versio\
+n 2, really final.":"Endversion 2, wirklich endgültig.","It is empty, but it feels backed up.":"Er ist leer, fühlt sich aber gesichert an.","One file: read me. I did.":"Eine Date\
+i: Lies mich. Habe ich.","I made this.":"Das habe ich gemacht.","No.":"Nein.","It was blinking.":"Es hat geblinkt.","And now there are none.":"Und jetzt ist keiner mehr da.","WHO i\
+s small?":"WER ist klein?","Wish received. I put it at the top of the queue.":"Wunsch eingegangen. Ich setze ihn ganz oben auf die Liste.","Granted. Allow three to five eons for de\
+livery.":"Gewährt. Lieferzeit: drei bis fünf Äonen.","Game over. 00288":"Game over. 00288","A five!":"Fünf!","He is teething.":"Er zahnt gerade.","Good wall.":"Gute Wand.","He \
+was up there too.":"Er war auch da oben.","That one was a copy. Yours is boring.":"Das war eine Kopie. Deiner ist langweilig.","Wrong flock.":"Falscher Schwarm.","You can keep it. \
+I have hundreds.":"Kannst du behalten. Ich habe Hunderte.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Jemand hat meine letzte Garnele gefressen.","MOBY SMASH\
+.":"MOBY ZERSCHMETTERN.","It was me. I ate it.":"Ich war es. Ich habe sie gefressen.","It only wanted to hear the song.":"Es wollte nur das Lied hören.","Do not tell the goose.":"\
+Sag es nicht der Gans.","# of #. The rest got away.":"# von #. Der Rest ist entwischt.","Those were my best bubbles.":"Das waren meine besten Blasen.","All of them. I am a little b\
+it proud.":"Alle. Ich bin ein kleines bisschen stolz.","There is glass here. There is always glass.":"Hier ist Glas. Da ist immer Glas.","It is just like the sea. But nobody has sh\
+rimp.":"Es ist genau wie im Meer. Aber keiner hat Garnelen.","Left a bit. No, the other left.":"Etwas nach links. Nein, das andere Links.","And I am the last stone.":"Und ich bin d\
+er letzte Stein.","Nobody told me that it was taken.":"Niemand hat mir gesagt, dass es schon vergeben ist.","Four thousand years, and he still pays no rent.":"Viertausend Jahre, un\
+d er zahlt immer noch keine Miete.","It is coming. Look happy.":"Er kommt. Schaut fröhlich.","Careful. I am not a prize. Not yet.":"Vorsicht. Ich bin kein Preis. Noch nicht.","It \
+has chosen the floor.":"Er hat den Boden gewählt.","He goes to a better place.":"Er kommt an einen besseren Ort.","My turn.":"Ich bin dran.","I weigh more than the machine. Everyb\
+ody is free.":"Ich wiege mehr als der Automat. Alle sind frei.","I weigh more than the machine.":"Ich wiege mehr als der Automat.","The music has stopped.":"Die Musik ist aus.","He\
+ has not noticed.":"Er hat es nicht gemerkt.","Fine. One more.":"Na gut. Noch eins.","Do not touch anything.":"Fass nichts an.","Who was that?":"Wer war das?","It was never anybody\
+.":"Es war nie jemand.","One of them moved.":"Einer davon hat sich bewegt.","Click, and it falls. Stack them straight.":"Klick, und er fällt. Stapel sie gerade.","# of #. I would \
+not live in it.":"# von #. Da würde ich nicht wohnen.","That is not a tower. That is gravel.":"Das ist kein Turm. Das ist Schotter.","Good enough to live in.":"Zum Wohnen gut genu\
+g.","Straight. I am moving in.":"Gerade. Ich ziehe ein.","It leans. People will come and take pictures.":"Er ist schief. Die Leute werden kommen und Fotos machen.","He is not even \
+here. That is so like him.":"Er ist nicht mal da. Typisch.","I was here first.":"Ich war zuerst hier.","Same time?":"Gleiche Zeit?","This changes nothing.":"Das ändert gar nichts.",
+"Hello, wall. You look well.":"Hallo, Wand. Du siehst gut aus.","From up there you can see one thing that people built. It was me.":"Von da oben sieht man eine Sache, die Menschen \
+gebaut haben. Mich.","It got out.":"Sie ist entwischt.","It bit me. New high score, though.":"Sie hat mich gebissen. Aber neuer Highscore.","I feel fast today.":"Heute fühle ich mi\
+ch schnell.","Do not ask who does the work.":"Frag nicht, wer die Arbeit macht.","Turned me off and on again. A classic.":"Hat mich aus- und wieder eingeschaltet. Ein Klassiker.","\
+And what do you want?":"Und was willst du?","Promoted.":"Befördert.","I only clicked on one thing.":"Ich habe nur auf eine Sache geklickt.","# of #. I have a new toolbar now.":"# \
+von #. Ich habe jetzt eine neue Toolbar.","I have won eleven telephones.":"Ich habe elf Telefone gewonnen.","All closed. You are my firewall.":"Alle zu. Du bist meine Firewall.","T\
+he corner!":"Die Ecke!","He is offline. Typical.":"Er ist offline. Typisch.","Nice corners.":"Schöne Ecken.","Nice weather.":"Schönes Wetter.","That tickled.":"Das hat gekitzelt.",
+"We never speak of this.":"Wir reden nie darüber.","My screen is fine. Nobody asked, but it is fine.":"Meinem Bildschirm geht es gut. Hat keiner gefragt, aber es geht ihm gut.","U\
+p there I am just fog.":"Da oben bin ich nur Nebel.","Why did the magma leave the volcano? It needed to vent.":"Warum hat das Magma den Vulkan verlassen? Es musste mal Dampf ablass\
+en.","I would tell you a joke about sediment, but it takes ages to settle.":"Ich würde dir einen Witz über Sediment erzählen, aber es dauert ewig, bis er sich setzt.","What does\
+ a rock call its best friend? A boulder brother.":"Wie nennt ein Stein seinen besten Freund? Kiesel-Kumpel.","My favourite music? Rock. My second favourite? Slower rock.":"Meine Li\
+eblingsmusik? Rock. Danach? Langsamer Rock.","I am not lazy. I am igneously resting.":"Ich bin nicht faul. Ich bin nur versteinert.","Typical.":"Typisch.","I knew it.":"Ich wusste \
+es.","Again?":"Schon wieder?","Hm.":"Hm.","Oh.":"Oh.","Hey!":"He!","Not me!":"Ich war das nicht!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Aha!","Really?":"Wirklich?","Case closed.":"Fa\
+ll gelöst.","Need help?":"Brauchst du Hilfe?","Sorry!":"Tut mir leid!","Oops!":"Hoppla!","Oh no!":"O nein!","Good morning…":"Guten Morgen …","Yum!":"Lecker!","BOO!":"BUH!","Th\
+at is two coins.":"Das macht zwei Münzen.","I nearly had it. Since 1904.":"Ich hatte es fast. Seit 1904.","The moon is a lamp.":"Der Mond ist eine Lampe.","You owe me ten coins.":"\
+Du schuldest mir zehn Münzen.","You are always wrong.":"Du hast immer unrecht.","Three.":"Drei.","Two.":"Zwei.","Only for the pure of heart.":"Nur für die, die reinen Herzens sind\
+.","Four.":"Vier.","Five.":"Fünf.","That one is a bin.":"Das da ist ein Mülleimer.","It has a hat.":"Es hat einen Hut.","It was never three.":"Es waren nie drei.","Finally we agr\
+ee.":"Endlich sind wir uns einig.","I am a brick.":"Ich bin ein Ziegel.","I am the weather.":"Ich bin das Wetter.","Was that the second one?":"War das der zweite?","Missed again.":"\
+Wieder daneben.","Missed.":"Daneben.","Got it!":"Ich hab ihn!","It was THIS big!":"SO groß war er!","Me?!":"Ich?!","It was YOU!":"DU warst das!","Our take on OpenCode: a small hou\
+se on two legs, and somebody is home":"Unsere Version von OpenCode: ein kleines Haus auf zwei Beinen, und es ist jemand zu Hause","the OpenCode logo":"das Logo von OpenCode","the O\
+penCode project":"dem OpenCode-Projekt","We have a pool now.":"Wir haben jetzt einen Pool.","Pie from the window sill":"Kuchen von der Fensterbank","Very big pickle":"Sehr große Gu\
+rke",Sandwich:"Sandwich","Soup of the day":"Tagessuppe","Noodles to take away":"Nudeln zum Mitnehmen",Telescope:"Teleskop","Watering can":"Gießkanne","His own key":"Sein eigener S\
+chlüssel","Welcome mat":"Fußmatte",Record:"Schallplatte","Lost domino":"Verlorener Domino","Just the house":"Nur das Haus",Weathercock:"Wetterhahn",Aerial:"Antenne","A cat on the\
+ roof":"Eine Katze auf dem Dach","Washing day":"Waschtag","House number":"Hausnummer",Curtains:"Vorhänge",Ivy:"Efeu","Open for business":"Geöffnet","Somebody is stuck in the chim\
+ney":"Jemand steckt im Schornstein",Wreath:"Kranz","Lucky horseshoe":"Glückshufeisen",Lovebirds:"Turteltauben","Stork and nest":"Storch mit Nest","Easter ears":"Osterohren",Parasol:"\
+Sonnenschirm","Swallows, about to leave":"Schwalben kurz vor dem Abflug","She missed the turn":"Sie hat die Kurve nicht gekriegt","Firework stand":"Feuerwerksständer","Love lock":"\
+Liebesschloss",Birdhouse:"Vogelhaus","Easter rabbit":"Osterhase","Beach hut":"Strandhütte","Tree house":"Baumhaus","Haunted house":"Spukhaus",Igloo:"Iglu","Gingerbread house":"Leb\
+kuchenhaus","Arcade machine":"Spielautomat","Fridge with a light in it":"Kühlschrank mit Licht drin","Safe house":"Tresorhaus",Paper:"Papier",Night:"Nacht",Oak:"Eiche",Barn:"Scheu\
+ne",Harbour:"Hafen",Plum:"Pflaume",Gold:"Gold","Have somebody in":"Jemanden hereinbitten","Throw a house party":"Eine Hausparty geben","Take the train":"Mit dem Zug fahren","Play t\
+he accordion":"Akkordeon spielen","Clear the path":"Den Weg räumen","Declare himself open":"Sich für eröffnet erklären","He sees it now":"Jetzt sieht er es","It is raining, but\
+ only in there, and it is green":"Es regnet, aber nur da drin, und zwar grün","A light for the ships":"Ein Licht für die Schiffe","Somebody out there is looking for the way home":"\
+Da draußen sucht jemand den Weg nach Hause","How do I leave this":"Wie komme ich hier raus","It is easy to get in":"Reinkommen ist leicht","The magic word":"Das Zauberwort","You h\
+ave to ask properly":"Man muss richtig fragen","Now there are two":"Jetzt gibt es zwei","Open source means that anybody may do this to him":"Open Source heißt, dass das jeder mit i\
+hm machen darf","Bigger on the inside":"Innen größer","How many fit in there?":"Wie viele passen da rein?","On chicken legs":"Auf Hühnerbeinen","He has a relative in the woods":"\
+Er hat eine Verwandte im Wald","Huff, and also puff":"Husten und auch prusten","His third cousin was made of straw":"Sein Cousin dritten Grades war aus Stroh","Across the courtyard":"\
+Über den Hof hinweg","It is hot, he has nothing to do, and there are other windows":"Es ist heiß, er hat nichts zu tun, und es gibt noch andere Fenster","One of these times":"Irg\
+endwann klappt es","He is quicker than a hammer":"Er ist schneller als ein Hammer","He is behind you":"Er ist hinter dir","The window is just the right size for a small theatre":"D\
+as Fenster ist genau richtig für ein kleines Theater","The window seat":"Der Fensterplatz","Not every house stays where it is":"Nicht jedes Haus bleibt, wo es ist","There are othe\
+r tenants":"Es gibt noch andere Mieter","Going up?":"Fährst du hoch?","Forty degrees":"Vierzig Grad","Somebody has to do the washing":"Einer muss ja die Wäsche machen","Indoor po\
+ol":"Hallenbad","He left the tap running":"Er hat den Hahn laufen lassen","Whatever this is":"Was auch immer das ist","Somebody painted him with an apple in the way":"Jemand hat ih\
+n gemalt, mit einem Apfel davor","All the way down":"Immer weiter hinein","What does a house with somebody in it have in it?":"Was ist in einem Haus, in dem jemand ist?","Wait for \
+it":"Warte nur","There is a handle on the side, and a tune you know":"An der Seite ist eine Kurbel, und die Melodie kennst du","Read it before you press enter":"Lies es, bevor du E\
+nter drückst","The shortest way to a very big garden":"Der kürzeste Weg zu einem sehr großen Garten","The best colleague he has":"Sein bester Kollege","It never says a word, and\
+ it is always right":"Sagt nie ein Wort und hat immer recht","Yes, it runs on him":"Ja, es läuft auf ihm","It runs on everything with a screen":"Es läuft auf allem, was einen Bild\
+schirm hat","Can we have it back?":"Können wir ihn wiederhaben?","The children next door have a good left foot":"Die Nachbarskinder haben einen guten linken Fuß",Wherefore:"Warum\
+ bist du Nook?","A window, a moon, and somebody below with a lute":"Ein Fenster, ein Mond und unten jemand mit einer Laute","We missed you today":"Wir haben dich heute verpasst","H\
+e was in the whole day":"Er war den ganzen Tag da","Semi-detached":"Doppelhaushälfte","A room with a view":"Zimmer mit Aussicht","One for every day":"Für jeden Tag eins","Dress h\
+im warmly, and count to twenty-four":"Zieh ihn warm an und zähl bis vierundzwanzig","Through the wardrobe":"Durch den Schrank","In the cold months the wardrobe is longer than it l\
+ooks":"In den kalten Monaten ist der Schrank tiefer, als er aussieht","Left out to cool":"Zum Abkühlen rausgestellt","Give him 10 pies":"Gib ihm 10 Kuchen","Ding dong ditch":"Klin\
+gelstreich","Ring his doorbell 25 times":"Klingle 25-mal bei ihm","Open house":"Tag der offenen Tür","Give him the welcome mat 5 times":"Gib ihm 5-mal die Fußmatte","Best kept wi\
+ndow box":"Der schönste Blumenkasten","Give him the watering can 5 times":"Gib ihm 5-mal die Gießkanne","Under one roof":"Unter einem Dach","Try on everything for the roof":"Prob\
+iere alles fürs Dach an","Moving house":"Umzug","Read the manual":"Lies das Handbuch","Find how to leave, how to ask, the other one and the empty lot":"Finde, wie man rauskommt, w\
+ie man fragt, den anderen und das leere Grundstück","Seven coats of paint":"Sieben Schichten Farbe","On the roof":"Auf dem Dach","On the front":"An der Fassade","It ends well. The\
+y get a bigger kitchen.":"Es geht gut aus. Sie kriegen eine größere Küche.","Chapter one: the door. Chapter two: the window.":"Kapitel eins: die Tür. Kapitel zwei: das Fenster.",
+"The butler lived in the wall the whole time.":"Der Butler wohnte die ganze Zeit in der Wand.","A thriller about damp. I could not put it down.":"Ein Thriller über Feuchtigkeit. Ic\
+h konnte ihn nicht weglegen.","It says: location, location, location.":"Da steht: Lage, Lage, Lage.","The cat did it. The one on the roof.":"Die Katze war es. Die auf dem Dach.","$\
+! Behind you!":"$! Hinter dir!","Come in and sit down.":"Komm rein und setz dich.","I saw everything.":"Ich hab alles gesehen.","I had the light on.":"Ich hatte das Licht an.","It \
+is open. Mind the step.":"Es ist offen. Vorsicht, Stufe.","That was two tickets.":"Das waren zwei Fahrkarten.","That was not the bathroom.":"Das war nicht das Badezimmer.","There i\
+s somebody in here.":"Hier ist jemand drin.","Semi-detached. Very sought after.":"Doppelhaushälfte. Sehr gefragt.","Lovely view up there. Terrible heating.":"Schöne Aussicht da ob\
+en. Furchtbare Heizung.","And no neighbours at all.":"Und gar keine Nachbarn.","Nobody about. More soup for me.":"Keiner da. Mehr Suppe für mich.","Is this a bad time?":"Komme ich\
+ ungelegen?","Never. Mind the step.":"Nie. Vorsicht, Stufe.","This one is for you. It is not a hat. I checked.":"Das ist für dich. Es ist kein Hut. Ich hab nachgesehen.","A small \
+surprise, and it has your name on it.":"Eine kleine Überraschung, und dein Name steht drauf.","No rush. But there is a parcel for you.":"Keine Eile. Aber da ist ein Päckchen für d\
+ich.","Honk. Your parcel. I only bit it once.":"Honk. Dein Päckchen. Ich hab nur einmal reingebissen.","Your parcel. I did not swallow it. It was hard.":"Dein Päckchen. Ich hab es\
+ nicht verschluckt. Das war schwer.","A parcel for you. Very good corners.":"Ein Päckchen für dich. Sehr gute Ecken.","Air mail for you.":"Luftpost für dich.","It did not fit th\
+rough my door. So it must be yours.":"Es passte nicht durch meine Tür. Dann ist es wohl deins.","A parcel for you!":"Ein Päckchen für dich!","A dragon! Stand behind me!":"Ein Dr\
+ache! Stellt euch hinter mich!","Woof!":"Wuff!","Shoo!":"Husch!","That is not my lance.":"Das ist nicht meine Lanze.","Good boy.":"Guter Junge.","Oh! The king!":"Oh! Der König!","\
+Halt! Who went there?":"Halt! Wer war da?","Halt! Who goes there?":"Halt! Wer da?","Oh, it is you. You may pass.":"Oh, du bist es. Du darfst durch.","Me!":"Ich!","Arise! From now o\
+n you are a knight.":"Erhebe dich! Von nun an bist du ein Ritter.","Fortune cookie":"Glückskeks","Paper hat":"Papierhut","Palette cookie":"Palettenkeks","Paper clip":"Büroklammer",
+Beret:"Baskenmütze","Memory stick":"RAM-Riegel","Little fan":"Kleiner Ventilator","Use every kind of thing you are given":"Benutze jede Sorte Ding, die du bekommst","Click 100 tim\
+es":"Klicke 100 Mal","Break off 10 naps":"Unterbrich 10 Nickerchen","Team work":"Teamarbeit","Hat trick":"Hattrick","Photo finish":"Fotofinish","Win a race":"Gewinne ein Rennen","S\
+afe hands":"Sichere Hände","Save a shot at the goal":"Halte einen Schuss aufs Tor",Encore:"Zugabe","Play in the band":"Spiele in der Band mit","Top heavy":"Kopflastig","Be part of\
+ a tower":"Sei Teil eines Turms","To the rescue":"Zur Rettung","Be heroes together":"Seid zusammen Helden","One more page":"Noch eine Seite","Listen to a story together":"Hört zusa\
+mmen eine Geschichte","Round the fire":"Rund ums Feuer","Sit at the campfire with the others":"Sitze mit den anderen am Lagerfeuer","A nest":"Ein Nest","That is MY nest.":"Das ist \
+MEIN Nest.","Out. Now.":"Raus. Sofort.","I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excuse me?":"Wie bitte?","Mine.":"Meins.","Still warm. Disgusting.":"Noch warm.\
+ Widerlich.","As it should be.":"So gehört sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, meine Regeln.","Fine. I have a cushion.":"Gu\
+t. Dann habe ich eben ein Kissen.","I can wait.":"Ich kann warten.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","A mallard with manners. He bri\
+ngs back what Gus took":"Eine Stockente mit Manieren. Er bringt zurück, was Gus genommen hat","At last, a proper pond.":"Endlich ein ordentlicher Teich.",Peas:"Erbsen","Cucumber s\
+andwich":"Gurkensandwich","Cherry tart":"Kirschtörtchen","His post":"Seine Post","Long novel":"Langer Roman","Flat stone":"Flacher Stein","Paper boat":"Papierboot","Croquet ball":"\
+Krocketkugel",Brush:"Bürste",Cravat:"Krawattentuch",Pearls:"Perlen","Bowler hat":"Melone",Cap:"Schirmmütze",Deerstalker:"Deerstalker","Straw boater":"Strohhut",Sparkler:"Wunderke\
+rze","A rose, held with care":"Eine Rose, vorsichtig gehalten","A frog who likes it there":"Ein Frosch, dem es dort gefällt","Egg cosy":"Eierwärmer","Knotted handkerchief":"Tasch\
+entuch mit Knoten","A leaf that fell on him":"Ein Blatt, das auf ihn gefallen ist","A bat, asleep":"Eine Fledermaus, sie schläft","Bottle of bubbly":"Flasche Sekt","Jack of hearts":"\
+Herzbube","A whole pond":"Ein ganzer Teich",Carrot:"Karotte","Bathing suit of 1900":"Badeanzug von 1900",Scarecrow:"Vogelscheuche",Phantom:"Phantom",Nutcracker:"Nussknacker","Dinne\
+r jacket":"Smoking",Tweed:"Tweed","Flying ace":"Fliegerass","Swan, one day":"Schwan, eines Tages","The masked mallard":"Der maskierte Erpel","Real devil":"Echter Teufel","Duke with\
+ a wig":"Herzog mit Perücke",Mallard:"Stockente","Brown, like his mother":"Braun, wie seine Mutter",Tufted:"Reiherente",Mandarin:"Mandarinente","Play the violin":"Geige spielen","\
+Be the devil for once":"Einmal der Teufel sein","Dive in":"Hineinspringen","Walk the red carpet":"Über den roten Teppich gehen","Have tea":"Tee trinken","Throw down the glove":"De\
+n Handschuh hinwerfen","Share his bread":"Sein Brot teilen","Bring back what Gus took":"Zurückbringen, was Gus genommen hat","Duck, or rabbit":"Ente oder Hase","An old picture has\
+ two answers":"Ein altes Bild hat zwei Antworten","Made in 1739":"Gebaut 1739","Somebody in France built one that could eat":"Jemand in Frankreich baute eine, die fressen konnte","\
+Lost at sea":"Auf See verloren","A ship lost a box in 1992, and they are still arriving":"Ein Schiff verlor 1992 eine Kiste, und sie kommen immer noch an","Number seven":"Nummer si\
+eben","There is a game like this at the fair":"So ein Spiel gibt es auf dem Jahrmarkt","A dip before breakfast":"Ein Bad vor dem Frühstück","Some people keep it in the bank. He s\
+wims in it":"Manche bringen es auf die Bank. Er schwimmt darin","The name is Dunk":"Mein Name ist Dunk","Shaken, and he would rather not have been":"Geschüttelt, und das wäre er li\
+eber nicht gewesen","She does not say much":"Sie sagt nicht viel","He has met somebody. She is a bit wooden":"Er hat jemanden kennengelernt. Sie ist etwas hölzern","The case of th\
+e wet feet":"Der Fall der nassen Füße","Somebody has been here, and left tracks":"Jemand war hier und hat Spuren hinterlassen","The last plane":"Das letzte Flugzeug","There is fo\
+g, and somebody has to stay":"Es ist neblig, und jemand muss bleiben",Manners:"Manieren","He never goes out without his umbrella":"Ohne seinen Schirm geht er nie aus dem Haus","He \
+went for a swim":"Er ging schwimmen","It is a hot day in Derbyshire":"Es ist ein heißer Tag in Derbyshire","One more song":"Noch ein Lied","The water is rising, and he plays on":"\
+Das Wasser steigt, und er spielt weiter","There was room for two":"Es war Platz für zwei","It is only a door, but it floats":"Es ist nur eine Tür, aber sie schwimmt","The other D\
+unk":"Der andere Dunk","Even a gentleman has another side. He keeps it in a bottle":"Auch ein Gentleman hat eine andere Seite. Er hat sie in einer Flasche","The dance of the rolls":"\
+Der Tanz der Brötchen","Two forks, two rolls, and time until dinner":"Zwei Gabeln, zwei Brötchen und Zeit bis zum Essen","A perfectly normal walk":"Ein völlig normaler Gang","Th\
+ere is a ministry for this":"Dafür gibt es ein Ministerium","No room, no room":"Kein Platz, kein Platz","It is always six o'clock there":"Dort ist es immer sechs Uhr","After you":"\
+Nach dir","There is a puddle in the way of somebody small":"Eine Pfütze ist jemand Kleinem im Weg","Things fall down":"Dinge fallen herunter","He sits under a tree and thinks of n\
+othing":"Er sitzt unter einem Baum und denkt an nichts","A mistake on the sign":"Ein Fehler auf dem Schild","It is the season for something. But for what?":"Es ist Saison für etwas\
+. Aber wofür?","The most famous photograph":"Das berühmteste Foto","Something has been seen in the loch":"Im See wurde etwas gesehen","That is the question":"Das ist die Frage","\
+He has an egg, a collar and a great deal to say":"Er hat ein Ei, einen Kragen und sehr viel zu sagen","The wind has turned":"Der Wind hat gedreht","When it does, he takes his umbre\
+lla and goes":"Wenn er das tut, nimmt er seinen Schirm und geht","Every day at eleven":"Jeden Tag um elf","It starts at the lift and ends at the fountain":"Es beginnt am Aufzug und\
+ endet am Brunnen","Good heavens":"Du meine Güte","Something large and yellow is in the harbour":"Etwas Großes und Gelbes ist im Hafen","Somebody said duck":"Jemand hat Ente gesa\
+gt","Higher than ducks go":"Höher, als Enten fliegen","One of a kind":"Einzigartig","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen\
+ Moment","The same, in white":"Dasselbe in Weiß","Dress him for the snow, and he has company soon":"Zieh ihn für den Schnee an, und bald hat er Gesellschaft","It was a puddle yes\
+terday":"Gestern war es noch eine Pfütze","He needs something warm to wear, and he should have looked first":"Er braucht etwas Warmes zum Anziehen und hätte vorher hinsehen sollen",
+"When the clock strikes twelve":"Wenn die Uhr zwölf schlägt","Dress him warmly, and wait until the toys wake up":"Zieh ihn warm an und warte, bis die Spielsachen aufwachen","One,\
+ two, three, and bow":"Eins, zwei, drei und verbeugen","A duke has to know the steps":"Ein Herzog muss die Schritte kennen","Lost and found":"Fundbüro","Let him bring back your ke\
+y 5 times":"Lass dir 5-mal deinen Schlüssel von ihm zurückbringen","Better than bread":"Besser als Brot","Give him 10 helpings of peas":"Gib ihm 10 Portionen Erbsen","Yours since\
+rely":"Hochachtungsvoll","Give him his post 5 times":"Gib ihm 5-mal seine Post","Tea at four":"Tee um vier","Have tea with him 10 times":"Trink 10-mal Tee mit ihm","I beg your pard\
+on":"Ich bitte um Verzeihung","A life at sea":"Ein Leben auf See","See him with the band, on the door and among the lost ones":"Sieh ihn mit der Kapelle, auf der Tür und unter den \
+Verlorenen","He takes it off to nobody":"Er zieht ihn vor niemandem","Every duck on the pond":"Jede Ente auf dem Teich","Dear sir, your goose is in my pond again.":"Sehr geehrter H\
+err, Ihre Gans ist schon wieder in meinem Teich.","My aunt writes. She has been to a lake.":"Meine Tante schreibt. Sie war an einem See.","They thank me for the shoe. It was no tro\
+uble.":"Man dankt mir für den Schuh. Es war keine Mühe.","With the kindest regards, and one feather.":"Mit den herzlichsten Grüßen und einer Feder.","An invitation! It says to \
+bring no bread.":"Eine Einladung! Man soll kein Brot mitbringen.","It is from Gus. It says honk.":"Sie ist von Gus. Da steht: Honk.","This came for you. I have not opened it.":"Das\
+ kam für dich an. Ich habe es nicht geöffnet.","I signed for it. I hope that was all right.":"Ich habe dafür unterschrieben. Ich hoffe, das war recht.","Ah yes. Wings.":"Ach ja.\
+ Flügel.","I beg your pardon!":"Ich muss doch sehr bitten!","No harm done.":"Nichts passiert.","That was on purpose, was it?":"Das war Absicht, ja?","Oh?":"Oh?","Pardon me! Behind\
+ you!":"Verzeihung! Hinter dir!","Are you hurt?":"Bist du verletzt?","Gus. Really.":"Gus. Also wirklich.","Well played.":"Gut gespielt.","Sir, this cannot go on.":"Mein Herr, so ge\
+ht das nicht weiter.","I brought a second one.":"Ich habe einen zweiten mitgebracht.","I shall take that as an apology.":"Ich werte das als Entschuldigung.","Would you care for som\
+e bread?":"Möchtest du etwas Brot?","Please, have mine as well.":"Bitte, nimm meins auch noch.","Why?":"Warum?","I have time.":"Ich habe Zeit.","Thank you, Gus.":"Danke, Gus.",Gus:"\
+Gus","I believe this is yours.":"Ich glaube, das gehört dir.","Same time tomorrow.":"Morgen um dieselbe Zeit.","Good heavens.":"Du meine Güte.","Lovely chap. Hardly said a word.":"\
+Netter Kerl. Hat kaum ein Wort gesagt.","Somebody said duck. I said: yes?":"Jemand hat Ente gesagt. Ich sagte: ja, bitte?","One does feel rather small up there.":"Man fühlt sich re\
+cht klein dort oben.","I waved. Nobody was in.":"Ich habe gewinkt. Es war niemand da.","Oh, a pond!":"Oh, ein Teich!","It was three centimetres deep.":"Er war drei Zentimeter tief.",
+"A llama who sees nothing, and knows the way":"Ein Lama, das nichts sieht und den Weg kennt","Is it raining?":"Regnet es?",Hay:"Heu",Popcorn:"Popcorn",Comb:"Kamm","Hair clip":"Haar\
+spange",Torch:"Taschenlampe","Thick book":"Dickes Buch",Dart:"Dartpfeil","Pan pipes":"Panflöte","Old map":"Alte Landkarte","Just wool":"Nur Wolle",Bell:"Glocke",Tie:"Krawatte",Pompoms:"\
+Bommeln","Sunglasses, to be safe":"Sonnenbrille, zur Sicherheit",Bow:"Schleife",Lampshade:"Lampenschirm",Curlers:"Lockenwickler",Headlamp:"Stirnlampe","Hat from the Andes":"Mütze a\
+us den Anden","A bird who lives there now":"Ein Vogel, der jetzt dort wohnt","More ears":"Noch mehr Ohren","Acorn cap":"Eichelhut","Mirror ball":"Discokugel",Bee:"Biene","Easter eg\
+g":"Osterei","Ghost, holes in the wrong place":"Gespenst, Löcher an der falschen Stelle","Rug from the old palace":"Teppich aus dem alten Palast","Fresh from the barber":"Frisch v\
+om Friseur","In disguise":"Verkleidet",Piñata:"Piñata",Astronaut:"Astronaut","Captain Whatsthat":"Captain Wasndas","The guard":"Der Wachmann",Rust:"Rost",Cream:"Creme","Milk and \
+chocolate":"Milch und Schokolade",Grey:"Grau",Coal:"Kohle","Play the pan pipes":"Panflöte spielen","Get the carpet out":"Den Teppich holen","Sing the king's songs":"Die Lieder des\
+ Königs singen",Spit:"Spucken","Show us your eyes":"Zeig uns deine Augen","Walk backwards":"Rückwärts gehen","Lead the way":"Vorangehen","Say hello to somebody":"Jemanden begrüß\
+en","Play blind man's buff":"Blinde Kuh spielen","Aim at nobody":"Auf niemanden zielen","A relative of somebody":"Irgendwessen Verwandter","Some families have one like this, and no\
+body can follow a word":"In manchen Familien gibt es so einen, und niemand versteht ein Wort","He used to be somebody":"Er war einmal jemand","He was important once, until he drank\
+ from the wrong bottle":"Früher war er wichtig, bis er aus der falschen Flasche trank","The best player of 1997":"Der beste Spieler von 1997","It really was good at one thing, and\
+ it was not kind to him":"Eins konnte es wirklich gut, und nett zu ihm war es nicht","Those responsible":"Die Verantwortlichen","They have been replaced at great expense":"Sie wurd\
+en unter großem Aufwand ersetzt","Such a drama":"So ein Drama","Every group chat has one of these":"In jeder Chatgruppe gibt es so einen","Which way?":"Wo geht es lang?","A doctor\
+ who talked to animals knew one with two heads":"Ein Doktor, der mit Tieren sprach, kannte eins mit zwei Köpfen","Blind, as it should be":"Blind, wie es sich gehört","She stands \
+on the courthouse, and she can't see either":"Sie steht auf dem Gericht und kann auch nichts sehen","Three goes":"Drei Versuche","There is a party, and something colourful hangs ov\
+er it":"Es ist ein Fest, und etwas Buntes hängt darüber","Across the road":"Über die Straße","Four of them, a zebra crossing, and a street in London":"Vier von ihnen, ein Zebra\
+streifen und eine Straße in London","They came for the ruins":"Sie kamen wegen der Ruinen","A famous old city in the mountains. Somebody is in the way":"Eine berühmte alte Stadt i\
+n den Bergen. Jemand steht im Bild","It still flies":"Er fliegt noch","It is somewhere under his fringe, rolled up":"Er liegt irgendwo unter seinen Fransen, aufgerollt","Somebody h\
+ad to":"Einer musste es tun","Has the floor always been so clean?":"War der Boden schon immer so sauber?","Let it down":"Lass es herunter","There is a tower without stairs":"Es gib\
+t einen Turm ohne Treppe","Only the ends, please":"Nur die Spitzen, bitte","It would take somebody small, and very quick":"Dafür müsste jemand klein sein, und sehr schnell","Nobo\
+dy told him":"Niemand hat es ihm gesagt","You only fall once you look down":"Man fällt erst, wenn man nach unten schaut","A nice quiet walk":"Ein schöner ruhiger Spaziergang","He\
+ has never had an accident, he says":"Er hatte noch nie einen Unfall, sagt er","More of it":"Mehr davon","There is a fever, and only one thing helps":"Es gibt ein Fieber, und nur e\
+ins hilft dagegen","He has left the building":"Er hat das Haus verlassen","That fringe goes the other way, too":"Die Fransen gehen auch andersherum","One loose end":"Ein loser Fade\
+n","It should have been left alone":"Man hätte ihn in Ruhe lassen sollen","This town is not big enough for him and a cactus":"Diese Stadt ist zu klein für ihn und einen Kaktus","\
+Somebody was born, and everybody has to see it":"Jemand wurde geboren, und alle müssen es sehen","Without looking":"Ohne hinzusehen","Grandmasters do it with a blindfold":"Großmei\
+ster machen es mit verbundenen Augen","The first line, please":"Die erste Zeile, bitte","He has an appointment about his eyes":"Er hat einen Termin wegen seiner Augen","Pin it on":"\
+Steck ihn an","A game for birthdays, and he is good at the first half":"Ein Spiel für Geburtstage, und in der ersten Hälfte ist er gut","It was dark up there":"Es war dunkel da o\
+ben","One landed on him":"Eins ist auf ihm gelandet","Every single gate":"Jedes einzelne Tor","Dress him for the snow, and keep out of the way":"Zieh ihn für den Schnee an und geh \
+aus dem Weg","They told him not to":"Sie haben ihn gewarnt","Something warm to wear, a lamp post, and hard frost":"Etwas Warmes zum Anziehen, eine Laterne und strenger Frost","On d\
+uty":"Im Dienst","They are not allowed to laugh":"Sie dürfen nicht lachen","It is in there somewhere":"Er steckt da irgendwo drin","Give him a comb 5 times":"Gib ihm 5-mal einen K\
+amm","It tickles":"Es kitzelt","Feed him 10 cactuses":"Füttere ihn mit 10 Kakteen","So that is what it looks like":"So sieht das also aus","Give him a hair clip 5 times":"Gib ihm \
+5-mal eine Haarspange","From the high mountains":"Vom hohen Gebirge","Have him play the pan pipes 10 times":"Lass ihn 10-mal Panflöte spielen","What was that?":"Was war das?","Wit\
+h his eyes shut":"Mit geschlossenen Augen","See him play chess, judge and swing a stick":"Sieh ihn Schach spielen, richten und einen Stock schwingen","He says they all look the sam\
+e":"Er sagt, sie sehen alle gleich aus","The whole herd":"Die ganze Herde","It smells like a sad ending.":"Es riecht nach einem traurigen Ende.","Chapter one: paper. Chapter two: m\
+ore paper.":"Kapitel eins: Papier. Kapitel zwei: mehr Papier.","I read it twice. It was a menu.":"Ich habe es zweimal gelesen. Es war eine Speisekarte.","Very moving. I may have he\
+ld it upside down.":"Sehr ergreifend. Vielleicht hielt ich es verkehrt herum.","It is about a llama. They all are.":"Es geht um ein Lama. Das tun sie alle.","A good book. A little \
+dry.":"Ein gutes Buch. Ein bisschen trocken.","Here. I think it is a letter. Or a cat.":"Hier. Ich glaube, es ist ein Brief. Oder eine Katze.","This was in front of my nose. It is \
+yours, probably.":"Das lag vor meiner Nase. Es gehört dir, vermutlich.","Is something on?":"Läuft gerade etwas?","Behind you! Or in front!":"Hinter dir! Oder vor dir!","That was \
+the lamp.":"Das war die Lampe.","I saw that coming.":"Das habe ich kommen sehen.","Everybody behind me. I know the way.":"Alle hinter mich. Ich kenne den Weg.","So. Here we are.":"\
+So. Da sind wir.","This is a wall.":"Das ist eine Wand.","And what a wall!":"Und was für eine Wand!","Good day, $!":"Guten Tag, $!","I am $.":"Ich bin $.","Yes. $. You have change\
+d.":"Ja. $. Du hast dich verändert.","I give up.":"Ich gebe auf.","And if you see $, say hello.":"Und wenn du $ siehst, sag schöne Grüße.","$! There you are.":"$! Da bist du ja\
+.","You there! I have had enough.":"Du da! Mir reicht es.","Let that be a lesson to you.":"Lass dir das eine Lehre sein.","I am it. No peeking!":"Ich bin dran. Nicht gucken!","Read\
+y or not!":"Ich komme!","Hm. A cushion.":"Hm. Ein Kissen.","Somebody left a coat here.":"Da hat jemand einen Mantel liegen lassen.","Got you, $!":"Hab dich, $!","You are very quiet\
+ today.":"Du bist heute sehr still.","Pin the tail on it, they said.":"Steck den Schwanz dran, haben sie gesagt.","There. A perfect fit.":"So. Passt genau.","What did I pin it on?":"\
+Woran habe ich ihn gesteckt?","Ah. That is where I left it.":"Ah. Da habe ich ihn also gelassen.","Still there.":"Noch da.","Very dark up there. As usual.":"Sehr dunkel da oben. Wi\
+e immer.","Somebody should put a lamp up.":"Jemand sollte da oben eine Lampe aufhängen.","I can see my house from here!":"Ich kann mein Haus von hier sehen!","It was a very nice h\
+ouse.":"Es war ein sehr schönes Haus.","Nobody noticed.":"Niemand hat es gemerkt."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",snailParcel:"Un hatillo del correo caracol: áb\
 relo",snailHere:"¡El correo caracol!",snailBrought:"Del correo caracol: {what}",snailKept:"Nuevo entre los atuendos: {what}. Haz clic aquí para ponérselo.",seasonNew:"Nuevo para\
  la temporada: {what}",rewardNew:"Un regalo para ti: {what}",coins:"Monedas: {n}",coinsHelp:"Cada nivel nuevo trae una moneda, y el primer hatillo del correo caracol de cada día, t\
@@ -19135,84 +19137,84 @@ a: {what}",tryHelp:"Haz clic en algo para probarlo. Solo pagas para quedártelo.
 Poco común",rarity_rare:"Raro",rarity_epic:"Épico",rarity_legendary:"Legendario",wear_head:"Cabeza",wear_neck:"Cuello",wear_hand:"Mano",wear_full:"Disfraces",colours:"Colores",backs:"\
 Fondos",backLook:"Mirar {name}",backNow:"Fondo: {what}",backHelp:"Se ve aquí detrás de ellas. Cada mascota tiene el suyo.",backTrip:"Un viaje se paga una vez y luego pueden ir to\
 das.",backStop:"Volver",back_cave:"Cueva de lava",back_rainforest:"Selva",back_spring:"Aguas termales",back_pond:"Estanque del pueblo",back_harbour:"Puerto",back_site:"Obra",back_river:"\
-Mañana junto al río",back_clouds:"Sobre las nubes",back_street:"Calle al anochecer",back_room:"Habitación",back_meadow:"Prado",back_beach:"Playa",back_city:"Azotea en la ciudad",
-back_desert:"Desierto",back_woods:"Bosque mágico",back_cabin:"Auroras boreales",back_seafloor:"Fondo del mar",back_moon:"Luna",back_throne:"Salón del trono",hiddenNow:"El modo si\
-lencioso los oculta ahora mismo.",group_who:"Mascotas",group_where:"Lugares",group_does:"Conducta",group_sound:"Sonido",group_progress:"Progreso",group_app:"App",sWho:"Quién está a\
-quí",sCredits:"Créditos",sTips:"Dejar una propina",letterTo:"Hola:",letter:"vivimos aquí gratis, y así seguirá siendo. DumiFlex nos dibuja, construye nuestros juguetes y limpia l\
-o que Gus va dejando. Si te gusta tenernos cerca, una propina nos llena a todos de orgullo.",letterFrom:"De parte de todos",tipAsk:"¿Has dejado una? Entonces nos ponemos guapos par\
-a ti.",tipped:"He dejado una propina",tipThanks:"¡Gracias! Nos hemos puesto nuestras mejores galas: un traje real para cada uno, en Atuendos.",website:"Sitio web",problem:"Informa\
-r de un problema",impressum:"Impressum",sOwn:"Tus propias mascotas",ownHelp:"Añade una que haya hecho alguien, o haz una tú: una imagen con unas pocas animaciones y una lista de lo\
- que sabe hacer. Sin programar.",ownAdd:"Añadir una mascota",ownDrop:"o suelta aquí su archivo: un .mascot, una mascota de Codex o una hoja de Aseprite con su JSON",ownGuide:"Cóm\
-o hacer una",ownLooking:"Mirándolo…",ownBy:"de {name}",ownFrom_codex:"De una mascota de Codex",ownFrom_aseprite:"De Aseprite",ownHas:"Dibujado: {n} animaciones. Lo demás se hace\
- con ellas.",ownHasOne:"Dibujado: 1 animación. Lo demás se hace con ella.",ownExtras:"Trae: {list}.",ownN_wear:"atuendos",ownN_things:"cosas",ownN_foods:"bocaditos",ownN_secrets:"\
-secretos",ownN_scenes:"escenas con los demás",ownN_acts:"movimientos especiales",ownShow:"Mostrar",ownShow_idle:"De pie",ownShow_walk:"Andando",ownShow_writing:"Trabajando",ownShow_waiting:"\
-Te necesita",ownShow_done:"Terminado",ownShow_failed:"Salió mal",ownShow_asleep:"Durmiendo",ownShow_party:"Bailando",ownIn:"Dejar entrar a {name}",ownInstead:"Sustituir a {name}",
-ownInsteadHelp:"{name} ya está aquí. La nueva conserva su nivel, sus bocaditos y sus secretos.",ownNo:"Ahora no",ownBad:"Esta todavía no puede mudarse",ownBadHelp:"Arregla esto \
-en el archivo y vuelve a soltarlo aquí:",ownTips:"Funciona. Algo podría mejorar:",ownMore:"Y {n} más.",ownFull:"No se ha podido guardar: {why}",ownHere:"Guardada solo en este na\
-vegador. Guárdala como archivo para usarla en otro sitio.",ownSave:"Guardar archivo",ownSaveOf:"Guardar {name} como archivo",ownOut:"Quitar",ownOutOf:"Quitar a {name}",ownSure:"¿Q\
-uitar a {name}? Su nivel y sus secretos se guardan por si vuelve; el archivo, no.",ownYes:"Sí, quitar",ownKeep:"Conservar",ownBroken:"{file} está guardado, pero no se puede usar:",
-sSound:"Sonido",soundOn:"Activar el sonido",soundOff:"Desactivar el sonido",sound:"Volumen",soundHelp:"Lo alto que suenan todos. Abajo del todo es apagado, y no hacen ruido mientra\
-s escribes ni en el modo silencioso.",ears:"Estéreo o simple",earsHelp:"En estéreo suena del lado en el que están. En simple suena igual en los dos oídos.",ears_stereo:"Estéreo",
-ears_single:"Simple",volume:"Volumen",size:"Tamaño",size_small:"Diminuto",size_compact:"Pequeño",size_medium:"Mediano",size_large:"Grande",size_huge:"Enorme",places:"Adónde puede\
-n ir",place_box:"Cuadro de mensaje",place_floor:"Parte inferior de la ventana",place_sidebar:"Barra lateral",place_chat:"Tus mensajes en el chat",place_cards:"Tarjetas de la página\
- de inicio y de la barra lateral",place_panel:"Tarjetas junto al chat",place_ceiling:"Bajo la barra de título y las tarjetas junto al chat (solo los que saben colgarse)",placesHelp:"\
-Haz clic en los sitios adonde pueden ir. Los mensajes y la página de inicio son para los que vuelan, pero puedes poner ahí a cualquiera.",lastPlace:"Necesitan al menos un sitio",
-map_box:"Cuadro de mensaje",map_floor:"Borde inferior",map_sidebar:"Barra lateral",map_chat:"Mensajes",map_cards:"Inicio",map_panel:"Junto al chat",map_ceiling:"Barra de título",wander:"\
-Cuánto pasean",wander_none:"Nada",wander_little:"Un poco",wander_some:"Algo",wander_lots:"Por todas partes",side:"Lado de casa",side_auto:"Automático",side_left:"Izquierda",side_middle:"\
-Centro",side_right:"Derecha",sideHelp:"Arrastra una mascota para darle su propio sitio.",things:"Cosas por el suelo",thingsHelp:"Todas las mascotas juntas.",shake:"Sacudir también \
-la ventana cuando cae algo pesado",shakeHelp:"Las mascotas saltan por los aires de todos modos.",panel:"Abrir este panel en",panel_side:"La barra lateral",panel_window:"Una ventana\
- pequeña",panelHelp:"Sin un chat abierto no hay barra lateral, así que se abre como ventana.",tabTitle:"Mascotas",tabHelp:"Dales de comer, vístelas, mira sus secretos",tidy:"Rec\
-ogido después de",helpers:"Ayudantes para subagentes",min:"{n} min",never:"Nunca",surprisesOften:"Los secretos ocurren",surprises_never:"Nunca",surprises_rarely:"Rara vez",surprises_sometimes:"\
-A veces",surprises_often:"A menudo",quiet:"Modo silencioso",quiet_off:"Desactivado",quiet_calm:"Quietos",quiet_peek:"Solo asomarse",quiet_hidden:"Ocultar",quietTyping:"Quietos mien\
-tras escribo",quietHours:"Horas de silencio",quietHoursHelp:"Entre estas horas solo asoman por el borde.",from:"De",to:"A",bubbles:"Bocadillos de texto",eyes:"Mirar el puntero",company:"\
-Hacerme compañía mientras escribo",through:"Los clics los atraviesan",throughHelp:"Aún puedes abrir esto desde Complementos.",season:"Vestirse según la temporada",unlocked:"Abr\
-irlo todo ahora",unlockedHelp:"Todas las mascotas, atuendos, colores y bocaditos",snail:"Correo caracol",snailHelp:"Mientras trabajas, un caracol trae un hatillo, como mucho dos ve\
-ces al día. El primero de cada día lleva tu moneda del día.",snailLeft:"El próximo hatillo está a {n} minutos activos.",snailReady:"Un hatillo espera a que lo abras.",snailDone:"\
-Eso es todo por hoy. Mañana el caracol vuelve a ponerse en camino.",snailNext:"El hatillo {next} trae algo que no se puede comprar. Hasta ahora has tenido {had}.",snailOdds:"Siemp\
-re de {a} a {b} bocaditos. Además: monedas {coins} %, común {common} %, poco común {uncommon} %, raro {rare} %, épico {epic} %, legendario {legendary} %. Nada se repite, y al menos\
- uno de cada {sure} hatillos trae algo para siempre.",hunger:"Tener hambre de vez en cuando",earn:"Ganar bocaditos",sleep:"Dormirse después de",reset:"Restablecer los ajustes",resetHelp:"\
-Como al principio. Las mascotas y el progreso se quedan.",resetDo:"Restablecer",sAgain:"Empezar de nuevo",againHelp:"Borra el nivel, los bocaditos, los atuendos, los secretos y los\
- logros. Los nombres y los ajustes se quedan. Si empiezas de nuevo con todas, también se vacía el monedero y vuelves a elegir la primera.",againAll:"Todas",againSure:"¿Empezar de\
- nuevo con {name}? No se puede deshacer.",againSureAll:"¿Empezar de nuevo con todas las mascotas? No se puede deshacer.",againYes:"Sí, empezar de nuevo",againNo:"Conservarlo todo",
-basedOn:"{name} es una mascota hecha por fans e inspirada en {what}. Sin relación con {owner}.",inspiredBy:"Algunos trucos de {name} están inspirados en {what}. Sin relación con e\
-llos.",credits:"Muchos huevos de Pascua y disfraces son un guiño a películas, juegos y memes.",creditsAll:"Todos los créditos",fromPlugin:"Del complemento {name}",addons:"De otr\
-os complementos",addonsHelp:"Si desactivas uno, no queda nada suyo aquí. Lo comprado se conserva.",addonTells:"Les cuenta lo que está pasando.",brings_places:"lugares",brings_outfits:"\
-atuendos",brings_colours:"colores",brings_snacks:"bocaditos",brings_tricks:"trucos",brings_mascots:"mascotas",forget:"Todos a casa",forgetHelp:"Después de haberlos arrastrado",forgetDo:"\
-Mandar",back_pasture:"Pasto de montaña"},texts:{"A small boulder with a big hat":"Una roca pequeña con un sombrero grande","the mascot of Basalt":"la mascota de Basalt","the Basa\
-lt project":"el proyecto Basalt","Ember crystal":"Cristal de brasa","Frost crystal":"Cristal de escarcha",Amethyst:"Amatista","Slice of cake":"Trozo de tarta","Mug of lava":"Taza d\
-e lava",Scroll:"Pergamino",Marshmallow:"Malvavisco",Star:"Estrella",Present:"Regalo",Book:"Libro","Strange mushroom":"Seta extraña","Sleeping pebble":"Guijarro dormido","Orange ha\
-t":"Sombrero naranja","Woolly hat":"Gorro de lana","Frost hat":"Sombrero de escarcha","Santa hat":"Gorro de Navidad","Straw hat":"Sombrero de paja","Party hat":"Gorro de fiesta","A\
-pprentice hat":"Sombrero de aprendiz","Top hat":"Chistera","Miner helmet":"Casco de minero","Pilgrim hat":"Sombrero de peregrino",Flowers:"Flores",Crown:"Corona","No hat":"Sin somb\
-rero","Midnight hat":"Sombrero de medianoche","Meadow hat":"Sombrero de pradera","Hat with ears":"Sombrero con orejas","Hat of leaves":"Sombrero de hojas","Pumpkin head":"Cabeza de\
- calabaza","Blue scarf":"Bufanda azul","Bow tie":"Pajarita",Amulet:"Amuleto","Jester collar":"Cuello de bufón",Neckerchief:"Pañuelo","Golden bell":"Cascabel dorado","Flower garla\
-nd":"Collar de flores","Potion on a cord":"Poción con cordón","Long beard":"Barba larga","Ember staff":"Bastón de brasa","Lantern staff":"Bastón farol","Ice staff":"Bastón de h\
-ielo","Candy cane":"Bastón de caramelo","Living staff":"Bastón vivo","Amethyst staff":"Bastón de amatista","Moon staff":"Bastón lunar","Heart staff":"Bastón de corazón","Ice \
-lolly staff":"Bastón de polo",Overgrown:"Cubierto de maleza","Hooded knight":"Caballero encapu­chado","Rock hero":"Héroe de roca","Disco ball":"Bola de discoteca","Rose crystal":"\
-Cristal rosa","Cactus in bloom":"Cactus en flor","Fresh from the egg":"Recién salido del huevo","Beach ball":"Pelota de playa",Acorn:"Bellota","Bubbling cauldron":"Caldero burbu­j\
-eante",Snowman:"Muñeco de nieve","Christmas pudding":"Pudin de Navidad","Star postie":"Cartero de las estrellas","Court wizard":"Mago de la corte","Court jester":"Bufón de la cort\
-e","The king":"El rey","Knight on a horse":"Caballero a caballo",Admiral:"Almirante",Castle:"Castillo",Minstrel:"Juglar","Throne room":"Salón del trono","The other end of it":"El \
-otro extremo","A knight has to practise":"Un caballero tiene que practicar","Land in sight":"Tierra a la vista","The admiral is looking for an island":"El almirante busca una isla",
-"One shot for the king":"Un disparo por el rey","A castle has its own way to say good day":"Un castillo saluda a su manera","Requests are not taken":"No se aceptan peticiones","The\
- minstrel only knows one song":"El trovador solo se sabe una canción","By order of the king":"Por orden del rey","It is a very long letter":"Es una carta muy larga","His Majesty i\
-s not impressed":"Su Majestad no está impresionada","The bird has practised for days":"El pájaro lleva días ensayando","Five at once":"Cinco a la vez","The jester has something \
-up his sleeve":"El bufón guarda algo en la manga","He saw it coming":"Lo vio venir","The ball on his staff knows more than he does":"La bola de su bastón sabe más que él",Lava:"\
-Lava","Blue flame":"Llama azul","Green flame":"Llama verde","Violet flame":"Llama violeta","Shake the ground":"Hacer temblar el suelo","Roll along":"Ir rodando","Be the boulder":"S\
-er la roca","Load a model":"Cargar un modelo","Juggle sparks":"Hacer malabares con chispas","Light a campfire":"Encender una hoguera","You shall not pass":"No puedes pasar","On a b\
-ridge, long ago":"En un puente, hace mucho","Went the distance":"Aguantó hasta el final","All those stairs":"Todas esas escaleras","From an island":"De una isla","It is, after all\
-, an easter egg":"Al fin y al cabo, es un huevo de Pascua","The sword in the stone":"La espada en la piedra","Only one can pull it out":"Solo uno puede sacarla","The temple of the \
-boulder":"El templo de la roca",Run:"Corre","The apprentice":"El aprendiz","He asked for help with the cleaning":"Pidió ayuda con la limpieza","An elegant staff":"Un bastón elegan\
-te","From a more civilized age":"De una época más civilizada","All six stones":"Las seis piedras","Perfectly balanced":"En perfecto equilibrio","One must imagine him happy":"Hay \
-que imaginarlo feliz","Almost at the top":"Casi arriba del todo","Flew past the moon":"Voló delante de la luna","He phones home":"Llama a casa","Made a wish":"Pidió un deseo","Ca\
-tch it before it is gone":"Atrápala antes de que se vaya","Rock meets wall":"Una roca contra la pared","Throw him at the side of the window, hard":"Lánzalo contra el lado de la ve\
-ntana, con fuerza","Went to space":"Fue al espacio","Throw him straight up, out of sight":"Lánzalo recto hacia arriba, hasta que no se vea","Stop, thief":"Al ladrón","Somebody wa\
-nts his star":"Alguien quiere su estrella","Met the lodger":"Conoció al inquilino","Something lives in the hat":"Algo vive en el sombrero","Too hot":"Demasiado calor","It gets war\
-m in there":"Ahí dentro hace calor","Hit by a snowball":"Le dio una bola de nieve","He needs a winter hat":"Necesita un gorro de invierno","Threw a party":"Dio una fiesta","Everyb\
-ody is invited":"Todos están invitados","Really big":"Grande de verdad","He heard you call him small":"Te oyó llamarlo pequeño","The scarf trick":"El truco de la bufanda","There\
- is always more":"Siempre hay más","Heard a rock joke":"Oyó un chiste de rocas","He has been practising":"Ha estado practicando","Raining pebbles":"Llueven guijarros","Look up":"\
-Mira hacia arriba","What is inside":"Lo que hay dentro","A crack in the rock":"Una grieta en la roca","The floor is lava":"El suelo es lava","Everybody else would mind":"A cualquie\
-r otro le molestaría","Behind you":"Detrás de ti","Do you hear a fuse?":"¿Oyes una mecha?","Always the same":"Siempre lo mismo","Rock, paper, scissors":"Piedra, papel o tijera",
-"The fifth one":"El quinto","There is still room in the mountain":"Aún queda sitio en la montaña","Under pressure":"Bajo presión","What coal turns into":"En lo que se convierte \
-el carbón","First secret":"Primer secreto","Find one secret":"Encuentra un secreto","Halfway there":"A medio camino","Find half of the secrets":"Encuentra la mitad de los secretos",
+Mañana junto al río",back_clouds:"Sobre las nubes",back_street:"Calle al anochecer",back_pasture:"Pasto de montaña",back_room:"Habitación",back_meadow:"Prado",back_beach:"Playa",
+back_city:"Azotea en la ciudad",back_desert:"Desierto",back_woods:"Bosque mágico",back_cabin:"Auroras boreales",back_seafloor:"Fondo del mar",back_moon:"Luna",back_throne:"Salón d\
+el trono",hiddenNow:"El modo silencioso los oculta ahora mismo.",group_who:"Mascotas",group_where:"Lugares",group_does:"Conducta",group_sound:"Sonido",group_progress:"Progreso",group_app:"\
+App",sWho:"Quién está aquí",sCredits:"Créditos",sTips:"Dejar una propina",letterTo:"Hola:",letter:"vivimos aquí gratis, y así seguirá siendo. DumiFlex nos dibuja, construye nue\
+stros juguetes y limpia lo que Gus va dejando. Si te gusta tenernos cerca, una propina nos llena a todos de orgullo.",letterFrom:"De parte de todos",tipAsk:"¿Has dejado una? Entonc\
+es nos ponemos guapos para ti.",tipped:"He dejado una propina",tipThanks:"¡Gracias! Nos hemos puesto nuestras mejores galas: un traje real para cada uno, en Atuendos.",website:"Si\
+tio web",problem:"Informar de un problema",impressum:"Impressum",sOwn:"Tus propias mascotas",ownHelp:"Añade una que haya hecho alguien, o haz una tú: una imagen con unas pocas anim\
+aciones y una lista de lo que sabe hacer. Sin programar.",ownAdd:"Añadir una mascota",ownDrop:"o suelta aquí su archivo: un .mascot, una mascota de Codex o una hoja de Aseprite co\
+n su JSON",ownGuide:"Cómo hacer una",ownLooking:"Mirándolo…",ownBy:"de {name}",ownFrom_codex:"De una mascota de Codex",ownFrom_aseprite:"De Aseprite",ownHas:"Dibujado: {n} anim\
+aciones. Lo demás se hace con ellas.",ownHasOne:"Dibujado: 1 animación. Lo demás se hace con ella.",ownExtras:"Trae: {list}.",ownN_wear:"atuendos",ownN_things:"cosas",ownN_foods:"\
+bocaditos",ownN_secrets:"secretos",ownN_scenes:"escenas con los demás",ownN_acts:"movimientos especiales",ownShow:"Mostrar",ownShow_idle:"De pie",ownShow_walk:"Andando",ownShow_writing:"\
+Trabajando",ownShow_waiting:"Te necesita",ownShow_done:"Terminado",ownShow_failed:"Salió mal",ownShow_asleep:"Durmiendo",ownShow_party:"Bailando",ownIn:"Dejar entrar a {name}",ownInstead:"\
+Sustituir a {name}",ownInsteadHelp:"{name} ya está aquí. La nueva conserva su nivel, sus bocaditos y sus secretos.",ownNo:"Ahora no",ownBad:"Esta todavía no puede mudarse",ownBadHelp:"\
+Arregla esto en el archivo y vuelve a soltarlo aquí:",ownTips:"Funciona. Algo podría mejorar:",ownMore:"Y {n} más.",ownFull:"No se ha podido guardar: {why}",ownHere:"Guardada so\
+lo en este navegador. Guárdala como archivo para usarla en otro sitio.",ownSave:"Guardar archivo",ownSaveOf:"Guardar {name} como archivo",ownOut:"Quitar",ownOutOf:"Quitar a {name}",
+ownSure:"¿Quitar a {name}? Su nivel y sus secretos se guardan por si vuelve; el archivo, no.",ownYes:"Sí, quitar",ownKeep:"Conservar",ownBroken:"{file} está guardado, pero no se \
+puede usar:",sSound:"Sonido",soundOn:"Activar el sonido",soundOff:"Desactivar el sonido",sound:"Volumen",soundHelp:"Lo alto que suenan todos. Abajo del todo es apagado, y no hacen \
+ruido mientras escribes ni en el modo silencioso.",ears:"Estéreo o simple",earsHelp:"En estéreo suena del lado en el que están. En simple suena igual en los dos oídos.",ears_stereo:"\
+Estéreo",ears_single:"Simple",volume:"Volumen",size:"Tamaño",size_small:"Diminuto",size_compact:"Pequeño",size_medium:"Mediano",size_large:"Grande",size_huge:"Enorme",places:"Ad\
+ónde pueden ir",place_box:"Cuadro de mensaje",place_floor:"Parte inferior de la ventana",place_sidebar:"Barra lateral",place_chat:"Tus mensajes en el chat",place_cards:"Tarjetas d\
+e la página de inicio y de la barra lateral",place_panel:"Tarjetas junto al chat",place_ceiling:"Bajo la barra de título y las tarjetas junto al chat (solo los que saben colgarse)",
+placesHelp:"Haz clic en los sitios adonde pueden ir. Los mensajes y la página de inicio son para los que vuelan, pero puedes poner ahí a cualquiera.",lastPlace:"Necesitan al meno\
+s un sitio",map_box:"Cuadro de mensaje",map_floor:"Borde inferior",map_sidebar:"Barra lateral",map_chat:"Mensajes",map_cards:"Inicio",map_panel:"Junto al chat",map_ceiling:"Barra d\
+e título",wander:"Cuánto pasean",wander_none:"Nada",wander_little:"Un poco",wander_some:"Algo",wander_lots:"Por todas partes",side:"Lado de casa",side_auto:"Automático",side_left:"\
+Izquierda",side_middle:"Centro",side_right:"Derecha",sideHelp:"Arrastra una mascota para darle su propio sitio.",things:"Cosas por el suelo",thingsHelp:"Todas las mascotas juntas.",
+shake:"Sacudir también la ventana cuando cae algo pesado",shakeHelp:"Las mascotas saltan por los aires de todos modos.",panel:"Abrir este panel en",panel_side:"La barra lateral",panel_window:"\
+Una ventana pequeña",panelHelp:"Sin un chat abierto no hay barra lateral, así que se abre como ventana.",tabTitle:"Mascotas",tabHelp:"Dales de comer, vístelas, mira sus secretos",
+tidy:"Recogido después de",helpers:"Ayudantes para subagentes",min:"{n} min",never:"Nunca",surprisesOften:"Los secretos ocurren",surprises_never:"Nunca",surprises_rarely:"Rara vez",
+surprises_sometimes:"A veces",surprises_often:"A menudo",quiet:"Modo silencioso",quiet_off:"Desactivado",quiet_calm:"Quietos",quiet_peek:"Solo asomarse",quiet_hidden:"Ocultar",quietTyping:"\
+Quietos mientras escribo",quietHours:"Horas de silencio",quietHoursHelp:"Entre estas horas solo asoman por el borde.",from:"De",to:"A",bubbles:"Bocadillos de texto",eyes:"Mirar el \
+puntero",company:"Hacerme compañía mientras escribo",through:"Los clics los atraviesan",throughHelp:"Aún puedes abrir esto desde Complementos.",season:"Vestirse según la tempora\
+da",unlocked:"Abrirlo todo ahora",unlockedHelp:"Todas las mascotas, atuendos, colores y bocaditos",snail:"Correo caracol",snailHelp:"Mientras trabajas, un caracol trae un hatillo, \
+como mucho dos veces al día. El primero de cada día lleva tu moneda del día.",snailLeft:"El próximo hatillo está a {n} minutos activos.",snailReady:"Un hatillo espera a que lo\
+ abras.",snailDone:"Eso es todo por hoy. Mañana el caracol vuelve a ponerse en camino.",snailNext:"El hatillo {next} trae algo que no se puede comprar. Hasta ahora has tenido {had\
+}.",snailOdds:"Siempre de {a} a {b} bocaditos. Además: monedas {coins} %, común {common} %, poco común {uncommon} %, raro {rare} %, épico {epic} %, legendario {legendary} %. Nada s\
+e repite, y al menos uno de cada {sure} hatillos trae algo para siempre.",hunger:"Tener hambre de vez en cuando",earn:"Ganar bocaditos",sleep:"Dormirse después de",reset:"Restable\
+cer los ajustes",resetHelp:"Como al principio. Las mascotas y el progreso se quedan.",resetDo:"Restablecer",sAgain:"Empezar de nuevo",againHelp:"Borra el nivel, los bocaditos, los \
+atuendos, los secretos y los logros. Los nombres y los ajustes se quedan. Si empiezas de nuevo con todas, también se vacía el monedero y vuelves a elegir la primera.",againAll:"T\
+odas",againSure:"¿Empezar de nuevo con {name}? No se puede deshacer.",againSureAll:"¿Empezar de nuevo con todas las mascotas? No se puede deshacer.",againYes:"Sí, empezar de nuev\
+o",againNo:"Conservarlo todo",basedOn:"{name} es una mascota hecha por fans e inspirada en {what}. Sin relación con {owner}.",inspiredBy:"Algunos trucos de {name} están inspirados\
+ en {what}. Sin relación con ellos.",credits:"Muchos huevos de Pascua y disfraces son un guiño a películas, juegos y memes.",creditsAll:"Todos los créditos",fromPlugin:"Del com\
+plemento {name}",addons:"De otros complementos",addonsHelp:"Si desactivas uno, no queda nada suyo aquí. Lo comprado se conserva.",addonTells:"Les cuenta lo que está pasando.",brings_places:"\
+lugares",brings_outfits:"atuendos",brings_colours:"colores",brings_snacks:"bocaditos",brings_tricks:"trucos",brings_mascots:"mascotas",forget:"Todos a casa",forgetHelp:"Después de \
+haberlos arrastrado",forgetDo:"Mandar"},texts:{"A small boulder with a big hat":"Una roca pequeña con un sombrero grande","the mascot of Basalt":"la mascota de Basalt","the Basalt\
+ project":"el proyecto Basalt","Ember crystal":"Cristal de brasa","Frost crystal":"Cristal de escarcha",Amethyst:"Amatista","Slice of cake":"Trozo de tarta","Mug of lava":"Taza de \
+lava",Scroll:"Pergamino",Marshmallow:"Malvavisco",Star:"Estrella",Present:"Regalo",Book:"Libro","Strange mushroom":"Seta extraña","Sleeping pebble":"Guijarro dormido","Orange hat":"\
+Sombrero naranja","Woolly hat":"Gorro de lana","Frost hat":"Sombrero de escarcha","Santa hat":"Gorro de Navidad","Straw hat":"Sombrero de paja","Party hat":"Gorro de fiesta","Appre\
+ntice hat":"Sombrero de aprendiz","Top hat":"Chistera","Miner helmet":"Casco de minero","Pilgrim hat":"Sombrero de peregrino",Flowers:"Flores",Crown:"Corona","No hat":"Sin sombrero",
+"Midnight hat":"Sombrero de medianoche","Meadow hat":"Sombrero de pradera","Hat with ears":"Sombrero con orejas","Hat of leaves":"Sombrero de hojas","Pumpkin head":"Cabeza de calab\
+aza","Blue scarf":"Bufanda azul","Bow tie":"Pajarita",Amulet:"Amuleto","Jester collar":"Cuello de bufón",Neckerchief:"Pañuelo","Golden bell":"Cascabel dorado","Flower garland":"C\
+ollar de flores","Potion on a cord":"Poción con cordón","Long beard":"Barba larga","Ember staff":"Bastón de brasa","Lantern staff":"Bastón farol","Ice staff":"Bastón de hielo",
+"Candy cane":"Bastón de caramelo","Living staff":"Bastón vivo","Amethyst staff":"Bastón de amatista","Moon staff":"Bastón lunar","Heart staff":"Bastón de corazón","Ice lolly \
+staff":"Bastón de polo",Overgrown:"Cubierto de maleza","Hooded knight":"Caballero encapu­chado","Rock hero":"Héroe de roca","Disco ball":"Bola de discoteca","Rose crystal":"Cris\
+tal rosa","Cactus in bloom":"Cactus en flor","Fresh from the egg":"Recién salido del huevo","Beach ball":"Pelota de playa",Acorn:"Bellota","Bubbling cauldron":"Caldero burbu­jeant\
+e",Snowman:"Muñeco de nieve","Christmas pudding":"Pudin de Navidad","Star postie":"Cartero de las estrellas","Court wizard":"Mago de la corte","Court jester":"Bufón de la corte",
+"The king":"El rey","Knight on a horse":"Caballero a caballo",Admiral:"Almirante",Castle:"Castillo",Minstrel:"Juglar","Throne room":"Salón del trono","The other end of it":"El otr\
+o extremo","A knight has to practise":"Un caballero tiene que practicar","Land in sight":"Tierra a la vista","The admiral is looking for an island":"El almirante busca una isla","O\
+ne shot for the king":"Un disparo por el rey","A castle has its own way to say good day":"Un castillo saluda a su manera","Requests are not taken":"No se aceptan peticiones","The m\
+instrel only knows one song":"El trovador solo se sabe una canción","By order of the king":"Por orden del rey","It is a very long letter":"Es una carta muy larga","His Majesty is \
+not impressed":"Su Majestad no está impresionada","The bird has practised for days":"El pájaro lleva días ensayando","Five at once":"Cinco a la vez","The jester has something up\
+ his sleeve":"El bufón guarda algo en la manga","He saw it coming":"Lo vio venir","The ball on his staff knows more than he does":"La bola de su bastón sabe más que él",Lava:"L\
+ava","Blue flame":"Llama azul","Green flame":"Llama verde","Violet flame":"Llama violeta","Shake the ground":"Hacer temblar el suelo","Roll along":"Ir rodando","Be the boulder":"Se\
+r la roca","Load a model":"Cargar un modelo","Juggle sparks":"Hacer malabares con chispas","Light a campfire":"Encender una hoguera","You shall not pass":"No puedes pasar","On a br\
+idge, long ago":"En un puente, hace mucho","Went the distance":"Aguantó hasta el final","All those stairs":"Todas esas escaleras","From an island":"De una isla","It is, after all,\
+ an easter egg":"Al fin y al cabo, es un huevo de Pascua","The sword in the stone":"La espada en la piedra","Only one can pull it out":"Solo uno puede sacarla","The temple of the b\
+oulder":"El templo de la roca",Run:"Corre","The apprentice":"El aprendiz","He asked for help with the cleaning":"Pidió ayuda con la limpieza","An elegant staff":"Un bastón elegant\
+e","From a more civilized age":"De una época más civilizada","All six stones":"Las seis piedras","Perfectly balanced":"En perfecto equilibrio","One must imagine him happy":"Hay q\
+ue imaginarlo feliz","Almost at the top":"Casi arriba del todo","Flew past the moon":"Voló delante de la luna","He phones home":"Llama a casa","Made a wish":"Pidió un deseo","Cat\
+ch it before it is gone":"Atrápala antes de que se vaya","Rock meets wall":"Una roca contra la pared","Throw him at the side of the window, hard":"Lánzalo contra el lado de la ven\
+tana, con fuerza","Went to space":"Fue al espacio","Throw him straight up, out of sight":"Lánzalo recto hacia arriba, hasta que no se vea","Stop, thief":"Al ladrón","Somebody wan\
+ts his star":"Alguien quiere su estrella","Met the lodger":"Conoció al inquilino","Something lives in the hat":"Algo vive en el sombrero","Too hot":"Demasiado calor","It gets warm\
+ in there":"Ahí dentro hace calor","Hit by a snowball":"Le dio una bola de nieve","He needs a winter hat":"Necesita un gorro de invierno","Threw a party":"Dio una fiesta","Everybo\
+dy is invited":"Todos están invitados","Really big":"Grande de verdad","He heard you call him small":"Te oyó llamarlo pequeño","The scarf trick":"El truco de la bufanda","There \
+is always more":"Siempre hay más","Heard a rock joke":"Oyó un chiste de rocas","He has been practising":"Ha estado practicando","Raining pebbles":"Llueven guijarros","Look up":"M\
+ira hacia arriba","What is inside":"Lo que hay dentro","A crack in the rock":"Una grieta en la roca","The floor is lava":"El suelo es lava","Everybody else would mind":"A cualquier\
+ otro le molestaría","Behind you":"Detrás de ti","Do you hear a fuse?":"¿Oyes una mecha?","Always the same":"Siempre lo mismo","Rock, paper, scissors":"Piedra, papel o tijera","\
+The fifth one":"El quinto","There is still room in the mountain":"Aún queda sitio en la montaña","Under pressure":"Bajo presión","What coal turns into":"En lo que se convierte e\
+l carbón","First secret":"Primer secreto","Find one secret":"Encuentra un secreto","Halfway there":"A medio camino","Find half of the secrets":"Encuentra la mitad de los secretos",
 "Nothing left to hide":"Ya no hay nada que ocultar","Find every secret":"Encuentra todos los secretos","First meal":"Primera comida","Give one snack":"Da un bocadito","Good cook":"\
 Buen cocinero","Give 50 snacks":"Da 50 bocaditos","Tried everything":"Lo ha probado todo","Give every kind of snack":"Da cada tipo de bocadito","Show and tell":"Mira lo que traigo",
 "Tickle fight":"Guerra de cosquillas","Good throw":"Buen lanzamiento","Pass the ball 10 times":"Pásale la pelota 10 veces","Rude awakening":"Un despertar brusco","Full house":"Cas\
@@ -19644,492 +19646,493 @@ rpe et d’autres choses vont ensemble.",rarity_common:"Commun",rarity_uncommon:
 wear_neck:"Cou",wear_hand:"Main",wear_full:"Costumes",colours:"Couleurs",backs:"Décors",backLook:"Voir {name}",backNow:"Décor : {what}",backHelp:"On le voit ici derrière elles. C\
 haque mascotte a le sien.",backTrip:"Un voyage se paie une fois, ensuite toutes peuvent y aller.",backStop:"Revenir",back_cave:"Grotte de lave",back_rainforest:"Forêt tropicale",back_spring:"\
 Source chaude",back_pond:"Mare du village",back_harbour:"Port",back_site:"Chantier",back_river:"Matin au bord de la rivière",back_clouds:"Au-dessus des nuages",back_street:"Rue le\
- soir",back_room:"Chambre",back_meadow:"Prairie",back_beach:"Plage",back_city:"Toit en ville",back_desert:"Désert",back_woods:"Forêt magique",back_cabin:"Aurores boréales",back_seafloor:"\
-Fond de la mer",back_moon:"Lune",back_throne:"Salle du trône",hiddenNow:"Le mode calme les cache en ce moment.",group_who:"Mascottes",group_where:"Lieux",group_does:"Attitude",group_sound:"\
-Son",group_progress:"Progrès",group_app:"App",sWho:"Qui est là",sCredits:"Crédits",sTips:"Laisser un pourboire",letterTo:"Bonjour,",letter:"nous vivons ici gratuitement, et cela\
- ne changera pas. DumiFlex nous dessine, fabrique nos jouets et range derrière Gus. Si tu aimes nous avoir près de toi, un pourboire nous rend tous très fiers.",letterFrom:"De n\
-ous tous",tipAsk:"Tu en as laissé un ? Alors on se fait beaux pour toi.",tipped:"J'ai laissé un pourboire",tipThanks:"Merci ! On a mis nos plus beaux habits : un costume royal po\
-ur chacun de nous, dans Tenues.",website:"Site web",problem:"Signaler un problème",impressum:"Impressum",sOwn:"Tes propres mascottes",ownHelp:"Ajoutes-en une que quelqu’un a faite\
-, ou fais-en une toi-même : une image avec quelques animations et une liste de ce qu’elle sait faire. Sans programmer.",ownAdd:"Ajouter une mascotte",ownDrop:"ou dépose son fich\
-ier ici : un .mascot, un animal de Codex ou une planche d’Aseprite avec son JSON",ownGuide:"Comment en faire une",ownLooking:"Lecture en cours…",ownBy:"par {name}",ownFrom_codex:"\
-D’un animal de Codex",ownFrom_aseprite:"D’Aseprite",ownHas:"Dessiné : {n} animations. Le reste se joue avec celles-ci.",ownHasOne:"Dessiné : 1 animation. Le reste se joue avec\
- elle.",ownExtras:"Apporte : {list}.",ownN_wear:"tenues",ownN_things:"objets",ownN_foods:"friandises",ownN_secrets:"secrets",ownN_scenes:"scènes avec les autres",ownN_acts:"tours \
-spéciaux",ownShow:"Montrer",ownShow_idle:"Debout",ownShow_walk:"Marche",ownShow_writing:"Travaille",ownShow_waiting:"A besoin de toi",ownShow_done:"A terminé",ownShow_failed:"A é\
-choué",ownShow_asleep:"Dort",ownShow_party:"Danse",ownIn:"Faire entrer {name}",ownInstead:"Remplacer {name}",ownInsteadHelp:"{name} est déjà là. Le nouveau garde son niveau, ses f\
-riandises et ses secrets.",ownNo:"Pas maintenant",ownBad:"Celle-ci ne peut pas encore s’installer",ownBadHelp:"Corrige ceci dans le fichier, puis dépose-le à nouveau ici :",ownTips:"\
-Elle fonctionne. Quelque chose pourrait être mieux :",ownMore:"Et {n} de plus.",ownFull:"Impossible de la garder : {why}",ownHere:"Gardée seulement dans ce navigateur. Enregistre-\
-la dans un fichier pour l’utiliser ailleurs.",ownSave:"Enregistrer le fichier",ownSaveOf:"Enregistrer {name} dans un fichier",ownOut:"Retirer",ownOutOf:"Retirer {name}",ownSure:"\
-Retirer {name} ? Son niveau et ses secrets sont gardés au cas où elle reviendrait, pas le fichier.",ownYes:"Oui, retirer",ownKeep:"Garder",ownBroken:"{file} est gardé, mais ne pe\
-ut pas être utilisé :",sSound:"Son",soundOn:"Activer le son",soundOff:"Couper le son",sound:"Volume",soundHelp:"Le volume pour tous. Tout en bas, c’est coupé, et ils se taisent p\
-endant que tu écris ou en mode calme.",ears:"Stéréo ou simple",earsHelp:"En stéréo, le son vient du côté où ils sont. En simple, il est pareil dans les deux oreilles.",ears_stereo:"\
-Stéréo",ears_single:"Simple",volume:"Volume",size:"Taille",size_small:"Minuscule",size_compact:"Petite",size_medium:"Moyenne",size_large:"Grande",size_huge:"Énorme",places:"Où i\
-ls peuvent aller",place_box:"Zone de message",place_floor:"Bas de la fenêtre",place_sidebar:"Barre latérale",place_chat:"Tes messages dans le chat",place_cards:"Cartes de la page\
- d’accueil et de la barre latérale",place_panel:"Cartes à côté du chat",place_ceiling:"Sous la barre de titre et les cartes à côté du chat (seulement ceux qui savent se suspe\
-ndre)",placesHelp:"Clique où ils peuvent aller. Les messages et la page d’accueil sont pour ceux qui volent, mais tu peux y mettre n’importe qui.",lastPlace:"Il leur faut au m\
-oins un endroit",map_box:"Zone de message",map_floor:"Bas de la fenêtre",map_sidebar:"Barre latérale",map_chat:"Messages",map_cards:"Accueil",map_panel:"À côté du chat",map_ceiling:"\
-Barre de titre",wander:"À quel point ils se baladent",wander_none:"Pas du tout",wander_little:"Un peu",wander_some:"Assez",wander_lots:"Partout",side:"Côté préféré",side_auto:"\
-Automatique",side_left:"Gauche",side_middle:"Milieu",side_right:"Droite",sideHelp:"Fais glisser une mascotte pour lui donner sa propre place.",things:"Objets qui traînent",thingsHelp:"\
-Toutes les mascottes ensemble.",shake:"Secouer aussi la fenêtre quand quelque chose de lourd tombe",shakeHelp:"Les mascottes sautent en l’air dans tous les cas.",panel:"Ouvrir c\
-e panneau dans",panel_side:"La barre latérale",panel_window:"Une petite fenêtre",panelHelp:"Sans chat ouvert, il n’y a pas de barre latérale : il s’ouvre donc dans une fenêtre.",
-tabTitle:"Mascottes",tabHelp:"Les nourrir, les habiller, voir leurs secrets",tidy:"Rangé après",helpers:"Assistants pour les sous-agents",min:"{n} min",never:"Jamais",surprisesOften:"\
-Les secrets arrivent",surprises_never:"Jamais",surprises_rarely:"Rarement",surprises_sometimes:"Parfois",surprises_often:"Souvent",quiet:"Mode calme",quiet_off:"Désactivé",quiet_calm:"\
-Rester assis",quiet_peek:"Juste dépasser",quiet_hidden:"Se cacher",quietTyping:"Ne pas bouger pendant que j’écris",quietHours:"Heures calmes",quietHoursHelp:"Entre ces heures, \
-ils dépassent à peine du bord.",from:"De",to:"À",bubbles:"Bulles",eyes:"Regarder le pointeur",company:"Me tenir compagnie pendant que j’écris",through:"Les clics passent au t\
-ravers",throughHelp:"Tu peux toujours ouvrir ceci depuis Plugins.",season:"S’habiller selon la saison",unlocked:"Tout ouvrir maintenant",unlockedHelp:"Toutes les mascottes, tenue\
-s, couleurs et friandises",snail:"Poste escargot",snailHelp:"Pendant que tu travailles, un escargot apporte un baluchon, deux fois par jour au plus. Le premier de la journée contie\
-nt ta pièce du jour.",snailLeft:"Le prochain baluchon est à {n} minutes actives d’ici.",snailReady:"Un baluchon attend d’être ouvert.",snailDone:"C’est tout pour aujourd’hui\
-. L’escargot repart demain.",snailNext:"Le baluchon {next} contient quelque chose qui ne s’achète pas. Tu en as eu {had} jusqu’ici.",snailOdds:"Toujours de {a} à {b} friandi\
-ses. En plus : pièces {coins} %, commun {common} %, peu commun {uncommon} %, rare {rare} %, épique {epic} %, légendaire {legendary} %. Rien n’arrive en double, et au moins un baluc\
-hon sur {sure} contient quelque chose à garder.",hunger:"Avoir un petit creux de temps en temps",earn:"Gagner des friandises",sleep:"S’endormir après",reset:"Réinitialiser les \
-réglages",resetHelp:"Comme au premier jour. Les mascottes et la progression restent.",resetDo:"Réinitialiser",sAgain:"Recommencer",againHelp:"Efface le niveau, les friandises, le\
-s tenues, les secrets et les succès. Les noms et les réglages restent. Recommencer avec toutes vide aussi la bourse et te laisse choisir à nouveau ta première.",againAll:"Toute\
-s",againSure:"Recommencer avec {name} ? C’est définitif.",againSureAll:"Recommencer avec toutes les mascottes ? C’est définitif.",againYes:"Oui, recommencer",againNo:"Tout ga\
-rder",basedOn:"{name} est une mascotte faite par des fans, inspirée par {what}. Aucun lien avec {owner}.",inspiredBy:"Certains tours de {name} sont inspirés par {what}. Aucun lien\
- avec eux.",credits:"Beaucoup d’easter eggs et de costumes sont un clin d’œil à des films, des jeux et des mèmes.",creditsAll:"Tous les crédits",fromPlugin:"Du plugin {name\
-}",addons:"D’autres plugins",addonsHelp:"Désactivez-en un et il n’en reste rien ici. Vos achats sont conservés.",addonTells:"Leur dit ce qui se passe.",brings_places:"lieux",
-brings_outfits:"tenues",brings_colours:"couleurs",brings_snacks:"friandises",brings_tricks:"tours",brings_mascots:"mascottes",forget:"Tout le monde à la maison",forgetHelp:"Après \
-les avoir déplacés",forgetDo:"Renvoyer",back_pasture:"Alpage"},texts:{"A small boulder with a big hat":"Un petit rocher avec un grand chapeau","the mascot of Basalt":"la mascotte\
- de Basalt","the Basalt project":"le projet Basalt","Ember crystal":"Cristal de braise","Frost crystal":"Cristal de givre",Amethyst:"Améthyste","Slice of cake":"Part de gâteau","\
-Mug of lava":"Tasse de lave",Scroll:"Parchemin",Marshmallow:"Marshmallow",Star:"Étoile",Present:"Cadeau",Book:"Livre","Strange mushroom":"Étrange champignon","Sleeping pebble":"C\
-aillou endormi","Orange hat":"Chapeau orange","Woolly hat":"Bonnet de laine","Frost hat":"Chapeau de givre","Santa hat":"Bonnet de Noël","Straw hat":"Chapeau de paille","Party hat":"\
-Chapeau de fête","Apprentice hat":"Chapeau d’apprenti","Top hat":"Haut-de-forme","Miner helmet":"Casque de mineur","Pilgrim hat":"Chapeau de pèlerin",Flowers:"Fleurs",Crown:"Co\
-uronne","No hat":"Sans chapeau","Midnight hat":"Chapeau de minuit","Meadow hat":"Chapeau des prés","Hat with ears":"Chapeau à oreilles","Hat of leaves":"Chapeau de feuilles","Pum\
-pkin head":"Tête de citrouille","Blue scarf":"Écharpe bleue","Bow tie":"Nœud papillon",Amulet:"Amulette","Jester collar":"Col de bouffon",Neckerchief:"Foulard","Golden bell":"Gr\
-elot doré","Flower garland":"Collier de fleurs","Potion on a cord":"Potion en pendentif","Long beard":"Longue barbe","Ember staff":"Bâton de braise","Lantern staff":"Bâton lanter\
-ne","Ice staff":"Bâton de glace","Candy cane":"Sucre d’orge","Living staff":"Bâton vivant","Amethyst staff":"Bâton d’améthyste","Moon staff":"Bâton de lune","Heart staff":"\
-Bâton cœur","Ice lolly staff":"Bâton glace à l’eau",Overgrown:"Envahi par la mousse","Hooded knight":"Chevalier encapu­chonné","Rock hero":"Héros de pierre","Disco ball":"\
-Boule disco","Rose crystal":"Cristal rose","Cactus in bloom":"Cactus en fleurs","Fresh from the egg":"Tout juste sorti de l’œuf","Beach ball":"Ballon de plage",Acorn:"Gland","Bu\
-bbling cauldron":"Chaudron bouillon­nant",Snowman:"Bonhomme de neige","Christmas pudding":"Pudding de Noël","Star postie":"Facteur des étoiles","Court wizard":"Magicien de la co\
-ur","Court jester":"Bouffon du roi","The king":"Le roi","Knight on a horse":"Chevalier à cheval",Admiral:"Amiral",Castle:"Château fort",Minstrel:"Ménestrel","Throne room":"Salle\
- du trône","The other end of it":"L’autre bout","A knight has to practise":"Un chevalier doit s’entraîner","Land in sight":"Terre en vue","The admiral is looking for an islan\
-d":"L’amiral cherche une île","One shot for the king":"Un coup de canon pour le roi","A castle has its own way to say good day":"Un château dit bonjour à sa façon","Requests \
-are not taken":"Pas de chansons à la demande","The minstrel only knows one song":"Le ménestrel ne connaît qu’une chanson","By order of the king":"Par ordre du roi","It is a ve\
-ry long letter":"C’est une très longue lettre","His Majesty is not impressed":"Sa Majesté n’est pas impressionnée","The bird has practised for days":"L’oiseau s’est entraîné\
- pendant des jours","Five at once":"Cinq à la fois","The jester has something up his sleeve":"Le bouffon cache quelque chose dans sa manche","He saw it coming":"Il l’avait vu veni\
-r","The ball on his staff knows more than he does":"La boule de son bâton en sait plus que lui",Lava:"Lave","Blue flame":"Flamme bleue","Green flame":"Flamme verte","Violet flame":"\
-Flamme violette","Shake the ground":"Faire trembler le sol","Roll along":"Rouler","Be the boulder":"Être le rocher","Load a model":"Charger un modèle","Juggle sparks":"Jongler av\
-ec des étincelles","Light a campfire":"Allumer un feu de camp","You shall not pass":"Vous ne passerez pas","On a bridge, long ago":"Sur un pont, il y a longtemps","Went the distan\
-ce":"Est allé au bout","All those stairs":"Toutes ces marches","From an island":"Venu d’une île","It is, after all, an easter egg":"C’est un easter egg, après tout","The swo\
-rd in the stone":"L’épée dans la pierre","Only one can pull it out":"Un seul peut la retirer","The temple of the boulder":"Le temple du rocher",Run:"Cours","The apprentice":"L’\
-apprenti","He asked for help with the cleaning":"Il a demandé de l’aide pour le ménage","An elegant staff":"Un bâton élégant","From a more civilized age":"D’une époque plus \
-civilisée","All six stones":"Les six pierres","Perfectly balanced":"Un équilibre parfait","One must imagine him happy":"Il faut l’imaginer heureux","Almost at the top":"Presque\
- en haut","Flew past the moon":"A volé devant la lune","He phones home":"Il téléphone maison","Made a wish":"A fait un vœu","Catch it before it is gone":"Attrape-la avant qu’el\
-le disparaisse","Rock meets wall":"Un rocher rencontre un mur","Throw him at the side of the window, hard":"Lance-le fort contre le côté de la fenêtre","Went to space":"Est allé\
- dans l’espace","Throw him straight up, out of sight":"Lance-le tout droit vers le haut, hors de vue","Stop, thief":"Au voleur","Somebody wants his star":"Quelqu’un veut son étoi\
-le","Met the lodger":"A rencontré le locataire","Something lives in the hat":"Quelque chose vit dans le chapeau","Too hot":"Trop chaud","It gets warm in there":"Il fait chaud là-d\
-edans","Hit by a snowball":"Touché par une boule de neige","He needs a winter hat":"Il lui faut un chapeau d’hiver","Threw a party":"A donné une fête","Everybody is invited":"\
-Tout le monde est invité","Really big":"Vraiment grand","He heard you call him small":"Il t’a entendu le traiter de petit","The scarf trick":"Le tour de l’écharpe","There is \
-always more":"Il y en a toujours plus","Heard a rock joke":"A entendu une blague de caillou","He has been practising":"Il s’est entraîné","Raining pebbles":"Il pleut des caillo\
-ux","Look up":"Lève les yeux","What is inside":"Ce qu’il y a dedans","A crack in the rock":"Une fissure dans la roche","The floor is lava":"Le sol, c’est de la lave","Everybod\
-y else would mind":"Ça dérangerait tous les autres","Behind you":"Derrière toi","Do you hear a fuse?":"Tu entends une mèche ?","Always the same":"Toujours pareil","Rock, paper,\
- scissors":"Pierre, papier, ciseaux","The fifth one":"Le cinquième","There is still room in the mountain":"Il reste de la place dans la montagne","Under pressure":"Sous pression",
-"What coal turns into":"Ce que devient le charbon","First secret":"Premier secret","Find one secret":"Trouve un secret","Halfway there":"À mi-chemin","Find half of the secrets":"T\
-rouve la moitié des secrets","Nothing left to hide":"Plus rien à cacher","Find every secret":"Trouve tous les secrets","First meal":"Premier repas","Give one snack":"Donne une fr\
-iandise","Good cook":"Bon cuisinier","Give 50 snacks":"Donne 50 friandises","Tried everything":"A tout goûté","Give every kind of snack":"Donne chaque sorte de friandise","Show a\
-nd tell":"Regarde ce que j’ai","Tickle fight":"Bataille de chatouilles","Good throw":"Bien lancé","Pass the ball 10 times":"Fais-lui 10 passes","Rude awakening":"Réveil brutal",
-"Full house":"Maison pleine","See five little helpers at once":"Vois cinq petits assistants à la fois","Finish 100 answers together":"Terminez 100 réponses ensemble","Party anima\
-l":"Fêtard","Be at 5 parties with the others":"Participe à 5 fêtes avec les autres","Best friends":"Meilleurs amis","Become friends with one of the others":"Deviens ami avec l’u\
-n des autres","Thank you, thank you":"Merci, merci","Steal the show in somebody else's secret":"Vole la vedette dans le secret d’un autre","Everybody say cheese":"Tout le monde s\
-ourit","Be in 3 group photos":"Sois sur 3 photos de groupe","Ready or not":"Prêt ou pas","Be the last one found at hide and seek":"Sois le dernier trouvé à cache-cache","Top sco\
-rer":"Meilleur buteur","Score 5 goals":"Marque 5 buts","Did not see it coming":"Ne l’a pas vu venir","Get bowled over by something big":"Se faire renverser par quelque chose de g\
-ros","Good company":"Bonne compagnie","Meet on 7 days in a row":"Voyez-vous 7 jours d’affilée","Dressed for everything":"Habillé pour tout","Try on every outfit that is there a\
-ll year":"Essaie chaque tenue disponible toute l’année","Finders keepers":"Qui trouve garde","Bring you 10 coins":"T’apporte 10 pièces","All grown up":"Devenu grand","Reach l\
-evel 20":"Atteins le niveau 20","Film night":"Soirée cinéma","See all nine famous scenes":"Vois les neuf scènes célèbres","Served hot":"Servi brûlant","Give him 10 mugs of la\
-va":"Donne-lui 10 tasses de lave","Campfire stories":"Histoires au coin du feu","Toast 5 marshmallows":"Fais griller 5 marshmallows","Pebble whisperer":"L’homme qui parlait aux cai\
-lloux","Wake 5 sleeping pebbles":"Réveille 5 cailloux endormis","Patience of a stone":"Une patience de pierre","Watch him stack stones 3 times":"Regarde-le empiler des pierres 3 f\
-ois","Rock and throw":"Jet de pierre","Throw him into a wall and into space":"Lance-le contre un mur et dans l’espace","Whoever reads this is warm-hearted.":"Qui lit ceci a le cœ\
-ur chaud.","Water the moss one. It gets grumpy.":"Arrose celui avec la mousse. Il devient grognon.","A smaller model that fits beats a bigger one that swaps.":"Un petit modèle qui \
-tient en mémoire vaut mieux qu’un gros qui déborde.","Good answers cool slowly.":"Les bonnes réponses refroidissent lentement.","Commit before you experiment.":"Fais un commit\
- avant d’expérimenter.","The bug is in the line you are sure about.":"Le bug est dans la ligne dont tu es sûr.","It is a shopping list. Hats, mostly.":"C’est une liste de cours\
-es. Surtout des chapeaux.","Rocks do not float.":"Les rochers ne flottent pas.","The Wildcard Pipeline chameleon":"Le caméléon de Wildcard Pipeline",Apple:"Pomme",Cookie:"Biscuit",
-Strawberry:"Fraise",Chilli:"Piment","Mug of coffee":"Tasse de café","Pot of paint":"Pot de peinture",Radio:"Radio",Dice:"Dé",Wildcard:"Joker","Snow globe":"Boule à neige",Balloon:"\
-Ballon",Mushroom:"Champignon",Leaf:"Feuille","Just scales":"Juste des écailles","Striped scarf":"Écharpe rayée",Bandana:"Bandana",Bumblebee:"Bourdon","Propeller cap":"Casquette \
-à hélice","Gold medal":"Médaille d’or",Ninja:"Ninja","Spider suit":"Costume d’araignée","Star glasses":"Lunettes étoiles",Cupid:"Cupidon",Ladybird:"Coccinelle","Bunny ears":"\
-Oreilles de lapin","On holiday":"En vacances",Toadstool:"Amanite","Bare bones":"Que des os",Fireworks:"Feu d’artifice","Heart glasses":"Lunettes cœurs","Flower wreath":"Couronne\
- de fleurs","Freshly hatched":"Tout juste éclos","Flower necklace":"Collier de fleurs","Autumn leaves":"Feuilles d’automne","Witch hat":"Chapeau de sorcière",Reindeer:"Renne",Green:"\
-Vert",Teal:"Sarcelle",Amber:"Ambre",Pink:"Rose",Violet:"Violet",Coral:"Corail",Blue:"Bleu","Hang from the top":"Se suspendre en haut","Lose the yarn":"Perdre la pelote","Blow a bub\
-ble":"Faire une bulle","Paint something":"Peindre quelque chose","Go fishing":"Aller à la pêche","Party blower":"Langue de belle-mère",Glasses:"Lunettes","Swings by":"Passe en s\
-e balançant","Someone has been practising on his tail":"Quelqu’un s’est entraîné sur sa queue","Late for something":"En retard pour quelque chose","He was in a hurry":"Il ét\
-ait pressé","Taken for a ride":"Emmené faire un tour","They only wanted to say hello":"Ils voulaient juste dire bonjour","A family outing":"Une sortie en famille","The last one i\
-s always late":"Le dernier est toujours en retard","Built on his back":"Construit sur son dos","It was never going to hold":"Ça n’allait jamais tenir",Boo:"Bouh","Something cree\
-ps up behind him":"Quelque chose se glisse derrière lui","Not a fly":"Pas une mouche","Keep your pointer close to him":"Garde ton pointeur près de lui","A strange egg":"Un œuf ét\
-range","Who is in there?":"Qui est là-dedans ?","Runaway yarn":"Pelote en fuite","It is much bigger than he is":"Elle est bien plus grosse que lui","Snowed under":"Sous la neige",
-"Give him the Santa hat first":"Donne-lui d’abord le bonnet de Noël","Shark?":"Un requin ?","Look closer":"Regarde mieux","Out of the hat":"Sorti du chapeau","He does not know h\
-ow either":"Il ne sait pas comment non plus","Lights out":"Lumières éteintes","Something shiny comes down":"Quelque chose de brillant descend","Paper plane":"Avion en papier","Tw\
-o of them found your notes":"Deux d’entre eux ont trouvé tes notes","In a soap bubble":"Dans une bulle de savon","Up he goes":"Et hop, il monte","Rollo Claus":"Rollo Noël","The\
- Santa hat on, and presents to bring":"Avec le bonnet de Noël et des cadeaux à livrer","Eyes in the dark":"Des yeux dans le noir","Someone is watching you":"Quelqu’un te regarde",
-"Solid gold":"En or massif","He is worth more today":"Il vaut plus cher aujourd’hui","That was not a fly":"Ce n’était pas une mouche","He should look before he eats":"Il devra\
-it regarder avant de manger","That was not a rabbit":"Ce n’était pas un lapin","Never trust the hat (1 of 3)":"Ne te fie jamais au chapeau (1 sur 3)","It has arms":"Ça a des bra\
-s","Never trust the hat (2 of 3)":"Ne te fie jamais au chapeau (2 sur 3)","On a spring":"Sur un ressort","Never trust the hat (3 of 3)":"Ne te fie jamais au chapeau (3 sur 3)","Tak\
-es his time":"Prend son temps","Everything gets very slow":"Tout devient très lent","Something enormous":"Quelque chose d’énorme","The ground shakes":"Le sol tremble","Through \
-the pipe":"Par le tuyau","It comes out somewhere else":"Il ressort ailleurs","Eats all the dots":"Mange tous les points","Round and hungry":"Rond et affamé","No internet":"Pas d’I\
-nternet","What he does when the connection is gone":"Ce qu’il fait quand la connexion est coupée","Secret agent":"Agent secret","Nobody touches the floor":"Personne ne touche le\
- sol","Well dressed":"Bien habillé","Try on every hat":"Essaie chaque chapeau","Never trust the hat":"Ne te fie jamais au chapeau","See all three things that live in it":"Vois les\
- trois choses qui y vivent","Coffee break":"Pause café","Give him 10 coffees":"Donne-lui 10 cafés","Something bit":"Ça a mordu","See him catch a fish":"Vois-le attraper un poiss\
-on","Not his day":"Pas son jour","See him catch nothing 5 times":"Vois-le ne rien attraper 5 fois","Every colour":"Toutes les couleurs","Try on all of his colours":"Essaie toutes s\
-es couleurs","Every wildcard is a small surprise.":"Chaque joker est une petite surprise.","If in doubt, change colour.":"Dans le doute, change de couleur.","Patience catches the f\
-ly.":"La patience attrape la mouche.","A capybara, and the bird that lives on him":"Un capybara, et l’oiseau qui vit sur lui","Slice of melon":"Tranche de melon","Corn cob":"Épi \
-de maïs",Grass:"Herbe",Yuzu:"Yuzu","Bowl of tea":"Bol de thé","Bucket for a bath":"Seau pour un bain","Sheet of music":"Partition",Ball:"Balle","Water lily":"Nénuphar",Basket:"P\
-anier","Just the bird":"Juste l’oiseau","Yuzu on top":"Yuzu sur la tête","Woolly hats":"Bonnets de laine",Scarf:"Écharpe","Santa hats":"Bonnets de Noël","Straw hats":"Chapeaux\
- de paille","Bath towels":"Serviettes de bain","Garland of flowers":"Guirlande de fleurs","Flower crowns":"Couronnes de fleurs","Top hats":"Hauts-de-forme","Little bell":"Petite cl\
-oche","Party hats":"Chapeaux de fête","Cowboy hats":"Chapeaux de cow-boy",Crowns:"Couronnes","Golden bow tie":"Nœud papillon doré","A rose for two":"Une rose pour deux","Bird's \
-nest":"Nid d’oiseau","Easter basket":"Panier de Pâques","Swimming ring":"Bouée","Cape of leaves":"Cape de feuilles","Mummy and ghost":"Momie et fantôme","Frog suits":"Costumes\
- de grenouille","Iron suits":"Armures de fer","Little horns":"Petites cornes","Lucky pig":"Cochon porte-bonheur","A present for you":"Un cadeau pour toi",Butterfly:"Papillon",Bunny:"\
-Petit lapin",Watermelon:"Pastèque",Hedgehog:"Hérisson",Sheep:"Mouton",Brown:"Brun",Sand:"Sable",Cocoa:"Cacao",Slate:"Ardoise",Mint:"Menthe",Rose:"Rose",Snow:"Neige","Run a bath":"\
-Faire couler un bain","Let the bird sing":"Faire chanter l’oiseau","Balance oranges":"Tenir des oranges en équilibre","Do nothing":"Ne rien faire","Build a tower":"Construire un\
-e tour","The bus is late":"Le bus est en retard","Two of them wait in the rain":"Deux d’entre eux attendent sous la pluie","A box of chocolates":"Une boîte de chocolats","You ne\
-ver know what you are going to get":"On ne sait jamais sur quoi on va tomber","The big one":"La grande vague","He has waited for this wave all his life":"Il a attendu cette vague t\
-oute sa vie","What is he thinking":"À quoi pense-t-il","Everybody comes to Paris to see him":"Tout le monde vient à Paris pour le voir","Adventure is up there":"L’aventure est là\
--haut","The bird bought a few balloons":"L’oiseau a acheté quelques ballons","Two lines at once":"Deux lignes d’un coup","Somebody drops things on him, in the right order":"Qu\
-elqu’un lui laisse tomber des choses dessus, dans le bon ordre","A visitor from far away":"Un visiteur venu de loin","It is black, it is tall and it says nothing":"C’est noir, c’\
-est grand et ça ne dit rien","Pulls up":"S’arrête devant","He has a car now":"Il a une voiture maintenant","One noodle, two ends":"Une nouille, deux bouts","A beautiful night f\
-or a plate of spaghetti":"Une belle nuit pour une assiette de spaghettis","Something is coming":"Quelque chose arrive","Watch the water in the glass":"Regarde l’eau dans le verre",
-"A present for the city":"Un cadeau pour la ville","Do not look inside":"Ne regarde pas dedans","An ancient wonder":"Une merveille antique","He has been lying there for a very long\
- time":"Il est couché là depuis très longtemps","Never looks back":"Ne se retourne jamais","Cool capybaras do not":"Les capybaras cool ne le font pas","Everything is fine":"Tout\
- va bien","It is a bit warm in here":"Il fait un peu chaud ici","King of the pond":"Le roi de l’étang","On the front of a very big ship":"À l’avant d’un très grand bateau",
-"Everything the light touches":"Tout ce que touche la lumière","One day all this will belong to the bird":"Un jour, tout ceci appartiendra à l’oiseau",Enlightened:"Éveillé","\
-He has let go of everything":"Il a lâché prise sur tout","Slow motion at the beach":"Ralenti sur la plage","He is on duty today":"Il est de service aujourd’hui","High noon":"Mi\
-di pile","This pond is not big enough for both":"Cet étang est trop petit pour deux","Dive, dive, dive":"Plongée, plongée, plongée","He goes below":"Il descend","The tower of y\
-uzus":"La tour de yuzus","The bird has a plan and he holds still":"L’oiseau a un plan et il ne bouge pas",Popular:"Populaire","The bird told its friends":"L’oiseau l’a dit à ses \
-amis","High water":"Hautes eaux","He does not mind at all":"Ça ne le dérange pas du tout","One in a hundred":"Un sur cent","It rains fruit. Catch the golden one":"Il pleut des fr\
-uits. Attrape le doré","Made friends with the wall":"Ami avec le mur","Did not come back alone":"N’est pas revenu seul","A snowflake on his nose":"Un flocon sur le nez","He need\
-s something warm to wear":"Il lui faut quelque chose de chaud","Snowed in":"Enneigé","Dress him for a whole day in the snow":"Habille-le pour une journée entière dans la neige",
-"Squeaky clean":"Tout propre","Run him 10 baths":"Fais-lui couler 10 bains","Tea time":"L’heure du thé","Give him 10 bowls of tea":"Donne-lui 10 bols de thé","Room for one more":"\
-Encore une place","Open 5 baskets":"Ouvre 5 paniers","End of discussion":"Fin de la discussion","Make him sit down 5 times":"Fais-le s’asseoir 5 fois","Did not mind":"Ça ne l’a p\
-as dérangé","Star of the show":"La vedette","See five of his famous scenes":"Vois cinq de ses scènes célèbres","Every coat":"Tous les pelages","Hats for two":"Des chapeaux pou\
-r deux","It will compile when it compiles.":"Ça compilera quand ça compilera.","Have you tried sitting in warm water?":"As-tu essayé de t’asseoir dans l’eau chaude ?","The b\
-ird says hi.":"L’oiseau te salue.","No rush.":"Rien ne presse.","Everyone is welcome here.":"Tout le monde est le bienvenu ici.","He is not asleep. He is reviewing.":"Il ne dort \
-pas. Il relit le code.","A goose. He knows what he did":"Une oie. Il sait ce qu’il a fait","Desktop Goose and Untitled Goose Game":"Desktop Goose et Untitled Goose Game",Bread:"P\
-ain",Fish:"Poisson","Somebody's shoe":"La chaussure de quelqu’un","A note":"Un mot",Feather:"Plume","An egg":"Un œuf","Bucket of water":"Seau d’eau","Your key":"Ta clé","Just\
- feathers":"Juste des plumes","Office tie":"Cravate de bureau","Winter scarf":"Écharpe d’hiver","Sailor hat":"Béret de marin","Glitter top hat":"Haut-de-forme à paillettes","L\
-ove letters":"Lettres d’amour","Rain hat and boots":"Chapeau de pluie et bottes","Egg shell":"Coquille d’œuf","Cap and sunglasses":"Casquette et lunettes de soleil","Flat cap \
-and scarf":"Casquette plate et écharpe","Vampire cape":"Cape de vampire","Bee suit":"Costume d’abeille","Hero of the night":"Héros de la nuit",Peacock:"Paon","Dipped strawberry":"\
-Fraise au chocolat",Daisy:"Marguerite","Mother hen":"Mère poule",Flamingo:"Flamant rose","Fox in disguise":"Renard déguisé","Bed sheet ghost":"Fantôme en drap",Penguin:"Pingoui\
-n","Christmas tree":"Sapin de Noël",White:"Blanc",Greylag:"Oie cendrée",Blossom:"Fleur de cerisier",Lilac:"Lilas","Black swan":"Cygne noir","Golden goose":"Oie dorée","Fly a rou\
-nd":"Faire un tour en vol","Fly into the window":"Voler dans la vitre",HONK:"HONK",Dance:"Danser","Jump in a puddle":"Sauter dans une flaque","Chase somebody":"Poursuivre quelqu’un",
-"Honk somebody awake":"Réveiller quelqu’un en cacardant","Steal a fish":"Voler un poisson","Somebody's father":"Le père de quelqu’un","He breathes a bit heavily today":"Il re\
-spire un peu fort aujourd’hui","All the way to the north":"Tout droit vers le nord","A very small boy wants to see the country":"Un tout petit garçon veut voir le pays","Never g\
-oing to give you up":"Never gonna give you up","You know the rules, and so does he":"Tu connais les règles, et lui aussi","Here is Gus":"Voici Gus","The door is locked. That will \
-not stop him":"La porte est fermée à clé. Ça ne l’arrêtera pas","The crane kick":"Le coup de la grue","If he does it right, nobody can defend":"S’il le fait bien, personne n\
-e peut se défendre","His precious":"Son précieux","One ring to honk them all":"Un anneau pour les cacarder tous","One more try":"Encore un essai","Mind the gap":"Attention à l’es\
-pace","Singing in the puddles":"Chantons dans les flaques","What a glorious feeling":"Quelle sensation merveilleuse","Make way":"Laissez passer","Somebody small has to cross the ro\
-ad":"Quelqu’un de petit doit traverser la route","King of the skyline":"Roi des toits","He climbed the tallest building he could find":"Il a grimpé sur le plus haut immeuble qu’i\
-l a trouvé","A very famous painting":"Un tableau très célèbre","It hangs in Oslo, usually without a goose":"Il est accroché à Oslo, d’habitude sans oie","He has your pointe\
-r":"Il a ton pointeur","Do not leave things lying around":"Ne laisse rien traîner","Home delivery":"Livraison à domicile","He found it on the internet":"Il l’a trouvé sur Interne\
-t","Nobody knows where he got it":"Personne ne sait où il l’a eu","Everybody stay calm":"Que tout le monde reste calme","Just a box":"Juste une boîte","Nothing to see here":"Ci\
-rculez, il n’y a rien à voir","What he sees in the mirror":"Ce qu’il voit dans le miroir","He is very sure of himself":"Il est très sûr de lui","Swan for a day":"Cygne d’un \
-jour","He has always wanted to dance":"Il a toujours voulu danser","Talk to me, goose":"Parle-moi, Goose","He has a need for speed":"Il a besoin de vitesse","Launched at the pigs":"\
-Lancé sur les cochons","They took the eggs":"Ils ont pris les œufs","It is laughing at you":"Ça se moque de toi","Something hides in the reeds":"Quelque chose se cache dans les \
-roseaux","The golden egg":"L’œuf d’or","An old story, and he is in it":"Une vieille histoire, et il est dedans","Wrong flock":"Pas le bon vol","Every autumn they fly past":"Ch\
-aque automne, elles passent","The choir":"La chorale","They have been practising":"Ils ont répété","A feather for you":"Une plume pour toi","Catch it before it lands":"Attrape-l\
-a avant qu’elle touche le sol","Goose meets wall":"Une oie rencontre un mur","Higher than geese go":"Plus haut que ne vont les oies","First snow":"Première neige","A friend made\
- of snow":"Un ami de neige",Honk:"Honk","Hear him honk 25 times":"Entends-le cacarder 25 fois","Shoe collection":"Collection de chaussures","Give him 5 shoes":"Donne-lui 5 chaussur\
-es","Mother goose":"Maman oie","Hatch 5 eggs":"Fais éclore 5 œufs","Where are my keys":"Où sont mes clés","Let him bury your key 5 times":"Laisse-le enterrer ta clé 5 fois","N\
-ot that kind of flying":"Pas ce genre de vol","A horrible day":"Une journée horrible","See him steal, sneak and wave a knife":"Vois-le voler, se faufiler et agiter un couteau","Ev\
-ery feather":"Toutes les plumes","Honk.":"Honk.","Your bread or your semicolons.":"Ton pain ou tes points-virgules.","I moved one of your brackets. Good luck.":"J’ai déplacé une de\
- tes parenthèses. Bonne chance.","It was like that when I got here.":"C’était déjà comme ça quand je suis arrivé.","Peace was never an option in this meeting.":"La paix n’a\
- jamais été une option dans cette réunion.","This desk is mine now.":"Ce bureau est à moi maintenant.","Oh. Right. Wings.":"Ah. Oui. Des ailes.","I can FLY?":"Je sais VOLER ?",
-"Meant to do that.":"C’était voulu.","Nearly forgot.":"J’ai failli oublier.","Who put that there?":"Qui a mis ça là ?","I meant to do that.":"Je l’ai fait exprès.","That \
-air was hard.":"L’air était dur.","HONK. Move it.":"HONK. Pousse-toi.","Nobody saw that.":"Personne n’a vu ça.","Our take on DeepSeek: a small whale. Everything you lose is p\
-robably in him":"Notre version de DeepSeek : une petite baleine. Tout ce que tu perds est sans doute en elle","the DeepSeek whale":"la baleine de DeepSeek",DeepSeek:"DeepSeek","Doc\
-ker's whale":"la baleine de Docker",Shrimp:"Crevette","Bowl of krill":"Bol de krill",Kelp:"Varech",Sushi:"Sushi","Ice cream":"Glace",Seashell:"Coquillage","Message in a bottle":"Me\
-ssage dans une bouteille","Toy boat":"Petit bateau","Rubber duck":"Canard en plastique",Starfish:"Étoile de mer",Anchor:"Ancre",Umbrella:"Parapluie","A clam":"Une palourde","Just \
-whale":"Juste une baleine","Bow on his tail":"Nœud sur la queue",Snorkel:"Tuba","Tail scarf":"Écharpe de queue","Bobble hat":"Bonnet à pompon",Monocle:"Monocle","Life ring":"Bou\
-ée de sauvetage","Flowers on his tail":"Fleurs sur la queue","Pirate hat":"Chapeau de pirate",Octopus:"Pieuvre","Viking helmet":"Casque viking","King of whales":"Roi des baleines",
-"Night of fireworks":"Nuit de feu d’artifice","Cupid, hit by his own arrow":"Cupidon, touché par sa propre flèche","Meadow with a bee":"Pré avec une abeille","Painted egg":"Œu\
-f peint","Desert island":"Île déserte","Toadstool with a snail":"Amanite avec un escargot",Skeleton:"Squelette","New Year rocket":"Fusée du Nouvel An","Three heart balloons":"Tr\
-ois ballons cœurs","Giant tulip":"Tulipe géante","Straw hat with a cocktail umbrella":"Chapeau de paille et ombrelle à cocktail","Autumn umbrella":"Parapluie d’automne",Gingerbread:"\
-Pain d’épices","Big green smasher":"Grand costaud vert","Yellow submarine":"Sous-marin jaune",Orca:"Orque",Beluga:"Béluga",Narwhal:"Narval",Lagoon:"Lagon","Deep sea":"Grands fo\
-nds","There he blows":"Elle souffle","Belly flop":"Faire un plat","Sing something":"Chanter quelque chose","Face and tail":"Visage et queue","Call him Ishmael":"Appelez-le Ismaël",
-"Somebody has been looking for him for years":"Quelqu’un le cherche depuis des années","So that is where it went":"C’est donc là que c’était passé","He has eaten somethin\
-g large":"Il a mangé quelque chose de gros","Somebody lives in there":"Quelqu’un vit là-dedans","There is a light on":"Il y a de la lumière","Oh no, not again":"Oh non, pas en\
-core","He gets to think about life, briefly":"Il a le temps de réfléchir à la vie, brièvement","Free at last":"Enfin libre","One big jump, one small friend":"Un grand saut, un \
-petit ami","Over capacity":"En surcharge","Too many people came at once":"Trop de monde est arrivé d’un coup","Too much air":"Trop d’air","He holds his breath for too long":"I\
-l retient son souffle trop longtemps","A song you cannot get rid of":"Une chanson qui ne te lâche plus","It was everywhere in 2011":"Elle était partout en 2011","It was this big":"\
-Il était grand comme ça","He went fishing":"Il est allé à la pêche","The deepest voice":"La voix la plus grave","A great evening at the opera":"Une grande soirée à l’opéra",
-"Somebody answers":"Quelqu’un répond","He sings every night, to nobody":"Il chante chaque nuit, pour personne","You would not like him hungry":"Tu ne l’aimerais pas affamé","\
-Somebody took the last shrimp":"Quelqu’un a pris la dernière crevette","It works on his back":"Ça tourne sur son dos","Somebody needed a place to stack things":"Quelqu’un avait\
- besoin d’un endroit où empiler des choses","The long one":"La longue","He is waiting for one special piece":"Il attend une pièce bien précise","Big in the city":"Énorme en vi\
-lle","People run, and one helicopter comes":"Les gens courent, et un hélicoptère arrive","Somebody speaks whale":"Quelqu’un parle baleine","A small fish with a big accent":"Un \
-petit poisson avec un gros accent","He used to be a lamp":"Il a été une lampe","It happens right before the film":"Ça arrive juste avant le film","One move":"Un seul mouvement",
-"An old master taught him to stand on one leg. He has none":"Un vieux maître lui a appris à tenir sur une jambe. Il n’en a pas","The night bus is late":"Le bus de nuit est en r\
-etard","It rains, and he is not waiting alone":"Il pleut, et il n’attend pas seul","One noodle for two":"Une nouille pour deux","A dinner by candlelight, without the candle":"Un \
-dîner aux chandelles, sans la chandelle","Walk without rhythm":"Marche sans rythme","Something moves under the sand":"Quelque chose bouge sous le sable","The call was for him":"L’\
-appel était pour lui","Something up there waits for an answer":"Quelque chose là-haut attend une réponse","The night whales fly":"La nuit où les baleines volent","It happens on\
-ce a year, when nobody looks":"Ça arrive une fois par an, quand personne ne regarde","Every last bubble":"Jusqu’à la dernière bulle","Do not let one of them get away":"N’en la\
-isse pas filer une seule","Whale meets glass":"Une baleine rencontre une vitre","The sea above the sea":"La mer au-dessus de la mer","It was colder than he thought":"Il faisait plu\
-s froid qu’il ne pensait","A whale made of snow":"Une baleine de neige","Thar he blows":"Elle souffle, là","See his fountain 25 times":"Vois son jet d’eau 25 fois","Only 40 mi\
-llion to go":"Plus que 40 millions","Give him 10 bowls of krill":"Donne-lui 10 bols de krill","Pen pals":"Correspondants","Give him 5 bottles":"Donne-lui 5 bouteilles","A whole pod":"\
-Tout un banc","Open 5 clams":"Ouvre 5 palourdes","A hat for every wave":"Un chapeau pour chaque vague","Bath time":"L’heure du bain","Give him the duck, the boat and the ball":"D\
-onne-lui le canard, le bateau et la balle","Not a flying fish":"Pas un poisson volant","Throw him into the glass and into space":"Lance-le contre la vitre et dans l’espace","What\
- is in there?":"Qu’y a-t-il là-dedans ?","Find out what he has swallowed":"Découvre ce qu’il a avalé","Seven seas":"Sept mers","It says: send shrimp.":"Ça dit : envoyez des \
-crevettes.","I ate it. By accident.":"Je l’ai mangé. Par accident.","It is your own message. You wrote it on Tuesday.":"C’est ton propre message. Tu l’as écrit mardi.","Dea\
-r whale, please give the boat back.":"Chère baleine, rends-nous le bateau s’il te plaît.","It is empty. That is also an answer.":"Elle est vide. C’est aussi une réponse.","I\
- looked into it, deeply. It is deep.":"J’ai étudié ça en profondeur. C’est profond.","Finally.":"Enfin.","Our take on Claude: a small block of clay, solid in every sense":"N\
-otre version de Claude : un petit bloc d’argile, solide à tous points de vue","Claude, and on Clawd, the mascot of Claude Code":"Claude et Clawd, la mascotte de Claude Code",Anthropic:"\
-Anthropic","Loaf of bread":"Miche de pain","Glass of water":"Verre d’eau",Cheese:"Fromage",Waffle:"Gaufre","Hot soup":"Soupe chaude","Lump of clay":"Boule d’argile","Small bric\
-ks":"Petites briques",Dumbbell:"Haltère","Spirit level":"Niveau à bulle","Cup of tea":"Tasse de thé","Yo-yo":"Yo-yo",Cactus:"Cactus","Jar of notes":"Bocal de mots","Crooked bowl":"\
-Bol de travers","Just clay":"Juste de l’argile","Hard hat":"Casque de chantier","Traffic cone":"Cône de signali­sation","Chef hat":"Toque de chef","Tungsten cube":"Cube de tung\
-stène",Sunglasses:"Lunettes de soleil",Moustache:"Moustache",Medal:"Médaille","String of lights":"Guirlande lumineuse","Two bouncing hearts":"Deux cœurs qui rebondis­sent","Nes\
-t with a robin":"Nid avec un rouge-gorge","Bitten chocolate bunny":"Lapin en chocolat croqué","Dropped ice cream":"Glace tombée","Squirrel with an acorn":"Écureuil avec un gland",
-"Dripping candle":"Bougie qui coule","Two minutes to midnight":"Minuit moins deux","Love letter":"Lettre d’amour","Window box":"Jardinière","Box of eggs":"Boîte d’œufs",Sandcastle:"\
-Château de sable","Harvest crate":"Caisse de récolte","Haunted television":"Télévision hantée","Chimney with a visitor":"Cheminée avec un visiteur","Slice of toast":"Tranche \
-de pain grillé",Shopkeeper:"Commerçant","Giant robot":"Robot géant","Shield captain":"Capitaine au bouclier",Clay:"Argile",Sandstone:"Grès",Moss:"Mousse",Berry:"Baie","Blue chi\
-na":"Porcelaine bleue","Glowing coal":"Charbon ardent","Drop like a brick":"Tomber comme une brique","Dance sideways":"Danser de côté","Go and get glazed":"Se faire émailler","A\
-rgue with Nimbo":"Se disputer avec Nimbo","Face and front":"Visage et devant","Wonder number eight":"Huitième merveille","One stone was still missing at the top":"Il manquait enco\
-re une pierre tout en haut","The steady hand":"La main sûre","He only takes one. It is always the wrong one":"Il n’en prend qu’une. C’est toujours la mauvaise","One star, ba\
-d copper":"Une étoile, mauvais cuivre","The oldest complaint in the world has reached him":"La plus vieille réclamation du monde est arrivée chez lui","Guarded for two thousand \
-years":"Gardé depuis deux mille ans","He has a lot of cousins under a field":"Il a beaucoup de cousins sous un champ","The claw has chosen":"La pince a choisi","He looks up, and i\
-s full of hope":"Il lève les yeux, plein d’espoir","The crabs are gone":"Les crabes sont partis","Somebody has to keep the beach dancing":"Quelqu’un doit continuer à faire danse\
-r la plage","His best friend floats away":"Son meilleur ami s’éloigne sur l’eau","He has been on the island for too long":"Il est sur l’île depuis trop longtemps","Four red\
- shoes":"Quatre souliers rouges","Follow the road. He has the shoes for it":"Suis la route. Il a les souliers pour ça","Just another one":"Juste une de plus","He did not need any \
-education":"Il n’avait pas besoin d’éducation","Good for one coin":"Bon pour une pièce","He hangs around until somebody jumps":"Il reste là jusqu’à ce que quelqu’un saute",
-"The word on his forehead":"Le mot sur son front","An old story from Prague":"Une vieille histoire de Prague","Thinking since 1904":"Réfléchit depuis 1904","He sits down and turn\
-s into art":"Il s’assoit et devient une œuvre d’art","You cannot touch this":"Tu ne peux pas toucher ça","The trousers came first":"Le pantalon est arrivé en premier","Forty\
--three quintillion ways":"Quarante-trois trillions de façons","And only one of them is right":"Et une seule est la bonne","The cube is his friend":"Le cube est son ami","Speedy th\
-ing goes in, speedy thing comes out":"Ce qui entre vite ressort vite","Two thousand years later":"Deux mille ans plus tard","Dig carefully, he is asleep":"Creuse doucement, il dort",
-"Who pushed the first one?":"Qui a poussé le premier ?","It started a long way from here":"Ça a commencé très loin d’ici","Harder than it looks":"Plus dur que ça en a l’air",
-"In cartoons it always hits somebody":"Dans les dessins animés, ça tombe toujours sur quelqu’un","A thousand degrees":"Mille degrés","He goes in dull and comes out shiny":"Il \
-entre terne et ressort brillant","The one with the screen":"Celui avec l’écran","There is somebody he does not like to talk about":"Il y a quelqu’un dont il n’aime pas parler",
-"A straight tower":"Une tour bien droite","Help him, with a steady finger":"Aide-le, d’un doigt sûr","Among friends":"Entre amis","Seen from very far away":"Vu de très loin","B\
-ricks of snow":"Des briques de neige","A snowman with corners":"Un bonhomme de neige avec des coins","He never says no":"Il ne dit jamais non","Tell him that two and two is five":"\
-Dis-lui que deux et deux font cinq","Management of a very small shop":"Gérant d’une toute petite boutique","He sells one thing, and it is heavy":"Il vend une seule chose, et ell\
-e est lourde","For one day he was a bridge":"Un jour, il a été un pont","It is long, it is orange, and it is often in the fog":"Il est long, il est orange, et il est souvent dans\
- le brouillard","Click, click":"Clic, clic","See him snap his pincers 25 times":"Vois-le claquer des pinces 25 fois","You are what you eat":"On est ce qu’on mange","Give him 5 lu\
-mps of clay":"Donne-lui 5 boules d’argile","Building permit":"Permis de construire","Give him small bricks 10 times":"Donne-lui de petites briques 10 fois","Free hugs":"Câlins gr\
-atuits","Give him the cactus 5 times":"Donne-lui le cactus 5 fois","A flat place for a hat":"Un endroit plat pour un chapeau","Flies like a brick":"Vole comme une brique","Throw hi\
-m into the wall and into space":"Lance-le contre le mur et dans l’espace","Museum piece":"Pièce de musée","Find the pyramid, the army, the thinker and the dig":"Trouve la pyram\
-ide, l’armée, le penseur et la fouille","Every glaze":"Tous les émaux","It says: this side up.":"Ça dit : ce côté vers le haut.","I kept this one. It is flat.":"Celui-là, je\
- l’ai gardé. Il est plat.","Measure twice. Then ask somebody.":"Mesure deux fois. Puis demande à quelqu’un.","A list of walls I like. It is long.":"Une liste de murs que j’ai\
-me. Elle est longue.","Good corners. That is all it says.":"Jolis coins. C’est tout ce que ça dit.","Dear Brick, please get off my foot.":"Cher Brick, descends de mon pied, s’il\
- te plaît.","I do not float.":"Je ne flotte pas.","Our take on ChatGPT: a small cloud with a screen for a face":"Notre version de ChatGPT : un petit nuage avec un écran en guise d\
-e visage","ChatGPT, and on the companion in the Codex app":"ChatGPT et le compagnon de l’application Codex",OpenAI:"OpenAI",Battery:"Pile","Charging cable":"Câble de recharge","\
-Big drop of water":"Grosse goutte d’eau",Doughnut:"Donut","A very small cloud":"Un tout petit nuage","Bottled lightning":"Éclair en bouteille","Game pad":"Manette","Power bank":"\
-Batterie externe",Pinwheel:"Moulin à vent","Thirsty plant":"Plante assoiffée",Camera:"Appareil photo","Old chip":"Vieille puce","Lost USB stick":"Clé USB perdue","Just cloud":"J\
-uste un nuage","Satellite dish":"Antenne parabo­lique","Bright idea":"Idée lumineuse","Wizard hat":"Chapeau de magicien","Certainly not a goblin":"Certai­nement pas un gobelin",
-Headset:"Casque-micro","Sticky notes":"Pense-bêtes","Lightning earrings":"Boucles d’oreilles éclair","Decorated antlers":"Bois décorés","Hit by an arrow":"Touché par une flèc\
-he","Weather frog":"Grenouille météo","Three chicks":"Trois poussins","Flamingo on one leg":"Flamant sur une patte","Sleepy owl":"Chouette endormie","A very small ghost":"Un tout\
- petit fantôme","Paper lantern":"Lanterne en papier","Candy floss":"Barbe à papa","End of the rainbow":"Bout de l’arc-en-ciel","Bush with hidden eggs":"Buisson aux œufs cachés",
-"Scoop of ice cream":"Boule de glace","Autumn gale":"Tempête d’automne","All brain, no jar":"Tout en cerveau, sans bocal","Father Christmas":"Père Noël","King of disco":"Roi d\
-u disco","Still in the box":"Encore dans sa boîte","Hero of lightning":"Héros de la foudre",Sky:"Ciel","Fair weather":"Beau temps",Storm:"Orage",Dusk:"Crépuscule",Terminal:"Term\
-inal","Make it rain":"Faire pleuvoir","One thunderclap":"Un coup de tonnerre","Argue with Brick":"Se disputer avec Brick","It only wants to help":"Il veut seulement aider","It look\
-s like you are looking for a secret":"On dirait que tu cherches un secret","The oldest colour of trouble":"La plus vieille couleur des ennuis","Have you tried turning him off and o\
-n again?":"As-tu essayé de l’éteindre et de le rallumer ?","Get off the phone":"Raccroche le téléphone","A song from before the internet was quiet":"Une chanson d’avant l’Int\
-ernet silencieux","A very personal question":"Une question très personnelle","He has to prove that he is not one":"Il doit prouver qu’il n’en est pas un","The calmest voice on\
- board":"La voix la plus calme à bord","There is a door he would rather not open":"Il y a une porte qu’il préfère ne pas ouvrir","He will be back":"Il reviendra","It gets very\
- hot at the end of the film":"Il fait très chaud à la fin du film","Somebody small needs a lift":"Quelqu’un de petit veut monter","Only the pure of heart can ride him":"Seuls l\
-es cœurs purs peuvent monter sur lui","The management":"La direction","He gets a promotion, and a beard":"Il est promu, et reçoit une barbe","A man, a kite and a key":"Un homme, \
-un cerf-volant et une clé","A bad day to be outside, a good day for science":"Un mauvais jour pour sortir, un bon jour pour la science","Four minutes past ten":"Dix heures quatre",
-"Somebody needs exactly one bolt of lightning":"Quelqu’un a besoin d’exactement un éclair","There goes the farm":"Adieu la ferme","He turns round too fast":"Il se retourne tro\
-p vite","And tomorrow, more of him":"Et demain, encore lui","It is right after the news":"C’est juste après les informations","The wind is from the east":"Le vent vient de l’est",
-"Somebody comes down with a bag and an umbrella":"Quelqu’un descend avec un sac et un parapluie","One of the flock":"Un du troupeau","Are they real, or do they run on batteries?":"\
-Sont-ils vrais, ou marchent-ils à piles ?","What do you see in him?":"Que vois-tu en lui ?","Lie on the grass and look up":"Allonge-toi dans l’herbe et regarde en haut","What he\
- runs on":"Ce qui le fait marcher","Look behind the screen":"Regarde derrière l’écran","The smallest garden":"Le plus petit jardin","Everybody played it on the bus":"Tout le mo\
-nde y jouait dans le bus","That famous night":"Cette fameuse nuit","The sky over a small town, in thick paint":"Le ciel au-dessus d’une petite ville, en peinture épaisse","Exact\
-ly in the corner":"Pile dans le coin","Everybody has waited for this in front of a television":"Tout le monde a attendu ça devant une télévision","The one with the corners":"Cel\
-ui avec les coins","You have won nothing":"Vous n’avez rien gagné","Close them all, quickly":"Ferme-les toutes, vite","Not a scratch":"Pas une égratignure","Higher than weather\
- goes":"Plus haut que la météo","It comes out white":"Il en ressort blanc","An angel with no shoulders":"Un ange sans épaules","A hard question about a berry":"Une question diff\
-icile sur un fruit","He can count. Letters are something else":"Il sait compter. Les lettres, c’est autre chose","A word he may not say":"Un mot qu’il n’a pas le droit de dire",
-"He was asked never to talk about them":"On lui a demandé de ne jamais en parler","Bigger is a feeling":"Plus grand, c’est un sentiment","He has prepared a slide":"Il a préparé \
-une diapo","Chance of rain":"Risque de pluie","See him drizzle 25 times":"Vois-le bruiner 25 fois","Accept all":"Tout accepter","Give him 10 cookies":"Donne-lui 10 biscuits","Green\
- fingers":"La main verte","Give him the plant 5 times":"Donne-lui la plante 5 fois","High score":"Meilleur score","Give him the game pad 5 times":"Donne-lui la manette 5 fois","Hea\
-d in the clouds":"La tête dans les nuages","Cloud storage":"Stockage dans le cloud","Born in the nineties":"Né dans les années quatre-vingt-dix","Find the paperclip, the blue sc\
-reen, the phone line and the snake":"Trouve le trombone, l’écran bleu, la ligne téléphonique et le serpent","Every kind of weather":"Tous les temps","It says: out of memory.":"\
-Ça dit : mémoire insuffisante.","Holiday pictures. None of them is mine.":"Des photos de vacances. Aucune n’est à moi.",'A password. It is "password".':"Un mot de passe. C’est\
- « motdepasse ».","Final version 2, really final.":"Version finale 2, vraiment finale.","It is empty, but it feels backed up.":"Elle est vide, mais elle se sent sauvegardée.","O\
-ne file: read me. I did.":"Un fichier : lisez-moi. C’est fait.","I made this.":"C’est moi qui l’ai fait.","No.":"Non.","It was blinking.":"Ça clignotait.","And now there are\
- none.":"Et maintenant, il n’en reste aucun.","WHO is small?":"QUI est petit ?","Wish received. I put it at the top of the queue.":"Vœu reçu. Je le mets en haut de la file.","G\
-ranted. Allow three to five eons for delivery.":"Accordé. Compter trois à cinq éons pour la livraison.","Game over. 00288":"Game over. 00288","A five!":"Tope là !","He is teeth\
-ing.":"Il fait ses dents.","Good wall.":"Bon mur.","He was up there too.":"Il était là-haut aussi.","That one was a copy. Yours is boring.":"Celui-là était une copie. Le tien est\
- ennuyeux.","Wrong flock.":"Pas le bon vol.","You can keep it. I have hundreds.":"Tu peux la garder. J’en ai des centaines.","Houston, honk.":"Houston, honk.","Somebody ate my la\
-st shrimp.":"Quelqu’un a mangé ma dernière crevette.","MOBY SMASH.":"MOBY TOUT CASSER.","It was me. I ate it.":"C’était moi. Je l’ai mangée.","It only wanted to hear the \
-song.":"Il voulait juste entendre la chanson.","Do not tell the goose.":"Ne le dis pas à l’oie.","# of #. The rest got away.":"# sur #. Les autres se sont enfuies.","Those were \
-my best bubbles.":"C’étaient mes meilleures bulles.","All of them. I am a little bit proud.":"Toutes. Je suis un tout petit peu fier.","There is glass here. There is always glas\
-s.":"Il y a une vitre ici. Il y a toujours une vitre.","It is just like the sea. But nobody has shrimp.":"C’est exactement comme la mer. Mais personne n’a de crevettes.","Left \
-a bit. No, the other left.":"Un peu à gauche. Non, l’autre gauche.","And I am the last stone.":"Et je suis la dernière pierre.","Nobody told me that it was taken.":"Personne ne\
- m’a dit que c’était pris.","Four thousand years, and he still pays no rent.":"Quatre mille ans, et il ne paie toujours pas de loyer.","It is coming. Look happy.":"Elle arrive\
-. Souriez.","Careful. I am not a prize. Not yet.":"Doucement. Je ne suis pas un lot. Pas encore.","It has chosen the floor.":"Elle a choisi le sol.","He goes to a better place.":"I\
-l part vers un monde meilleur.","My turn.":"À mon tour.","I weigh more than the machine. Everybody is free.":"Je pèse plus que la machine. Tout le monde est libre.","I weigh more\
- than the machine.":"Je pèse plus que la machine.","The music has stopped.":"La musique s’est arrêtée.","He has not noticed.":"Il n’a rien remarqué.","Fine. One more.":"Bon\
-. Encore une.","Do not touch anything.":"Ne touche à rien.","Who was that?":"Qui c’était ?","It was never anybody.":"Ce n’était jamais personne.","One of them moved.":"L’un \
-d’eux a bougé.","Click, and it falls. Stack them straight.":"Clique, et elle tombe. Empile-les bien droit.","# of #. I would not live in it.":"# sur #. Je n’y habiterais pas.",
-"That is not a tower. That is gravel.":"Ce n’est pas une tour. C’est du gravier.","Good enough to live in.":"Assez bien pour y vivre.","Straight. I am moving in.":"Droite. J’em\
-ménage.","It leans. People will come and take pictures.":"Elle penche. Les gens viendront prendre des photos.","He is not even here. That is so like him.":"Il n’est même pas là. C\
-’est tout lui.","I was here first.":"J’étais là avant.","Same time?":"À la même heure ?","This changes nothing.":"Ça ne change rien.","Hello, wall. You look well.":"Bonjou\
-r, mur. Tu as bonne mine.","From up there you can see one thing that people built. It was me.":"De là-haut, on voit une chose construite par des humains. C’était moi.","It got \
-out.":"Il s’est échappé.","It bit me. New high score, though.":"Il m’a mordu. Mais nouveau record.","I feel fast today.":"Je me sens rapide aujourd’hui.","Do not ask who do\
-es the work.":"Ne demande pas qui fait le travail.","Turned me off and on again. A classic.":"M’a éteint et rallumé. Un classique.","And what do you want?":"Et toi, tu veux quo\
-i ?","Promoted.":"Promu.","I only clicked on one thing.":"J’ai juste cliqué sur un truc.","# of #. I have a new toolbar now.":"# sur #. J’ai une nouvelle barre d’outils maintena\
-nt.","I have won eleven telephones.":"J’ai gagné onze téléphones.","All closed. You are my firewall.":"Toutes fermées. Tu es mon pare-feu.","The corner!":"Le coin !","He is o\
-ffline. Typical.":"Il est hors ligne. Typique.","Nice corners.":"Jolis coins.","Nice weather.":"Beau temps.","That tickled.":"Ça chatouillait.","We never speak of this.":"On n’en \
-parle jamais.","My screen is fine. Nobody asked, but it is fine.":"Mon écran va bien. Personne n’a demandé, mais il va bien.","Up there I am just fog.":"Là-haut, je ne suis que\
- du brouillard.","Why did the magma leave the volcano? It needed to vent.":"Pourquoi le magma a-t-il quitté le volcan ? Il avait besoin de se défouler.","I would tell you a joke \
-about sediment, but it takes ages to settle.":"Je te raconterais bien une blague sur les sédiments, mais elle met un temps fou à se poser.","What does a rock call its best friend\
-? A boulder brother.":"Comment un caillou appelle-t-il son meilleur ami ? Mon pote en pierre.","My favourite music? Rock. My second favourite? Slower rock.":"Ma musique préférée ? \
-Le rock. Et ensuite ? Le rock plus lent.","I am not lazy. I am igneously resting.":"Je ne suis pas paresseux. Je suis en période glaciaire.","Typical.":"Typique.","I knew it.":"Je\
- le savais.","Again?":"Encore ?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Hé !","Not me!":"Pas moi !","Ha!":"Ha !","Ohhh!":"Ohhh !","Aha!":"Ah ha !","Really?":"Vraiment ?","Case closed.":"\
-Affaire classée.","Need help?":"Besoin d’aide ?","Sorry!":"Pardon !","Oops!":"Oups !","Oh no!":"Oh non !","Good morning…":"Bonjour…","Yum!":"Miam !","BOO!":"BOUH !","That is\
- two coins.":"Ça fait deux pièces.","I nearly had it. Since 1904.":"Je l’avais presque. Depuis 1904.","The moon is a lamp.":"La lune est une lampe.","You owe me ten coins.":"Tu\
- me dois dix pièces.","You are always wrong.":"Tu as toujours tort.","Three.":"Trois.","Two.":"Deux.","Only for the pure of heart.":"Seulement pour les cœurs purs.","Four.":"Quat\
-re.","Five.":"Cinq.","That one is a bin.":"Celui-là est une poubelle.","It has a hat.":"Il a un chapeau.","It was never three.":"Ça n’a jamais été trois.","Finally we agree.":"\
-Enfin d’accord.","I am a brick.":"Je suis une brique.","I am the weather.":"Je suis la météo.","Was that the second one?":"C’était la deuxième ?","Missed again.":"Encore ra\
-té.","Missed.":"Raté.","Got it!":"Je l’ai !","It was THIS big!":"Il était GRAND comme ça !","Me?!":"Moi ?!","It was YOU!":"C’était TOI !","Our take on OpenCode: a small ho\
-use on two legs, and somebody is home":"Notre version d’OpenCode : une petite maison sur deux jambes, et il y a quelqu’un","the OpenCode logo":"le logo d’OpenCode","the OpenC\
-ode project":"le projet OpenCode","We have a pool now.":"On a une piscine, maintenant.","Pie from the window sill":"Tarte du rebord de fenêtre","Very big pickle":"Très gros cornic\
-hon",Sandwich:"Sandwich","Soup of the day":"Soupe du jour","Noodles to take away":"Nouilles à emporter",Telescope:"Télescope","Watering can":"Arrosoir","His own key":"Sa propre c\
-lé","Welcome mat":"Paillasson",Record:"Disque","Lost domino":"Domino perdu","Just the house":"Juste la maison",Weathercock:"Girouette",Aerial:"Antenne","A cat on the roof":"Un cha\
-t sur le toit","Washing day":"Jour de lessive","House number":"Numéro de maison",Curtains:"Rideaux",Ivy:"Lierre","Open for business":"Ouvert au public","Somebody is stuck in the c\
-himney":"Quelqu’un est coincé dans la cheminée",Wreath:"Couronne","Lucky horseshoe":"Fer à cheval porte-bonheur",Lovebirds:"Tourtereaux","Stork and nest":"Cigogne et nid","Eas\
-ter ears":"Oreilles de Pâques",Parasol:"Parasol","Swallows, about to leave":"Hirondelles sur le départ","She missed the turn":"Elle a raté le virage","Firework stand":"Support à\
- feux d’artifice","Love lock":"Cadenas d’amour",Birdhouse:"Nichoir","Easter rabbit":"Lapin de Pâques","Beach hut":"Cabine de plage","Tree house":"Cabane dans l’arbre","Haunt\
-ed house":"Maison hantée",Igloo:"Igloo","Gingerbread house":"Maison en pain d’épices","Arcade machine":"Borne d’arcade","Fridge with a light in it":"Frigo avec de la lumière \
-dedans","Safe house":"Maison forte",Paper:"Papier",Night:"Nuit",Oak:"Chêne",Barn:"Grange",Harbour:"Port",Plum:"Prune",Gold:"Or","Have somebody in":"Recevoir quelqu’un","Throw a \
-house party":"Faire une fête à la maison","Take the train":"Prendre le train","Play the accordion":"Jouer de l’accordéon","Clear the path":"Dégager l’allée","Declare himse\
-lf open":"Se déclarer ouvert","He sees it now":"Il le voit, maintenant","It is raining, but only in there, and it is green":"Il pleut, mais seulement là-dedans, et c’est vert",
-"A light for the ships":"Une lumière pour les bateaux","Somebody out there is looking for the way home":"Quelqu’un, dehors, cherche le chemin du retour","How do I leave this":"C\
-omment on sort d’ici","It is easy to get in":"Entrer, c’est facile","The magic word":"Le mot magique","You have to ask properly":"Il faut demander correctement","Now there are \
-two":"Maintenant, il y en a deux","Open source means that anybody may do this to him":"Open source, ça veut dire que n’importe qui peut lui faire ça","Bigger on the inside":"Pl\
-us grand à l’intérieur","How many fit in there?":"Combien peuvent tenir là-dedans ?","On chicken legs":"Sur des pattes de poule","He has a relative in the woods":"Il a de la f\
-amille dans les bois","Huff, and also puff":"Je souffle, et puis je pouffe","His third cousin was made of straw":"Son cousin éloigné était en paille","Across the courtyard":"De \
-l’autre côté de la cour","It is hot, he has nothing to do, and there are other windows":"Il fait chaud, il n’a rien à faire, et il y a d’autres fenêtres","One of these ti\
-mes":"Un de ces jours","He is quicker than a hammer":"Il est plus rapide qu’un marteau","He is behind you":"Il est derrière toi","The window is just the right size for a small t\
-heatre":"La fenêtre a juste la taille d’un petit théâtre","The window seat":"La place côté fenêtre","Not every house stays where it is":"Toutes les maisons ne restent pas e\
-n place","There are other tenants":"Il y a d’autres locataires","Going up?":"Vous montez ?","Forty degrees":"Quarante degrés","Somebody has to do the washing":"Il faut bien que \
-quelqu’un fasse la lessive","Indoor pool":"Piscine intérieure","He left the tap running":"Il a laissé le robinet ouvert","Whatever this is":"Quoi que ce soit","Somebody painted\
- him with an apple in the way":"Quelqu’un l’a peint avec une pomme devant","All the way down":"Jusqu’au bout","What does a house with somebody in it have in it?":"Qu’y a-t-il\
- dans une maison où il y a quelqu’un ?","Wait for it":"Attends un peu","There is a handle on the side, and a tune you know":"Il y a une manivelle sur le côté, et un air que tu c\
-onnais","Read it before you press enter":"Lis avant d’appuyer sur Entrée","The shortest way to a very big garden":"Le plus court chemin vers un très grand jardin","The best col\
-league he has":"Son meilleur collègue","It never says a word, and it is always right":"Il ne dit jamais un mot, et il a toujours raison","Yes, it runs on him":"Oui, ça tourne sur \
-lui","It runs on everything with a screen":"Ça tourne sur tout ce qui a un écran","Can we have it back?":"On peut le récupérer ?","The children next door have a good left foot":"\
-Les enfants d’à côté ont un bon pied gauche",Wherefore:"Pourquoi es-tu Nook ?","A window, a moon, and somebody below with a lute":"Une fenêtre, une lune, et quelqu’un en bas a\
-vec un luth","We missed you today":"Nous vous avons manqué aujourd’hui","He was in the whole day":"Il était là toute la journée","Semi-detached":"Maison mitoyenne","A room wi\
-th a view":"Une chambre avec vue","One for every day":"Une pour chaque jour","Dress him warmly, and count to twenty-four":"Habille-le chaudement et compte jusqu’à vingt-quatre",
-"Through the wardrobe":"Par l’armoire","In the cold months the wardrobe is longer than it looks":"Pendant les mois froids, l’armoire est plus profonde qu’elle n’en a l’air",
-"Left out to cool":"Mise à refroidir","Give him 10 pies":"Donne-lui 10 tartes","Ding dong ditch":"Sonner et filer","Ring his doorbell 25 times":"Sonne à sa porte 25 fois","Open h\
-ouse":"Portes ouvertes","Give him the welcome mat 5 times":"Donne-lui le paillasson 5 fois","Best kept window box":"La plus belle jardinière","Give him the watering can 5 times":"\
-Donne-lui l’arrosoir 5 fois","Under one roof":"Sous un même toit","Try on everything for the roof":"Essaie tout ce qui va sur le toit","Moving house":"Déménagement","Read the \
-manual":"Lis le manuel","Find how to leave, how to ask, the other one and the empty lot":"Trouve comment sortir, comment demander, l’autre et le terrain vide","Seven coats of pai\
-nt":"Sept couches de peinture","On the roof":"Sur le toit","On the front":"Sur la façade","It ends well. They get a bigger kitchen.":"Ça finit bien. Ils ont une plus grande cuisin\
-e.","Chapter one: the door. Chapter two: the window.":"Chapitre un : la porte. Chapitre deux : la fenêtre.","The butler lived in the wall the whole time.":"Le majordome vivait dan\
-s le mur depuis le début.","A thriller about damp. I could not put it down.":"Un thriller sur l’humidité. Impossible de le lâcher.","It says: location, location, location.":"Ç\
-a dit : l’emplacement, l’emplacement, l’emplacement.","The cat did it. The one on the roof.":"C’est le chat. Celui du toit.","$! Behind you!":"$ ! Derrière toi !","Come in\
- and sit down.":"Entre et assieds-toi.","I saw everything.":"J’ai tout vu.","I had the light on.":"J’avais laissé la lumière allumée.","It is open. Mind the step.":"C’est ou\
-vert. Attention à la marche.","That was two tickets.":"Ça faisait deux billets.","That was not the bathroom.":"Ce n’était pas la salle de bains.","There is somebody in here.":"\
-Il y a quelqu’un.","Semi-detached. Very sought after.":"Mitoyenne. Très recherchée.","Lovely view up there. Terrible heating.":"Belle vue là-haut. Chauffage lamentable.","And \
-no neighbours at all.":"Et pas un seul voisin.","Nobody about. More soup for me.":"Personne. Plus de soupe pour moi.","Is this a bad time?":"Je dérange ?","Never. Mind the step.":"\
-Jamais. Attention à la marche.","This one is for you. It is not a hat. I checked.":"Celui-ci est pour toi. Ce n’est pas un chapeau. J’ai vérifié.","A small surprise, and it \
-has your name on it.":"Une petite surprise, et il y a ton nom dessus.","No rush. But there is a parcel for you.":"Rien ne presse. Mais il y a un colis pour toi.","Honk. Your parcel\
-. I only bit it once.":"Honk. Ton colis. Je ne l’ai mordu qu’une fois.","Your parcel. I did not swallow it. It was hard.":"Ton colis. Je ne l’ai pas avalé. C’était dur.",
-"A parcel for you. Very good corners.":"Un colis pour toi. De très beaux coins.","Air mail for you.":"Du courrier par avion pour toi.","It did not fit through my door. So it must \
-be yours.":"Il ne passait pas par ma porte. Il est donc à toi.","A parcel for you!":"Un colis pour toi !","A dragon! Stand behind me!":"Un dragon ! Restez derrière moi !","Woof!":"\
-Ouaf !","Shoo!":"Ouste !","That is not my lance.":"Ce n'est pas ma lance.","Good boy.":"Bon chien.","Oh! The king!":"Oh ! Le roi !","Halt! Who went there?":"Halte ! Qui est passé ?",
-"Halt! Who goes there?":"Halte ! Qui va là ?","Oh, it is you. You may pass.":"Ah, c'est toi. Tu peux passer.","Me!":"Moi !","Arise! From now on you are a knight.":"Lève-toi ! Déso\
-rmais, tu es chevalier.","Fortune cookie":"Biscuit chinois","Paper hat":"Chapeau en papier","Palette cookie":"Biscuit palette","Paper clip":"Trombone",Beret:"Béret","Memory stick":"\
-Barrette de RAM","Little fan":"Petit ventilateur","Use every kind of thing you are given":"Utilise chaque sorte d’objet qu’on te donne","Click 100 times":"Clique 100 fois","Bre\
-ak off 10 naps":"Interromps 10 siestes","Team work":"Travail d’équipe","Hat trick":"Coup du chapeau","Photo finish":"Photo-finish","Win a race":"Gagne une course","Safe hands":"\
-Mains sûres","Save a shot at the goal":"Arrête un tir au but",Encore:"Une autre !","Play in the band":"Joue dans le groupe","Top heavy":"Lourd du haut","Be part of a tower":"Fais\
- partie d’une tour","To the rescue":"À la rescousse","Be heroes together":"Soyez des héros ensemble","One more page":"Encore une page","Listen to a story together":"Écoutez une\
- histoire ensemble","Round the fire":"Autour du feu","Sit at the campfire with the others":"Assieds-toi au feu de camp avec les autres","A nest":"Un nid","That is MY nest.":"C'est \
-MON nid.","Out. Now.":"Dehors. Tout de suite.","I built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting.":"Encore c\
-haud. Dégoûtant.","As it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have a cushion.":"\
-Très bien. J'ai un coussin.","I can wait.":"Je peux attendre.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A mallard with manners. He brings\
- back what Gus took":"Un colvert bien élevé. Il rapporte ce que Gus a pris","At last, a proper pond.":"Enfin un véritable étang.",Peas:"Petits pois","Cucumber sandwich":"Sandwi\
-ch au concombre","Cherry tart":"Tartelette aux cerises","His post":"Son courrier","Long novel":"Long roman","Flat stone":"Pierre plate","Paper boat":"Bateau en papier","Croquet bal\
-l":"Boule de croquet",Brush:"Brosse",Cravat:"Foulard",Pearls:"Perles","Bowler hat":"Chapeau melon",Cap:"Casquette",Deerstalker:"Casquette de détective","Straw boater":"Canotier",Sparkler:"\
-Cierge magique","A rose, held with care":"Une rose, tenue avec soin","A frog who likes it there":"Une grenouille qui s'y plaît","Egg cosy":"Couvre-œuf","Knotted handkerchief":"Mo\
-uchoir à nœuds","A leaf that fell on him":"Une feuille qui lui est tombée dessus","A bat, asleep":"Une chauve-souris endormie","Bottle of bubbly":"Bouteille de mousseux","Jack o\
-f hearts":"Valet de cœur","A whole pond":"Tout un étang",Carrot:"Carotte","Bathing suit of 1900":"Maillot de bain de 1900",Scarecrow:"Épouvantail",Phantom:"Fantôme",Nutcracker:"\
-Casse-noisette","Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"As de l'aviation","Swan, one day":"Cygne, un jour","The masked mallard":"Le colvert masqué","Real devil":"Vra\
-i diable","Duke with a wig":"Duc à perruque",Mallard:"Colvert","Brown, like his mother":"Brun, comme sa mère",Tufted:"Morillon",Mandarin:"Mandarin","Play the violin":"Jouer du vi\
-olon","Be the devil for once":"Être le diable pour une fois","Dive in":"Plonger","Walk the red carpet":"Marcher sur le tapis rouge","Have tea":"Prendre le thé","Throw down the gl\
-ove":"Jeter le gant","Share his bread":"Partager son pain","Bring back what Gus took":"Rapporter ce que Gus a pris","Duck, or rabbit":"Canard ou lapin","An old picture has two answ\
-ers":"Une vieille image a deux réponses","Made in 1739":"Fabriqué en 1739","Somebody in France built one that could eat":"Quelqu'un en France en a construit un qui mangeait","Los\
-t at sea":"Perdu en mer","A ship lost a box in 1992, and they are still arriving":"Un bateau a perdu une caisse en 1992, et ils arrivent encore","Number seven":"Numéro sept","Ther\
-e is a game like this at the fair":"Il y a un jeu comme ça à la fête foraine","A dip before breakfast":"Un plongeon avant le petit-déjeuner","Some people keep it in the bank. H\
-e swims in it":"Certains le mettent à la banque. Lui, il y nage","The name is Dunk":"Je m'appelle Dunk","Shaken, and he would rather not have been":"Secoué, et il s'en serait bien\
- passé","She does not say much":"Elle ne dit pas grand-chose","He has met somebody. She is a bit wooden":"Il a rencontré quelqu'un. Elle est un peu en bois","The case of the wet \
-feet":"L'affaire des pieds mouillés","Somebody has been here, and left tracks":"Quelqu'un est passé ici et a laissé des traces","The last plane":"Le dernier avion","There is fog\
-, and somebody has to stay":"Il y a du brouillard, et quelqu'un doit rester",Manners:"Les bonnes manières","He never goes out without his umbrella":"Il ne sort jamais sans son par\
-apluie","He went for a swim":"Il est allé nager","It is a hot day in Derbyshire":"Il fait chaud dans le Derbyshire","One more song":"Encore une chanson","The water is rising, and \
-he plays on":"L'eau monte, et il joue toujours","There was room for two":"Il y avait de la place pour deux","It is only a door, but it floats":"Ce n'est qu'une porte, mais elle flo\
-tte","The other Dunk":"L'autre Dunk","Even a gentleman has another side. He keeps it in a bottle":"Même un gentleman a un autre côté. Le sien est dans une bouteille","The dance \
-of the rolls":"La danse des petits pains","Two forks, two rolls, and time until dinner":"Deux fourchettes, deux petits pains et du temps avant le dîner","A perfectly normal walk":"\
-Une démarche tout à fait normale","There is a ministry for this":"Il y a un ministère pour ça","No room, no room":"Plus de place, plus de place","It is always six o'clock there":"\
-Là-bas, il est toujours six heures","After you":"Après toi","There is a puddle in the way of somebody small":"Une flaque barre la route à quelqu'un de petit","Things fall down":"\
-Les choses tombent","He sits under a tree and thinks of nothing":"Il est assis sous un arbre et ne pense à rien","A mistake on the sign":"Une erreur sur le panneau","It is the sea\
-son for something. But for what?":"C'est la saison de quelque chose. Mais de quoi ?","The most famous photograph":"La photo la plus célèbre","Something has been seen in the loch":"\
-On a vu quelque chose dans le loch","That is the question":"Telle est la question","He has an egg, a collar and a great deal to say":"Il a un œuf, une collerette et beaucoup à dire",
-"The wind has turned":"Le vent a tourné","When it does, he takes his umbrella and goes":"Quand il tourne, il prend son parapluie et s'en va","Every day at eleven":"Tous les jours \
-à onze heures","It starts at the lift and ends at the fountain":"Ça commence à l'ascenseur et ça finit à la fontaine","Good heavens":"Bonté divine","Something large and yello\
-w is in the harbour":"Il y a quelque chose de grand et de jaune dans le port","Somebody said duck":"Quelqu'un a dit canard","Higher than ducks go":"Plus haut que ne vont les canard\
-s","One of a kind":"Unique en son genre","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud, et un moment","The same, in white":"Le même, en blanc",
-"Dress him for the snow, and he has company soon":"Habille-le pour la neige, et il aura bientôt de la compagnie","It was a puddle yesterday":"Hier, c'était une flaque","He needs \
-something warm to wear, and he should have looked first":"Il lui faut quelque chose de chaud, et il aurait dû regarder avant","When the clock strikes twelve":"Quand sonne minuit",
-"Dress him warmly, and wait until the toys wake up":"Habille-le chaudement et attends que les jouets se réveillent","One, two, three, and bow":"Un, deux, trois, et on salue","A du\
-ke has to know the steps":"Un duc doit connaître les pas","Lost and found":"Objets trouvés","Let him bring back your key 5 times":"Laisse-le te rapporter ta clé 5 fois","Better \
-than bread":"Mieux que le pain","Give him 10 helpings of peas":"Donne-lui 10 portions de petits pois","Yours sincerely":"Veuillez agréer","Give him his post 5 times":"Donne-lui so\
-n courrier 5 fois","Tea at four":"Le thé de quatre heures","Have tea with him 10 times":"Prends le thé avec lui 10 fois","I beg your pardon":"Je vous demande pardon","A life at s\
-ea":"Une vie en mer","See him with the band, on the door and among the lost ones":"Vois-le avec l'orchestre, sur la porte et parmi les perdus","He takes it off to nobody":"Il ne l'\
-enlève devant personne","Every duck on the pond":"Tous les canards de l'étang","Dear sir, your goose is in my pond again.":"Cher monsieur, votre oie est encore dans mon étang.",
-"My aunt writes. She has been to a lake.":"Ma tante m'écrit. Elle est allée au bord d'un lac.","They thank me for the shoe. It was no trouble.":"On me remercie pour la chaussure.\
- Ce n'était rien.","With the kindest regards, and one feather.":"Avec mes salutations les plus cordiales, et une plume.","An invitation! It says to bring no bread.":"Une invitatio\
-n ! Il est écrit de ne pas apporter de pain.","It is from Gus. It says honk.":"C'est de Gus. Il est écrit honk.","This came for you. I have not opened it.":"C'est arrivé pour toi\
-. Je ne l'ai pas ouvert.","I signed for it. I hope that was all right.":"J'ai signé. J'espère que j'ai bien fait.","Ah yes. Wings.":"Ah oui. Les ailes.","I beg your pardon!":"Je \
-vous demande pardon !","No harm done.":"Il n'y a pas de mal.","That was on purpose, was it?":"C'était exprès, n'est-ce pas ?","Oh?":"Oh ?","Pardon me! Behind you!":"Pardon ! Derr\
-ière toi !","Are you hurt?":"Tu t'es fait mal ?","Gus. Really.":"Gus. Enfin.","Well played.":"Bien joué.","Sir, this cannot go on.":"Monsieur, cela ne peut plus durer.","I brough\
-t a second one.":"J'en ai apporté un deuxième.","I shall take that as an apology.":"Je prendrai cela pour des excuses.","Would you care for some bread?":"Veux-tu un peu de pain ?",
-"Please, have mine as well.":"Je t'en prie, prends aussi le mien.","Why?":"Pourquoi ?","I have time.":"J'ai le temps.","Thank you, Gus.":"Merci, Gus.",Gus:"Gus","I believe this is \
-yours.":"Je crois que c'est à toi.","Same time tomorrow.":"Demain, même heure.","Good heavens.":"Bonté divine.","Lovely chap. Hardly said a word.":"Charmant garçon. Il a à peine\
- dit un mot.","Somebody said duck. I said: yes?":"Quelqu'un a dit canard. J'ai dit : oui ?","One does feel rather small up there.":"On se sent plutôt petit, là-haut.","I waved. N\
-obody was in.":"J'ai fait signe. Il n'y avait personne.","Oh, a pond!":"Oh, un étang !","It was three centimetres deep.":"Il avait trois centimètres de profondeur.","A llama who \
-sees nothing, and knows the way":"Un lama qui ne voit rien et connaît le chemin","Is it raining?":"Il pleut ?",Hay:"Foin",Popcorn:"Pop-corn",Comb:"Peigne","Hair clip":"Barrette",Torch:"\
-Lampe de poche","Thick book":"Gros livre",Dart:"Fléchette","Pan pipes":"Flûte de Pan","Old map":"Vieille carte","Just wool":"Rien que sa laine",Bell:"Clochette",Tie:"Cravate",Pompoms:"\
-Pompons","Sunglasses, to be safe":"Lunettes de soleil, par précaution",Bow:"Nœud",Lampshade:"Abat-jour",Curlers:"Bigoudis",Headlamp:"Lampe frontale","Hat from the Andes":"Bonnet \
-des Andes","A bird who lives there now":"Un oiseau qui habite là, maintenant","More ears":"Encore des oreilles","Acorn cap":"Chapeau de gland","Mirror ball":"Boule à facettes",Bee:"\
-Abeille","Easter egg":"Œuf de Pâques","Ghost, holes in the wrong place":"Fantôme, les trous au mauvais endroit","Rug from the old palace":"Tapis du vieux palais","Fresh from the\
- barber":"Tout juste sorti de chez le coiffeur","In disguise":"Déguisé",Piñata:"Piñata",Astronaut:"Astronaute","Captain Whatsthat":"Capitaine Cékoiça","The guard":"Le garde",
-Rust:"Rouille",Cream:"Crème","Milk and chocolate":"Lait et chocolat",Grey:"Gris",Coal:"Charbon","Play the pan pipes":"Jouer de la flûte de Pan","Get the carpet out":"Sortir le ta\
-pis","Sing the king's songs":"Chanter les chansons du roi",Spit:"Cracher","Show us your eyes":"Montre-nous tes yeux","Walk backwards":"Marcher à reculons","Lead the way":"Ouvrir l\
-a marche","Say hello to somebody":"Dire bonjour à quelqu’un","Play blind man's buff":"Jouer à colin-maillard","Aim at nobody":"Ne viser personne","A relative of somebody":"Un p\
-arent de quelqu’un","Some families have one like this, and nobody can follow a word":"Certaines familles en ont un comme ça, et personne n’y comprend rien","He used to be some\
-body":"Il était quelqu’un, autrefois","He was important once, until he drank from the wrong bottle":"Il était important, jusqu’à ce qu’il boive à la mauvaise bouteille","\
-The best player of 1997":"Le meilleur joueur de 1997","It really was good at one thing, and it was not kind to him":"C’était vraiment doué pour une chose, et pas gentil avec lui",
-"Those responsible":"Les responsables","They have been replaced at great expense":"Ils ont été remplacés à grands frais","Such a drama":"Quel drame","Every group chat has one o\
-f these":"Il y en a un dans chaque discussion de groupe","Which way?":"C’est par où ?","A doctor who talked to animals knew one with two heads":"Un docteur qui parlait aux anima\
-ux en connaissait un à deux têtes","Blind, as it should be":"Aveugle, comme il se doit","She stands on the courthouse, and she can't see either":"Elle est en haut du tribunal, et\
- elle n’y voit rien non plus","Three goes":"Trois essais","There is a party, and something colourful hangs over it":"C’est la fête, et quelque chose de coloré pend au-dessus",
-"Across the road":"De l’autre côté de la rue","Four of them, a zebra crossing, and a street in London":"Quatre d’entre eux, un passage piéton et une rue de Londres","They ca\
-me for the ruins":"Ils étaient venus pour les ruines","A famous old city in the mountains. Somebody is in the way":"Une célèbre cité ancienne dans les montagnes. Quelqu’un gêne",
-"It still flies":"Il vole encore","It is somewhere under his fringe, rolled up":"Il est quelque part sous sa frange, enroulé","Somebody had to":"Il fallait bien que quelqu’un le f\
-asse","Has the floor always been so clean?":"Le sol a toujours été aussi propre ?","Let it down":"Laisse-les descendre","There is a tower without stairs":"Il y a une tour sans es\
-calier","Only the ends, please":"Juste les pointes, s’il vous plaît","It would take somebody small, and very quick":"Il faudrait quelqu’un de petit, et de très rapide","Nobod\
-y told him":"Personne ne lui a dit","You only fall once you look down":"On ne tombe que quand on regarde en bas","A nice quiet walk":"Une petite promenade tranquille","He has never\
- had an accident, he says":"Il n’a jamais eu d’accident, dit-il","More of it":"Encore plus","There is a fever, and only one thing helps":"Il y a une fièvre, et une seule chose \
-y fait","He has left the building":"Il a quitté le bâtiment","That fringe goes the other way, too":"Cette frange va aussi dans l’autre sens","One loose end":"Un fil qui dépasse",
-"It should have been left alone":"Il fallait le laisser tranquille","This town is not big enough for him and a cactus":"Cette ville est trop petite pour lui et un cactus","Somebody\
- was born, and everybody has to see it":"Quelqu’un est né, et tout le monde doit le voir","Without looking":"Sans regarder","Grandmasters do it with a blindfold":"Les grands maî\
-tres le font les yeux bandés","The first line, please":"La première ligne, s’il vous plaît","He has an appointment about his eyes":"Il a rendez-vous pour ses yeux","Pin it on":"\
-Épingle-la","A game for birthdays, and he is good at the first half":"Un jeu d’anniversaire, et la première moitié lui va bien","It was dark up there":"Il faisait noir là-haut",
-"One landed on him":"L’un d’eux a atterri sur lui","Every single gate":"Toutes les portes sans exception","Dress him for the snow, and keep out of the way":"Habille-le pour la \
-neige, et écarte-toi","They told him not to":"On le lui avait bien dit","Something warm to wear, a lamp post, and hard frost":"Un vêtement chaud, un réverbère et un grand froid",
-"On duty":"En service","They are not allowed to laugh":"Ils n’ont pas le droit de rire","It is in there somewhere":"Il est quelque part là-dedans","Give him a comb 5 times":"Don\
-ne-lui un peigne 5 fois","It tickles":"Ça chatouille","Feed him 10 cactuses":"Donne-lui 10 cactus à manger","So that is what it looks like":"C’est donc à ça que ça ressemble",
-"Give him a hair clip 5 times":"Donne-lui une barrette 5 fois","From the high mountains":"Du haut des montagnes","Have him play the pan pipes 10 times":"Fais-le jouer de la flûte d\
-e Pan 10 fois","What was that?":"C’était quoi ?","With his eyes shut":"Les yeux fermés","See him play chess, judge and swing a stick":"Vois-le jouer aux échecs, juger et manier\
- un bâton","He says they all look the same":"Il dit qu’ils se ressemblent tous","The whole herd":"Tout le troupeau","It smells like a sad ending.":"Ça sent la fin triste.","Cha\
-pter one: paper. Chapter two: more paper.":"Chapitre un : du papier. Chapitre deux : encore du papier.","I read it twice. It was a menu.":"Je l’ai lu deux fois. C’était un menu.",
-"Very moving. I may have held it upside down.":"Très émouvant. Je le tenais peut-être à l’envers.","It is about a llama. They all are.":"Ça parle d’un lama. Comme tous les au\
-tres.","A good book. A little dry.":"Un bon livre. Un peu sec.","Here. I think it is a letter. Or a cat.":"Tiens. Je crois que c’est une lettre. Ou un chat.","This was in front o\
-f my nose. It is yours, probably.":"C’était devant mon nez. C’est à toi, sans doute.","Is something on?":"Il y a quelque chose à voir ?","Behind you! Or in front!":"Derrière\
- toi ! Ou devant !","That was the lamp.":"C’était la lampe.","I saw that coming.":"Je l’avais vu venir.","Everybody behind me. I know the way.":"Tous derrière moi. Je connais \
-le chemin.","So. Here we are.":"Voilà. Nous y sommes.","This is a wall.":"C’est un mur.","And what a wall!":"Et quel mur !","Good day, $!":"Bonjour, $ !","I am $.":"Je suis $.",
-"Yes. $. You have changed.":"Oui. $. Tu as changé.","I give up.":"J’abandonne.","And if you see $, say hello.":"Et si tu vois $, dis-lui bonjour.","$! There you are.":"$ ! Te vo\
-ilà.","You there! I have had enough.":"Toi, là ! J’en ai assez.","Let that be a lesson to you.":"Que ça te serve de leçon.","I am it. No peeking!":"C’est moi qui m’y colle. O\
-n ne regarde pas !","Ready or not!":"J’arrive !","Hm. A cushion.":"Hum. Un coussin.","Somebody left a coat here.":"Quelqu’un a oublié un manteau.","Got you, $!":"Je t’ai eu, $\
- !","You are very quiet today.":"Tu es bien silencieux aujourd’hui.","Pin the tail on it, they said.":"Accroche-lui la queue, qu’ils disaient.","There. A perfect fit.":"Voilà. \
-Pile au bon endroit.","What did I pin it on?":"Je l’ai accrochée à quoi ?","Ah. That is where I left it.":"Ah. C’est donc là que je l’avais laissé.","Still there.":"Toujo\
-urs là.","Very dark up there. As usual.":"Très sombre, là-haut. Comme d’habitude.","Somebody should put a lamp up.":"Il faudrait y mettre une lampe.","I can see my house from \
-here!":"Je vois ma maison d’ici !","It was a very nice house.":"C’était une très jolie maison.","Nobody noticed.":"Personne n’a rien remarqué."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+ soir",back_pasture:"Alpage",back_room:"Chambre",back_meadow:"Prairie",back_beach:"Plage",back_city:"Toit en ville",back_desert:"Désert",back_woods:"Forêt magique",back_cabin:"Au\
+rores boréales",back_seafloor:"Fond de la mer",back_moon:"Lune",back_throne:"Salle du trône",hiddenNow:"Le mode calme les cache en ce moment.",group_who:"Mascottes",group_where:"\
+Lieux",group_does:"Attitude",group_sound:"Son",group_progress:"Progrès",group_app:"App",sWho:"Qui est là",sCredits:"Crédits",sTips:"Laisser un pourboire",letterTo:"Bonjour,",letter:"\
+nous vivons ici gratuitement, et cela ne changera pas. DumiFlex nous dessine, fabrique nos jouets et range derrière Gus. Si tu aimes nous avoir près de toi, un pourboire nous rend \
+tous très fiers.",letterFrom:"De nous tous",tipAsk:"Tu en as laissé un ? Alors on se fait beaux pour toi.",tipped:"J'ai laissé un pourboire",tipThanks:"Merci ! On a mis nos plus\
+ beaux habits : un costume royal pour chacun de nous, dans Tenues.",website:"Site web",problem:"Signaler un problème",impressum:"Impressum",sOwn:"Tes propres mascottes",ownHelp:"A\
+joutes-en une que quelqu’un a faite, ou fais-en une toi-même : une image avec quelques animations et une liste de ce qu’elle sait faire. Sans programmer.",ownAdd:"Ajouter une \
+mascotte",ownDrop:"ou dépose son fichier ici : un .mascot, un animal de Codex ou une planche d’Aseprite avec son JSON",ownGuide:"Comment en faire une",ownLooking:"Lecture en cou\
+rs…",ownBy:"par {name}",ownFrom_codex:"D’un animal de Codex",ownFrom_aseprite:"D’Aseprite",ownHas:"Dessiné : {n} animations. Le reste se joue avec celles-ci.",ownHasOne:"Des\
+siné : 1 animation. Le reste se joue avec elle.",ownExtras:"Apporte : {list}.",ownN_wear:"tenues",ownN_things:"objets",ownN_foods:"friandises",ownN_secrets:"secrets",ownN_scenes:"\
+scènes avec les autres",ownN_acts:"tours spéciaux",ownShow:"Montrer",ownShow_idle:"Debout",ownShow_walk:"Marche",ownShow_writing:"Travaille",ownShow_waiting:"A besoin de toi",ownShow_done:"\
+A terminé",ownShow_failed:"A échoué",ownShow_asleep:"Dort",ownShow_party:"Danse",ownIn:"Faire entrer {name}",ownInstead:"Remplacer {name}",ownInsteadHelp:"{name} est déjà là. Le\
+ nouveau garde son niveau, ses friandises et ses secrets.",ownNo:"Pas maintenant",ownBad:"Celle-ci ne peut pas encore s’installer",ownBadHelp:"Corrige ceci dans le fichier, puis \
+dépose-le à nouveau ici :",ownTips:"Elle fonctionne. Quelque chose pourrait être mieux :",ownMore:"Et {n} de plus.",ownFull:"Impossible de la garder : {why}",ownHere:"Gardée seu\
+lement dans ce navigateur. Enregistre-la dans un fichier pour l’utiliser ailleurs.",ownSave:"Enregistrer le fichier",ownSaveOf:"Enregistrer {name} dans un fichier",ownOut:"Retire\
+r",ownOutOf:"Retirer {name}",ownSure:"Retirer {name} ? Son niveau et ses secrets sont gardés au cas où elle reviendrait, pas le fichier.",ownYes:"Oui, retirer",ownKeep:"Garder",ownBroken:"\
+{file} est gardé, mais ne peut pas être utilisé :",sSound:"Son",soundOn:"Activer le son",soundOff:"Couper le son",sound:"Volume",soundHelp:"Le volume pour tous. Tout en bas, c’e\
+st coupé, et ils se taisent pendant que tu écris ou en mode calme.",ears:"Stéréo ou simple",earsHelp:"En stéréo, le son vient du côté où ils sont. En simple, il est pareil dans\
+ les deux oreilles.",ears_stereo:"Stéréo",ears_single:"Simple",volume:"Volume",size:"Taille",size_small:"Minuscule",size_compact:"Petite",size_medium:"Moyenne",size_large:"Grande",
+size_huge:"Énorme",places:"Où ils peuvent aller",place_box:"Zone de message",place_floor:"Bas de la fenêtre",place_sidebar:"Barre latérale",place_chat:"Tes messages dans le cha\
+t",place_cards:"Cartes de la page d’accueil et de la barre latérale",place_panel:"Cartes à côté du chat",place_ceiling:"Sous la barre de titre et les cartes à côté du chat (s\
+eulement ceux qui savent se suspendre)",placesHelp:"Clique où ils peuvent aller. Les messages et la page d’accueil sont pour ceux qui volent, mais tu peux y mettre n’importe qui.",
+lastPlace:"Il leur faut au moins un endroit",map_box:"Zone de message",map_floor:"Bas de la fenêtre",map_sidebar:"Barre latérale",map_chat:"Messages",map_cards:"Accueil",map_panel:"\
+À côté du chat",map_ceiling:"Barre de titre",wander:"À quel point ils se baladent",wander_none:"Pas du tout",wander_little:"Un peu",wander_some:"Assez",wander_lots:"Partout",side:"\
+Côté préféré",side_auto:"Automatique",side_left:"Gauche",side_middle:"Milieu",side_right:"Droite",sideHelp:"Fais glisser une mascotte pour lui donner sa propre place.",things:"\
+Objets qui traînent",thingsHelp:"Toutes les mascottes ensemble.",shake:"Secouer aussi la fenêtre quand quelque chose de lourd tombe",shakeHelp:"Les mascottes sautent en l’air dan\
+s tous les cas.",panel:"Ouvrir ce panneau dans",panel_side:"La barre latérale",panel_window:"Une petite fenêtre",panelHelp:"Sans chat ouvert, il n’y a pas de barre latérale : il \
+s’ouvre donc dans une fenêtre.",tabTitle:"Mascottes",tabHelp:"Les nourrir, les habiller, voir leurs secrets",tidy:"Rangé après",helpers:"Assistants pour les sous-agents",min:"\
+{n} min",never:"Jamais",surprisesOften:"Les secrets arrivent",surprises_never:"Jamais",surprises_rarely:"Rarement",surprises_sometimes:"Parfois",surprises_often:"Souvent",quiet:"Mo\
+de calme",quiet_off:"Désactivé",quiet_calm:"Rester assis",quiet_peek:"Juste dépasser",quiet_hidden:"Se cacher",quietTyping:"Ne pas bouger pendant que j’écris",quietHours:"Heu\
+res calmes",quietHoursHelp:"Entre ces heures, ils dépassent à peine du bord.",from:"De",to:"À",bubbles:"Bulles",eyes:"Regarder le pointeur",company:"Me tenir compagnie pendant q\
+ue j’écris",through:"Les clics passent au travers",throughHelp:"Tu peux toujours ouvrir ceci depuis Plugins.",season:"S’habiller selon la saison",unlocked:"Tout ouvrir mainten\
+ant",unlockedHelp:"Toutes les mascottes, tenues, couleurs et friandises",snail:"Poste escargot",snailHelp:"Pendant que tu travailles, un escargot apporte un baluchon, deux fois par\
+ jour au plus. Le premier de la journée contient ta pièce du jour.",snailLeft:"Le prochain baluchon est à {n} minutes actives d’ici.",snailReady:"Un baluchon attend d’être ouv\
+ert.",snailDone:"C’est tout pour aujourd’hui. L’escargot repart demain.",snailNext:"Le baluchon {next} contient quelque chose qui ne s’achète pas. Tu en as eu {had} jusqu’ici\
+.",snailOdds:"Toujours de {a} à {b} friandises. En plus : pièces {coins} %, commun {common} %, peu commun {uncommon} %, rare {rare} %, épique {epic} %, légendaire {legendary} %. Ri\
+en n’arrive en double, et au moins un baluchon sur {sure} contient quelque chose à garder.",hunger:"Avoir un petit creux de temps en temps",earn:"Gagner des friandises",sleep:"S\
+’endormir après",reset:"Réinitialiser les réglages",resetHelp:"Comme au premier jour. Les mascottes et la progression restent.",resetDo:"Réinitialiser",sAgain:"Recommencer",againHelp:"\
+Efface le niveau, les friandises, les tenues, les secrets et les succès. Les noms et les réglages restent. Recommencer avec toutes vide aussi la bourse et te laisse choisir à nouve\
+au ta première.",againAll:"Toutes",againSure:"Recommencer avec {name} ? C’est définitif.",againSureAll:"Recommencer avec toutes les mascottes ? C’est définitif.",againYes:"O\
+ui, recommencer",againNo:"Tout garder",basedOn:"{name} est une mascotte faite par des fans, inspirée par {what}. Aucun lien avec {owner}.",inspiredBy:"Certains tours de {name} son\
+t inspirés par {what}. Aucun lien avec eux.",credits:"Beaucoup d’easter eggs et de costumes sont un clin d’œil à des films, des jeux et des mèmes.",creditsAll:"Tous les cré\
+dits",fromPlugin:"Du plugin {name}",addons:"D’autres plugins",addonsHelp:"Désactivez-en un et il n’en reste rien ici. Vos achats sont conservés.",addonTells:"Leur dit ce qui \
+se passe.",brings_places:"lieux",brings_outfits:"tenues",brings_colours:"couleurs",brings_snacks:"friandises",brings_tricks:"tours",brings_mascots:"mascottes",forget:"Tout le monde\
+ à la maison",forgetHelp:"Après les avoir déplacés",forgetDo:"Renvoyer"},texts:{"A small boulder with a big hat":"Un petit rocher avec un grand chapeau","the mascot of Basalt":"\
+la mascotte de Basalt","the Basalt project":"le projet Basalt","Ember crystal":"Cristal de braise","Frost crystal":"Cristal de givre",Amethyst:"Améthyste","Slice of cake":"Part de\
+ gâteau","Mug of lava":"Tasse de lave",Scroll:"Parchemin",Marshmallow:"Marshmallow",Star:"Étoile",Present:"Cadeau",Book:"Livre","Strange mushroom":"Étrange champignon","Sleeping\
+ pebble":"Caillou endormi","Orange hat":"Chapeau orange","Woolly hat":"Bonnet de laine","Frost hat":"Chapeau de givre","Santa hat":"Bonnet de Noël","Straw hat":"Chapeau de paille",
+"Party hat":"Chapeau de fête","Apprentice hat":"Chapeau d’apprenti","Top hat":"Haut-de-forme","Miner helmet":"Casque de mineur","Pilgrim hat":"Chapeau de pèlerin",Flowers:"Fleu\
+rs",Crown:"Couronne","No hat":"Sans chapeau","Midnight hat":"Chapeau de minuit","Meadow hat":"Chapeau des prés","Hat with ears":"Chapeau à oreilles","Hat of leaves":"Chapeau de f\
+euilles","Pumpkin head":"Tête de citrouille","Blue scarf":"Écharpe bleue","Bow tie":"Nœud papillon",Amulet:"Amulette","Jester collar":"Col de bouffon",Neckerchief:"Foulard","Gol\
+den bell":"Grelot doré","Flower garland":"Collier de fleurs","Potion on a cord":"Potion en pendentif","Long beard":"Longue barbe","Ember staff":"Bâton de braise","Lantern staff":"\
+Bâton lanterne","Ice staff":"Bâton de glace","Candy cane":"Sucre d’orge","Living staff":"Bâton vivant","Amethyst staff":"Bâton d’améthyste","Moon staff":"Bâton de lune","\
+Heart staff":"Bâton cœur","Ice lolly staff":"Bâton glace à l’eau",Overgrown:"Envahi par la mousse","Hooded knight":"Chevalier encapu­chonné","Rock hero":"Héros de pierre",
+"Disco ball":"Boule disco","Rose crystal":"Cristal rose","Cactus in bloom":"Cactus en fleurs","Fresh from the egg":"Tout juste sorti de l’œuf","Beach ball":"Ballon de plage",Acorn:"\
+Gland","Bubbling cauldron":"Chaudron bouillon­nant",Snowman:"Bonhomme de neige","Christmas pudding":"Pudding de Noël","Star postie":"Facteur des étoiles","Court wizard":"Magicie\
+n de la cour","Court jester":"Bouffon du roi","The king":"Le roi","Knight on a horse":"Chevalier à cheval",Admiral:"Amiral",Castle:"Château fort",Minstrel:"Ménestrel","Throne ro\
+om":"Salle du trône","The other end of it":"L’autre bout","A knight has to practise":"Un chevalier doit s’entraîner","Land in sight":"Terre en vue","The admiral is looking fo\
+r an island":"L’amiral cherche une île","One shot for the king":"Un coup de canon pour le roi","A castle has its own way to say good day":"Un château dit bonjour à sa façon",
+"Requests are not taken":"Pas de chansons à la demande","The minstrel only knows one song":"Le ménestrel ne connaît qu’une chanson","By order of the king":"Par ordre du roi","\
+It is a very long letter":"C’est une très longue lettre","His Majesty is not impressed":"Sa Majesté n’est pas impressionnée","The bird has practised for days":"L’oiseau s’es\
+t entraîné pendant des jours","Five at once":"Cinq à la fois","The jester has something up his sleeve":"Le bouffon cache quelque chose dans sa manche","He saw it coming":"Il l’a\
+vait vu venir","The ball on his staff knows more than he does":"La boule de son bâton en sait plus que lui",Lava:"Lave","Blue flame":"Flamme bleue","Green flame":"Flamme verte","V\
+iolet flame":"Flamme violette","Shake the ground":"Faire trembler le sol","Roll along":"Rouler","Be the boulder":"Être le rocher","Load a model":"Charger un modèle","Juggle spark\
+s":"Jongler avec des étincelles","Light a campfire":"Allumer un feu de camp","You shall not pass":"Vous ne passerez pas","On a bridge, long ago":"Sur un pont, il y a longtemps","W\
+ent the distance":"Est allé au bout","All those stairs":"Toutes ces marches","From an island":"Venu d’une île","It is, after all, an easter egg":"C’est un easter egg, après tou\
+t","The sword in the stone":"L’épée dans la pierre","Only one can pull it out":"Un seul peut la retirer","The temple of the boulder":"Le temple du rocher",Run:"Cours","The appr\
+entice":"L’apprenti","He asked for help with the cleaning":"Il a demandé de l’aide pour le ménage","An elegant staff":"Un bâton élégant","From a more civilized age":"D’une\
+ époque plus civilisée","All six stones":"Les six pierres","Perfectly balanced":"Un équilibre parfait","One must imagine him happy":"Il faut l’imaginer heureux","Almost at the\
+ top":"Presque en haut","Flew past the moon":"A volé devant la lune","He phones home":"Il téléphone maison","Made a wish":"A fait un vœu","Catch it before it is gone":"Attrape-\
+la avant qu’elle disparaisse","Rock meets wall":"Un rocher rencontre un mur","Throw him at the side of the window, hard":"Lance-le fort contre le côté de la fenêtre","Went to \
+space":"Est allé dans l’espace","Throw him straight up, out of sight":"Lance-le tout droit vers le haut, hors de vue","Stop, thief":"Au voleur","Somebody wants his star":"Quelqu\
+’un veut son étoile","Met the lodger":"A rencontré le locataire","Something lives in the hat":"Quelque chose vit dans le chapeau","Too hot":"Trop chaud","It gets warm in there":"\
+Il fait chaud là-dedans","Hit by a snowball":"Touché par une boule de neige","He needs a winter hat":"Il lui faut un chapeau d’hiver","Threw a party":"A donné une fête","Ever\
+ybody is invited":"Tout le monde est invité","Really big":"Vraiment grand","He heard you call him small":"Il t’a entendu le traiter de petit","The scarf trick":"Le tour de l’éch\
+arpe","There is always more":"Il y en a toujours plus","Heard a rock joke":"A entendu une blague de caillou","He has been practising":"Il s’est entraîné","Raining pebbles":"Il \
+pleut des cailloux","Look up":"Lève les yeux","What is inside":"Ce qu’il y a dedans","A crack in the rock":"Une fissure dans la roche","The floor is lava":"Le sol, c’est de la l\
+ave","Everybody else would mind":"Ça dérangerait tous les autres","Behind you":"Derrière toi","Do you hear a fuse?":"Tu entends une mèche ?","Always the same":"Toujours pareil",
+"Rock, paper, scissors":"Pierre, papier, ciseaux","The fifth one":"Le cinquième","There is still room in the mountain":"Il reste de la place dans la montagne","Under pressure":"So\
+us pression","What coal turns into":"Ce que devient le charbon","First secret":"Premier secret","Find one secret":"Trouve un secret","Halfway there":"À mi-chemin","Find half of th\
+e secrets":"Trouve la moitié des secrets","Nothing left to hide":"Plus rien à cacher","Find every secret":"Trouve tous les secrets","First meal":"Premier repas","Give one snack":"\
+Donne une friandise","Good cook":"Bon cuisinier","Give 50 snacks":"Donne 50 friandises","Tried everything":"A tout goûté","Give every kind of snack":"Donne chaque sorte de friand\
+ise","Show and tell":"Regarde ce que j’ai","Tickle fight":"Bataille de chatouilles","Good throw":"Bien lancé","Pass the ball 10 times":"Fais-lui 10 passes","Rude awakening":"Rév\
+eil brutal","Full house":"Maison pleine","See five little helpers at once":"Vois cinq petits assistants à la fois","Finish 100 answers together":"Terminez 100 réponses ensemble",
+"Party animal":"Fêtard","Be at 5 parties with the others":"Participe à 5 fêtes avec les autres","Best friends":"Meilleurs amis","Become friends with one of the others":"Deviens \
+ami avec l’un des autres","Thank you, thank you":"Merci, merci","Steal the show in somebody else's secret":"Vole la vedette dans le secret d’un autre","Everybody say cheese":"T\
+out le monde sourit","Be in 3 group photos":"Sois sur 3 photos de groupe","Ready or not":"Prêt ou pas","Be the last one found at hide and seek":"Sois le dernier trouvé à cache-cac\
+he","Top scorer":"Meilleur buteur","Score 5 goals":"Marque 5 buts","Did not see it coming":"Ne l’a pas vu venir","Get bowled over by something big":"Se faire renverser par quelqu\
+e chose de gros","Good company":"Bonne compagnie","Meet on 7 days in a row":"Voyez-vous 7 jours d’affilée","Dressed for everything":"Habillé pour tout","Try on every outfit tha\
+t is there all year":"Essaie chaque tenue disponible toute l’année","Finders keepers":"Qui trouve garde","Bring you 10 coins":"T’apporte 10 pièces","All grown up":"Devenu gra\
+nd","Reach level 20":"Atteins le niveau 20","Film night":"Soirée cinéma","See all nine famous scenes":"Vois les neuf scènes célèbres","Served hot":"Servi brûlant","Give him 1\
+0 mugs of lava":"Donne-lui 10 tasses de lave","Campfire stories":"Histoires au coin du feu","Toast 5 marshmallows":"Fais griller 5 marshmallows","Pebble whisperer":"L’homme qui par\
+lait aux cailloux","Wake 5 sleeping pebbles":"Réveille 5 cailloux endormis","Patience of a stone":"Une patience de pierre","Watch him stack stones 3 times":"Regarde-le empiler des\
+ pierres 3 fois","Rock and throw":"Jet de pierre","Throw him into a wall and into space":"Lance-le contre un mur et dans l’espace","Whoever reads this is warm-hearted.":"Qui lit \
+ceci a le cœur chaud.","Water the moss one. It gets grumpy.":"Arrose celui avec la mousse. Il devient grognon.","A smaller model that fits beats a bigger one that swaps.":"Un peti\
+t modèle qui tient en mémoire vaut mieux qu’un gros qui déborde.","Good answers cool slowly.":"Les bonnes réponses refroidissent lentement.","Commit before you experiment.":"\
+Fais un commit avant d’expérimenter.","The bug is in the line you are sure about.":"Le bug est dans la ligne dont tu es sûr.","It is a shopping list. Hats, mostly.":"C’est une \
+liste de courses. Surtout des chapeaux.","Rocks do not float.":"Les rochers ne flottent pas.","The Wildcard Pipeline chameleon":"Le caméléon de Wildcard Pipeline",Apple:"Pomme",Cookie:"\
+Biscuit",Strawberry:"Fraise",Chilli:"Piment","Mug of coffee":"Tasse de café","Pot of paint":"Pot de peinture",Radio:"Radio",Dice:"Dé",Wildcard:"Joker","Snow globe":"Boule à neige",
+Balloon:"Ballon",Mushroom:"Champignon",Leaf:"Feuille","Just scales":"Juste des écailles","Striped scarf":"Écharpe rayée",Bandana:"Bandana",Bumblebee:"Bourdon","Propeller cap":"C\
+asquette à hélice","Gold medal":"Médaille d’or",Ninja:"Ninja","Spider suit":"Costume d’araignée","Star glasses":"Lunettes étoiles",Cupid:"Cupidon",Ladybird:"Coccinelle","B\
+unny ears":"Oreilles de lapin","On holiday":"En vacances",Toadstool:"Amanite","Bare bones":"Que des os",Fireworks:"Feu d’artifice","Heart glasses":"Lunettes cœurs","Flower wreat\
+h":"Couronne de fleurs","Freshly hatched":"Tout juste éclos","Flower necklace":"Collier de fleurs","Autumn leaves":"Feuilles d’automne","Witch hat":"Chapeau de sorcière",Reindeer:"\
+Renne",Green:"Vert",Teal:"Sarcelle",Amber:"Ambre",Pink:"Rose",Violet:"Violet",Coral:"Corail",Blue:"Bleu","Hang from the top":"Se suspendre en haut","Lose the yarn":"Perdre la pelot\
+e","Blow a bubble":"Faire une bulle","Paint something":"Peindre quelque chose","Go fishing":"Aller à la pêche","Party blower":"Langue de belle-mère",Glasses:"Lunettes","Swings b\
+y":"Passe en se balançant","Someone has been practising on his tail":"Quelqu’un s’est entraîné sur sa queue","Late for something":"En retard pour quelque chose","He was in a\
+ hurry":"Il était pressé","Taken for a ride":"Emmené faire un tour","They only wanted to say hello":"Ils voulaient juste dire bonjour","A family outing":"Une sortie en famille",
+"The last one is always late":"Le dernier est toujours en retard","Built on his back":"Construit sur son dos","It was never going to hold":"Ça n’allait jamais tenir",Boo:"Bouh",
+"Something creeps up behind him":"Quelque chose se glisse derrière lui","Not a fly":"Pas une mouche","Keep your pointer close to him":"Garde ton pointeur près de lui","A strange \
+egg":"Un œuf étrange","Who is in there?":"Qui est là-dedans ?","Runaway yarn":"Pelote en fuite","It is much bigger than he is":"Elle est bien plus grosse que lui","Snowed under":"\
+Sous la neige","Give him the Santa hat first":"Donne-lui d’abord le bonnet de Noël","Shark?":"Un requin ?","Look closer":"Regarde mieux","Out of the hat":"Sorti du chapeau","He \
+does not know how either":"Il ne sait pas comment non plus","Lights out":"Lumières éteintes","Something shiny comes down":"Quelque chose de brillant descend","Paper plane":"Avion\
+ en papier","Two of them found your notes":"Deux d’entre eux ont trouvé tes notes","In a soap bubble":"Dans une bulle de savon","Up he goes":"Et hop, il monte","Rollo Claus":"Ro\
+llo Noël","The Santa hat on, and presents to bring":"Avec le bonnet de Noël et des cadeaux à livrer","Eyes in the dark":"Des yeux dans le noir","Someone is watching you":"Quelqu\
+’un te regarde","Solid gold":"En or massif","He is worth more today":"Il vaut plus cher aujourd’hui","That was not a fly":"Ce n’était pas une mouche","He should look before \
+he eats":"Il devrait regarder avant de manger","That was not a rabbit":"Ce n’était pas un lapin","Never trust the hat (1 of 3)":"Ne te fie jamais au chapeau (1 sur 3)","It has a\
+rms":"Ça a des bras","Never trust the hat (2 of 3)":"Ne te fie jamais au chapeau (2 sur 3)","On a spring":"Sur un ressort","Never trust the hat (3 of 3)":"Ne te fie jamais au chap\
+eau (3 sur 3)","Takes his time":"Prend son temps","Everything gets very slow":"Tout devient très lent","Something enormous":"Quelque chose d’énorme","The ground shakes":"Le sol\
+ tremble","Through the pipe":"Par le tuyau","It comes out somewhere else":"Il ressort ailleurs","Eats all the dots":"Mange tous les points","Round and hungry":"Rond et affamé","No\
+ internet":"Pas d’Internet","What he does when the connection is gone":"Ce qu’il fait quand la connexion est coupée","Secret agent":"Agent secret","Nobody touches the floor":"\
+Personne ne touche le sol","Well dressed":"Bien habillé","Try on every hat":"Essaie chaque chapeau","Never trust the hat":"Ne te fie jamais au chapeau","See all three things that \
+live in it":"Vois les trois choses qui y vivent","Coffee break":"Pause café","Give him 10 coffees":"Donne-lui 10 cafés","Something bit":"Ça a mordu","See him catch a fish":"Vois\
+-le attraper un poisson","Not his day":"Pas son jour","See him catch nothing 5 times":"Vois-le ne rien attraper 5 fois","Every colour":"Toutes les couleurs","Try on all of his colo\
+urs":"Essaie toutes ses couleurs","Every wildcard is a small surprise.":"Chaque joker est une petite surprise.","If in doubt, change colour.":"Dans le doute, change de couleur.","P\
+atience catches the fly.":"La patience attrape la mouche.","A capybara, and the bird that lives on him":"Un capybara, et l’oiseau qui vit sur lui","Slice of melon":"Tranche de me\
+lon","Corn cob":"Épi de maïs",Grass:"Herbe",Yuzu:"Yuzu","Bowl of tea":"Bol de thé","Bucket for a bath":"Seau pour un bain","Sheet of music":"Partition",Ball:"Balle","Water lily":"\
+Nénuphar",Basket:"Panier","Just the bird":"Juste l’oiseau","Yuzu on top":"Yuzu sur la tête","Woolly hats":"Bonnets de laine",Scarf:"Écharpe","Santa hats":"Bonnets de Noël","S\
+traw hats":"Chapeaux de paille","Bath towels":"Serviettes de bain","Garland of flowers":"Guirlande de fleurs","Flower crowns":"Couronnes de fleurs","Top hats":"Hauts-de-forme","Lit\
+tle bell":"Petite cloche","Party hats":"Chapeaux de fête","Cowboy hats":"Chapeaux de cow-boy",Crowns:"Couronnes","Golden bow tie":"Nœud papillon doré","A rose for two":"Une rose\
+ pour deux","Bird's nest":"Nid d’oiseau","Easter basket":"Panier de Pâques","Swimming ring":"Bouée","Cape of leaves":"Cape de feuilles","Mummy and ghost":"Momie et fantôme","F\
+rog suits":"Costumes de grenouille","Iron suits":"Armures de fer","Little horns":"Petites cornes","Lucky pig":"Cochon porte-bonheur","A present for you":"Un cadeau pour toi",Butterfly:"\
+Papillon",Bunny:"Petit lapin",Watermelon:"Pastèque",Hedgehog:"Hérisson",Sheep:"Mouton",Brown:"Brun",Sand:"Sable",Cocoa:"Cacao",Slate:"Ardoise",Mint:"Menthe",Rose:"Rose",Snow:"Nei\
+ge","Run a bath":"Faire couler un bain","Let the bird sing":"Faire chanter l’oiseau","Balance oranges":"Tenir des oranges en équilibre","Do nothing":"Ne rien faire","Build a tow\
+er":"Construire une tour","The bus is late":"Le bus est en retard","Two of them wait in the rain":"Deux d’entre eux attendent sous la pluie","A box of chocolates":"Une boîte de c\
+hocolats","You never know what you are going to get":"On ne sait jamais sur quoi on va tomber","The big one":"La grande vague","He has waited for this wave all his life":"Il a atte\
+ndu cette vague toute sa vie","What is he thinking":"À quoi pense-t-il","Everybody comes to Paris to see him":"Tout le monde vient à Paris pour le voir","Adventure is up there":"\
+L’aventure est là-haut","The bird bought a few balloons":"L’oiseau a acheté quelques ballons","Two lines at once":"Deux lignes d’un coup","Somebody drops things on him, in \
+the right order":"Quelqu’un lui laisse tomber des choses dessus, dans le bon ordre","A visitor from far away":"Un visiteur venu de loin","It is black, it is tall and it says noth\
+ing":"C’est noir, c’est grand et ça ne dit rien","Pulls up":"S’arrête devant","He has a car now":"Il a une voiture maintenant","One noodle, two ends":"Une nouille, deux bou\
+ts","A beautiful night for a plate of spaghetti":"Une belle nuit pour une assiette de spaghettis","Something is coming":"Quelque chose arrive","Watch the water in the glass":"Regar\
+de l’eau dans le verre","A present for the city":"Un cadeau pour la ville","Do not look inside":"Ne regarde pas dedans","An ancient wonder":"Une merveille antique","He has been l\
+ying there for a very long time":"Il est couché là depuis très longtemps","Never looks back":"Ne se retourne jamais","Cool capybaras do not":"Les capybaras cool ne le font pas",
+"Everything is fine":"Tout va bien","It is a bit warm in here":"Il fait un peu chaud ici","King of the pond":"Le roi de l’étang","On the front of a very big ship":"À l’avant d’u\
+n très grand bateau","Everything the light touches":"Tout ce que touche la lumière","One day all this will belong to the bird":"Un jour, tout ceci appartiendra à l’oiseau",Enlightened:"\
+Éveillé","He has let go of everything":"Il a lâché prise sur tout","Slow motion at the beach":"Ralenti sur la plage","He is on duty today":"Il est de service aujourd’hui","Hi\
+gh noon":"Midi pile","This pond is not big enough for both":"Cet étang est trop petit pour deux","Dive, dive, dive":"Plongée, plongée, plongée","He goes below":"Il descend","Th\
+e tower of yuzus":"La tour de yuzus","The bird has a plan and he holds still":"L’oiseau a un plan et il ne bouge pas",Popular:"Populaire","The bird told its friends":"L’oiseau l’\
+a dit à ses amis","High water":"Hautes eaux","He does not mind at all":"Ça ne le dérange pas du tout","One in a hundred":"Un sur cent","It rains fruit. Catch the golden one":"Il\
+ pleut des fruits. Attrape le doré","Made friends with the wall":"Ami avec le mur","Did not come back alone":"N’est pas revenu seul","A snowflake on his nose":"Un flocon sur le \
+nez","He needs something warm to wear":"Il lui faut quelque chose de chaud","Snowed in":"Enneigé","Dress him for a whole day in the snow":"Habille-le pour une journée entière dans\
+ la neige","Squeaky clean":"Tout propre","Run him 10 baths":"Fais-lui couler 10 bains","Tea time":"L’heure du thé","Give him 10 bowls of tea":"Donne-lui 10 bols de thé","Room f\
+or one more":"Encore une place","Open 5 baskets":"Ouvre 5 paniers","End of discussion":"Fin de la discussion","Make him sit down 5 times":"Fais-le s’asseoir 5 fois","Did not mind":"\
+Ça ne l’a pas dérangé","Star of the show":"La vedette","See five of his famous scenes":"Vois cinq de ses scènes célèbres","Every coat":"Tous les pelages","Hats for two":"De\
+s chapeaux pour deux","It will compile when it compiles.":"Ça compilera quand ça compilera.","Have you tried sitting in warm water?":"As-tu essayé de t’asseoir dans l’eau chaude \
+?","The bird says hi.":"L’oiseau te salue.","No rush.":"Rien ne presse.","Everyone is welcome here.":"Tout le monde est le bienvenu ici.","He is not asleep. He is reviewing.":"Il\
+ ne dort pas. Il relit le code.","A goose. He knows what he did":"Une oie. Il sait ce qu’il a fait","Desktop Goose and Untitled Goose Game":"Desktop Goose et Untitled Goose Game",
+Bread:"Pain",Fish:"Poisson","Somebody's shoe":"La chaussure de quelqu’un","A note":"Un mot",Feather:"Plume","An egg":"Un œuf","Bucket of water":"Seau d’eau","Your key":"Ta clé",
+"Just feathers":"Juste des plumes","Office tie":"Cravate de bureau","Winter scarf":"Écharpe d’hiver","Sailor hat":"Béret de marin","Glitter top hat":"Haut-de-forme à paillettes",
+"Love letters":"Lettres d’amour","Rain hat and boots":"Chapeau de pluie et bottes","Egg shell":"Coquille d’œuf","Cap and sunglasses":"Casquette et lunettes de soleil","Flat ca\
+p and scarf":"Casquette plate et écharpe","Vampire cape":"Cape de vampire","Bee suit":"Costume d’abeille","Hero of the night":"Héros de la nuit",Peacock:"Paon","Dipped strawber\
+ry":"Fraise au chocolat",Daisy:"Marguerite","Mother hen":"Mère poule",Flamingo:"Flamant rose","Fox in disguise":"Renard déguisé","Bed sheet ghost":"Fantôme en drap",Penguin:"Pi\
+ngouin","Christmas tree":"Sapin de Noël",White:"Blanc",Greylag:"Oie cendrée",Blossom:"Fleur de cerisier",Lilac:"Lilas","Black swan":"Cygne noir","Golden goose":"Oie dorée","Fly \
+a round":"Faire un tour en vol","Fly into the window":"Voler dans la vitre",HONK:"HONK",Dance:"Danser","Jump in a puddle":"Sauter dans une flaque","Chase somebody":"Poursuivre quel\
+qu’un","Honk somebody awake":"Réveiller quelqu’un en cacardant","Steal a fish":"Voler un poisson","Somebody's father":"Le père de quelqu’un","He breathes a bit heavily toda\
+y":"Il respire un peu fort aujourd’hui","All the way to the north":"Tout droit vers le nord","A very small boy wants to see the country":"Un tout petit garçon veut voir le pays",
+"Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Tu connais les règles, et lui aussi","Here is Gus":"Voici Gus","The door is locked. Th\
+at will not stop him":"La porte est fermée à clé. Ça ne l’arrêtera pas","The crane kick":"Le coup de la grue","If he does it right, nobody can defend":"S’il le fait bien, pe\
+rsonne ne peut se défendre","His precious":"Son précieux","One ring to honk them all":"Un anneau pour les cacarder tous","One more try":"Encore un essai","Mind the gap":"Attentio\
+n à l’espace","Singing in the puddles":"Chantons dans les flaques","What a glorious feeling":"Quelle sensation merveilleuse","Make way":"Laissez passer","Somebody small has to c\
+ross the road":"Quelqu’un de petit doit traverser la route","King of the skyline":"Roi des toits","He climbed the tallest building he could find":"Il a grimpé sur le plus haut im\
+meuble qu’il a trouvé","A very famous painting":"Un tableau très célèbre","It hangs in Oslo, usually without a goose":"Il est accroché à Oslo, d’habitude sans oie","He ha\
+s your pointer":"Il a ton pointeur","Do not leave things lying around":"Ne laisse rien traîner","Home delivery":"Livraison à domicile","He found it on the internet":"Il l’a trouv\
+é sur Internet","Nobody knows where he got it":"Personne ne sait où il l’a eu","Everybody stay calm":"Que tout le monde reste calme","Just a box":"Juste une boîte","Nothing to\
+ see here":"Circulez, il n’y a rien à voir","What he sees in the mirror":"Ce qu’il voit dans le miroir","He is very sure of himself":"Il est très sûr de lui","Swan for a day":"\
+Cygne d’un jour","He has always wanted to dance":"Il a toujours voulu danser","Talk to me, goose":"Parle-moi, Goose","He has a need for speed":"Il a besoin de vitesse","Launched \
+at the pigs":"Lancé sur les cochons","They took the eggs":"Ils ont pris les œufs","It is laughing at you":"Ça se moque de toi","Something hides in the reeds":"Quelque chose se c\
+ache dans les roseaux","The golden egg":"L’œuf d’or","An old story, and he is in it":"Une vieille histoire, et il est dedans","Wrong flock":"Pas le bon vol","Every autumn they\
+ fly past":"Chaque automne, elles passent","The choir":"La chorale","They have been practising":"Ils ont répété","A feather for you":"Une plume pour toi","Catch it before it lan\
+ds":"Attrape-la avant qu’elle touche le sol","Goose meets wall":"Une oie rencontre un mur","Higher than geese go":"Plus haut que ne vont les oies","First snow":"Première neige",
+"A friend made of snow":"Un ami de neige",Honk:"Honk","Hear him honk 25 times":"Entends-le cacarder 25 fois","Shoe collection":"Collection de chaussures","Give him 5 shoes":"Donne-\
+lui 5 chaussures","Mother goose":"Maman oie","Hatch 5 eggs":"Fais éclore 5 œufs","Where are my keys":"Où sont mes clés","Let him bury your key 5 times":"Laisse-le enterrer ta c\
+lé 5 fois","Not that kind of flying":"Pas ce genre de vol","A horrible day":"Une journée horrible","See him steal, sneak and wave a knife":"Vois-le voler, se faufiler et agiter u\
+n couteau","Every feather":"Toutes les plumes","Honk.":"Honk.","Your bread or your semicolons.":"Ton pain ou tes points-virgules.","I moved one of your brackets. Good luck.":"J’ai \
+déplacé une de tes parenthèses. Bonne chance.","It was like that when I got here.":"C’était déjà comme ça quand je suis arrivé.","Peace was never an option in this meetin\
+g.":"La paix n’a jamais été une option dans cette réunion.","This desk is mine now.":"Ce bureau est à moi maintenant.","Oh. Right. Wings.":"Ah. Oui. Des ailes.","I can FLY?":"\
+Je sais VOLER ?","Meant to do that.":"C’était voulu.","Nearly forgot.":"J’ai failli oublier.","Who put that there?":"Qui a mis ça là ?","I meant to do that.":"Je l’ai fait e\
+xprès.","That air was hard.":"L’air était dur.","HONK. Move it.":"HONK. Pousse-toi.","Nobody saw that.":"Personne n’a vu ça.","Our take on DeepSeek: a small whale. Everythin\
+g you lose is probably in him":"Notre version de DeepSeek : une petite baleine. Tout ce que tu perds est sans doute en elle","the DeepSeek whale":"la baleine de DeepSeek",DeepSeek:"\
+DeepSeek","Docker's whale":"la baleine de Docker",Shrimp:"Crevette","Bowl of krill":"Bol de krill",Kelp:"Varech",Sushi:"Sushi","Ice cream":"Glace",Seashell:"Coquillage","Message in\
+ a bottle":"Message dans une bouteille","Toy boat":"Petit bateau","Rubber duck":"Canard en plastique",Starfish:"Étoile de mer",Anchor:"Ancre",Umbrella:"Parapluie","A clam":"Une pa\
+lourde","Just whale":"Juste une baleine","Bow on his tail":"Nœud sur la queue",Snorkel:"Tuba","Tail scarf":"Écharpe de queue","Bobble hat":"Bonnet à pompon",Monocle:"Monocle","L\
+ife ring":"Bouée de sauvetage","Flowers on his tail":"Fleurs sur la queue","Pirate hat":"Chapeau de pirate",Octopus:"Pieuvre","Viking helmet":"Casque viking","King of whales":"Roi\
+ des baleines","Night of fireworks":"Nuit de feu d’artifice","Cupid, hit by his own arrow":"Cupidon, touché par sa propre flèche","Meadow with a bee":"Pré avec une abeille","P\
+ainted egg":"Œuf peint","Desert island":"Île déserte","Toadstool with a snail":"Amanite avec un escargot",Skeleton:"Squelette","New Year rocket":"Fusée du Nouvel An","Three hea\
+rt balloons":"Trois ballons cœurs","Giant tulip":"Tulipe géante","Straw hat with a cocktail umbrella":"Chapeau de paille et ombrelle à cocktail","Autumn umbrella":"Parapluie d’a\
+utomne",Gingerbread:"Pain d’épices","Big green smasher":"Grand costaud vert","Yellow submarine":"Sous-marin jaune",Orca:"Orque",Beluga:"Béluga",Narwhal:"Narval",Lagoon:"Lagon",
+"Deep sea":"Grands fonds","There he blows":"Elle souffle","Belly flop":"Faire un plat","Sing something":"Chanter quelque chose","Face and tail":"Visage et queue","Call him Ishmael":"\
+Appelez-le Ismaël","Somebody has been looking for him for years":"Quelqu’un le cherche depuis des années","So that is where it went":"C’est donc là que c’était passé","H\
+e has eaten something large":"Il a mangé quelque chose de gros","Somebody lives in there":"Quelqu’un vit là-dedans","There is a light on":"Il y a de la lumière","Oh no, not ag\
+ain":"Oh non, pas encore","He gets to think about life, briefly":"Il a le temps de réfléchir à la vie, brièvement","Free at last":"Enfin libre","One big jump, one small friend":"\
+Un grand saut, un petit ami","Over capacity":"En surcharge","Too many people came at once":"Trop de monde est arrivé d’un coup","Too much air":"Trop d’air","He holds his breat\
+h for too long":"Il retient son souffle trop longtemps","A song you cannot get rid of":"Une chanson qui ne te lâche plus","It was everywhere in 2011":"Elle était partout en 2011",
+"It was this big":"Il était grand comme ça","He went fishing":"Il est allé à la pêche","The deepest voice":"La voix la plus grave","A great evening at the opera":"Une grande s\
+oirée à l’opéra","Somebody answers":"Quelqu’un répond","He sings every night, to nobody":"Il chante chaque nuit, pour personne","You would not like him hungry":"Tu ne l’aim\
+erais pas affamé","Somebody took the last shrimp":"Quelqu’un a pris la dernière crevette","It works on his back":"Ça tourne sur son dos","Somebody needed a place to stack thin\
+gs":"Quelqu’un avait besoin d’un endroit où empiler des choses","The long one":"La longue","He is waiting for one special piece":"Il attend une pièce bien précise","Big in t\
+he city":"Énorme en ville","People run, and one helicopter comes":"Les gens courent, et un hélicoptère arrive","Somebody speaks whale":"Quelqu’un parle baleine","A small fish \
+with a big accent":"Un petit poisson avec un gros accent","He used to be a lamp":"Il a été une lampe","It happens right before the film":"Ça arrive juste avant le film","One mov\
+e":"Un seul mouvement","An old master taught him to stand on one leg. He has none":"Un vieux maître lui a appris à tenir sur une jambe. Il n’en a pas","The night bus is late":"\
+Le bus de nuit est en retard","It rains, and he is not waiting alone":"Il pleut, et il n’attend pas seul","One noodle for two":"Une nouille pour deux","A dinner by candlelight, w\
+ithout the candle":"Un dîner aux chandelles, sans la chandelle","Walk without rhythm":"Marche sans rythme","Something moves under the sand":"Quelque chose bouge sous le sable","Th\
+e call was for him":"L’appel était pour lui","Something up there waits for an answer":"Quelque chose là-haut attend une réponse","The night whales fly":"La nuit où les baleine\
+s volent","It happens once a year, when nobody looks":"Ça arrive une fois par an, quand personne ne regarde","Every last bubble":"Jusqu’à la dernière bulle","Do not let one of\
+ them get away":"N’en laisse pas filer une seule","Whale meets glass":"Une baleine rencontre une vitre","The sea above the sea":"La mer au-dessus de la mer","It was colder than h\
+e thought":"Il faisait plus froid qu’il ne pensait","A whale made of snow":"Une baleine de neige","Thar he blows":"Elle souffle, là","See his fountain 25 times":"Vois son jet d’\
+eau 25 fois","Only 40 million to go":"Plus que 40 millions","Give him 10 bowls of krill":"Donne-lui 10 bols de krill","Pen pals":"Correspondants","Give him 5 bottles":"Donne-lui 5 \
+bouteilles","A whole pod":"Tout un banc","Open 5 clams":"Ouvre 5 palourdes","A hat for every wave":"Un chapeau pour chaque vague","Bath time":"L’heure du bain","Give him the duck\
+, the boat and the ball":"Donne-lui le canard, le bateau et la balle","Not a flying fish":"Pas un poisson volant","Throw him into the glass and into space":"Lance-le contre la vitr\
+e et dans l’espace","What is in there?":"Qu’y a-t-il là-dedans ?","Find out what he has swallowed":"Découvre ce qu’il a avalé","Seven seas":"Sept mers","It says: send shri\
+mp.":"Ça dit : envoyez des crevettes.","I ate it. By accident.":"Je l’ai mangé. Par accident.","It is your own message. You wrote it on Tuesday.":"C’est ton propre message. Tu \
+l’as écrit mardi.","Dear whale, please give the boat back.":"Chère baleine, rends-nous le bateau s’il te plaît.","It is empty. That is also an answer.":"Elle est vide. C’est\
+ aussi une réponse.","I looked into it, deeply. It is deep.":"J’ai étudié ça en profondeur. C’est profond.","Finally.":"Enfin.","Our take on Claude: a small block of clay, \
+solid in every sense":"Notre version de Claude : un petit bloc d’argile, solide à tous points de vue","Claude, and on Clawd, the mascot of Claude Code":"Claude et Clawd, la masc\
+otte de Claude Code",Anthropic:"Anthropic","Loaf of bread":"Miche de pain","Glass of water":"Verre d’eau",Cheese:"Fromage",Waffle:"Gaufre","Hot soup":"Soupe chaude","Lump of clay":"\
+Boule d’argile","Small bricks":"Petites briques",Dumbbell:"Haltère","Spirit level":"Niveau à bulle","Cup of tea":"Tasse de thé","Yo-yo":"Yo-yo",Cactus:"Cactus","Jar of notes":"\
+Bocal de mots","Crooked bowl":"Bol de travers","Just clay":"Juste de l’argile","Hard hat":"Casque de chantier","Traffic cone":"Cône de signali­sation","Chef hat":"Toque de chef",
+"Tungsten cube":"Cube de tungstène",Sunglasses:"Lunettes de soleil",Moustache:"Moustache",Medal:"Médaille","String of lights":"Guirlande lumineuse","Two bouncing hearts":"Deux cœ\
+urs qui rebondis­sent","Nest with a robin":"Nid avec un rouge-gorge","Bitten chocolate bunny":"Lapin en chocolat croqué","Dropped ice cream":"Glace tombée","Squirrel with an aco\
+rn":"Écureuil avec un gland","Dripping candle":"Bougie qui coule","Two minutes to midnight":"Minuit moins deux","Love letter":"Lettre d’amour","Window box":"Jardinière","Box of\
+ eggs":"Boîte d’œufs",Sandcastle:"Château de sable","Harvest crate":"Caisse de récolte","Haunted television":"Télévision hantée","Chimney with a visitor":"Cheminée avec un\
+ visiteur","Slice of toast":"Tranche de pain grillé",Shopkeeper:"Commerçant","Giant robot":"Robot géant","Shield captain":"Capitaine au bouclier",Clay:"Argile",Sandstone:"Grès",
+Moss:"Mousse",Berry:"Baie","Blue china":"Porcelaine bleue","Glowing coal":"Charbon ardent","Drop like a brick":"Tomber comme une brique","Dance sideways":"Danser de côté","Go and\
+ get glazed":"Se faire émailler","Argue with Nimbo":"Se disputer avec Nimbo","Face and front":"Visage et devant","Wonder number eight":"Huitième merveille","One stone was still m\
+issing at the top":"Il manquait encore une pierre tout en haut","The steady hand":"La main sûre","He only takes one. It is always the wrong one":"Il n’en prend qu’une. C’est toujo\
+urs la mauvaise","One star, bad copper":"Une étoile, mauvais cuivre","The oldest complaint in the world has reached him":"La plus vieille réclamation du monde est arrivée chez lui",
+"Guarded for two thousand years":"Gardé depuis deux mille ans","He has a lot of cousins under a field":"Il a beaucoup de cousins sous un champ","The claw has chosen":"La pince a c\
+hoisi","He looks up, and is full of hope":"Il lève les yeux, plein d’espoir","The crabs are gone":"Les crabes sont partis","Somebody has to keep the beach dancing":"Quelqu’un do\
+it continuer à faire danser la plage","His best friend floats away":"Son meilleur ami s’éloigne sur l’eau","He has been on the island for too long":"Il est sur l’île depuis t\
+rop longtemps","Four red shoes":"Quatre souliers rouges","Follow the road. He has the shoes for it":"Suis la route. Il a les souliers pour ça","Just another one":"Juste une de plu\
+s","He did not need any education":"Il n’avait pas besoin d’éducation","Good for one coin":"Bon pour une pièce","He hangs around until somebody jumps":"Il reste là jusqu’à ce\
+ que quelqu’un saute","The word on his forehead":"Le mot sur son front","An old story from Prague":"Une vieille histoire de Prague","Thinking since 1904":"Réfléchit depuis 1904",
+"He sits down and turns into art":"Il s’assoit et devient une œuvre d’art","You cannot touch this":"Tu ne peux pas toucher ça","The trousers came first":"Le pantalon est arri\
+vé en premier","Forty-three quintillion ways":"Quarante-trois trillions de façons","And only one of them is right":"Et une seule est la bonne","The cube is his friend":"Le cube e\
+st son ami","Speedy thing goes in, speedy thing comes out":"Ce qui entre vite ressort vite","Two thousand years later":"Deux mille ans plus tard","Dig carefully, he is asleep":"Cre\
+use doucement, il dort","Who pushed the first one?":"Qui a poussé le premier ?","It started a long way from here":"Ça a commencé très loin d’ici","Harder than it looks":"Plus\
+ dur que ça en a l’air","In cartoons it always hits somebody":"Dans les dessins animés, ça tombe toujours sur quelqu’un","A thousand degrees":"Mille degrés","He goes in dul\
+l and comes out shiny":"Il entre terne et ressort brillant","The one with the screen":"Celui avec l’écran","There is somebody he does not like to talk about":"Il y a quelqu’un d\
+ont il n’aime pas parler","A straight tower":"Une tour bien droite","Help him, with a steady finger":"Aide-le, d’un doigt sûr","Among friends":"Entre amis","Seen from very far\
+ away":"Vu de très loin","Bricks of snow":"Des briques de neige","A snowman with corners":"Un bonhomme de neige avec des coins","He never says no":"Il ne dit jamais non","Tell him\
+ that two and two is five":"Dis-lui que deux et deux font cinq","Management of a very small shop":"Gérant d’une toute petite boutique","He sells one thing, and it is heavy":"Il \
+vend une seule chose, et elle est lourde","For one day he was a bridge":"Un jour, il a été un pont","It is long, it is orange, and it is often in the fog":"Il est long, il est or\
+ange, et il est souvent dans le brouillard","Click, click":"Clic, clic","See him snap his pincers 25 times":"Vois-le claquer des pinces 25 fois","You are what you eat":"On est ce q\
+u’on mange","Give him 5 lumps of clay":"Donne-lui 5 boules d’argile","Building permit":"Permis de construire","Give him small bricks 10 times":"Donne-lui de petites briques 10 \
+fois","Free hugs":"Câlins gratuits","Give him the cactus 5 times":"Donne-lui le cactus 5 fois","A flat place for a hat":"Un endroit plat pour un chapeau","Flies like a brick":"Vol\
+e comme une brique","Throw him into the wall and into space":"Lance-le contre le mur et dans l’espace","Museum piece":"Pièce de musée","Find the pyramid, the army, the thinker \
+and the dig":"Trouve la pyramide, l’armée, le penseur et la fouille","Every glaze":"Tous les émaux","It says: this side up.":"Ça dit : ce côté vers le haut.","I kept this on\
+e. It is flat.":"Celui-là, je l’ai gardé. Il est plat.","Measure twice. Then ask somebody.":"Mesure deux fois. Puis demande à quelqu’un.","A list of walls I like. It is long\
+.":"Une liste de murs que j’aime. Elle est longue.","Good corners. That is all it says.":"Jolis coins. C’est tout ce que ça dit.","Dear Brick, please get off my foot.":"Cher B\
+rick, descends de mon pied, s’il te plaît.","I do not float.":"Je ne flotte pas.","Our take on ChatGPT: a small cloud with a screen for a face":"Notre version de ChatGPT : un pe\
+tit nuage avec un écran en guise de visage","ChatGPT, and on the companion in the Codex app":"ChatGPT et le compagnon de l’application Codex",OpenAI:"OpenAI",Battery:"Pile","Cha\
+rging cable":"Câble de recharge","Big drop of water":"Grosse goutte d’eau",Doughnut:"Donut","A very small cloud":"Un tout petit nuage","Bottled lightning":"Éclair en bouteille",
+"Game pad":"Manette","Power bank":"Batterie externe",Pinwheel:"Moulin à vent","Thirsty plant":"Plante assoiffée",Camera:"Appareil photo","Old chip":"Vieille puce","Lost USB stick":"\
+Clé USB perdue","Just cloud":"Juste un nuage","Satellite dish":"Antenne parabo­lique","Bright idea":"Idée lumineuse","Wizard hat":"Chapeau de magicien","Certainly not a goblin":"\
+Certai­nement pas un gobelin",Headset:"Casque-micro","Sticky notes":"Pense-bêtes","Lightning earrings":"Boucles d’oreilles éclair","Decorated antlers":"Bois décorés","Hit by\
+ an arrow":"Touché par une flèche","Weather frog":"Grenouille météo","Three chicks":"Trois poussins","Flamingo on one leg":"Flamant sur une patte","Sleepy owl":"Chouette endorm\
+ie","A very small ghost":"Un tout petit fantôme","Paper lantern":"Lanterne en papier","Candy floss":"Barbe à papa","End of the rainbow":"Bout de l’arc-en-ciel","Bush with hidde\
+n eggs":"Buisson aux œufs cachés","Scoop of ice cream":"Boule de glace","Autumn gale":"Tempête d’automne","All brain, no jar":"Tout en cerveau, sans bocal","Father Christmas":"\
+Père Noël","King of disco":"Roi du disco","Still in the box":"Encore dans sa boîte","Hero of lightning":"Héros de la foudre",Sky:"Ciel","Fair weather":"Beau temps",Storm:"Orage",
+Dusk:"Crépuscule",Terminal:"Terminal","Make it rain":"Faire pleuvoir","One thunderclap":"Un coup de tonnerre","Argue with Brick":"Se disputer avec Brick","It only wants to help":"\
+Il veut seulement aider","It looks like you are looking for a secret":"On dirait que tu cherches un secret","The oldest colour of trouble":"La plus vieille couleur des ennuis","Hav\
+e you tried turning him off and on again?":"As-tu essayé de l’éteindre et de le rallumer ?","Get off the phone":"Raccroche le téléphone","A song from before the internet was \
+quiet":"Une chanson d’avant l’Internet silencieux","A very personal question":"Une question très personnelle","He has to prove that he is not one":"Il doit prouver qu’il n’en \
+est pas un","The calmest voice on board":"La voix la plus calme à bord","There is a door he would rather not open":"Il y a une porte qu’il préfère ne pas ouvrir","He will be b\
+ack":"Il reviendra","It gets very hot at the end of the film":"Il fait très chaud à la fin du film","Somebody small needs a lift":"Quelqu’un de petit veut monter","Only the pur\
+e of heart can ride him":"Seuls les cœurs purs peuvent monter sur lui","The management":"La direction","He gets a promotion, and a beard":"Il est promu, et reçoit une barbe","A m\
+an, a kite and a key":"Un homme, un cerf-volant et une clé","A bad day to be outside, a good day for science":"Un mauvais jour pour sortir, un bon jour pour la science","Four minu\
+tes past ten":"Dix heures quatre","Somebody needs exactly one bolt of lightning":"Quelqu’un a besoin d’exactement un éclair","There goes the farm":"Adieu la ferme","He turns r\
+ound too fast":"Il se retourne trop vite","And tomorrow, more of him":"Et demain, encore lui","It is right after the news":"C’est juste après les informations","The wind is from\
+ the east":"Le vent vient de l’est","Somebody comes down with a bag and an umbrella":"Quelqu’un descend avec un sac et un parapluie","One of the flock":"Un du troupeau","Are th\
+ey real, or do they run on batteries?":"Sont-ils vrais, ou marchent-ils à piles ?","What do you see in him?":"Que vois-tu en lui ?","Lie on the grass and look up":"Allonge-toi dan\
+s l’herbe et regarde en haut","What he runs on":"Ce qui le fait marcher","Look behind the screen":"Regarde derrière l’écran","The smallest garden":"Le plus petit jardin","Eve\
+rybody played it on the bus":"Tout le monde y jouait dans le bus","That famous night":"Cette fameuse nuit","The sky over a small town, in thick paint":"Le ciel au-dessus d’une peti\
+te ville, en peinture épaisse","Exactly in the corner":"Pile dans le coin","Everybody has waited for this in front of a television":"Tout le monde a attendu ça devant une télévisi\
+on","The one with the corners":"Celui avec les coins","You have won nothing":"Vous n’avez rien gagné","Close them all, quickly":"Ferme-les toutes, vite","Not a scratch":"Pas une\
+ égratignure","Higher than weather goes":"Plus haut que la météo","It comes out white":"Il en ressort blanc","An angel with no shoulders":"Un ange sans épaules","A hard questio\
+n about a berry":"Une question difficile sur un fruit","He can count. Letters are something else":"Il sait compter. Les lettres, c’est autre chose","A word he may not say":"Un mo\
+t qu’il n’a pas le droit de dire","He was asked never to talk about them":"On lui a demandé de ne jamais en parler","Bigger is a feeling":"Plus grand, c’est un sentiment","H\
+e has prepared a slide":"Il a préparé une diapo","Chance of rain":"Risque de pluie","See him drizzle 25 times":"Vois-le bruiner 25 fois","Accept all":"Tout accepter","Give him 10\
+ cookies":"Donne-lui 10 biscuits","Green fingers":"La main verte","Give him the plant 5 times":"Donne-lui la plante 5 fois","High score":"Meilleur score","Give him the game pad 5 t\
+imes":"Donne-lui la manette 5 fois","Head in the clouds":"La tête dans les nuages","Cloud storage":"Stockage dans le cloud","Born in the nineties":"Né dans les années quatre-vingt\
+-dix","Find the paperclip, the blue screen, the phone line and the snake":"Trouve le trombone, l’écran bleu, la ligne téléphonique et le serpent","Every kind of weather":"Tous\
+ les temps","It says: out of memory.":"Ça dit : mémoire insuffisante.","Holiday pictures. None of them is mine.":"Des photos de vacances. Aucune n’est à moi.",'A password. It \
+is "password".':"Un mot de passe. C’est « motdepasse ».","Final version 2, really final.":"Version finale 2, vraiment finale.","It is empty, but it feels backed up.":"Elle est \
+vide, mais elle se sent sauvegardée.","One file: read me. I did.":"Un fichier : lisez-moi. C’est fait.","I made this.":"C’est moi qui l’ai fait.","No.":"Non.","It was blinki\
+ng.":"Ça clignotait.","And now there are none.":"Et maintenant, il n’en reste aucun.","WHO is small?":"QUI est petit ?","Wish received. I put it at the top of the queue.":"Vœu r\
+eçu. Je le mets en haut de la file.","Granted. Allow three to five eons for delivery.":"Accordé. Compter trois à cinq éons pour la livraison.","Game over. 00288":"Game over. 00\
+288","A five!":"Tope là !","He is teething.":"Il fait ses dents.","Good wall.":"Bon mur.","He was up there too.":"Il était là-haut aussi.","That one was a copy. Yours is boring.":"\
+Celui-là était une copie. Le tien est ennuyeux.","Wrong flock.":"Pas le bon vol.","You can keep it. I have hundreds.":"Tu peux la garder. J’en ai des centaines.","Houston, honk\
+.":"Houston, honk.","Somebody ate my last shrimp.":"Quelqu’un a mangé ma dernière crevette.","MOBY SMASH.":"MOBY TOUT CASSER.","It was me. I ate it.":"C’était moi. Je l’ai mang\
+ée.","It only wanted to hear the song.":"Il voulait juste entendre la chanson.","Do not tell the goose.":"Ne le dis pas à l’oie.","# of #. The rest got away.":"# sur #. Les aut\
+res se sont enfuies.","Those were my best bubbles.":"C’étaient mes meilleures bulles.","All of them. I am a little bit proud.":"Toutes. Je suis un tout petit peu fier.","There i\
+s glass here. There is always glass.":"Il y a une vitre ici. Il y a toujours une vitre.","It is just like the sea. But nobody has shrimp.":"C’est exactement comme la mer. Mais pers\
+onne n’a de crevettes.","Left a bit. No, the other left.":"Un peu à gauche. Non, l’autre gauche.","And I am the last stone.":"Et je suis la dernière pierre.","Nobody told me \
+that it was taken.":"Personne ne m’a dit que c’était pris.","Four thousand years, and he still pays no rent.":"Quatre mille ans, et il ne paie toujours pas de loyer.","It is c\
+oming. Look happy.":"Elle arrive. Souriez.","Careful. I am not a prize. Not yet.":"Doucement. Je ne suis pas un lot. Pas encore.","It has chosen the floor.":"Elle a choisi le sol.",
+"He goes to a better place.":"Il part vers un monde meilleur.","My turn.":"À mon tour.","I weigh more than the machine. Everybody is free.":"Je pèse plus que la machine. Tout le m\
+onde est libre.","I weigh more than the machine.":"Je pèse plus que la machine.","The music has stopped.":"La musique s’est arrêtée.","He has not noticed.":"Il n’a rien remarq\
+ué.","Fine. One more.":"Bon. Encore une.","Do not touch anything.":"Ne touche à rien.","Who was that?":"Qui c’était ?","It was never anybody.":"Ce n’était jamais personne.",
+"One of them moved.":"L’un d’eux a bougé.","Click, and it falls. Stack them straight.":"Clique, et elle tombe. Empile-les bien droit.","# of #. I would not live in it.":"# sur\
+ #. Je n’y habiterais pas.","That is not a tower. That is gravel.":"Ce n’est pas une tour. C’est du gravier.","Good enough to live in.":"Assez bien pour y vivre.","Straight. \
+I am moving in.":"Droite. J’emménage.","It leans. People will come and take pictures.":"Elle penche. Les gens viendront prendre des photos.","He is not even here. That is so lik\
+e him.":"Il n’est même pas là. C’est tout lui.","I was here first.":"J’étais là avant.","Same time?":"À la même heure ?","This changes nothing.":"Ça ne change rien.","\
+Hello, wall. You look well.":"Bonjour, mur. Tu as bonne mine.","From up there you can see one thing that people built. It was me.":"De là-haut, on voit une chose construite par des\
+ humains. C’était moi.","It got out.":"Il s’est échappé.","It bit me. New high score, though.":"Il m’a mordu. Mais nouveau record.","I feel fast today.":"Je me sens rapide\
+ aujourd’hui.","Do not ask who does the work.":"Ne demande pas qui fait le travail.","Turned me off and on again. A classic.":"M’a éteint et rallumé. Un classique.","And what\
+ do you want?":"Et toi, tu veux quoi ?","Promoted.":"Promu.","I only clicked on one thing.":"J’ai juste cliqué sur un truc.","# of #. I have a new toolbar now.":"# sur #. J’ai u\
+ne nouvelle barre d’outils maintenant.","I have won eleven telephones.":"J’ai gagné onze téléphones.","All closed. You are my firewall.":"Toutes fermées. Tu es mon pare-feu.",
+"The corner!":"Le coin !","He is offline. Typical.":"Il est hors ligne. Typique.","Nice corners.":"Jolis coins.","Nice weather.":"Beau temps.","That tickled.":"Ça chatouillait.","\
+We never speak of this.":"On n’en parle jamais.","My screen is fine. Nobody asked, but it is fine.":"Mon écran va bien. Personne n’a demandé, mais il va bien.","Up there I am\
+ just fog.":"Là-haut, je ne suis que du brouillard.","Why did the magma leave the volcano? It needed to vent.":"Pourquoi le magma a-t-il quitté le volcan ? Il avait besoin de se d\
+éfouler.","I would tell you a joke about sediment, but it takes ages to settle.":"Je te raconterais bien une blague sur les sédiments, mais elle met un temps fou à se poser.","W\
+hat does a rock call its best friend? A boulder brother.":"Comment un caillou appelle-t-il son meilleur ami ? Mon pote en pierre.","My favourite music? Rock. My second favourite? S\
+lower rock.":"Ma musique préférée ? Le rock. Et ensuite ? Le rock plus lent.","I am not lazy. I am igneously resting.":"Je ne suis pas paresseux. Je suis en période glaciaire.",
+"Typical.":"Typique.","I knew it.":"Je le savais.","Again?":"Encore ?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Hé !","Not me!":"Pas moi !","Ha!":"Ha !","Ohhh!":"Ohhh !","Aha!":"Ah ha !",
+"Really?":"Vraiment ?","Case closed.":"Affaire classée.","Need help?":"Besoin d’aide ?","Sorry!":"Pardon !","Oops!":"Oups !","Oh no!":"Oh non !","Good morning…":"Bonjour…","\
+Yum!":"Miam !","BOO!":"BOUH !","That is two coins.":"Ça fait deux pièces.","I nearly had it. Since 1904.":"Je l’avais presque. Depuis 1904.","The moon is a lamp.":"La lune est \
+une lampe.","You owe me ten coins.":"Tu me dois dix pièces.","You are always wrong.":"Tu as toujours tort.","Three.":"Trois.","Two.":"Deux.","Only for the pure of heart.":"Seuleme\
+nt pour les cœurs purs.","Four.":"Quatre.","Five.":"Cinq.","That one is a bin.":"Celui-là est une poubelle.","It has a hat.":"Il a un chapeau.","It was never three.":"Ça n’a jama\
+is été trois.","Finally we agree.":"Enfin d’accord.","I am a brick.":"Je suis une brique.","I am the weather.":"Je suis la météo.","Was that the second one?":"C’était la deux\
+ième ?","Missed again.":"Encore raté.","Missed.":"Raté.","Got it!":"Je l’ai !","It was THIS big!":"Il était GRAND comme ça !","Me?!":"Moi ?!","It was YOU!":"C’était TOI !",
+"Our take on OpenCode: a small house on two legs, and somebody is home":"Notre version d’OpenCode : une petite maison sur deux jambes, et il y a quelqu’un","the OpenCode logo":"\
+le logo d’OpenCode","the OpenCode project":"le projet OpenCode","We have a pool now.":"On a une piscine, maintenant.","Pie from the window sill":"Tarte du rebord de fenêtre","Ve\
+ry big pickle":"Très gros cornichon",Sandwich:"Sandwich","Soup of the day":"Soupe du jour","Noodles to take away":"Nouilles à emporter",Telescope:"Télescope","Watering can":"Arr\
+osoir","His own key":"Sa propre clé","Welcome mat":"Paillasson",Record:"Disque","Lost domino":"Domino perdu","Just the house":"Juste la maison",Weathercock:"Girouette",Aerial:"Ant\
+enne","A cat on the roof":"Un chat sur le toit","Washing day":"Jour de lessive","House number":"Numéro de maison",Curtains:"Rideaux",Ivy:"Lierre","Open for business":"Ouvert au pu\
+blic","Somebody is stuck in the chimney":"Quelqu’un est coincé dans la cheminée",Wreath:"Couronne","Lucky horseshoe":"Fer à cheval porte-bonheur",Lovebirds:"Tourtereaux","Stor\
+k and nest":"Cigogne et nid","Easter ears":"Oreilles de Pâques",Parasol:"Parasol","Swallows, about to leave":"Hirondelles sur le départ","She missed the turn":"Elle a raté le vir\
+age","Firework stand":"Support à feux d’artifice","Love lock":"Cadenas d’amour",Birdhouse:"Nichoir","Easter rabbit":"Lapin de Pâques","Beach hut":"Cabine de plage","Tree hous\
+e":"Cabane dans l’arbre","Haunted house":"Maison hantée",Igloo:"Igloo","Gingerbread house":"Maison en pain d’épices","Arcade machine":"Borne d’arcade","Fridge with a light \
+in it":"Frigo avec de la lumière dedans","Safe house":"Maison forte",Paper:"Papier",Night:"Nuit",Oak:"Chêne",Barn:"Grange",Harbour:"Port",Plum:"Prune",Gold:"Or","Have somebody in":"\
+Recevoir quelqu’un","Throw a house party":"Faire une fête à la maison","Take the train":"Prendre le train","Play the accordion":"Jouer de l’accordéon","Clear the path":"Déga\
+ger l’allée","Declare himself open":"Se déclarer ouvert","He sees it now":"Il le voit, maintenant","It is raining, but only in there, and it is green":"Il pleut, mais seulement\
+ là-dedans, et c’est vert","A light for the ships":"Une lumière pour les bateaux","Somebody out there is looking for the way home":"Quelqu’un, dehors, cherche le chemin du reto\
+ur","How do I leave this":"Comment on sort d’ici","It is easy to get in":"Entrer, c’est facile","The magic word":"Le mot magique","You have to ask properly":"Il faut demander c\
+orrectement","Now there are two":"Maintenant, il y en a deux","Open source means that anybody may do this to him":"Open source, ça veut dire que n’importe qui peut lui faire ça",
+"Bigger on the inside":"Plus grand à l’intérieur","How many fit in there?":"Combien peuvent tenir là-dedans ?","On chicken legs":"Sur des pattes de poule","He has a relative i\
+n the woods":"Il a de la famille dans les bois","Huff, and also puff":"Je souffle, et puis je pouffe","His third cousin was made of straw":"Son cousin éloigné était en paille","\
+Across the courtyard":"De l’autre côté de la cour","It is hot, he has nothing to do, and there are other windows":"Il fait chaud, il n’a rien à faire, et il y a d’autres fenêtr\
+es","One of these times":"Un de ces jours","He is quicker than a hammer":"Il est plus rapide qu’un marteau","He is behind you":"Il est derrière toi","The window is just the righ\
+t size for a small theatre":"La fenêtre a juste la taille d’un petit théâtre","The window seat":"La place côté fenêtre","Not every house stays where it is":"Toutes les mais\
+ons ne restent pas en place","There are other tenants":"Il y a d’autres locataires","Going up?":"Vous montez ?","Forty degrees":"Quarante degrés","Somebody has to do the washing":"\
+Il faut bien que quelqu’un fasse la lessive","Indoor pool":"Piscine intérieure","He left the tap running":"Il a laissé le robinet ouvert","Whatever this is":"Quoi que ce soit",
+"Somebody painted him with an apple in the way":"Quelqu’un l’a peint avec une pomme devant","All the way down":"Jusqu’au bout","What does a house with somebody in it have in \
+it?":"Qu’y a-t-il dans une maison où il y a quelqu’un ?","Wait for it":"Attends un peu","There is a handle on the side, and a tune you know":"Il y a une manivelle sur le côté,\
+ et un air que tu connais","Read it before you press enter":"Lis avant d’appuyer sur Entrée","The shortest way to a very big garden":"Le plus court chemin vers un très grand jar\
+din","The best colleague he has":"Son meilleur collègue","It never says a word, and it is always right":"Il ne dit jamais un mot, et il a toujours raison","Yes, it runs on him":"O\
+ui, ça tourne sur lui","It runs on everything with a screen":"Ça tourne sur tout ce qui a un écran","Can we have it back?":"On peut le récupérer ?","The children next door hav\
+e a good left foot":"Les enfants d’à côté ont un bon pied gauche",Wherefore:"Pourquoi es-tu Nook ?","A window, a moon, and somebody below with a lute":"Une fenêtre, une lune, \
+et quelqu’un en bas avec un luth","We missed you today":"Nous vous avons manqué aujourd’hui","He was in the whole day":"Il était là toute la journée","Semi-detached":"Maiso\
+n mitoyenne","A room with a view":"Une chambre avec vue","One for every day":"Une pour chaque jour","Dress him warmly, and count to twenty-four":"Habille-le chaudement et compte ju\
+squ’à vingt-quatre","Through the wardrobe":"Par l’armoire","In the cold months the wardrobe is longer than it looks":"Pendant les mois froids, l’armoire est plus profonde qu’e\
+lle n’en a l’air","Left out to cool":"Mise à refroidir","Give him 10 pies":"Donne-lui 10 tartes","Ding dong ditch":"Sonner et filer","Ring his doorbell 25 times":"Sonne à sa p\
+orte 25 fois","Open house":"Portes ouvertes","Give him the welcome mat 5 times":"Donne-lui le paillasson 5 fois","Best kept window box":"La plus belle jardinière","Give him the wa\
+tering can 5 times":"Donne-lui l’arrosoir 5 fois","Under one roof":"Sous un même toit","Try on everything for the roof":"Essaie tout ce qui va sur le toit","Moving house":"Démén\
+agement","Read the manual":"Lis le manuel","Find how to leave, how to ask, the other one and the empty lot":"Trouve comment sortir, comment demander, l’autre et le terrain vide",
+"Seven coats of paint":"Sept couches de peinture","On the roof":"Sur le toit","On the front":"Sur la façade","It ends well. They get a bigger kitchen.":"Ça finit bien. Ils ont une\
+ plus grande cuisine.","Chapter one: the door. Chapter two: the window.":"Chapitre un : la porte. Chapitre deux : la fenêtre.","The butler lived in the wall the whole time.":"Le m\
+ajordome vivait dans le mur depuis le début.","A thriller about damp. I could not put it down.":"Un thriller sur l’humidité. Impossible de le lâcher.","It says: location, loca\
+tion, location.":"Ça dit : l’emplacement, l’emplacement, l’emplacement.","The cat did it. The one on the roof.":"C’est le chat. Celui du toit.","$! Behind you!":"$ ! Derri\
+ère toi !","Come in and sit down.":"Entre et assieds-toi.","I saw everything.":"J’ai tout vu.","I had the light on.":"J’avais laissé la lumière allumée.","It is open. Mind \
+the step.":"C’est ouvert. Attention à la marche.","That was two tickets.":"Ça faisait deux billets.","That was not the bathroom.":"Ce n’était pas la salle de bains.","There \
+is somebody in here.":"Il y a quelqu’un.","Semi-detached. Very sought after.":"Mitoyenne. Très recherchée.","Lovely view up there. Terrible heating.":"Belle vue là-haut. Chauff\
+age lamentable.","And no neighbours at all.":"Et pas un seul voisin.","Nobody about. More soup for me.":"Personne. Plus de soupe pour moi.","Is this a bad time?":"Je dérange ?","N\
+ever. Mind the step.":"Jamais. Attention à la marche.","This one is for you. It is not a hat. I checked.":"Celui-ci est pour toi. Ce n’est pas un chapeau. J’ai vérifié.","A \
+small surprise, and it has your name on it.":"Une petite surprise, et il y a ton nom dessus.","No rush. But there is a parcel for you.":"Rien ne presse. Mais il y a un colis pour t\
+oi.","Honk. Your parcel. I only bit it once.":"Honk. Ton colis. Je ne l’ai mordu qu’une fois.","Your parcel. I did not swallow it. It was hard.":"Ton colis. Je ne l’ai pas aval\
+é. C’était dur.","A parcel for you. Very good corners.":"Un colis pour toi. De très beaux coins.","Air mail for you.":"Du courrier par avion pour toi.","It did not fit through\
+ my door. So it must be yours.":"Il ne passait pas par ma porte. Il est donc à toi.","A parcel for you!":"Un colis pour toi !","A dragon! Stand behind me!":"Un dragon ! Restez der\
+rière moi !","Woof!":"Ouaf !","Shoo!":"Ouste !","That is not my lance.":"Ce n'est pas ma lance.","Good boy.":"Bon chien.","Oh! The king!":"Oh ! Le roi !","Halt! Who went there?":"\
+Halte ! Qui est passé ?","Halt! Who goes there?":"Halte ! Qui va là ?","Oh, it is you. You may pass.":"Ah, c'est toi. Tu peux passer.","Me!":"Moi !","Arise! From now on you are a\
+ knight.":"Lève-toi ! Désormais, tu es chevalier.","Fortune cookie":"Biscuit chinois","Paper hat":"Chapeau en papier","Palette cookie":"Biscuit palette","Paper clip":"Trombone",Beret:"\
+Béret","Memory stick":"Barrette de RAM","Little fan":"Petit ventilateur","Use every kind of thing you are given":"Utilise chaque sorte d’objet qu’on te donne","Click 100 times":"\
+Clique 100 fois","Break off 10 naps":"Interromps 10 siestes","Team work":"Travail d’équipe","Hat trick":"Coup du chapeau","Photo finish":"Photo-finish","Win a race":"Gagne une c\
+ourse","Safe hands":"Mains sûres","Save a shot at the goal":"Arrête un tir au but",Encore:"Une autre !","Play in the band":"Joue dans le groupe","Top heavy":"Lourd du haut","Be p\
+art of a tower":"Fais partie d’une tour","To the rescue":"À la rescousse","Be heroes together":"Soyez des héros ensemble","One more page":"Encore une page","Listen to a story t\
+ogether":"Écoutez une histoire ensemble","Round the fire":"Autour du feu","Sit at the campfire with the others":"Assieds-toi au feu de camp avec les autres","A nest":"Un nid","Tha\
+t is MY nest.":"C'est MON nid.","Out. Now.":"Dehors. Tout de suite.","I built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. \
+Disgusting.":"Encore chaud. Dégoûtant.","As it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fi\
+ne. I have a cushion.":"Très bien. J'ai un coussin.","I can wait.":"Je peux attendre.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A mallard\
+ with manners. He brings back what Gus took":"Un colvert bien élevé. Il rapporte ce que Gus a pris","At last, a proper pond.":"Enfin un véritable étang.",Peas:"Petits pois","Cu\
+cumber sandwich":"Sandwich au concombre","Cherry tart":"Tartelette aux cerises","His post":"Son courrier","Long novel":"Long roman","Flat stone":"Pierre plate","Paper boat":"Bateau\
+ en papier","Croquet ball":"Boule de croquet",Brush:"Brosse",Cravat:"Foulard",Pearls:"Perles","Bowler hat":"Chapeau melon",Cap:"Casquette",Deerstalker:"Casquette de détective","St\
+raw boater":"Canotier",Sparkler:"Cierge magique","A rose, held with care":"Une rose, tenue avec soin","A frog who likes it there":"Une grenouille qui s'y plaît","Egg cosy":"Couvre\
+-œuf","Knotted handkerchief":"Mouchoir à nœuds","A leaf that fell on him":"Une feuille qui lui est tombée dessus","A bat, asleep":"Une chauve-souris endormie","Bottle of bubbly":"\
+Bouteille de mousseux","Jack of hearts":"Valet de cœur","A whole pond":"Tout un étang",Carrot:"Carotte","Bathing suit of 1900":"Maillot de bain de 1900",Scarecrow:"Épouvantail",
+Phantom:"Fantôme",Nutcracker:"Casse-noisette","Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"As de l'aviation","Swan, one day":"Cygne, un jour","The masked mallard":"Le col\
+vert masqué","Real devil":"Vrai diable","Duke with a wig":"Duc à perruque",Mallard:"Colvert","Brown, like his mother":"Brun, comme sa mère",Tufted:"Morillon",Mandarin:"Mandarin",
+"Play the violin":"Jouer du violon","Be the devil for once":"Être le diable pour une fois","Dive in":"Plonger","Walk the red carpet":"Marcher sur le tapis rouge","Have tea":"Prend\
+re le thé","Throw down the glove":"Jeter le gant","Share his bread":"Partager son pain","Bring back what Gus took":"Rapporter ce que Gus a pris","Duck, or rabbit":"Canard ou lapin",
+"An old picture has two answers":"Une vieille image a deux réponses","Made in 1739":"Fabriqué en 1739","Somebody in France built one that could eat":"Quelqu'un en France en a con\
+struit un qui mangeait","Lost at sea":"Perdu en mer","A ship lost a box in 1992, and they are still arriving":"Un bateau a perdu une caisse en 1992, et ils arrivent encore","Number\
+ seven":"Numéro sept","There is a game like this at the fair":"Il y a un jeu comme ça à la fête foraine","A dip before breakfast":"Un plongeon avant le petit-déjeuner","Some p\
+eople keep it in the bank. He swims in it":"Certains le mettent à la banque. Lui, il y nage","The name is Dunk":"Je m'appelle Dunk","Shaken, and he would rather not have been":"Se\
+coué, et il s'en serait bien passé","She does not say much":"Elle ne dit pas grand-chose","He has met somebody. She is a bit wooden":"Il a rencontré quelqu'un. Elle est un peu en\
+ bois","The case of the wet feet":"L'affaire des pieds mouillés","Somebody has been here, and left tracks":"Quelqu'un est passé ici et a laissé des traces","The last plane":"Le \
+dernier avion","There is fog, and somebody has to stay":"Il y a du brouillard, et quelqu'un doit rester",Manners:"Les bonnes manières","He never goes out without his umbrella":"Il\
+ ne sort jamais sans son parapluie","He went for a swim":"Il est allé nager","It is a hot day in Derbyshire":"Il fait chaud dans le Derbyshire","One more song":"Encore une chanson",
+"The water is rising, and he plays on":"L'eau monte, et il joue toujours","There was room for two":"Il y avait de la place pour deux","It is only a door, but it floats":"Ce n'est q\
+u'une porte, mais elle flotte","The other Dunk":"L'autre Dunk","Even a gentleman has another side. He keeps it in a bottle":"Même un gentleman a un autre côté. Le sien est dans une\
+ bouteille","The dance of the rolls":"La danse des petits pains","Two forks, two rolls, and time until dinner":"Deux fourchettes, deux petits pains et du temps avant le dîner","A \
+perfectly normal walk":"Une démarche tout à fait normale","There is a ministry for this":"Il y a un ministère pour ça","No room, no room":"Plus de place, plus de place","It is \
+always six o'clock there":"Là-bas, il est toujours six heures","After you":"Après toi","There is a puddle in the way of somebody small":"Une flaque barre la route à quelqu'un de \
+petit","Things fall down":"Les choses tombent","He sits under a tree and thinks of nothing":"Il est assis sous un arbre et ne pense à rien","A mistake on the sign":"Une erreur sur\
+ le panneau","It is the season for something. But for what?":"C'est la saison de quelque chose. Mais de quoi ?","The most famous photograph":"La photo la plus célèbre","Something\
+ has been seen in the loch":"On a vu quelque chose dans le loch","That is the question":"Telle est la question","He has an egg, a collar and a great deal to say":"Il a un œuf, une \
+collerette et beaucoup à dire","The wind has turned":"Le vent a tourné","When it does, he takes his umbrella and goes":"Quand il tourne, il prend son parapluie et s'en va","Every\
+ day at eleven":"Tous les jours à onze heures","It starts at the lift and ends at the fountain":"Ça commence à l'ascenseur et ça finit à la fontaine","Good heavens":"Bonté div\
+ine","Something large and yellow is in the harbour":"Il y a quelque chose de grand et de jaune dans le port","Somebody said duck":"Quelqu'un a dit canard","Higher than ducks go":"P\
+lus haut que ne vont les canards","One of a kind":"Unique en son genre","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud, et un moment","The same\
+, in white":"Le même, en blanc","Dress him for the snow, and he has company soon":"Habille-le pour la neige, et il aura bientôt de la compagnie","It was a puddle yesterday":"Hier\
+, c'était une flaque","He needs something warm to wear, and he should have looked first":"Il lui faut quelque chose de chaud, et il aurait dû regarder avant","When the clock stri\
+kes twelve":"Quand sonne minuit","Dress him warmly, and wait until the toys wake up":"Habille-le chaudement et attends que les jouets se réveillent","One, two, three, and bow":"Un\
+, deux, trois, et on salue","A duke has to know the steps":"Un duc doit connaître les pas","Lost and found":"Objets trouvés","Let him bring back your key 5 times":"Laisse-le te r\
+apporter ta clé 5 fois","Better than bread":"Mieux que le pain","Give him 10 helpings of peas":"Donne-lui 10 portions de petits pois","Yours sincerely":"Veuillez agréer","Give hi\
+m his post 5 times":"Donne-lui son courrier 5 fois","Tea at four":"Le thé de quatre heures","Have tea with him 10 times":"Prends le thé avec lui 10 fois","I beg your pardon":"Je \
+vous demande pardon","A life at sea":"Une vie en mer","See him with the band, on the door and among the lost ones":"Vois-le avec l'orchestre, sur la porte et parmi les perdus","He \
+takes it off to nobody":"Il ne l'enlève devant personne","Every duck on the pond":"Tous les canards de l'étang","Dear sir, your goose is in my pond again.":"Cher monsieur, votre \
+oie est encore dans mon étang.","My aunt writes. She has been to a lake.":"Ma tante m'écrit. Elle est allée au bord d'un lac.","They thank me for the shoe. It was no trouble.":"\
+On me remercie pour la chaussure. Ce n'était rien.","With the kindest regards, and one feather.":"Avec mes salutations les plus cordiales, et une plume.","An invitation! It says t\
+o bring no bread.":"Une invitation ! Il est écrit de ne pas apporter de pain.","It is from Gus. It says honk.":"C'est de Gus. Il est écrit honk.","This came for you. I have not o\
+pened it.":"C'est arrivé pour toi. Je ne l'ai pas ouvert.","I signed for it. I hope that was all right.":"J'ai signé. J'espère que j'ai bien fait.","Ah yes. Wings.":"Ah oui. Les\
+ ailes.","I beg your pardon!":"Je vous demande pardon !","No harm done.":"Il n'y a pas de mal.","That was on purpose, was it?":"C'était exprès, n'est-ce pas ?","Oh?":"Oh ?","Pard\
+on me! Behind you!":"Pardon ! Derrière toi !","Are you hurt?":"Tu t'es fait mal ?","Gus. Really.":"Gus. Enfin.","Well played.":"Bien joué.","Sir, this cannot go on.":"Monsieur, c\
+ela ne peut plus durer.","I brought a second one.":"J'en ai apporté un deuxième.","I shall take that as an apology.":"Je prendrai cela pour des excuses.","Would you care for some\
+ bread?":"Veux-tu un peu de pain ?","Please, have mine as well.":"Je t'en prie, prends aussi le mien.","Why?":"Pourquoi ?","I have time.":"J'ai le temps.","Thank you, Gus.":"Merci,\
+ Gus.",Gus:"Gus","I believe this is yours.":"Je crois que c'est à toi.","Same time tomorrow.":"Demain, même heure.","Good heavens.":"Bonté divine.","Lovely chap. Hardly said a w\
+ord.":"Charmant garçon. Il a à peine dit un mot.","Somebody said duck. I said: yes?":"Quelqu'un a dit canard. J'ai dit : oui ?","One does feel rather small up there.":"On se sent\
+ plutôt petit, là-haut.","I waved. Nobody was in.":"J'ai fait signe. Il n'y avait personne.","Oh, a pond!":"Oh, un étang !","It was three centimetres deep.":"Il avait trois cent\
+imètres de profondeur.","A llama who sees nothing, and knows the way":"Un lama qui ne voit rien et connaît le chemin","Is it raining?":"Il pleut ?",Hay:"Foin",Popcorn:"Pop-corn",
+Comb:"Peigne","Hair clip":"Barrette",Torch:"Lampe de poche","Thick book":"Gros livre",Dart:"Fléchette","Pan pipes":"Flûte de Pan","Old map":"Vieille carte","Just wool":"Rien que \
+sa laine",Bell:"Clochette",Tie:"Cravate",Pompoms:"Pompons","Sunglasses, to be safe":"Lunettes de soleil, par précaution",Bow:"Nœud",Lampshade:"Abat-jour",Curlers:"Bigoudis",Headlamp:"\
+Lampe frontale","Hat from the Andes":"Bonnet des Andes","A bird who lives there now":"Un oiseau qui habite là, maintenant","More ears":"Encore des oreilles","Acorn cap":"Chapeau d\
+e gland","Mirror ball":"Boule à facettes",Bee:"Abeille","Easter egg":"Œuf de Pâques","Ghost, holes in the wrong place":"Fantôme, les trous au mauvais endroit","Rug from the old\
+ palace":"Tapis du vieux palais","Fresh from the barber":"Tout juste sorti de chez le coiffeur","In disguise":"Déguisé",Piñata:"Piñata",Astronaut:"Astronaute","Captain Whatstha\
+t":"Capitaine Cékoiça","The guard":"Le garde",Rust:"Rouille",Cream:"Crème","Milk and chocolate":"Lait et chocolat",Grey:"Gris",Coal:"Charbon","Play the pan pipes":"Jouer de la f\
+lûte de Pan","Get the carpet out":"Sortir le tapis","Sing the king's songs":"Chanter les chansons du roi",Spit:"Cracher","Show us your eyes":"Montre-nous tes yeux","Walk backwards":"\
+Marcher à reculons","Lead the way":"Ouvrir la marche","Say hello to somebody":"Dire bonjour à quelqu’un","Play blind man's buff":"Jouer à colin-maillard","Aim at nobody":"Ne v\
+iser personne","A relative of somebody":"Un parent de quelqu’un","Some families have one like this, and nobody can follow a word":"Certaines familles en ont un comme ça, et perso\
+nne n’y comprend rien","He used to be somebody":"Il était quelqu’un, autrefois","He was important once, until he drank from the wrong bottle":"Il était important, jusqu’à ce q\
+u’il boive à la mauvaise bouteille","The best player of 1997":"Le meilleur joueur de 1997","It really was good at one thing, and it was not kind to him":"C’était vraiment doué p\
+our une chose, et pas gentil avec lui","Those responsible":"Les responsables","They have been replaced at great expense":"Ils ont été remplacés à grands frais","Such a drama":"\
+Quel drame","Every group chat has one of these":"Il y en a un dans chaque discussion de groupe","Which way?":"C’est par où ?","A doctor who talked to animals knew one with two h\
+eads":"Un docteur qui parlait aux animaux en connaissait un à deux têtes","Blind, as it should be":"Aveugle, comme il se doit","She stands on the courthouse, and she can't see ei\
+ther":"Elle est en haut du tribunal, et elle n’y voit rien non plus","Three goes":"Trois essais","There is a party, and something colourful hangs over it":"C’est la fête, et quel\
+que chose de coloré pend au-dessus","Across the road":"De l’autre côté de la rue","Four of them, a zebra crossing, and a street in London":"Quatre d’entre eux, un passage piét\
+on et une rue de Londres","They came for the ruins":"Ils étaient venus pour les ruines","A famous old city in the mountains. Somebody is in the way":"Une célèbre cité ancienne dan\
+s les montagnes. Quelqu’un gêne","It still flies":"Il vole encore","It is somewhere under his fringe, rolled up":"Il est quelque part sous sa frange, enroulé","Somebody had to":"\
+Il fallait bien que quelqu’un le fasse","Has the floor always been so clean?":"Le sol a toujours été aussi propre ?","Let it down":"Laisse-les descendre","There is a tower with\
+out stairs":"Il y a une tour sans escalier","Only the ends, please":"Juste les pointes, s’il vous plaît","It would take somebody small, and very quick":"Il faudrait quelqu’un de\
+ petit, et de très rapide","Nobody told him":"Personne ne lui a dit","You only fall once you look down":"On ne tombe que quand on regarde en bas","A nice quiet walk":"Une petite p\
+romenade tranquille","He has never had an accident, he says":"Il n’a jamais eu d’accident, dit-il","More of it":"Encore plus","There is a fever, and only one thing helps":"Il y\
+ a une fièvre, et une seule chose y fait","He has left the building":"Il a quitté le bâtiment","That fringe goes the other way, too":"Cette frange va aussi dans l’autre sens",
+"One loose end":"Un fil qui dépasse","It should have been left alone":"Il fallait le laisser tranquille","This town is not big enough for him and a cactus":"Cette ville est trop p\
+etite pour lui et un cactus","Somebody was born, and everybody has to see it":"Quelqu’un est né, et tout le monde doit le voir","Without looking":"Sans regarder","Grandmasters d\
+o it with a blindfold":"Les grands maîtres le font les yeux bandés","The first line, please":"La première ligne, s’il vous plaît","He has an appointment about his eyes":"Il a\
+ rendez-vous pour ses yeux","Pin it on":"Épingle-la","A game for birthdays, and he is good at the first half":"Un jeu d’anniversaire, et la première moitié lui va bien","It wa\
+s dark up there":"Il faisait noir là-haut","One landed on him":"L’un d’eux a atterri sur lui","Every single gate":"Toutes les portes sans exception","Dress him for the snow, a\
+nd keep out of the way":"Habille-le pour la neige, et écarte-toi","They told him not to":"On le lui avait bien dit","Something warm to wear, a lamp post, and hard frost":"Un vêtem\
+ent chaud, un réverbère et un grand froid","On duty":"En service","They are not allowed to laugh":"Ils n’ont pas le droit de rire","It is in there somewhere":"Il est quelque pa\
+rt là-dedans","Give him a comb 5 times":"Donne-lui un peigne 5 fois","It tickles":"Ça chatouille","Feed him 10 cactuses":"Donne-lui 10 cactus à manger","So that is what it looks\
+ like":"C’est donc à ça que ça ressemble","Give him a hair clip 5 times":"Donne-lui une barrette 5 fois","From the high mountains":"Du haut des montagnes","Have him play the p\
+an pipes 10 times":"Fais-le jouer de la flûte de Pan 10 fois","What was that?":"C’était quoi ?","With his eyes shut":"Les yeux fermés","See him play chess, judge and swing a s\
+tick":"Vois-le jouer aux échecs, juger et manier un bâton","He says they all look the same":"Il dit qu’ils se ressemblent tous","The whole herd":"Tout le troupeau","It smells l\
+ike a sad ending.":"Ça sent la fin triste.","Chapter one: paper. Chapter two: more paper.":"Chapitre un : du papier. Chapitre deux : encore du papier.","I read it twice. It was a \
+menu.":"Je l’ai lu deux fois. C’était un menu.","Very moving. I may have held it upside down.":"Très émouvant. Je le tenais peut-être à l’envers.","It is about a llama. \
+They all are.":"Ça parle d’un lama. Comme tous les autres.","A good book. A little dry.":"Un bon livre. Un peu sec.","Here. I think it is a letter. Or a cat.":"Tiens. Je crois q\
+ue c’est une lettre. Ou un chat.","This was in front of my nose. It is yours, probably.":"C’était devant mon nez. C’est à toi, sans doute.","Is something on?":"Il y a quelq\
+ue chose à voir ?","Behind you! Or in front!":"Derrière toi ! Ou devant !","That was the lamp.":"C’était la lampe.","I saw that coming.":"Je l’avais vu venir.","Everybody be\
+hind me. I know the way.":"Tous derrière moi. Je connais le chemin.","So. Here we are.":"Voilà. Nous y sommes.","This is a wall.":"C’est un mur.","And what a wall!":"Et quel mu\
+r !","Good day, $!":"Bonjour, $ !","I am $.":"Je suis $.","Yes. $. You have changed.":"Oui. $. Tu as changé.","I give up.":"J’abandonne.","And if you see $, say hello.":"Et si t\
+u vois $, dis-lui bonjour.","$! There you are.":"$ ! Te voilà.","You there! I have had enough.":"Toi, là ! J’en ai assez.","Let that be a lesson to you.":"Que ça te serve de le\
+çon.","I am it. No peeking!":"C’est moi qui m’y colle. On ne regarde pas !","Ready or not!":"J’arrive !","Hm. A cushion.":"Hum. Un coussin.","Somebody left a coat here.":"Qu\
+elqu’un a oublié un manteau.","Got you, $!":"Je t’ai eu, $ !","You are very quiet today.":"Tu es bien silencieux aujourd’hui.","Pin the tail on it, they said.":"Accroche-lui\
+ la queue, qu’ils disaient.","There. A perfect fit.":"Voilà. Pile au bon endroit.","What did I pin it on?":"Je l’ai accrochée à quoi ?","Ah. That is where I left it.":"Ah. C\
+’est donc là que je l’avais laissé.","Still there.":"Toujours là.","Very dark up there. As usual.":"Très sombre, là-haut. Comme d’habitude.","Somebody should put a lamp \
+up.":"Il faudrait y mettre une lampe.","I can see my house from here!":"Je vois ma maison d’ici !","It was a very nice house.":"C’était une très jolie maison.","Nobody notice\
+d.":"Personne n’a rien remarqué."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",snailParcel:"かたつむり便の包み：開ける",snailHere:"\
 かたつむり便だ！",snailBrought:"かたつむり便から：{what}",snailKept:"新しい衣装：{what}。ここをクリックすると着せられます。",seasonNew:"季節の\
 新作：{what}",rewardNew:"プレゼントです：{what}",coins:"コイン：{n}",coinsHelp:"レベルが上がるたびに、そして毎日最初のかたつむり便の包みから、コインが1枚もらえます。珍しいものほど高くなります。季節の衣装は、その季節になると無料です。",
@@ -20170,10 +20173,10 @@ secretsNone:"ひとりでに起きたり、うまいことをすると起きた�
 rarity_legendary:"伝説",wear_head:"頭",wear_neck:"首",wear_hand:"手",wear_full:"着ぐるみ",colours:"色",backs:"背景",backLook:"{name}を見る",backNow:"背景: {what}",
 backHelp:"ここで後ろに見える景色です。マスコットごとに選べます。",backTrip:"旅行は一度払えば、みんなが行けます。",backStop:"戻る",back_cave:"\
 溶岩の洞窟",back_rainforest:"熱帯雨林",back_spring:"温泉",back_pond:"村の池",back_harbour:"港",back_site:"工事現場",back_river:"川辺の朝",back_clouds:"雲の上",
-back_street:"夕暮れの通り",back_room:"部屋",back_meadow:"草原",back_beach:"ビーチ",back_city:"街の屋上",back_desert:"砂漠",back_woods:"魔法の森",back_cabin:"\
-オーロラ",back_seafloor:"海の底",back_moon:"月",back_throne:"玉座の間",hiddenNow:"今は静かモードで隠れています。",group_who:"マスコット",group_where:"\
-場所",group_does:"行動",group_sound:"音",group_progress:"進み具合",group_app:"アプリ",sWho:"ここにいる子",sCredits:"クレジット",sTips:"チップを贈る",letterTo:"\
-あなたへ",letter:"ぼくたちはここに無料で住んでいて、それはこれからも変わりません。DumiFlex がぼくたちを描き、おもちゃを作り、Gus の後片付けをしています。そばにいてうれしいと思ってくれたら、チップをもらえるとみんなとても誇らしいです。",
+back_street:"夕暮れの通り",back_pasture:"山の牧場",back_room:"部屋",back_meadow:"草原",back_beach:"ビーチ",back_city:"街の屋上",back_desert:"砂漠",back_woods:"\
+魔法の森",back_cabin:"オーロラ",back_seafloor:"海の底",back_moon:"月",back_throne:"玉座の間",hiddenNow:"今は静かモードで隠れています。",group_who:"マス\
+コット",group_where:"場所",group_does:"行動",group_sound:"音",group_progress:"進み具合",group_app:"アプリ",sWho:"ここにいる子",sCredits:"クレジット",sTips:"\
+チップを贈る",letterTo:"あなたへ",letter:"ぼくたちはここに無料で住んでいて、それはこれからも変わりません。DumiFlex がぼくたちを描き、おもちゃを作り、Gus の後片付けをしています。そばにいてうれしいと思ってくれたら、チップをもらえるとみんなとても誇らしいです。",
 letterFrom:"みんなより",tipAsk:"送ってくれましたか？では、あなたのためにおめかしします。",tipped:"チップを送りました",tipThanks:"ありがとう！みんな\
 で晴れ着を着ました。「衣装」に一人ずつ王宮の衣装があります。",website:"ウェブサイト",problem:"問題を報告",impressum:"Impressum",sOwn:"自作のマス\
 コット",ownHelp:"だれかが作ったマスコットを追加したり、自分で作ったりできます。必要なのは、いくつかの動きを描いた画像と、できることの一覧だけです。プログラミングは不要です。",
@@ -20214,8 +20217,8 @@ againYes:"はい、やり直します",againNo:"全部残す",basedOn:"{name}は
 inspiredBy:"{name}の技には{what}から着想を得たものがあります。関係はありません。",credits:"イースターエッグや衣装の多くは、映画、ゲーム、ミームへのオマージュです。",
 creditsAll:"クレジットをすべて見る",fromPlugin:"プラグイン「{name}」から",addons:"ほかのプラグインから",addonsHelp:"オフにすると、そのプラグインのものは消えます。買ったものは残ります。",
 addonTells:"今の様子を伝えます。",brings_places:"場所",brings_outfits:"衣装",brings_colours:"色",brings_snacks:"おやつ",brings_tricks:"芸",brings_mascots:"マスコット",
-forget:"みんな帰る",forgetHelp:"ドラッグで動かしたあとに",forgetDo:"帰す",back_pasture:"山の牧場"},texts:{"A small boulder with a big hat":"大きな帽子をかぶった小さな岩",
-"the mascot of Basalt":"Basaltのマスコット","the Basalt project":"Basaltプロジェクト","Ember crystal":"炎のクリスタル","Frost crystal":"霜のクリスタル",Amethyst:"\
+forget:"みんな帰る",forgetHelp:"ドラッグで動かしたあとに",forgetDo:"帰す"},texts:{"A small boulder with a big hat":"大きな帽子をかぶった小さな岩","\
+the mascot of Basalt":"Basaltのマスコット","the Basalt project":"Basaltプロジェクト","Ember crystal":"炎のクリスタル","Frost crystal":"霜のクリスタル",Amethyst:"\
 アメジスト","Slice of cake":"ケーキ","Mug of lava":"溶岩のマグ",Scroll:"巻物",Marshmallow:"マシュマロ",Star:"星",Present:"プレゼント",Book:"本","Strange \
 mushroom":"ふしぎなキノコ","Sleeping pebble":"眠っている小石","Orange hat":"オレンジの帽子","Woolly hat":"毛糸の帽子","Frost hat":"霜の帽子","Santa ha\
 t":"サンタ帽","Straw hat":"麦わら帽子","Party hat":"パーティー帽","Apprentice hat":"見習いの帽子","Top hat":"シルクハット","Miner helmet":"鉱夫のヘルメット",
@@ -20696,470 +20699,470 @@ om a peça.",pickHelp:"Um chapéu, um cachecol e mais podem ser usados juntos.",
 Lendário",wear_head:"Cabeça",wear_neck:"Pescoço",wear_hand:"Mão",wear_full:"Fantasias",colours:"Cores",backs:"Fundos",backLook:"Ver {name}",backNow:"Fundo: {what}",backHelp:"Ap\
 arece aqui atrás delas. Cada mascote tem o seu.",backTrip:"Uma viagem é paga uma vez, e depois todas podem ir.",backStop:"Voltar",back_cave:"Caverna de lava",back_rainforest:"Flo\
 resta tropical",back_spring:"Fonte termal",back_pond:"Lago da vila",back_harbour:"Porto",back_site:"Obra",back_river:"Manhã à beira do rio",back_clouds:"Acima das nuvens",back_street:"\
-Rua ao anoitecer",back_room:"Quarto",back_meadow:"Campo",back_beach:"Praia",back_city:"Terraço na cidade",back_desert:"Deserto",back_woods:"Floresta mágica",back_cabin:"Aurora bo\
-real",back_seafloor:"Fundo do mar",back_moon:"Lua",back_throne:"Sala do trono",hiddenNow:"O modo silencioso está escondendo eles agora.",group_who:"Mascotes",group_where:"Lugares",
-group_does:"Conduta",group_sound:"Som",group_progress:"Progresso",group_app:"App",sWho:"Quem está aqui",sCredits:"Créditos",sTips:"Deixar uma gorjeta",letterTo:"Olá,",letter:"mo\
-ramos aqui de graça, e isso não vai mudar. DumiFlex nos desenha, constrói nossos brinquedos e arruma a bagunça do Gus. Se você gosta de nos ter por perto, uma gorjeta deixa todos n\
-ós muito orgulhosos.",letterFrom:"De todos nós",tipAsk:"Deixou uma? Então a gente se arruma para você.",tipped:"Deixei uma gorjeta",tipThanks:"Obrigado! Vestimos o nosso melhor\
-: um traje real para cada um de nós, em Roupas.",website:"Site",problem:"Relatar um problema",impressum:"Impressum",sOwn:"Seus próprios mascotes",ownHelp:"Adicione um que alguém \
-fez, ou faça o seu: uma imagem com algumas animações e uma lista do que ele sabe fazer. Sem programar.",ownAdd:"Adicionar um mascote",ownDrop:"ou solte o arquivo dele aqui: um .\
-mascot, um pet do Codex ou uma folha do Aseprite com o JSON",ownGuide:"Como fazer um",ownLooking:"Olhando…",ownBy:"de {name}",ownFrom_codex:"De um pet do Codex",ownFrom_aseprite:"\
-Do Aseprite",ownHas:"Desenhado: {n} animações. O resto é feito com elas.",ownHasOne:"Desenhado: 1 animação. O resto é feito com ela.",ownExtras:"Traz: {list}.",ownN_wear:"rou\
-pas",ownN_things:"coisas",ownN_foods:"petiscos",ownN_secrets:"segredos",ownN_scenes:"cenas com os outros",ownN_acts:"movimentos especiais",ownShow:"Mostrar",ownShow_idle:"Parado",ownShow_walk:"\
-Andando",ownShow_writing:"Trabalhando",ownShow_waiting:"Precisa de você",ownShow_done:"Terminou",ownShow_failed:"Deu errado",ownShow_asleep:"Dormindo",ownShow_party:"Dançando",ownIn:"\
-Deixar {name} entrar",ownInstead:"Substituir {name}",ownInsteadHelp:"{name} já está aqui. O novo mantém o nível, os petiscos e os segredos.",ownNo:"Agora não",ownBad:"Este ain\
-da não pode se mudar",ownBadHelp:"Corrija isto no arquivo e solte-o aqui de novo:",ownTips:"Funciona. Algo poderia ser melhor:",ownMore:"E mais {n}.",ownFull:"Não foi possível gua\
-rdar: {why}",ownHere:"Guardado só neste navegador. Salve como arquivo para usar em outro lugar.",ownSave:"Salvar arquivo",ownSaveOf:"Salvar {name} como arquivo",ownOut:"Remover",ownOutOf:"\
-Remover {name}",ownSure:"Remover {name}? O nível e os segredos ficam guardados caso volte; o arquivo, não.",ownYes:"Sim, remover",ownKeep:"Manter",ownBroken:"{file} está guardado\
-, mas não pode ser usado:",sSound:"Som",soundOn:"Ligar o som",soundOff:"Desligar o som",sound:"Volume",soundHelp:"O volume de todos. No mínimo é desligado, e eles ficam em silênci\
-o enquanto você digita e no modo silencioso.",ears:"Estéreo ou simples",earsHelp:"Em estéreo, o som vem do lado em que eles estão. No simples, é igual nos dois ouvidos.",ears_stereo:"\
-Estéreo",ears_single:"Simples",volume:"Volume",size:"Tamanho",size_small:"Minúsculo",size_compact:"Pequeno",size_medium:"Médio",size_large:"Grande",size_huge:"Enorme",places:"Ao\
-nde eles podem ir",place_box:"Caixa de mensagem",place_floor:"Parte de baixo da janela",place_sidebar:"Barra lateral",place_chat:"Suas mensagens no chat",place_cards:"Cartões da pá\
-gina inicial e da barra lateral",place_panel:"Cartões ao lado do chat",place_ceiling:"Embaixo da barra de título e dos cartões ao lado do chat (só os que sabem se pendurar)",placesHelp:"\
-Clique nos lugares aonde eles podem ir. As mensagens e a página inicial são para os que voam, mas você pode pôr qualquer um ali.",lastPlace:"Eles precisam de pelo menos um luga\
-r",map_box:"Caixa de mensagem",map_floor:"Borda de baixo",map_sidebar:"Barra lateral",map_chat:"Mensagens",map_cards:"Início",map_panel:"Ao lado do chat",map_ceiling:"Barra de tít\
-ulo",wander:"Quanto eles passeiam",wander_none:"Nada",wander_little:"Um pouco",wander_some:"Médio",wander_lots:"Por toda parte",side:"Lado de casa",side_auto:"Automático",side_left:"\
-Esquerda",side_middle:"Meio",side_right:"Direita",sideHelp:"Arraste um mascote para dar a ele o próprio lugar.",things:"Coisas espalhadas",thingsHelp:"Todos os mascotes juntos.",shake:"\
-Tremer também a janela quando algo pesado cai",shakeHelp:"Os mascotes voam para o alto de qualquer jeito.",panel:"Abrir este painel em",panel_side:"A barra lateral",panel_window:"\
-Uma janela pequena",panelHelp:"Sem um chat aberto não há barra lateral, então ele abre como janela.",tabTitle:"Mascotes",tabHelp:"Dê comida, vista-os, veja os segredos deles",tidy:"\
-Arrumado depois de",helpers:"Ajudantes para subagentes",min:"{n} min",never:"Nunca",surprisesOften:"Os segredos acontecem",surprises_never:"Nunca",surprises_rarely:"Raramente",surprises_sometimes:"\
-Às vezes",surprises_often:"Muitas vezes",quiet:"Modo silencioso",quiet_off:"Desligado",quiet_calm:"Ficar parados",quiet_peek:"Só espiar",quiet_hidden:"Esconder",quietTyping:"Para\
-dos enquanto eu digito",quietHours:"Horas de silêncio",quietHoursHelp:"Entre estas horas eles só espiam pela borda.",from:"De",to:"Até",bubbles:"Balões de fala",eyes:"Olhar par\
-a o ponteiro",company:"Me fazer companhia enquanto eu digito",through:"Os cliques passam por eles",throughHelp:"Você ainda pode abrir isto em Plug-ins.",season:"Vestir-se conforme\
- a estação",unlocked:"Abrir tudo agora",unlockedHelp:"Todos os mascotes, roupas, cores e petiscos",snail:"Correio caracol",snailHelp:"Enquanto você trabalha, um caracol traz uma \
-trouxinha, no máximo duas vezes por dia. A primeira do dia traz a sua moeda do dia.",snailLeft:"A próxima trouxinha está a {n} minutos ativos daqui.",snailReady:"Uma trouxinha e\
-stá esperando para ser aberta.",snailDone:"Por hoje é só. Amanhã o caracol parte de novo.",snailNext:"A trouxinha {next} traz algo que não se compra. Até agora foram {had}.",
-snailOdds:"Sempre de {a} a {b} petiscos. Além disso: moedas {coins} %, comum {common} %, incomum {uncommon} %, raro {rare} %, épico {epic} %, lendário {legendary} %. Nada vem repet\
-ido, e pelo menos uma em cada {sure} trouxinhas traz algo para guardar.",hunger:"Ficar com fome de vez em quando",earn:"Ganhar petiscos",sleep:"Dormir depois de",reset:"Redefinir a\
-s configurações",resetHelp:"Como no primeiro dia. Os mascotes e o progresso ficam.",resetDo:"Redefinir",sAgain:"Começar de novo",againHelp:"Apaga o nível, os petiscos, as roupas\
-, os segredos e as conquistas. Os nomes e as configurações ficam. Começar de novo com todos também esvazia a carteira, e você escolhe o primeiro outra vez.",againAll:"Todos",againSure:"\
-Começar de novo com {name}? Não dá para desfazer.",againSureAll:"Começar de novo com todos os mascotes? Não dá para desfazer.",againYes:"Sim, começar de novo",againNo:"Mante\
-r tudo",basedOn:"{name} é um mascote feito por fãs, com inspiração: {what}. Sem ligação com {owner}.",inspiredBy:"Alguns truques de {name} têm inspiração: {what}. Sem ligação\
- com eles.",credits:"Muitos easter eggs e fantasias são uma homenagem a filmes, jogos e memes.",creditsAll:"Todos os créditos",fromPlugin:"Do plug-in {name}",addons:"De outros pl\
-ug-ins",addonsHelp:"Desative um e nada dele fica aqui. O que foi comprado é guardado.",addonTells:"Conta a eles o que está acontecendo.",brings_places:"lugares",brings_outfits:"r\
-oupas",brings_colours:"cores",brings_snacks:"petiscos",brings_tricks:"truques",brings_mascots:"mascotes",forget:"Todos para casa",forgetHelp:"Depois de terem sido arrastados",forgetDo:"\
-Mandar",back_pasture:"Pasto na montanha"},texts:{"A small boulder with a big hat":"Uma pedrinha com um chapelão","the mascot of Basalt":"o mascote do Basalt","the Basalt project":"\
-o projeto Basalt","Ember crystal":"Cristal de brasa","Frost crystal":"Cristal de gelo",Amethyst:"Ametista","Slice of cake":"Fatia de bolo","Mug of lava":"Caneca de lava",Scroll:"Pe\
-rgaminho",Marshmallow:"Marshmallow",Star:"Estrela",Present:"Presente",Book:"Livro","Strange mushroom":"Cogumelo estranho","Sleeping pebble":"Pedrinha dormindo","Orange hat":"Chapéu\
- laranja","Woolly hat":"Gorro de lã","Frost hat":"Chapéu de gelo","Santa hat":"Gorro de Natal","Straw hat":"Chapéu de palha","Party hat":"Chapéu de festa","Apprentice hat":"Cha\
-péu de aprendiz","Top hat":"Cartola","Miner helmet":"Capacete de mineiro","Pilgrim hat":"Chapéu de andarilho",Flowers:"Flores",Crown:"Coroa","No hat":"Sem chapéu","Midnight hat":"\
-Chapéu da meia-noite","Meadow hat":"Chapéu do campo","Hat with ears":"Chapéu com orelhas","Hat of leaves":"Chapéu de folhas","Pumpkin head":"Cabeça de abóbora","Blue scarf":"\
-Cachecol azul","Bow tie":"Gravata-borboleta",Amulet:"Amuleto","Jester collar":"Gola de bobo da corte",Neckerchief:"Lenço de pescoço","Golden bell":"Guizo dourado","Flower garland":"\
-Colar de flores","Potion on a cord":"Poção no cordão","Long beard":"Barba comprida","Ember staff":"Cajado de brasa","Lantern staff":"Cajado lanterna","Ice staff":"Cajado de gelo",
-"Candy cane":"Bengala doce","Living staff":"Cajado vivo","Amethyst staff":"Cajado de ametista","Moon staff":"Cajado da lua","Heart staff":"Cajado de coração","Ice lolly staff":"C\
-ajado de picolé",Overgrown:"Coberto de mato","Hooded knight":"Cavaleiro de capuz","Rock hero":"Herói de pedra","Disco ball":"Globo de discoteca","Rose crystal":"Cristal rosa","Ca\
-ctus in bloom":"Cacto em flor","Fresh from the egg":"Recém-saído do ovo","Beach ball":"Bola de praia",Acorn:"Bolota","Bubbling cauldron":"Caldeirão borbu­lhante",Snowman:"Bonec\
-o de neve","Christmas pudding":"Pudim de Natal","Star postie":"Carteiro das estrelas","Court wizard":"Mago da corte","Court jester":"Bobo da corte","The king":"O rei","Knight on a \
-horse":"Cavaleiro a cavalo",Admiral:"Almirante",Castle:"Castelo",Minstrel:"Menestrel","Throne room":"Sala do trono","The other end of it":"A outra ponta","A knight has to practise":"\
-Um cavaleiro precisa treinar","Land in sight":"Terra à vista","The admiral is looking for an island":"O almirante procura uma ilha","One shot for the king":"Um tiro pelo rei","A c\
-astle has its own way to say good day":"Um castelo dá bom-dia do seu jeito","Requests are not taken":"Não aceita pedidos","The minstrel only knows one song":"O menestrel só sabe \
-uma música","By order of the king":"Por ordem do rei","It is a very long letter":"É uma carta muito longa","His Majesty is not impressed":"Sua Majestade não se impressionou","Th\
-e bird has practised for days":"O pássaro ensaiou por dias","Five at once":"Cinco de uma vez","The jester has something up his sleeve":"O bobo da corte tem algo na manga","He saw \
-it coming":"Ele previu isso","The ball on his staff knows more than he does":"A bola do cajado sabe mais do que ele",Lava:"Lava","Blue flame":"Chama azul","Green flame":"Chama verd\
-e","Violet flame":"Chama roxa","Shake the ground":"Tremer o chão","Roll along":"Rolar por aí","Be the boulder":"Ser a pedra","Load a model":"Carregar um modelo","Juggle sparks":"\
-Malabarismo com faíscas","Light a campfire":"Acender uma fogueira","You shall not pass":"Você não vai passar","On a bridge, long ago":"Numa ponte, faz muito tempo","Went the dis\
-tance":"Foi até o fim","All those stairs":"Todos aqueles degraus","From an island":"De uma ilha","It is, after all, an easter egg":"Afinal, é um easter egg","The sword in the sto\
-ne":"A espada na pedra","Only one can pull it out":"Só um consegue tirar","The temple of the boulder":"O templo da pedra",Run:"Corra","The apprentice":"O aprendiz","He asked for h\
-elp with the cleaning":"Ele pediu ajuda na faxina","An elegant staff":"Um cajado elegante","From a more civilized age":"De uma época mais civilizada","All six stones":"As seis ped\
-ras","Perfectly balanced":"Em perfeito equilíbrio","One must imagine him happy":"É preciso imaginá-lo feliz","Almost at the top":"Quase no topo","Flew past the moon":"Voou na fr\
-ente da lua","He phones home":"Ele telefona para casa","Made a wish":"Fez um pedido","Catch it before it is gone":"Pegue antes que ela suma","Rock meets wall":"Uma pedra encontra u\
-ma parede","Throw him at the side of the window, hard":"Jogue contra a lateral da janela, com força","Went to space":"Foi ao espaço","Throw him straight up, out of sight":"Jogue \
-reto para cima, até sumir","Stop, thief":"Pega ladrão","Somebody wants his star":"Alguém quer a estrela dele","Met the lodger":"Conheceu o inquilino","Something lives in the hat":"\
-Alguma coisa mora no chapéu","Too hot":"Quente demais","It gets warm in there":"Faz calor lá dentro","Hit by a snowball":"Levou uma bola de neve","He needs a winter hat":"Ele pre\
-cisa de um chapéu de inverno","Threw a party":"Deu uma festa","Everybody is invited":"Todos estão convidados","Really big":"Grande de verdade","He heard you call him small":"Ele \
-ouviu você dizer que ele é pequeno","The scarf trick":"O truque do cachecol","There is always more":"Sempre tem mais","Heard a rock joke":"Ouviu uma piada de pedra","He has been \
-practising":"Ele andou treinando","Raining pebbles":"Está chovendo pedrinha","Look up":"Olhe para cima","What is inside":"O que tem dentro","A crack in the rock":"Uma rachadura na\
- pedra","The floor is lava":"O chão é lava","Everybody else would mind":"Incomodaria qualquer outro","Behind you":"Atrás de você","Do you hear a fuse?":"Ouviu um pavio?","Alway\
-s the same":"Sempre a mesma","Rock, paper, scissors":"Pedra, papel e tesoura","The fifth one":"O quinto","There is still room in the mountain":"Ainda tem lugar na montanha","Under \
-pressure":"Sob pressão","What coal turns into":"O que o carvão vira","First secret":"Primeiro segredo","Find one secret":"Encontre um segredo","Halfway there":"Metade do caminho",
-"Find half of the secrets":"Encontre metade dos segredos","Nothing left to hide":"Nada mais a esconder","Find every secret":"Encontre todos os segredos","First meal":"Primeira refe\
-ição","Give one snack":"Dê um petisco","Good cook":"Bom cozinheiro","Give 50 snacks":"Dê 50 petiscos","Tried everything":"Provou de tudo","Give every kind of snack":"Dê cada ti\
-po de petisco","Show and tell":"Olha o que eu trouxe","Tickle fight":"Guerra de cócegas","Good throw":"Bom arremesso","Pass the ball 10 times":"Jogue bola com ele 10 vezes","Rude \
-awakening":"Um despertar brusco","Full house":"Casa cheia","See five little helpers at once":"Veja cinco ajudantes de uma vez","Finish 100 answers together":"Terminem 100 respostas\
- juntos","Party animal":"Festeiro","Be at 5 parties with the others":"Esteja em 5 festas com os outros","Best friends":"Melhores amigos","Become friends with one of the others":"Fi\
-que amigo de um dos outros","Thank you, thank you":"Obrigado, obrigado","Steal the show in somebody else's secret":"Roube a cena no segredo de outro","Everybody say cheese":"Digam \
-xis","Be in 3 group photos":"Esteja em 3 fotos de grupo","Ready or not":"Prontos ou não","Be the last one found at hide and seek":"Seja o último encontrado no esconde-esconde","T\
-op scorer":"Artilheiro","Score 5 goals":"Marque 5 gols","Did not see it coming":"Não viu chegando","Get bowled over by something big":"Ser atropelado por algo grande","Good compan\
-y":"Boa companhia","Meet on 7 days in a row":"Vejam-se 7 dias seguidos","Dressed for everything":"Vestido para tudo","Try on every outfit that is there all year":"Experimente cada \
-roupa que existe o ano todo","Finders keepers":"Achado não é roubado","Bring you 10 coins":"Traz 10 moedas para você","All grown up":"Cresceu","Reach level 20":"Chegue ao nível \
-20","Film night":"Noite de cinema","See all nine famous scenes":"Veja as nove cenas famosas","Served hot":"Servido quente","Give him 10 mugs of lava":"Dê a ele 10 canecas de lava",
-"Campfire stories":"Histórias na fogueira","Toast 5 marshmallows":"Asse 5 marshmallows","Pebble whisperer":"O encantador de pedrinhas","Wake 5 sleeping pebbles":"Acorde 5 pedrinha\
-s dormindo","Patience of a stone":"Paciência de pedra","Watch him stack stones 3 times":"Veja-o empilhar pedras 3 vezes","Rock and throw":"Arremesso de pedra","Throw him into a wa\
-ll and into space":"Jogue-o contra uma parede e no espaço","Whoever reads this is warm-hearted.":"Quem lê isto tem um coração quente.","Water the moss one. It gets grumpy.":"Re\
-gue o que tem musgo. Ele fica rabugento.","A smaller model that fits beats a bigger one that swaps.":"Um modelo pequeno que cabe ganha de um grande que não cabe.","Good answers co\
-ol slowly.":"Boas respostas esfriam devagar.","Commit before you experiment.":"Faça commit antes de experimentar.","The bug is in the line you are sure about.":"O bug está na linh\
-a de que você tem certeza.","It is a shopping list. Hats, mostly.":"É uma lista de compras. Quase só chapéus.","Rocks do not float.":"Pedras não flutuam.","The Wildcard Pipeli\
-ne chameleon":"O camaleão do Wildcard Pipeline",Apple:"Maçã",Cookie:"Biscoito",Strawberry:"Morango",Chilli:"Pimenta","Mug of coffee":"Caneca de café","Pot of paint":"Balde de t\
-inta",Radio:"Rádio",Dice:"Dado",Wildcard:"Curinga","Snow globe":"Globo de neve",Balloon:"Balão",Mushroom:"Cogumelo",Leaf:"Folha","Just scales":"Só escamas","Striped scarf":"Cach\
-ecol listrado",Bandana:"Bandana",Bumblebee:"Abelhão","Propeller cap":"Boné de hélice","Gold medal":"Medalha de ouro",Ninja:"Ninja","Spider suit":"Roupa de aranha","Star glasses":"\
-Óculos de estrela",Cupid:"Cupido",Ladybird:"Joaninha","Bunny ears":"Orelhas de coelho","On holiday":"De férias",Toadstool:"Cogumelo venenoso","Bare bones":"Só ossos",Fireworks:"\
-Fogos de artifício","Heart glasses":"Óculos de coração","Flower wreath":"Coroa de flores","Freshly hatched":"Recém-nascido","Flower necklace":"Colar de flores","Autumn leaves":"\
-Folhas de outono","Witch hat":"Chapéu de bruxa",Reindeer:"Rena",Green:"Verde",Teal:"Verde-azulado",Amber:"Âmbar",Pink:"Rosa",Violet:"Violeta",Coral:"Coral",Blue:"Azul","Hang from\
- the top":"Pendurar-se lá no alto","Lose the yarn":"Perder o novelo","Blow a bubble":"Soprar uma bolha","Paint something":"Pintar algo","Go fishing":"Ir pescar","Party blower":"Lí\
-ngua de sogra",Glasses:"Óculos","Swings by":"Passa balançando","Someone has been practising on his tail":"Alguém andou treinando com o rabo","Late for something":"Atrasado para \
-alguma coisa","He was in a hurry":"Ele estava com pressa","Taken for a ride":"Levado para passear","They only wanted to say hello":"Só queriam dizer oi","A family outing":"Um pass\
-eio em família","The last one is always late":"O último está sempre atrasado","Built on his back":"Construído nas costas dele","It was never going to hold":"Nunca ia aguentar",
-Boo:"Bu","Something creeps up behind him":"Algo chega de mansinho por trás","Not a fly":"Não é uma mosca","Keep your pointer close to him":"Deixe o ponteiro perto dele","A stran\
-ge egg":"Um ovo estranho","Who is in there?":"Quem está aí dentro?","Runaway yarn":"Novelo em fuga","It is much bigger than he is":"É bem maior que ele","Snowed under":"Coberto \
-de neve","Give him the Santa hat first":"Primeiro dê a ele o gorro de Natal","Shark?":"Um tubarão?","Look closer":"Olhe melhor","Out of the hat":"Da cartola","He does not know ho\
-w either":"Ele também não sabe como","Lights out":"Luzes apagadas","Something shiny comes down":"Algo brilhante está descendo","Paper plane":"Avião de papel","Two of them found\
- your notes":"Dois deles acharam suas anotações","In a soap bubble":"Numa bolha de sabão","Up he goes":"E lá vai ele","Rollo Claus":"Rollo Noel","The Santa hat on, and presents\
- to bring":"Com o gorro de Natal e presentes para entregar","Eyes in the dark":"Olhos no escuro","Someone is watching you":"Alguém está olhando para você","Solid gold":"Ouro mac\
-iço","He is worth more today":"Hoje ele vale mais","That was not a fly":"Aquilo não era uma mosca","He should look before he eats":"Ele devia olhar antes de comer","That was not \
-a rabbit":"Aquilo não era um coelho","Never trust the hat (1 of 3)":"Nunca confie na cartola (1 de 3)","It has arms":"Tem braços","Never trust the hat (2 of 3)":"Nunca confie na \
-cartola (2 de 3)","On a spring":"Numa mola","Never trust the hat (3 of 3)":"Nunca confie na cartola (3 de 3)","Takes his time":"Sem pressa nenhuma","Everything gets very slow":"Tud\
-o fica muito lento","Something enormous":"Algo enorme","The ground shakes":"O chão treme","Through the pipe":"Pelo cano","It comes out somewhere else":"Ele sai em outro lugar","Ea\
-ts all the dots":"Come todos os pontos","Round and hungry":"Redondo e com fome","No internet":"Sem internet","What he does when the connection is gone":"O que ele faz quando a cone\
-xão cai","Secret agent":"Agente secreto","Nobody touches the floor":"Ninguém toca o chão","Well dressed":"Bem-vestido","Try on every hat":"Experimente todos os chapéus","Never \
-trust the hat":"Nunca confie na cartola","See all three things that live in it":"Veja as três coisas que moram nela","Coffee break":"Pausa para o café","Give him 10 coffees":"Dê \
-10 cafés a ele","Something bit":"Mordeu a isca","See him catch a fish":"Veja-o pegar um peixe","Not his day":"Não é o dia dele","See him catch nothing 5 times":"Veja-o não pesca\
-r nada 5 vezes","Every colour":"Todas as cores","Try on all of his colours":"Experimente todas as cores dele","Every wildcard is a small surprise.":"Todo curinga é uma pequena surp\
-resa.","If in doubt, change colour.":"Na dúvida, mude de cor.","Patience catches the fly.":"A paciência pega a mosca.","A capybara, and the bird that lives on him":"Uma capivara \
-e o pássaro que mora nela","Slice of melon":"Fatia de melão","Corn cob":"Espiga de milho",Grass:"Capim",Yuzu:"Yuzu","Bowl of tea":"Tigela de chá","Bucket for a bath":"Balde para\
- um banho","Sheet of music":"Partitura",Ball:"Bola","Water lily":"Vitória-régia",Basket:"Cesta","Just the bird":"Só o pássaro","Yuzu on top":"Yuzu na cabeça","Woolly hats":"Go\
-rros de lã",Scarf:"Cachecol","Santa hats":"Gorros de Natal","Straw hats":"Chapéus de palha","Bath towels":"Toalhas de banho","Garland of flowers":"Guirlanda de flores","Flower cr\
-owns":"Coroas de flores","Top hats":"Cartolas","Little bell":"Sininho","Party hats":"Chapéus de festa","Cowboy hats":"Chapéus de caubói",Crowns:"Coroas","Golden bow tie":"Gravat\
-a-borboleta dourada","A rose for two":"Uma rosa para dois","Bird's nest":"Ninho de pássaro","Easter basket":"Cesta de Páscoa","Swimming ring":"Boia","Cape of leaves":"Capa de fol\
-has","Mummy and ghost":"Múmia e fantasma","Frog suits":"Fantasias de sapo","Iron suits":"Armaduras de ferro","Little horns":"Chifrinhos","Lucky pig":"Porquinho da sorte","A presen\
-t for you":"Um presente para você",Butterfly:"Borboleta",Bunny:"Coelhinho",Watermelon:"Melancia",Hedgehog:"Ouriço",Sheep:"Ovelha",Brown:"Marrom",Sand:"Areia",Cocoa:"Cacau",Slate:"\
-Ardósia",Mint:"Menta",Rose:"Rosa",Snow:"Neve","Run a bath":"Preparar um banho","Let the bird sing":"Deixar o pássaro cantar","Balance oranges":"Equilibrar laranjas","Do nothing":"\
-Não fazer nada","Build a tower":"Construir uma torre","The bus is late":"O ônibus está atrasado","Two of them wait in the rain":"Dois deles esperam na chuva","A box of chocolate\
-s":"Uma caixa de chocolates","You never know what you are going to get":"Você nunca sabe o que vai pegar","The big one":"A onda grande","He has waited for this wave all his life":"\
-Ele esperou essa onda a vida toda","What is he thinking":"No que ele está pensando","Everybody comes to Paris to see him":"Todo mundo vem a Paris para vê-lo","Adventure is up the\
-re":"A aventura está lá em cima","The bird bought a few balloons":"O pássaro comprou uns balões","Two lines at once":"Duas linhas de uma vez","Somebody drops things on him, in \
-the right order":"Alguém fica soltando coisas nele, na ordem certa","A visitor from far away":"Um visitante de muito longe","It is black, it is tall and it says nothing":"É preto,\
- é alto e não diz nada","Pulls up":"Estaciona na frente","He has a car now":"Agora ele tem um carro","One noodle, two ends":"Um macarrão, duas pontas","A beautiful night for a p\
-late of spaghetti":"Uma bela noite para um prato de espaguete","Something is coming":"Algo está vindo","Watch the water in the glass":"Olhe a água no copo","A present for the cit\
-y":"Um presente para a cidade","Do not look inside":"Não olhe dentro","An ancient wonder":"Uma maravilha antiga","He has been lying there for a very long time":"Ele está deitado a\
-li há muito tempo","Never looks back":"Nunca olha para trás","Cool capybaras do not":"Capivaras descoladas não olham","Everything is fine":"Está tudo bem","It is a bit warm in \
-here":"Está meio quente aqui dentro","King of the pond":"O rei da lagoa","On the front of a very big ship":"Na proa de um navio muito grande","Everything the light touches":"Tudo \
-o que a luz toca","One day all this will belong to the bird":"Um dia tudo isto será do pássaro",Enlightened:"Iluminado","He has let go of everything":"Ele se desapegou de tudo","\
-Slow motion at the beach":"Câmera lenta na praia","He is on duty today":"Hoje ele está de plantão","High noon":"Matar ou morrer","This pond is not big enough for both":"Esta lag\
-oa é pequena demais para os dois","Dive, dive, dive":"Mergulhar, mergulhar","He goes below":"Lá vai ele para baixo","The tower of yuzus":"A torre de yuzus","The bird has a plan a\
-nd he holds still":"O pássaro tem um plano e ele não vai se mexer",Popular:"Popular","The bird told its friends":"O pássaro contou aos amigos","High water":"Maré alta","He does\
- not mind at all":"Ele não se importa nem um pouco","One in a hundred":"Um em cem","It rains fruit. Catch the golden one":"Está chovendo fruta. Pegue a dourada","Made friends wit\
-h the wall":"Fez amizade com a parede","Did not come back alone":"Não voltou sozinho","A snowflake on his nose":"Um floco de neve no nariz","He needs something warm to wear":"Ele \
-precisa de algo quentinho","Snowed in":"Debaixo da neve","Dress him for a whole day in the snow":"Vista-o para um dia inteiro na neve","Squeaky clean":"Limpinho","Run him 10 baths":"\
-Prepare 10 banhos para ele","Tea time":"Hora do chá","Give him 10 bowls of tea":"Dê a ele 10 tigelas de chá","Room for one more":"Lugar para mais um","Open 5 baskets":"Abra 5 ce\
-stas","End of discussion":"Fim da discussão","Make him sit down 5 times":"Faça-o sentar 5 vezes","Did not mind":"Não se importou","Star of the show":"A estrela do show","See fiv\
-e of his famous scenes":"Veja cinco das cenas famosas dele","Every coat":"Todas as pelagens","Hats for two":"Chapéus para dois","It will compile when it compiles.":"Vai compilar q\
-uando compilar.","Have you tried sitting in warm water?":"Já tentou sentar em água quente?","The bird says hi.":"O pássaro manda um oi.","No rush.":"Sem pressa.","Everyone is we\
-lcome here.":"Todos são bem-vindos aqui.","He is not asleep. He is reviewing.":"Ele não está dormindo. Está revisando.","A goose. He knows what he did":"Um ganso. Ele sabe o qu\
-e fez","Desktop Goose and Untitled Goose Game":"Desktop Goose e Untitled Goose Game",Bread:"Pão",Fish:"Peixe","Somebody's shoe":"O sapato de alguém","A note":"Um bilhete",Feather:"\
-Pena","An egg":"Um ovo","Bucket of water":"Balde de água","Your key":"Sua chave","Just feathers":"Só penas","Office tie":"Gravata de escritório","Winter scarf":"Cachecol de inve\
-rno","Sailor hat":"Boina de marinheiro","Glitter top hat":"Cartola brilhante","Love letters":"Cartas de amor","Rain hat and boots":"Chapéu de chuva e botas","Egg shell":"Casca de \
-ovo","Cap and sunglasses":"Boné e óculos escuros","Flat cap and scarf":"Boina e cachecol","Vampire cape":"Capa de vampiro","Bee suit":"Fantasia de abelha","Hero of the night":"He\
-rói da noite",Peacock:"Pavão","Dipped strawberry":"Morango com chocolate",Daisy:"Margarida","Mother hen":"Mamãe galinha",Flamingo:"Flamingo","Fox in disguise":"Raposa disfarçada",
-"Bed sheet ghost":"Fantasma de lençol",Penguin:"Pinguim","Christmas tree":"Árvore de Natal",White:"Branco",Greylag:"Ganso-bravo",Blossom:"Flor de cerejeira",Lilac:"Lilás","Black\
- swan":"Cisne negro","Golden goose":"Ganso dourado","Fly a round":"Voar uma volta","Fly into the window":"Voar contra a janela",HONK:"HONK",Dance:"Dançar","Jump in a puddle":"Pula\
-r numa poça","Chase somebody":"Perseguir alguém","Honk somebody awake":"Acordar alguém grasnando","Steal a fish":"Roubar um peixe","Somebody's father":"O pai de alguém","He bre\
-athes a bit heavily today":"Hoje ele está respirando meio alto","All the way to the north":"Até lá no norte","A very small boy wants to see the country":"Um menino bem pequeno q\
-uer ver o país","Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Você conhece as regras, e ele também","Here is Gus":"Olha o Gus aí",
-"The door is locked. That will not stop him":"A porta está trancada. Isso não vai impedi-lo","The crane kick":"O chute da garça","If he does it right, nobody can defend":"Se ele\
- fizer direito, ninguém consegue se defender","His precious":"O precioso dele","One ring to honk them all":"Um anel para grasnar a todos","One more try":"Mais uma tentativa","Mind\
- the gap":"Cuidado com o vão","Singing in the puddles":"Cantando nas poças","What a glorious feeling":"Que sensação maravilhosa","Make way":"Abram caminho","Somebody small has \
-to cross the road":"Alguém pequeno precisa atravessar a rua","King of the skyline":"O rei do arranha-céu","He climbed the tallest building he could find":"Ele subiu no prédio mai\
-s alto que achou","A very famous painting":"Um quadro muito famoso","It hangs in Oslo, usually without a goose":"Fica em Oslo, normalmente sem ganso","He has your pointer":"Ele peg\
-ou seu ponteiro","Do not leave things lying around":"Não deixe coisas por aí","Home delivery":"Entrega em domicílio","He found it on the internet":"Ele achou na internet","Nobod\
-y knows where he got it":"Ninguém sabe onde ele arranjou","Everybody stay calm":"Todo mundo calmo","Just a box":"Só uma caixa","Nothing to see here":"Não há nada para ver aqui",
-"What he sees in the mirror":"O que ele vê no espelho","He is very sure of himself":"Ele tem muita certeza de si","Swan for a day":"Cisne por um dia","He has always wanted to danc\
-e":"Ele sempre quis dançar","Talk to me, goose":"Fale comigo, Goose","He has a need for speed":"Ele precisa de velocidade","Launched at the pigs":"Lançado nos porcos","They took \
-the eggs":"Eles levaram os ovos","It is laughing at you":"Está rindo de você","Something hides in the reeds":"Algo se esconde nos juncos","The golden egg":"O ovo de ouro","An old\
- story, and he is in it":"Uma história antiga, e ele está nela","Wrong flock":"Bando errado","Every autumn they fly past":"Eles passam voando todo outono","The choir":"O coral","\
-They have been practising":"Eles andaram ensaiando","A feather for you":"Uma pena para você","Catch it before it lands":"Pegue antes que caia no chão","Goose meets wall":"Um gans\
-o encontra uma parede","Higher than geese go":"Mais alto do que os gansos vão","First snow":"Primeira neve","A friend made of snow":"Um amigo de neve",Honk:"Honk","Hear him honk 2\
-5 times":"Ouça-o grasnar 25 vezes","Shoe collection":"Coleção de sapatos","Give him 5 shoes":"Dê 5 sapatos a ele","Mother goose":"Mamãe gansa","Hatch 5 eggs":"Choque 5 ovos","\
-Where are my keys":"Cadê minhas chaves","Let him bury your key 5 times":"Deixe-o enterrar sua chave 5 vezes","Not that kind of flying":"Não esse tipo de voo","A horrible day":"Um\
- dia horrível","See him steal, sneak and wave a knife":"Veja-o furtar, andar de fininho e brandir uma faca","Every feather":"Todas as penas","Honk.":"Honk.","Your bread or your se\
-micolons.":"Seu pão ou seus pontos e vírgulas.","I moved one of your brackets. Good luck.":"Mudei um dos seus parênteses de lugar. Boa sorte.","It was like that when I got here.":"\
-Já estava assim quando cheguei.","Peace was never an option in this meeting.":"A paz nunca foi uma opção nesta reunião.","This desk is mine now.":"Esta mesa agora é minha.","O\
-h. Right. Wings.":"Ah. É. Asas.","I can FLY?":"Eu sei VOAR?","Meant to do that.":"Foi de propósito.","Nearly forgot.":"Quase esqueci.","Who put that there?":"Quem colocou isso aí\
-?","I meant to do that.":"Eu quis fazer isso.","That air was hard.":"Aquele ar estava duro.","HONK. Move it.":"HONK. Sai.","Nobody saw that.":"Ninguém viu isso.","Our take on Deep\
-Seek: a small whale. Everything you lose is probably in him":"Nossa versão do DeepSeek: uma baleia pequena. Tudo o que você perde deve estar dentro dela","the DeepSeek whale":"a \
-baleia do DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"a baleia do Docker",Shrimp:"Camarão","Bowl of krill":"Tigela de krill",Kelp:"Alga",Sushi:"Sushi","Ice cream":"Sorvete",Seashell:"\
-Concha","Message in a bottle":"Mensagem na garrafa","Toy boat":"Barquinho","Rubber duck":"Patinho de borracha",Starfish:"Estrela-do-mar",Anchor:"Âncora",Umbrella:"Guarda-chuva","A\
- clam":"Um marisco","Just whale":"Só a baleia","Bow on his tail":"Laço na cauda",Snorkel:"Snorkel","Tail scarf":"Cachecol de cauda","Bobble hat":"Gorro com pompom",Monocle:"Monóc\
-ulo","Life ring":"Boia salva-vidas","Flowers on his tail":"Flores na cauda","Pirate hat":"Chapéu de pirata",Octopus:"Polvo","Viking helmet":"Capacete viking","King of whales":"Rei\
- das baleias","Night of fireworks":"Noite de fogos","Cupid, hit by his own arrow":"Cupido, acertado pela própria flecha","Meadow with a bee":"Campina com uma abelha","Painted egg":"\
-Ovo pintado","Desert island":"Ilha deserta","Toadstool with a snail":"Cogumelo com um caracol",Skeleton:"Esqueleto","New Year rocket":"Foguete de Ano-Novo","Three heart balloons":"\
-Três balões de coração","Giant tulip":"Tulipa gigante","Straw hat with a cocktail umbrella":"Chapéu de palha com guarda-solzinho","Autumn umbrella":"Guarda-chuva de outono",Gingerbread:"\
-Pão de gengibre","Big green smasher":"Grandão verde e forte","Yellow submarine":"Submarino amarelo",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narval",Lagoon:"Lagoa","Deep sea":"Mar pr\
-ofundo","There he blows":"Lá vem o jato","Belly flop":"Barrigada","Sing something":"Cantar algo","Face and tail":"Rosto e cauda","Call him Ishmael":"Chamem-no de Ismael","Somebody\
- has been looking for him for years":"Alguém procura por ele há anos","So that is where it went":"Então era aí que estava","He has eaten something large":"Ele comeu algo grande",
-"Somebody lives in there":"Alguém mora lá dentro","There is a light on":"Tem uma luz acesa","Oh no, not again":"Ah, não, de novo não","He gets to think about life, briefly":"El\
-e tem tempo de pensar na vida, rapidinho","Free at last":"Enfim livre","One big jump, one small friend":"Um grande salto, um pequeno amigo","Over capacity":"Acima da capacidade","T\
-oo many people came at once":"Veio gente demais de uma vez","Too much air":"Ar demais","He holds his breath for too long":"Ele prende a respiração por tempo demais","A song you c\
-annot get rid of":"Uma música que não sai da cabeça","It was everywhere in 2011":"Estava em todo lugar em 2011","It was this big":"Ele era deste tamanho","He went fishing":"Ele \
-foi pescar","The deepest voice":"A voz mais grave","A great evening at the opera":"Uma grande noite na ópera","Somebody answers":"Alguém responde","He sings every night, to nobod\
-y":"Ele canta toda noite, para ninguém","You would not like him hungry":"Você não ia gostar dele com fome","Somebody took the last shrimp":"Alguém pegou o último camarão","It\
- works on his back":"Roda nas costas dele","Somebody needed a place to stack things":"Alguém precisava de um lugar para empilhar coisas","The long one":"A comprida","He is waiting\
- for one special piece":"Ele espera uma peça bem específica","Big in the city":"Gigante na cidade","People run, and one helicopter comes":"As pessoas correm e um helicóptero cheg\
-a","Somebody speaks whale":"Alguém fala baleiês","A small fish with a big accent":"Um peixinho com um sotaque forte","He used to be a lamp":"Antigamente ele era uma lâmpada","It\
- happens right before the film":"Acontece logo antes do filme","One move":"Um único movimento","An old master taught him to stand on one leg. He has none":"Um velho mestre ensinou\
- a ficar numa perna só. Ele não tem nenhuma","The night bus is late":"O ônibus da noite está atrasado","It rains, and he is not waiting alone":"Está chovendo, e ele não espera \
-sozinho","One noodle for two":"Um macarrão para dois","A dinner by candlelight, without the candle":"Um jantar à luz de velas, sem a vela","Walk without rhythm":"Anda sem ritmo",
-"Something moves under the sand":"Algo se mexe debaixo da areia","The call was for him":"A ligação era para ele","Something up there waits for an answer":"Algo lá em cima espera \
-uma resposta","The night whales fly":"A noite em que as baleias voam","It happens once a year, when nobody looks":"Acontece uma vez por ano, quando ninguém está olhando","Every l\
-ast bubble":"Até a última bolha","Do not let one of them get away":"Não deixe nenhuma escapar","Whale meets glass":"Uma baleia encontra um vidro","The sea above the sea":"O mar \
-em cima do mar","It was colder than he thought":"Estava mais frio do que ele pensava","A whale made of snow":"Uma baleia de neve","Thar he blows":"Lá vai ela soprando","See his fo\
-untain 25 times":"Veja o jato dele 25 vezes","Only 40 million to go":"Só faltam 40 milhões","Give him 10 bowls of krill":"Dê a ele 10 tigelas de krill","Pen pals":"Amigos por ca\
-rta","Give him 5 bottles":"Dê 5 garrafas a ele","A whole pod":"O bando inteiro","Open 5 clams":"Abra 5 mariscos","A hat for every wave":"Um chapéu para cada onda","Bath time":"Ho\
-ra do banho","Give him the duck, the boat and the ball":"Dê a ele o pato, o barco e a bola","Not a flying fish":"Não é um peixe-voador","Throw him into the glass and into space":"\
-Jogue-o contra o vidro e no espaço","What is in there?":"O que tem lá dentro?","Find out what he has swallowed":"Descubra o que ele engoliu","Seven seas":"Sete mares","It says: s\
-end shrimp.":"Diz: mandem camarão.","I ate it. By accident.":"Eu comi. Sem querer.","It is your own message. You wrote it on Tuesday.":"É a sua própria mensagem. Você escreveu na \
-terça.","Dear whale, please give the boat back.":"Cara baleia, por favor, devolva o barco.","It is empty. That is also an answer.":"Está vazia. Isso também é uma resposta.","I \
-looked into it, deeply. It is deep.":"Pesquisei isso a fundo. É fundo mesmo.","Finally.":"Finalmente.","Our take on Claude: a small block of clay, solid in every sense":"Nossa ver\
-são do Claude: um bloquinho de argila, sólido em todos os sentidos","Claude, and on Clawd, the mascot of Claude Code":"Claude e Clawd, o mascote do Claude Code",Anthropic:"Anthro\
-pic","Loaf of bread":"Pão de forma","Glass of water":"Copo de água",Cheese:"Queijo",Waffle:"Waffle","Hot soup":"Sopa quente","Lump of clay":"Bola de argila","Small bricks":"Tijol\
-inhos",Dumbbell:"Haltere","Spirit level":"Nível de bolha","Cup of tea":"Caneca de chá","Yo-yo":"Ioiô",Cactus:"Cacto","Jar of notes":"Pote de bilhetes","Crooked bowl":"Tigela tor\
-ta","Just clay":"Só argila","Hard hat":"Capacete de obra","Traffic cone":"Cone de trânsito","Chef hat":"Chapéu de chef","Tungsten cube":"Cubo de tungstênio",Sunglasses:"Óculos \
-escuros",Moustache:"Bigode",Medal:"Medalha","String of lights":"Varal de luzes","Two bouncing hearts":"Dois corações salti­tantes","Nest with a robin":"Ninho com um sabiá","Bit\
-ten chocolate bunny":"Coelho de chocolate mordido","Dropped ice cream":"Sorvete caído","Squirrel with an acorn":"Esquilo com uma bolota","Dripping candle":"Vela pingando","Two min\
-utes to midnight":"Dois minutos para a meia-noite","Love letter":"Carta de amor","Window box":"Jardineira","Box of eggs":"Caixa de ovos",Sandcastle:"Castelo de areia","Harvest crat\
-e":"Caixote da colheita","Haunted television":"Televisão assombrada","Chimney with a visitor":"Chaminé com visita","Slice of toast":"Fatia de torrada",Shopkeeper:"Lojista","Giant\
- robot":"Robô gigante","Shield captain":"Capitão com um escudo",Clay:"Argila",Sandstone:"Arenito",Moss:"Musgo",Berry:"Amora","Blue china":"Porcelana azul","Glowing coal":"Carvão \
-em brasa","Drop like a brick":"Cair como um tijolo","Dance sideways":"Dançar de lado","Go and get glazed":"Ir para a esmaltação","Argue with Nimbo":"Discutir com Nimbo","Face an\
-d front":"Rosto e frente","Wonder number eight":"A oitava maravilha","One stone was still missing at the top":"Ainda faltava uma pedra bem no topo","The steady hand":"Mão firme","\
-He only takes one. It is always the wrong one":"Ele só pega uma. É sempre a errada","One star, bad copper":"Uma estrela, cobre ruim","The oldest complaint in the world has reache\
-d him":"A reclamação mais antiga do mundo chegou até ele","Guarded for two thousand years":"Guardado por dois mil anos","He has a lot of cousins under a field":"Ele tem muitos p\
-rimos debaixo de um campo","The claw has chosen":"A garra escolheu","He looks up, and is full of hope":"Ele olha para cima, cheio de esperança","The crabs are gone":"Os caranguejo\
-s foram embora","Somebody has to keep the beach dancing":"Alguém tem que manter a praia dançando","His best friend floats away":"O melhor amigo dele vai embora boiando","He has b\
-een on the island for too long":"Ele está na ilha há tempo demais","Four red shoes":"Quatro sapatos vermelhos","Follow the road. He has the shoes for it":"Siga a estrada. Ele tem\
- os sapatos para isso","Just another one":"Só mais um","He did not need any education":"Ele não precisava de educação","Good for one coin":"Vale uma moeda","He hangs around unt\
-il somebody jumps":"Ele fica por ali até alguém pular","The word on his forehead":"A palavra na testa dele","An old story from Prague":"Uma velha história de Praga","Thinking si\
-nce 1904":"Pensando desde 1904","He sits down and turns into art":"Ele senta e vira arte","You cannot touch this":"Isto não se toca","The trousers came first":"As calças chegaram \
-primeiro","Forty-three quintillion ways":"Quarenta e três quintilhões de maneiras","And only one of them is right":"E só uma é a certa","The cube is his friend":"O cubo é amigo\
- dele","Speedy thing goes in, speedy thing comes out":"O que entra rápido sai rápido","Two thousand years later":"Dois mil anos depois","Dig carefully, he is asleep":"Cave com cu\
-idado, ele está dormindo","Who pushed the first one?":"Quem empurrou o primeiro?","It started a long way from here":"Começou muito longe daqui","Harder than it looks":"Mais difíc\
-il do que parece","In cartoons it always hits somebody":"Nos desenhos animados sempre cai em cima de alguém","A thousand degrees":"Mil graus","He goes in dull and comes out shiny":"\
-Entra fosco e sai brilhando","The one with the screen":"Aquele da tela","There is somebody he does not like to talk about":"Tem alguém de quem ele não gosta de falar","A straight\
- tower":"Uma torre reta","Help him, with a steady finger":"Ajude-o, com o dedo firme","Among friends":"Entre amigos","Seen from very far away":"Visto de muito longe","Bricks of sno\
-w":"Tijolos de neve","A snowman with corners":"Um boneco de neve com cantos","He never says no":"Ele nunca diz não","Tell him that two and two is five":"Diga a ele que dois mais d\
-ois são cinco","Management of a very small shop":"Gerente de uma loja bem pequena","He sells one thing, and it is heavy":"Ele vende uma coisa só, e é pesada","For one day he was\
- a bridge":"Um dia ele foi uma ponte","It is long, it is orange, and it is often in the fog":"É comprido, é laranja e vive na neblina","Click, click":"Clique, claque","See him sn\
-ap his pincers 25 times":"Veja-o bater as pinças 25 vezes","You are what you eat":"Você é o que você come","Give him 5 lumps of clay":"Dê a ele 5 bolas de argila","Building pe\
-rmit":"Alvará de construção","Give him small bricks 10 times":"Dê a ele tijolinhos 10 vezes","Free hugs":"Abraços grátis","Give him the cactus 5 times":"Dê o cacto a ele 5 ve\
-zes","A flat place for a hat":"Um lugar plano para um chapéu","Flies like a brick":"Voa como um tijolo","Throw him into the wall and into space":"Jogue-o contra a parede e no espa\
-ço","Museum piece":"Peça de museu","Find the pyramid, the army, the thinker and the dig":"Encontre a pirâmide, o exército, o pensador e a escavação","Every glaze":"Todos os e\
-smaltes","It says: this side up.":"Diz: este lado para cima.","I kept this one. It is flat.":"Esta eu guardei. É plana.","Measure twice. Then ask somebody.":"Meça duas vezes. Depo\
-is pergunte a alguém.","A list of walls I like. It is long.":"Uma lista de paredes de que gosto. É longa.","Good corners. That is all it says.":"Belos cantos. É só o que diz.",
-"Dear Brick, please get off my foot.":"Caro Brick, por favor, saia do meu pé.","I do not float.":"Eu não flutuo.","Our take on ChatGPT: a small cloud with a screen for a face":"N\
-ossa versão do ChatGPT: uma nuvem pequena com uma tela no lugar do rosto","ChatGPT, and on the companion in the Codex app":"ChatGPT e o companheiro do aplicativo Codex",OpenAI:"Op\
-enAI",Battery:"Pilha","Charging cable":"Cabo de recarga","Big drop of water":"Gota d'água grande",Doughnut:"Donut","A very small cloud":"Uma nuvem bem pequena","Bottled lightning":"\
-Raio na garrafa","Game pad":"Controle","Power bank":"Bateria portátil",Pinwheel:"Cata-vento","Thirsty plant":"Planta com sede",Camera:"Câmera","Old chip":"Chip velho","Lost USB s\
-tick":"Pen drive perdido","Just cloud":"Só a nuvem","Satellite dish":"Antena parabólica","Bright idea":"Ideia brilhante","Wizard hat":"Chapéu de mago","Certainly not a goblin":"\
-Com certeza não é um goblin",Headset:"Headset","Sticky notes":"Notas adesivas","Lightning earrings":"Brincos de raio","Decorated antlers":"Galhada decorada","Hit by an arrow":"Ac\
-ertado por uma flecha","Weather frog":"Sapo do tempo","Three chicks":"Três pintinhos","Flamingo on one leg":"Flamingo numa perna só","Sleepy owl":"Coruja sonolenta","A very small\
- ghost":"Um fantasma bem pequeno","Paper lantern":"Lanterna de papel","Candy floss":"Algodão-doce","End of the rainbow":"Ponta do arco-íris","Bush with hidden eggs":"Arbusto com \
-ovos escondidos","Scoop of ice cream":"Bola de sorvete","Autumn gale":"Ventania de outono","All brain, no jar":"Só cérebro, sem pote","Father Christmas":"Papai Noel","King of dis\
-co":"Rei da discoteca","Still in the box":"Ainda na caixa","Hero of lightning":"Herói do raio",Sky:"Céu","Fair weather":"Tempo bom",Storm:"Tempestade",Dusk:"Entardecer",Terminal:"\
-Terminal","Make it rain":"Fazer chover","One thunderclap":"Um trovão","Argue with Brick":"Discutir com Brick","It only wants to help":"Ele só quer ajudar","It looks like you are \
-looking for a secret":"Parece que você está procurando um segredo","The oldest colour of trouble":"A cor mais antiga da encrenca","Have you tried turning him off and on again?":"\
-Já tentou desligar e ligar de novo?","Get off the phone":"Desligue o telefone","A song from before the internet was quiet":"Uma música de antes de a internet ficar quieta","A ver\
-y personal question":"Uma pergunta muito pessoal","He has to prove that he is not one":"Ele precisa provar que não é um","The calmest voice on board":"A voz mais calma a bordo","\
-There is a door he would rather not open":"Tem uma porta que ele prefere não abrir","He will be back":"Ele vai voltar","It gets very hot at the end of the film":"Fica muito quente\
- no fim do filme","Somebody small needs a lift":"Alguém pequeno precisa de carona","Only the pure of heart can ride him":"Só quem tem o coração puro pode montar nele","The mana\
-gement":"A direção","He gets a promotion, and a beard":"Ele é promovido e ganha uma barba","A man, a kite and a key":"Um homem, uma pipa e uma chave","A bad day to be outside, a\
- good day for science":"Um dia ruim para sair, um dia bom para a ciência","Four minutes past ten":"Dez e quatro","Somebody needs exactly one bolt of lightning":"Alguém precisa de \
-exatamente um raio","There goes the farm":"Adeus, fazenda","He turns round too fast":"Ele se vira rápido demais","And tomorrow, more of him":"E amanhã, mais dele","It is right af\
-ter the news":"Vem logo depois do jornal","The wind is from the east":"O vento está vindo do leste","Somebody comes down with a bag and an umbrella":"Alguém desce com uma bolsa e \
-um guarda-chuva","One of the flock":"Um do rebanho","Are they real, or do they run on batteries?":"São de verdade ou funcionam a pilha?","What do you see in him?":"O que você vê n\
-ele?","Lie on the grass and look up":"Deite na grama e olhe para cima","What he runs on":"O que faz ele funcionar","Look behind the screen":"Olhe atrás da tela","The smallest gard\
-en":"O menor jardim","Everybody played it on the bus":"Todo mundo jogava isto no ônibus","That famous night":"Aquela noite famosa","The sky over a small town, in thick paint":"O c\
-éu sobre uma cidadezinha, em tinta grossa","Exactly in the corner":"Bem no canto","Everybody has waited for this in front of a television":"Todo mundo já esperou por isto na frent\
-e de uma TV","The one with the corners":"Aquele dos cantos","You have won nothing":"Você não ganhou nada","Close them all, quickly":"Feche todos, rápido","Not a scratch":"Nem um\
- arranhão","Higher than weather goes":"Mais alto do que o tempo vai","It comes out white":"Ele sai branco","An angel with no shoulders":"Um anjo sem ombros","A hard question about\
- a berry":"Uma pergunta difícil sobre uma fruta","He can count. Letters are something else":"Ele sabe contar. Letras são outra história","A word he may not say":"Uma palavra que\
- ele não pode dizer","He was asked never to talk about them":"Pediram a ele que nunca falasse deles","Bigger is a feeling":"Maior é um sentimento","He has prepared a slide":"Ele \
-preparou um slide","Chance of rain":"Chance de chuva","See him drizzle 25 times":"Veja-o garoar 25 vezes","Accept all":"Aceitar todos","Give him 10 cookies":"Dê a ele 10 biscoitos",
-"Green fingers":"Mão boa para plantas","Give him the plant 5 times":"Dê a planta a ele 5 vezes","High score":"Recorde","Give him the game pad 5 times":"Dê o controle a ele 5 veze\
-s","Head in the clouds":"Cabeça nas nuvens","Cloud storage":"Armazenamento na nuvem","Born in the nineties":"Nascido nos anos noventa","Find the paperclip, the blue screen, the ph\
-one line and the snake":"Encontre o clipe, a tela azul, a linha telefônica e a cobra","Every kind of weather":"Todo tipo de tempo","It says: out of memory.":"Diz: memória insufici\
-ente.","Holiday pictures. None of them is mine.":"Fotos de férias. Nenhuma é minha.",'A password. It is "password".':"Uma senha. É “senha”.","Final version 2, really final.":"\
-Versão final 2, final mesmo.","It is empty, but it feels backed up.":"Está vazio, mas se sente com backup.","One file: read me. I did.":"Um arquivo: leia-me. Pronto.","I made thi\
-s.":"Fui eu que fiz.","No.":"Não.","It was blinking.":"Estava piscando.","And now there are none.":"E agora não sobrou nenhum.","WHO is small?":"QUEM é pequeno?","Wish received.\
- I put it at the top of the queue.":"Pedido recebido. Vou pôr no começo da fila.","Granted. Allow three to five eons for delivery.":"Concedido. Prazo de entrega: de três a cinco \
-éons.","Game over. 00288":"Game over. 00288","A five!":"Toca aqui!","He is teething.":"Os dentes dele estão nascendo.","Good wall.":"Bela parede.","He was up there too.":"Ele tam\
-bém estava lá em cima.","That one was a copy. Yours is boring.":"Aquele era uma cópia. O seu é chato.","Wrong flock.":"Bando errado.","You can keep it. I have hundreds.":"Pode \
-ficar com ela. Tenho centenas.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Alguém comeu meu último camarão.","MOBY SMASH.":"MOBY ESMAGA.","It was me. I at\
-e it.":"Fui eu. Eu comi.","It only wanted to hear the song.":"Ele só queria ouvir a música.","Do not tell the goose.":"Não conte ao ganso.","# of #. The rest got away.":"# de #.\
- As outras escaparam.","Those were my best bubbles.":"Eram as minhas melhores bolhas.","All of them. I am a little bit proud.":"Todas. Estou um tiquinho orgulhoso.","There is glass\
- here. There is always glass.":"Tem vidro aqui. Sempre tem vidro.","It is just like the sea. But nobody has shrimp.":"É igualzinho ao mar. Mas ninguém tem camarão.","Left a bit.\
- No, the other left.":"Um pouco para a esquerda. Não, a outra esquerda.","And I am the last stone.":"E eu sou a última pedra.","Nobody told me that it was taken.":"Ninguém me dis\
-se que estava ocupado.","Four thousand years, and he still pays no rent.":"Quatro mil anos e ele ainda não paga aluguel.","It is coming. Look happy.":"Está vindo. Façam cara de fe\
-liz.","Careful. I am not a prize. Not yet.":"Cuidado. Eu não sou um prêmio. Ainda.","It has chosen the floor.":"Ela escolheu o chão.","He goes to a better place.":"Ele vai para \
-um lugar melhor.","My turn.":"Minha vez.","I weigh more than the machine. Everybody is free.":"Peso mais que a máquina. Todo mundo livre.","I weigh more than the machine.":"Peso m\
-ais que a máquina.","The music has stopped.":"A música parou.","He has not noticed.":"Ele não percebeu.","Fine. One more.":"Tá bom. Mais um.","Do not touch anything.":"Não toqu\
-e em nada.","Who was that?":"Quem era?","It was never anybody.":"Nunca foi ninguém.","One of them moved.":"Um deles se mexeu.","Click, and it falls. Stack them straight.":"Clique \
-e ele cai. Empilhe direitinho.","# of #. I would not live in it.":"# de #. Eu não moraria aí.","That is not a tower. That is gravel.":"Isso não é uma torre. É cascalho.","Good\
- enough to live in.":"Bom o bastante para morar.","Straight. I am moving in.":"Reta. Vou me mudar para cá.","It leans. People will come and take pictures.":"Está torta. As pessoas\
- virão tirar fotos.","He is not even here. That is so like him.":"Ele nem está aqui. Bem a cara dele.","I was here first.":"Eu estava aqui primeiro.","Same time?":"Na mesma hora?",
-"This changes nothing.":"Isto não muda nada.","Hello, wall. You look well.":"Oi, parede. Você está ótima.","From up there you can see one thing that people built. It was me.":"\
-Lá de cima dá para ver uma coisa feita por gente. Era eu.","It got out.":"Ele fugiu.","It bit me. New high score, though.":"Ele me mordeu. Mas novo recorde.","I feel fast today.":"\
-Hoje me sinto rápido.","Do not ask who does the work.":"Não pergunte quem faz o trabalho.","Turned me off and on again. A classic.":"Me desligou e ligou de novo. Clássico.","And\
- what do you want?":"E você, o que quer?","Promoted.":"Promovido.","I only clicked on one thing.":"Eu só cliquei numa coisa.","# of #. I have a new toolbar now.":"# de #. Agora t\
-enho uma barra de ferramentas nova.","I have won eleven telephones.":"Ganhei onze telefones.","All closed. You are my firewall.":"Todos fechados. Você é meu firewall.","The corne\
-r!":"O canto!","He is offline. Typical.":"Ele está offline. Típico.","Nice corners.":"Belos cantos.","Nice weather.":"Tempo bom.","That tickled.":"Isso fez cócegas.","We never s\
-peak of this.":"A gente não fala nisso.","My screen is fine. Nobody asked, but it is fine.":"Minha tela está bem. Ninguém perguntou, mas está bem.","Up there I am just fog.":"L\
-á em cima eu sou só neblina.","Why did the magma leave the volcano? It needed to vent.":"Por que o magma saiu do vulcão? Precisava desabafar.","I would tell you a joke about sed\
-iment, but it takes ages to settle.":"Eu contaria uma piada de sedimento, mas ela demora eras para assentar.","What does a rock call its best friend? A boulder brother.":"Como uma \
-pedra chama o melhor amigo? Meu parceiro de pedra.","My favourite music? Rock. My second favourite? Slower rock.":"Minha música favorita? Rock. A segunda? Rock lento.","I am not l\
-azy. I am igneously resting.":"Não sou preguiçoso. Estou petrificado.","Typical.":"Típico.","I knew it.":"Eu sabia.","Again?":"De novo?","Hm.":"Hum.","Oh.":"Oh.","Hey!":"Ei!","N\
-ot me!":"Não fui eu!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Arrá!","Really?":"Sério?","Case closed.":"Caso encerrado.","Need help?":"Precisa de ajuda?","Sorry!":"Desculpa!","Oops!":"\
-Ops!","Oh no!":"Ah, não!","Good morning…":"Bom dia…","Yum!":"Nham!","BOO!":"BU!","That is two coins.":"São duas moedas.","I nearly had it. Since 1904.":"Quase consegui. Desde\
- 1904.","The moon is a lamp.":"A lua é uma lâmpada.","You owe me ten coins.":"Você me deve dez moedas.","You are always wrong.":"Você está sempre errado.","Three.":"Três.","T\
-wo.":"Dois.","Only for the pure of heart.":"Só para quem tem o coração puro.","Four.":"Quatro.","Five.":"Cinco.","That one is a bin.":"Aquele é uma lixeira.","It has a hat.":"T\
-em um chapéu.","It was never three.":"Nunca foram três.","Finally we agree.":"Finalmente concordamos.","I am a brick.":"Eu sou um tijolo.","I am the weather.":"Eu sou o tempo.","\
-Was that the second one?":"Esse foi o segundo?","Missed again.":"Errei de novo.","Missed.":"Errei.","Got it!":"Peguei!","It was THIS big!":"Era DESTE tamanho!","Me?!":"Eu?!","It wa\
-s YOU!":"Foi VOCÊ!","Our take on OpenCode: a small house on two legs, and somebody is home":"Nossa versão do OpenCode: uma casinha com duas pernas, e tem alguém em casa","the Op\
-enCode logo":"o logotipo do OpenCode","the OpenCode project":"o projeto OpenCode","We have a pool now.":"Agora a gente tem piscina.","Pie from the window sill":"Torta do parapeito",
-"Very big pickle":"Picles enorme",Sandwich:"Sanduíche","Soup of the day":"Sopa do dia","Noodles to take away":"Macarrão para viagem",Telescope:"Telescópio","Watering can":"Regad\
-or","His own key":"A chave dele","Welcome mat":"Capacho",Record:"Disco","Lost domino":"Dominó perdido","Just the house":"Só a casa",Weathercock:"Cata-vento",Aerial:"Antena","A ca\
-t on the roof":"Um gato no telhado","Washing day":"Dia de lavar roupa","House number":"Número da casa",Curtains:"Cortinas",Ivy:"Hera","Open for business":"Aberto ao público","Som\
-ebody is stuck in the chimney":"Tem alguém preso na chaminé",Wreath:"Guirlanda","Lucky horseshoe":"Ferradura da sorte",Lovebirds:"Pombinhos","Stork and nest":"Cegonha e ninho","E\
-aster ears":"Orelhas de Páscoa",Parasol:"Guarda-sol","Swallows, about to leave":"Andorinhas de partida","She missed the turn":"Ela errou a curva","Firework stand":"Suporte de fogo\
-s","Love lock":"Cadeado do amor",Birdhouse:"Casinha de passarinho","Easter rabbit":"Coelho da Páscoa","Beach hut":"Cabana de praia","Tree house":"Casa na árvore","Haunted house":"\
-Casa assombrada",Igloo:"Iglu","Gingerbread house":"Casa de gengibre","Arcade machine":"Fliperama","Fridge with a light in it":"Geladeira com luz dentro","Safe house":"Casa-cofre",Paper:"\
-Papel",Night:"Noite",Oak:"Carvalho",Barn:"Celeiro",Harbour:"Porto",Plum:"Ameixa",Gold:"Ouro","Have somebody in":"Receber alguém","Throw a house party":"Dar uma festa em casa","Tak\
-e the train":"Pegar o trem","Play the accordion":"Tocar acordeão","Clear the path":"Limpar o caminho","Declare himself open":"Declarar-se aberto","He sees it now":"Agora ele enxer\
-ga","It is raining, but only in there, and it is green":"Está chovendo, mas só lá dentro, e é verde","A light for the ships":"Uma luz para os navios","Somebody out there is loo\
-king for the way home":"Lá fora alguém procura o caminho de casa","How do I leave this":"Como é que sai disso","It is easy to get in":"Entrar é fácil","The magic word":"A pala\
-vra mágica","You have to ask properly":"Tem que pedir direito","Now there are two":"Agora são dois","Open source means that anybody may do this to him":"Código aberto quer dizer \
-que qualquer um pode fazer isso com ele","Bigger on the inside":"Maior por dentro","How many fit in there?":"Quantos cabem lá dentro?","On chicken legs":"Com pés de galinha","He \
-has a relative in the woods":"Ele tem um parente na floresta","Huff, and also puff":"Soprar, e também bufar","His third cousin was made of straw":"O primo de terceiro grau dele er\
-a de palha","Across the courtyard":"Do outro lado do pátio","It is hot, he has nothing to do, and there are other windows":"Está calor, ele não tem nada para fazer, e há outras ja\
-nelas","One of these times":"Uma hora vai","He is quicker than a hammer":"Ele é mais rápido que um martelo","He is behind you":"Ele está atrás de você","The window is just the\
- right size for a small theatre":"A janela tem o tamanho certo para um teatrinho","The window seat":"O lugar na janela","Not every house stays where it is":"Nem toda casa fica no l\
-ugar","There are other tenants":"Há outros inquilinos","Going up?":"Sobe?","Forty degrees":"Quarenta graus","Somebody has to do the washing":"Alguém tem que lavar a roupa","Indoo\
-r pool":"Piscina coberta","He left the tap running":"Ele deixou a torneira aberta","Whatever this is":"Seja lá o que for isto","Somebody painted him with an apple in the way":"Alg\
-uém o pintou com uma maçã na frente","All the way down":"Até o fundo","What does a house with somebody in it have in it?":"O que há dentro de uma casa com alguém dentro?","Wa\
-it for it":"Espera só","There is a handle on the side, and a tune you know":"Há uma manivela do lado e uma música que você conhece","Read it before you press enter":"Leia antes\
- de apertar Enter","The shortest way to a very big garden":"O caminho mais curto para um jardim enorme","The best colleague he has":"O melhor colega dele","It never says a word, an\
-d it is always right":"Nunca diz uma palavra e sempre tem razão","Yes, it runs on him":"Sim, roda nele","It runs on everything with a screen":"Roda em tudo que tem tela","Can we h\
-ave it back?":"Pode devolver pra gente?","The children next door have a good left foot":"As crianças do lado têm uma boa canhota",Wherefore:"Por que és tu?","A window, a moon, a\
-nd somebody below with a lute":"Uma janela, uma lua e alguém lá embaixo com um alaúde","We missed you today":"Não encontramos você hoje","He was in the whole day":"Ele ficou e\
-m casa o dia todo","Semi-detached":"Casa geminada","A room with a view":"Um quarto com vista","One for every day":"Uma para cada dia","Dress him warmly, and count to twenty-four":"\
-Agasalhe-o e conte até vinte e quatro","Through the wardrobe":"Pelo guarda-roupa","In the cold months the wardrobe is longer than it looks":"Nos meses frios o guarda-roupa é mais \
-fundo do que parece","Left out to cool":"Deixada para esfriar","Give him 10 pies":"Dê a ele 10 tortas","Ding dong ditch":"Tocar e correr","Ring his doorbell 25 times":"Toque a cam\
-painha dele 25 vezes","Open house":"Casa aberta","Give him the welcome mat 5 times":"Dê a ele o capacho 5 vezes","Best kept window box":"A jardineira mais bem cuidada","Give him t\
-he watering can 5 times":"Dê a ele o regador 5 vezes","Under one roof":"Sob o mesmo teto","Try on everything for the roof":"Experimente tudo o que há para o telhado","Moving hous\
-e":"De mudança","Read the manual":"Leia o manual","Find how to leave, how to ask, the other one and the empty lot":"Encontre como sair, como pedir, o outro e o terreno vazio","Sev\
-en coats of paint":"Sete demãos de tinta","On the roof":"No telhado","On the front":"Na fachada","It ends well. They get a bigger kitchen.":"Termina bem. Eles ganham uma cozinha m\
-aior.","Chapter one: the door. Chapter two: the window.":"Capítulo um: a porta. Capítulo dois: a janela.","The butler lived in the wall the whole time.":"O mordomo morava na pare\
-de o tempo todo.","A thriller about damp. I could not put it down.":"Um suspense sobre umidade. Não consegui largar.","It says: location, location, location.":"Está escrito: local\
-ização, localização, localização.","The cat did it. The one on the roof.":"Foi o gato. O do telhado.","$! Behind you!":"$! Atrás de você!","Come in and sit down.":"Entre e \
-sente-se.","I saw everything.":"Eu vi tudo.","I had the light on.":"Eu estava com a luz acesa.","It is open. Mind the step.":"Está aberto. Cuidado com o degrau.","That was two tic\
-kets.":"Foram duas passagens.","That was not the bathroom.":"Aquilo não era o banheiro.","There is somebody in here.":"Tem gente aqui.","Semi-detached. Very sought after.":"Gemina\
-da. Muito procurada.","Lovely view up there. Terrible heating.":"Bela vista lá em cima. Aquecimento péssimo.","And no neighbours at all.":"E nenhum vizinho.","Nobody about. More \
-soup for me.":"Ninguém. Mais sopa para mim.","Is this a bad time?":"Cheguei em má hora?","Never. Mind the step.":"Nunca. Cuidado com o degrau.","This one is for you. It is not a \
-hat. I checked.":"Este é para você. Não é um chapéu. Eu conferi.","A small surprise, and it has your name on it.":"Uma pequena surpresa, e tem o seu nome nela.","No rush. But \
-there is a parcel for you.":"Sem pressa. Mas tem um pacote para você.","Honk. Your parcel. I only bit it once.":"Honk. Seu pacote. Só mordi uma vez.","Your parcel. I did not swal\
-low it. It was hard.":"Seu pacote. Eu não engoli. Foi difícil.","A parcel for you. Very good corners.":"Um pacote para você. Ótimos cantos.","Air mail for you.":"Correio aéreo \
-para você.","It did not fit through my door. So it must be yours.":"Não passou pela minha porta. Então deve ser seu.","A parcel for you!":"Um pacote para você!","A dragon! Stan\
-d behind me!":"Um dragão! Fiquem atrás de mim!","Woof!":"Au!","Shoo!":"Xô!","That is not my lance.":"Essa não é a minha lança.","Good boy.":"Bom menino.","Oh! The king!":"Oh!\
- O rei!","Halt! Who went there?":"Alto! Quem passou aí?","Halt! Who goes there?":"Alto! Quem vem lá?","Oh, it is you. You may pass.":"Ah, é você. Pode passar.","Me!":"Eu!","Ari\
-se! From now on you are a knight.":"Levante-se! A partir de agora você é um cavaleiro.","Fortune cookie":"Biscoito da sorte","Paper hat":"Chapéu de papel","Palette cookie":"Bisc\
-oito paleta","Paper clip":"Clipe",Beret:"Boina","Memory stick":"Pente de memória","Little fan":"Pequeno ventilador","Use every kind of thing you are given":"Use cada tipo de coisa\
- que você ganhar","Click 100 times":"Clique 100 vezes","Break off 10 naps":"Interrompa 10 cochilos","Team work":"Trabalho em equipe","Hat trick":"Truque do chapéu","Photo finish":"\
-Foto de chegada","Win a race":"Vença uma corrida","Safe hands":"Mãos seguras","Save a shot at the goal":"Defenda um chute a gol",Encore:"Bis","Play in the band":"Toque na banda",
-"Top heavy":"Pesado em cima","Be part of a tower":"Faça parte de uma torre","To the rescue":"Ao resgate","Be heroes together":"Sejam heróis juntos","One more page":"Só mais uma p\
-ágina","Listen to a story together":"Ouçam uma história juntos","Round the fire":"Em volta do fogo","Sit at the campfire with the others":"Sente-se à fogueira com os outros","A\
- nest":"Um ninho","That is MY nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.",
-"Still warm. Disgusting.":"Ainda está quente. Que nojo.","As it should be.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu nin\
-ho, minhas regras.","Fine. I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"Eu posso esperar.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum\
-. Ninguém.","A mallard with manners. He brings back what Gus took":"Um pato-real com bons modos. Ele devolve o que o Gus pegou","At last, a proper pond.":"Finalmente, um lago de v\
-erdade.",Peas:"Ervilhas","Cucumber sandwich":"Sanduíche de pepino","Cherry tart":"Tortinha de cereja","His post":"O correio dele","Long novel":"Romance longo","Flat stone":"Pedra \
-chata","Paper boat":"Barco de papel","Croquet ball":"Bola de croqué",Brush:"Escova",Cravat:"Lenço de pescoço",Pearls:"Pérolas","Bowler hat":"Chapéu-coco",Cap:"Boné",Deerstalker:"\
-Boné de detetive","Straw boater":"Chapéu de palha",Sparkler:"Estrelinha","A rose, held with care":"Uma rosa, segurada com cuidado","A frog who likes it there":"Um sapo que gosta \
-de ficar ali","Egg cosy":"Capa de ovo","Knotted handkerchief":"Lenço com nós","A leaf that fell on him":"Uma folha que caiu nele","A bat, asleep":"Um morcego dormindo","Bottle of\
- bubbly":"Garrafa de espumante","Jack of hearts":"Valete de copas","A whole pond":"Um lago inteiro",Carrot:"Cenoura","Bathing suit of 1900":"Traje de banho de 1900",Scarecrow:"Espa\
-ntalho",Phantom:"Fantasma",Nutcracker:"Quebra-nozes","Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"Ás da aviação","Swan, one day":"Cisne, um dia","The masked mallard":"O\
- pato mascarado","Real devil":"Diabo de verdade","Duke with a wig":"Duque de peruca",Mallard:"Pato-real","Brown, like his mother":"Marrom, como a mãe",Tufted:"Zarro-negrinha",Mandarin:"\
-Mandarim","Play the violin":"Tocar violino","Be the devil for once":"Ser o diabo por uma vez","Dive in":"Mergulhar","Walk the red carpet":"Andar no tapete vermelho","Have tea":"Tom\
-ar chá","Throw down the glove":"Jogar a luva","Share his bread":"Dividir o pão","Bring back what Gus took":"Devolver o que o Gus pegou","Duck, or rabbit":"Pato ou coelho","An old\
- picture has two answers":"Um desenho antigo tem duas respostas","Made in 1739":"Feito em 1739","Somebody in France built one that could eat":"Alguém na França construiu um que com\
-ia","Lost at sea":"Perdido no mar","A ship lost a box in 1992, and they are still arriving":"Um navio perdeu uma caixa em 1992, e eles ainda estão chegando","Number seven":"Número\
- sete","There is a game like this at the fair":"Tem um jogo assim no parque de diversões","A dip before breakfast":"Um mergulho antes do café","Some people keep it in the bank. H\
-e swims in it":"Tem gente que guarda no banco. Ele nada nele","The name is Dunk":"Meu nome é Dunk","Shaken, and he would rather not have been":"Batido, e ele preferia que não","S\
-he does not say much":"Ela não fala muito","He has met somebody. She is a bit wooden":"Ele conheceu alguém. Ela é meio de madeira","The case of the wet feet":"O caso dos pés mol\
-hados","Somebody has been here, and left tracks":"Alguém esteve aqui e deixou pegadas","The last plane":"O último avião","There is fog, and somebody has to stay":"Tem neblina, e\
- alguém precisa ficar",Manners:"Bons modos","He never goes out without his umbrella":"Ele nunca sai sem o guarda-chuva","He went for a swim":"Ele foi nadar","It is a hot day in De\
-rbyshire":"É um dia quente em Derbyshire","One more song":"Só mais uma música","The water is rising, and he plays on":"A água sobe, e ele continua tocando","There was room for \
-two":"Havia lugar para dois","It is only a door, but it floats":"É só uma porta, mas flutua","The other Dunk":"O outro Dunk","Even a gentleman has another side. He keeps it in a \
-bottle":"Até um cavalheiro tem outro lado. Ele guarda o dele numa garrafa","The dance of the rolls":"A dança dos pãezinhos","Two forks, two rolls, and time until dinner":"Dois g\
-arfos, dois pãezinhos e tempo até o jantar","A perfectly normal walk":"Um jeito de andar perfeitamente normal","There is a ministry for this":"Existe um ministério para isso","N\
-o room, no room":"Não tem lugar, não tem lugar","It is always six o'clock there":"Lá são sempre seis horas","After you":"Você primeiro","There is a puddle in the way of somebo\
-dy small":"Tem uma poça no caminho de alguém pequeno","Things fall down":"As coisas caem","He sits under a tree and thinks of nothing":"Ele se senta debaixo de uma árvore e não p\
-ensa em nada","A mistake on the sign":"Um erro na placa","It is the season for something. But for what?":"É temporada de alguma coisa. Mas de quê?","The most famous photograph":"\
-A fotografia mais famosa","Something has been seen in the loch":"Viram alguma coisa no lago","That is the question":"Eis a questão","He has an egg, a collar and a great deal to sa\
-y":"Ele tem um ovo, uma gola e muito a dizer","The wind has turned":"O vento mudou","When it does, he takes his umbrella and goes":"Quando muda, ele pega o guarda-chuva e vai embor\
-a","Every day at eleven":"Todo dia às onze","It starts at the lift and ends at the fountain":"Começa no elevador e termina na fonte","Good heavens":"Santo Deus","Something large \
-and yellow is in the harbour":"Tem uma coisa grande e amarela no porto","Somebody said duck":"Alguém disse pato","Higher than ducks go":"Mais alto do que os patos vão","One of a \
-kind":"Único no mundo","He needs something warm to wear, and a moment":"Ele precisa de uma roupa quente e de um momento","The same, in white":"O mesmo, em branco","Dress him for t\
-he snow, and he has company soon":"Vista-o para a neve, e logo ele terá companhia","It was a puddle yesterday":"Ontem era uma poça","He needs something warm to wear, and he shoul\
-d have looked first":"Ele precisa de uma roupa quente, e devia ter olhado antes","When the clock strikes twelve":"Quando o relógio bate meia-noite","Dress him warmly, and wait unt\
-il the toys wake up":"Agasalhe-o bem e espere os brinquedos acordarem","One, two, three, and bow":"Um, dois, três e reverência","A duke has to know the steps":"Um duque tem que s\
-aber os passos","Lost and found":"Achados e perdidos","Let him bring back your key 5 times":"Deixe-o devolver a sua chave 5 vezes","Better than bread":"Melhor que pão","Give him 1\
-0 helpings of peas":"Dê a ele 10 porções de ervilhas","Yours sincerely":"Atenciosamente","Give him his post 5 times":"Entregue o correio dele 5 vezes","Tea at four":"Chá das qua\
-tro","Have tea with him 10 times":"Tome chá com ele 10 vezes","I beg your pardon":"Peço perdão","A life at sea":"Uma vida no mar","See him with the band, on the door and among t\
-he lost ones":"Veja-o com a banda, na porta e entre os perdidos","He takes it off to nobody":"Ele não o tira para ninguém","Every duck on the pond":"Todos os patos do lago","Dear\
- sir, your goose is in my pond again.":"Prezado senhor, o seu ganso está no meu lago de novo.","My aunt writes. She has been to a lake.":"Minha tia escreveu. Ela esteve num lago.",
-"They thank me for the shoe. It was no trouble.":"Estão me agradecendo pelo sapato. Não foi incômodo.","With the kindest regards, and one feather.":"Com os melhores cumprimentos\
- e uma pena.","An invitation! It says to bring no bread.":"Um convite! Diz para não levar pão.","It is from Gus. It says honk.":"É do Gus. Diz honk.","This came for you. I have \
-not opened it.":"Isto chegou para você. Eu não abri.","I signed for it. I hope that was all right.":"Eu assinei o recebimento. Espero que não tenha problema.","Ah yes. Wings.":"\
-Ah, sim. Asas.","I beg your pardon!":"Como disse?!","No harm done.":"Não foi nada.","That was on purpose, was it?":"Isso foi de propósito, não foi?","Oh?":"Oh?","Pardon me! Behi\
-nd you!":"Com licença! Atrás de você!","Are you hurt?":"Você se machucou?","Gus. Really.":"Gus. Francamente.","Well played.":"Bem jogado.","Sir, this cannot go on.":"Senhor, is\
-to não pode continuar.","I brought a second one.":"Eu trouxe outra.","I shall take that as an apology.":"Vou considerar isso um pedido de desculpas.","Would you care for some brea\
-d?":"Você aceita um pouco de pão?","Please, have mine as well.":"Por favor, fique com o meu também.","Why?":"Por quê?","I have time.":"Eu tenho tempo.","Thank you, Gus.":"Obrig\
-ado, Gus.",Gus:"Gus","I believe this is yours.":"Acho que isto é seu.","Same time tomorrow.":"Amanhã, no mesmo horário.","Good heavens.":"Santo Deus.","Lovely chap. Hardly said \
-a word.":"Sujeito adorável. Mal disse uma palavra.","Somebody said duck. I said: yes?":"Alguém disse pato. Eu disse: pois não?","One does feel rather small up there.":"A gente s\
-e sente bem pequeno lá em cima.","I waved. Nobody was in.":"Eu acenei. Não tinha ninguém em casa.","Oh, a pond!":"Oh, um lago!","It was three centimetres deep.":"Tinha três cent\
-ímetros de profundidade.","A llama who sees nothing, and knows the way":"Uma lhama que não vê nada e sabe o caminho","Is it raining?":"Está chovendo?",Hay:"Feno",Popcorn:"Pipoc\
-a",Comb:"Pente","Hair clip":"Presilha",Torch:"Lanterna","Thick book":"Livro grosso",Dart:"Dardo","Pan pipes":"Flauta de Pã","Old map":"Mapa velho","Just wool":"Só lã",Bell:"Sini\
-nho",Tie:"Gravata",Pompoms:"Pompons","Sunglasses, to be safe":"Óculos escuros, por precaução",Bow:"Laço",Lampshade:"Cúpula de abajur",Curlers:"Bobes",Headlamp:"Lanterna de cab\
-eça","Hat from the Andes":"Gorro dos Andes","A bird who lives there now":"Um pássaro que agora mora ali","More ears":"Mais orelhas","Acorn cap":"Chapéu de bolota","Mirror ball":"\
-Globo espelhado",Bee:"Abelha","Easter egg":"Ovo de Páscoa","Ghost, holes in the wrong place":"Fantasma, com os furos no lugar errado","Rug from the old palace":"Tapete do velho pa\
-lácio","Fresh from the barber":"Recém-saído do barbeiro","In disguise":"Disfarçado",Piñata:"Pinhata",Astronaut:"Astronauta","Captain Whatsthat":"Capitão Oqueéisso","The guar\
-d":"O guarda",Rust:"Ferrugem",Cream:"Creme","Milk and chocolate":"Leite e chocolate",Grey:"Cinza",Coal:"Carvão","Play the pan pipes":"Tocar a flauta de Pã","Get the carpet out":"\
-Pegar o tapete","Sing the king's songs":"Cantar as músicas do rei",Spit:"Cuspir","Show us your eyes":"Mostre os olhos","Walk backwards":"Andar de costas","Lead the way":"Ir na fre\
-nte","Say hello to somebody":"Cumprimentar alguém","Play blind man's buff":"Brincar de cabra-cega","Aim at nobody":"Mirar em ninguém","A relative of somebody":"Parente de alguém",
-"Some families have one like this, and nobody can follow a word":"Algumas famílias têm um assim, e ninguém entende uma palavra","He used to be somebody":"Ele já foi alguém","H\
-e was important once, until he drank from the wrong bottle":"Já foi importante, até beber da garrafa errada","The best player of 1997":"O melhor jogador de 1997","It really was g\
-ood at one thing, and it was not kind to him":"Era muito bom em uma coisa, e não foi gentil com ele","Those responsible":"Os responsáveis","They have been replaced at great expen\
-se":"Foram substituídos a um custo enorme","Such a drama":"Que drama","Every group chat has one of these":"Todo grupo de conversa tem um desses","Which way?":"Para que lado?","A d\
-octor who talked to animals knew one with two heads":"Um doutor que falava com os animais conhecia um de duas cabeças","Blind, as it should be":"Cega, como deve ser","She stands o\
-n the courthouse, and she can't see either":"Ela fica no alto do tribunal e também não enxerga","Three goes":"Três tentativas","There is a party, and something colourful hangs o\
-ver it":"Tem uma festa, e algo colorido pendurado em cima dela","Across the road":"Do outro lado da rua","Four of them, a zebra crossing, and a street in London":"Quatro deles, uma\
- faixa de pedestres e uma rua em Londres","They came for the ruins":"Vieram pelas ruínas","A famous old city in the mountains. Somebody is in the way":"Uma famosa cidade antiga na\
-s montanhas. Alguém está na frente","It still flies":"Ainda voa","It is somewhere under his fringe, rolled up":"Está em algum lugar embaixo da franja, enrolado","Somebody had to":"\
-Alguém tinha que fazer","Has the floor always been so clean?":"O chão sempre foi tão limpo?","Let it down":"Jogue as tranças","There is a tower without stairs":"Existe uma torr\
-e sem escada","Only the ends, please":"Só as pontas, por favor","It would take somebody small, and very quick":"Precisaria de alguém pequeno e muito rápido","Nobody told him":"N\
-inguém avisou","You only fall once you look down":"Você só cai quando olha para baixo","A nice quiet walk":"Um passeio tranquilo","He has never had an accident, he says":"Ele nu\
-nca sofreu um acidente, diz ele","More of it":"Mais disso","There is a fever, and only one thing helps":"Existe uma febre, e só uma coisa ajuda","He has left the building":"Ele de\
-ixou o prédio","That fringe goes the other way, too":"Essa franja também vai para o outro lado","One loose end":"Um fio solto","It should have been left alone":"Era melhor não te\
-r mexido","This town is not big enough for him and a cactus":"Esta cidade é pequena demais para ele e um cacto","Somebody was born, and everybody has to see it":"Alguém nasceu, e \
-todo mundo tem que ver","Without looking":"Sem olhar","Grandmasters do it with a blindfold":"Grandes mestres fazem isso de olhos vendados","The first line, please":"A primeira linh\
-a, por favor","He has an appointment about his eyes":"Ele tem consulta por causa dos olhos","Pin it on":"Prenda o rabo","A game for birthdays, and he is good at the first half":"Um\
-a brincadeira de aniversário, e na primeira metade ele vai bem","It was dark up there":"Estava escuro lá em cima","One landed on him":"Um deles pousou nele","Every single gate":"\
-Cada uma das portas","Dress him for the snow, and keep out of the way":"Vista-o para a neve e saia da frente","They told him not to":"Disseram para ele não fazer isso","Something \
-warm to wear, a lamp post, and hard frost":"Uma roupa quente, um poste e muito frio","On duty":"De serviço","They are not allowed to laugh":"Eles não podem rir","It is in there s\
-omewhere":"Está ali dentro, em algum lugar","Give him a comb 5 times":"Dê um pente a ele 5 vezes","It tickles":"Faz cócegas","Feed him 10 cactuses":"Dê 10 cactos para ele comer",
-"So that is what it looks like":"Então é assim que é","Give him a hair clip 5 times":"Dê uma presilha a ele 5 vezes","From the high mountains":"Das altas montanhas","Have him p\
-lay the pan pipes 10 times":"Faça-o tocar a flauta de Pã 10 vezes","What was that?":"O que foi isso?","With his eyes shut":"De olhos fechados","See him play chess, judge and swin\
-g a stick":"Veja-o jogar xadrez, julgar e brandir um pau","He says they all look the same":"Ele diz que são todos iguais","The whole herd":"O rebanho inteiro","It smells like a sa\
-d ending.":"Tem cheiro de final triste.","Chapter one: paper. Chapter two: more paper.":"Capítulo um: papel. Capítulo dois: mais papel.","I read it twice. It was a menu.":"Li dua\
-s vezes. Era um cardápio.","Very moving. I may have held it upside down.":"Muito comovente. Talvez eu estivesse segurando de cabeça para baixo.","It is about a llama. They all ar\
-e.":"É sobre uma lhama. Todos são.","A good book. A little dry.":"Um bom livro. Um pouco seco.","Here. I think it is a letter. Or a cat.":"Tome. Acho que é uma carta. Ou um gato.",
-"This was in front of my nose. It is yours, probably.":"Isto estava na frente do meu nariz. Deve ser seu.","Is something on?":"Está passando alguma coisa?","Behind you! Or in fron\
-t!":"Atrás de você! Ou na frente!","That was the lamp.":"Era a lâmpada.","I saw that coming.":"Eu vi que isso ia acontecer.","Everybody behind me. I know the way.":"Todos atrás \
-de mim. Eu sei o caminho.","So. Here we are.":"Pronto. Chegamos.","This is a wall.":"Isto é uma parede.","And what a wall!":"E que parede!","Good day, $!":"Bom dia, $!","I am $.":"\
-Eu sou $.","Yes. $. You have changed.":"Sim. $. Você mudou.","I give up.":"Desisto.","And if you see $, say hello.":"E se você vir $, mande lembranças.","$! There you are.":"$! \
-Aí está você.","You there! I have had enough.":"Você aí! Já chega.","Let that be a lesson to you.":"Que isso sirva de lição.","I am it. No peeking!":"Está comigo. Sem espia\
-r!","Ready or not!":"Lá vou eu!","Hm. A cushion.":"Hum. Uma almofada.","Somebody left a coat here.":"Alguém esqueceu um casaco aqui.","Got you, $!":"Peguei você, $!","You are ve\
-ry quiet today.":"Você está muito quieto hoje.","Pin the tail on it, they said.":"Prenda o rabo, disseram.","There. A perfect fit.":"Pronto. Encaixou direitinho.","What did I pin\
- it on?":"Onde foi que eu prendi?","Ah. That is where I left it.":"Ah. Foi aí que eu deixei.","Still there.":"Ainda está aí.","Very dark up there. As usual.":"Muito escuro lá em\
- cima. Como sempre.","Somebody should put a lamp up.":"Alguém devia colocar uma lâmpada lá.","I can see my house from here!":"Dá para ver minha casa daqui!","It was a very nice\
- house.":"Era uma casa muito bonita.","Nobody noticed.":"Ninguém percebeu."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
+Rua ao anoitecer",back_pasture:"Pasto na montanha",back_room:"Quarto",back_meadow:"Campo",back_beach:"Praia",back_city:"Terraço na cidade",back_desert:"Deserto",back_woods:"Flores\
+ta mágica",back_cabin:"Aurora boreal",back_seafloor:"Fundo do mar",back_moon:"Lua",back_throne:"Sala do trono",hiddenNow:"O modo silencioso está escondendo eles agora.",group_who:"\
+Mascotes",group_where:"Lugares",group_does:"Conduta",group_sound:"Som",group_progress:"Progresso",group_app:"App",sWho:"Quem está aqui",sCredits:"Créditos",sTips:"Deixar uma gorj\
+eta",letterTo:"Olá,",letter:"moramos aqui de graça, e isso não vai mudar. DumiFlex nos desenha, constrói nossos brinquedos e arruma a bagunça do Gus. Se você gosta de nos ter por \
+perto, uma gorjeta deixa todos nós muito orgulhosos.",letterFrom:"De todos nós",tipAsk:"Deixou uma? Então a gente se arruma para você.",tipped:"Deixei uma gorjeta",tipThanks:"O\
+brigado! Vestimos o nosso melhor: um traje real para cada um de nós, em Roupas.",website:"Site",problem:"Relatar um problema",impressum:"Impressum",sOwn:"Seus próprios mascotes",
+ownHelp:"Adicione um que alguém fez, ou faça o seu: uma imagem com algumas animações e uma lista do que ele sabe fazer. Sem programar.",ownAdd:"Adicionar um mascote",ownDrop:"o\
+u solte o arquivo dele aqui: um .mascot, um pet do Codex ou uma folha do Aseprite com o JSON",ownGuide:"Como fazer um",ownLooking:"Olhando…",ownBy:"de {name}",ownFrom_codex:"De u\
+m pet do Codex",ownFrom_aseprite:"Do Aseprite",ownHas:"Desenhado: {n} animações. O resto é feito com elas.",ownHasOne:"Desenhado: 1 animação. O resto é feito com ela.",ownExtras:"\
+Traz: {list}.",ownN_wear:"roupas",ownN_things:"coisas",ownN_foods:"petiscos",ownN_secrets:"segredos",ownN_scenes:"cenas com os outros",ownN_acts:"movimentos especiais",ownShow:"Mos\
+trar",ownShow_idle:"Parado",ownShow_walk:"Andando",ownShow_writing:"Trabalhando",ownShow_waiting:"Precisa de você",ownShow_done:"Terminou",ownShow_failed:"Deu errado",ownShow_asleep:"\
+Dormindo",ownShow_party:"Dançando",ownIn:"Deixar {name} entrar",ownInstead:"Substituir {name}",ownInsteadHelp:"{name} já está aqui. O novo mantém o nível, os petiscos e os segredo\
+s.",ownNo:"Agora não",ownBad:"Este ainda não pode se mudar",ownBadHelp:"Corrija isto no arquivo e solte-o aqui de novo:",ownTips:"Funciona. Algo poderia ser melhor:",ownMore:"E m\
+ais {n}.",ownFull:"Não foi possível guardar: {why}",ownHere:"Guardado só neste navegador. Salve como arquivo para usar em outro lugar.",ownSave:"Salvar arquivo",ownSaveOf:"Salva\
+r {name} como arquivo",ownOut:"Remover",ownOutOf:"Remover {name}",ownSure:"Remover {name}? O nível e os segredos ficam guardados caso volte; o arquivo, não.",ownYes:"Sim, remover",
+ownKeep:"Manter",ownBroken:"{file} está guardado, mas não pode ser usado:",sSound:"Som",soundOn:"Ligar o som",soundOff:"Desligar o som",sound:"Volume",soundHelp:"O volume de todo\
+s. No mínimo é desligado, e eles ficam em silêncio enquanto você digita e no modo silencioso.",ears:"Estéreo ou simples",earsHelp:"Em estéreo, o som vem do lado em que eles es\
+tão. No simples, é igual nos dois ouvidos.",ears_stereo:"Estéreo",ears_single:"Simples",volume:"Volume",size:"Tamanho",size_small:"Minúsculo",size_compact:"Pequeno",size_medium:"\
+Médio",size_large:"Grande",size_huge:"Enorme",places:"Aonde eles podem ir",place_box:"Caixa de mensagem",place_floor:"Parte de baixo da janela",place_sidebar:"Barra lateral",place_chat:"\
+Suas mensagens no chat",place_cards:"Cartões da página inicial e da barra lateral",place_panel:"Cartões ao lado do chat",place_ceiling:"Embaixo da barra de título e dos cartões \
+ao lado do chat (só os que sabem se pendurar)",placesHelp:"Clique nos lugares aonde eles podem ir. As mensagens e a página inicial são para os que voam, mas você pode pôr qualquer\
+ um ali.",lastPlace:"Eles precisam de pelo menos um lugar",map_box:"Caixa de mensagem",map_floor:"Borda de baixo",map_sidebar:"Barra lateral",map_chat:"Mensagens",map_cards:"Início",
+map_panel:"Ao lado do chat",map_ceiling:"Barra de título",wander:"Quanto eles passeiam",wander_none:"Nada",wander_little:"Um pouco",wander_some:"Médio",wander_lots:"Por toda part\
+e",side:"Lado de casa",side_auto:"Automático",side_left:"Esquerda",side_middle:"Meio",side_right:"Direita",sideHelp:"Arraste um mascote para dar a ele o próprio lugar.",things:"C\
+oisas espalhadas",thingsHelp:"Todos os mascotes juntos.",shake:"Tremer também a janela quando algo pesado cai",shakeHelp:"Os mascotes voam para o alto de qualquer jeito.",panel:"A\
+brir este painel em",panel_side:"A barra lateral",panel_window:"Uma janela pequena",panelHelp:"Sem um chat aberto não há barra lateral, então ele abre como janela.",tabTitle:"Ma\
+scotes",tabHelp:"Dê comida, vista-os, veja os segredos deles",tidy:"Arrumado depois de",helpers:"Ajudantes para subagentes",min:"{n} min",never:"Nunca",surprisesOften:"Os segredos\
+ acontecem",surprises_never:"Nunca",surprises_rarely:"Raramente",surprises_sometimes:"Às vezes",surprises_often:"Muitas vezes",quiet:"Modo silencioso",quiet_off:"Desligado",quiet_calm:"\
+Ficar parados",quiet_peek:"Só espiar",quiet_hidden:"Esconder",quietTyping:"Parados enquanto eu digito",quietHours:"Horas de silêncio",quietHoursHelp:"Entre estas horas eles só es\
+piam pela borda.",from:"De",to:"Até",bubbles:"Balões de fala",eyes:"Olhar para o ponteiro",company:"Me fazer companhia enquanto eu digito",through:"Os cliques passam por eles",throughHelp:"\
+Você ainda pode abrir isto em Plug-ins.",season:"Vestir-se conforme a estação",unlocked:"Abrir tudo agora",unlockedHelp:"Todos os mascotes, roupas, cores e petiscos",snail:"Corr\
+eio caracol",snailHelp:"Enquanto você trabalha, um caracol traz uma trouxinha, no máximo duas vezes por dia. A primeira do dia traz a sua moeda do dia.",snailLeft:"A próxima trou\
+xinha está a {n} minutos ativos daqui.",snailReady:"Uma trouxinha está esperando para ser aberta.",snailDone:"Por hoje é só. Amanhã o caracol parte de novo.",snailNext:"A trou\
+xinha {next} traz algo que não se compra. Até agora foram {had}.",snailOdds:"Sempre de {a} a {b} petiscos. Além disso: moedas {coins} %, comum {common} %, incomum {uncommon} %, r\
+aro {rare} %, épico {epic} %, lendário {legendary} %. Nada vem repetido, e pelo menos uma em cada {sure} trouxinhas traz algo para guardar.",hunger:"Ficar com fome de vez em quan\
+do",earn:"Ganhar petiscos",sleep:"Dormir depois de",reset:"Redefinir as configurações",resetHelp:"Como no primeiro dia. Os mascotes e o progresso ficam.",resetDo:"Redefinir",sAgain:"\
+Começar de novo",againHelp:"Apaga o nível, os petiscos, as roupas, os segredos e as conquistas. Os nomes e as configurações ficam. Começar de novo com todos também esvazia a carte\
+ira, e você escolhe o primeiro outra vez.",againAll:"Todos",againSure:"Começar de novo com {name}? Não dá para desfazer.",againSureAll:"Começar de novo com todos os mascotes? N\
+ão dá para desfazer.",againYes:"Sim, começar de novo",againNo:"Manter tudo",basedOn:"{name} é um mascote feito por fãs, com inspiração: {what}. Sem ligação com {owner}.",inspiredBy:"\
+Alguns truques de {name} têm inspiração: {what}. Sem ligação com eles.",credits:"Muitos easter eggs e fantasias são uma homenagem a filmes, jogos e memes.",creditsAll:"Todos \
+os créditos",fromPlugin:"Do plug-in {name}",addons:"De outros plug-ins",addonsHelp:"Desative um e nada dele fica aqui. O que foi comprado é guardado.",addonTells:"Conta a eles o \
+que está acontecendo.",brings_places:"lugares",brings_outfits:"roupas",brings_colours:"cores",brings_snacks:"petiscos",brings_tricks:"truques",brings_mascots:"mascotes",forget:"To\
+dos para casa",forgetHelp:"Depois de terem sido arrastados",forgetDo:"Mandar"},texts:{"A small boulder with a big hat":"Uma pedrinha com um chapelão","the mascot of Basalt":"o mas\
+cote do Basalt","the Basalt project":"o projeto Basalt","Ember crystal":"Cristal de brasa","Frost crystal":"Cristal de gelo",Amethyst:"Ametista","Slice of cake":"Fatia de bolo","Mu\
+g of lava":"Caneca de lava",Scroll:"Pergaminho",Marshmallow:"Marshmallow",Star:"Estrela",Present:"Presente",Book:"Livro","Strange mushroom":"Cogumelo estranho","Sleeping pebble":"P\
+edrinha dormindo","Orange hat":"Chapéu laranja","Woolly hat":"Gorro de lã","Frost hat":"Chapéu de gelo","Santa hat":"Gorro de Natal","Straw hat":"Chapéu de palha","Party hat":"\
+Chapéu de festa","Apprentice hat":"Chapéu de aprendiz","Top hat":"Cartola","Miner helmet":"Capacete de mineiro","Pilgrim hat":"Chapéu de andarilho",Flowers:"Flores",Crown:"Coroa",
+"No hat":"Sem chapéu","Midnight hat":"Chapéu da meia-noite","Meadow hat":"Chapéu do campo","Hat with ears":"Chapéu com orelhas","Hat of leaves":"Chapéu de folhas","Pumpkin hea\
+d":"Cabeça de abóbora","Blue scarf":"Cachecol azul","Bow tie":"Gravata-borboleta",Amulet:"Amuleto","Jester collar":"Gola de bobo da corte",Neckerchief:"Lenço de pescoço","Golde\
+n bell":"Guizo dourado","Flower garland":"Colar de flores","Potion on a cord":"Poção no cordão","Long beard":"Barba comprida","Ember staff":"Cajado de brasa","Lantern staff":"Ca\
+jado lanterna","Ice staff":"Cajado de gelo","Candy cane":"Bengala doce","Living staff":"Cajado vivo","Amethyst staff":"Cajado de ametista","Moon staff":"Cajado da lua","Heart staff":"\
+Cajado de coração","Ice lolly staff":"Cajado de picolé",Overgrown:"Coberto de mato","Hooded knight":"Cavaleiro de capuz","Rock hero":"Herói de pedra","Disco ball":"Globo de dis\
+coteca","Rose crystal":"Cristal rosa","Cactus in bloom":"Cacto em flor","Fresh from the egg":"Recém-saído do ovo","Beach ball":"Bola de praia",Acorn:"Bolota","Bubbling cauldron":"\
+Caldeirão borbu­lhante",Snowman:"Boneco de neve","Christmas pudding":"Pudim de Natal","Star postie":"Carteiro das estrelas","Court wizard":"Mago da corte","Court jester":"Bobo da\
+ corte","The king":"O rei","Knight on a horse":"Cavaleiro a cavalo",Admiral:"Almirante",Castle:"Castelo",Minstrel:"Menestrel","Throne room":"Sala do trono","The other end of it":"A\
+ outra ponta","A knight has to practise":"Um cavaleiro precisa treinar","Land in sight":"Terra à vista","The admiral is looking for an island":"O almirante procura uma ilha","One \
+shot for the king":"Um tiro pelo rei","A castle has its own way to say good day":"Um castelo dá bom-dia do seu jeito","Requests are not taken":"Não aceita pedidos","The minstrel \
+only knows one song":"O menestrel só sabe uma música","By order of the king":"Por ordem do rei","It is a very long letter":"É uma carta muito longa","His Majesty is not impresse\
+d":"Sua Majestade não se impressionou","The bird has practised for days":"O pássaro ensaiou por dias","Five at once":"Cinco de uma vez","The jester has something up his sleeve":"\
+O bobo da corte tem algo na manga","He saw it coming":"Ele previu isso","The ball on his staff knows more than he does":"A bola do cajado sabe mais do que ele",Lava:"Lava","Blue fl\
+ame":"Chama azul","Green flame":"Chama verde","Violet flame":"Chama roxa","Shake the ground":"Tremer o chão","Roll along":"Rolar por aí","Be the boulder":"Ser a pedra","Load a mo\
+del":"Carregar um modelo","Juggle sparks":"Malabarismo com faíscas","Light a campfire":"Acender uma fogueira","You shall not pass":"Você não vai passar","On a bridge, long ago":"\
+Numa ponte, faz muito tempo","Went the distance":"Foi até o fim","All those stairs":"Todos aqueles degraus","From an island":"De uma ilha","It is, after all, an easter egg":"Afina\
+l, é um easter egg","The sword in the stone":"A espada na pedra","Only one can pull it out":"Só um consegue tirar","The temple of the boulder":"O templo da pedra",Run:"Corra","Th\
+e apprentice":"O aprendiz","He asked for help with the cleaning":"Ele pediu ajuda na faxina","An elegant staff":"Um cajado elegante","From a more civilized age":"De uma época mais \
+civilizada","All six stones":"As seis pedras","Perfectly balanced":"Em perfeito equilíbrio","One must imagine him happy":"É preciso imaginá-lo feliz","Almost at the top":"Quase \
+no topo","Flew past the moon":"Voou na frente da lua","He phones home":"Ele telefona para casa","Made a wish":"Fez um pedido","Catch it before it is gone":"Pegue antes que ela suma",
+"Rock meets wall":"Uma pedra encontra uma parede","Throw him at the side of the window, hard":"Jogue contra a lateral da janela, com força","Went to space":"Foi ao espaço","Throw\
+ him straight up, out of sight":"Jogue reto para cima, até sumir","Stop, thief":"Pega ladrão","Somebody wants his star":"Alguém quer a estrela dele","Met the lodger":"Conheceu o\
+ inquilino","Something lives in the hat":"Alguma coisa mora no chapéu","Too hot":"Quente demais","It gets warm in there":"Faz calor lá dentro","Hit by a snowball":"Levou uma bola\
+ de neve","He needs a winter hat":"Ele precisa de um chapéu de inverno","Threw a party":"Deu uma festa","Everybody is invited":"Todos estão convidados","Really big":"Grande de ve\
+rdade","He heard you call him small":"Ele ouviu você dizer que ele é pequeno","The scarf trick":"O truque do cachecol","There is always more":"Sempre tem mais","Heard a rock joke":"\
+Ouviu uma piada de pedra","He has been practising":"Ele andou treinando","Raining pebbles":"Está chovendo pedrinha","Look up":"Olhe para cima","What is inside":"O que tem dentro",
+"A crack in the rock":"Uma rachadura na pedra","The floor is lava":"O chão é lava","Everybody else would mind":"Incomodaria qualquer outro","Behind you":"Atrás de você","Do you\
+ hear a fuse?":"Ouviu um pavio?","Always the same":"Sempre a mesma","Rock, paper, scissors":"Pedra, papel e tesoura","The fifth one":"O quinto","There is still room in the mountain":"\
+Ainda tem lugar na montanha","Under pressure":"Sob pressão","What coal turns into":"O que o carvão vira","First secret":"Primeiro segredo","Find one secret":"Encontre um segredo",
+"Halfway there":"Metade do caminho","Find half of the secrets":"Encontre metade dos segredos","Nothing left to hide":"Nada mais a esconder","Find every secret":"Encontre todos os s\
+egredos","First meal":"Primeira refeição","Give one snack":"Dê um petisco","Good cook":"Bom cozinheiro","Give 50 snacks":"Dê 50 petiscos","Tried everything":"Provou de tudo","G\
+ive every kind of snack":"Dê cada tipo de petisco","Show and tell":"Olha o que eu trouxe","Tickle fight":"Guerra de cócegas","Good throw":"Bom arremesso","Pass the ball 10 times":"\
+Jogue bola com ele 10 vezes","Rude awakening":"Um despertar brusco","Full house":"Casa cheia","See five little helpers at once":"Veja cinco ajudantes de uma vez","Finish 100 answer\
+s together":"Terminem 100 respostas juntos","Party animal":"Festeiro","Be at 5 parties with the others":"Esteja em 5 festas com os outros","Best friends":"Melhores amigos","Become \
+friends with one of the others":"Fique amigo de um dos outros","Thank you, thank you":"Obrigado, obrigado","Steal the show in somebody else's secret":"Roube a cena no segredo de ou\
+tro","Everybody say cheese":"Digam xis","Be in 3 group photos":"Esteja em 3 fotos de grupo","Ready or not":"Prontos ou não","Be the last one found at hide and seek":"Seja o último\
+ encontrado no esconde-esconde","Top scorer":"Artilheiro","Score 5 goals":"Marque 5 gols","Did not see it coming":"Não viu chegando","Get bowled over by something big":"Ser atrope\
+lado por algo grande","Good company":"Boa companhia","Meet on 7 days in a row":"Vejam-se 7 dias seguidos","Dressed for everything":"Vestido para tudo","Try on every outfit that is \
+there all year":"Experimente cada roupa que existe o ano todo","Finders keepers":"Achado não é roubado","Bring you 10 coins":"Traz 10 moedas para você","All grown up":"Cresceu",
+"Reach level 20":"Chegue ao nível 20","Film night":"Noite de cinema","See all nine famous scenes":"Veja as nove cenas famosas","Served hot":"Servido quente","Give him 10 mugs of l\
+ava":"Dê a ele 10 canecas de lava","Campfire stories":"Histórias na fogueira","Toast 5 marshmallows":"Asse 5 marshmallows","Pebble whisperer":"O encantador de pedrinhas","Wake 5 \
+sleeping pebbles":"Acorde 5 pedrinhas dormindo","Patience of a stone":"Paciência de pedra","Watch him stack stones 3 times":"Veja-o empilhar pedras 3 vezes","Rock and throw":"Arre\
+messo de pedra","Throw him into a wall and into space":"Jogue-o contra uma parede e no espaço","Whoever reads this is warm-hearted.":"Quem lê isto tem um coração quente.","Wate\
+r the moss one. It gets grumpy.":"Regue o que tem musgo. Ele fica rabugento.","A smaller model that fits beats a bigger one that swaps.":"Um modelo pequeno que cabe ganha de um gra\
+nde que não cabe.","Good answers cool slowly.":"Boas respostas esfriam devagar.","Commit before you experiment.":"Faça commit antes de experimentar.","The bug is in the line you \
+are sure about.":"O bug está na linha de que você tem certeza.","It is a shopping list. Hats, mostly.":"É uma lista de compras. Quase só chapéus.","Rocks do not float.":"Pedra\
+s não flutuam.","The Wildcard Pipeline chameleon":"O camaleão do Wildcard Pipeline",Apple:"Maçã",Cookie:"Biscoito",Strawberry:"Morango",Chilli:"Pimenta","Mug of coffee":"Caneca\
+ de café","Pot of paint":"Balde de tinta",Radio:"Rádio",Dice:"Dado",Wildcard:"Curinga","Snow globe":"Globo de neve",Balloon:"Balão",Mushroom:"Cogumelo",Leaf:"Folha","Just scales":"\
+Só escamas","Striped scarf":"Cachecol listrado",Bandana:"Bandana",Bumblebee:"Abelhão","Propeller cap":"Boné de hélice","Gold medal":"Medalha de ouro",Ninja:"Ninja","Spider suit":"\
+Roupa de aranha","Star glasses":"Óculos de estrela",Cupid:"Cupido",Ladybird:"Joaninha","Bunny ears":"Orelhas de coelho","On holiday":"De férias",Toadstool:"Cogumelo venenoso","Ba\
+re bones":"Só ossos",Fireworks:"Fogos de artifício","Heart glasses":"Óculos de coração","Flower wreath":"Coroa de flores","Freshly hatched":"Recém-nascido","Flower necklace":"\
+Colar de flores","Autumn leaves":"Folhas de outono","Witch hat":"Chapéu de bruxa",Reindeer:"Rena",Green:"Verde",Teal:"Verde-azulado",Amber:"Âmbar",Pink:"Rosa",Violet:"Violeta",Coral:"\
+Coral",Blue:"Azul","Hang from the top":"Pendurar-se lá no alto","Lose the yarn":"Perder o novelo","Blow a bubble":"Soprar uma bolha","Paint something":"Pintar algo","Go fishing":"\
+Ir pescar","Party blower":"Língua de sogra",Glasses:"Óculos","Swings by":"Passa balançando","Someone has been practising on his tail":"Alguém andou treinando com o rabo","Late \
+for something":"Atrasado para alguma coisa","He was in a hurry":"Ele estava com pressa","Taken for a ride":"Levado para passear","They only wanted to say hello":"Só queriam dizer o\
+i","A family outing":"Um passeio em família","The last one is always late":"O último está sempre atrasado","Built on his back":"Construído nas costas dele","It was never going \
+to hold":"Nunca ia aguentar",Boo:"Bu","Something creeps up behind him":"Algo chega de mansinho por trás","Not a fly":"Não é uma mosca","Keep your pointer close to him":"Deixe o \
+ponteiro perto dele","A strange egg":"Um ovo estranho","Who is in there?":"Quem está aí dentro?","Runaway yarn":"Novelo em fuga","It is much bigger than he is":"É bem maior que e\
+le","Snowed under":"Coberto de neve","Give him the Santa hat first":"Primeiro dê a ele o gorro de Natal","Shark?":"Um tubarão?","Look closer":"Olhe melhor","Out of the hat":"Da c\
+artola","He does not know how either":"Ele também não sabe como","Lights out":"Luzes apagadas","Something shiny comes down":"Algo brilhante está descendo","Paper plane":"Avião d\
+e papel","Two of them found your notes":"Dois deles acharam suas anotações","In a soap bubble":"Numa bolha de sabão","Up he goes":"E lá vai ele","Rollo Claus":"Rollo Noel","The\
+ Santa hat on, and presents to bring":"Com o gorro de Natal e presentes para entregar","Eyes in the dark":"Olhos no escuro","Someone is watching you":"Alguém está olhando para você",
+"Solid gold":"Ouro maciço","He is worth more today":"Hoje ele vale mais","That was not a fly":"Aquilo não era uma mosca","He should look before he eats":"Ele devia olhar antes de\
+ comer","That was not a rabbit":"Aquilo não era um coelho","Never trust the hat (1 of 3)":"Nunca confie na cartola (1 de 3)","It has arms":"Tem braços","Never trust the hat (2 of\
+ 3)":"Nunca confie na cartola (2 de 3)","On a spring":"Numa mola","Never trust the hat (3 of 3)":"Nunca confie na cartola (3 de 3)","Takes his time":"Sem pressa nenhuma","Everythin\
+g gets very slow":"Tudo fica muito lento","Something enormous":"Algo enorme","The ground shakes":"O chão treme","Through the pipe":"Pelo cano","It comes out somewhere else":"Ele s\
+ai em outro lugar","Eats all the dots":"Come todos os pontos","Round and hungry":"Redondo e com fome","No internet":"Sem internet","What he does when the connection is gone":"O que\
+ ele faz quando a conexão cai","Secret agent":"Agente secreto","Nobody touches the floor":"Ninguém toca o chão","Well dressed":"Bem-vestido","Try on every hat":"Experimente todo\
+s os chapéus","Never trust the hat":"Nunca confie na cartola","See all three things that live in it":"Veja as três coisas que moram nela","Coffee break":"Pausa para o café","Giv\
+e him 10 coffees":"Dê 10 cafés a ele","Something bit":"Mordeu a isca","See him catch a fish":"Veja-o pegar um peixe","Not his day":"Não é o dia dele","See him catch nothing 5 t\
+imes":"Veja-o não pescar nada 5 vezes","Every colour":"Todas as cores","Try on all of his colours":"Experimente todas as cores dele","Every wildcard is a small surprise.":"Todo cu\
+ringa é uma pequena surpresa.","If in doubt, change colour.":"Na dúvida, mude de cor.","Patience catches the fly.":"A paciência pega a mosca.","A capybara, and the bird that liv\
+es on him":"Uma capivara e o pássaro que mora nela","Slice of melon":"Fatia de melão","Corn cob":"Espiga de milho",Grass:"Capim",Yuzu:"Yuzu","Bowl of tea":"Tigela de chá","Bucke\
+t for a bath":"Balde para um banho","Sheet of music":"Partitura",Ball:"Bola","Water lily":"Vitória-régia",Basket:"Cesta","Just the bird":"Só o pássaro","Yuzu on top":"Yuzu na c\
+abeça","Woolly hats":"Gorros de lã",Scarf:"Cachecol","Santa hats":"Gorros de Natal","Straw hats":"Chapéus de palha","Bath towels":"Toalhas de banho","Garland of flowers":"Guirla\
+nda de flores","Flower crowns":"Coroas de flores","Top hats":"Cartolas","Little bell":"Sininho","Party hats":"Chapéus de festa","Cowboy hats":"Chapéus de caubói",Crowns:"Coroas",
+"Golden bow tie":"Gravata-borboleta dourada","A rose for two":"Uma rosa para dois","Bird's nest":"Ninho de pássaro","Easter basket":"Cesta de Páscoa","Swimming ring":"Boia","Cape\
+ of leaves":"Capa de folhas","Mummy and ghost":"Múmia e fantasma","Frog suits":"Fantasias de sapo","Iron suits":"Armaduras de ferro","Little horns":"Chifrinhos","Lucky pig":"Porqu\
+inho da sorte","A present for you":"Um presente para você",Butterfly:"Borboleta",Bunny:"Coelhinho",Watermelon:"Melancia",Hedgehog:"Ouriço",Sheep:"Ovelha",Brown:"Marrom",Sand:"Are\
+ia",Cocoa:"Cacau",Slate:"Ardósia",Mint:"Menta",Rose:"Rosa",Snow:"Neve","Run a bath":"Preparar um banho","Let the bird sing":"Deixar o pássaro cantar","Balance oranges":"Equilibra\
+r laranjas","Do nothing":"Não fazer nada","Build a tower":"Construir uma torre","The bus is late":"O ônibus está atrasado","Two of them wait in the rain":"Dois deles esperam na \
+chuva","A box of chocolates":"Uma caixa de chocolates","You never know what you are going to get":"Você nunca sabe o que vai pegar","The big one":"A onda grande","He has waited fo\
+r this wave all his life":"Ele esperou essa onda a vida toda","What is he thinking":"No que ele está pensando","Everybody comes to Paris to see him":"Todo mundo vem a Paris para v\
+ê-lo","Adventure is up there":"A aventura está lá em cima","The bird bought a few balloons":"O pássaro comprou uns balões","Two lines at once":"Duas linhas de uma vez","Somebo\
+dy drops things on him, in the right order":"Alguém fica soltando coisas nele, na ordem certa","A visitor from far away":"Um visitante de muito longe","It is black, it is tall and\
+ it says nothing":"É preto, é alto e não diz nada","Pulls up":"Estaciona na frente","He has a car now":"Agora ele tem um carro","One noodle, two ends":"Um macarrão, duas pontas",
+"A beautiful night for a plate of spaghetti":"Uma bela noite para um prato de espaguete","Something is coming":"Algo está vindo","Watch the water in the glass":"Olhe a água no cop\
+o","A present for the city":"Um presente para a cidade","Do not look inside":"Não olhe dentro","An ancient wonder":"Uma maravilha antiga","He has been lying there for a very long \
+time":"Ele está deitado ali há muito tempo","Never looks back":"Nunca olha para trás","Cool capybaras do not":"Capivaras descoladas não olham","Everything is fine":"Está tudo b\
+em","It is a bit warm in here":"Está meio quente aqui dentro","King of the pond":"O rei da lagoa","On the front of a very big ship":"Na proa de um navio muito grande","Everything \
+the light touches":"Tudo o que a luz toca","One day all this will belong to the bird":"Um dia tudo isto será do pássaro",Enlightened:"Iluminado","He has let go of everything":"El\
+e se desapegou de tudo","Slow motion at the beach":"Câmera lenta na praia","He is on duty today":"Hoje ele está de plantão","High noon":"Matar ou morrer","This pond is not big e\
+nough for both":"Esta lagoa é pequena demais para os dois","Dive, dive, dive":"Mergulhar, mergulhar","He goes below":"Lá vai ele para baixo","The tower of yuzus":"A torre de yuzu\
+s","The bird has a plan and he holds still":"O pássaro tem um plano e ele não vai se mexer",Popular:"Popular","The bird told its friends":"O pássaro contou aos amigos","High wat\
+er":"Maré alta","He does not mind at all":"Ele não se importa nem um pouco","One in a hundred":"Um em cem","It rains fruit. Catch the golden one":"Está chovendo fruta. Pegue a do\
+urada","Made friends with the wall":"Fez amizade com a parede","Did not come back alone":"Não voltou sozinho","A snowflake on his nose":"Um floco de neve no nariz","He needs somet\
+hing warm to wear":"Ele precisa de algo quentinho","Snowed in":"Debaixo da neve","Dress him for a whole day in the snow":"Vista-o para um dia inteiro na neve","Squeaky clean":"Limp\
+inho","Run him 10 baths":"Prepare 10 banhos para ele","Tea time":"Hora do chá","Give him 10 bowls of tea":"Dê a ele 10 tigelas de chá","Room for one more":"Lugar para mais um","\
+Open 5 baskets":"Abra 5 cestas","End of discussion":"Fim da discussão","Make him sit down 5 times":"Faça-o sentar 5 vezes","Did not mind":"Não se importou","Star of the show":"A\
+ estrela do show","See five of his famous scenes":"Veja cinco das cenas famosas dele","Every coat":"Todas as pelagens","Hats for two":"Chapéus para dois","It will compile when it \
+compiles.":"Vai compilar quando compilar.","Have you tried sitting in warm water?":"Já tentou sentar em água quente?","The bird says hi.":"O pássaro manda um oi.","No rush.":"Se\
+m pressa.","Everyone is welcome here.":"Todos são bem-vindos aqui.","He is not asleep. He is reviewing.":"Ele não está dormindo. Está revisando.","A goose. He knows what he did":"\
+Um ganso. Ele sabe o que fez","Desktop Goose and Untitled Goose Game":"Desktop Goose e Untitled Goose Game",Bread:"Pão",Fish:"Peixe","Somebody's shoe":"O sapato de alguém","A not\
+e":"Um bilhete",Feather:"Pena","An egg":"Um ovo","Bucket of water":"Balde de água","Your key":"Sua chave","Just feathers":"Só penas","Office tie":"Gravata de escritório","Winter\
+ scarf":"Cachecol de inverno","Sailor hat":"Boina de marinheiro","Glitter top hat":"Cartola brilhante","Love letters":"Cartas de amor","Rain hat and boots":"Chapéu de chuva e botas",
+"Egg shell":"Casca de ovo","Cap and sunglasses":"Boné e óculos escuros","Flat cap and scarf":"Boina e cachecol","Vampire cape":"Capa de vampiro","Bee suit":"Fantasia de abelha","\
+Hero of the night":"Herói da noite",Peacock:"Pavão","Dipped strawberry":"Morango com chocolate",Daisy:"Margarida","Mother hen":"Mamãe galinha",Flamingo:"Flamingo","Fox in disgui\
+se":"Raposa disfarçada","Bed sheet ghost":"Fantasma de lençol",Penguin:"Pinguim","Christmas tree":"Árvore de Natal",White:"Branco",Greylag:"Ganso-bravo",Blossom:"Flor de cerejei\
+ra",Lilac:"Lilás","Black swan":"Cisne negro","Golden goose":"Ganso dourado","Fly a round":"Voar uma volta","Fly into the window":"Voar contra a janela",HONK:"HONK",Dance:"Dançar",
+"Jump in a puddle":"Pular numa poça","Chase somebody":"Perseguir alguém","Honk somebody awake":"Acordar alguém grasnando","Steal a fish":"Roubar um peixe","Somebody's father":"O\
+ pai de alguém","He breathes a bit heavily today":"Hoje ele está respirando meio alto","All the way to the north":"Até lá no norte","A very small boy wants to see the country":"\
+Um menino bem pequeno quer ver o país","Never going to give you up":"Never gonna give you up","You know the rules, and so does he":"Você conhece as regras, e ele também","Here i\
+s Gus":"Olha o Gus aí","The door is locked. That will not stop him":"A porta está trancada. Isso não vai impedi-lo","The crane kick":"O chute da garça","If he does it right, no\
+body can defend":"Se ele fizer direito, ninguém consegue se defender","His precious":"O precioso dele","One ring to honk them all":"Um anel para grasnar a todos","One more try":"M\
+ais uma tentativa","Mind the gap":"Cuidado com o vão","Singing in the puddles":"Cantando nas poças","What a glorious feeling":"Que sensação maravilhosa","Make way":"Abram camin\
+ho","Somebody small has to cross the road":"Alguém pequeno precisa atravessar a rua","King of the skyline":"O rei do arranha-céu","He climbed the tallest building he could find":"\
+Ele subiu no prédio mais alto que achou","A very famous painting":"Um quadro muito famoso","It hangs in Oslo, usually without a goose":"Fica em Oslo, normalmente sem ganso","He ha\
+s your pointer":"Ele pegou seu ponteiro","Do not leave things lying around":"Não deixe coisas por aí","Home delivery":"Entrega em domicílio","He found it on the internet":"Ele a\
+chou na internet","Nobody knows where he got it":"Ninguém sabe onde ele arranjou","Everybody stay calm":"Todo mundo calmo","Just a box":"Só uma caixa","Nothing to see here":"Não \
+há nada para ver aqui","What he sees in the mirror":"O que ele vê no espelho","He is very sure of himself":"Ele tem muita certeza de si","Swan for a day":"Cisne por um dia","He h\
+as always wanted to dance":"Ele sempre quis dançar","Talk to me, goose":"Fale comigo, Goose","He has a need for speed":"Ele precisa de velocidade","Launched at the pigs":"Lançado \
+nos porcos","They took the eggs":"Eles levaram os ovos","It is laughing at you":"Está rindo de você","Something hides in the reeds":"Algo se esconde nos juncos","The golden egg":"\
+O ovo de ouro","An old story, and he is in it":"Uma história antiga, e ele está nela","Wrong flock":"Bando errado","Every autumn they fly past":"Eles passam voando todo outono","\
+The choir":"O coral","They have been practising":"Eles andaram ensaiando","A feather for you":"Uma pena para você","Catch it before it lands":"Pegue antes que caia no chão","Goos\
+e meets wall":"Um ganso encontra uma parede","Higher than geese go":"Mais alto do que os gansos vão","First snow":"Primeira neve","A friend made of snow":"Um amigo de neve",Honk:"\
+Honk","Hear him honk 25 times":"Ouça-o grasnar 25 vezes","Shoe collection":"Coleção de sapatos","Give him 5 shoes":"Dê 5 sapatos a ele","Mother goose":"Mamãe gansa","Hatch 5 e\
+ggs":"Choque 5 ovos","Where are my keys":"Cadê minhas chaves","Let him bury your key 5 times":"Deixe-o enterrar sua chave 5 vezes","Not that kind of flying":"Não esse tipo de voo",
+"A horrible day":"Um dia horrível","See him steal, sneak and wave a knife":"Veja-o furtar, andar de fininho e brandir uma faca","Every feather":"Todas as penas","Honk.":"Honk.","Y\
+our bread or your semicolons.":"Seu pão ou seus pontos e vírgulas.","I moved one of your brackets. Good luck.":"Mudei um dos seus parênteses de lugar. Boa sorte.","It was like t\
+hat when I got here.":"Já estava assim quando cheguei.","Peace was never an option in this meeting.":"A paz nunca foi uma opção nesta reunião.","This desk is mine now.":"Esta m\
+esa agora é minha.","Oh. Right. Wings.":"Ah. É. Asas.","I can FLY?":"Eu sei VOAR?","Meant to do that.":"Foi de propósito.","Nearly forgot.":"Quase esqueci.","Who put that there?":"\
+Quem colocou isso aí?","I meant to do that.":"Eu quis fazer isso.","That air was hard.":"Aquele ar estava duro.","HONK. Move it.":"HONK. Sai.","Nobody saw that.":"Ninguém viu isso\
+.","Our take on DeepSeek: a small whale. Everything you lose is probably in him":"Nossa versão do DeepSeek: uma baleia pequena. Tudo o que você perde deve estar dentro dela","the\
+ DeepSeek whale":"a baleia do DeepSeek",DeepSeek:"DeepSeek","Docker's whale":"a baleia do Docker",Shrimp:"Camarão","Bowl of krill":"Tigela de krill",Kelp:"Alga",Sushi:"Sushi","Ice\
+ cream":"Sorvete",Seashell:"Concha","Message in a bottle":"Mensagem na garrafa","Toy boat":"Barquinho","Rubber duck":"Patinho de borracha",Starfish:"Estrela-do-mar",Anchor:"Âncora",
+Umbrella:"Guarda-chuva","A clam":"Um marisco","Just whale":"Só a baleia","Bow on his tail":"Laço na cauda",Snorkel:"Snorkel","Tail scarf":"Cachecol de cauda","Bobble hat":"Gorro \
+com pompom",Monocle:"Monóculo","Life ring":"Boia salva-vidas","Flowers on his tail":"Flores na cauda","Pirate hat":"Chapéu de pirata",Octopus:"Polvo","Viking helmet":"Capacete vi\
+king","King of whales":"Rei das baleias","Night of fireworks":"Noite de fogos","Cupid, hit by his own arrow":"Cupido, acertado pela própria flecha","Meadow with a bee":"Campina co\
+m uma abelha","Painted egg":"Ovo pintado","Desert island":"Ilha deserta","Toadstool with a snail":"Cogumelo com um caracol",Skeleton:"Esqueleto","New Year rocket":"Foguete de Ano-N\
+ovo","Three heart balloons":"Três balões de coração","Giant tulip":"Tulipa gigante","Straw hat with a cocktail umbrella":"Chapéu de palha com guarda-solzinho","Autumn umbrella":"\
+Guarda-chuva de outono",Gingerbread:"Pão de gengibre","Big green smasher":"Grandão verde e forte","Yellow submarine":"Submarino amarelo",Orca:"Orca",Beluga:"Beluga",Narwhal:"Narv\
+al",Lagoon:"Lagoa","Deep sea":"Mar profundo","There he blows":"Lá vem o jato","Belly flop":"Barrigada","Sing something":"Cantar algo","Face and tail":"Rosto e cauda","Call him Ish\
+mael":"Chamem-no de Ismael","Somebody has been looking for him for years":"Alguém procura por ele há anos","So that is where it went":"Então era aí que estava","He has eaten so\
+mething large":"Ele comeu algo grande","Somebody lives in there":"Alguém mora lá dentro","There is a light on":"Tem uma luz acesa","Oh no, not again":"Ah, não, de novo não","He\
+ gets to think about life, briefly":"Ele tem tempo de pensar na vida, rapidinho","Free at last":"Enfim livre","One big jump, one small friend":"Um grande salto, um pequeno amigo","\
+Over capacity":"Acima da capacidade","Too many people came at once":"Veio gente demais de uma vez","Too much air":"Ar demais","He holds his breath for too long":"Ele prende a respi\
+ração por tempo demais","A song you cannot get rid of":"Uma música que não sai da cabeça","It was everywhere in 2011":"Estava em todo lugar em 2011","It was this big":"Ele era\
+ deste tamanho","He went fishing":"Ele foi pescar","The deepest voice":"A voz mais grave","A great evening at the opera":"Uma grande noite na ópera","Somebody answers":"Alguém res\
+ponde","He sings every night, to nobody":"Ele canta toda noite, para ninguém","You would not like him hungry":"Você não ia gostar dele com fome","Somebody took the last shrimp":"\
+Alguém pegou o último camarão","It works on his back":"Roda nas costas dele","Somebody needed a place to stack things":"Alguém precisava de um lugar para empilhar coisas","The \
+long one":"A comprida","He is waiting for one special piece":"Ele espera uma peça bem específica","Big in the city":"Gigante na cidade","People run, and one helicopter comes":"As\
+ pessoas correm e um helicóptero chega","Somebody speaks whale":"Alguém fala baleiês","A small fish with a big accent":"Um peixinho com um sotaque forte","He used to be a lamp":"\
+Antigamente ele era uma lâmpada","It happens right before the film":"Acontece logo antes do filme","One move":"Um único movimento","An old master taught him to stand on one leg. \
+He has none":"Um velho mestre ensinou a ficar numa perna só. Ele não tem nenhuma","The night bus is late":"O ônibus da noite está atrasado","It rains, and he is not waiting alo\
+ne":"Está chovendo, e ele não espera sozinho","One noodle for two":"Um macarrão para dois","A dinner by candlelight, without the candle":"Um jantar à luz de velas, sem a vela",
+"Walk without rhythm":"Anda sem ritmo","Something moves under the sand":"Algo se mexe debaixo da areia","The call was for him":"A ligação era para ele","Something up there waits \
+for an answer":"Algo lá em cima espera uma resposta","The night whales fly":"A noite em que as baleias voam","It happens once a year, when nobody looks":"Acontece uma vez por ano,\
+ quando ninguém está olhando","Every last bubble":"Até a última bolha","Do not let one of them get away":"Não deixe nenhuma escapar","Whale meets glass":"Uma baleia encontra u\
+m vidro","The sea above the sea":"O mar em cima do mar","It was colder than he thought":"Estava mais frio do que ele pensava","A whale made of snow":"Uma baleia de neve","Thar he b\
+lows":"Lá vai ela soprando","See his fountain 25 times":"Veja o jato dele 25 vezes","Only 40 million to go":"Só faltam 40 milhões","Give him 10 bowls of krill":"Dê a ele 10 tige\
+las de krill","Pen pals":"Amigos por carta","Give him 5 bottles":"Dê 5 garrafas a ele","A whole pod":"O bando inteiro","Open 5 clams":"Abra 5 mariscos","A hat for every wave":"Um \
+chapéu para cada onda","Bath time":"Hora do banho","Give him the duck, the boat and the ball":"Dê a ele o pato, o barco e a bola","Not a flying fish":"Não é um peixe-voador","T\
+hrow him into the glass and into space":"Jogue-o contra o vidro e no espaço","What is in there?":"O que tem lá dentro?","Find out what he has swallowed":"Descubra o que ele engol\
+iu","Seven seas":"Sete mares","It says: send shrimp.":"Diz: mandem camarão.","I ate it. By accident.":"Eu comi. Sem querer.","It is your own message. You wrote it on Tuesday.":"É \
+a sua própria mensagem. Você escreveu na terça.","Dear whale, please give the boat back.":"Cara baleia, por favor, devolva o barco.","It is empty. That is also an answer.":"Está\
+ vazia. Isso também é uma resposta.","I looked into it, deeply. It is deep.":"Pesquisei isso a fundo. É fundo mesmo.","Finally.":"Finalmente.","Our take on Claude: a small block\
+ of clay, solid in every sense":"Nossa versão do Claude: um bloquinho de argila, sólido em todos os sentidos","Claude, and on Clawd, the mascot of Claude Code":"Claude e Clawd, o\
+ mascote do Claude Code",Anthropic:"Anthropic","Loaf of bread":"Pão de forma","Glass of water":"Copo de água",Cheese:"Queijo",Waffle:"Waffle","Hot soup":"Sopa quente","Lump of cl\
+ay":"Bola de argila","Small bricks":"Tijolinhos",Dumbbell:"Haltere","Spirit level":"Nível de bolha","Cup of tea":"Caneca de chá","Yo-yo":"Ioiô",Cactus:"Cacto","Jar of notes":"Po\
+te de bilhetes","Crooked bowl":"Tigela torta","Just clay":"Só argila","Hard hat":"Capacete de obra","Traffic cone":"Cone de trânsito","Chef hat":"Chapéu de chef","Tungsten cube":"\
+Cubo de tungstênio",Sunglasses:"Óculos escuros",Moustache:"Bigode",Medal:"Medalha","String of lights":"Varal de luzes","Two bouncing hearts":"Dois corações salti­tantes","Nest\
+ with a robin":"Ninho com um sabiá","Bitten chocolate bunny":"Coelho de chocolate mordido","Dropped ice cream":"Sorvete caído","Squirrel with an acorn":"Esquilo com uma bolota","\
+Dripping candle":"Vela pingando","Two minutes to midnight":"Dois minutos para a meia-noite","Love letter":"Carta de amor","Window box":"Jardineira","Box of eggs":"Caixa de ovos",Sandcastle:"\
+Castelo de areia","Harvest crate":"Caixote da colheita","Haunted television":"Televisão assombrada","Chimney with a visitor":"Chaminé com visita","Slice of toast":"Fatia de torra\
+da",Shopkeeper:"Lojista","Giant robot":"Robô gigante","Shield captain":"Capitão com um escudo",Clay:"Argila",Sandstone:"Arenito",Moss:"Musgo",Berry:"Amora","Blue china":"Porcelan\
+a azul","Glowing coal":"Carvão em brasa","Drop like a brick":"Cair como um tijolo","Dance sideways":"Dançar de lado","Go and get glazed":"Ir para a esmaltação","Argue with Nimb\
+o":"Discutir com Nimbo","Face and front":"Rosto e frente","Wonder number eight":"A oitava maravilha","One stone was still missing at the top":"Ainda faltava uma pedra bem no topo",
+"The steady hand":"Mão firme","He only takes one. It is always the wrong one":"Ele só pega uma. É sempre a errada","One star, bad copper":"Uma estrela, cobre ruim","The oldest c\
+omplaint in the world has reached him":"A reclamação mais antiga do mundo chegou até ele","Guarded for two thousand years":"Guardado por dois mil anos","He has a lot of cousins \
+under a field":"Ele tem muitos primos debaixo de um campo","The claw has chosen":"A garra escolheu","He looks up, and is full of hope":"Ele olha para cima, cheio de esperança","Th\
+e crabs are gone":"Os caranguejos foram embora","Somebody has to keep the beach dancing":"Alguém tem que manter a praia dançando","His best friend floats away":"O melhor amigo de\
+le vai embora boiando","He has been on the island for too long":"Ele está na ilha há tempo demais","Four red shoes":"Quatro sapatos vermelhos","Follow the road. He has the shoes \
+for it":"Siga a estrada. Ele tem os sapatos para isso","Just another one":"Só mais um","He did not need any education":"Ele não precisava de educação","Good for one coin":"Vale\
+ uma moeda","He hangs around until somebody jumps":"Ele fica por ali até alguém pular","The word on his forehead":"A palavra na testa dele","An old story from Prague":"Uma velha \
+história de Praga","Thinking since 1904":"Pensando desde 1904","He sits down and turns into art":"Ele senta e vira arte","You cannot touch this":"Isto não se toca","The trousers \
+came first":"As calças chegaram primeiro","Forty-three quintillion ways":"Quarenta e três quintilhões de maneiras","And only one of them is right":"E só uma é a certa","The cu\
+be is his friend":"O cubo é amigo dele","Speedy thing goes in, speedy thing comes out":"O que entra rápido sai rápido","Two thousand years later":"Dois mil anos depois","Dig car\
+efully, he is asleep":"Cave com cuidado, ele está dormindo","Who pushed the first one?":"Quem empurrou o primeiro?","It started a long way from here":"Começou muito longe daqui",
+"Harder than it looks":"Mais difícil do que parece","In cartoons it always hits somebody":"Nos desenhos animados sempre cai em cima de alguém","A thousand degrees":"Mil graus","H\
+e goes in dull and comes out shiny":"Entra fosco e sai brilhando","The one with the screen":"Aquele da tela","There is somebody he does not like to talk about":"Tem alguém de quem \
+ele não gosta de falar","A straight tower":"Uma torre reta","Help him, with a steady finger":"Ajude-o, com o dedo firme","Among friends":"Entre amigos","Seen from very far away":"\
+Visto de muito longe","Bricks of snow":"Tijolos de neve","A snowman with corners":"Um boneco de neve com cantos","He never says no":"Ele nunca diz não","Tell him that two and two \
+is five":"Diga a ele que dois mais dois são cinco","Management of a very small shop":"Gerente de uma loja bem pequena","He sells one thing, and it is heavy":"Ele vende uma coisa s\
+ó, e é pesada","For one day he was a bridge":"Um dia ele foi uma ponte","It is long, it is orange, and it is often in the fog":"É comprido, é laranja e vive na neblina","Click,\
+ click":"Clique, claque","See him snap his pincers 25 times":"Veja-o bater as pinças 25 vezes","You are what you eat":"Você é o que você come","Give him 5 lumps of clay":"Dê a \
+ele 5 bolas de argila","Building permit":"Alvará de construção","Give him small bricks 10 times":"Dê a ele tijolinhos 10 vezes","Free hugs":"Abraços grátis","Give him the cac\
+tus 5 times":"Dê o cacto a ele 5 vezes","A flat place for a hat":"Um lugar plano para um chapéu","Flies like a brick":"Voa como um tijolo","Throw him into the wall and into space":"\
+Jogue-o contra a parede e no espaço","Museum piece":"Peça de museu","Find the pyramid, the army, the thinker and the dig":"Encontre a pirâmide, o exército, o pensador e a escavaç\
+ão","Every glaze":"Todos os esmaltes","It says: this side up.":"Diz: este lado para cima.","I kept this one. It is flat.":"Esta eu guardei. É plana.","Measure twice. Then ask som\
+ebody.":"Meça duas vezes. Depois pergunte a alguém.","A list of walls I like. It is long.":"Uma lista de paredes de que gosto. É longa.","Good corners. That is all it says.":"Be\
+los cantos. É só o que diz.","Dear Brick, please get off my foot.":"Caro Brick, por favor, saia do meu pé.","I do not float.":"Eu não flutuo.","Our take on ChatGPT: a small clo\
+ud with a screen for a face":"Nossa versão do ChatGPT: uma nuvem pequena com uma tela no lugar do rosto","ChatGPT, and on the companion in the Codex app":"ChatGPT e o companheiro \
+do aplicativo Codex",OpenAI:"OpenAI",Battery:"Pilha","Charging cable":"Cabo de recarga","Big drop of water":"Gota d'água grande",Doughnut:"Donut","A very small cloud":"Uma nuvem b\
+em pequena","Bottled lightning":"Raio na garrafa","Game pad":"Controle","Power bank":"Bateria portátil",Pinwheel:"Cata-vento","Thirsty plant":"Planta com sede",Camera:"Câmera","O\
+ld chip":"Chip velho","Lost USB stick":"Pen drive perdido","Just cloud":"Só a nuvem","Satellite dish":"Antena parabólica","Bright idea":"Ideia brilhante","Wizard hat":"Chapéu de \
+mago","Certainly not a goblin":"Com certeza não é um goblin",Headset:"Headset","Sticky notes":"Notas adesivas","Lightning earrings":"Brincos de raio","Decorated antlers":"Galhada\
+ decorada","Hit by an arrow":"Acertado por uma flecha","Weather frog":"Sapo do tempo","Three chicks":"Três pintinhos","Flamingo on one leg":"Flamingo numa perna só","Sleepy owl":"\
+Coruja sonolenta","A very small ghost":"Um fantasma bem pequeno","Paper lantern":"Lanterna de papel","Candy floss":"Algodão-doce","End of the rainbow":"Ponta do arco-íris","Bush \
+with hidden eggs":"Arbusto com ovos escondidos","Scoop of ice cream":"Bola de sorvete","Autumn gale":"Ventania de outono","All brain, no jar":"Só cérebro, sem pote","Father Chris\
+tmas":"Papai Noel","King of disco":"Rei da discoteca","Still in the box":"Ainda na caixa","Hero of lightning":"Herói do raio",Sky:"Céu","Fair weather":"Tempo bom",Storm:"Tempesta\
+de",Dusk:"Entardecer",Terminal:"Terminal","Make it rain":"Fazer chover","One thunderclap":"Um trovão","Argue with Brick":"Discutir com Brick","It only wants to help":"Ele só quer \
+ajudar","It looks like you are looking for a secret":"Parece que você está procurando um segredo","The oldest colour of trouble":"A cor mais antiga da encrenca","Have you tried t\
+urning him off and on again?":"Já tentou desligar e ligar de novo?","Get off the phone":"Desligue o telefone","A song from before the internet was quiet":"Uma música de antes de a\
+ internet ficar quieta","A very personal question":"Uma pergunta muito pessoal","He has to prove that he is not one":"Ele precisa provar que não é um","The calmest voice on board":"\
+A voz mais calma a bordo","There is a door he would rather not open":"Tem uma porta que ele prefere não abrir","He will be back":"Ele vai voltar","It gets very hot at the end of t\
+he film":"Fica muito quente no fim do filme","Somebody small needs a lift":"Alguém pequeno precisa de carona","Only the pure of heart can ride him":"Só quem tem o coração puro pod\
+e montar nele","The management":"A direção","He gets a promotion, and a beard":"Ele é promovido e ganha uma barba","A man, a kite and a key":"Um homem, uma pipa e uma chave","A \
+bad day to be outside, a good day for science":"Um dia ruim para sair, um dia bom para a ciência","Four minutes past ten":"Dez e quatro","Somebody needs exactly one bolt of lightn\
+ing":"Alguém precisa de exatamente um raio","There goes the farm":"Adeus, fazenda","He turns round too fast":"Ele se vira rápido demais","And tomorrow, more of him":"E amanhã, ma\
+is dele","It is right after the news":"Vem logo depois do jornal","The wind is from the east":"O vento está vindo do leste","Somebody comes down with a bag and an umbrella":"Algué\
+m desce com uma bolsa e um guarda-chuva","One of the flock":"Um do rebanho","Are they real, or do they run on batteries?":"São de verdade ou funcionam a pilha?","What do you see i\
+n him?":"O que você vê nele?","Lie on the grass and look up":"Deite na grama e olhe para cima","What he runs on":"O que faz ele funcionar","Look behind the screen":"Olhe atrás da\
+ tela","The smallest garden":"O menor jardim","Everybody played it on the bus":"Todo mundo jogava isto no ônibus","That famous night":"Aquela noite famosa","The sky over a small t\
+own, in thick paint":"O céu sobre uma cidadezinha, em tinta grossa","Exactly in the corner":"Bem no canto","Everybody has waited for this in front of a television":"Todo mundo já \
+esperou por isto na frente de uma TV","The one with the corners":"Aquele dos cantos","You have won nothing":"Você não ganhou nada","Close them all, quickly":"Feche todos, rápido",
+"Not a scratch":"Nem um arranhão","Higher than weather goes":"Mais alto do que o tempo vai","It comes out white":"Ele sai branco","An angel with no shoulders":"Um anjo sem ombros",
+"A hard question about a berry":"Uma pergunta difícil sobre uma fruta","He can count. Letters are something else":"Ele sabe contar. Letras são outra história","A word he may not\
+ say":"Uma palavra que ele não pode dizer","He was asked never to talk about them":"Pediram a ele que nunca falasse deles","Bigger is a feeling":"Maior é um sentimento","He has p\
+repared a slide":"Ele preparou um slide","Chance of rain":"Chance de chuva","See him drizzle 25 times":"Veja-o garoar 25 vezes","Accept all":"Aceitar todos","Give him 10 cookies":"\
+Dê a ele 10 biscoitos","Green fingers":"Mão boa para plantas","Give him the plant 5 times":"Dê a planta a ele 5 vezes","High score":"Recorde","Give him the game pad 5 times":"Dê\
+ o controle a ele 5 vezes","Head in the clouds":"Cabeça nas nuvens","Cloud storage":"Armazenamento na nuvem","Born in the nineties":"Nascido nos anos noventa","Find the paperclip,\
+ the blue screen, the phone line and the snake":"Encontre o clipe, a tela azul, a linha telefônica e a cobra","Every kind of weather":"Todo tipo de tempo","It says: out of memory.":"\
+Diz: memória insuficiente.","Holiday pictures. None of them is mine.":"Fotos de férias. Nenhuma é minha.",'A password. It is "password".':"Uma senha. É “senha”.","Final ver\
+sion 2, really final.":"Versão final 2, final mesmo.","It is empty, but it feels backed up.":"Está vazio, mas se sente com backup.","One file: read me. I did.":"Um arquivo: leia-\
+me. Pronto.","I made this.":"Fui eu que fiz.","No.":"Não.","It was blinking.":"Estava piscando.","And now there are none.":"E agora não sobrou nenhum.","WHO is small?":"QUEM é pe\
+queno?","Wish received. I put it at the top of the queue.":"Pedido recebido. Vou pôr no começo da fila.","Granted. Allow three to five eons for delivery.":"Concedido. Prazo de en\
+trega: de três a cinco éons.","Game over. 00288":"Game over. 00288","A five!":"Toca aqui!","He is teething.":"Os dentes dele estão nascendo.","Good wall.":"Bela parede.","He was\
+ up there too.":"Ele também estava lá em cima.","That one was a copy. Yours is boring.":"Aquele era uma cópia. O seu é chato.","Wrong flock.":"Bando errado.","You can keep it. \
+I have hundreds.":"Pode ficar com ela. Tenho centenas.","Houston, honk.":"Houston, honk.","Somebody ate my last shrimp.":"Alguém comeu meu último camarão.","MOBY SMASH.":"MOBY E\
+SMAGA.","It was me. I ate it.":"Fui eu. Eu comi.","It only wanted to hear the song.":"Ele só queria ouvir a música.","Do not tell the goose.":"Não conte ao ganso.","# of #. The \
+rest got away.":"# de #. As outras escaparam.","Those were my best bubbles.":"Eram as minhas melhores bolhas.","All of them. I am a little bit proud.":"Todas. Estou um tiquinho org\
+ulhoso.","There is glass here. There is always glass.":"Tem vidro aqui. Sempre tem vidro.","It is just like the sea. But nobody has shrimp.":"É igualzinho ao mar. Mas ninguém tem c\
+amarão.","Left a bit. No, the other left.":"Um pouco para a esquerda. Não, a outra esquerda.","And I am the last stone.":"E eu sou a última pedra.","Nobody told me that it was t\
+aken.":"Ninguém me disse que estava ocupado.","Four thousand years, and he still pays no rent.":"Quatro mil anos e ele ainda não paga aluguel.","It is coming. Look happy.":"Está \
+vindo. Façam cara de feliz.","Careful. I am not a prize. Not yet.":"Cuidado. Eu não sou um prêmio. Ainda.","It has chosen the floor.":"Ela escolheu o chão.","He goes to a bette\
+r place.":"Ele vai para um lugar melhor.","My turn.":"Minha vez.","I weigh more than the machine. Everybody is free.":"Peso mais que a máquina. Todo mundo livre.","I weigh more th\
+an the machine.":"Peso mais que a máquina.","The music has stopped.":"A música parou.","He has not noticed.":"Ele não percebeu.","Fine. One more.":"Tá bom. Mais um.","Do not to\
+uch anything.":"Não toque em nada.","Who was that?":"Quem era?","It was never anybody.":"Nunca foi ninguém.","One of them moved.":"Um deles se mexeu.","Click, and it falls. Stack\
+ them straight.":"Clique e ele cai. Empilhe direitinho.","# of #. I would not live in it.":"# de #. Eu não moraria aí.","That is not a tower. That is gravel.":"Isso não é uma tor\
+re. É cascalho.","Good enough to live in.":"Bom o bastante para morar.","Straight. I am moving in.":"Reta. Vou me mudar para cá.","It leans. People will come and take pictures.":"\
+Está torta. As pessoas virão tirar fotos.","He is not even here. That is so like him.":"Ele nem está aqui. Bem a cara dele.","I was here first.":"Eu estava aqui primeiro.","Same\
+ time?":"Na mesma hora?","This changes nothing.":"Isto não muda nada.","Hello, wall. You look well.":"Oi, parede. Você está ótima.","From up there you can see one thing that pe\
+ople built. It was me.":"Lá de cima dá para ver uma coisa feita por gente. Era eu.","It got out.":"Ele fugiu.","It bit me. New high score, though.":"Ele me mordeu. Mas novo recor\
+de.","I feel fast today.":"Hoje me sinto rápido.","Do not ask who does the work.":"Não pergunte quem faz o trabalho.","Turned me off and on again. A classic.":"Me desligou e ligo\
+u de novo. Clássico.","And what do you want?":"E você, o que quer?","Promoted.":"Promovido.","I only clicked on one thing.":"Eu só cliquei numa coisa.","# of #. I have a new too\
+lbar now.":"# de #. Agora tenho uma barra de ferramentas nova.","I have won eleven telephones.":"Ganhei onze telefones.","All closed. You are my firewall.":"Todos fechados. Você é \
+meu firewall.","The corner!":"O canto!","He is offline. Typical.":"Ele está offline. Típico.","Nice corners.":"Belos cantos.","Nice weather.":"Tempo bom.","That tickled.":"Isso f\
+ez cócegas.","We never speak of this.":"A gente não fala nisso.","My screen is fine. Nobody asked, but it is fine.":"Minha tela está bem. Ninguém perguntou, mas está bem.","Up\
+ there I am just fog.":"Lá em cima eu sou só neblina.","Why did the magma leave the volcano? It needed to vent.":"Por que o magma saiu do vulcão? Precisava desabafar.","I would \
+tell you a joke about sediment, but it takes ages to settle.":"Eu contaria uma piada de sedimento, mas ela demora eras para assentar.","What does a rock call its best friend? A bou\
+lder brother.":"Como uma pedra chama o melhor amigo? Meu parceiro de pedra.","My favourite music? Rock. My second favourite? Slower rock.":"Minha música favorita? Rock. A segunda? \
+Rock lento.","I am not lazy. I am igneously resting.":"Não sou preguiçoso. Estou petrificado.","Typical.":"Típico.","I knew it.":"Eu sabia.","Again?":"De novo?","Hm.":"Hum.","Oh\
+.":"Oh.","Hey!":"Ei!","Not me!":"Não fui eu!","Ha!":"Ha!","Ohhh!":"Ohhh!","Aha!":"Arrá!","Really?":"Sério?","Case closed.":"Caso encerrado.","Need help?":"Precisa de ajuda?","So\
+rry!":"Desculpa!","Oops!":"Ops!","Oh no!":"Ah, não!","Good morning…":"Bom dia…","Yum!":"Nham!","BOO!":"BU!","That is two coins.":"São duas moedas.","I nearly had it. Since 19\
+04.":"Quase consegui. Desde 1904.","The moon is a lamp.":"A lua é uma lâmpada.","You owe me ten coins.":"Você me deve dez moedas.","You are always wrong.":"Você está sempre erra\
+do.","Three.":"Três.","Two.":"Dois.","Only for the pure of heart.":"Só para quem tem o coração puro.","Four.":"Quatro.","Five.":"Cinco.","That one is a bin.":"Aquele é uma lixe\
+ira.","It has a hat.":"Tem um chapéu.","It was never three.":"Nunca foram três.","Finally we agree.":"Finalmente concordamos.","I am a brick.":"Eu sou um tijolo.","I am the weath\
+er.":"Eu sou o tempo.","Was that the second one?":"Esse foi o segundo?","Missed again.":"Errei de novo.","Missed.":"Errei.","Got it!":"Peguei!","It was THIS big!":"Era DESTE tamanh\
+o!","Me?!":"Eu?!","It was YOU!":"Foi VOCÊ!","Our take on OpenCode: a small house on two legs, and somebody is home":"Nossa versão do OpenCode: uma casinha com duas pernas, e tem a\
+lguém em casa","the OpenCode logo":"o logotipo do OpenCode","the OpenCode project":"o projeto OpenCode","We have a pool now.":"Agora a gente tem piscina.","Pie from the window sil\
+l":"Torta do parapeito","Very big pickle":"Picles enorme",Sandwich:"Sanduíche","Soup of the day":"Sopa do dia","Noodles to take away":"Macarrão para viagem",Telescope:"Telescópio",
+"Watering can":"Regador","His own key":"A chave dele","Welcome mat":"Capacho",Record:"Disco","Lost domino":"Dominó perdido","Just the house":"Só a casa",Weathercock:"Cata-vento",
+Aerial:"Antena","A cat on the roof":"Um gato no telhado","Washing day":"Dia de lavar roupa","House number":"Número da casa",Curtains:"Cortinas",Ivy:"Hera","Open for business":"Abe\
+rto ao público","Somebody is stuck in the chimney":"Tem alguém preso na chaminé",Wreath:"Guirlanda","Lucky horseshoe":"Ferradura da sorte",Lovebirds:"Pombinhos","Stork and nest":"\
+Cegonha e ninho","Easter ears":"Orelhas de Páscoa",Parasol:"Guarda-sol","Swallows, about to leave":"Andorinhas de partida","She missed the turn":"Ela errou a curva","Firework stan\
+d":"Suporte de fogos","Love lock":"Cadeado do amor",Birdhouse:"Casinha de passarinho","Easter rabbit":"Coelho da Páscoa","Beach hut":"Cabana de praia","Tree house":"Casa na árvore",
+"Haunted house":"Casa assombrada",Igloo:"Iglu","Gingerbread house":"Casa de gengibre","Arcade machine":"Fliperama","Fridge with a light in it":"Geladeira com luz dentro","Safe hous\
+e":"Casa-cofre",Paper:"Papel",Night:"Noite",Oak:"Carvalho",Barn:"Celeiro",Harbour:"Porto",Plum:"Ameixa",Gold:"Ouro","Have somebody in":"Receber alguém","Throw a house party":"Dar \
+uma festa em casa","Take the train":"Pegar o trem","Play the accordion":"Tocar acordeão","Clear the path":"Limpar o caminho","Declare himself open":"Declarar-se aberto","He sees i\
+t now":"Agora ele enxerga","It is raining, but only in there, and it is green":"Está chovendo, mas só lá dentro, e é verde","A light for the ships":"Uma luz para os navios","So\
+mebody out there is looking for the way home":"Lá fora alguém procura o caminho de casa","How do I leave this":"Como é que sai disso","It is easy to get in":"Entrar é fácil","\
+The magic word":"A palavra mágica","You have to ask properly":"Tem que pedir direito","Now there are two":"Agora são dois","Open source means that anybody may do this to him":"Có\
+digo aberto quer dizer que qualquer um pode fazer isso com ele","Bigger on the inside":"Maior por dentro","How many fit in there?":"Quantos cabem lá dentro?","On chicken legs":"Co\
+m pés de galinha","He has a relative in the woods":"Ele tem um parente na floresta","Huff, and also puff":"Soprar, e também bufar","His third cousin was made of straw":"O primo d\
+e terceiro grau dele era de palha","Across the courtyard":"Do outro lado do pátio","It is hot, he has nothing to do, and there are other windows":"Está calor, ele não tem nada par\
+a fazer, e há outras janelas","One of these times":"Uma hora vai","He is quicker than a hammer":"Ele é mais rápido que um martelo","He is behind you":"Ele está atrás de você",
+"The window is just the right size for a small theatre":"A janela tem o tamanho certo para um teatrinho","The window seat":"O lugar na janela","Not every house stays where it is":"\
+Nem toda casa fica no lugar","There are other tenants":"Há outros inquilinos","Going up?":"Sobe?","Forty degrees":"Quarenta graus","Somebody has to do the washing":"Alguém tem que\
+ lavar a roupa","Indoor pool":"Piscina coberta","He left the tap running":"Ele deixou a torneira aberta","Whatever this is":"Seja lá o que for isto","Somebody painted him with an \
+apple in the way":"Alguém o pintou com uma maçã na frente","All the way down":"Até o fundo","What does a house with somebody in it have in it?":"O que há dentro de uma casa com\
+ alguém dentro?","Wait for it":"Espera só","There is a handle on the side, and a tune you know":"Há uma manivela do lado e uma música que você conhece","Read it before you pre\
+ss enter":"Leia antes de apertar Enter","The shortest way to a very big garden":"O caminho mais curto para um jardim enorme","The best colleague he has":"O melhor colega dele","It \
+never says a word, and it is always right":"Nunca diz uma palavra e sempre tem razão","Yes, it runs on him":"Sim, roda nele","It runs on everything with a screen":"Roda em tudo qu\
+e tem tela","Can we have it back?":"Pode devolver pra gente?","The children next door have a good left foot":"As crianças do lado têm uma boa canhota",Wherefore:"Por que és tu?",
+"A window, a moon, and somebody below with a lute":"Uma janela, uma lua e alguém lá embaixo com um alaúde","We missed you today":"Não encontramos você hoje","He was in the who\
+le day":"Ele ficou em casa o dia todo","Semi-detached":"Casa geminada","A room with a view":"Um quarto com vista","One for every day":"Uma para cada dia","Dress him warmly, and cou\
+nt to twenty-four":"Agasalhe-o e conte até vinte e quatro","Through the wardrobe":"Pelo guarda-roupa","In the cold months the wardrobe is longer than it looks":"Nos meses frios o \
+guarda-roupa é mais fundo do que parece","Left out to cool":"Deixada para esfriar","Give him 10 pies":"Dê a ele 10 tortas","Ding dong ditch":"Tocar e correr","Ring his doorbell 2\
+5 times":"Toque a campainha dele 25 vezes","Open house":"Casa aberta","Give him the welcome mat 5 times":"Dê a ele o capacho 5 vezes","Best kept window box":"A jardineira mais bem\
+ cuidada","Give him the watering can 5 times":"Dê a ele o regador 5 vezes","Under one roof":"Sob o mesmo teto","Try on everything for the roof":"Experimente tudo o que há para o t\
+elhado","Moving house":"De mudança","Read the manual":"Leia o manual","Find how to leave, how to ask, the other one and the empty lot":"Encontre como sair, como pedir, o outro e o\
+ terreno vazio","Seven coats of paint":"Sete demãos de tinta","On the roof":"No telhado","On the front":"Na fachada","It ends well. They get a bigger kitchen.":"Termina bem. Eles \
+ganham uma cozinha maior.","Chapter one: the door. Chapter two: the window.":"Capítulo um: a porta. Capítulo dois: a janela.","The butler lived in the wall the whole time.":"O mo\
+rdomo morava na parede o tempo todo.","A thriller about damp. I could not put it down.":"Um suspense sobre umidade. Não consegui largar.","It says: location, location, location.":"\
+Está escrito: localização, localização, localização.","The cat did it. The one on the roof.":"Foi o gato. O do telhado.","$! Behind you!":"$! Atrás de você!","Come in and \
+sit down.":"Entre e sente-se.","I saw everything.":"Eu vi tudo.","I had the light on.":"Eu estava com a luz acesa.","It is open. Mind the step.":"Está aberto. Cuidado com o degrau.",
+"That was two tickets.":"Foram duas passagens.","That was not the bathroom.":"Aquilo não era o banheiro.","There is somebody in here.":"Tem gente aqui.","Semi-detached. Very sough\
+t after.":"Geminada. Muito procurada.","Lovely view up there. Terrible heating.":"Bela vista lá em cima. Aquecimento péssimo.","And no neighbours at all.":"E nenhum vizinho.","No\
+body about. More soup for me.":"Ninguém. Mais sopa para mim.","Is this a bad time?":"Cheguei em má hora?","Never. Mind the step.":"Nunca. Cuidado com o degrau.","This one is for \
+you. It is not a hat. I checked.":"Este é para você. Não é um chapéu. Eu conferi.","A small surprise, and it has your name on it.":"Uma pequena surpresa, e tem o seu nome nela\
+.","No rush. But there is a parcel for you.":"Sem pressa. Mas tem um pacote para você.","Honk. Your parcel. I only bit it once.":"Honk. Seu pacote. Só mordi uma vez.","Your parce\
+l. I did not swallow it. It was hard.":"Seu pacote. Eu não engoli. Foi difícil.","A parcel for you. Very good corners.":"Um pacote para você. Ótimos cantos.","Air mail for you.":"\
+Correio aéreo para você.","It did not fit through my door. So it must be yours.":"Não passou pela minha porta. Então deve ser seu.","A parcel for you!":"Um pacote para você!",
+"A dragon! Stand behind me!":"Um dragão! Fiquem atrás de mim!","Woof!":"Au!","Shoo!":"Xô!","That is not my lance.":"Essa não é a minha lança.","Good boy.":"Bom menino.","Oh! \
+The king!":"Oh! O rei!","Halt! Who went there?":"Alto! Quem passou aí?","Halt! Who goes there?":"Alto! Quem vem lá?","Oh, it is you. You may pass.":"Ah, é você. Pode passar.","\
+Me!":"Eu!","Arise! From now on you are a knight.":"Levante-se! A partir de agora você é um cavaleiro.","Fortune cookie":"Biscoito da sorte","Paper hat":"Chapéu de papel","Palett\
+e cookie":"Biscoito paleta","Paper clip":"Clipe",Beret:"Boina","Memory stick":"Pente de memória","Little fan":"Pequeno ventilador","Use every kind of thing you are given":"Use cad\
+a tipo de coisa que você ganhar","Click 100 times":"Clique 100 vezes","Break off 10 naps":"Interrompa 10 cochilos","Team work":"Trabalho em equipe","Hat trick":"Truque do chapéu",
+"Photo finish":"Foto de chegada","Win a race":"Vença uma corrida","Safe hands":"Mãos seguras","Save a shot at the goal":"Defenda um chute a gol",Encore:"Bis","Play in the band":"\
+Toque na banda","Top heavy":"Pesado em cima","Be part of a tower":"Faça parte de uma torre","To the rescue":"Ao resgate","Be heroes together":"Sejam heróis juntos","One more page":"\
+Só mais uma página","Listen to a story together":"Ouçam uma história juntos","Round the fire":"Em volta do fogo","Sit at the campfire with the others":"Sente-se à fogueira com \
+os outros","A nest":"Um ninho","That is MY nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?",
+"Mine.":"Meu.","Still warm. Disgusting.":"Ainda está quente. Que nojo.","As it should be.":"Como deve ser.","Then nobody gets it.":"Então não fica para ninguém.","My nest, my r\
+ules.":"Meu ninho, minhas regras.","Fine. I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"Eu posso esperar.","I was just leaving.":"Eu já estava de saída.","Hm\
+. Nobody.":"Hum. Ninguém.","A mallard with manners. He brings back what Gus took":"Um pato-real com bons modos. Ele devolve o que o Gus pegou","At last, a proper pond.":"Finalment\
+e, um lago de verdade.",Peas:"Ervilhas","Cucumber sandwich":"Sanduíche de pepino","Cherry tart":"Tortinha de cereja","His post":"O correio dele","Long novel":"Romance longo","Flat\
+ stone":"Pedra chata","Paper boat":"Barco de papel","Croquet ball":"Bola de croqué",Brush:"Escova",Cravat:"Lenço de pescoço",Pearls:"Pérolas","Bowler hat":"Chapéu-coco",Cap:"B\
+oné",Deerstalker:"Boné de detetive","Straw boater":"Chapéu de palha",Sparkler:"Estrelinha","A rose, held with care":"Uma rosa, segurada com cuidado","A frog who likes it there":"\
+Um sapo que gosta de ficar ali","Egg cosy":"Capa de ovo","Knotted handkerchief":"Lenço com nós","A leaf that fell on him":"Uma folha que caiu nele","A bat, asleep":"Um morcego do\
+rmindo","Bottle of bubbly":"Garrafa de espumante","Jack of hearts":"Valete de copas","A whole pond":"Um lago inteiro",Carrot:"Cenoura","Bathing suit of 1900":"Traje de banho de 190\
+0",Scarecrow:"Espantalho",Phantom:"Fantasma",Nutcracker:"Quebra-nozes","Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"Ás da aviação","Swan, one day":"Cisne, um dia","The \
+masked mallard":"O pato mascarado","Real devil":"Diabo de verdade","Duke with a wig":"Duque de peruca",Mallard:"Pato-real","Brown, like his mother":"Marrom, como a mãe",Tufted:"Za\
+rro-negrinha",Mandarin:"Mandarim","Play the violin":"Tocar violino","Be the devil for once":"Ser o diabo por uma vez","Dive in":"Mergulhar","Walk the red carpet":"Andar no tapete v\
+ermelho","Have tea":"Tomar chá","Throw down the glove":"Jogar a luva","Share his bread":"Dividir o pão","Bring back what Gus took":"Devolver o que o Gus pegou","Duck, or rabbit":"\
+Pato ou coelho","An old picture has two answers":"Um desenho antigo tem duas respostas","Made in 1739":"Feito em 1739","Somebody in France built one that could eat":"Alguém na Fran\
+ça construiu um que comia","Lost at sea":"Perdido no mar","A ship lost a box in 1992, and they are still arriving":"Um navio perdeu uma caixa em 1992, e eles ainda estão chegando",
+"Number seven":"Número sete","There is a game like this at the fair":"Tem um jogo assim no parque de diversões","A dip before breakfast":"Um mergulho antes do café","Some people\
+ keep it in the bank. He swims in it":"Tem gente que guarda no banco. Ele nada nele","The name is Dunk":"Meu nome é Dunk","Shaken, and he would rather not have been":"Batido, e el\
+e preferia que não","She does not say much":"Ela não fala muito","He has met somebody. She is a bit wooden":"Ele conheceu alguém. Ela é meio de madeira","The case of the wet fe\
+et":"O caso dos pés molhados","Somebody has been here, and left tracks":"Alguém esteve aqui e deixou pegadas","The last plane":"O último avião","There is fog, and somebody has \
+to stay":"Tem neblina, e alguém precisa ficar",Manners:"Bons modos","He never goes out without his umbrella":"Ele nunca sai sem o guarda-chuva","He went for a swim":"Ele foi nadar",
+"It is a hot day in Derbyshire":"É um dia quente em Derbyshire","One more song":"Só mais uma música","The water is rising, and he plays on":"A água sobe, e ele continua tocando",
+"There was room for two":"Havia lugar para dois","It is only a door, but it floats":"É só uma porta, mas flutua","The other Dunk":"O outro Dunk","Even a gentleman has another sid\
+e. He keeps it in a bottle":"Até um cavalheiro tem outro lado. Ele guarda o dele numa garrafa","The dance of the rolls":"A dança dos pãezinhos","Two forks, two rolls, and time u\
+ntil dinner":"Dois garfos, dois pãezinhos e tempo até o jantar","A perfectly normal walk":"Um jeito de andar perfeitamente normal","There is a ministry for this":"Existe um minis\
+tério para isso","No room, no room":"Não tem lugar, não tem lugar","It is always six o'clock there":"Lá são sempre seis horas","After you":"Você primeiro","There is a puddle \
+in the way of somebody small":"Tem uma poça no caminho de alguém pequeno","Things fall down":"As coisas caem","He sits under a tree and thinks of nothing":"Ele se senta debaixo d\
+e uma árvore e não pensa em nada","A mistake on the sign":"Um erro na placa","It is the season for something. But for what?":"É temporada de alguma coisa. Mas de quê?","The mos\
+t famous photograph":"A fotografia mais famosa","Something has been seen in the loch":"Viram alguma coisa no lago","That is the question":"Eis a questão","He has an egg, a collar \
+and a great deal to say":"Ele tem um ovo, uma gola e muito a dizer","The wind has turned":"O vento mudou","When it does, he takes his umbrella and goes":"Quando muda, ele pega o gu\
+arda-chuva e vai embora","Every day at eleven":"Todo dia às onze","It starts at the lift and ends at the fountain":"Começa no elevador e termina na fonte","Good heavens":"Santo D\
+eus","Something large and yellow is in the harbour":"Tem uma coisa grande e amarela no porto","Somebody said duck":"Alguém disse pato","Higher than ducks go":"Mais alto do que os \
+patos vão","One of a kind":"Único no mundo","He needs something warm to wear, and a moment":"Ele precisa de uma roupa quente e de um momento","The same, in white":"O mesmo, em br\
+anco","Dress him for the snow, and he has company soon":"Vista-o para a neve, e logo ele terá companhia","It was a puddle yesterday":"Ontem era uma poça","He needs something warm\
+ to wear, and he should have looked first":"Ele precisa de uma roupa quente, e devia ter olhado antes","When the clock strikes twelve":"Quando o relógio bate meia-noite","Dress hi\
+m warmly, and wait until the toys wake up":"Agasalhe-o bem e espere os brinquedos acordarem","One, two, three, and bow":"Um, dois, três e reverência","A duke has to know the step\
+s":"Um duque tem que saber os passos","Lost and found":"Achados e perdidos","Let him bring back your key 5 times":"Deixe-o devolver a sua chave 5 vezes","Better than bread":"Melhor\
+ que pão","Give him 10 helpings of peas":"Dê a ele 10 porções de ervilhas","Yours sincerely":"Atenciosamente","Give him his post 5 times":"Entregue o correio dele 5 vezes","Tea\
+ at four":"Chá das quatro","Have tea with him 10 times":"Tome chá com ele 10 vezes","I beg your pardon":"Peço perdão","A life at sea":"Uma vida no mar","See him with the band, \
+on the door and among the lost ones":"Veja-o com a banda, na porta e entre os perdidos","He takes it off to nobody":"Ele não o tira para ninguém","Every duck on the pond":"Todos \
+os patos do lago","Dear sir, your goose is in my pond again.":"Prezado senhor, o seu ganso está no meu lago de novo.","My aunt writes. She has been to a lake.":"Minha tia escreveu\
+. Ela esteve num lago.","They thank me for the shoe. It was no trouble.":"Estão me agradecendo pelo sapato. Não foi incômodo.","With the kindest regards, and one feather.":"Com \
+os melhores cumprimentos e uma pena.","An invitation! It says to bring no bread.":"Um convite! Diz para não levar pão.","It is from Gus. It says honk.":"É do Gus. Diz honk.","Th\
+is came for you. I have not opened it.":"Isto chegou para você. Eu não abri.","I signed for it. I hope that was all right.":"Eu assinei o recebimento. Espero que não tenha proble\
+ma.","Ah yes. Wings.":"Ah, sim. Asas.","I beg your pardon!":"Como disse?!","No harm done.":"Não foi nada.","That was on purpose, was it?":"Isso foi de propósito, não foi?","Oh?":"\
+Oh?","Pardon me! Behind you!":"Com licença! Atrás de você!","Are you hurt?":"Você se machucou?","Gus. Really.":"Gus. Francamente.","Well played.":"Bem jogado.","Sir, this canno\
+t go on.":"Senhor, isto não pode continuar.","I brought a second one.":"Eu trouxe outra.","I shall take that as an apology.":"Vou considerar isso um pedido de desculpas.","Would y\
+ou care for some bread?":"Você aceita um pouco de pão?","Please, have mine as well.":"Por favor, fique com o meu também.","Why?":"Por quê?","I have time.":"Eu tenho tempo.","Th\
+ank you, Gus.":"Obrigado, Gus.",Gus:"Gus","I believe this is yours.":"Acho que isto é seu.","Same time tomorrow.":"Amanhã, no mesmo horário.","Good heavens.":"Santo Deus.","Love\
+ly chap. Hardly said a word.":"Sujeito adorável. Mal disse uma palavra.","Somebody said duck. I said: yes?":"Alguém disse pato. Eu disse: pois não?","One does feel rather small \
+up there.":"A gente se sente bem pequeno lá em cima.","I waved. Nobody was in.":"Eu acenei. Não tinha ninguém em casa.","Oh, a pond!":"Oh, um lago!","It was three centimetres de\
+ep.":"Tinha três centímetros de profundidade.","A llama who sees nothing, and knows the way":"Uma lhama que não vê nada e sabe o caminho","Is it raining?":"Está chovendo?",Hay:"\
+Feno",Popcorn:"Pipoca",Comb:"Pente","Hair clip":"Presilha",Torch:"Lanterna","Thick book":"Livro grosso",Dart:"Dardo","Pan pipes":"Flauta de Pã","Old map":"Mapa velho","Just wool":"\
+Só lã",Bell:"Sininho",Tie:"Gravata",Pompoms:"Pompons","Sunglasses, to be safe":"Óculos escuros, por precaução",Bow:"Laço",Lampshade:"Cúpula de abajur",Curlers:"Bobes",Headlamp:"\
+Lanterna de cabeça","Hat from the Andes":"Gorro dos Andes","A bird who lives there now":"Um pássaro que agora mora ali","More ears":"Mais orelhas","Acorn cap":"Chapéu de bolota",
+"Mirror ball":"Globo espelhado",Bee:"Abelha","Easter egg":"Ovo de Páscoa","Ghost, holes in the wrong place":"Fantasma, com os furos no lugar errado","Rug from the old palace":"Tap\
+ete do velho palácio","Fresh from the barber":"Recém-saído do barbeiro","In disguise":"Disfarçado",Piñata:"Pinhata",Astronaut:"Astronauta","Captain Whatsthat":"Capitão Oqueéis\
+so","The guard":"O guarda",Rust:"Ferrugem",Cream:"Creme","Milk and chocolate":"Leite e chocolate",Grey:"Cinza",Coal:"Carvão","Play the pan pipes":"Tocar a flauta de Pã","Get the \
+carpet out":"Pegar o tapete","Sing the king's songs":"Cantar as músicas do rei",Spit:"Cuspir","Show us your eyes":"Mostre os olhos","Walk backwards":"Andar de costas","Lead the wa\
+y":"Ir na frente","Say hello to somebody":"Cumprimentar alguém","Play blind man's buff":"Brincar de cabra-cega","Aim at nobody":"Mirar em ninguém","A relative of somebody":"Paren\
+te de alguém","Some families have one like this, and nobody can follow a word":"Algumas famílias têm um assim, e ninguém entende uma palavra","He used to be somebody":"Ele já f\
+oi alguém","He was important once, until he drank from the wrong bottle":"Já foi importante, até beber da garrafa errada","The best player of 1997":"O melhor jogador de 1997","I\
+t really was good at one thing, and it was not kind to him":"Era muito bom em uma coisa, e não foi gentil com ele","Those responsible":"Os responsáveis","They have been replaced \
+at great expense":"Foram substituídos a um custo enorme","Such a drama":"Que drama","Every group chat has one of these":"Todo grupo de conversa tem um desses","Which way?":"Para q\
+ue lado?","A doctor who talked to animals knew one with two heads":"Um doutor que falava com os animais conhecia um de duas cabeças","Blind, as it should be":"Cega, como deve ser",
+"She stands on the courthouse, and she can't see either":"Ela fica no alto do tribunal e também não enxerga","Three goes":"Três tentativas","There is a party, and something colo\
+urful hangs over it":"Tem uma festa, e algo colorido pendurado em cima dela","Across the road":"Do outro lado da rua","Four of them, a zebra crossing, and a street in London":"Quat\
+ro deles, uma faixa de pedestres e uma rua em Londres","They came for the ruins":"Vieram pelas ruínas","A famous old city in the mountains. Somebody is in the way":"Uma famosa cid\
+ade antiga nas montanhas. Alguém está na frente","It still flies":"Ainda voa","It is somewhere under his fringe, rolled up":"Está em algum lugar embaixo da franja, enrolado","So\
+mebody had to":"Alguém tinha que fazer","Has the floor always been so clean?":"O chão sempre foi tão limpo?","Let it down":"Jogue as tranças","There is a tower without stairs":"\
+Existe uma torre sem escada","Only the ends, please":"Só as pontas, por favor","It would take somebody small, and very quick":"Precisaria de alguém pequeno e muito rápido","Nobo\
+dy told him":"Ninguém avisou","You only fall once you look down":"Você só cai quando olha para baixo","A nice quiet walk":"Um passeio tranquilo","He has never had an accident, h\
+e says":"Ele nunca sofreu um acidente, diz ele","More of it":"Mais disso","There is a fever, and only one thing helps":"Existe uma febre, e só uma coisa ajuda","He has left the bu\
+ilding":"Ele deixou o prédio","That fringe goes the other way, too":"Essa franja também vai para o outro lado","One loose end":"Um fio solto","It should have been left alone":"Er\
+a melhor não ter mexido","This town is not big enough for him and a cactus":"Esta cidade é pequena demais para ele e um cacto","Somebody was born, and everybody has to see it":"A\
+lguém nasceu, e todo mundo tem que ver","Without looking":"Sem olhar","Grandmasters do it with a blindfold":"Grandes mestres fazem isso de olhos vendados","The first line, please":"\
+A primeira linha, por favor","He has an appointment about his eyes":"Ele tem consulta por causa dos olhos","Pin it on":"Prenda o rabo","A game for birthdays, and he is good at the \
+first half":"Uma brincadeira de aniversário, e na primeira metade ele vai bem","It was dark up there":"Estava escuro lá em cima","One landed on him":"Um deles pousou nele","Every\
+ single gate":"Cada uma das portas","Dress him for the snow, and keep out of the way":"Vista-o para a neve e saia da frente","They told him not to":"Disseram para ele não fazer iss\
+o","Something warm to wear, a lamp post, and hard frost":"Uma roupa quente, um poste e muito frio","On duty":"De serviço","They are not allowed to laugh":"Eles não podem rir","It\
+ is in there somewhere":"Está ali dentro, em algum lugar","Give him a comb 5 times":"Dê um pente a ele 5 vezes","It tickles":"Faz cócegas","Feed him 10 cactuses":"Dê 10 cactos p\
+ara ele comer","So that is what it looks like":"Então é assim que é","Give him a hair clip 5 times":"Dê uma presilha a ele 5 vezes","From the high mountains":"Das altas montanh\
+as","Have him play the pan pipes 10 times":"Faça-o tocar a flauta de Pã 10 vezes","What was that?":"O que foi isso?","With his eyes shut":"De olhos fechados","See him play chess,\
+ judge and swing a stick":"Veja-o jogar xadrez, julgar e brandir um pau","He says they all look the same":"Ele diz que são todos iguais","The whole herd":"O rebanho inteiro","It s\
+mells like a sad ending.":"Tem cheiro de final triste.","Chapter one: paper. Chapter two: more paper.":"Capítulo um: papel. Capítulo dois: mais papel.","I read it twice. It was a\
+ menu.":"Li duas vezes. Era um cardápio.","Very moving. I may have held it upside down.":"Muito comovente. Talvez eu estivesse segurando de cabeça para baixo.","It is about a lla\
+ma. They all are.":"É sobre uma lhama. Todos são.","A good book. A little dry.":"Um bom livro. Um pouco seco.","Here. I think it is a letter. Or a cat.":"Tome. Acho que é uma car\
+ta. Ou um gato.","This was in front of my nose. It is yours, probably.":"Isto estava na frente do meu nariz. Deve ser seu.","Is something on?":"Está passando alguma coisa?","Behin\
+d you! Or in front!":"Atrás de você! Ou na frente!","That was the lamp.":"Era a lâmpada.","I saw that coming.":"Eu vi que isso ia acontecer.","Everybody behind me. I know the wa\
+y.":"Todos atrás de mim. Eu sei o caminho.","So. Here we are.":"Pronto. Chegamos.","This is a wall.":"Isto é uma parede.","And what a wall!":"E que parede!","Good day, $!":"Bom d\
+ia, $!","I am $.":"Eu sou $.","Yes. $. You have changed.":"Sim. $. Você mudou.","I give up.":"Desisto.","And if you see $, say hello.":"E se você vir $, mande lembranças.","$! T\
+here you are.":"$! Aí está você.","You there! I have had enough.":"Você aí! Já chega.","Let that be a lesson to you.":"Que isso sirva de lição.","I am it. No peeking!":"Est\
+á comigo. Sem espiar!","Ready or not!":"Lá vou eu!","Hm. A cushion.":"Hum. Uma almofada.","Somebody left a coat here.":"Alguém esqueceu um casaco aqui.","Got you, $!":"Peguei vo\
+cê, $!","You are very quiet today.":"Você está muito quieto hoje.","Pin the tail on it, they said.":"Prenda o rabo, disseram.","There. A perfect fit.":"Pronto. Encaixou direitin\
+ho.","What did I pin it on?":"Onde foi que eu prendi?","Ah. That is where I left it.":"Ah. Foi aí que eu deixei.","Still there.":"Ainda está aí.","Very dark up there. As usual.":"\
+Muito escuro lá em cima. Como sempre.","Somebody should put a lamp up.":"Alguém devia colocar uma lâmpada lá.","I can see my house from here!":"Dá para ver minha casa daqui!",
+"It was a very nice house.":"Era uma casa muito bonita.","Nobody noticed.":"Ninguém percebeu."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
 levelCoins:"Уровень {n}! Монеты для тебя: {coins}",coin:"Монета",coinTip:"Нажми, чтобы поднять",coinToday:"Твоя монета за сегодня",
 coinFound:"Смотри, что я нашёл!",snailParcel:"Узелок от улиточной почты: открыть",snailHere:"Улиточная почта!",snailBrought:"\
 От улиточной почты: {what}",snailKept:"Новое среди нарядов: {what}. Нажми сюда, чтобы надеть.",seasonNew:"Новое к сезону: {what\
@@ -21214,18 +21217,18 @@ rarity_epic:"Эпическое",rarity_legendary:"Легендарное",wear_
 а",backs:"Фоны",backLook:"Посмотреть: {name}",backNow:"Фон: {what}",backHelp:"Он виден здесь за ними. У каждого маскота свой.",
 backTrip:"За поездку платят один раз, и потом туда могут все.",backStop:"Вернуться",back_cave:"Лавовая пещера",back_rainforest:"\
 Тропический лес",back_spring:"Горячий источник",back_pond:"Деревенский пруд",back_harbour:"Гавань",back_site:"Стройка",back_river:"\
-Утро у реки",back_clouds:"Над облаками",back_street:"Вечерняя улица",back_room:"Комната",back_meadow:"Луг",back_beach:"Пляж",back_city:"\
-Крыша в городе",back_desert:"Пустыня",back_woods:"Волшебный лес",back_cabin:"Северное сияние",back_seafloor:"Морское дно",back_moon:"\
-Луна",back_throne:"Тронный зал",hiddenNow:"Сейчас их скрывает тихий режим.",group_who:"Маскоты",group_where:"Места",group_does:"\
-Поведение",group_sound:"Звук",group_progress:"Прогресс",group_app:"Окно",sWho:"Кто здесь",sCredits:"Благодарности",sTips:"Оставить чае\
-вые",letterTo:"Привет!",letter:"Мы живём здесь бесплатно, и так будет всегда. DumiFlex рисует нас, мастерит нам игрушки и убирает за Gus. Если тебе с нами хорошо, чаевые с\
-делают всех нас очень гордыми.",letterFrom:"От всех нас",tipAsk:"Уже оставили? Тогда мы нарядимся для вас.",tipped:"\
-Чаевые оставлены",tipThanks:"Спасибо! Мы надели лучшее: у каждого из нас теперь есть королевский костюм, он в разделе «Наряды».",
-website:"Сайт",problem:"Сообщить о проблеме",impressum:"Impressum",sOwn:"Твои собственные маскоты",ownHelp:"Добавь маскота, которого кто-\
-то сделал, или сделай своего: картинка с несколькими анимациями и список того, что он умеет. Без программирования.",
-ownAdd:"Добавить маскота",ownDrop:"или перетащи сюда его файл: .mascot, питомца Codex или лист Aseprite вместе с JSON",ownGuide:"\
-Как сделать своего",ownLooking:"Смотрю…",ownBy:"автор: {name}",ownFrom_codex:"Из питомца Codex",ownFrom_aseprite:"Из Aseprite",ownHas:"Нарис\
-овано анимаций: {n}. Остальное собрано из них.",ownHasOne:"Нарисована 1 анимация. Остальное собрано из неё.",
+Утро у реки",back_clouds:"Над облаками",back_street:"Вечерняя улица",back_pasture:"Горное пастбище",back_room:"Комната",back_meadow:"\
+Луг",back_beach:"Пляж",back_city:"Крыша в городе",back_desert:"Пустыня",back_woods:"Волшебный лес",back_cabin:"Северное сияние",
+back_seafloor:"Морское дно",back_moon:"Луна",back_throne:"Тронный зал",hiddenNow:"Сейчас их скрывает тихий режим.",group_who:"Маск\
+оты",group_where:"Места",group_does:"Поведение",group_sound:"Звук",group_progress:"Прогресс",group_app:"Окно",sWho:"Кто здесь",sCredits:"Бл\
+агодарности",sTips:"Оставить чаевые",letterTo:"Привет!",letter:"Мы живём здесь бесплатно, и так будет всегда. DumiFlex рисует нас, мастерит нам игруш\
+ки и убирает за Gus. Если тебе с нами хорошо, чаевые сделают всех нас очень гордыми.",letterFrom:"От всех нас",
+tipAsk:"Уже оставили? Тогда мы нарядимся для вас.",tipped:"Чаевые оставлены",tipThanks:"Спасибо! Мы надели лучшее: у каждого из нас \
+теперь есть королевский костюм, он в разделе «Наряды».",website:"Сайт",problem:"Сообщить о проблеме",impressum:"Im\
+pressum",sOwn:"Твои собственные маскоты",ownHelp:"Добавь маскота, которого кто-то сделал, или сделай своего: картинка с несколькими анимациями и список того, \
+что он умеет. Без программирования.",ownAdd:"Добавить маскота",ownDrop:"или перетащи сюда его файл: .mascot, питомца Codex или лист Asep\
+rite вместе с JSON",ownGuide:"Как сделать своего",ownLooking:"Смотрю…",ownBy:"автор: {name}",ownFrom_codex:"Из питомца Codex",ownFrom_aseprite:"\
+Из Aseprite",ownHas:"Нарисовано анимаций: {n}. Остальное собрано из них.",ownHasOne:"Нарисована 1 анимация. Остальное собрано из неё.",
 ownExtras:"Приносит: {list}.",ownN_wear:"наряды",ownN_things:"вещи",ownN_foods:"угощения",ownN_secrets:"секреты",ownN_scenes:"сценки с другими",
 ownN_acts:"особые движения",ownShow:"Показать",ownShow_idle:"Стоит",ownShow_walk:"Идёт",ownShow_writing:"Работает",ownShow_waiting:"Ты нужен",
 ownShow_done:"Готово",ownShow_failed:"Не получилось",ownShow_asleep:"Спит",ownShow_party:"Танцует",ownIn:"Впустить: {name}",ownInstead:"Заменит\
@@ -21269,71 +21272,70 @@ inspiredBy:"Некоторые трюки в исполнении {name} нав�
 огие пасхалки и костюмы — отсылки к фильмам, играм и мемам.",creditsAll:"Все благодарности",fromPlugin:"Из плагина {\
 name}",addons:"Из других плагинов",addonsHelp:"Выключите, и ничего из него здесь не будет. Купленное сохранится.",
 addonTells:"Рассказывает им, что происходит.",brings_places:"места",brings_outfits:"наряды",brings_colours:"цвета",brings_snacks:"угощени\
-я",brings_tricks:"трюки",brings_mascots:"маскоты",forget:"Все домой",forgetHelp:"После того как их перетащили",forgetDo:"Отправить",
-back_pasture:"Горное пастбище"},texts:{"A small boulder with a big hat":"Маленький камень в большой шляпе","the mascot of Basalt":"маскот \
-Basalt","the Basalt project":"проект Basalt","Ember crystal":"Кристалл жара","Frost crystal":"Кристалл инея",Amethyst:"Аметист","Slice of cake":"\
-Кусок торта","Mug of lava":"Кружка лавы",Scroll:"Свиток",Marshmallow:"Маршмеллоу",Star:"Звезда",Present:"Подарок",Book:"Книга",
-"Strange mushroom":"Странный гриб","Sleeping pebble":"Спящий камешек","Orange hat":"Оранжевая шляпа","Woolly hat":"Шерстяная шапка",
-"Frost hat":"Ледяная шляпа","Santa hat":"Рожде­ственский колпак","Straw hat":"Соломенная шляпа","Party hat":"Празд­ничный колпак",
-"Apprentice hat":"Шляпа ученика","Top hat":"Цилиндр","Miner helmet":"Шахтёрская каска","Pilgrim hat":"Шляпа странника",Flowers:"Цвет\
-ы",Crown:"Корона","No hat":"Без шляпы","Midnight hat":"Полуночная шляпа","Meadow hat":"Луговая шляпа","Hat with ears":"Шляпа с ушами",
-"Hat of leaves":"Шляпа из листьев","Pumpkin head":"Тыквенная голова","Blue scarf":"Синий шарф","Bow tie":"Бабочка",Amulet:"Амулет",
-"Jester collar":"Шутовской воротник",Neckerchief:"Шейный платок","Golden bell":"Золотой бубенчик","Flower garland":"Гирлянда из цветов",
-"Potion on a cord":"Зелье на шнурке","Long beard":"Длинная борода","Ember staff":"Посох жара","Lantern staff":"Посох с фонарём","Ice\
- staff":"Ледяной посох","Candy cane":"Леденец","Living staff":"Живой посох","Amethyst staff":"Аметис­товый посох","Moon staff":"Лунный\
- посох","Heart staff":"Посох с сердцем","Ice lolly staff":"Посох-мороженое",Overgrown:"Заросший","Hooded knight":"Рыцарь в капюшоне",
-"Rock hero":"Каменный герой","Disco ball":"Диско-шар","Rose crystal":"Розовый кристалл","Cactus in bloom":"Цветущий кактус","Fresh\
- from the egg":"Только из яйца","Beach ball":"Пляжный мяч",Acorn:"Жёлудь","Bubbling cauldron":"Кипящий котёл",Snowman:"Снеговик","Ch\
-ristmas pudding":"Рожде­ственский пудинг","Star postie":"Почтальон звёзд","Court wizard":"Придворный волшебник","Court jester":"\
-Придворный шут","The king":"Король","Knight on a horse":"Рыцарь на коне",Admiral:"Адмирал",Castle:"Замок",Minstrel:"Менестрель",
-"Throne room":"Тронный зал","The other end of it":"Другой конец","A knight has to practise":"Рыцарю нужно тренироваться","Land in sight":"\
-Земля на горизонте","The admiral is looking for an island":"Адмирал ищет остров","One shot for the king":"Выстрел в честь короля",
-"A castle has its own way to say good day":"Замок здоровается по-своему","Requests are not taken":"Заявки не принимаются","The minstrel o\
-nly knows one song":"Менестрель знает только одну песню","By order of the king":"По приказу короля","It is a very long letter":"Это оче\
-нь длинное письмо","His Majesty is not impressed":"Его Величество не впечатлён","The bird has practised for days":"Птица репетировала много д\
-ней","Five at once":"Пять сразу","The jester has something up his sleeve":"У шута кое-что припрятано в рукаве","He saw it coming":"Он это пр\
-едвидел","The ball on his staff knows more than he does":"Шар на посохе знает больше, чем он сам",Lava:"Лава","Blue flame":"Синее пламя",
-"Green flame":"Зелёное пламя","Violet flame":"Фиолетовое пламя","Shake the ground":"Трясти землю","Roll along":"Кататься кубарем",
-"Be the boulder":"Быть камнем","Load a model":"Загрузить модель","Juggle sparks":"Жонглировать искрами","Light a campfire":"Зажечь костё\
-р","You shall not pass":"Ты не пройдёшь","On a bridge, long ago":"На мосту, давным-давно","Went the distance":"Дошёл до конца","All those\
- stairs":"Столько ступенек","From an island":"С одного острова","It is, after all, an easter egg":"Это ведь пасхалка","The sword in the \
-stone":"Меч в камне","Only one can pull it out":"Вытащить его может только один","The temple of the boulder":"Храм камня",Run:"Беги",
-"The apprentice":"Ученик","He asked for help with the cleaning":"Он попросил помочь с уборкой","An elegant staff":"Изящный посох","From a \
-more civilized age":"Из более цивилизованной эпохи","All six stones":"Шесть камней","Perfectly balanced":"Идеальное равновесие",
-"One must imagine him happy":"Надо представлять его счастливым","Almost at the top":"Почти на вершине","Flew past the moon":"Пролетел мим\
-о луны","He phones home":"Он звонит домой","Made a wish":"Загадал желание","Catch it before it is gone":"Лови, пока не исчезла","Ro\
-ck meets wall":"Камень встречает стену","Throw him at the side of the window, hard":"Брось его в край окна, посильнее","Went to space":"\
-Побывал в космосе","Throw him straight up, out of sight":"Брось его прямо вверх, чтобы скрылся из виду","Stop, thief":"Держи вора",
-"Somebody wants his star":"Кому-то нужна его звезда","Met the lodger":"Познакомился с жильцом","Something lives in the hat":"В шляпе кто-то \
-живёт","Too hot":"Слишком жарко","It gets warm in there":"Там внутри тепло","Hit by a snowball":"Получил снежком","He needs a winter ha\
-t":"Ему нужна зимняя шапка","Threw a party":"Устроил вечеринку","Everybody is invited":"Приглашены все","Really big":"По-настоящему \
-большой","He heard you call him small":"Он слышал, как ты назвал его маленьким","The scarf trick":"Трюк с шарфом","There is always \
-more":"Он всё не кончается","Heard a rock joke":"Услышал шутку о камнях","He has been practising":"Он тренировался","Raining pebble\
-s":"Дождь из камешков","Look up":"Посмотри вверх","What is inside":"Что внутри","A crack in the rock":"Трещина в камне","The floor\
- is lava":"Пол — это лава","Everybody else would mind":"Любому другому было бы не по себе","Behind you":"Позади тебя","Do you hear \
-a fuse?":"Слышишь фитиль?","Always the same":"Всегда одно и то же","Rock, paper, scissors":"Камень, ножницы, бумага","The fifth one":"\
-Пятый","There is still room in the mountain":"На горе ещё есть место","Under pressure":"Под давлением","What coal turns into":"Чем становится уго\
-ль","First secret":"Первый секрет","Find one secret":"Найди один секрет","Halfway there":"На полпути","Find half of the secrets":"Найди полови\
-ну секретов","Nothing left to hide":"Скрывать больше нечего","Find every secret":"Найди все секреты","First meal":"Первое угощение",
-"Give one snack":"Дай одно угощение","Good cook":"Хороший повар","Give 50 snacks":"Дай 50 угощений","Tried everything":"Попробовал всё",
-"Give every kind of snack":"Дай каждое угощение","Show and tell":"Смотри, что у меня","Tickle fight":"Бой щекоткой","Good throw":"Хороший \
-бросок","Pass the ball 10 times":"Брось ему мяч 10 раз","Rude awakening":"Грубая побудка","Full house":"Полный дом","See five little helpe\
-rs at once":"Увидь пять помощников сразу","Finish 100 answers together":"Закончите вместе 100 ответов","Party animal":"Душа компании",
-"Be at 5 parties with the others":"Побывай на 5 вечеринках с другими","Best friends":"Лучшие друзья","Become friends with one of the others":"\
-Подружись с одним из других","Thank you, thank you":"Спасибо, спасибо","Steal the show in somebody else's secret":"Укради всё внимание в чужом \
-секрете","Everybody say cheese":"Скажите «сыр»","Be in 3 group photos":"Попади на 3 общих фото","Ready or not":"Я иду искать","Be the \
-last one found at hide and seek":"Стань последним найденным в прятках","Top scorer":"Лучший бомбардир","Score 5 goals":"Забей 5 голов",
-"Did not see it coming":"Не заметил","Get bowled over by something big":"Попади под что-то большое","Good company":"Хорошая компания","\
-Meet on 7 days in a row":"Видьтесь 7 дней подряд","Dressed for everything":"Одет на все случаи","Try on every outfit that is there all year":"Приме\
-рь каждый наряд, что есть круглый год","Finders keepers":"Что нашёл, то моё","Bring you 10 coins":"Приносит тебе 10 монет",
-"All grown up":"Вырос","Reach level 20":"Дойди до уровня 20","Film night":"Вечер кино","See all nine famous scenes":"Увидь все девять знаменитых сцен",
-"Served hot":"Подавать горячим","Give him 10 mugs of lava":"Дай ему 10 кружек лавы","Campfire stories":"Истории у костра","Toast 5 mars\
-hmallows":"Поджарь 5 маршмеллоу","Pebble whisperer":"Заклинатель камешков","Wake 5 sleeping pebbles":"Разбуди 5 спящих камешков",
-"Patience of a stone":"Каменное терпение","Watch him stack stones 3 times":"Посмотри, как он складывает камни, 3 раз(а)","Rock and t\
-hrow":"На бросок камня","Throw him into a wall and into space":"Брось его в стену и в космос","Whoever reads this is warm-hearted.":"У того, кто \
-это читает, тёплое сердце.","Water the moss one. It gets grumpy.":"Полей того, что со мхом. Он станет ворчать.","A smaller mod\
-el that fits beats a bigger one that swaps.":"Маленькая модель, которая влезает, лучше большой, которая не влезает.","Good \
-answers cool slowly.":"Хорошие ответы остывают медленно.","Commit before you experiment.":"Сделай коммит, а потом экспериментируй.",
+я",brings_tricks:"трюки",brings_mascots:"маскоты",forget:"Все домой",forgetHelp:"После того как их перетащили",forgetDo:"Отправить"},
+texts:{"A small boulder with a big hat":"Маленький камень в большой шляпе","the mascot of Basalt":"маскот Basalt","the Basalt project":"проект Bas\
+alt","Ember crystal":"Кристалл жара","Frost crystal":"Кристалл инея",Amethyst:"Аметист","Slice of cake":"Кусок торта","Mug of lava":"Кружка\
+ лавы",Scroll:"Свиток",Marshmallow:"Маршмеллоу",Star:"Звезда",Present:"Подарок",Book:"Книга","Strange mushroom":"Странный гриб","S\
+leeping pebble":"Спящий камешек","Orange hat":"Оранжевая шляпа","Woolly hat":"Шерстяная шапка","Frost hat":"Ледяная шляпа","San\
+ta hat":"Рожде­ственский колпак","Straw hat":"Соломенная шляпа","Party hat":"Празд­ничный колпак","Apprentice hat":"Шляпа учен\
+ика","Top hat":"Цилиндр","Miner helmet":"Шахтёрская каска","Pilgrim hat":"Шляпа странника",Flowers:"Цветы",Crown:"Корона","No hat":"\
+Без шляпы","Midnight hat":"Полуночная шляпа","Meadow hat":"Луговая шляпа","Hat with ears":"Шляпа с ушами","Hat of leaves":"Шляпа из ли\
+стьев","Pumpkin head":"Тыквенная голова","Blue scarf":"Синий шарф","Bow tie":"Бабочка",Amulet:"Амулет","Jester collar":"Шутовской воротник",
+Neckerchief:"Шейный платок","Golden bell":"Золотой бубенчик","Flower garland":"Гирлянда из цветов","Potion on a cord":"Зелье на шнурке",
+"Long beard":"Длинная борода","Ember staff":"Посох жара","Lantern staff":"Посох с фонарём","Ice staff":"Ледяной посох","Candy cane":"\
+Леденец","Living staff":"Живой посох","Amethyst staff":"Аметис­товый посох","Moon staff":"Лунный посох","Heart staff":"Посох с сердцем",
+"Ice lolly staff":"Посох-мороженое",Overgrown:"Заросший","Hooded knight":"Рыцарь в капюшоне","Rock hero":"Каменный герой","Disco b\
+all":"Диско-шар","Rose crystal":"Розовый кристалл","Cactus in bloom":"Цветущий кактус","Fresh from the egg":"Только из яйца","Beach\
+ ball":"Пляжный мяч",Acorn:"Жёлудь","Bubbling cauldron":"Кипящий котёл",Snowman:"Снеговик","Christmas pudding":"Рожде­ственский пудинг",
+"Star postie":"Почтальон звёзд","Court wizard":"Придворный волшебник","Court jester":"Придворный шут","The king":"Король","Knigh\
+t on a horse":"Рыцарь на коне",Admiral:"Адмирал",Castle:"Замок",Minstrel:"Менестрель","Throne room":"Тронный зал","The other end of it":"\
+Другой конец","A knight has to practise":"Рыцарю нужно тренироваться","Land in sight":"Земля на горизонте","The admiral is lookin\
+g for an island":"Адмирал ищет остров","One shot for the king":"Выстрел в честь короля","A castle has its own way to say good day":"Замок здоров\
+ается по-своему","Requests are not taken":"Заявки не принимаются","The minstrel only knows one song":"Менестрель знает только одну песню",
+"By order of the king":"По приказу короля","It is a very long letter":"Это очень длинное письмо","His Majesty is not impressed":"Его Величество \
+не впечатлён","The bird has practised for days":"Птица репетировала много дней","Five at once":"Пять сразу","The jester has something \
+up his sleeve":"У шута кое-что припрятано в рукаве","He saw it coming":"Он это предвидел","The ball on his staff knows more than he does":"\
+Шар на посохе знает больше, чем он сам",Lava:"Лава","Blue flame":"Синее пламя","Green flame":"Зелёное пламя","Violet flame":"\
+Фиолетовое пламя","Shake the ground":"Трясти землю","Roll along":"Кататься кубарем","Be the boulder":"Быть камнем","Load a model":"\
+Загрузить модель","Juggle sparks":"Жонглировать искрами","Light a campfire":"Зажечь костёр","You shall not pass":"Ты не пройдёшь",
+"On a bridge, long ago":"На мосту, давным-давно","Went the distance":"Дошёл до конца","All those stairs":"Столько ступенек","From an is\
+land":"С одного острова","It is, after all, an easter egg":"Это ведь пасхалка","The sword in the stone":"Меч в камне","Only one can pull it ou\
+t":"Вытащить его может только один","The temple of the boulder":"Храм камня",Run:"Беги","The apprentice":"Ученик","He asked for help wi\
+th the cleaning":"Он попросил помочь с уборкой","An elegant staff":"Изящный посох","From a more civilized age":"Из более цивилизованной эпохи",
+"All six stones":"Шесть камней","Perfectly balanced":"Идеальное равновесие","One must imagine him happy":"Надо представлять его счастливым",
+"Almost at the top":"Почти на вершине","Flew past the moon":"Пролетел мимо луны","He phones home":"Он звонит домой","Made a wish":"Загада\
+л желание","Catch it before it is gone":"Лови, пока не исчезла","Rock meets wall":"Камень встречает стену","Throw him at the side of th\
+e window, hard":"Брось его в край окна, посильнее","Went to space":"Побывал в космосе","Throw him straight up, out of sight":"Брось его пря\
+мо вверх, чтобы скрылся из виду","Stop, thief":"Держи вора","Somebody wants his star":"Кому-то нужна его звезда","Met the lodg\
+er":"Познакомился с жильцом","Something lives in the hat":"В шляпе кто-то живёт","Too hot":"Слишком жарко","It gets warm in there":"\
+Там внутри тепло","Hit by a snowball":"Получил снежком","He needs a winter hat":"Ему нужна зимняя шапка","Threw a party":"Устроил веч\
+еринку","Everybody is invited":"Приглашены все","Really big":"По-настоящему большой","He heard you call him small":"Он слышал, как ты назвал е\
+го маленьким","The scarf trick":"Трюк с шарфом","There is always more":"Он всё не кончается","Heard a rock joke":"Услышал шутку о камнях",
+"He has been practising":"Он тренировался","Raining pebbles":"Дождь из камешков","Look up":"Посмотри вверх","What is inside":"Что внутри",
+"A crack in the rock":"Трещина в камне","The floor is lava":"Пол — это лава","Everybody else would mind":"Любому другому было бы не по себе",
+"Behind you":"Позади тебя","Do you hear a fuse?":"Слышишь фитиль?","Always the same":"Всегда одно и то же","Rock, paper, scissors":"Камень, но\
+жницы, бумага","The fifth one":"Пятый","There is still room in the mountain":"На горе ещё есть место","Under pressure":"Под давлением",
+"What coal turns into":"Чем становится уголь","First secret":"Первый секрет","Find one secret":"Найди один секрет","Halfway there":"На \
+полпути","Find half of the secrets":"Найди половину секретов","Nothing left to hide":"Скрывать больше нечего","Find every secret":"Н\
+айди все секреты","First meal":"Первое угощение","Give one snack":"Дай одно угощение","Good cook":"Хороший повар","Give 50 sn\
+acks":"Дай 50 угощений","Tried everything":"Попробовал всё","Give every kind of snack":"Дай каждое угощение","Show and tell":"Смотри, что у\
+ меня","Tickle fight":"Бой щекоткой","Good throw":"Хороший бросок","Pass the ball 10 times":"Брось ему мяч 10 раз","Rude awakening":"Груба\
+я побудка","Full house":"Полный дом","See five little helpers at once":"Увидь пять помощников сразу","Finish 100 answers together":"Закончи\
+те вместе 100 ответов","Party animal":"Душа компании","Be at 5 parties with the others":"Побывай на 5 вечеринках с другими","B\
+est friends":"Лучшие друзья","Become friends with one of the others":"Подружись с одним из других","Thank you, thank you":"Спасибо, спасибо",
+"Steal the show in somebody else's secret":"Укради всё внимание в чужом секрете","Everybody say cheese":"Скажите «сыр»","Be in 3 group pho\
+tos":"Попади на 3 общих фото","Ready or not":"Я иду искать","Be the last one found at hide and seek":"Стань последним найденным в прятках",
+"Top scorer":"Лучший бомбардир","Score 5 goals":"Забей 5 голов","Did not see it coming":"Не заметил","Get bowled over by something big":"Попади по\
+д что-то большое","Good company":"Хорошая компания","Meet on 7 days in a row":"Видьтесь 7 дней подряд","Dressed for everything":"Одет \
+на все случаи","Try on every outfit that is there all year":"Примерь каждый наряд, что есть круглый год","Finders keepers":"Что нашёл,\
+ то моё","Bring you 10 coins":"Приносит тебе 10 монет","All grown up":"Вырос","Reach level 20":"Дойди до уровня 20","Film night":"Вечер кино",
+"See all nine famous scenes":"Увидь все девять знаменитых сцен","Served hot":"Подавать горячим","Give him 10 mugs of lava":"Дай ему 10 кр\
+ужек лавы","Campfire stories":"Истории у костра","Toast 5 marshmallows":"Поджарь 5 маршмеллоу","Pebble whisperer":"Заклинатель камешков",
+"Wake 5 sleeping pebbles":"Разбуди 5 спящих камешков","Patience of a stone":"Каменное терпение","Watch him stack stones 3 times":"Посмотри, как\
+ он складывает камни, 3 раз(а)","Rock and throw":"На бросок камня","Throw him into a wall and into space":"Брось его в стену и в космос",
+"Whoever reads this is warm-hearted.":"У того, кто это читает, тёплое сердце.","Water the moss one. It gets grumpy.":"Полей того, что со мхом. Он стане\
+т ворчать.","A smaller model that fits beats a bigger one that swaps.":"Маленькая модель, которая влезает, лучше большой, которая не влезает.",
+"Good answers cool slowly.":"Хорошие ответы остывают медленно.","Commit before you experiment.":"Сделай коммит, а потом экспериментируй.",
 "The bug is in the line you are sure about.":"Ошибка в той строке, в которой ты уверен.","It is a shopping list. Hats, mostly.":"Это список покупок.\
  В основном шляпы.","Rocks do not float.":"Камни не плавают.","The Wildcard Pipeline chameleon":"Хамелеон Wildcard Pipeline",Apple:"Яблоко",
 Cookie:"Печенье",Strawberry:"Клубника",Chilli:"Чили","Mug of coffee":"Кружка кофе","Pot of paint":"Ведро краски",Radio:"Радио",Dice:"Ку\
@@ -21836,10 +21838,10 @@ sealedTip:"打赏",sealedGo:"读读它们的信",wearsNow:"穿着：{what}",tryH
 rarity_common:"普通",rarity_uncommon:"少见",rarity_rare:"稀有",rarity_epic:"史诗",rarity_legendary:"传说",wear_head:"头",wear_neck:"脖子",wear_hand:"手",wear_full:"套装",
 colours:"颜色",backs:"背景",backLook:"看看{name}",backNow:"背景：{what}",backHelp:"在这里显示在它们身后。每个宠物都有自己的背景。",backTrip:"旅行只需付一次\
 ，之后大家都能去。",backStop:"返回",back_cave:"熔岩洞",back_rainforest:"雨林",back_spring:"温泉",back_pond:"村里的池塘",back_harbour:"港口",back_site:"建筑工地",
-back_river:"河边的清晨",back_clouds:"云层之上",back_street:"傍晚的街道",back_room:"房间",back_meadow:"草地",back_beach:"海滩",back_city:"城市屋顶",back_desert:"\
-沙漠",back_woods:"魔法森林",back_cabin:"北极光",back_seafloor:"海底",back_moon:"月球",back_throne:"王座厅",hiddenNow:"安静模式正把它们藏起来。",group_who:"\
-宠物",group_where:"位置",group_does:"行为",group_sound:"声音",group_progress:"进度",group_app:"应用",sWho:"谁在这里",sCredits:"致谢",sTips:"打赏",letterTo:"亲爱的你\
-：",letter:"我们免费住在这里，以后也一样。DumiFlex 画我们、做我们的玩具，还跟在 Gus 后面收拾。如果你喜欢有我们陪着，一份打赏会让我们大家都很自豪。",
+back_river:"河边的清晨",back_clouds:"云层之上",back_street:"傍晚的街道",back_pasture:"高山牧场",back_room:"房间",back_meadow:"草地",back_beach:"海滩",back_city:"\
+城市屋顶",back_desert:"沙漠",back_woods:"魔法森林",back_cabin:"北极光",back_seafloor:"海底",back_moon:"月球",back_throne:"王座厅",hiddenNow:"安静模式正把它们藏起来。",
+group_who:"宠物",group_where:"位置",group_does:"行为",group_sound:"声音",group_progress:"进度",group_app:"应用",sWho:"谁在这里",sCredits:"致谢",sTips:"打赏",letterTo:"\
+亲爱的你：",letter:"我们免费住在这里，以后也一样。DumiFlex 画我们、做我们的玩具，还跟在 Gus 后面收拾。如果你喜欢有我们陪着，一份打赏会让我们大家都很自豪。",
 letterFrom:"我们大家",tipAsk:"已经打赏了吗？那我们就为你盛装打扮。",tipped:"我已经打赏了",tipThanks:"谢谢！我们换上了最好的衣服：每位都有一套皇家服装，就在“服装”里。",
 website:"网站",problem:"报告问题",impressum:"Impressum",sOwn:"你自己的宠物",ownHelp:"添加别人做的宠物，或自己做一只：一张带几个动画的图片，加上一份它会做什么的清单。不用编程。",
 ownAdd:"添加宠物",ownDrop:"或把它的文件拖到这里：.mascot、Codex 宠物，或带 JSON 的 Aseprite 图集",ownGuide:"怎么做一只",ownLooking:"正在查看…",ownBy:"\
@@ -21872,49 +21874,49 @@ againAll:"全部",againSure:"让{name}从头开始？此操作无法撤销。",a
 againNo:"全部保留",basedOn:"{name}是以{what}为灵感的同人宠物。与{owner}没有关联。",inspiredBy:"{name}的一些绝活灵感来自{what}。与其没有关联。",
 credits:"许多彩蛋和服装是在向电影、游戏和网络梗致敬。",creditsAll:"全部致谢",fromPlugin:"来自插件 {name}",addons:"来自其他插件",addonsHelp:"关闭后，\
 它带来的东西都会消失。买过的会保留。",addonTells:"告诉它们正在发生什么。",brings_places:"地点",brings_outfits:"服装",brings_colours:"颜色",brings_snacks:"\
-零食",brings_tricks:"把戏",brings_mascots:"宠物",forget:"全员回家",forgetHelp:"拖动过它们之后",forgetDo:"送回",back_pasture:"高山牧场"},texts:{"A small bould\
-er with a big hat":"戴着大帽子的小石头","the mascot of Basalt":"Basalt 的吉祥物","the Basalt project":"Basalt 项目","Ember crystal":"火焰水晶","Frost crystal":"冰\
-霜水晶",Amethyst:"紫水晶","Slice of cake":"一块蛋糕","Mug of lava":"一杯岩浆",Scroll:"卷轴",Marshmallow:"棉花糖",Star:"星星",Present:"礼物",Book:"书","Stran\
-ge mushroom":"奇怪的蘑菇","Sleeping pebble":"睡着的小石子","Orange hat":"橙色帽子","Woolly hat":"毛线帽","Frost hat":"冰霜帽","Santa hat":"圣诞帽","Straw ha\
-t":"草帽","Party hat":"派对帽","Apprentice hat":"学徒帽","Top hat":"礼帽","Miner helmet":"矿工头盔","Pilgrim hat":"旅人帽",Flowers:"花",Crown:"王冠","No hat":"不\
-戴帽子","Midnight hat":"午夜帽","Meadow hat":"草地帽","Hat with ears":"带耳朵的帽子","Hat of leaves":"树叶帽","Pumpkin head":"南瓜头","Blue scarf":"蓝围巾",
-"Bow tie":"领结",Amulet:"护身符","Jester collar":"小丑领",Neckerchief:"领巾","Golden bell":"金铃铛","Flower garland":"花环","Potion on a cord":"挂绳药水","Long b\
-eard":"长胡子","Ember staff":"火焰法杖","Lantern staff":"灯笼法杖","Ice staff":"冰法杖","Candy cane":"拐杖糖","Living staff":"活法杖","Amethyst staff":"紫水晶法杖",
-"Moon staff":"月亮法杖","Heart staff":"爱心法杖","Ice lolly staff":"冰棍法杖",Overgrown:"长满草","Hooded knight":"兜帽骑士","Rock hero":"岩石英雄","Disco bal\
-l":"迪斯科球","Rose crystal":"粉水晶","Cactus in bloom":"开花的仙人掌","Fresh from the egg":"刚破壳","Beach ball":"沙滩球",Acorn:"橡果","Bubbling cauldron":"冒泡\
-的大锅",Snowman:"雪人","Christmas pudding":"圣诞布丁","Star postie":"送星星的邮差","Court wizard":"宫廷巫师","Court jester":"宫廷小丑","The king":"国王","K\
-night on a horse":"骑马的骑士",Admiral:"海军上将",Castle:"城堡",Minstrel:"吟游诗人","Throne room":"王座厅","The other end of it":"小心另一头","A knight has t\
-o practise":"骑士需要练习","Land in sight":"看见陆地了","The admiral is looking for an island":"海军上将在找一座岛","One shot for the king":"为国王鸣炮","A\
- castle has its own way to say good day":"城堡有自己的问好方式","Requests are not taken":"不接受点歌","The minstrel only knows one song":"吟游诗人只会一首歌",
-"By order of the king":"奉国王之命","It is a very long letter":"这封信非常长","His Majesty is not impressed":"陛下不为所动","The bird has practised for days":"小鸟练习\
-了好几天","Five at once":"一次五个","The jester has something up his sleeve":"小丑的袖子里藏着东西","He saw it coming":"它早就料到了","The ball on his staff\
- knows more than he does":"法杖上的水晶球比它知道得多",Lava:"熔岩","Blue flame":"蓝火","Green flame":"绿火","Violet flame":"紫火","Shake the ground":"震动地面",
-"Roll along":"滚来滚去","Be the boulder":"变成石头","Load a model":"加载模型","Juggle sparks":"抛火花","Light a campfire":"点篝火","You shall not pass":"你不能通过",
-"On a bridge, long ago":"很久以前的一座桥上","Went the distance":"坚持到底","All those stairs":"那么多台阶","From an island":"来自一座岛","It is, after all, \
-an easter egg":"毕竟是个彩蛋","The sword in the stone":"石中剑","Only one can pull it out":"只有一个人拔得出来","The temple of the boulder":"石头神殿",Run:"快跑",
-"The apprentice":"学徒","He asked for help with the cleaning":"它找人帮忙打扫","An elegant staff":"一根优雅的法杖","From a more civilized age":"来自更文明的年代",
-"All six stones":"六颗宝石","Perfectly balanced":"完美平衡","One must imagine him happy":"应当想象它是幸福的","Almost at the top":"快到山顶了","Flew past the \
-moon":"从月亮前飞过","He phones home":"它给家里打电话","Made a wish":"许了个愿","Catch it before it is gone":"趁它消失前抓住","Rock meets wall":"石头撞上墙",
-"Throw him at the side of the window, hard":"用力把它扔向窗口侧边","Went to space":"去了太空","Throw him straight up, out of sight":"把它笔直往上扔，直到看不见",
-"Stop, thief":"抓小偷","Somebody wants his star":"有人想要它的星星","Met the lodger":"见到了房客","Something lives in the hat":"帽子里住着什么","Too hot":"太热\
-了","It gets warm in there":"里面很暖和","Hit by a snowball":"挨了一雪球","He needs a winter hat":"它需要一顶冬帽","Threw a party":"开了场派对","Everybody is\
- invited":"大家都受邀了","Really big":"真的很大","He heard you call him small":"它听见你说它小了","The scarf trick":"围巾戏法","There is always more":"总是还有更多",
-"Heard a rock joke":"听了个石头笑话","He has been practising":"它一直在练习","Raining pebbles":"下小石子雨","Look up":"往上看","What is inside":"里面有什么",
-"A crack in the rock":"石头上的裂缝","The floor is lava":"地板是岩浆","Everybody else would mind":"换谁都会难受","Behind you":"在你身后","Do you hear a fuse?":"\
-听见引线声了吗？","Always the same":"总是一样","Rock, paper, scissors":"石头剪刀布","The fifth one":"第五位","There is still room in the mountain":"山上还有位置",
-"Under pressure":"压力之下","What coal turns into":"煤会变成什么","First secret":"第一个秘密","Find one secret":"找到一个秘密","Halfway there":"走了一半","\
-Find half of the secrets":"找到一半的秘密","Nothing left to hide":"再没什么可藏","Find every secret":"找到所有秘密","First meal":"第一餐","Give one snack":"喂一\
-次零食","Good cook":"好厨师","Give 50 snacks":"喂 50 次零食","Tried everything":"全都尝过","Give every kind of snack":"每种零食都喂一次","Show and tell":"看我带了\
-什么","Tickle fight":"挠痒大战","Good throw":"扔得好","Pass the ball 10 times":"和它玩球 10 次","Rude awakening":"粗鲁的叫醒","Full house":"满屋子","See five \
-little helpers at once":"同时看到五个小帮手","Finish 100 answers together":"一起完成 100 个回答","Party animal":"派对达人","Be at 5 parties with the others":"和大\
-家参加 5 次派对","Best friends":"最好的朋友","Become friends with one of the others":"和其中一位成为朋友","Thank you, thank you":"谢谢，谢谢","Steal the sh\
-ow in somebody else's secret":"在别人的秘密里抢风头","Everybody say cheese":"说茄子","Be in 3 group photos":"出现在 3 张合照里","Ready or not":"准备好了没",
-"Be the last one found at hide and seek":"捉迷藏时最后一个被找到","Top scorer":"最佳射手","Score 5 goals":"进 5 个球","Did not see it coming":"没看见它来","G\
-et bowled over by something big":"被大家伙撞倒","Good company":"好伙伴","Meet on 7 days in a row":"连续 7 天见面","Dressed for everything":"什么都有得穿","Try o\
-n every outfit that is there all year":"试穿全年都有的每一套服装","Finders keepers":"谁捡到归谁","Bring you 10 coins":"给你带来 10 枚金币","All grown up":"长\
-大了","Reach level 20":"升到 20 级","Film night":"电影之夜","See all nine famous scenes":"看完九个名场面","Served hot":"趁热喝","Give him 10 mugs of lava":"给它 10\
- 杯岩浆","Campfire stories":"篝火故事","Toast 5 marshmallows":"烤 5 个棉花糖","Pebble whisperer":"小石子低语者","Wake 5 sleeping pebbles":"叫醒 5 颗睡着的小石子",
-"Patience of a stone":"石头般的耐心","Watch him stack stones 3 times":"看它叠石头 3 次","Rock and throw":"扔石头","Throw him into a wall and into space":"把它扔向墙和太空",
+零食",brings_tricks:"把戏",brings_mascots:"宠物",forget:"全员回家",forgetHelp:"拖动过它们之后",forgetDo:"送回"},texts:{"A small boulder with a big hat":"戴着大帽子的小石\
+头","the mascot of Basalt":"Basalt 的吉祥物","the Basalt project":"Basalt 项目","Ember crystal":"火焰水晶","Frost crystal":"冰霜水晶",Amethyst:"紫水晶","Slice of \
+cake":"一块蛋糕","Mug of lava":"一杯岩浆",Scroll:"卷轴",Marshmallow:"棉花糖",Star:"星星",Present:"礼物",Book:"书","Strange mushroom":"奇怪的蘑菇","Sleeping p\
+ebble":"睡着的小石子","Orange hat":"橙色帽子","Woolly hat":"毛线帽","Frost hat":"冰霜帽","Santa hat":"圣诞帽","Straw hat":"草帽","Party hat":"派对帽","Appre\
+ntice hat":"学徒帽","Top hat":"礼帽","Miner helmet":"矿工头盔","Pilgrim hat":"旅人帽",Flowers:"花",Crown:"王冠","No hat":"不戴帽子","Midnight hat":"午夜帽","M\
+eadow hat":"草地帽","Hat with ears":"带耳朵的帽子","Hat of leaves":"树叶帽","Pumpkin head":"南瓜头","Blue scarf":"蓝围巾","Bow tie":"领结",Amulet:"护身符","J\
+ester collar":"小丑领",Neckerchief:"领巾","Golden bell":"金铃铛","Flower garland":"花环","Potion on a cord":"挂绳药水","Long beard":"长胡子","Ember staff":"火焰法杖",
+"Lantern staff":"灯笼法杖","Ice staff":"冰法杖","Candy cane":"拐杖糖","Living staff":"活法杖","Amethyst staff":"紫水晶法杖","Moon staff":"月亮法杖","Heart sta\
+ff":"爱心法杖","Ice lolly staff":"冰棍法杖",Overgrown:"长满草","Hooded knight":"兜帽骑士","Rock hero":"岩石英雄","Disco ball":"迪斯科球","Rose crystal":"粉水晶",
+"Cactus in bloom":"开花的仙人掌","Fresh from the egg":"刚破壳","Beach ball":"沙滩球",Acorn:"橡果","Bubbling cauldron":"冒泡的大锅",Snowman:"雪人","Christmas pu\
+dding":"圣诞布丁","Star postie":"送星星的邮差","Court wizard":"宫廷巫师","Court jester":"宫廷小丑","The king":"国王","Knight on a horse":"骑马的骑士",Admiral:"\
+海军上将",Castle:"城堡",Minstrel:"吟游诗人","Throne room":"王座厅","The other end of it":"小心另一头","A knight has to practise":"骑士需要练习","Land in sig\
+ht":"看见陆地了","The admiral is looking for an island":"海军上将在找一座岛","One shot for the king":"为国王鸣炮","A castle has its own way to say good day":"城堡有\
+自己的问好方式","Requests are not taken":"不接受点歌","The minstrel only knows one song":"吟游诗人只会一首歌","By order of the king":"奉国王之命","It is a\
+ very long letter":"这封信非常长","His Majesty is not impressed":"陛下不为所动","The bird has practised for days":"小鸟练习了好几天","Five at once":"一次五个",
+"The jester has something up his sleeve":"小丑的袖子里藏着东西","He saw it coming":"它早就料到了","The ball on his staff knows more than he does":"法杖上的水晶球比它知道得多",
+Lava:"熔岩","Blue flame":"蓝火","Green flame":"绿火","Violet flame":"紫火","Shake the ground":"震动地面","Roll along":"滚来滚去","Be the boulder":"变成石头","Lo\
+ad a model":"加载模型","Juggle sparks":"抛火花","Light a campfire":"点篝火","You shall not pass":"你不能通过","On a bridge, long ago":"很久以前的一座桥上","\
+Went the distance":"坚持到底","All those stairs":"那么多台阶","From an island":"来自一座岛","It is, after all, an easter egg":"毕竟是个彩蛋","The sword in the s\
+tone":"石中剑","Only one can pull it out":"只有一个人拔得出来","The temple of the boulder":"石头神殿",Run:"快跑","The apprentice":"学徒","He asked for help with\
+ the cleaning":"它找人帮忙打扫","An elegant staff":"一根优雅的法杖","From a more civilized age":"来自更文明的年代","All six stones":"六颗宝石","Perfectly \
+balanced":"完美平衡","One must imagine him happy":"应当想象它是幸福的","Almost at the top":"快到山顶了","Flew past the moon":"从月亮前飞过","He phones home":"\
+它给家里打电话","Made a wish":"许了个愿","Catch it before it is gone":"趁它消失前抓住","Rock meets wall":"石头撞上墙","Throw him at the side of the window, h\
+ard":"用力把它扔向窗口侧边","Went to space":"去了太空","Throw him straight up, out of sight":"把它笔直往上扔，直到看不见","Stop, thief":"抓小偷","Some\
+body wants his star":"有人想要它的星星","Met the lodger":"见到了房客","Something lives in the hat":"帽子里住着什么","Too hot":"太热了","It gets warm in there":"\
+里面很暖和","Hit by a snowball":"挨了一雪球","He needs a winter hat":"它需要一顶冬帽","Threw a party":"开了场派对","Everybody is invited":"大家都受邀了",
+"Really big":"真的很大","He heard you call him small":"它听见你说它小了","The scarf trick":"围巾戏法","There is always more":"总是还有更多","Heard a rock joke":"\
+听了个石头笑话","He has been practising":"它一直在练习","Raining pebbles":"下小石子雨","Look up":"往上看","What is inside":"里面有什么","A crack in the ro\
+ck":"石头上的裂缝","The floor is lava":"地板是岩浆","Everybody else would mind":"换谁都会难受","Behind you":"在你身后","Do you hear a fuse?":"听见引线声了吗？",
+"Always the same":"总是一样","Rock, paper, scissors":"石头剪刀布","The fifth one":"第五位","There is still room in the mountain":"山上还有位置","Under pressure":"\
+压力之下","What coal turns into":"煤会变成什么","First secret":"第一个秘密","Find one secret":"找到一个秘密","Halfway there":"走了一半","Find half of the s\
+ecrets":"找到一半的秘密","Nothing left to hide":"再没什么可藏","Find every secret":"找到所有秘密","First meal":"第一餐","Give one snack":"喂一次零食","Go\
+od cook":"好厨师","Give 50 snacks":"喂 50 次零食","Tried everything":"全都尝过","Give every kind of snack":"每种零食都喂一次","Show and tell":"看我带了什么",
+"Tickle fight":"挠痒大战","Good throw":"扔得好","Pass the ball 10 times":"和它玩球 10 次","Rude awakening":"粗鲁的叫醒","Full house":"满屋子","See five little h\
+elpers at once":"同时看到五个小帮手","Finish 100 answers together":"一起完成 100 个回答","Party animal":"派对达人","Be at 5 parties with the others":"和大家参加 5 次派\
+对","Best friends":"最好的朋友","Become friends with one of the others":"和其中一位成为朋友","Thank you, thank you":"谢谢，谢谢","Steal the show in somebody els\
+e's secret":"在别人的秘密里抢风头","Everybody say cheese":"说茄子","Be in 3 group photos":"出现在 3 张合照里","Ready or not":"准备好了没","Be the last one \
+found at hide and seek":"捉迷藏时最后一个被找到","Top scorer":"最佳射手","Score 5 goals":"进 5 个球","Did not see it coming":"没看见它来","Get bowled over by\
+ something big":"被大家伙撞倒","Good company":"好伙伴","Meet on 7 days in a row":"连续 7 天见面","Dressed for everything":"什么都有得穿","Try on every outfit th\
+at is there all year":"试穿全年都有的每一套服装","Finders keepers":"谁捡到归谁","Bring you 10 coins":"给你带来 10 枚金币","All grown up":"长大了","Reach \
+level 20":"升到 20 级","Film night":"电影之夜","See all nine famous scenes":"看完九个名场面","Served hot":"趁热喝","Give him 10 mugs of lava":"给它 10 杯岩浆",
+"Campfire stories":"篝火故事","Toast 5 marshmallows":"烤 5 个棉花糖","Pebble whisperer":"小石子低语者","Wake 5 sleeping pebbles":"叫醒 5 颗睡着的小石子","Pa\
+tience of a stone":"石头般的耐心","Watch him stack stones 3 times":"看它叠石头 3 次","Rock and throw":"扔石头","Throw him into a wall and into space":"把它扔向墙和太空",
 "Whoever reads this is warm-hearted.":"读到这句话的人有颗温暖的心。","Water the moss one. It gets grumpy.":"给长苔藓的那只浇水，它会不高兴。","A small\
 er model that fits beats a bigger one that swaps.":"装得下的小模型胜过装不下的大模型。","Good answers cool slowly.":"好答案凉得慢。","Commit before you expe\
 riment.":"实验之前先提交。","The bug is in the line you are sure about.":"错误就在你很有把握的那一行。","It is a shopping list. Hats, mostly.":"这是购物清单。大多是帽子。",

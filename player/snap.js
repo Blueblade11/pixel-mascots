@@ -61,7 +61,7 @@ const PLAYED = {
   nimbo: ['photo', 39], // he has one himself
 };
 /* how far behind the camera it stands, in drawn pixels in front of its feet. side: the only one it can turn to */
-const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34, dunk: 44 },
+const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34, dunk: 44, fringe: 44 },
   SIDES = { cobble: -1 },
   OWN = 34; // how far off somebody with a camera of his own stays
 
@@ -109,6 +109,11 @@ const WAYS = {
   /* one asks before one presses a button */
   async dunk(s, at, press) {
     await s.play('bow');
+    await pressed(s, at, press);
+  },
+  /* he says hello to the camera. It looks like somebody he knows */
+  async fringe(s, at, press) {
+    await s.play('greet');
     await pressed(s, at, press);
   },
   /* the last stone lands on the button */

@@ -126,6 +126,16 @@ export const PLAYS = {
     jumping: 'hearts',
     waving: 'wave',
   },
+  fringe: {
+    rest: 'idle',
+    tricks: ['quiff', 'sneeze', 'sway'],
+    running: 'work',
+    waiting: 'who',
+    review: 'proud',
+    failed: 'bonk',
+    jumping: 'hearts',
+    waving: 'wave',
+  },
 };
 /* These hold up a bubble or a sign of their own, and one is enough */
 const TALKS = {
@@ -138,6 +148,7 @@ const TALKS = {
   nimbo: ['think', 'ask', 'ping', 'thunder', 'tick'],
   nook: ['think', 'ask', 'sign'],
   dunk: ['think', 'ponder', 'ask', 'card'],
+  fringe: ['think', 'ponder', 'ask'],
 };
 
 /* ---- the signs: all of one size, and in one place for as long as an animation is on ---- */

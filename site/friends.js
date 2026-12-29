@@ -360,6 +360,75 @@ const dunk = p => {
     if (i % 3 === 0) p.box('#7a5038', a - 1, y - 1, 3, 6);
   }
 };
+/* high up in the mountains, on a clear morning. He has never seen it */
+const fringe = p => {
+  sky(p, ['#4a86c4', '#6aa2d4', '#8cbcde', '#b4d4e4', '#dce4dc']);
+  /* clouds, the lowest ones below the tops */
+  for (let i = 0; i < p.w / 52; i++) {
+    const x = hash(i + 3) * p.w,
+      y = p.base * (0.1 + hash(i + 13) * 0.24);
+    for (const [a, b, w] of [
+      [0, 0, 24],
+      [4, -2, 14],
+      [7, -4, 7],
+      [-4, 2, 31],
+    ])
+      p.box(b > 0 ? '#d4e2ee' : '#f6fafc', x + a, y + b, w, 2);
+  }
+  peaks(p, '#8794b8', '#ffffff', 0.3, 74, 2.3);
+  peaks(p, '#6c7898', '#eef4fa', 0.44, 49, 7.6);
+  /* terraces: steps with something green on each */
+  for (let x = 0; x < p.w; x++) {
+    const hill = p.base * (0.64 + 0.05 * Math.sin(x / 41 + 1) + 0.025 * Math.sin(x / 17));
+    p.box('#8a9a4c', x, hill, 1, p.h);
+    for (let k = 0; k < 9; k++) {
+      const y = hill + 3 + k * 7 + Math.sin(x / (23 + k * 3) + k);
+      p.box('#76694e', x, y, 1, 1);
+      p.box(k % 2 ? '#9cac56' : '#82944a', x, y + 1, 1, 5);
+      if (hash(x * 3 + k) > 0.8) p.box('#b4be68', x, y + 1, 1, 2);
+    }
+  }
+  /* a wall of dry stone */
+  const top = Math.round(p.base * 0.87);
+  p.box('#3e3840', 0, top - 1, p.w, 12);
+  for (let r = 0; r < 3; r++)
+    for (let x = -(r % 2) * 5, i = 0; x < p.w; i++) {
+      const w = 6 + Math.round(hash(i + r * 60) * 6),
+        c = ['#98908c', '#86807e', '#a89e96', '#7a7476'][Math.floor(hash(i * 3 + r) * 4)];
+      p.box(c, x, top + r * 4 - (r ? 0 : Math.round(hash(i + 8))), w - 1, 3);
+      p.box('#c0b6ac', x, top + r * 4 - (r ? 0 : Math.round(hash(i + 8))), w - 2, 1);
+      x += w;
+    }
+  /* the meadow in front of it */
+  p.box('#7a8c40', 0, top + 11, p.w, p.h);
+  for (let i = 0; i < p.w / 4; i++) p.box(i % 3 ? '#92a44c' : '#66783a', hash(i + 60) * p.w, top + 12 + hash(i + 61) * (p.base - top), 3, 1);
+  for (let i = 0; i < p.w / 20; i++) p.box(['#f8f4e4', '#f0b84c', '#d86a8c'][i % 3], hash(i + 160) * p.w, top + 12 + hash(i + 161) * (p.base - top - 12), 1, 1);
+  /* a cairn, and flags from there to a post */
+  const a = Math.round(p.w * 0.13),
+    b = a + 58,
+    y0 = top - 17;
+  p.box('#4a3830', a, y0 - 3, 2, 24);
+  p.box('#4a3830', b, y0 - 3, 2, 22);
+  for (let i = 0; i <= 28; i++) {
+    const x = a + 2 + i * 2,
+      sag = Math.round(9 * Math.sin((i / 28) * Math.PI));
+    p.box('#5c4c44', x, y0 + sag - 2, 2, 1);
+    if (i % 4 === 2) {
+      p.box(['#e05848', '#f0bc4c', '#4f9a6a', '#4a8ac0', '#f8f0e0'][(i >> 2) % 5], x - 1, y0 + sag - 1, 5, 4);
+      p.box(['#e05848', '#f0bc4c', '#4f9a6a', '#4a8ac0', '#f8f0e0'][(i >> 2) % 5], x, y0 + sag + 3, 3, 1);
+    }
+  }
+  [
+    [0, 21, 4],
+    [2, 17, 4],
+    [4, 13, 4],
+    [6, 9, 3],
+  ].forEach(([in_, w, h], i) => {
+    p.box('#4a444a', a - 10 + in_, top + 14 - i * 4, w + 1, h + 1);
+    p.box(i % 2 ? '#a49a94' : '#8e8684', a - 10 + in_, top + 14 - i * 4, w, h);
+    p.box('#c8beb4', a - 10 + in_, top + 14 - i * 4, w, 1);
+  });
+};
 export const FRIENDS = {
   cobble: {
     scene: columns,
@@ -476,6 +545,18 @@ export const FRIENDS = {
       'All finished. I took the liberty of tidying up behind me.',
       'There you are. If it breaks again, it was my cousin.',
       'I beg your pardon, that took a while. There was a queue, and I let everybody go first.',
+    ],
+  },
+  fringe: {
+    scene: fringe,
+    hello: 'Hello! Lovely to see you. You are over there, are you not?',
+    helpers: 'Asking the small ones what it looks like',
+    answers: [
+      'Done. I had a good look at it, and it looks brown and woolly.',
+      'It is fixed. I walked into it three times, so I know it well.',
+      'All finished. I did it here at home, nobody else has seen it. Nor have I.',
+      'Found it! It was right in front of me. Everything is.',
+      'That is that. Whoever you are: you are welcome, Carl.',
     ],
   },
 };
