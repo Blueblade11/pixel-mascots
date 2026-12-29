@@ -231,11 +231,11 @@ export const playing = () => {
   return !!file && isGame(file);
 };
 
-/* ---- our own window ---- */
-const windowsOf = new Map(); // its number: the window
+/* ---- our own windows ---- */
+const windowsOf = new Map(); // their numbers: the windows. The one for streams has a number too
 export const handleOf = win => {
   const id = Number(win.getMediaSourceId().split(':')[1]);
-  windowsOf.clear();
+  if (!windowsOf.has(id)) win.once('closed', () => windowsOf.delete(id));
   windowsOf.set(id, win);
   return id;
 };
