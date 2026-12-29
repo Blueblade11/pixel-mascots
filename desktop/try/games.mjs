@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { begin, check, failed, linux, until, wait } from './kit.mjs';
+import { begin, check, failed, linux, mac, until, wait } from './kit.mjs';
 
 if (!process.argv.includes('--keys')) {
   console.log('this moves the pointer: only with --keys');
@@ -167,14 +167,22 @@ try {
       await tell('new two 700 120');
       await tell('new one 380 120');
     }
-    await tell('front one');
+    /* a Mac lets no program come to the front by itself, only by a click */
+    const front = async (name, x) => {
+      if (!mac) return tell(`front ${name}`);
+      await go(x, 230);
+      await tell('down');
+      await wait(60);
+      await tell('up');
+    };
+    await front('one', 530);
     await wait(2500);
     check('one begins', (await play('bruno', 'Rock')) === 'rps');
     await until(() => spot('.pxm-hand'), 8000);
     await put(at[0] + 3, at[1]);
     await wait(1500);
     await put(at[0] - 3, at[1]);
-    await tell('front two');
+    await front('two', 850);
     check('a click on another window ends it', !!(await until(async () => !(await on()), 6000)));
     check('and nothing is left of it', !!(await until(async () => !(await spot('.pxm-hand, .pxm-score')), 3000)));
     await wait(3000);
