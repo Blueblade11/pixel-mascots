@@ -9,6 +9,7 @@ import small from '../fonts/nunito-bold.woff2';
 import { createUi } from '../../plugin/src/ui.js';
 import { WORDS, say } from '../../plugin/src/words.js';
 import { createAlbum } from './album.js';
+import { createThanks } from './thanks.js';
 import { createAsk } from './ask.js';
 import { createCards } from './cards.js';
 import { createAsked } from './asked.js';
@@ -142,6 +143,7 @@ async function begin() {
   };
   /* ---- the moments that were kept ---- */
   const moments = new Moments(() => store.world),
+    thanks = createThanks({ ask: () => desktop.gallery(), wanted: () => store.settings.updates, tell: () => album.thanked() }),
     album = createAlbum({
       React,
       store,
@@ -149,6 +151,7 @@ async function begin() {
       moments,
       ours: packs,
       called: () => own.called,
+      thanks,
       shares: !!can.share,
       t: say,
       changed: () => peek.say(),
@@ -410,7 +413,10 @@ async function begin() {
   });
   let told = store.settings.updates;
   store.subscribe(() => {
-    if (told !== store.settings.updates && (told = store.settings.updates)) looks.look();
+    if (told !== store.settings.updates && (told = store.settings.updates)) {
+      looks.look();
+      thanks.look();
+    }
   });
 
   /* ---- the desktop ---- */
@@ -566,6 +572,7 @@ async function begin() {
     friends,
     cards,
     album,
+    thanks,
     photographer,
     asked,
     hung,

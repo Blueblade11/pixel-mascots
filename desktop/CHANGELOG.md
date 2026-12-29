@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **The website has moved** to [mascots.dumiflex.dev](https://mascots.dumiflex.dev/). Old links bring you there, and what your mascots learnt there and what you made in the workshop can come along with one click.
+- **Thanks, a new part of the book.** Everybody who left a tip and wants to be seen has a picture in it, in the order they came, and the very first has a large one with the whole royal court. New names come by themselves, once a day, together with the question for a new version. The same gallery is on the website.
 - **They stand on the picture frame.** With **A picture frame on the desktop** on, they get up on it, walk along it and sit there, and somebody comes to see it when it is new. Carry it about and they hold on, unless you yank it. It rocks a little when somebody heavy jumps on it, and when you put it away they fall.
 - **Nothing comes out of thin air any more.** Everybody's movements were gone through picture by picture. Gus pulls his megaphone and his laptop out from under the wing again instead of just having them, and puts his sunglasses on with his beak. Rollo's hats, helmet and headphones come from behind his back, Nimbo's things slide out from behind him, Salty's golden glove and diamond come from behind the hat. Bruno's chick fetches what it carries, Brick's bricks and pigeon come from above, and snow, ice and flowers go one by one.
 - **And on the panel.** They can get up on its upper edge while it is open, beside the book, and come down when it closes. Both are one place under **Where they may go**.
