@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="../../site/banner.gif" width="100%" alt="Las ocho mascotas en fila. Rollo baja por un cable a por una galleta, Brick corta el cable, a Gus le echan la culpa y se come la galleta. Una roca pasa rodando por encima de casi todos, y al final hay una foto de grupo."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Las ocho mascotas en fila. Rollo baja por un cable a por una galleta, Brick corta el cable, a Gus le echan la culpa y se come la galleta. Una roca pasa rodando por encima de casi todos, y al final hay una foto de grupo."></a>
 
 # Mascotas de píxeles
 
@@ -12,11 +12,12 @@ Pequeñas mascotas vivas, dibujadas con código. Sin imágenes, sin bibliotecas.
 <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Mira a **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)** y **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** en vivo, o a **[todos a la vez](https://dumiflex.github.io/pixel-mascots/together.html)**: haz clic, lánzalos, envía un mensaje, haz clic en lo que te traen, o déjalos en paz y mira.
+Mira a **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)** y **[Nook](https://mascots.dumiflex.dev/nook.html)** en vivo, o a **[todos a la vez](https://mascots.dumiflex.dev/together.html)**: haz clic, lánzalos, envía un mensaje, haz clic en lo que te traen, o déjalos en paz y mira.
 
 ## Dónde viven
 
@@ -27,6 +28,7 @@ Mira a **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Roll
 | <a href="guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/openai-dark.svg"><img src="../icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | Una de ellas, vestida por ti, flota sobre tus ventanas y reacciona a tus chats                          | Listo, se hace en la web          | [Guía](guides/chatgpt.md)          |
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | Sobre el cuadro de mensaje, en la app de escritorio y en el terminal                                    | Listo, en npm                     | [Guía](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Sobre el cuadro de mensaje, en cualquier terminal. Siguen tus chats                                     | Listo, en npm                     | [Guía](guides/pi.md)               |
+| <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Sobre tus nodos y en los bordes del lienzo. Van al nodo que está trabajando                             | Lista, en el Manager              | [Guía](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Por la barra de tareas y los bordes de tus ventanas, con cualquier programa                             | Versión de prueba, para descargar | [Guía](guides/windows.md)          |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | Por la parte de abajo de la pantalla y, donde el escritorio lo permite, los bordes de tus ventanas      | Versión de prueba, para descargar | [Guía](guides/linux.md)            |
 
@@ -102,7 +104,7 @@ Hay 139 animaciones, cada una también como GIF en [`mascots/nook/gifs/`](../../
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus rebota sobre Morel, una seta del archivo inicial"></p>
 
-Dibuja al menos dos animaciones, escribe lo que sabe hacer, y vivirá con las demás: **[haz la tuya](https://dumiflex.github.io/pixel-mascots/make.html)**. Sin programar. El punto de partida está en [`starter/`](../../starter), con [todos los campos](../../starter/FORMAT.md). También sirven los pets de Codex y las hojas de Aseprite. Enséñala a todos en **[el tablón](https://dumiflex.github.io/pixel-mascots/board.html)**, o llévate una que haya hecho otra persona.
+Dibuja al menos dos animaciones, escribe lo que sabe hacer, y vivirá con las demás: **[haz la tuya](https://mascots.dumiflex.dev/make.html)**. Sin programar. El punto de partida está en [`starter/`](../../starter), con [todos los campos](../../starter/FORMAT.md). También sirven los pets de Codex y las hojas de Aseprite. Enséñala a todos en **[el tablón](https://mascots.dumiflex.dev/board.html)**, o llévate una que haya hecho otra persona.
 
 ## Emojis
 
@@ -145,6 +147,7 @@ Solo necesitas [`mascots/cobble/art.js`](../../mascots/cobble/art.js).
 | [`claude/`](../../claude)     | El plugin para Claude, para la pestaña Code de la app de escritorio                                                                                               |
 | [`opencode/`](../../opencode) | El plugin para OpenCode, para la app de escritorio y el terminal                                                                                                  |
 | [`pi/`](../../pi)             | La extensión para Pi, para el terminal                                                                                                                            |
+| [`comfyui/`](../../comfyui)   | La extensión para ComfyUI, para el lienzo y el modo App                                                                                                           |
 | [`desktop/`](../../desktop)   | La app para el escritorio de Windows                                                                                                                              |
 | [`relay/`](../../relay)       | El pequeño servidor por el que las mascotas de los amigos se visitan                                                                                              |
 | [`docs/`](..)                 | [Guías](guides/README.md) para cada lugar donde viven, [la norma de nuestras mascotas](../MASCOTS.md) (en inglés), y cómo funcionan las versiones                 |

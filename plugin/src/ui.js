@@ -3,7 +3,9 @@
      settings.js  the settings               own.js       mascots people add
      about.js     who made them, and tips
      pieces.js    the small parts of all of them */
+import { logoPaths } from '../../player/logo.js';
 import { speaker } from '../../player/speaker.js';
+import { density } from '../../player/util.js';
 import { MAX_LEVEL, MAX_VOLUME, coloured, levelOf, progress, putOn } from '../../player/rules.js';
 import { createAbout } from './about.js';
 import { createPages } from './pages.js';
@@ -19,8 +21,10 @@ const SUN =
 const THROUGH = 'M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2h1v2H5v-2H4v-2H3v1H2v1H1v1H0z';
 /* more(kit): what another host adds to the settings, { extra }: a component for each group that gets one, by its name in
    settings.js.
-   `page` is a page of its own, { id, View }, with a tab after the first one. `alone` is for a host without a sidebar, chats or a text box: what is about those isn't there. acted(id) hears that you
-   asked a mascot for something, or all of them: the host may want to get the panel out of the way */
+   `pages` are pages of its own, [{ id, View }], with their tabs after the first one. `alone` is for a host without a sidebar, chats or a text box: what is about those isn't there. acted(id) hears that you
+   asked a mascot for something, or all of them: the host may want to get the panel out of the way.
+   `helpers: false` where nothing works in the background, `tips: false` where the letter with the tips may not be in the panel:
+   the host then shows `Letter` where it may */
 export function createUi(React, store, marks, start, more) {
   const h = React.createElement,
     t = say;
@@ -106,7 +110,9 @@ export function createUi(React, store, marks, start, more) {
   const kit = { React, h, t, useStore, cue, act, trying, picked, invite, Level };
   Object.assign(kit, createPieces(kit));
   Object.assign(kit, more?.(kit));
-  const TABS = ['care', ...(kit.page ? [kit.page.id] : []), 'looks', 'finds', 'settings', 'about'];
+  const pages = kit.pages || [],
+    brought = Object.fromEntries(pages.map(p => [p.id, p.View]));
+  const TABS = ['care', ...pages.map(p => p.id), 'looks', 'finds', 'settings', 'about'];
   const { Portrait, Coins, Bar, From, Offer, Buy, News } = kit,
     Stage = createStage(kit);
 
@@ -258,6 +264,7 @@ export function createUi(React, store, marks, start, more) {
           { className: 'pxm-purse', title: t('coinsHelp'), role: 'img', 'aria-label': t('coins', { n: s.coins }) },
           h(Coins, { n: s.coins }),
         ),
+      !close && kit.hud && h(kit.hud),
       h(
         'button',
         {
@@ -341,8 +348,7 @@ export function createUi(React, store, marks, start, more) {
       off = !s.settings.on,
       View = off
         ? Settings
-        : { care: Care, finds: Finds, looks: Looks, settings: Settings, about: About, [kit.page?.id]: kit.page?.View }[tab] ||
-          Care;
+        : { care: Care, finds: Finds, looks: Looks, settings: Settings, about: About, ...brought }[tab] || Care;
     return h(
       'div',
       { ref, className: 'pxm-inside', onKeyDown: keys },
@@ -423,7 +429,7 @@ export function createUi(React, store, marks, start, more) {
       h(
         'div',
         {
-          key: tab + (['settings', 'about', kit.page?.id].includes(tab) ? '' : id),
+          key: tab + (['settings', 'about', ...pages.map(p => p.id)].includes(tab) ? '' : id),
           className: 'pxm-body',
           role: 'tabpanel',
           'aria-label': t(tab),
@@ -553,14 +559,20 @@ export function createUi(React, store, marks, start, more) {
     }, []);
     return h('div', { ref, className: `pxm-mark${id === 'box' ? ' pxm-block' : ''}`, 'aria-hidden': true });
   };
-  /* a little face for the sidebar's list of pages */
-  const Icon = ({ size = 24 }) =>
-    h(
+  /* our logo for the sidebar's list of pages, drawn in pixels of the screen, so it is even at every zoom */
+  const Icon = ({ size = 24 }) => {
+    const [n, set] = React.useState(() => Math.round(size * density()));
+    React.useEffect(() => {
+      const look = () => set(Math.round(size * density()));
+      look();
+      addEventListener('resize', look);
+      return () => removeEventListener('resize', look);
+    }, [size]);
+    return h(
       'svg',
-      { width: size, height: size, viewBox: '0 0 12 12', shapeRendering: 'crispEdges', 'aria-hidden': true },
-      h('path', { fill: '#7cb85c', d: 'M3 2h6v1h1v1h1v5h-1v1H2V9H1V4h1V3h1z' }),
-      h('path', { fill: '#fff', d: 'M3 4h2v3H3zM7 4h2v3H7z' }),
-      h('path', { fill: '#23241f', d: 'M4 5h1v2H4zM8 5h1v2H8z' }),
+      { width: size, height: size, viewBox: `0 0 ${n} ${n}`, shapeRendering: 'crispEdges', 'aria-hidden': true },
+      logoPaths(n).map(([fill, d]) => h('path', { key: fill, fill, d })),
     );
-  return { Layer, Mark, Panel, Dock, Icon, Card };
+  };
+  return { Layer, Mark, Panel, Dock, Icon, Card, Letter: kit.Letter };
 }

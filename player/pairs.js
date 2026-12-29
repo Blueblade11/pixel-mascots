@@ -456,7 +456,7 @@ export const PAIRS = {
     await tell(h, x => (face(x, r.x), brief(x, 'tap', 2200)));
   }),
   /* One of them builds it, and the other one has something against it */
-  wall: two(
+  fence: two(
     'brick',
     'nimbo',
     async (s, b, n, tell, g) => {

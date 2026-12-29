@@ -328,7 +328,7 @@ const shake = async (s, g, d) => {
       low: p.y - Math.min(p.high, q.high) * 0.5,
     },
     both = fn => s.all([s._(fn(p, true)), g.do(x => fn(x, false))]);
-  for (const id of shakeOf(p.id, q.id)) {
+  for (const id of shakeOf(p.pack.id, q.pack.id)) {
     await MOVES[id](s, both, at);
     both(async x => {
       face(x, at.mid);
@@ -648,7 +648,10 @@ export const TIES = {
       const p = s.pet,
         u = s.u,
         t = s.world.together,
-        third = one(t.others(p, true).filter(x => x !== q)),
+        third = s.pickOne(
+          'who passes it on',
+          t.others(p, true).filter(x => x !== q),
+        ),
         [g] = s.invite(true, q),
         [h] = third ? s.invite(true, third) : [];
       if (!g || !h) return;
@@ -670,9 +673,9 @@ export const TIES = {
       p.dir = d;
       p.loop(p.idle());
       await s.all(all);
-      const born = pair(p.id, q.id) === 'brick|nimbo',
+      const born = pair(p.pack.id, q.pack.id) === 'brick|nimbo',
         lines = born ? JOKES.leaks : JOKES.tell,
-        say = [p.id === 'nimbo' ? 1 : 0, p.id === 'nimbo' ? 0 : 1];
+        say = [p.pack.id === 'nimbo' ? 1 : 0, p.pack.id === 'nimbo' ? 0 : 1];
       const looks = to => h.do(async x => (face(x, to), x.loop(x.idle())));
       s.says(p, lines[say[0]], 2400);
       await s.wait(1500);
@@ -907,7 +910,7 @@ export const TIES = {
       if (!g) return;
       const run = p.pack.moves.run || p.pack.moves.walk,
         d = q.x < p.x ? -1 : 1;
-      s.says(p, one(JOKES.back), 1900);
+      s.says(p, s.pickOne('hello', JOKES.back), 1900);
       g.do(x => (face(x, p.x), x.loop(x.pick('party'))));
       await s._(p.stride(clamp(q.x - d * (q.half + p.half) * 1.05, ...p.range()), { ...run, rate: (run.rate || 1) * 1.7 }));
       s.sound('thump', { x: p.x, loud: 0.4 });

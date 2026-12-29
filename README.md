@@ -1,4 +1,4 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="site/banner.gif" width="100%" alt="All eight mascots in a row. Rollo comes down on a wire for a cookie, Brick cuts it, Gus gets the blame and eats the cookie. A boulder rolls over most of them, and at the end there is a group photo."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="site/banner.gif" width="100%" alt="All eight mascots in a row. Rollo comes down on a wire for a cookie, Brick cuts it, Gus gets the blame and eats the cookie. A boulder rolls over most of them, and at the end there is a group photo."></a>
 
 # Pixel mascots
 
@@ -12,11 +12,12 @@ Small living mascots, drawn in code. No images, no libraries. They live in the t
 <a href="docs/guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/openai-dark.svg"><img src="docs/icons/openai-light.svg" height="30" alt="ChatGPT"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/opencode-dark.svg"><img src="docs/icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/pi.md" title="Pi"><img src="docs/icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
+<a href="docs/guides/comfyui.md" title="ComfyUI"><img src="docs/icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/windows.md" title="Windows"><img src="docs/icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
 <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-See **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](https://dumiflex.github.io/pixel-mascots/rollo.html)**, **[Bruno](https://dumiflex.github.io/pixel-mascots/bruno.html)**, **[Gus](https://dumiflex.github.io/pixel-mascots/gus.html)**, **[Moby](https://dumiflex.github.io/pixel-mascots/moby.html)**, **[Brick](https://dumiflex.github.io/pixel-mascots/brick.html)**, **[Nimbo](https://dumiflex.github.io/pixel-mascots/nimbo.html)** and **[Nook](https://dumiflex.github.io/pixel-mascots/nook.html)** live, or **[everybody at once](https://dumiflex.github.io/pixel-mascots/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
+See **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)** and **[Nook](https://mascots.dumiflex.dev/nook.html)** live, or **[everybody at once](https://mascots.dumiflex.dev/together.html)**: click, throw, send a message, click what you are brought, or leave them alone and watch.
 
 ## Where they live
 
@@ -27,6 +28,7 @@ See **[Salty](https://dumiflex.github.io/pixel-mascots/salty.html)**, **[Rollo](
 | <a href="docs/guides/chatgpt.md" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/openai-dark.svg"><img src="docs/icons/openai-light.svg" height="22" alt="ChatGPT"></picture></a>        | **ChatGPT**          | One of them, dressed by you, floats over your windows and reacts to your chats            | Ready, made on the website        | [Guide](docs/guides/chatgpt.md)          |
 | <a href="docs/guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/opencode-dark.svg"><img src="docs/icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | On the message box, in the desktop app and in the terminal                                | Ready, on npm                     | [Guide](docs/guides/opencode.md)         |
 | <a href="docs/guides/pi.md" title="Pi"><img src="docs/icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                     | **Pi**               | On the message box, in any terminal. They follow your chats                               | Ready, on npm                     | [Guide](docs/guides/pi.md)               |
+| <a href="docs/guides/comfyui.md" title="ComfyUI"><img src="docs/icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                                 | **ComfyUI**          | On your nodes and round the edges of the canvas. They go to the node that is at work      | Ready, in the Manager             | [Guide](docs/guides/comfyui.md)          |
 | <a href="docs/guides/windows.md" title="Windows"><img src="docs/icons/windows.svg" height="22" alt="Windows"></a>                                                                                                                 | **Windows**          | Along the taskbar and the edges of your windows, with any program                         | Test version, to download         | [Guide](docs/guides/windows.md)          |
 | <a href="docs/guides/linux.md" title="Linux"><img src="docs/icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                         | **Linux**            | Along the bottom of the screen and the edges of your windows, where the desktop allows it | Test version, to download         | [Guide](docs/guides/linux.md)            |
 
@@ -40,7 +42,7 @@ A living pixel art version of the mascot of [Basalt](https://github.com/jesdga95
 
 <p><img src="mascots/cobble/gifs/hello.gif" width="212" alt="Waving hello"> <img src="mascots/cobble/gifs/crew.gif" width="277" alt="Running the pebble crew"> <img src="mascots/cobble/gifs/slam.gif" width="290" alt="Shaking the ground"></p>
 
-There are 126 animations: waiting, getting peckish, loading a model, thinking, writing, using tools, running a crew of pebbles as subagents, done, failed, asleep, 28 easter eggs (every mascot has that many) and more. Each one is also a GIF in [`mascots/cobble/gifs/`](mascots/cobble/gifs).
+There are 129 animations: waiting, getting peckish, loading a model, thinking, writing, using tools, running a crew of pebbles as subagents, done, failed, asleep, 28 easter eggs (every mascot has that many) and more. Each one is also a GIF in [`mascots/cobble/gifs/`](mascots/cobble/gifs).
 
 ## Rollo
 
@@ -48,7 +50,7 @@ A chameleon, and the mascot of the ComfyUI Wildcard Pipeline. He walks on whatev
 
 <p><img src="mascots/rollo/gifs/hello.gif" width="168" alt="Saying hello"> <img src="mascots/rollo/gifs/work-laptop.gif" width="210" alt="At a laptop"> <img src="mascots/rollo/gifs/hang-gum.gif" width="224" alt="Bubble gum, upside down"></p>
 
-There are 162 animations, each also a GIF in [`mascots/rollo/gifs/`](mascots/rollo/gifs).
+There are 165 animations, each also a GIF in [`mascots/rollo/gifs/`](mascots/rollo/gifs).
 
 ## Bruno
 
@@ -56,7 +58,7 @@ A capybara, and the bird that lives on him. He does the lying down, the bird doe
 
 <p><img src="mascots/bruno/gifs/work.gif" width="266" alt="The bird types"> <img src="mascots/bruno/gifs/bath.gif" width="266" alt="A hot bath"> <img src="mascots/bruno/gifs/crew.gif" width="200" alt="Giving the little ones a lift"></p>
 
-There are 129 animations, each also a GIF in [`mascots/bruno/gifs/`](mascots/bruno/gifs).
+There are 132 animations, each also a GIF in [`mascots/bruno/gifs/`](mascots/bruno/gifs).
 
 ## Gus
 
@@ -64,7 +66,7 @@ A goose. He knows what he did.
 
 <p><img src="mascots/gus/gifs/honk.gif" width="245" alt="Honking"> <img src="mascots/gus/gifs/window.gif" width="259" alt="Dragging in a window"> <img src="mascots/gus/gifs/crew.gif" width="270" alt="Marching with the goslings"></p>
 
-There are 136 animations, each also a GIF in [`mascots/gus/gifs/`](mascots/gus/gifs).
+There are 139 animations, each also a GIF in [`mascots/gus/gifs/`](mascots/gus/gifs).
 
 ## Moby
 
@@ -72,7 +74,7 @@ Our take on DeepSeek: a small whale. Everything you lose is probably in him.
 
 <p><img src="mascots/moby/gifs/spout.gif" width="205" alt="Blowing a fountain"> <img src="mascots/moby/gifs/sonar.gif" width="286" alt="Looking something up by sonar"> <img src="mascots/moby/gifs/crew.gif" width="289" alt="With his pod"></p>
 
-There are 130 animations, each also a GIF in [`mascots/moby/gifs/`](mascots/moby/gifs).
+There are 131 animations, each also a GIF in [`mascots/moby/gifs/`](mascots/moby/gifs).
 
 ## Brick
 
@@ -102,7 +104,7 @@ There are 139 animations, each also a GIF in [`mascots/nook/gifs/`](mascots/nook
 
 <p><img src="starter/trampoline.gif" width="420" alt="Gus bouncing on Morel, a mushroom from the starter file"></p>
 
-Put one together from parts, turn a drawing into one, or draw it yourself, then dress it and teach it tricks: **[make your own](https://dumiflex.github.io/pixel-mascots/make.html)**. No programming. The starter is in [`starter/`](starter), with [every field](starter/FORMAT.md). Codex pets and sheets from Aseprite work too. Show it to everybody on **[the pinboard](https://dumiflex.github.io/pixel-mascots/board.html)**, or take home one that somebody else made.
+Put one together from parts, turn a drawing into one, or draw it yourself, then dress it and teach it tricks: **[make your own](https://mascots.dumiflex.dev/make.html)**. No programming. The starter is in [`starter/`](starter), with [every field](starter/FORMAT.md). Codex pets and sheets from Aseprite work too. Show it to everybody on **[the pinboard](https://mascots.dumiflex.dev/board.html)**, or take home one that somebody else made.
 
 ## Emojis
 
@@ -145,6 +147,7 @@ There are also stickers, 128 x 128 pixels, 22 for each mascot. The pages have th
 | [`claude/`](claude)     | The Claude plugin, for the desktop app's Code tab                                                                                                          |
 | [`opencode/`](opencode) | The OpenCode plugin, for the desktop app and the terminal                                                                                                  |
 | [`pi/`](pi)             | The extension for Pi, for the terminal                                                                                                                     |
+| [`comfyui/`](comfyui)   | The extension for ComfyUI, for the canvas and app mode                                                                                                     |
 | [`desktop/`](desktop)   | The app for the Windows and Linux desktop                                                                                                                  |
 | [`relay/`](relay)       | The small server through which friends’ mascots visit each other                                                                                           |
 | [`docs/`](docs)         | [Guides](docs/guides/README.md) for every place they live in, [the standard for our mascots](docs/MASCOTS.md), and how releases work                       |

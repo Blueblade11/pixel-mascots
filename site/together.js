@@ -1,8 +1,8 @@
 /* The page where all of them are at once: the scenes they play with each other, on a button each. */
 import { createMascots, css, packs, paint, putOn } from '../dist/pixel-mascots.mjs';
-import { portrait } from './wardrobe.js?v=133';
-import { tabs } from './tabs.js?v=133';
-import { sameLevel, sounds } from './sounds.js?v=133';
+import { portrait } from './wardrobe.js?v=134';
+import { tabs } from './tabs.js?v=134';
+import { sameLevel, sounds } from './sounds.js?v=134';
 
 const $ = id => document.getElementById(id),
   stage = $('stage'),
@@ -137,7 +137,7 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Settle who was first', 'rival', true],
         ['Draw a line', 'line'],
         ['Pass a message on', 'tellhim'],
-        ['Build a wall', 'wall'],
+        ['Wall somebody off', 'fence'],
       ],
     ],
   ];
@@ -178,7 +178,7 @@ const LEADS = {
   cycle: 'moby',
   repairs: 'brick',
   weathercock: 'rollo',
-  wall: 'brick',
+  fence: 'brick',
 };
 /* and with whom it happens, when only one will do */
 const WITH = {
@@ -189,7 +189,7 @@ const WITH = {
   cycle: 'nimbo',
   repairs: 'nook',
   weathercock: 'nook',
-  wall: 'nimbo',
+  fence: 'nimbo',
 };
 async function start(id, secret) {
   const lead = LEADS[id],
@@ -303,7 +303,7 @@ $('faces').append(
   make(
     'a',
     { href: 'make.html' },
-    make('img', { src: 'site/morel.svg?v=133', alt: '' }),
+    make('img', { src: 'site/morel.svg?v=134', alt: '' }),
     make('h3', { textContent: 'Yours' }),
     make('p', { textContent: 'Draw a few pictures, and it lives here with the others.' }),
   ),

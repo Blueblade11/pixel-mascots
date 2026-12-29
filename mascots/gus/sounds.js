@@ -347,6 +347,7 @@
       dine: { 8: 'snap', 18: 'munch', 26: 'munch', 34: 'munch' },
       joust: { 14: 'rustle', 40: 'step', 55: 'gallop', 70: 'clang', 80: 'boing', 92: 'twinkle', 134: 'rustle' },
       enguard: { 8: 'rustle', 30: 'clink' },
+      sheathe: { 12: 'clink', 34: 'rustle' },
       charge: { 1: 'gallop', 13: 'gallop', 25: 'gallop', 37: 'gallop' },
       robbed: { 4: 'yelp', 22: 'mutter' },
       picks: { 11: 'clink' },
@@ -392,6 +393,9 @@
       ...Object.fromEntries(
         ['eat', 'eat-corn', 'eat-grass', 'eat-fish'].map(a => [a, { ...again([8, 22, 36], 'munch'), 54: 'gulp' }]),
       ),
+      'eat-sandwich': { 8: 'mutter', 26: 'snap', 41: 'gulp', 50: 'gulp', 76: 'breath', 84: 'mutter' },
+      'eat-chips': { 4: 'snap', 11: 'whoosh', 24: 'munch', 30: 'snap', 37: 'whoosh', 50: 'munch', 56: 'snap', 63: 'whoosh', 76: 'munch', 86: 'honk' },
+      'eat-donut': { 4: 'snap', 10: 'whoosh', 34: 'pop', 39: 'rustle', 62: 'munch', 78: 'munch', 94: 'munch', 105: 'honk' },
       drink: again([28, 54], 'gulp'),
       tummy: { 7: 'tummy' },
       gobble: { 11: 'gulp', 33: 'gulp', 48: 'glad' },
