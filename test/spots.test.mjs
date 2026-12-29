@@ -66,7 +66,8 @@ test('everything of theirs can be drawn, at every moment, and is the same at the
         const { far, near } = d.pic({ f, low });
         assert.ok(far?.px.some(Boolean) || near?.px.some(Boolean), `${p.id} ${f}`);
       }
-    assert.deepEqual(d.pic({ f: 0 }).far.px, d.pic({ f: d.loop }).far.px, 'it goes round without a jump');
+    const [a, b] = [0, d.loop].map(f => [d.pic({ f }).far?.px, d.pic({ f }).near?.px]);
+    assert.deepEqual(a, b, 'it goes round without a jump');
     for (const k of ['in', 'out']) for (const [ms] of d.cues[k]) assert.ok(ms < d.ms[k], `${p.id}: a sound after it is over`);
   }
 });
@@ -123,4 +124,56 @@ test('with somebody at his fire already, the next one comes soon', () => {
     n = lies(w, c, 500);
   n.sits(c);
   assert.ok(n.guest <= 25);
+});
+
+test('on the cloud a guest bounces, and pushes it down each time', async () => {
+  const w = world(),
+    n = lies(w, somebody(w, 'nimbo', 500), 500),
+    g = somebody(w, 'gus', 700);
+  assert.ok(await n.enter(g));
+  g.busy = 'nest';
+  const ups = [];
+  for (let i = 0; i < 80; i++) {
+    w.last += 33;
+    n.step(0.033);
+    ups.push(g.perch);
+  }
+  assert.ok(Math.max(...ups) - Math.min(...ups) > 20, 'up and down');
+  assert.ok(Math.min(...ups) > 0, 'never through it');
+});
+test('Brick walks into his wall, nobody else gets the gap, and there is nothing between him and the bricks', async () => {
+  const w = world(),
+    b = somebody(w, 'brick', 300),
+    g = somebody(w, 'gus', 900),
+    n = lies(w, b, 500);
+  b.jump = () => assert.fail('he goes in on his feet');
+  assert.ok(await n.enter(b));
+  assert.deepEqual([n.sitter, b.x, b.perch], [b, 500, 0]);
+  assert.ok(await n.enter(g));
+  assert.equal(g.perch, 0);
+  assert.notEqual(g.x, 500);
+  const { px, w: wide, y: up } = n.def.pic({ f: 0 }).far,
+    { pack } = b,
+    x0 = n.def.pic({ f: 0 }).far.x,
+    him = pack.draw('gone', 60, { shadow: false }),
+    row = 12, // so many px over the ground
+    his = (pack.feet.y - row) * pack.W,
+    body = [...Array(pack.W).keys()].filter(x => him[his + x]).map(x => x - pack.feet.x),
+    wall = [...Array(wide).keys()].filter(x => px[(up - row) * wide + x] === '#d8c4b4').map(x => x - x0);
+  assert.ok(wall.includes(body[0] - 1) && wall.includes(body.at(-1) + 1), 'mortar on both sides of him');
+});
+test('Gus bites off the flowers, and they grow again when Nook waters them', () => {
+  const { pic, tease, tends } = defOf({ pack: packs.find(p => p.id === 'nook') }),
+    px = mood => JSON.stringify([pic({ f: 0, mood }).far?.px, pic({ f: 0, mood }).near?.px]);
+  assert.notEqual(px(tease.mood), px(''));
+  assert.equal(px(tends.mood), px(undefined));
+  assert.ok(tease.when({ mood: '' }) && !tease.when({ mood: tease.mood }));
+});
+test('Rollo turns his lamp off for bed, and Gus turns it on again', () => {
+  const { pic, tease, flicks } = defOf({ pack: packs.find(p => p.id === 'rollo') }),
+    px = o => JSON.stringify([pic({ f: 0, ...o }).far?.px, pic({ f: 0, ...o }).near?.px]);
+  assert.notEqual(px({ asleep: true, low: true }), px({}));
+  assert.equal(px({ asleep: true, low: true, mood: 'lit' }), px({ low: true, mood: 'lit' }));
+  assert.ok(tease.when({ dark: true }) && !tease.when({ dark: false }));
+  assert.ok(flicks.off > 0 && flicks.off < 1);
 });

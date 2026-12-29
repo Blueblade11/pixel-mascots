@@ -77,6 +77,8 @@
       listen: { 48: 'hm', 88: 'what', 98: 'glad' },
       sneeze: { 6: 'nose', 14: 'nose', 27: 'sneeze', 48: 'what' },
       harp: { 0: 'part' },
+      nest: { 94: 'glad' },
+      unnest: { 86: 'gulp' },
       dig: { 10: 'crumble', 24: 'crumble', 38: 'crumble', 52: 'crumble', 66: 'crumble', 86: 'glad' },
       castle: { 15: 'knock', 35: 'knock', 55: 'knock', 72: 'rustle', 102: 'glad' },
       stack: { 12: 'knock', 38: 'knock', 64: 'knock', 94: 'oh', 124: 'clatter', 150: 'sigh' },

@@ -58,7 +58,7 @@ const drawn = (px, w, h) => {
 /* the versions with helpers drawn in are for pictures: on a page the real little ones come */
 const PICTURES = ['call', 'crew', 'teach', 'thanks', ...['call', 'watch', 'teach', 'thanks'].map(k => `team-${k}`)];
 const read = f => (existsSync(f) ? readFileSync(f, 'utf8') : '');
-const PLAYER = readdirSync('player')
+const PLAYER = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)]
   .filter(f => f.endsWith('.js') && !/icon|format|custom|open/.test(f))
   .map(f => read(`player/${f}`))
   .join('\n');

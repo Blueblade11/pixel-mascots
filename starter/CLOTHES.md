@@ -48,4 +48,4 @@ It needs `head`, `neck` or `tones`. With more than one of them it is a costume: 
 - Large shapes and few colours. One clear thing on it is seen, five are not.
 - No dark line round it. Every mascot draws its own.
 
-The heads are this wide, in pixels: Gus 11, Rollo 13, Bruno 18, Moby 21, Nook 23, Salty and Nimbo 25, Brick 27.
+The heads are this wide, in pixels: Gus 11, Noodle 12, Rollo 13, Bruno 18, Moby 21, Nook 23, Salty and Nimbo 25, Brick 27.
