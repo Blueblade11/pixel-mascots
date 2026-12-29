@@ -1,10 +1,10 @@
 /* The panel in the terminal: a window of OpenCode's own with the mascot on its stage, and care, outfits, finds and settings.
    With real pictures (pixels.js) it looks like the one of the app: a wide stage, portraits, headings in pixel letters, and
-   cards that show what is on them. In blocks, or in a small window, the stage stands beside words. For the mouse as well as for the keys: arrows or Tab, Enter, and 1 to 5 for the pages. */
+   cards that show what is on them. In blocks, or in a small window, the stage stands beside words. For the mouse as well as for the keys: arrows or Tab, Enter, and 1 to 6 for the pages. */
 import { BoxRenderable, ScrollBoxRenderable, TextRenderable } from '@opentui/core';
 import { createSheet } from './blocks.js';
 import { stamp } from './cut.js';
-import { painter } from './paint.js';
+import { painter, rgba } from './paint.js';
 import { createButtons } from './terminal-button.js';
 import { LINKS, TIPS } from '../../plugin/src/tips.js';
 import { say as t } from '../../plugin/src/words.js';
@@ -14,6 +14,7 @@ const PAGES = [
     ['care', 'Care'],
     ['looks', 'Outfits'],
     ['finds', 'Finds'],
+    ['album', 'Album'], // where there is a book of moments
     ['settings', 'Settings'],
     ['about', t('about')],
   ],
@@ -37,7 +38,8 @@ const PAGES = [
   LOW = 7, // so far from the bottom they stand, in drawn pixels
   WHITE = 0xffffffff,
   INK = 0xff2b1317,
-  GOLD = 0xff4dc0ff;
+  GOLD = 0xff4dc0ff,
+  RED = 0xff4a4ae5;
 
 /* what is different from terminal to terminal: this is OpenCode's, and pi/src/pi.js has its own */
 const HOST = {
@@ -53,9 +55,23 @@ const HOST = {
   cross: false, // the window it is in has one
   quick: 'Snacks in the sidebar', // the setting for that, or nothing
 };
+const MARKS = { best: '♥', friends: '+', rivals: '×' };
 const PUTS = { wear: 'put', colours: 'colour', backs: 'back' }; // what is asked for once it is theirs
 const STOPS = { foods: 'Not now', backs: t('backStop') };
-export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, setOwn, update, notes, open: visit, host = HOST }) {
+export function createPanel({
+  ctx,
+  player,
+  stage,
+  pixels,
+  look: drawnAs,
+  own,
+  setOwn,
+  update,
+  notes,
+  open: visit,
+  slides = () => null,
+  host = HOST,
+}) {
   const { renderer } = ctx,
     sheet = createSheet(player),
     actor = player.createActor(player.packs.map(player.reuse)),
@@ -64,6 +80,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     root = null,
     crowd = null, // everybody, where they stand under the stage
     top = null, // who is here, and the pages
+    over = null, // the pages, over everything where the stage stands on the left: beside it the six of them have no room
     body = null, // what scrolls
     foot = null, // what something costs
     frame = '', // how these stand. They stay while only what is in them changes
@@ -77,6 +94,10 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     p = null,
     rich = false; // whether this window has pictures
   const made = new Map(); // the pictures in it, cut for the screen
+  /* which picture of the album is looked at, and which were new when they came up: they still say so */
+  let shot = '';
+  const unseen = new Set(),
+    pagesNow = () => PAGES.filter(([id]) => id !== 'album' || slides());
 
   const ask = (...a) => {
       player.ask(stage.store, ...a);
@@ -144,6 +165,8 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           id = `${key} ${w} ${h} ${under} ${pixels.cell()}`;
         if (!made.has(id)) {
           if (made.size > 300) made.clear();
+          /* these are large */
+          if (key.startsWith('shot')) for (const k of made.keys()) if (k.startsWith('shot')) made.delete(k);
           const on = sheetOf(w, h, under);
           paint(on);
           made.set(id, pixels.tiles(on.px, w, h));
@@ -164,13 +187,22 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       stamp(on, q, (on.w - q.w * k) / 2, (on.h - q.h * k) / (feet ? 1 : 2), k, player.ink);
     });
   /* words in pixel letters, two rows high */
-  const pixelWords = (text, colour = dark() ? '#f2f2f2' : '#1c1c1c', line = 0) => {
+  /* more: something in red behind them */
+  const pixelWords = (text, colour = dark() ? '#f2f2f2' : '#1c1c1c', line = 0, more = '') => {
     const q = player.picture(player.packs, `text ${colour} - ${text}`),
-      k = half(2 * unit());
-    return shows(`words ${text} ${colour} ${line}`, Math.ceil((q.w * k) / pixels.cell()[0]), 2, on => {
-      stamp(on, q, 0, 0, k, player.ink);
-      if (line) fill(on, line, 0, on.h - 4 * unit(), q.w * k, 3 * unit());
-    });
+      red = more && player.picture(player.packs, `text #e54a4a - ${more}`),
+      k = half(2 * unit()),
+      from = (q.w + 3) * k;
+    return shows(
+      `words ${text} ${colour} ${line} ${more}`,
+      Math.ceil((red ? from + red.w * k : q.w * k) / pixels.cell()[0]),
+      2,
+      on => {
+        stamp(on, q, 0, 0, k, player.ink);
+        if (red) stamp(on, red, from, 0, k, player.ink);
+        if (line) fill(on, line, 0, on.h - 4 * unit(), q.w * k, 3 * unit());
+      },
+    );
   };
   const looksOf = x => `wear ${x.id} ${x.looks[0]} ${x.looks[1]}`;
   /* as many cards beside each other as there is room for, none smaller than that, and how wide each is */
@@ -262,6 +294,50 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       flexWrap: 'no-wrap',
       marginBottom: 1,
     });
+  /* the pinboard: a photo of everybody, and why whoever is chosen likes whom */
+  const friends = () => {
+    const { board } = menu,
+      who =
+        board.who.find(x => x.id === (see.friend?.[0] === p.id && see.friend[1])) ||
+        board.who.find(x => x.id === p.id) ||
+        board.who[0],
+      [cw, ch] = pixels.cell(),
+      room = Math.min(88, renderer.width - 2) - 4 - (beside() ? left() + 2 : 0),
+      k = Math.max(1, Math.min(half(1.5 * unit()), Math.floor(((room * cw) / board.size[0]) * 2) / 2)),
+      [w, h] = [Math.ceil((board.size[0] * k) / cw), Math.ceil((board.size[1] * k) / ch)],
+      notes = section(
+        say(who.name, { bold: true }),
+        ...(who.notes.length ? [] : [say(who.alone, { dim: true })]),
+        ...who.notes.map(n =>
+          col([
+            say(`${MARKS[n.tie]} ${n.name}: ${n.word}`, { fg: theme().text.action.secondary.base, marginTop: 1 }),
+            col(
+              n.why.map(x => say(x, { dim: true })),
+              { paddingLeft: 2 },
+            ),
+          ]),
+        ),
+      );
+    return [
+      section(say(board.help, { dim: true })),
+      section(
+        row(
+          board.who.map(x => press(`friend-${x.id}`, x.name, () => look({ friend: [p.id, x.id] }), { on: x === who })),
+          { columnGap: 1, rowGap: 0 },
+        ),
+      ),
+      ...(!rich
+        ? [notes]
+        : room >= w + 26
+          ? [
+              row([pic(board.name + who.id, w, h, false), col([notes], { flexGrow: 1, flexShrink: 1, flexBasis: 0 })], {
+                flexWrap: 'no-wrap',
+                columnGap: 2,
+              }),
+            ]
+          : [pic(board.name + who.id, w, h, false), notes]),
+    ];
+  };
   const pages = {
     care() {
       const list = KINDS.filter(([k]) => menu.scenes.some(s => s[2] === k)),
@@ -307,6 +383,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
                 .map(([id, name]) => press(`scene-${id}`, name, () => show('scene', id, p.id))),
             ),
           ),
+        slides() && keepNow(),
       ];
     },
     looks() {
@@ -370,7 +447,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     finds() {
       const found = p.secrets.filter(x => x.found).length,
         got = p.badges.filter(x => x.got).length,
-        kind = see.finds;
+        kind = see.finds === 'board' && !menu.board ? 'secrets' : see.finds;
       return [
         section(
           kinds(
@@ -378,47 +455,144 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
             [
               ['secrets', `Secrets ${found}/${p.secrets.length}`],
               ['badges', `Achievements ${got}/${p.badges.length}`],
+              ...(menu.board ? [['board', menu.board.title]] : []),
             ],
             kind,
             k => look({ finds: k }),
           ),
         ),
-        ...(kind === 'secrets'
-          ? [...p.secrets]
-              .sort((a, b) => !!b.found - !!a.found || (a.level || 0) - (b.level || 0))
-              .map(x =>
-                x.found
-                  ? withPic(
-                      x.drawn ? `play ${p.id} ${x.id} ${x.wear}` : `wear ${p.id} ${x.wear} ${p.looks[1]}`,
-                      row([
-                        say(x.name, { bold: true }),
-                        !x.always && press(`secret-${x.id}`, 'Play', () => show('secret', p.id, x.id)),
-                        press(
-                          `mute-${x.id}`,
-                          x.off ? 'By itself: off' : 'By itself: on ',
-                          () => ask('mute', p.id, x.id, !x.off),
-                          {
-                            dim: true,
-                            plain: true,
-                          },
-                        ),
-                      ]),
-                      say(x.hint, { dim: true }),
-                    )
-                  : say(`?  ${x.hint}${x.level ? `, from level ${x.level}` : ''}`, { dim: true }),
-              )
-          : [...p.badges]
-              .sort((a, b) => !!b.got - !!a.got || b.n / b.of - a.n / a.of)
-              .map(a => {
-                const far = a.done || a.of < 2 ? '' : ` (${a.n} of ${a.of})`;
-                return rich
-                  ? withPic(
-                      `badge ${p.id} ${a.id} ${a.metal || 'none'}`,
-                      say(a.name, { bold: a.got }),
-                      say(a.how + far, { dim: true }),
-                    )
-                  : say(`${a.got ? '✓' : '·'}  ${a.name}: ${a.how}${far}`, { dim: !a.got });
-              })),
+        ...(kind === 'board'
+          ? friends()
+          : kind === 'secrets'
+            ? [...p.secrets]
+                .sort((a, b) => !!b.found - !!a.found || (a.level || 0) - (b.level || 0))
+                .map(x =>
+                  x.found
+                    ? withPic(
+                        x.drawn ? `play ${p.id} ${x.id} ${x.wear}` : `wear ${p.id} ${x.wear} ${p.looks[1]}`,
+                        row([
+                          say(x.name, { bold: true }),
+                          !x.always && press(`secret-${x.id}`, 'Play', () => show('secret', p.id, x.id)),
+                          press(
+                            `mute-${x.id}`,
+                            x.off ? 'By itself: off' : 'By itself: on ',
+                            () => ask('mute', p.id, x.id, !x.off),
+                            {
+                              dim: true,
+                              plain: true,
+                            },
+                          ),
+                        ]),
+                        say(x.hint, { dim: true }),
+                      )
+                    : say(`?  ${x.hint}${x.level ? `, from level ${x.level}` : ''}`, { dim: true }),
+                )
+            : [...p.badges]
+                .sort((a, b) => !!b.got - !!a.got || b.n / b.of - a.n / a.of)
+                .map(a => {
+                  const far = a.done || a.of < 2 ? '' : ` (${a.n} of ${a.of})`;
+                  return rich
+                    ? withPic(
+                        `badge ${p.id} ${a.id} ${a.metal || 'none'}`,
+                        say(a.name, { bold: a.got }),
+                        say(a.how + far, { dim: true }),
+                      )
+                    : say(`${a.got ? '✓' : '·'}  ${a.name}: ${a.how}${far}`, { dim: !a.got });
+                })),
+      ];
+    },
+    /* one picture after the other, the newest first. Everything keeps its place from one to the next */
+    album() {
+      const s = slides(),
+        l = s.list,
+        at = Math.max(
+          0,
+          l.findIndex(x => x.id === shot),
+        ),
+        m = l[at];
+      if (!m)
+        return [
+          section(head(t('book')), say(t('book_empty')), say('Now and then one of them takes a picture.', { dim: true })),
+          keepNow(),
+          s.says && say(s.says),
+        ];
+      const go = to => {
+          shot = l[to].id;
+          look({ sure: '' });
+        },
+        room = Math.min(88, renderer.width - 2) - 5 - (beside() ? left() + 2 : 0),
+        side = room >= 60 || !rich, // the words stand beside it
+        w = side ? Math.min(room - 28, Math.max(45, Math.round(room * 0.56))) : room,
+        h = Math.max(8, Math.min(22, high() - (rich && !beside() ? tall() + 7 : 4) - (side ? 0 : 7))),
+        q = s.picture(m.id),
+        others = l.filter(x => x.news && x.id !== m.id).length;
+      shot = m.id;
+      if (q && m.news) {
+        unseen.add(m.id);
+        s.seen(m.id);
+      }
+      const day = new Date(m.at),
+        two = n => String(n).padStart(2, '0'),
+        away = (key, name, to) => press(key, name, () => l[to] && go(to), { dim: !l[to] });
+      const about = [
+          say(m.name, { bold: true }),
+          say(
+            `${day.toLocaleDateString('en-GB', { weekday: 'long' })}, ${two(day.getDate())}/${two(day.getMonth() + 1)}/${day.getFullYear()}`,
+            { dim: true },
+          ),
+          say(unseen.has(m.id) ? t('book_new') : ' ', { fg: rgba(RED), bold: true }),
+        ],
+        way = [away('older', '‹ Older', at + 1), away('newer', 'Newer ›', at - 1)],
+        does = [
+          m.waits && press('yes', t('keepIn'), () => s.settle(m.id, true), { main: true }),
+          press('save', 'Save', () => s.save(m.id, false)),
+          press('film', 'Save film', () => s.save(m.id, true)),
+          press(
+            'toss',
+            see.sure === 'toss' ? 'Really?' : 'Discard', // as long as each other, so it stays under the pointer
+            () => {
+              if (see.sure !== 'toss') return look({ sure: 'toss' });
+              s.settle(m.id, false);
+              shot = (l[at + 1] || l[at - 1])?.id || '';
+              return look({ sure: '' });
+            },
+            { main: see.sure === 'toss' },
+          ),
+        ],
+        end = [
+          say(`${at + 1} of ${l.length}${others ? `, ${others} ${others < 2 ? 'other is' : 'others are'} new` : ''}`, {
+            dim: true,
+            marginTop: 1,
+          }),
+          s.says && (!s.about || s.about === m.id) && say(s.says, { marginTop: side ? 1 : 0 }),
+        ];
+      /* nothing below or beside it moves when another one is larger or smaller */
+      const frame = box([q ? printOf(q, m.id, w, h) : say(q === null ? t('makes') : t('book_none'), { dim: true })], {
+        width: w,
+        height: h,
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+      });
+      return [
+        side
+          ? row(
+              [
+                frame,
+                col([...about, row(way, { marginTop: 1, marginBottom: 1 }), row(does), ...end], {
+                  flexGrow: 1,
+                  flexShrink: 1,
+                  flexBasis: 0,
+                }),
+              ],
+              { flexWrap: 'no-wrap', columnGap: 2 },
+            )
+          : col([
+              frame,
+              row(about, { columnGap: 2, rowGap: 0, marginTop: 1, marginBottom: 1 }),
+              row([...way, ...does], { rowGap: 0 }),
+              ...end,
+            ]),
       ];
     },
     settings() {
@@ -523,6 +697,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
             tick('bubbles', t('bubbles')),
             tick('eyes', t('eyes')),
             tick('company', t('company')),
+            slides() && tick('photos', t('photos')),
           ),
           many('helpers', t('helpers')),
         ],
@@ -611,9 +786,51 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       ];
     },
   };
+  /* the last ten seconds, and there it is in the album */
+  const keepNow = () =>
+    section(
+      row([
+        press('keep-now', t('keepNow'), () => {
+          look({ tab: 'album', sure: '' });
+          slides()
+            .take()
+            .then(id => {
+              if (id) shot = id;
+            });
+        }),
+      ]),
+      note(t('keepNowHelp')),
+    );
+  /* a picture of the album: with its paper round it, or, in blocks, only who is on it */
+  const printOf = (q, id, w, h) => {
+    if (rich) {
+      const [cw, ch] = pixels.cell(),
+        fit = Math.min(((w - 2) * cw) / q.w, (h * ch) / q.h),
+        k = Math.max(1, Math.floor(fit)),
+        size = Math.min(1, fit); // of the smallest one, where not even that has room
+      return shows(`shot ${id} ${k}`, w, h, on => {
+        const print = q.print(k);
+        stamp(on, print, (on.w - print.w * size) / 2, (on.h - print.h * size) / 2, size, player.ink);
+      });
+    }
+    const pic = q.scene(w * 2, h * 4),
+      wide = Math.ceil(pic.w / 2),
+      high = Math.ceil(pic.h / 4),
+      b = new BoxRenderable(renderer, {
+        width: wide,
+        height: high,
+        flexShrink: 0,
+        renderAfter(buf) {
+          sheet.clear(wide, high, [2, 4]);
+          sheet.stamp(pic, 0, 0);
+          sheet.show(painter(buf, b.x, b.y)[0], () => {}, INK, drawnAs() === 'fine');
+        },
+      });
+    return b;
+  };
   const first = () => [
     section(
-      !rich && head('Who moves in first?'),
+      (!rich || beside()) && head('Who moves in first?'),
       say('The others follow later, once you know each other better.', { dim: true, marginTop: rich ? 1 : 0 }),
     ),
     rich &&
@@ -666,6 +883,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
   /* in a low window with pictures the stage stands on the left, with everybody under it, so the list has all of the height */
   const beside = () => rich && renderer.width >= 76 && renderer.height < 40,
     left = () => (renderer.width < 90 ? 26 : 28),
+    big = () => rich && renderer.width >= 70, // the names of the pages in pixels: six of them need that much
     face = () => Math.floor(left() / 4), // four portraits beside each other
     faces = () => Math.ceil(((menu?.pets.length || 0) + (menu?.others.length && p ? 1 : 0)) / 4);
   const high = () => Math.max(12, Math.min(rich ? 38 : 26, renderer.height - 6)),
@@ -675,13 +893,13 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     for (const c of b.getChildren()) c.destroyRecursively();
   };
   const build = () => {
-    const now = `${rich} ${wide()} ${high()} ${renderer.width} ${beside() && faces()}`,
+    const now = `${rich} ${wide()} ${!rich && see.tab === 'album'} ${high()} ${renderer.width} ${beside() && faces()}`,
       page = `${see.tab} ${see.tab === 'settings' && see.group} ${see.pet}`;
     if (now !== frame) {
       frame = now;
       empty(root);
       setUp();
-    } else [crowd, top, body.content, foot].forEach(b => b && empty(b));
+    } else [crowd, over, top, body.content, foot].forEach(b => b && empty(b));
     /* a list stays where it was when something in it was clicked, and another page starts at its top */
     if (see.page !== page) body.scrollTop = 0;
     see.page = page;
@@ -704,6 +922,33 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
         press('more', '+', () => look({ tab: 'settings', group: 'who', trying: null }), { plain: true, w, h: 3 }),
     ];
     if (crowd && p) for (const c of portraits(face())) if (c) crowd.add(c);
+    const names = () =>
+      row(
+        (menu.settings.on ? pagesNow() : [])
+          .map(([id, name], i) => {
+            const on = see.tab === id,
+              news = id === 'album' && slides().news,
+              red = news && say(news, { fg: rgba(RED), bold: true }),
+              colour = on ? (dark() ? '#ffffff' : '#111111') : dark() ? '#a0a0a0' : '#6a6a6a';
+            return press(`tab-${id}`, rich ? name : `${i + 1} ${name}`, () => look({ tab: id, trying: null, sure: '' }), {
+              on,
+              plain: true,
+              ...(big()
+                ? {
+                    h: 2,
+                    children: () => [pixelWords(name, colour, on && int(theme().text.action.primary.selected), news || '')],
+                  }
+                : red
+                  ? { children: word => [say(' '), word, red, say(' ')] }
+                  : {}),
+            });
+          })
+          .concat(crowd && renderer.width >= 90 && !host.cross ? [col([], { flexGrow: 1 }), press('close', '×', close)] : []),
+        big()
+          ? { marginBottom: 1, columnGap: renderer.width < 80 ? 1 : 2, marginTop: crowd ? 0 : 1, flexWrap: 'no-wrap' }
+          : { marginTop: 1, marginBottom: 1 },
+      );
+    if (over && p) over.add(names());
     const pagesBar = p && [
       rich &&
         !crowd &&
@@ -716,24 +961,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           p.id,
           id => look({ pet: id, trying: null }),
         ),
-      row(
-        (menu.settings.on ? PAGES : [])
-          .map(([id, name], i) => {
-            const on = see.tab === id,
-              colour = on ? (dark() ? '#ffffff' : '#111111') : dark() ? '#a0a0a0' : '#6a6a6a';
-            return press(`tab-${id}`, `${i + 1} ${name}`, () => look({ tab: id, trying: null, sure: '' }), {
-              on,
-              plain: true,
-              ...(rich
-                ? { h: 2, children: () => [pixelWords(name, colour, on && int(theme().text.action.primary.selected))] }
-                : {}),
-            });
-          })
-          .concat(crowd && renderer.width >= 90 && !host.cross ? [col([], { flexGrow: 1 }), press('close', '×', close)] : []),
-        rich
-          ? { marginBottom: 1, columnGap: crowd ? 1 : 2, marginTop: crowd ? 0 : 1, flexWrap: 'no-wrap' }
-          : { marginTop: 1, marginBottom: 1 },
-      ),
+      !crowd && names(),
       /* stays in reach while a long group scrolls under it */
       p.foods &&
         menu.settings.on &&
@@ -773,10 +1001,10 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
   const setUp = () => {
     const by = beside();
     canvas =
-      rich || wide()
+      rich || (wide() && see.tab !== 'album') // a picture in blocks needs all of the room
         ? new BoxRenderable(renderer, {
             width: by ? left() : rich ? '100%' : STAGE,
-            height: by ? high() - 3 * faces() : rich ? tall() : high(),
+            height: by ? high() - 3 - 3 * faces() : rich ? tall() : high(),
             flexShrink: 0,
             renderAfter: buf => (rich ? paintWide(buf) : paint(buf)),
             onMouseUp(e) {
@@ -786,6 +1014,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           })
         : null;
     crowd = by ? row([], { rowGap: 0, columnGap: 0, alignItems: 'center', width: left() }) : null;
+    over = by ? col([], { height: 3, flexShrink: 0 }) : null;
     top = col([]);
     foot = col([]);
     body = new ScrollBoxRenderable(renderer, {
@@ -794,13 +1023,15 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       scrollY: true,
       contentOptions: { flexDirection: 'column', paddingRight: 1 },
     });
+    const h = high() - (by ? 3 : 0);
+    if (over) root.add(over);
     root.add(
       rich && !by
-        ? col([canvas, top, body, foot], { height: high() })
-        : row([by ? col([canvas, crowd]) : canvas, col([top, body, foot], { flexGrow: 1, flexShrink: 1, height: high() })], {
+        ? col([canvas, top, body, foot], { height: h })
+        : row([by ? col([canvas, crowd]) : canvas, col([top, body, foot], { flexGrow: 1, flexShrink: 1, height: h })], {
             flexWrap: 'no-wrap',
             columnGap: 2,
-            height: high(),
+            height: h,
           }),
     );
   };
@@ -865,7 +1096,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
         fill(on, INK, left - 4 * u, 7 * u, on.w - 4 * u - left, mh + 6 * u);
         words(String(menu.coins), '#ffd34d', -12 * u, 8 * u, s);
         stamp(on, c, left, 12 * u, s, player.ink);
-      } else words('Who moves in first?', '#ffffff', 12 * u, 4 * u, half(2.5 * u));
+      } else if (!beside()) words('Who moves in first?', '#ffffff', 12 * u, 4 * u, half(2.5 * u));
       scenery = { key, on };
     }
     const { on } = scenery,
@@ -881,7 +1112,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
   const keys = k => {
     if (!open || k.eventType === 'release') return;
     const at = items.findIndex(x => x.key === buttons.at),
-      page = PAGES[+k.name - 1];
+      page = pagesNow()[+k.name - 1];
     if (page && p) ((buttons.at = ''), look({ tab: page[0], trying: null, sure: '' }));
     else if (['down', 'right', 'tab', 'up', 'left'].includes(k.name) && items.length) {
       const back = k.name === 'up' || k.name === 'left' || (k.name === 'tab' && k.shift),
@@ -908,7 +1139,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     updating: false, // while OpenCode installs a newer version
     told: '', // how that went: a message of OpenCode lies behind the panel
     show(tab, pet) {
-      if (tab) look({ tab: PAGES.some(([id]) => id === tab) ? tab : 'care' });
+      if (tab) look({ tab: pagesNow().some(([id]) => id === tab) ? tab : 'care' });
       if (pet) look({ pet });
       buttons.at = '';
       look({ trying: null, sure: '' });
@@ -954,6 +1185,8 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
           rest,
           panel.updating,
           panel.told,
+          slides()?.mark,
+          shot,
           renderer.width,
           renderer.height,
           ctx.themeMode,

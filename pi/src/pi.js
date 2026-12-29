@@ -10,6 +10,7 @@ import { player as load } from '../../opencode/src/load.js';
 import { openPage } from '../../opencode/src/open.js';
 import { painter } from '../../opencode/src/paint.js';
 import { createPanel } from '../../opencode/src/terminal-panel.js';
+import { say } from '../../plugin/src/words.js';
 import { createGrid } from './boxes.js';
 import { createKeep } from './keep.js';
 import { createPictures } from './pictures.js';
@@ -78,6 +79,7 @@ function start(ctx, tui) {
     pieces = [], // the pictures of them
     cutFor = '', // and what they had to make room for
     timer = null,
+    slides = null, // the book of moments, once they are there
     gone = false;
 
   /* 'pictures', or blocks: 'fine' ones for eight pixels in a cell, 'plain' ones for four quarters */
@@ -150,6 +152,7 @@ function start(ctx, tui) {
     update() {},
     notes() {},
     open: visit,
+    slides: () => slides,
     host: HOST,
   });
   const signals = createSignals(kind => stage.moment(kind));
@@ -296,6 +299,8 @@ function start(ctx, tui) {
         keep.set({ greeted: true });
         panel.show('care');
       }
+      if (!slides && stage.store?.world)
+        slides = player.createSlides({ store: stage.store, t: say, dir: join(getAgentDir(), NAME, 'book') });
       if (stage.store && !stage.store.version) stage.store.version = version();
     } else {
       screen.hide();
@@ -340,6 +345,7 @@ function start(ctx, tui) {
     window.close();
     pictures.stop();
     screen.stop();
+    slides?.stop();
     stage.stop();
   };
   timer = setTimeout(turn, BEAT);

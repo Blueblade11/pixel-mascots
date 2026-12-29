@@ -11,8 +11,9 @@
 - [Pi](pi.md)、ターミナル用の拡張機能
 - [ComfyUI](comfyui.md)、キャンバスとアプリモード用の拡張機能
 - [Windows](windows.md)、デスクトップそのもののためのアプリ
+- [Mac](mac.md)、デスクトップそのもののためのアプリ
 - [Linux](linux.md)、デスクトップそのもののためのアプリ
 
 マスコットは場所ごとに別々です。レベル、コイン、服は引き継がれません。
 
-自分のマスコットは DeepSeek Harness で使えます: [作り方](https://mascots.dumiflex.dev/make.html)。
+自分のマスコットは DeepSeek Harness で使えます: [作り方](https://mascots.dumiflex.dev/make.html)。すでにいるマスコットの [服を描く](https://mascots.dumiflex.dev/dress.html) こともできます。帽子、首に巻くもの、新しい色。それぞれにぴったりのサイズになります。

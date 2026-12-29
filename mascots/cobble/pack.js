@@ -71,6 +71,8 @@ PIXEL_MASCOTS.cobble = {
     { id: 'disco', name: 'Disco ball', rarity: 'legendary', season: 'newyear' }, { id: 'quartz', name: 'Rose crystal', rarity: 'epic', season: 'valentine' }, { id: 'cactus', name: 'Cactus in bloom', rarity: 'epic', season: 'spring' }, { id: 'chick', name: 'Fresh from the egg', rarity: 'epic', season: 'easter' }, { id: 'beach', name: 'Beach ball', rarity: 'epic', season: 'summer' }, { id: 'acorn', name: 'Acorn', rarity: 'epic', season: 'autumn' }, { id: 'cauldron', name: 'Bubbling cauldron', rarity: 'legendary', season: 'halloween' }, { id: 'snow', name: 'Snowman', rarity: 'epic', season: 'winter' }, { id: 'pudding', name: 'Christmas pudding', rarity: 'epic', season: 'christmas' }, { id: 'postie', name: 'Star postie', rarity: 'legendary', reward: 'shared' },
     { id: 'court', name: 'Court wizard', rarity: 'legendary', reward: 'tip' },
   ],
+  /* his camp, which stays on the page: out of his hat it comes, and the others sit down around the fire (player/spot.js) */
+  spot: { kind: 'camp', sits: ['toast', 'tale', 'campfire'], leads: ['marshmallow'], unpacks: { in: 'camp', out: 'uncamp' }, treats: 'treat', name: 'A campfire', moved: ['Careful. It is lit.', 'Hey! My tea!', 'Not near the paper.'] },
   costume: 'clay',                                                                                       // what he wears among the heroes
   /* what others take from him, exactly as it is in his own drawings. from: its bottom middle from his feet; grip: where you hold it */
   props: {

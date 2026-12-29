@@ -55,6 +55,7 @@ export function reuse(pack) {
   };
   return {
     ...pack,
+    exact: draw, // for the photos in the book of moments
     draw(id, f, o = {}) {
       /* on the way from one drawing to the next every frame is a new one */
       if (o.from || !pack.anims[id]) return waits(id, o) ? had.px : keep(id, o, make(id, f, o));

@@ -26,6 +26,7 @@ Starte dann Pi, oder tippe `/reload`, wenn es schon läuft. Ein Fenster fragt, w
 - Sind sie im Weg? Unter **Settings › Sound** im Panel gibt es einen Ruhemodus. Töne gibt es in Pi keine.
 - Während du arbeitest, bringt eine Postschnecke ein Bündel, höchstens zweimal am Tag: Snacks, manchmal Münzen und ab und zu etwas zum Anziehen. Klick es an, und eins von ihnen macht es auf. Die Schnecke legt es ab und geht wieder, während du weiterarbeitest, und das Bündel wartet auf dich.
 - Ab und zu hätte eins von ihnen gern etwas: ein Bild mit einem Freund, einen Snack, den Hut auf dem Kopf. Es sagt es in einer Sprechblase. Klick sie an, dann passiert es und bringt eine Münze. Es ist ein Wunsch am Tag, und wenn du nichts tust, geht er von selbst weg. Der Schalter in den Einstellungen heißt **Sich ab und zu etwas wünschen**.
+- Sie führen ein Album, eine Seite im Panel. Ab und zu fotografiert eins von ihnen etwas Besonderes und legt das Bild hinein, und eine rote Zahl sagt, wie viele neu sind. **Older** und **Newer** blättern weiter, **Save** und **Save film** legen das Bild still oder bewegt in deinen Ordner `Downloads`, und **Discard** wirft es weg. **Keep this moment** unter **Care** macht eins aus den letzten zehn Sekunden. Die Bilder liegen in `~/.pi/agent/pixel-mascots/book`.
 - Lieber gar niemand? Schalte **Settings › Mascots › Show mascots** aus, dann gehen alle weg, bis du es wieder einschaltest. Level und Kleidung bleiben.
 
 ## Aktualisieren und entfernen

@@ -1,6 +1,7 @@
 /* Somebody in a picture of the book wears something else: drawn again from the poses the picture remembers (poses.js). What was
    drawn first stays as it is, so they can always go back to it. */
 import { byRarity, putOn } from '../../../player/index.js';
+import { poseOf } from '../moments.js';
 import { around, spot } from '../pick.js';
 import { print } from '../print.js';
 import { SHEET } from './cut.js';
@@ -86,10 +87,7 @@ export function parts(film, i, clothes, things, packOf) {
 /* Some scenes dress them: a superhero stays one. Is there a piece among these that would be seen on them in this picture? */
 export function shows(part, wear, kind, list) {
   const { pack } = part,
-    drawn = w => {
-      const [id, f, o] = wearing(part, w).shown;
-      return pack.draw(id, f, o);
-    },
+    drawn = w => poseOf(wearing(part, w)),
     now = drawn(wear);
   return list.slice(0, 4).some(x => {
     if (wearsIt(pack, wear, kind, x.id)) return false;

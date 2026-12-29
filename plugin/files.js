@@ -15,7 +15,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 const MOST = 8 * 1024 * 1024,
-  MANY = 60;
+  MANY = 200; // clothes people made are files as well
 export const ROUTE = '/pixel-mascots/files';
 /* names that are no path to anywhere else, and none of those that Windows keeps for itself */
 export const isName = n => /^[a-z0-9_][a-z0-9_-]{0,40}\.mascot$/i.test(n) && !/^(con|prn|aux|nul|com\d|lpt\d)\./i.test(n);

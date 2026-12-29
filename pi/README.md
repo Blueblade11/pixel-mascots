@@ -15,8 +15,9 @@ Then start Pi, or type `/reload`. It needs Pi 1.12 or newer and a terminal with 
 ## Use
 
 - The first time, a window asks who moves in. The others follow for coins, which levels and the snail post bring.
-- `/mascots` opens the panel: snacks, tricks, outfits, what they found, settings. The three dots beside a mascot do the same. The arrows or Tab go from button to button, Enter presses, 1 to 5 change the page, Escape closes it.
+- `/mascots` opens the panel: snacks, tricks, outfits, what they found, their album, settings. The three dots beside a mascot do the same. The arrows or Tab go from button to button, Enter presses, 1 to 6 change the page, Escape closes it.
 - `/feed` gives everybody a snack.
+- They keep an album, a page in the panel: now and then one of them takes a picture of something special, and a red number says how many are new. **Save** and **Save film** put one into your `Downloads` folder, and **Keep this moment** under **Care** takes one of the last ten seconds. The pictures are in `pixel-mascots/book` in Pi's own folder.
 - Click them, stroke them, pick them up and put them down somewhere else. They walk on the message box, Rollo can hang from the top, and Gus flies up to your messages. **Settings › Places** turns places off.
 - Are they in the way? **Settings › Sound** has a quiet mode: sit still, only peek or hide.
 

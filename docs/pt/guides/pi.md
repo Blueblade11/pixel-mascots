@@ -26,6 +26,7 @@ Depois abra o Pi, ou digite `/reload` se ele já estiver aberto. Uma janela perg
 - Atrapalhando? **Settings › Sound**, no painel, tem um modo silencioso. No Pi não há sons.
 - Enquanto você trabalha, um caracol carteiro traz uma trouxinha, no máximo duas vezes por dia: petiscos, às vezes moedas e de vez em quando algo para vestir. Clique nela e um deles abre. O caracol a deixa no chão e vai embora enquanto você continua trabalhando, e a trouxinha espera por você.
 - De vez em quando um deles quer alguma coisa: uma foto com alguém, um petisco, o chapéu na cabeça. Ele diz isso num balão de fala. Clique ali: acontece e traz uma moeda. É um desejo por dia e, se você não fizer nada, ele some sozinho. O botão nas configurações é **Fazer um pedido de vez em quando**.
+- Eles têm um álbum, uma página do painel. De vez em quando um deles tira uma foto de algo especial e guarda ali, e um número vermelho diz quantas são novas. **Older** e **Newer** passam de uma para outra, **Save** e **Save film** põem a foto, parada ou em movimento, na sua pasta `Downloads`, e **Discard** joga fora. **Keep this moment**, em **Care**, faz uma dos últimos dez segundos. As fotos ficam em `~/.pi/agent/pixel-mascots/book`.
 - Prefere não ver ninguém? Desligue **Settings › Mascots › Show mascots** e todos vão embora até você ligar de novo. Os níveis e as roupas ficam.
 
 ## Atualizar e remover

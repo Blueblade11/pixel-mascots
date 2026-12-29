@@ -42,7 +42,7 @@ export function stageIn(l, at, lead) {
 }
 export function cutOut(m, at, only) {
   const [c, x] = make(SHEET.w, at.tall),
-    seen = frame(m, only);
+    seen = frame(m, only, at.who);
   /* whoever isn't part of it stays out, also when they walk through */
   const parts = seen?.parts.filter(p => !p.pet || at.who.includes(p.pet));
   if (parts) print(x, parts, -at.left, -at.up);

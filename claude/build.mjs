@@ -55,15 +55,22 @@ for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); 
       }));
     },
   };
-  /* The book of moments is a file of its own, and what it shares with the stage a third one */
+  /* The book of moments is a file of its own. What it shares with the stage are two more: the backgrounds with what they need
+     (scenes.js), and the rest (shared.js). A mod's file may have 1 MB at most, so should one of them get near that, name
+     another part of the player here */
+  const PARTS = { scenes: 'player/backgrounds/index.js' };
   const files = await build({
     ...small,
     banner: { js: banner },
     bundle: true,
     splitting: true,
     outdir: at('claude/hooks').pathname,
-    chunkNames: 'shared',
-    entryPoints: ['stage', 'album'].map(f => at(`claude/src/${f}.js`).pathname),
+    metafile: true,
+    chunkNames: 'chunk-[hash]',
+    entryPoints: {
+      ...Object.fromEntries(['stage', 'album'].map(f => [f, at(`claude/src/${f}.js`).pathname])),
+      ...Object.fromEntries(Object.entries(PARTS).map(([k, f]) => [k, at(f).pathname])),
+    },
     /* the player's page is ours, never the window this runs in */
     inject: [at('claude/src/page.js').pathname],
     define: {
@@ -82,7 +89,23 @@ for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); 
       },
     ],
   });
-  for (const f of files.outputFiles) out[`claude/hooks/${f.path.split(/[\\/]/).at(-1)}`] = f.text;
+  /* what holds a part goes by its name, and its entry, which only passes it on, isn't needed */
+  const chunks = {},
+    last = p => p.split(/[\\/]/).at(-1);
+  for (const [f, { imports }] of Object.entries(files.metafile.outputs)) {
+    const part = last(f).replace('.js', '');
+    if (PARTS[part]) for (const x of imports) if (/chunk-/.test(x.path)) chunks[last(x.path)] = `${part}.js`;
+  }
+  for (const f of files.outputFiles) {
+    const name = last(f.path);
+    if (PARTS[name.replace('.js', '')]) continue;
+    out[`claude/hooks/${chunks[name] || name.replace(/^chunk-.*/, 'shared.js')}`] = f.text.replace(
+      /chunk-\w+\.js/g,
+      x => chunks[x] || 'shared.js',
+    );
+  }
+  const many = files.outputFiles.length - Object.keys(PARTS).length;
+  if (Object.keys(out).filter(f => !/pack-/.test(f)).length !== many) throw new Error('two chunks have the same name');
   /* Claude Code reads this one to see what the mod does, so these stay as they were written, except for the version */
   const { version } = JSON.parse(read('claude/package.json'));
   for (const f of ['register', 'panel', 'land', 'letters', 'mail', 'open', 'shelf'])

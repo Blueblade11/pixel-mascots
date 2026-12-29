@@ -14,6 +14,7 @@ De petites mascottes vivantes, dessinées en code. Pas d'images, pas de biblioth
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -30,6 +31,7 @@ Regarde **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Sur la zone de message, dans n'importe quel terminal. Elles suivent tes chats                              | Prêt, sur npm                  | [Guide](guides/pi.md)               |
 | <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Sur tes nœuds et le long des bords du canevas. Elles vont au nœud qui travaille                            | Prête, dans le Manager         | [Guide](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Le long de la barre des tâches et des bords de tes fenêtres, avec n'importe quel programme                 | Version de test, à télécharger | [Guide](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Sur le Dock et à côté, et le long des bords de tes fenêtres                                                | Version de test, à télécharger | [Guide](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | En bas de l’écran et, là où le bureau le permet, le long des bords de tes fenêtres                         | Version de test, à télécharger | [Guide](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby sur la zone de message de DeepSeek Harness : il tombe dessus quand une question part, souffle un jet d'eau pendant que la réponse s'écrit et chante quand elle est finie"></p>
@@ -112,7 +114,7 @@ Il y a 152 animations, chacune aussi en GIF dans [`mascots/dunk/gifs/`](../../ma
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus rebondit sur Morel, un champignon du fichier de départ"></p>
 
-Dessine au moins deux animations, note ce qu'elle sait faire, et elle vit avec les autres : **[crée la tienne](https://mascots.dumiflex.dev/make.html)**. Sans programmer. Le modèle de départ est dans [`starter/`](../../starter), avec [tous les champs](../../starter/FORMAT.md). Les pets Codex et les planches d'Aseprite marchent aussi. Montre-la à tout le monde sur **[le tableau](https://mascots.dumiflex.dev/board.html)**, ou emporte celle de quelqu'un d'autre.
+Dessine au moins deux animations, note ce qu'elle sait faire, et elle vit avec les autres : **[crée la tienne](https://mascots.dumiflex.dev/make.html)**. Sans programmer. Le modèle de départ est dans [`starter/`](../../starter), avec [tous les champs](../../starter/FORMAT.md). Les pets Codex et les planches d'Aseprite marchent aussi. Montre-la à tout le monde sur **[le tableau](https://mascots.dumiflex.dev/board.html)**, ou emporte celle de quelqu'un d'autre. Tu peux aussi [dessiner des vêtements](https://mascots.dumiflex.dev/dress.html) pour les mascottes qui sont déjà là : un chapeau, quelque chose pour le cou ou de nouvelles couleurs, et chacune les reçoit à sa taille.
 
 ## Emojis
 

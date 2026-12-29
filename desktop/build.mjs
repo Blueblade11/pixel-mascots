@@ -2,8 +2,9 @@
    style, and the icons. What comes out isn't kept in the repository. */
 import { copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
 import { build } from 'esbuild';
-import { logo } from '../player/logo.js';
+import { logo, logoPaths } from '../player/logo.js';
 import { ids, plugins } from '../tools/mascots.mjs';
 import { ico, png } from '../tools/png.mjs';
 
@@ -37,4 +38,29 @@ writeFileSync(at('icons/tray.ico'), pictures([16, 20, 24, 28, 32, 40, 48, 64]));
 for (const n of [16, 22, 24, 32, 48, 64, 128, 256, 512]) writeFileSync(at(`icons/linux/${n}x${n}.png`), png(logo(n)));
 writeFileSync(at('icons/app.png'), png(logo(256)));
 writeFileSync(at('icons/tray.png'), png(logo(32)));
+/* A Mac wants its icons on a tile with round corners, of this size on a square of 1024. And the one in the menu bar is only a
+   shape, which it colours itself, dark or light: two dots for each of the logo's on a screen that isn't fine */
+const drawn = (w, box, inside) =>
+    new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${inside}</svg>`, {
+      fitTo: { mode: 'width', value: w },
+    })
+      .render()
+      .asPng(),
+  mark = logoPaths(640)
+    .map(([ink, d]) => `<path fill="${ink}" d="${d}"/>`)
+    .join(''),
+  tile = drawn(
+    1024,
+    '0 0 1024 1024',
+    `<rect x="100" y="100" width="824" height="824" rx="185" fill="#fdf6e3"/><g transform="translate(192 192)" shape-rendering="crispEdges">${mark}</g>`,
+  ),
+  bar = n =>
+    drawn(
+      22 * n,
+      '0.5 1.5 11 9',
+      '<path shape-rendering="crispEdges" fill-rule="evenodd" d="M3 2h6v1h1v1h1v5h-1v1H2V9H1V4h1V3h1zM3 4v3h2V4zM7 4v3h2V4z"/>',
+    );
+writeFileSync(at('icons/mac.png'), tile);
+writeFileSync(at('icons/trayTemplate.png'), bar(1));
+writeFileSync(at('icons/trayTemplate@2x.png'), bar(2));
 console.log(`desktop/page/page.js: ${ids.join(', ')}`);

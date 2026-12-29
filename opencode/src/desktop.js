@@ -164,6 +164,8 @@ module.exports = plugin.defineWindow(ctx => {
       update: () => Layout.OpenSettings(),
       notes: () => System.OpenExternal(NOTES),
       open: url => System.OpenExternal(url),
+      fields: { note: ctx.CreateEditor(), name: ctx.CreateEditor() }, // what is written in the book of moments
+      soon: (s, fn) => task.delay(s, fn),
     });
 
   /* ---- a beat: what the pointer did goes over, and what is to be seen comes back ---- */
@@ -356,6 +358,7 @@ module.exports = plugin.defineWindow(ctx => {
       x.named ||
       x.actor ||
       x.open ||
+      'page' in x ||
       shelf.waits() ||
       Date.now() - drawnAt > LOOK
     )
@@ -688,5 +691,12 @@ module.exports = plugin.defineWindow(ctx => {
     keywords: 'mascot pet cobble rollo bruno gus moby brick nimbo nook dunk',
     slash: { name: 'mascots' },
     run: () => panel.toggle(),
+  });
+  ctx.AddCommand({
+    id: 'moments',
+    title: 'Book of moments',
+    description: 'The pictures the mascots took of each other',
+    keywords: 'mascot album photo picture gallery',
+    run: () => panel.book(),
   });
 });

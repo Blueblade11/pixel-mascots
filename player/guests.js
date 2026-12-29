@@ -111,6 +111,59 @@ const paper = ({ w, deep = 0, h = round(w * 0.55), brim = 3, out = 2, c = PRINT,
   return done(s, [m, top + h + brim - 1 - deep]);
 };
 
+/* a pirate's: the brim turned up in front with a skull on it, gold along the edge, and a red cloth under it */
+const FELT = {
+  light: '#4a4d66',
+  mid: '#2b2d3e',
+  dark: '#1b1c28',
+  gold: '#ffc93f',
+  brass: '#d9952a',
+  bone: '#fff6e4',
+  cloth: '#d8323f',
+  shade: '#a3202f',
+};
+const SKULLS = [
+  ['.www.', 'wkwkw', 'wwkww', '.www.', 'w...w', '.www.', 'w...w'],
+  ['..www..', '.wwwww.', 'wkkwkkw', 'wkkwkkw', '.wwkww.', '..www..', 'w..w..w', '.wwwww.', 'w.....w'],
+];
+const pirate = ({ w, deep = 0, h = round(w * 0.6), c = FELT }) => {
+  const W = w + 4,
+    m = (W - 1) / 2,
+    half = m - 0.5,
+    big = h > 12 ? 1 : 0,
+    skull = SKULLS[big],
+    band = big ? 3 : 2,
+    s = sheet(W, h + band + 2);
+  for (let x = 0; x < W; x++) {
+    const a = abs(x - m) / half;
+    if (a > 1) continue;
+    /* high in the middle, and drawn out to a point at both ends */
+    const top = round((h - 3) * a ** 1.7),
+      low = h - 1 - round(a ** 2 * (h * 0.16));
+    for (let y = top; y <= low; y++)
+      s.put(
+        x,
+        y,
+        y === top || y === low
+          ? x < m + half * 0.3
+            ? c.gold
+            : c.brass
+          : x > m + half * 0.5
+            ? c.dark
+            : x < m - half * 0.4 && y < top + 4
+              ? c.light
+              : c.mid,
+      );
+    if (a < 0.84)
+      for (let y = low + 1; y <= h - 1 + band - round(a ** 2); y++)
+        s.put(x, y, x > m + half * 0.45 || y === h - 1 + band ? c.shade : c.cloth);
+  }
+  const x0 = round(m - skull[0].length / 2),
+    y0 = round((h - skull.length) / 2) + (big ? 0 : 1);
+  skull.forEach((l, y) => [...l].forEach((k, x) => k !== '.' && s.put(x0 + x, y0 + y, k === 'w' ? c.bone : c.dark)));
+  return done(s, [m, h - 1 + band - deep]);
+};
+
 const BEANIE = ['#2fb457', '#eef3f6'];
 /* a cap with panels, a button and a propeller on a pin */
 const propeller = ({
@@ -420,6 +473,20 @@ const PIECES = {
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
     dunk: () => paper({ w: 15, h: 7, out: 1, deep: 2 }),
   },
+  /* what the chest in the story has for everybody (story.js); Moby has one of his own */
+  'story:pirate': {
+    rollo: () => pirate({ w: 17, h: 11 }),
+    cobble: () => pirate({ w: 30, h: 18, deep: 3 }),
+    bruno: () => pirate({ w: 23, h: 14, deep: 1 }),
+    gus: () => pirate({ w: 14, h: 10, deep: 1 }),
+    brick: () => pirate({ w: 32, h: 18, deep: 3 }),
+    nimbo: () => pirate({ w: 31, h: 18, deep: 6 }),
+    nook: () => pirate({ w: 30, h: 17, deep: 2 }),
+    noodle: () => pirate({ w: 13, h: 10, deep: 3 }),
+    mop: () => pirate({ w: 21, h: 14, deep: 5 }),
+    dunk: () => pirate({ w: 16, h: 10, deep: 2 }),
+    lump: () => pirate({ w: 23, h: 14, deep: 2 }),
+  },
   'comfy-chat:camera': {
     rollo: () =>
       camera({
@@ -617,7 +684,7 @@ export function fitted(thing, mascot) {
     const own = Object.hasOwn(PIECES, thing) && PIECES[thing][mascot],
       bite = Object.hasOwn(SNACKS, thing) && Object.hasOwn(MOUTH, mascot) && SNACKS[thing],
       p = own ? own() : bite ? rows(bite[MOUTH[mascot]], bite[3]) : null,
-      head = /propeller|beret|hat$/.test(thing);
+      head = /propeller|beret|pirate|hat$/.test(thing);
     made.set(key, p && head && !p.flat && SLOPE[mascot] ? { ...sloped(p, SLOPE[mascot]), front: p } : p);
   }
   return made.get(key);

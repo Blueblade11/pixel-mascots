@@ -18,23 +18,59 @@ const clean = x => {
   if (!whole(p.frames, 60) || !p.frames || !Array.isArray(p.feet) || !p.feet.every(v => whole(v, 200))) return null;
   return {
     id: x.id,
+    key: x.id, // its address on the page
     name: words(x.name, 24) || x.id,
     by: words(x.by, 60),
     about: words(x.about, 120),
     kind: Object.hasOwn(KINDS, x.kind) ? x.kind : 'else',
     issue: whole(x.issue, 1e7) ? x.issue : 0,
-    picture: { w: p.w, h: p.h, frames: p.frames, feet: p.feet, ms: Array.from({ length: p.frames }, (_, i) => Math.min(5000, Math.max(40, +p.ms?.[i] || 150))) },
+    picture: {
+      w: p.w,
+      h: p.h,
+      frames: p.frames,
+      feet: p.feet,
+      ms: Array.from({ length: p.frames }, (_, i) => Math.min(5000, Math.max(40, +p.ms?.[i] || 150))),
+    },
     src: `${at}mascots/${x.id}.png?${encodeURIComponent(words(x.stamp, 20))}`,
     file: `${at}mascots/${x.id}.mascot?${encodeURIComponent(words(x.stamp, 20))}`,
   };
 };
+/* clothes somebody made for ours. Their photo is one of the mascots wearing them, `piece` is the thing by itself */
+const PARTS = ['head', 'neck', 'colour'],
+  dressed = x => {
+    const y = clean(x),
+      p = x?.piece,
+      parts = Array.isArray(x?.parts) ? PARTS.filter(k => x.parts.includes(k)) : [];
+    if (!y || !parts.length || !p || ![p.w, p.h].every(v => whole(v, 120) && v)) return null;
+    const { kind: _, ...rest } = y,
+      file = end => `${at}clothes/${y.id}${end}?${encodeURIComponent(words(x.stamp, 20))}`;
+    return {
+      ...rest,
+      name: words(x.name, 30) || y.id,
+      key: `clothes/${y.id}`,
+      parts,
+      on: words(x.on, 31),
+      for: Array.isArray(x.for)
+        ? x.for.filter(v => typeof v === 'string' && /^[a-z][a-z0-9-]{0,30}$/.test(v)).slice(0, 40)
+        : null,
+      piece: { w: p.w, h: p.h, src: file('-piece.png') },
+      src: file('.png'),
+      file: file('.mascot'),
+    };
+  };
 /* newest first. Throws when the board can't be reached */
-export async function list() {
+const all = async () => {
   const r = await fetch(`${at}list.json`, { cache: 'no-cache', signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error(`the board answered ${r.status}`);
-  const l = (await r.json()).mascots;
-  return (Array.isArray(l) ? l : []).map(clean).filter(Boolean);
-}
+  return r.json();
+};
+const each = (l, fn) => (Array.isArray(l) ? l : []).map(fn).filter(Boolean);
+export const list = async () => each((await all()).mascots, clean);
+export const clothes = async () => each((await all()).clothes, dressed);
+export const both = async () => {
+  const l = await all();
+  return { mascots: each(l.mascots, clean), clothes: each(l.clothes, dressed) };
+};
 export async function bytes(x) {
   const r = await fetch(x.file, { signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`the board answered ${r.status}`);

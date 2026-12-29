@@ -59,6 +59,22 @@ export const SCENES = {
   squatter: 'That is my nest!',
   court: 'At court',
   dragon: 'The knight and the dragon',
+  sorry: 'Sorry about that',
+  line: 'My side, your side',
+  tellhim: 'Pass it on',
+  rub: 'The line is gone',
+  shake: 'The secret handshake',
+  finish: 'Two voices, one sentence',
+  keep: 'Half for a friend',
+  door: 'Welcome back!',
+  standup: 'Hands off!',
+  sauna: 'In the sauna',
+  siesta: 'A quiet hour',
+  cycle: 'Round it goes',
+  repairs: 'Fixing the house',
+  weathercock: 'Where the wind blows',
+  fence: 'A wall between them',
+  tornmap: 'The torn map',
 };
 /* and what one of them does alone, by the name of the animation */
 const ALONE = [

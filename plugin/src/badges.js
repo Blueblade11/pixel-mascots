@@ -1,5 +1,6 @@
 /* The ribbon on what other plugins brought: a small picture and a colour for each. A plugin can bring its own (`icon` and `colour`
-   in docs/other-plugins.md). These are for those that don't, and a piece of a puzzle for everybody else. */
+   in docs/other-plugins.md). These are for those that don't, a piece of a puzzle for everybody else, and a needle for clothes
+   somebody made. */
 const COLOURS = {
   k: '#17131f',
   g: '#35c26a',
@@ -63,6 +64,18 @@ const PUZZLE = [
   'yyyy.yyy.',
   'yyy...yy.',
 ];
+const NEEDLE = [
+  '#b34a2e',
+  '.......ww',
+  '......w.w',
+  '.....www.',
+  '.y..www..',
+  'y.yw.w...',
+  'y..ww....',
+  '.ywwy....',
+  '.ww..y...',
+  'w...y....',
+];
 /* what fits on a card of a long name: its first words, as "Hardware" for Hardware Monitor */
 const ROOM = 11;
 export const shortened = name => {
@@ -75,9 +88,9 @@ export const shortened = name => {
 };
 const made = new Map();
 /* { icon: { w, h, px }, colour } for the `from` of a thing */
-export function markOf({ id, icon, colour }) {
+export function markOf({ id, icon, colour, made: by }) {
   if (!made.has(id)) {
-    const [paint, ...rows] = Object.hasOwn(MARKS, id) ? MARKS[id] : PUZZLE;
+    const [paint, ...rows] = by ? NEEDLE : Object.hasOwn(MARKS, id) ? MARKS[id] : PUZZLE;
     made.set(id, {
       colour: paint,
       icon: { w: rows[0].length, h: rows.length, px: rows.flatMap(r => [...r].map(c => COLOURS[c] || null)) },
