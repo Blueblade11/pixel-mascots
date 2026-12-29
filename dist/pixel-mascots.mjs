@@ -3523,7 +3523,7 @@ await s.wait(1700),s.says(h,"Always was.",2e3),await s.wait(1500);let works=tell
 b,x=>brief(x,"done",2e3)),!has7(h,"give")||!h.pack.foods.some(f=>f.id==="soup"))return;let picture6=h.pack.thing("soup"),eats=b.pack.foods.find(f=>f.id==="soup"),bowl;await tell2(h,
 async x=>{face3(x,b.x),bowl=await carries(s,x,picture6,x.dir).down(),x.loop(x.idle())}),await tell2(b,async x=>{let at3=bowl.where(),d=Math.sign(at3-x.x)||1;await x.walk(at3-d*x.apart(
 "soup",eats.eat),"calm"),x.dir=d,bowl.away(0);let got=await x.grab("soup",eats.eat);await x.play(eats.eat,{item:"soup",dir:d,skip:got||eats.skip,rate:1.6})},16e3),s.says(b,"Load-be\
-aring soup.",2300),hearts(s,h,4),tell2(b,x=>x.loop(x.idle())),await tell2(h,x=>brief(x,"tap",2400))}),hotel:two("mop","nook",async(s,m,h,tell2,g)=>{await pairUp(s,g,4,{room:12}),tell2(
+aring soup.",2300),hearts(s,h,4),tell2(b,x=>x.loop(x.idle())),await tell2(h,x=>brief(x,"tap",2400))}),hotel:two("mop","nook",async(s,m,h,tell2,g)=>{await pairUp(s,g,12,{room:12}),tell2(
 h,x=>(face3(x,m.x),x.loop("idle"))),await tell2(m,x=>(face3(x,h.x),x.play("who",{rate:1.3}))),s.says(m,"A room, please.",2e3),tell2(m,x=>x.loop(x.idle())),await s.wait(700),s.react(
 "notice"),await s.wait(1500),s.says(h,"I am the room.",2200),await s.wait(2400),s.says(m,"Is there breakfast?",2e3),await tell2(h,x=>brief(x,"tap",2200)),tell2(h,x=>(face3(x,m.x),x.
 loop("evening")),3e4),tell2(m,x=>(face3(x,h.x),x.loop("loaf")),3e4);let box=s.music("musicbox",{loop:!0,loud:.35});await s.wait(3200),s.best?.([m,h]),await s.wait(1800),h.pack.anims.
