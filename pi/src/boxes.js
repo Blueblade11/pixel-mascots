@@ -95,11 +95,19 @@ export const onChange = fn => {
 
 export class BoxRenderable {
   constructor(_, o = {}) {
-    Object.assign(this, { x: 0, y: 0, width: 0, height: 0, visible: true, parent: null, isDestroyed: false });
+    Object.assign(this, { x: 0, y: 0, width: 0, tall: 0, visible: true, parent: null, isDestroyed: false });
     const { width, height, ...more } = o;
     Object.assign(this, more);
     this.want = { w: width, h: height };
     this.list = [];
+  }
+  /* how high it is, and from outside: how high it has to be */
+  get height() {
+    return this.tall;
+  }
+  set height(n) {
+    this.want.h = n;
+    changed();
   }
   get backgroundColor() {
     return this.ground;
@@ -151,7 +159,7 @@ export class BoxRenderable {
   arrange(w, h = this.want.h) {
     this.width = w;
     const high = this.isRow ? this.asRow(w - this.across, h) : this.asColumn(w - this.across, h);
-    return (this.height = typeof h === 'number' ? h : high + this.down);
+    return (this.tall = typeof h === 'number' ? h : high + this.down);
   }
   asColumn(room, h) {
     const l = this.shown,
@@ -260,7 +268,7 @@ export class TextRenderable extends BoxRenderable {
   arrange(w, h) {
     this.width = w;
     this.lines = this.wrapMode === 'none' ? this.content.split('\n') : wrap(this.content, Math.max(1, w));
-    return (this.height = typeof h === 'number' ? h : this.lines.length);
+    return (this.tall = typeof h === 'number' ? h : this.lines.length);
   }
   inner(grid) {
     grid.within(this, () => this.lines.forEach((l, i) => grid.drawText(l, this.x, this.y + i, this.fg, null, this.attributes)));
@@ -290,7 +298,7 @@ export class ScrollBoxRenderable extends BoxRenderable {
   arrange(w, h) {
     this.width = w;
     this.content.arrange(w - 1);
-    this.height = h ?? this.content.height;
+    this.tall = h ?? this.content.height;
     this.top = Math.min(this.top, this.most);
     return this.height;
   }

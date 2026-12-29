@@ -295,6 +295,7 @@ test('what the three plugins bring is drawn for each mascot', () => {
   for (const thing of FITTED) {
     const seen = new Set();
     for (const { id } of packs) {
+      if (thing === 'story:pirate' && id === 'moby') continue; // he has one of his own
       const p = fitted(thing, id),
         [w, h] = p.pin ? large.wear : large.snack;
       assert.ok(p.w <= w && p.h <= h, `${thing} of ${id} is ${p.w} by ${p.h}`);

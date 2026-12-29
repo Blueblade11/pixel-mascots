@@ -1,7 +1,7 @@
 /* The desktop app. One see-through window lies over all screens and lets every click pass, except on a mascot. This file
    keeps it in place and tells its page (../page) where the windows and the screens are, what the pointer does, and what
-   else is going on. Places are worked out in places.js, the system is asked in win.js on Windows and
-   in linux.js on Linux. */
+   else is going on. Places are worked out in places.js, the system is asked in win.js on Windows,
+   in linux.js on Linux and in mac.js on a Mac. */
 import {
   app,
   BrowserWindow,
@@ -50,8 +50,10 @@ const here = path.dirname(fileURLToPath(import.meta.url)),
   ALL = 250; // ms between two looks at everything
 const icon = f => path.join(here, '../icons', f),
   linux = process.platform === 'linux',
-  win = await import(linux ? './linux.js' : './win.js'),
-  sharing = linux ? null : await import('./share.js').catch(() => null); // not every Windows has a window for it
+  mac = process.platform === 'darwin',
+  win = await import(linux ? './linux.js' : mac ? './mac.js' : './win.js'),
+  sharing = linux ? null : await import(mac ? './mac-share.js' : './share.js').catch(() => null), // not every Windows has a window for it
+  picture = icon(linux || mac ? 'app.png' : 'app.ico');
 
 /* On Linux it starts itself again, because Electron's own way goes wrong there twice. An AppImage is a disk that is put in each
    time it starts, so that file has to be started, and Electron's helper may ask for no rights, without which only root can put
@@ -158,14 +160,14 @@ async function start() {
         send(kind, value);
       },
       kept: () => ({ settings: store.read('settings'), save: store.read('save') }),
-      icon: icon(linux ? 'app.png' : 'app.ico'),
+      icon: picture,
       hush: !!process.env.PIXEL_MASCOTS_NO_KEYS,
     }),
     ours = () => [hwnd, ...onAir.windows.map(idOf)];
 
   /* ---- the window ---- */
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
-  const scale = () => screen.getPrimaryDisplay().scaleFactor,
+  const scale = () => win.unit?.() ?? screen.getPrimaryDisplay().scaleFactor,
     all = () => around(monitors);
   /* while a picture is dragged out nothing of ours is in the way of where it goes */
   let dragged = false,
@@ -187,13 +189,15 @@ async function start() {
       skipTaskbar: true,
       focusable: !!win.managed, // on an X server that also means: no desktop puts it anywhere or lists it
       ...(linux && { type: 'dock' }), // a panel: on every desktop, never in a list of windows
+      /* a panel there can have the keyboard while your program stays the one in front. And it may lie under the menu bar */
+      ...(mac && { type: 'panel', enableLargerThanScreen: true, fullscreenable: false }),
       title: 'Pixel Mascots',
-      icon: icon(linux ? 'app.png' : 'app.ico'),
+      icon: picture,
       webPreferences: { preload: path.join(here, 'preload.cjs'), sandbox: true, contextIsolation: true, spellcheck: false },
     });
     hwnd = win.handleOf(overlay);
+    if (!mac) overlay.setAlwaysOnTop(true, 'screen-saver');
     win.modest(hwnd);
-    overlay.setAlwaysOnTop(true, 'screen-saver');
     touchable(false);
     overlay.setContentProtection(own.private);
     const { webContents: page } = overlay;
@@ -249,6 +253,7 @@ async function start() {
     if (!overlay.isVisible()) {
       overlay.showInactive();
       win.put(hwnd, rect);
+      win.up?.(hwnd);
     }
     shown = rect;
   }
@@ -296,14 +301,19 @@ async function start() {
     const x = v => (v - o.x0) / s,
       y = v => (v - o.y0) / s,
       rect = r => ({ x0: x(r.x0), y0: y(r.y0), x1: x(r.x1), y1: y(r.y1) }),
-      line = l => ({ key: l.key, x0: x(l.x0), x1: x(l.x1), y: y(l.y) });
+      line = l => ({ key: l.key, x0: x(l.x0), x1: x(l.x1), y: y(l.y), ...(l.shut && { shut: l.shut }) });
     const desk = {
       w: (o.x1 - o.x0) / s,
       h: (o.y1 - o.y0) / s,
       at: shown ? [x(shown.x0), y(shown.y0)] : null,
       full: map.full,
       game,
-      screens: map.free.map(m => ({ id: m.id, ...rect(m), work: rect(m.work) })),
+      screens: map.free.map(m => ({
+        id: m.id,
+        ...rect(m),
+        work: rect(m.work),
+        ...(m.bar && { bar: { x0: x(m.bar.x0 - m.bar.round), x1: x(m.bar.x1 + m.bar.round) } }),
+      })),
       floors: floors.map(line),
       ceilings: ceilings.map(line),
       edges: edges.map(e => ({ win: e.win, ...line(e), all: e.all.map(x) })),
@@ -323,7 +333,7 @@ async function start() {
     if (rest || overlay.isDestroyed()) return; // gone: the app is about to quit
     const t = Date.now();
     try {
-      if (t - lastScreens > 2000) {
+      if (t - lastScreens >= (win.often || 2000)) {
         monitors = win.screens();
         lastScreens = t;
       }
@@ -416,7 +426,8 @@ async function start() {
     listen();
   });
   function listen() {
-    if (linux) {
+    if (win.music) {
+      win.hear?.(own.music && !rest);
       const on = own.music && !rest && plays;
       if (on !== music) send('music', (music = on));
       return;
@@ -455,7 +466,7 @@ async function start() {
   /* Nobody is out to bring it, so Windows says it. A mascot has it too as soon as they are back, until you answer */
   let note = null;
   const announce = ({ text, clock }) => {
-    const n = new Notification({ title: text, body: clock, icon: icon(linux ? 'app.png' : 'app.ico') });
+    const n = new Notification({ title: text, body: clock, ...(!mac && { icon: picture }) });
     n.on('click', () => settings());
     note = n; // or it is tidied away before you click it
     n.show();
@@ -644,6 +655,7 @@ async function start() {
         overlay.hide();
         overlay.showInactive();
         win.put(hwnd, shown);
+        win.up?.(hwnd);
       }
     }),
   );
@@ -710,13 +722,15 @@ async function start() {
     e.sender === overlay?.webContents
       ? newest(
           (...a) => net.fetch(...a),
-          linux
-            ? process.env.APPIMAGE
-              ? 'appimage'
-              : 'deb'
-            : existsSync(path.join(path.dirname(process.execPath), 'Uninstall Pixel Mascots.exe'))
-              ? 'setup'
-              : 'folder',
+          mac
+            ? `mac-${process.arch === 'arm64' || app.runningUnderARM64Translation ? 'arm64' : 'x64'}`
+            : linux
+              ? process.env.APPIMAGE
+                ? 'appimage'
+                : 'deb'
+              : existsSync(path.join(path.dirname(process.execPath), 'Uninstall Pixel Mascots.exe'))
+                ? 'setup'
+                : 'folder',
         )
       : null,
   );
@@ -746,7 +760,7 @@ async function start() {
       })),
       ...[...new Set([...own.off, ...own.on])]
         .filter(id => !open.has(id))
-        .map(id => ({ id, name: id.replace(/\.exe$/, ''), icon: '', off: staysOff(own, id), open: false })),
+        .map(id => ({ id, name: id.replace(/\.(exe|app)$/, ''), icon: '', off: staysOff(own, id), open: false })),
     ].sort((a, b) => a.name.localeCompare(b.name));
   });
 
@@ -764,12 +778,13 @@ async function start() {
       else if (what === 'day') book.day(id, value || {});
     }),
   );
-  /* A window of the system's own with a question. On Linux it would come up behind ours, which lies over every other, so ours
-     goes away for as long as it is there */
+  /* A window of the system's own with a question. On Linux and on a Mac it would come up behind ours, which lies over every
+     other, so ours goes away for as long as it is there */
   const question = async (open, o) => {
-    if (!linux) return open(overlay, o);
+    if (!linux && !mac) return open(overlay, o);
     asks = true;
     place([]);
+    if (mac) app.focus({ steal: true }); // it has no window of its own in front, so its question would stay behind
     try {
       return await open(o);
     } finally {
@@ -877,12 +892,13 @@ async function start() {
       return false;
     }
   });
-  answer('drag', () => {
+  answer('drag', async () => {
     if (!given || dragged) return false;
     dragged = true;
     try {
       touchable(false);
       overlay.webContents.startDrag(given); // comes back when it was let go
+      while (win.down?.()) await new Promise(ok => setTimeout(ok, 50)); // on a Mac it comes back at once
       return true;
     } catch (e) {
       console.error('pixel mascots:', e.message);
@@ -892,15 +908,22 @@ async function start() {
       if (overlay && !overlay.isDestroyed()) touchable(last);
     }
   });
-  /* Windows' own share window, over the picture: x and y are its middle on the page */
+  /* The share window of Windows, or the Mac's menu for it, over the picture: x and y are its middle on the page */
   answer('share', async (bytes, name, x, y) => {
     const id = kindOf(bytes);
     if (!sharing || !id || !shown || ![x, y].every(Number.isFinite)) return false;
     try {
       const file = alone(path.join(data, 'shared'), bytes, name, id);
-      await sharing.share(file, fileName(name), shown.x0 + x * scale(), shown.y0 + y * scale(), () => {
-        if (keys && !app.quitting && !overlay.isDestroyed() && !overlay.isFocused()) typing(false);
-      });
+      await sharing.share(
+        file,
+        fileName(name),
+        shown.x0 + x * scale(),
+        shown.y0 + y * scale(),
+        () => {
+          if (keys && !app.quitting && !overlay.isDestroyed() && !overlay.isFocused()) typing(false);
+        },
+        overlay,
+      );
       return true;
     } catch (e) {
       console.error('pixel mascots:', e.message);
@@ -976,6 +999,35 @@ async function start() {
     }
   }
 
+  /* ---- on a Mac ---- */
+  /* Nobody sees this menu, but it is what makes copying, pasting and closing work in the panel */
+  const keysOf = () =>
+    Menu.setApplicationMenu(
+      Menu.buildFromTemplate([
+        { role: 'appMenu' },
+        { role: 'editMenu' },
+        { label: 'Window', submenu: [{ label: 'Close', accelerator: 'Cmd+W', click: () => send('panel', false) }] },
+      ]),
+    );
+  /* Opened out of the downloads a Mac runs it from a place that is another one each time, and then it can't start by itself */
+  async function settle() {
+    if (!app.isPackaged || process.env.PIXEL_MASCOTS_DATA || own.stays || app.isInApplicationsFolder()) return;
+    const { response } = await question(o => dialog.showMessageBox(o), {
+      type: 'question',
+      message: 'Move Pixel Mascots to your Applications?',
+      detail: 'It belongs there, so it can start by itself and you find it again. It moves on its own and opens again.',
+      buttons: ['Move it', 'Leave it here'],
+      defaultId: 0,
+      cancelId: 1,
+    });
+    if (response) return set({ stays: true });
+    try {
+      app.moveToApplicationsFolder();
+    } catch (e) {
+      console.error('pixel mascots:', e.message);
+    }
+  }
+
   /* ---- the tray ---- */
   const show = on => {
     sleep(false);
@@ -1005,11 +1057,16 @@ async function start() {
       ]),
     );
   }
-  tray = new Tray(nativeImage.createFromPath(icon(linux ? 'tray.png' : 'tray.ico')));
+  tray = new Tray(nativeImage.createFromPath(icon(linux ? 'tray.png' : mac ? 'trayTemplate.png' : 'tray.ico')));
   tray.setToolTip('Pixel Mascots');
   tray.on('click', () => settings());
   menu();
   app.on('second-instance', () => settings());
+  if (mac) {
+    app.on('activate', () => settings()); // started once more, from the Finder or Spotlight
+    keysOf();
+    settle();
+  }
   app.on('before-quit', () => {
     app.quitting = true;
     globalShortcut.unregisterAll();

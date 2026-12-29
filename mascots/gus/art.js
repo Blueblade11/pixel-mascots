@@ -542,7 +542,7 @@ const pull = (a, k, P, m) => {
   const [x, y] = tip(P), on = go(k, .78, .86); return { x: lerp(x, tx, on), y: lerp(y + 4, ty, on), size: go(k, .3, .45), beak: k < .84, slid: [TURN, GROWN, AWAY] };
 };
 /* His nest: a wide cup of twigs. It is the same from both sides, so it stays as it is while he turns round, and it is there without him
-   too (see player/nest.js). The far side of it is behind whoever sits in it, the near side in front. `high`: how far the rim is up */
+   too (see player/spot.js). The far side of it is behind whoever sits in it, the near side in front. `high`: how far the rim is up */
 const TWIG = ['#4d3022', '#80532f', '#a9764a', '#d0a064', '#efd096'];
 const both = (l, x, fn) => { for (const s of [1, -1]) fn((a, b, c, e, k) => line(l, s > 0 ? x + a : x - 1 - a, b, s > 0 ? x + c : x - 1 - c, e, k)); };
 const WOVEN = [[0, 1, 7, 0, 3], [9, 1, 16, 1, 4], [17, 0, 21, 1, 2], [2, 3, 10, 2, 2], [12, 3, 19, 2, 3], [0, 4, 5, 5, 4], [7, 4, 15, 5, 0], [16, 5, 19, 4, 2], [1, 7, 9, 6, 3], [10, 7, 17, 6, 2], [4, 8, 12, 9, 0], [0, 9, 4, 8, 2], [13, 8, 16, 8, 3]];
@@ -631,7 +631,7 @@ add('load', 'Loading a model', 'Flaps up to speed', { pose: f => { const s = Mat
 const STRAWS = [[-15, 0, 1], [-11, -1, -1], [-7, 0, -1], [-4, -2, 1], [0, 0, 1], [3, -1, -1], [7, 0, -1], [11, -1, 1], [15, 0, -1]];
 const straws = (d, x, y, k = 1, r = 99) => part(d, l => STRAWS.forEach(([u, v, s], i) => { const a = Math.round(x + lerp((i % 3 - 1) * 2, u, k)), b = Math.round(y + lerp(-(i % 4), v, k)), c = TWIG[[2, 3, 1, 4, 2][i % 5]], p = Math.max(a - 6, Math.round(x - r)), q = Math.min(a + 5, Math.round(x + r)); if (q >= p) { rect(l, p, b, q - p + 1, 1, c); if (r > 90) rect(l, s > 0 ? q : p, b - 1, 1, 1, c); } }), TWIG, { tidy: false });
 const cup = (d, x, high) => { farRim(d, x, high); nearRim(d, x, high); }, RIM = 10, SEAT = 5;    // SEAT: how far above the ground he sits in it
-/* what holds the nest on the page while he plays this (player/nest.js): it is there already, so only he is drawn, and he is as far down as the page has him up */
+/* what holds the nest on the page while he plays this (player/spot.js): it is there already, so only he is drawn, and he is as far down as the page has him up */
 const onPageNest = (P, o) => (o?.laid ? { ...P, dy: (P.dy || 0) + SEAT, noshadow: 1 } : P);
 const nestled = f => ({ dy: -SEAT, by: 4, ...breathe(f) });
 /* how he builds it, in one go: a bundle from under his wing, raked in under himself, trampled until it is a nest, and down into it */

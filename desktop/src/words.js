@@ -155,6 +155,36 @@ export const WORDS = {
   thanks_visit: '{name}, on GitHub',
   thanks_soon: 'The names come from GitHub, once a day. They aren’t here yet.',
   thanks_off: 'The names come with the question for new versions, and that is switched off under Settings, App.',
+  book_stories: 'Stories',
+  /* the story in the book: what each part is called, and two lines about it. Whoever finds something for the first time has lines of
+     its own */
+  story_map: 'The torn map',
+  story_1: 'A piece of a map',
+  story_2: 'The second piece',
+  story_3: 'And a third',
+  story_4: 'Only one is missing',
+  story_5: 'It fits!',
+  story_6: 'The X',
+  story_text_1: '{name} has found something.|It looks very old.',
+  story_text_2: '{name} had it all along and|thought it was a napkin.',
+  story_text_3: '{name} has been sitting on it|for days.',
+  story_text_4: '{name} found this one.|Now it gets serious.',
+  story_text_5: 'All five lie side by side.|And that place looks familiar.',
+  story_text_6: 'It was under your own taskbar|all along.',
+  story_text_cobble: 'It was under the hat.|It isn’t his.',
+  story_text_bruno: 'The bird looked for a sock in|his fur. It found this.',
+  story_text_gus: 'Gus has a piece. He wants bread|for it. He gets bread.',
+  story_text_moby: 'This one came in a bottle.|Nobody knows who sent it.',
+  story_text_rollo: 'It was as green as Rollo.|He nearly missed it.',
+  story_text_brick: 'It lay in the bottom drawer,|under the instructions.',
+  story_text_nimbo: 'It was stuck in the fluff.|Nimbo took it for a thought.',
+  story_text_nook: 'Somebody pushed it through|the letter slot.',
+  story_text_noodle: 'He was digging a bed for|himself. It was in the way.',
+  story_text_mop: 'He ate a corner before he|noticed. He noticed nothing.',
+  story_text_dunk: 'Dunk asked everybody whose it|is. It is nobody’s.',
+  story_text_lump: 'He had been lying on it.|The mice carried it over.',
+  story_count: '{n} of {all} pieces',
+  story_scribble: 'here be bread? Gus',
   paper_name: 'The Monthly Pixel',
   paper_motto: 'The paper of the desktop',
   paper_nr: 'No. {n}',
@@ -443,6 +473,7 @@ export const LINUX = {
   away: 'Nobody is out, and nothing runs. Start Pixel Mascots again to get back here.',
   place_floor: 'Along the bottom of the screen',
   map_floor: 'Bottom of the screen',
+  story_text_6: 'It was under your own feet|all along.',
   throughHelp: 'Clicks go to the window behind them. Start Pixel Mascots again to get back here',
   startup: 'Start when you log in',
   streamOn:
@@ -450,6 +481,24 @@ export const LINUX = {
   moveHelp: 'Animations are turned off in your system’s settings, so they hold still. Starts the app again',
   asksWhy:
     'Animations are turned off in your system’s settings, so your mascots don’t move. Should they move all the same? It changes nothing else on your computer.',
+};
+/* and on a Mac */
+export const MAC = {
+  away: 'Nobody is out, and nothing runs. You get back here with the icon in the menu bar.',
+  place_floor: 'On the Dock and beside it',
+  map_floor: 'Dock',
+  place_ceiling: 'Under the menu bar (only those who can hang)',
+  map_ceiling: 'Menu bar',
+  throughHelp: 'Clicks go to the window behind them. You still get here with the icon in the menu bar',
+  startup: 'Open at login',
+  moveHelp: '“Reduce motion” is on in your Mac’s settings, so they hold still. Starts the app again',
+  asksWhy:
+    '“Reduce motion” is on in your Mac’s settings, so your mascots don’t move. Should they move all the same? It changes nothing else on your Mac.',
+  toolsHelp:
+    'One of them works while the tool works, calls you when it asks you something and tells you when it’s done. Everything stays on this Mac.',
+  toolsNone: 'Neither Claude Code, Codex nor OpenCode was found on this Mac.',
+  keysAsk: 'Control or Option together with a letter, a number or F1 to F12. Esc stops.',
+  shareNot: 'The share menu didn’t open. Try Copy.',
 };
 /* and where no program may know where the others have their windows */
 export const NO_WINDOWS = {

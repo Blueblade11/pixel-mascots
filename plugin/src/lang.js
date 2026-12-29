@@ -25,14 +25,14 @@ export function* readable(p) {
   for (const k of ['foods', 'things', 'wear', 'colours', 'acts']) for (const x of p[k] || []) yield [x, 'name'];
   for (const x of p.secrets || []) yield* ['name', 'hint'].map(k => [x, k]);
   for (const x of p.achievements || []) yield* ['name', 'how'].map(k => [x, k]);
-  if (p.nest) yield [p.nest, 'name'];
+  if (p.spot) yield [p.spot, 'name'];
   for (const l of [
     p.slotNames,
     p.sayings,
     p.post,
     p.recalls?.lines,
     p.pane?.lines,
-    ...['mine', 'back', 'spite', 'top', 'moved'].map(k => p.nest?.[k]),
+    ...['mine', 'back', 'spite', 'top', 'moved'].map(k => p.spot?.[k]),
   ])
     if (l) for (const k of Object.keys(l)) yield [l, k];
 }

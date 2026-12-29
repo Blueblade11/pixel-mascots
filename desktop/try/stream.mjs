@@ -1,9 +1,9 @@
 /* Tries the window for streams in the built app:
      node desktop/try/stream.mjs "…/Pixel Mascots.exe" pictures
-   It opens no windows but its own, makes no sound and never touches the real pointer. */
+   It covers its window once with another, makes no sound and never touches the real pointer. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { begin, check, failed, until, wait } from './kit.mjs';
+import { begin, check, failed, linux, mac, until, wait } from './kit.mjs';
 
 const [exe, out] = process.argv.slice(2, 4).map(p => path.resolve(p));
 fs.mkdirSync(out, { recursive: true });
@@ -107,6 +107,19 @@ try {
   const moves = () => live.run(() => document.querySelector('#front').toDataURL());
   const one = await moves();
   check('something moves in it', !!(await until(async () => (await moves()) !== one, 6000)));
+  /* the way a game covers it: it must not stand still in the stream then */
+  if (!linux) {
+    const at = await live.run(() => [screenX - 40, screenY - 40, outerWidth + 80, outerHeight + 80]);
+    await tell(`still cover ${at.join(' ')} DimGray`);
+    await wait(3000);
+    const was = await moves();
+    check('it goes on behind another window', !!(await until(async () => (await moves()) !== was, 6000)));
+    if (mac) {
+      await tell(`shot ${path.join(out, 'stream-3-covered.png')}`);
+      check('OBS can list it', (await tell('listed Pixel Mascots for your stream')).trim() === 'yes');
+    }
+    await tell('close cover');
+  }
   await set({ behind: 'colour', colour: '#ff00ff' });
   check(
     'a colour instead',
@@ -115,6 +128,7 @@ try {
   await shot(live, '4-colour');
 
   /* the whole stream, and a line drawn with the pointer */
+  if (mac) await tell(`shot ${path.join(out, 'stream-4-screen.png')}`);
   await set({ shape: 'whole', behind: 'nothing', sizes: { ...own().sizes, whole: [1000, 560] } });
   await until(() => live.run(() => innerWidth === 1000), 5000);
   const frame = await connect('frame');

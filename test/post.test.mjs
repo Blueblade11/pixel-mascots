@@ -317,11 +317,16 @@ test('Windows: its own releases among those of the plugins, and the file for the
   assert.equal(pick([r('desktop-v1.0.0')], true).file, 'https://x/desktop-v1.0.0', 'no file yet: its page');
   assert.equal(pick([r('v1.4.0')], true), null);
 });
-test('Windows and Linux: the files are called what a release calls them', () => {
+test('Windows, Mac and Linux: the files are called what a release calls them', () => {
   const yml = readFileSync(new URL('../.github/workflows/desktop-release.yml', import.meta.url), 'utf8');
-  for (const name of ['Setup-$VERSION.exe', '$VERSION-x64.zip', '$VERSION-x86_64.AppImage', '$VERSION-amd64.deb'].map(
-    n => `Pixel-Mascots-${n}`,
-  ))
+  for (const name of [
+    'Setup-$VERSION.exe',
+    '$VERSION-x64.zip',
+    '$VERSION-x86_64.AppImage',
+    '$VERSION-amd64.deb',
+    '$VERSION-mac-arm64.dmg',
+    '$VERSION-mac-x64.dmg',
+  ].map(n => `Pixel-Mascots-${n}`))
     assert.ok(yml.includes(name), name);
 });
 

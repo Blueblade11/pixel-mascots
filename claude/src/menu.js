@@ -1,6 +1,7 @@
 /* What the panel shows, as plain data. The hooks draw it, because buttons only work there; the mascots live in here. */
 import { LINKS, TIPS, crewOf, partsOf, stampOf } from '../../plugin/src/tips.js';
 import { nameOf } from '../../player/backgrounds/list.js';
+import { boardMenu } from '../../plugin/src/board.js';
 import { achievementsOf, medalDay, secretsOf } from '../../player/book.js';
 import {
   CHOICES,
@@ -41,6 +42,18 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'setfree',
     'court',
     'dragon',
+    'sorry',
+    'rub',
+    'shake',
+    'finish',
+    'keep',
+    'door',
+    'standup',
+    'sauna',
+    'siesta',
+    'cycle',
+    'repairs',
+    'weathercock',
   ];
 
 /* the words of the settings, the same as everywhere else (docs/panel.md). The hooks have no words of their own */
@@ -217,6 +230,7 @@ export function menuOf(s, pet) {
               s.world.together.nameOf(k) ? 'yours' : GAMES.includes(k) ? 'games' : COSY.includes(k) ? 'cosy' : 'pranks',
             ])
         : [],
+    board: boardMenu(s),
     pets: settings.pets.map(id => {
       const pack = s.pack(id),
         own = s.save.pets[id],

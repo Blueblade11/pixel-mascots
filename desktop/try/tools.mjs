@@ -118,10 +118,14 @@ try {
   check('Brick gets to work', !!(await until(async () => (await pets()).brick.status !== 'idle', 5000)), await pets());
   const line = hook(codex, 'UserPromptSubmit').command,
     body = { session_id: 'x1', cwd: 'D:\\Dev\\website', hook_event_name: 'UserPromptSubmit' };
-  for (const [name, file, args, more] of [
-    ['cmd', 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], { windowsVerbatimArguments: true }],
-    ['PowerShell', 'powershell.exe', ['-NoProfile', '-Command', line]],
-  ]) {
+  const SHELLS =
+    process.platform === 'win32'
+      ? [
+          ['cmd', 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], { windowsVerbatimArguments: true }],
+          ['PowerShell', 'powershell.exe', ['-NoProfile', '-Command', line]],
+        ]
+      : [['sh', '/bin/sh', ['-c', line]]];
+  for (const [name, file, args, more] of SHELLS) {
     const x = await run(file, args, { ...body, session_id: name }, more);
     check(`a line of Codex runs in ${name}, and says nothing`, quiet(x), x);
   }
@@ -170,7 +174,7 @@ try {
   await wait(2500);
   const nobody = await asClaude('Stop');
   check('nobody there is nothing to speak of', nobody[1] === '', nobody);
-  const alone = await run('cmd.exe', ['/d', '/s', '/c', `"${line}"`], body, { windowsVerbatimArguments: true });
+  const alone = await run(SHELLS[0][1], SHELLS[0][2], body, SHELLS[0][3]);
   check('and no failure for Codex', quiet(alone), alone);
   await start();
   await wait(3000);

@@ -1,7 +1,8 @@
 /* What they do with each other: scenes for everybody, running from something that rolls, and other people's things.
    Any number of mascots can take part; a pack only has states for it (scared, faint, revive, party, hero), nothing here
    knows who is who. */
-import { BOND, BORN, FRIENDS, RIVALS, bondOf, clamp, isChristmas, isWinter, one, pair } from './rules.js';
+import { clamp, dayOf, isChristmas, isWinter, one } from './rules.js';
+import { BORN, FRIENDS, RIVALS, bestOf, bondOf, cooled, feudOf, happen, makeUp, newDay, pair, tried, tryAt } from './ties.js';
 import { ease, el, hill, lerp, now, row } from './util.js';
 import { middle, outside, showOf, wide, shows } from './order.js';
 import { Scene } from './scene.js';
@@ -17,7 +18,9 @@ import { MISCHIEF } from './mischief.js';
 import { HOUSECALLS } from './neighbours.js';
 import { COURT } from './court.js';
 import { DRAGON } from './court-dragon.js';
-import { NESTS } from './nest.js';
+import { NESTS } from './squatter.js';
+import { TIES, absent, friendNear } from './friends.js';
+import { PAIRS } from './pairs.js';
 import { GENTLE } from './gentleman.js';
 import { BLIND } from './blind.js';
 import { TWISTS } from './twists.js';
@@ -383,6 +386,8 @@ const SCENES = {
   ...NESTS,
   ...GENTLE,
   ...BLIND,
+  ...TIES,
+  ...PAIRS,
 };
 /* who a scene of a custom mascot can be with; anything else is the id of a mascot */
 const KIND = {
@@ -436,6 +441,23 @@ const MOODS = {
   fish: -2,
   squatter: -1,
 };
+/* what they remember of it. Everything else that is nice is playing together, and what isn't is a trick */
+const MEMORY = {
+  ...Object.fromEntries(
+    ['campfire', 'lullaby', 'bath', 'sit', 'yawn', 'morning', 'story', 'housecall', 'photo', 'nap'].map(id => [id, 'cosy']),
+  ),
+  ...Object.fromEntries(['band', 'listen', 'carol'].map(id => [id, 'music'])),
+  ...Object.fromEntries(['ride', 'fountain', 'setfree', 'spell'].map(id => [id, 'help'])),
+  share: 'share',
+  ...Object.fromEntries(['sauna', 'siesta', 'cycle'].map(id => [id, 'cosy'])),
+  repairs: 'help',
+  fish: 'rob',
+  tongue: 'rob',
+};
+/* How often somebody has had enough when something like this is done to him. Whoever can say sorry for it gets into trouble
+   more often: that is a story with an ending, and the others only wait until it is over */
+const TEMPER = 0.1,
+  TEMPER_SORRY = 0.35;
 const LONGEST = 75000, // no scene goes on for longer, whatever happens in it
   NEAR = 380, // how far away somebody still notices, at normal size
   TRY = 0.4; // how often an easter egg takes another turn, where there is one for it
@@ -447,8 +469,10 @@ const pickBy = (l, weight) => {
 
 export class Together {
   book = new Map(); // yellow cards, by mascot
+  kept = new Map(); // what somebody keeps for a friend who isn't here, by mascot: { id, picture }
   constructor(world) {
     this.world = world;
+    newDay(world.save, this.today);
     this.dangers = new Set();
     this.ice = new Ice(world);
     this.brought = brought(world.packs);
@@ -544,23 +568,62 @@ export class Together {
     if (this.inRoom(p) && this.inRoom(q)) return BORN[pair(p.pack.id, q.pack.id)] ?? 0;
     return bondOf(this.world.save, pair(p.id, q.id));
   }
-  bond(p, q, n) {
+  /* q comes from p's side of it: whoever had the idea, or is to blame, is p. kind: what they will remember, see ties.js */
+  bond(p, q, n, { kind = n > 0 ? 'help' : 'trick', temper = false, small = false } = {}) {
     if (!n || p === q || p.friend || q.friend) return;
     const w = this.world,
-      k = pair(p.id, q.id),
-      was = bondOf(w.save, k),
-      /* nothing saved means how they were born, so those two never stop at zero */
-      is = clamp(was + n, -BOND, BOND) || (k in BORN ? Math.sign(n) : 0);
-    if (is) w.save.bonds[k] = is;
-    else delete w.save.bonds[k];
-    if (is >= FRIENDS && was < FRIENDS) for (const x of [p, q]) w.count(x, 'friend');
+      came = happen(w.save, pair(p.id, q.id), n, {
+        kind: small ? '' : kind,
+        who: p.id,
+        today: this.today,
+        here: w.pets.map(x => x.id),
+        temper: temper && Math.random() < (p.pack.sorry ? TEMPER_SORRY : TEMPER),
+        small,
+        sorry: !!p.pack.sorry,
+      });
+    if (came === 'friends') for (const x of [p, q]) w.count(x, 'friend');
     w.store();
+  }
+  get today() {
+    return dayOf(new Date());
+  }
+  /* they have fallen out: { by, day, tries, last }, or null */
+  feud(p, q) {
+    return feudOf(this.world.save, pair(p.id, q.id));
+  }
+  /* is it p who has to say sorry to q today? 1 to 3: which try */
+  owes(p, q) {
+    return p.pack.sorry ? tryAt(this.world.save, p.id, q.id, this.today) : 0;
+  }
+  /* and is that somebody here? */
+  owing(p) {
+    return this.others(p).some(q => this.owes(p, q));
+  }
+  /* one more try. true: that was good enough */
+  sorry(p, q) {
+    if (p.friend || q.friend) return false;
+    const ok = tried(this.world.save, p.id, q.id, this.today);
+    this.world.store();
+    return ok;
+  }
+  /* have they had enough of not talking to each other? */
+  tired(p, q) {
+    const f = this.feud(p, q);
+    return !!f && cooled(this.world.save, pair(p.id, q.id), this.today);
+  }
+  settle(p, q) {
+    if (p.friend || q.friend) return;
+    makeUp(this.world.save, pair(p.id, q.id), 'over', p.id, this.today);
+    this.world.store();
+  }
+  best(p) {
+    return bestOf(this.world.save, p.id);
   }
   /* what a scene did to those who were in it: how each of them gets along with the one who started it */
   after(id, lead, pets) {
     const n = this.scene(id)?.mood ?? MOODS[id] ?? 0;
     for (const q of pets) {
-      this.bond(lead, q, n);
+      this.bond(lead, q, n, { kind: MEMORY[id] || (n > 0 ? 'play' : 'trick'), temper: n < -1 });
       if (n < 0) this.tricked(lead);
     }
     for (const q of [lead, ...pets]) this.world.wishes?.saw(q, `scene:${id}`);
@@ -587,20 +650,34 @@ export class Together {
   /* by itself, when it is time for one. False when there is nothing it can start. Whoever started the last one lets
      somebody else begin */
   any(lead) {
-    const l = this.others(lead),
-      { odds } = this.world;
-    if (!l.length || odds.lead === lead.id || (this.inRoom(lead) && !this.room.host)) return false;
+    if (newDay(this.world.save, this.today)) this.world.store();
+    const { odds } = this.world,
+      sorry = this.world.pets.find(
+        p =>
+          p.pack.sorry && (p === lead || (!p.busy && !p.asleep && !p.held && !p.air)) && this.ready('sorry', p) && this.owing(p),
+      );
+    /* what is still to be settled comes before everything else, whoever's turn it was */
+    if (sorry) lead = sorry;
+    const l = this.others(lead);
+    if (!l.length || (odds.lead === lead.id && !sorry) || (this.inRoom(lead) && !this.room.host)) return false;
     const can = id => this.ready(id, lead),
       close = l.some(q => this.mood(lead, q) >= FRIENDS),
       sour = l.some(q => this.mood(lead, q) <= RIVALS),
+      tired = l.some(q => this.tired(lead, q)),
       fed = l.some(q => q === this.culprit() && (this.score.get(q.id) || 0) >= 2);
     const wish = [
       /* what it is like: the one who has something in mind mostly does that */
       ...Object.entries(lead.pack.pranks || {}).map(([id, k]) => [id, id === 'wake' ? 0 : k * 4]),
       ['revenge', fed ? 30 : 0],
-      ['share', close ? 8 : sour ? 5 : 2],
-      ['sit', close ? 8 : 0],
-      ['huff', sour ? 8 : 0],
+      ['share', close ? 8 : 2],
+      ['sit', close ? 6 : 0],
+      ['huff', sour ? 4 : 0],
+      ['rub', tired ? 60 : 0],
+      ...['line', 'tellhim'].map(id => [id, sour ? 7 : 0]),
+      ...['shake', 'finish'].map(id => [id, close ? 9 : 0]),
+      ['keep', absent(lead).length ? 6 : 0],
+      ['standup', lead.pack.sorry ? 3 : 0],
+      ...Object.keys(PAIRS).map(id => [id, 16]),
       ...['hide', 'goal', 'copy', 'band', 'photo', 'yawn'].map(id => [id, 3]),
       ...['behind', 'shove'].map(id => [id, sour ? 6 : 2]),
       ['ice', 3],
@@ -610,10 +687,12 @@ export class Together {
       ...[...this.brought].map(([id, x]) => [id, x.lead(lead) ? x.often * 2 : 0]),
     ].filter(([id, k]) => k > 0 && can(id));
     wish.push(['', 5], ...this.choices.filter(id => !WHOLE.includes(id) || can(id)).map(id => [id, 2]));
-    const [id] = pickBy(
-      odds.fresh('scene:', wish, x => x[0]),
-      x => x[1],
-    );
+    const [id] = sorry
+      ? ['sorry']
+      : pickBy(
+          odds.fresh('scene:', wish, x => x[0]),
+          x => x[1],
+        );
     if (id) this.play(id, lead);
     else this.world.meet();
     if (!this.world.pets.some(p => p.busy && (p === lead || (!id && l.includes(p))))) return false;
@@ -644,13 +723,21 @@ export class Together {
     const make = this.scene(id);
     if (make.few) return this.world.pets.filter(p => ids.includes(p.id) && make.lead(p)).length >= make.few;
     const l = this.world.packs.filter(p => ids.includes(p.id)).map(pack => ({ pack }));
-    return l.some(p => make.lead(p) && l.some(q => q !== p && (!make.with || make.with(q, p))));
+    return l.length >= (make.needs || 2) && l.some(p => make.lead(p) && l.some(q => q !== p && (!make.with || make.with(q, p))));
   }
   partners(id, lead, asked) {
     const make = this.scene(id),
       picked = make.pick?.(lead);
     if (picked) return picked.filter(p => !p.held && !p.air && p.status === 'idle');
-    return (make.sleepers && !asked ? this.asleep(lead) : this.others(lead, asked)).filter(p => !make.with || make.with(p, lead));
+    const l = (make.sleepers && !asked ? this.asleep(lead) : this.others(lead, asked)).filter(
+      p =>
+        (!make.with || make.with(p, lead)) &&
+        (asked || !make.only || this.tie(lead.id, p.id) === make.only) &&
+        (asked || !make.not || this.tie(lead.id, p.id) !== make.not),
+    );
+    if (l.length + 1 < (make.needs || 2) && this.others(lead, asked).length + 1 < make.needs) return [];
+    const first = make.first && l.filter(p => make.first(p, lead));
+    return first?.length ? first : l;
   }
   asleep(lead) {
     return this.world.pets.filter(p => p !== lead && p.asleep && !p.roof && !p.held && p.key === lead.key);
@@ -801,6 +888,14 @@ export class Together {
         );
       });
   }
+  /* somebody has come back: his closest friend is the first one there. False when he has none here */
+  welcome(p) {
+    const w = this.world,
+      q = !w.still && w.settings.wander !== 'none' && friendNear(p, x => !x.busy && !x.asleep && x.status === 'idle');
+    if (!q || p.busy || !this.ready('door', q)) return false;
+    this.play('door', q, false, p);
+    return true;
+  }
   /* somebody is being shaken: whoever is near looks up, and is worried or finds it very funny */
   gape(p) {
     const w = this.world;
@@ -948,7 +1043,7 @@ export class Together {
         await q.act(
           like === 'scared' ? one(['scared', 'waking']) : like === 'laugh' ? 'tickle' : one(['done', 'tickle', 'thanks']),
         );
-      if (mood > RIVALS && Math.random() < 0.3) this.bond(q, p, 1);
+      if (mood > RIVALS && Math.random() < 0.3) this.bond(q, p, 1, { small: true });
       /* and then it shows how it would have done it */
       const own = q.pack.copies?.[`${p.pack.id}:${stage.secret?.id}`];
       if (own && Math.random() < TRY) await q.play(own);
@@ -1025,7 +1120,7 @@ export class Together {
     await stage._(Promise.race([how.play(stage, g, egg.like || egg.play || egg.id), stage.wait(LONGEST)]));
     this.world.count(by, 'stage');
     if (!how.nice) {
-      this.bond(p, by, -1);
+      this.bond(by, p, -1, { kind: 'stage', temper: true });
       this.tricked(by);
     }
     return true;
@@ -1209,7 +1304,7 @@ export class Together {
   }
   /* off with it; whoever brought it runs after, and gets it back */
   async grab(p, t, owner, free) {
-    this.bond(p, owner, -1);
+    this.bond(p, owner, -1, { kind: 'rob', temper: true });
     const w = this.world,
       item = borrow(p.pack, t.pet.pack, t.thing.id, t.dress);
     if (item) {

@@ -674,6 +674,42 @@ const GOODS = {
     ])
       p.put(x + a, y + b, '#ffffff');
   },
+  mac(p, x, y) {
+    /* a greengrocer, with one laptop among the apples */
+    p.glow(x + 24, y + 16, 34, 30, '#f0dcff', 0.4);
+    p.wood(x + 2, y + 15, 46, 3, '#7a5a8a');
+    for (const [i, c] of ['#e0485a', '#7cc05c', '#f0c04a', '#e0485a', '#7cc05c'].entries()) {
+      const a = x + 7 + i * 9;
+      p.part(t => {
+        t.ell(a - 1.2, y + 11.5, 2.8, 3.4, c);
+        t.ell(a + 1.2, y + 11.5, 2.8, 3.4, c);
+        t.rect(a, y + 6, 1, 3, '#6a4428');
+        t.rect(a + 1, y + 6, 2, 1, '#5fae5c');
+      });
+      p.rect(a - 2, y + 10, 1, 2, '#ffffff90');
+    }
+    /* the laptop, with a row of small things along the bottom */
+    p.block(x + 2, y + 19, 25, 13, '#c4c8d2');
+    for (let j = 0; j < 10; j++) p.rect(x + 4, y + 20 + j, 21, 1, mix('#6a5ad0', '#f0a0c0', j / 10));
+    p.rect(x + 4, y + 20, 21, 1, '#f4f6fa');
+    p.rect(x + 8, y + 27, 13, 3, '#ffffffa0');
+    for (let i = 0; i < 4; i++) p.rect(x + 9 + i * 3, y + 28, 2, 1, ['#3a8af0', '#5ac06a', '#f0a040', '#e85a6a'][i]);
+    p.part(t => (t.rect(x, y + 32, 29, 2, '#dfe2ea'), t.rect(x + 11, y + 32, 7, 1, '#a4a8b4')));
+    /* a crate with more of them */
+    p.part(t => {
+      for (const [a, b, c] of [
+        [34, 24, '#e0485a'],
+        [40, 23, '#7cc05c'],
+        [46, 24, '#e0485a'],
+        [37, 21, '#f0c04a'],
+        [43, 21, '#e0485a'],
+      ])
+        t.ell(x + a, y + b, 3, 3, c);
+    });
+    p.block(x + 30, y + 25, 20, 9, '#b07c48');
+    p.rect(x + 31, y + 28, 18, 1, '#7a5230');
+    p.rect(x + 31, y + 31, 18, 1, '#7a5230');
+  },
   linux(p, x, y) {
     /* a penguin that came with the shop, and tools to take everything apart with */
     p.glow(x + 24, y + 16, 34, 30, '#ffe9a0', 0.4);

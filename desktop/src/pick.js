@@ -1,6 +1,7 @@
 /* Which of the last seconds is the one to keep. A picture somebody took a little late should still show the goose in the air and
    not the goose tidying up. */
 import { isKept } from '../../player/kept.js';
+import { poseOf } from './moments.js';
 
 /* The best picture of an easter egg, where the measure further down doesn't find it: the animation and
    the number of the picture in it, and how far from it is still fine. Found by looking through every easter egg. No animation: it isn't there itself, but hangs on a
@@ -221,7 +222,7 @@ export function boxOf(px, w, h) {
   boxes.set(px, box);
   return box;
 }
-const drawnPart = p => (p.pack ? (p.px ||= p.pack.draw(...p.shown)) : p.px);
+const drawnPart = p => (p.pack ? (p.px ||= poseOf(p)) : p.px);
 /* the same box on the desktop, in pixels of the drawing */
 export function spot(p) {
   const w = p.pack?.W ?? p.w ?? p.wide,
@@ -247,6 +248,7 @@ export const around = (a, b) =>
 const SMALL = 114, // what fits on a card of the usual size
   NEAR = 60, // so far from who it is about something still belongs to it, in pixels of the drawing
   WIDE = 254,
+  LOOSE = 24,
   CLOSE = 0.4, // so much closer they may move for a selfie
   HIGH = 150; // what fits on the largest card
 
@@ -264,8 +266,9 @@ const keyBox = m =>
     ...m.crew.filter(c => m.on.key.includes(c.id)).map(c => boxAround(m, c)),
     ...m.parts.filter(p => p.key === m.on.run && p.fade !== 0).map(spot),
   ].reduce(around, null);
-/* what belongs in the picture, and the box around all of it */
-export function frame(m, only) {
+/* what belongs in the picture, and the box around all of it
+   stay: who is in the picture itself. In a moving one they don't leave because somebody jumps and takes up a little more room */
+export function frame(m, only, stay = []) {
   let who = cast(m, only),
     box = null;
   const key = keyBox(m),
@@ -282,7 +285,8 @@ export function frame(m, only) {
     box = key;
     for (const { c, b } of l) {
       const all = around(box, b);
-      if (c !== first && (all[2] - all[0] > WIDE || all[3] - all[1] > HIGH)) continue;
+      const more = stay.includes(c.id) ? LOOSE : 0;
+      if (c !== first && (all[2] - all[0] > WIDE + more || all[3] - all[1] > HIGH + more)) continue;
       box = all;
       who.push(c);
     }
@@ -411,8 +415,9 @@ export function worth(m, only) {
   );
 }
 const RANK = { egg: 2, group: 1 };
-/* the place in the list to begin with, and from where to where it is about the same thing */
-export function pick(list, only) {
+/* the place in the list to begin with, and from where to where it is about the same thing.
+   Bit by bit, for a place where everybody else waits meanwhile: every picture is drawn once to see how good it is */
+export function* picks(list, only) {
   if (!list.length) return null;
   const last = list.at(-1),
     on = list.reduce((best, m) => (m.on && (!best || RANK[m.on.kind] >= RANK[best.kind]) ? m.on : best), null);
@@ -434,8 +439,17 @@ export function pick(list, only) {
   for (let i = from; i <= to; i++) {
     const v = (Math.abs(list[i].t - then) < 400 ? 99 : 1) * worth(nearer(list[i]), only ?? on?.by);
     if (v > best || (!on && v === best)) [at, best] = [i, v]; // nothing going on: as it was when you pressed
+    yield;
   }
   return { at, from, to, on };
+}
+/* all at once */
+export function pick(...a) {
+  const steps = picks(...a);
+  for (;;) {
+    const { done, value } = steps.next();
+    if (done) return value;
+  }
 }
 
 /* Nobody hides somebody else in a picture: where one stands in front of another, in all pictures of it they stand further apart, as

@@ -36,7 +36,7 @@ import { createQuick } from './quick.js';
 import { reach } from './reach.js';
 import { extra } from './settings.js';
 import { timePage } from './time.js';
-import { LINUX, NO_WINDOWS, WORDS as MINE } from './words.js';
+import { LINUX, MAC, NO_WINDOWS, WORDS as MINE } from './words.js';
 
 const OURS = '.pxm-panel, .pxm-book', // what wants the keyboard
   CORNER = 8, // px: the panel is round there
@@ -59,6 +59,7 @@ async function begin() {
     desk = createDesk({ layer, marks: $('desk'), over: [$('shot'), $('quick'), $('hung')] }),
     { can } = kept.own;
   if (can.linux) Object.assign(WORDS, LINUX);
+  if (can.mac) Object.assign(WORDS, MAC);
   if (!can.windows) Object.assign(WORDS, NO_WINDOWS);
   let own = kept.own,
     life = null,
@@ -86,6 +87,7 @@ async function begin() {
     emojis: true,
     elsewhere: away,
     snail: { runsOn: 30, hush: () => focus.on },
+    stories: { hush: () => focus.on },
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
     heard: () => !locked && !!desk.now?.at && !desk.now.full,
@@ -573,6 +575,7 @@ async function begin() {
     hush: () => focus.on || open,
     known: (id, egg) => !!store.save.pets?.[id]?.secrets?.includes(egg),
     pictured: on => album.pictured(on),
+    part: (on, shots, story) => album.shoot({ shots, on, story }),
     taken: x => asked.show(x),
     asking: () => asked.busy,
     missed: () => asked.missed,

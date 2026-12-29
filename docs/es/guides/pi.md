@@ -26,6 +26,7 @@ Luego abre Pi, o escribe `/reload` si ya está abierto. Una ventana pregunta qui
 - ¿Estorban? **Settings › Sound**, en el panel, tiene un modo silencioso. En Pi no hay sonidos.
 - Mientras trabajas, un caracol cartero trae un hatillo, como mucho dos veces al día: bocaditos, a veces monedas y de vez en cuando algo que ponerse. Haz clic en él y una de ellas lo abre. El caracol lo deja y se va mientras sigues trabajando, y el hatillo te espera.
 - De vez en cuando a una de ellas le apetece algo: una foto con alguien, un bocadito, ponerse el sombrero. Lo dice en un bocadillo. Haz clic ahí: se cumple y trae una moneda. Es un deseo al día y, si no haces nada, se va solo. El interruptor de los ajustes es **Pedir un deseo de vez en cuando**.
+- Llevan un álbum, una página del panel. De vez en cuando una de ellas hace una foto de algo especial y la guarda ahí, y un número rojo dice cuántas son nuevas. **Older** y **Newer** pasan de una a otra, **Save** y **Save film** la guardan quieta o en movimiento en tu carpeta `Downloads`, y **Discard** la tira. **Keep this moment**, en **Care**, hace una de los últimos diez segundos. Las fotos se quedan en `~/.pi/agent/pixel-mascots/book`.
 - ¿Mejor que no haya nadie? Desactiva **Settings › Mascots › Show mascots** y se irán todas hasta que lo vuelvas a activar. Los niveles y la ropa se quedan.
 
 ## Actualizar y quitar

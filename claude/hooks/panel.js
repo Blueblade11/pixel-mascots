@@ -718,10 +718,56 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
       more,
     ];
   };
+  /* The pinboard: a photo of everybody, and why whoever is chosen likes whom. Nothing can lie on a picture here, so the names
+     are buttons over it. The reasons stand beside it where there is room, so nothing has to be scrolled */
+  const friends = () => {
+    const { board } = menu,
+      who =
+        board.who.find(x => x.id === (see.friend?.[0] === p.id && see.friend[1])) ||
+        board.who.find(x => x.id === p.id) ||
+        board.who[0],
+      NOTE = 190,
+      beside = width >= board.size[0] + 12 + NOTE,
+      k = Math.max(1, Math.min(2, Math.floor(((width - (beside ? 12 + NOTE : 0)) / board.size[0]) * 2) / 2)),
+      [columns, rows] = [Math.round((board.size[0] * k) / cell.w), Math.round((board.size[1] * k) / cell.h)],
+      q = to.pic(board.name + who.id);
+    const picture = Box({
+        width: columns,
+        height: rows,
+        flexShrink: 0,
+        children: q?.[2] ? [Image({ source: { png: q[2] }, columns, rows, alt: board.title })] : [],
+      }),
+      notes = section(
+        [
+          say(who.name, { weight: 'semibold', size: 'heading' }),
+          ...(who.notes.length ? [] : [dim(who.alone)]),
+          ...who.notes.map(n =>
+            Box({
+              flexDirection: 'column',
+              paddingX: 'sm',
+              paddingY: 'sm',
+              borderStyle: 'round',
+              borderColor: n.ink,
+              children: [say(`${n.name}: ${n.word}`, { weight: 'semibold' }), ...n.why.map(x => dim(x))],
+            }),
+          ),
+        ],
+        { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+      );
+    return [
+      dim(board.help),
+      row(
+        board.who.map(x =>
+          press(`friend-${x.id}`, x.name, () => to.look({ friend: [p.id, x.id] }), x === who ? { variant: 'primary' } : {}),
+        ),
+      ),
+      ...(beside ? [row([picture, notes], { alignItems: 'flex-start', flexWrap: 'nowrap' })] : [picture, notes]),
+    ];
+  };
   const finds = () => {
     const found = p.secrets.filter(x => x.found).length,
       got = p.badges.filter(x => x.got).length,
-      kind = see.finds === 'badges' ? 'badges' : 'secrets',
+      kind = see.finds === 'badges' || (see.finds === 'board' && menu.board) ? see.finds : 'secrets',
       [have, all] = kind === 'secrets' ? [found, p.secrets.length] : [got, p.badges.length];
     const item = (left, name, more, right) =>
       Box({
@@ -758,16 +804,19 @@ export function panel({ Box, Text, Button, Svg, Link, Image }, { menu, see, to, 
       backgroundColor: SOFT,
       children: [say('?', { weight: 'bold', size: 'heading', dimColor: true })],
     });
+    const tabs = words(
+      'finds',
+      [
+        ['secrets', `Secrets ${found}/${p.secrets.length}`],
+        ['badges', `Achievements ${got}/${p.badges.length}`],
+        ...(menu.board ? [['board', menu.board.title]] : []),
+      ],
+      kind,
+      k => to.look({ finds: k, page: 0 }),
+    );
+    if (kind === 'board') return [tabs, ...friends()];
     return [
-      words(
-        'finds',
-        [
-          ['secrets', `Secrets ${found}/${p.secrets.length}`],
-          ['badges', `Achievements ${got}/${p.badges.length}`],
-        ],
-        kind,
-        k => to.look({ finds: k, page: 0 }),
-      ),
+      tabs,
       row([progress(have / all, width - 84), dim(have < all ? `${all - have} to go` : 'All found')], { flexWrap: 'nowrap' }),
       dim(
         kind === 'secrets'

@@ -251,7 +251,7 @@ function others(t) {
       store.receive('settings', settings.on && !store.settings.on ? { ...settings, pets: oneByOne(settings.pets) } : settings);
     if (save) {
       store.receive('save', save);
-      book.refresh();
+      book.stand.refresh();
       const now = JSON.parse(JSON.stringify(store.save));
       if (plain(now) !== plain(save)) tell({ kept: { save: now } });
     }
@@ -306,12 +306,12 @@ function draws(t) {
     t0 = performance.now();
   let size = 0;
   for (const name of list) {
-    if (name.startsWith('land ')) {
+    if (/^(land|board) /.test(name)) {
       /* one at a time, for a post may only be so long */
       if (drawing || size) continue;
       drawing = true;
       sent.set(name, t);
-      scenery(name)
+      scenery(name, packs)
         .then(p => tell({ pictures: { ...box?.pictures, [name]: p } }))
         .catch(() => {}) // then it stays away, and they stand on a plain wall
         .finally(() => (drawing = false));
@@ -434,7 +434,7 @@ function beat(surface) {
   if (stale && t0 - menuAt > 500) {
     stale = false;
     menuAt = t0;
-    tell({ menu: { ...menuOf(store, focus), book: book.menu } });
+    tell({ menu: { ...menuOf(store, focus), book: book.stand.menu } });
   }
   const t1 = performance.now(),
     list = scene(t1),

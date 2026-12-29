@@ -14,6 +14,7 @@ Pequenos mascotes vivos, desenhados em código. Sem imagens, sem bibliotecas. El
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -30,6 +31,7 @@ Veja **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mas
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a> | **Pi** | Na caixa de mensagem, em qualquer terminal. Eles acompanham seus chats | Pronto, no npm | [Guia](guides/pi.md) |
 | <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a> | **ComfyUI** | Em cima dos seus nós e nas bordas da tela de trabalho. Eles vão até o nó que está trabalhando | Pronta, no Manager | [Guia](guides/comfyui.md) |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a> | **Windows** | Na barra de tarefas e nas bordas das suas janelas, com qualquer programa | Versão de teste, para baixar | [Guia](guides/windows.md) |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a> | **Mac** | No Dock e ao lado dele, e nas bordas das suas janelas | Versão de teste, para baixar | [Guia](guides/mac.md) |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a> | **Linux** | Na parte de baixo da tela e, onde a área de trabalho permite, nas bordas das suas janelas | Versão de teste, para baixar | [Guia](guides/linux.md) |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby na caixa de mensagem do DeepSeek Harness: ele cai nela quando uma pergunta é enviada, solta um jato d'água enquanto a resposta é escrita e canta quando ela fica pronta"></p>
@@ -120,7 +122,7 @@ São 148 animações, cada uma também em GIF em [`mascots/mop/gifs/`](../../mas
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus pulando em Morel, um cogumelo do arquivo inicial"></p>
 
-Desenhe pelo menos duas animações, escreva o que ele sabe fazer, e ele vive com os outros: **[faça o seu](https://mascots.dumiflex.dev/make.html)**. Sem programar. O ponto de partida está em [`starter/`](../../starter), com [todos os campos](../../starter/FORMAT.md). Pets do Codex e folhas do Aseprite também funcionam. Mostre-o a todos no **[mural](https://mascots.dumiflex.dev/board.html)**, ou leve para casa um que outra pessoa fez.
+Desenhe pelo menos duas animações, escreva o que ele sabe fazer, e ele vive com os outros: **[faça o seu](https://mascots.dumiflex.dev/make.html)**. Sem programar. O ponto de partida está em [`starter/`](../../starter), com [todos os campos](../../starter/FORMAT.md). Pets do Codex e folhas do Aseprite também funcionam. Mostre-o a todos no **[mural](https://mascots.dumiflex.dev/board.html)**, ou leve para casa um que outra pessoa fez. Você também pode [desenhar roupas](https://mascots.dumiflex.dev/dress.html) para os mascotes que já estão aqui: um chapéu, algo para o pescoço ou cores novas, e cada um recebe no seu tamanho.
 
 ## Emojis
 

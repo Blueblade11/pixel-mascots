@@ -3,6 +3,8 @@ export { createPlay } from './wire.js';
 export { createActor } from './actor.js';
 export { createStage } from './stage.js';
 export { ink, hits } from './page.js';
+export { createBook } from './book.js';
+export { createSlides } from './slides.js';
 export { ask, menuOf } from './menu.js';
 export { picture } from './pictures.js';
 export { landscape } from './land.js';

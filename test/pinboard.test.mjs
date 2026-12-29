@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 globalThis.location = new URL('https://mascots.dumiflex.dev/board.html?board=/mine/');
-const { KINDS, list } = await import('../site/board-list.mjs');
+const { KINDS, both, list } = await import('../site/board-list.mjs');
 const answer = body => (globalThis.fetch = async () => Response.json(body));
 const pip = o => ({
   id: 'pip',
@@ -43,4 +43,24 @@ test('one that is not right is left out, and the others stay', async () => {
   assert.ok(Object.hasOwn(KINDS, l[0].kind));
   answer({ mascots: 'none' });
   assert.deepEqual(await list(), []);
+});
+
+test('clothes hang beside the mascots, with the piece itself and who it is for', async () => {
+  const hat = o => ({
+    ...pip({ id: 'hat', name: 'Hat' }),
+    parts: ['neck', 'head', 'x'],
+    on: 'gus',
+    piece: { w: 30, h: 20 },
+    ...o,
+  });
+  answer({ mascots: [pip()], clothes: [hat(), hat({ parts: [] }), hat({ piece: null }), hat({ piece: { w: 900, h: 2 } }), hat({ for: ['gus', '<b>', 3] })] }); // prettier-ignore
+  const l = await both();
+  assert.deepEqual([l.mascots.length, l.clothes.length], [1, 2]);
+  const [x, y] = l.clothes;
+  assert.deepEqual([x.key, x.parts, x.for, x.kind], ['clothes/hat', ['head', 'neck'], null, undefined]);
+  assert.equal(x.piece.src, 'https://dumiflex.github.io/pixel-mascots-board/clothes/hat-piece.png?a%20b');
+  assert.deepEqual(y.for, ['gus']);
+  /* a board from before there were clothes */
+  answer({ mascots: [pip()] });
+  assert.deepEqual((await both()).clothes, []);
 });
