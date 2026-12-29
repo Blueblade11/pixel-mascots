@@ -7,6 +7,8 @@ import look from '../../plugin/src/style.css';
 import font from '../../plugin/src/jersey-10.woff2';
 import { WORDS, say } from '../../plugin/src/words.js';
 import { newer } from './away.js';
+import { createCheers } from './cheers/index.js';
+import { letters } from './cheers/letters.js';
 import { LEAST, pace } from './pace.js';
 import { WORDS as MINE } from './words.js';
 
@@ -143,6 +145,7 @@ async function begin() {
     here = new Set(s.who.filter(id => here.has(id)));
     tune();
     place();
+    cheers.turn();
   });
   stream.on('draws', on => {
     draws = on;
@@ -171,6 +174,7 @@ async function begin() {
       looks(Object.fromEntries(s.who.filter(id => x.save.pets?.[id]).map(id => [id, pickLooks(x.save.pets[id])])));
     }
     if (x.looks) looks(x.looks);
+    if (x.heard) cheers.hear(x.heard);
     const p = x.does && store.pet(x.does.id);
     if (p && Object.hasOwn(HOW, x.does.what)) {
       HOW[x.does.what](p, ...(x.does.with || []));
@@ -184,6 +188,17 @@ async function begin() {
   const close = on => near !== on && stream.say('near', (near = on));
   addEventListener('pointermove', () => close(true), { passive: true });
   document.documentElement.addEventListener('pointerleave', () => close(false));
+
+  /* ---- what happens on the stream ---- */
+  const cheers = createCheers({
+    store,
+    layer,
+    canvas: $('cheers'),
+    letters: letters("'Pixel Mascots', 'Segoe UI', 'Yu Gothic UI', 'Microsoft YaHei UI', 'Malgun Gothic', system-ui, sans-serif"),
+    say,
+    rules: () => s,
+  });
+  await document.fonts.load("20px 'Pixel Mascots'").catch(() => {});
 
   tune();
   place();
@@ -199,6 +214,7 @@ async function begin() {
   setInterval(() => store.push(), 2000); // so that their level in the panel keeps up
   window.pixelStream = {
     store,
+    cheers,
     get scene() {
       return scene;
     },

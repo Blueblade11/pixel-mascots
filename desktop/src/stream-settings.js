@@ -1,6 +1,7 @@
 /* The stream window in the settings: who is in it, what shape it has and what is behind them */
 import { nameOf } from '../../player/backgrounds/list.js';
 import { SHAPES, SIZES } from '../main/streams.js';
+import { cheerSettings } from './cheer-settings.js';
 
 export const COLOURS = [
   ['#00ff00', 'green'],
@@ -21,6 +22,7 @@ export const shaped = shape => ({ shape, behind: shape === 'picture' ? 'place' :
 
 export const streamSettings = (kit, { own, desktop }) => {
   const { React, h, t, useStore, Field, Switch, OneOf, Portrait, View } = kit;
+  const Cheers = cheerSettings(kit, { own, desktop });
   return function Stream({ off }) {
     const s = useStore(),
       now = own().stream,
@@ -145,6 +147,7 @@ export const streamSettings = (kit, { own, desktop }) => {
                 }),
               ),
             ),
+          h(Cheers, { off, lead: s.pack(who[0]) }),
         ),
     );
   };

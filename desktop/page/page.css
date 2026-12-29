@@ -760,6 +760,124 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
     animation: none;
   }
 }
+/* ---- what they do when something happens on your stream ---- */
+.pxm-cheers > .pxm-step {
+  margin: 2px 0 12px;
+}
+.pxm-cheers > .pxm-step + .pxm-field {
+  border-top: 1px solid color-mix(in srgb, var(--pxm-line) 60%, transparent);
+}
+.pxm-event {
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--pxm-line) 60%, transparent);
+}
+.pxm-event > header,
+.pxm-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pxm-event > header {
+  min-height: 32px;
+}
+.pxm-event > header b {
+  flex: 1;
+}
+.pxm-event > header i {
+  width: 10px;
+  height: 10px;
+  background: var(--mark);
+}
+.pxm-step > .pxm-when {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  width: 148px;
+}
+.pxm-ui .pxm-text,
+.pxm-ui .pxm-choice {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--pxm-text) 8%, transparent);
+  color: inherit;
+  font: inherit;
+}
+.pxm-ui .pxm-choice option {
+  background: var(--pxm-bg);
+  color: var(--pxm-text);
+}
+.pxm-ui :is(.pxm-text, .pxm-choice):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pxm-text) 14%, transparent);
+}
+.pxm-ui :is(.pxm-text, .pxm-choice):focus-visible {
+  outline: 2px solid var(--pxm-accent);
+  outline-offset: 1px;
+}
+.pxm-ui .pxm-text {
+  user-select: text;
+}
+.pxm-ui .pxm-number {
+  width: 62px;
+  text-align: right;
+}
+.pxm-ui .pxm-when .pxm-choice {
+  flex: 1;
+  padding: 0;
+}
+.pxm-ui .pxm-when .pxm-number:has(+ .pxm-choice) {
+  width: 34px;
+}
+.pxm-ui .pxm-when .pxm-number {
+  width: 42px;
+  padding: 0 6px;
+}
+.pxm-ui .pxm-step > .pxm-x {
+  width: 26px;
+  min-width: 0;
+  padding: 0;
+}
+.pxm-step > .pxm-choice {
+  flex: 1;
+}
+.pxm-ui .pxm-step > .pxm-thumb {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.pxm-thumb canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pxm-event > .pxm-says {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pxm-says > span {
+  flex: none;
+  width: 148px;
+}
+.pxm-says > .pxm-text {
+  flex: 1;
+}
+.pxm-ui .pxm-event > .pxm-more {
+  align-self: flex-start;
+  min-height: 26px;
+  padding: 0 6px;
+  margin-left: -6px;
+  background: none;
+  color: var(--pxm-accent);
+}
 /* ---- the stream window in the settings ---- */
 .pxm-stream {
   margin: 0 0 12px;

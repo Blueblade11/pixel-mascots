@@ -118,8 +118,17 @@ export function streamerBot({ where, tell, state, Socket = globalThis.WebSocket 
 }
 
 /* app: the client id of ours, which is no secret. keys: { get(), set(x) }, what Twitch gave us: { access, refresh, id, name }.
-   state(what, more): 'code' { code, url } | 'waits' | 'on' { name } | 'lost' | 'out' (sign in again) */
-export function twitch({ app, keys, tell, state, Socket = globalThis.WebSocket, get = globalThis.fetch, wait = setTimeout }) {
+   chat: whether we ask for that at all. state(what, more): 'code' { code, url } | 'waits' | 'on' { name } | 'lost' | 'out' (sign in again) */
+export function twitch({
+  app,
+  chat = true,
+  keys,
+  tell,
+  state,
+  Socket = globalThis.WebSocket,
+  get = globalThis.fetch,
+  wait = setTimeout,
+}) {
   let l = null,
     over = false,
     asking = 0,
@@ -169,14 +178,16 @@ export function twitch({ app, keys, tell, state, Socket = globalThis.WebSocket, 
   async function begin(session) {
     const { id } = keys.get();
     const l = await Promise.all(
-      Object.entries(ASKS).map(([type, { version }]) =>
-        api('eventsub/subscriptions', {
-          type,
-          version,
-          condition: conditionOf(type, id),
-          transport: { method: 'websocket', session_id: session },
-        }),
-      ),
+      Object.entries(ASKS)
+        .filter(([type]) => chat || type !== 'channel.chat.message')
+        .map(([type, { version }]) =>
+          api('eventsub/subscriptions', {
+            type,
+            version,
+            condition: conditionOf(type, id),
+            transport: { method: 'websocket', session_id: session },
+          }),
+        ),
     );
     return l.some(x => x?.ok); // a channel without subscriptions or points refuses those, the rest still counts
   }

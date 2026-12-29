@@ -40,13 +40,14 @@ test('names from a stream are plain, short and no advertisement', () => {
 
 test('what Twitch says', () => {
   const t = (type, e) => fromTwitch(type, e);
-  assert.deepEqual(t('channel.follow', { user_name: 'Mira' }), { what: 'follow', who: 'Mira', n: 1, title: '' });
+  assert.deepEqual(t('channel.follow', { user_name: 'Mira' }), { what: 'follow', who: 'Mira', n: 1, tier: 1, title: '' });
   assert.equal(t('channel.subscribe', { user_name: 'Mira', is_gift: true }), null);
   assert.equal(t('channel.subscription.message', { user_name: 'Mira', cumulative_months: 14 }).n, 14);
   assert.deepEqual(t('channel.subscription.gift', { is_anonymous: true, user_name: null, total: 5 }), {
     what: 'gift',
     who: '',
     n: 5,
+    tier: 1,
     title: '',
   });
   assert.equal(t('channel.cheer', { user_name: 'Kai', bits: 300 }).n, 300);
@@ -54,6 +55,7 @@ test('what Twitch says', () => {
     what: 'raid',
     who: 'Tom',
     n: 42,
+    tier: 1,
     title: '',
   });
   assert.equal(
@@ -77,6 +79,7 @@ test('what Streamer.bot says, older and newer', () => {
     what: 'tip',
     who: 'Lin',
     n: 4.99,
+    tier: 1,
     title: '',
   });
   assert.equal(s('YouTube', 'MembershipGift', { user: { name: 'Lin' }, count: 3 }).n, 3);
@@ -101,7 +104,7 @@ test('Streamer.bot: it says hello, wants a password, and is tried again when it 
   all[0].say({ id: 'mascots', status: 'ok' });
   all[0].say({ event: { source: 'Twitch', type: 'Raid' }, data: { from_broadcaster_user_name: 'Tom', viewers: 42 } });
   all[0].onmessage({ data: 'not json' });
-  assert.deepEqual(heard, [{ what: 'raid', who: 'Tom', n: 42, title: '' }]);
+  assert.deepEqual(heard, [{ what: 'raid', who: 'Tom', n: 42, tier: 1, title: '' }]);
   all[0].onclose();
   assert.deepEqual(is, ['on', 'lost']);
   assert.ok(await soon(() => all.length === 2));
@@ -154,7 +157,7 @@ test('Twitch: signed in with a code, then it tells', async () => {
   all[0].say(welcome('s1'));
   assert.ok(await soon(() => is.at(-1)[0] === 'on'));
   const subs = asked.filter(([a]) => a === 'eventsub/subscriptions').map(x => x[1]);
-  assert.equal(subs.length, 7);
+  assert.equal(subs.length, 8);
   assert.deepEqual(subs.find(x => x.type === 'channel.raid').condition, { to_broadcaster_user_id: '7' });
   assert.equal(subs[0].transport.session_id, 's1');
   const raid = {

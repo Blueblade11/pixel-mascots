@@ -1,6 +1,7 @@
 /* What happened on a stream, whoever told us, as one short note:
-     { what: 'follow' | 'sub' | 'gift' | 'bits' | 'tip' | 'raid' | 'points', who, n, title }
+     { what: 'follow' | 'sub' | 'gift' | 'bits' | 'tip' | 'raid' | 'points' | 'chat', who, n, tier, title }
    who: the name, '' for somebody who wants to stay unknown. n: months, subscriptions, bits, viewers; for a tip the amount.
+   tier: 1 to 3 for a subscription. title: what was bought with points, or which command somebody wrote in the chat.
    Everything in it comes from strangers, so names are cut to size and nothing but plain letters is left of them. */
 export const WHAT = ['follow', 'sub', 'gift', 'bits', 'tip', 'raid', 'points'];
 const LONG = 25; // letters: Twitch allows no longer names
@@ -21,7 +22,19 @@ const count = (...l) => {
   const n = l.map(x => (typeof x === 'string' ? parseFloat(x) : x)).find(Number.isFinite);
   return n > 0 ? Math.min(n, 1e6) : 0;
 };
-const note = (what, who, n = 1, title = '') => ({ what, who, n, title: plain(title, 60) });
+const note = (what, who, n = 1, title = '', tier = 1) => ({ what, who, n, tier, title: plain(title, 60) });
+/* Twitch says '1000', '2000', '3000' or 'prime', others 'Tier 2' or 2 */
+const tierOf = x => {
+  const n = parseInt(String(x ?? '').replace(/\D/g, ''), 10) || 1;
+  return Math.min(3, Math.max(1, n >= 1000 ? Math.round(n / 1000) : n));
+};
+/* All that we take from the chat: these few words, for the ones who moved in. Everything else is dropped right here */
+export const COMMANDS = ['jump', 'wave', 'dance'];
+const command = (who, text) => {
+  const m = typeof text === 'string' && /^\s*!([a-z]{2,10})(\s|$)/i.exec(text),
+    word = m && m[1].toLowerCase();
+  return COMMANDS.includes(word) ? note('chat', who, 1, word) : null;
+};
 
 /* ---- from Twitch itself (EventSub) ---- */
 /* what we ask for: version, what of your channel it is about, and which permission it needs. All of them only read */
@@ -32,6 +45,7 @@ export const ASKS = {
   'channel.subscription.gift': { version: '1', scope: 'channel:read:subscriptions' },
   'channel.cheer': { version: '1', scope: 'bits:read' },
   'channel.raid': { version: '1', of: id => ({ to_broadcaster_user_id: id }) },
+  'channel.chat.message': { version: '1', of: id => ({ broadcaster_user_id: id, user_id: id }), scope: 'user:read:chat' },
   'channel.channel_points_custom_reward_redemption.add': { version: '1', scope: 'channel:read:redemptions' },
 }; // prettier-ignore
 export const SCOPES = [...new Set(Object.values(ASKS).flatMap(a => a.scope || []))];
@@ -43,15 +57,17 @@ export function fromTwitch(type, e) {
     case 'channel.follow':
       return note('follow', who);
     case 'channel.subscribe':
-      return e.is_gift ? null : note('sub', who); // whoever gave it is thanked, once for all of them
+      return e.is_gift ? null : note('sub', who, 1, '', tierOf(e.tier)); // whoever gave it is thanked, once for all of them
     case 'channel.subscription.message':
-      return note('sub', who, count(e.cumulative_months) || 1);
+      return note('sub', who, count(e.cumulative_months) || 1, '', tierOf(e.tier));
     case 'channel.subscription.gift':
-      return note('gift', who, count(e.total) || 1);
+      return note('gift', who, count(e.total) || 1, '', tierOf(e.tier));
     case 'channel.cheer':
       return note('bits', who, count(e.bits) || 1);
     case 'channel.raid':
       return note('raid', nameOf([e.from_broadcaster_user_name, e.from_broadcaster_user_login]), count(e.viewers) || 1);
+    case 'channel.chat.message':
+      return command(nameOf([e.chatter_user_name, e.chatter_user_login]), e.message?.text);
     case 'channel.channel_points_custom_reward_redemption.add':
       return note('points', who, count(e.reward?.cost) || 1, e.reward?.title);
     default:
@@ -61,8 +77,8 @@ export function fromTwitch(type, e) {
 
 /* ---- from Streamer.bot, which knows many more places ---- */
 export const EVENTS = {
-  Twitch: ['Follow', 'Sub', 'ReSub', 'GiftSub', 'GiftBomb', 'Cheer', 'Raid', 'RewardRedemption'],
-  YouTube: ['NewSubscriber', 'NewSponsor', 'MembershipGift', 'SuperChat', 'SuperSticker'],
+  Twitch: ['Follow', 'Sub', 'ReSub', 'GiftSub', 'GiftBomb', 'Cheer', 'Raid', 'RewardRedemption', 'ChatMessage'],
+  YouTube: ['NewSubscriber', 'NewSponsor', 'MembershipGift', 'SuperChat', 'SuperSticker', 'Message'],
   Kick: [
     'Follow',
     'Subscription',
@@ -71,6 +87,7 @@ export const EVENTS = {
     'MassGiftSubscription',
     'KicksGifted',
     'RewardRedemption',
+    'ChatMessage',
   ],
   StreamElements: ['Tip'],
   Streamlabs: ['Donation'],
@@ -84,12 +101,14 @@ const SAME = {
   tip: ['SuperChat', 'SuperSticker', 'Tip', 'Donation'],
   raid: ['Raid'],
   points: ['RewardRedemption'],
+  chat: ['ChatMessage', 'Message'],
 };
 /* Its older versions put the name beside the rest, the newer ones into `user`; not every event is described, so we look in all
    the places it can be */
 export function fromStreamerBot(source, type, d) {
   if (!Object.hasOwn(EVENTS, source) || !EVENTS[source].includes(type) || !d || typeof d !== 'object') return null;
-  const what = WHAT.find(k => SAME[k].includes(type)),
+  const what = [...WHAT, 'chat'].find(k => SAME[k].includes(type)),
+    m = d.message && typeof d.message === 'object' ? d.message : {},
     u = [d.user, d.from, d.gifter].find(x => x && typeof x === 'object') || {},
     who =
       d.isAnonymous || d.anonymous || d.is_anonymous
@@ -106,14 +125,28 @@ export function fromStreamerBot(source, type, d) {
             d.fromName,
             d.from,
             d.name,
+            m.displayName,
+            m.username,
             u.login,
           ]);
+  const tier = tierOf(d.sub_tier ?? d.subTier ?? d.tier ?? m.subTier);
   switch (what) {
+    case 'chat':
+      return command(
+        who,
+        [d.text, m.message, m.text, d.message, d.content].find(x => typeof x === 'string'),
+      );
     case 'sub':
-      return note(what, who, count(d.cumulativeMonths, d.cumulative_months, d.months, u.monthsSubscribed) || 1);
+      return note(what, who, count(d.cumulativeMonths, d.cumulative_months, d.months, u.monthsSubscribed) || 1, '', tier);
     case 'gift':
       if (d.fromSubBomb || d.fromGiftBomb) return null; // one of many, and those were told of together
-      return note(what, who, count(d.total, d.gifts, d.count, Array.isArray(d.recipients) ? d.recipients.length : NaN) || 1);
+      return note(
+        what,
+        who,
+        count(d.total, d.gifts, d.count, Array.isArray(d.recipients) ? d.recipients.length : NaN) || 1,
+        '',
+        tier,
+      );
     case 'bits':
       return note(what, who, count(d.bits, d.kicks, d.gift?.amount, d.amount) || 1);
     case 'tip':
