@@ -53,7 +53,9 @@ try {
     'there is a floor on both',
     !!floors.some(f => f.x0 >= two.x0 && f.y === two.work.y1) && floors.some(f => f.x1 <= one.x1),
   );
-  const go = (id, x) =>
+  /* asked again when something else took them away in the middle of it */
+  const go = async (id, x) => (await until(async () => (await hop(id, x)) && [true], 15000)) !== null,
+    hop = (id, x) =>
       page.run(
         async (id, x) => {
           const { store, desk } = pixelMascots,
@@ -61,14 +63,14 @@ try {
             s = store.world.surfaces().find(q => desk.lineOf(q.el)?.kind === 'floor' && q.x0 <= x && q.x1 >= x);
           p.go(() => p.jump(s, x));
           await new Promise(ok => setTimeout(ok, 3500));
-          return p.y - s.y;
+          return p.key === s.key && Math.abs(p.y - s.y) < 2;
         },
         id,
         x,
       ),
     middle = s => (s.x0 + s.x1) / 2;
-  check('Rollo stands on the second', Math.abs(await go('rollo', middle(two))) < 2);
-  check('and Salty on the first', Math.abs(await go('cobble', middle(one))) < 2);
+  check('Rollo stands on the second', await go('rollo', middle(two)));
+  check('and Salty on the first', await go('cobble', middle(one)));
   await shot('1-both');
 
   /* a window over there */

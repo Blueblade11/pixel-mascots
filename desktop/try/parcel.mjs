@@ -78,7 +78,7 @@ try {
     () =>
       page.run(() => {
         const { snail } = pixelMascots.store.world.snailpost;
-        return !!snail && snail.x < snail.ground.x1 - 20;
+        return !!snail && !snail.sink && snail.x < snail.ground.x1 - 20;
       }),
     15000,
   );
