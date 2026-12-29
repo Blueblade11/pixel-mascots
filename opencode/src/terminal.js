@@ -9,7 +9,21 @@ import { Plugin } from '@opencode/plugin/tui';
 import { createSheet } from './blocks.js';
 import { FREE } from './cut.js';
 import { folder } from './folder.js';
-import { createGround, depths, messagesOf, pageOf, sidebarOf, under } from './ground.js';
+import {
+  bandKey,
+  bandOf,
+  blockGrain,
+  createGround,
+  depths,
+  dragTop,
+  messagesOf,
+  pageOf,
+  sidebarOf,
+  under,
+  underKey,
+  visualSig,
+} from './ground.js';
+import { unitOf } from '../../player/util.js';
 import { player as load } from './load.js';
 import { createSignals } from './signals.js';
 import { NOTES, hearNews, ownEntry } from './news.js';
@@ -31,6 +45,7 @@ const BEAT = 20, // ms from one look at them to the next
   EDGE = 5, // cells at the edges of the window nobody stands on
   LEAST = 60, // drawn pixels nobody can stand on less than
   ROOM = 6, // how many rows of the list have to be over a message, for somebody on it
+  HEAD = 54, // drawn pixels above the ground that belong to them; a snail with a parcel is taller and stays away
   FINE = /kitty|ghostty|foot/i; // these draw all eight parts of a cell themselves, whatever the font
 
 export default Plugin.define({
@@ -57,8 +72,11 @@ export default Plugin.define({
       movedAt = 0,
       paintedAt = 0,
       seen = '',
+      paintedBand = null, // the band of the sheet as it was built, so what is drawn agrees with it (#3)
+      paintedTop = null, // the row the drawing reaches: the band's, or higher while somebody holds a mascot (#7)
       pieces = [], // the pictures over it
       timer = null,
+      hidden = false, // no message box on this page, so they are kept out of sight
       gone = false;
 
     /* 'pictures', or blocks: 'fine' ones for eight pixels in a cell, 'plain' ones for four quarters */
@@ -69,17 +87,18 @@ export default Plugin.define({
         ? 'fine'
         : 'plain';
     };
-    /* tiny, small or large, as it was picked. It once was only whether they are large */
-    const size = () =>
-      (stored.size === 'tiny' && look() !== 'pictures' ? 'small' : stored.size) || (stored.large ? 'large' : 'small');
+    /* tiny, small or large, as it was picked. It once was only whether they are large. Tiny stays tiny in blocks too, now
+       that they have a grain of their own (#4) */
+    const size = () => stored.size || (stored.large ? 'large' : 'small');
     /* how large a drawn pixel is on the screen, in a picture. In a low window small ones are tiny, or they would fill it */
     const scale = () =>
       Math.max(
         1,
         Math.round(pixels.cell()[1] / (size() === 'large' ? 2.5 : size() === 'tiny' || renderer.height < LITTLE ? 7.5 : 5)),
       );
-    /* drawn pixels in a cell, across and down, and how high the world is */
-    const grain = () => (look() === 'pictures' ? pixels.cell().map(x => x / scale()) : size() === 'large' ? [1, 2] : [2, 4]),
+    /* drawn pixels in a cell, across and down, and how high the world is. In blocks tiny is smaller than small: three across
+       and six down, where small has two and four and large one and two (#4) */
+    const grain = () => (look() === 'pictures' ? pixels.cell().map(x => x / scale()) : blockGrain(size())),
       letters = () => ({ w: grain()[0], h: grain()[1], most: 30 });
     /* and in how many steps it moves on, so that they glide: one for each pixel of the screen, or for two or three of them */
     const steps = () => (look() === 'pictures' ? [5, 4, 3, 2, 1].find(n => scale() % n === 0) : 1);
@@ -115,11 +134,18 @@ export default Plugin.define({
       density: 1,
       still: () => false,
       clouds: false,
-      screens: () =>
-        deep().map(q => {
-          const [w, h] = grain();
-          return { x0: (q.x - page.x) * w, y0: 0, x1: (q.x - page.x + q.w) * w, y1: (q.y - page.y) * h };
-        }),
+      screens: () => {
+        const [w, h] = grain(),
+          band = paintedBand; // the ground they stand on is the band the sheet was built for, not what lies there now (#3)
+        return band
+          ? deep().map(q => ({
+              x0: (q.x - page.x) * w,
+              y0: band.top * h,
+              x1: (q.x - page.x + q.w) * w,
+              y1: Math.min(band.bottom, Math.max(0, q.y - page.y + 1)) * h,
+            }))
+          : [];
+      },
       places: [
         { id: 'box', elements: () => (place ? [box] : []) },
         { id: 'sidebar', fresh: true, elements: () => (bar() ? [foot] : []), shut: () => [true, false] },
@@ -235,22 +261,49 @@ export default Plugin.define({
       const [r, g, b] = ctx.theme.background.base.toInts();
       return ((b << 16) | (g << 8) | r | 0xff000000) >>> 0;
     };
+    /* the strip of the page that is theirs, from the top of the message box up to their height. unitOf knows no 'tiny' —
+       it would fall through to huge — so tiny keeps small's unit and its band shrinks with its own grain (#4) */
+    const strip = () => bandOf(page, place, grain(), HEAD * (size() === 'tiny' ? 1 : unitOf(size())), bar()?.x || 0);
+    /* a cheap sampled fingerprint of what OpenCode has drawn behind the band, as the screen holds it now (#8) */
+    const sample = (band, top) => {
+      try {
+        let sig = '';
+        renderer.currentRenderBuffer?.withBuffers?.(b => {
+          sig = visualSig(b, page, band, top, band.wall ? page.x + band.wall / grain()[0] : 0);
+        });
+        return sig;
+      } catch {
+        /* nothing to read: the geometry key alone, as it was */
+        return '';
+      }
+    };
 
-    /* ---- on the screen. from: only from this column on, for what lies in the sidebar, which is drawn later ---- */
+    /* ---- on the screen. from: what lies in the sidebar is drawn later, from the band's wall on ---- */
     const draw = (buf, from = 0) => {
       const { x, y } = page,
         pictures = look() === 'pictures',
-        wall = bar()?.x || 0,
-        [cell, text] = painter(buf, x, y, from);
+        band = paintedBand; // the band of the sheet as it was built, not of what lies there now, so its edges do not flicker (#3)
+      if (!band) return;
+      const [cw, ch] = grain().map(v => v * steps()),
+        wall = band.wall ? x + band.wall / grain()[0] : 0,
+        low = from ? band.bottom : band.low,
+        top = paintedTop ?? band.top, // the sheet was built to reach this row: the band's, or the held mascot's (#7)
+        [cell, text] = painter(buf, x, y, from ? wall : 0, { top, low });
       if (pictures) {
         pixels.show(
           buf,
-          pieces.filter(q => (from ? q.x >= from : !wall || q.x < wall)),
+          pieces.filter(q => (from ? q.x >= wall : !wall || q.x < wall)),
           x,
           y,
         );
         if (!covered()) sheet.words(text);
-      } else sheet.show(cell, text, behind(), look() === 'fine');
+      } else
+        sheet.show(cell, text, behind(), look() === 'fine', {
+          top: top * ch,
+          low: low * ch,
+          from: from ? band.wall : 0,
+          to: from ? page.w * cw : band.wall || page.w * cw,
+        });
     };
     /* ---- next to the message box ---- */
     const host = (id, find) => () => {
@@ -264,9 +317,14 @@ export default Plugin.define({
         renderAfter(buf) {
           if (box !== hosts.at(-1)) return;
           place = find(box);
-          if (!place) return;
+          if (!place) {
+            /* no message box on this page: forget the old one, so nobody stands on it (#137) */
+            page = null;
+            return;
+          }
           page = pageOf(box, renderer.width, renderer.height, look() === 'pictures' ? FREE : 0);
-          draw(buf);
+          /* no screen found: they paint nowhere, rather than over the tabs and the messages (#137) */
+          if (page) draw(buf);
         },
       });
       box.grips = [];
@@ -278,7 +336,7 @@ export default Plugin.define({
       return flat;
     };
     ends.push(
-      ctx.ui.slot({ prepend: 'session.composer.top', render: host('top', b => ({ x: b.x, y: b.y, w: b.width })) }),
+      ctx.ui.slot({ prepend: 'session.composer.top', render: host('top', b => ({ x: b.x, y: b.y, w: b.width, h: b.height })) }),
       ctx.ui.slot({
         prepend: 'prompt.footer',
         render: input => {
@@ -287,7 +345,7 @@ export default Plugin.define({
             /* the row under the box is part of the same thing as the box itself */
             let up = b.parent;
             while (up && up.y >= b.y - 1) up = up.parent;
-            return up && { x: up.x, y: up.y, w: up.width };
+            return up && { x: up.x, y: up.y, w: up.width, h: up.height };
           })();
         },
       }),
@@ -317,7 +375,7 @@ export default Plugin.define({
     /* ---- the pointer: something clear lies over each mascot and moves along ---- */
     let held = null;
     const point = (type, e, button = 0) =>
-      place && stage.point(type, (e.x - page.x + 0.5) * grain()[0], (e.y - page.y + 0.5) * grain()[1], button);
+      strip() && stage.point(type, (e.x - page.x + 0.5) * grain()[0], (e.y - page.y + 0.5) * grain()[1], button);
     const grip = box => {
       const g = new BoxRenderable(renderer, {
         position: 'absolute',
@@ -365,16 +423,34 @@ export default Plugin.define({
 
     /* A window of OpenCode's own darkens everything behind it, but not a picture, which leaves a hole. So they wait */
     const covered = () => ctx.keymap.mode.current() === 'modal';
-    const cut = () => {
+    const cut = visual => {
       const back = pixels.under(
         page.x,
         page.y,
         page.w,
         page.h,
         behind(),
-        `${page.w} ${page.y} ${place.y} ${list.list?.scrollTop}`,
+        /* what lies under them: the messages scrolled, the sidebar moved, a window opened over all of it, and what
+           was drawn behind the band — a highlight that changed recuts from fresh glyph-fg decisions (#6, #8) */
+        underKey({ page, place, scrollTop: list.list?.scrollTop, covered: covered(), side: bar(), visual }),
       );
-      return pixels.cut(sheet.painted, scale() / steps(), 0, back, bar()?.x);
+      const band = paintedBand; // the band of the sheet being cut, as it was built (#3)
+      if (!band) return [];
+      const top = paintedTop ?? band.top, // the rows the sheet was built to reach (#7)
+        [, ch] = grain().map(v => v * steps()),
+        painted = sheet.painted,
+        wall = band.wall ? page.x + band.wall / grain()[0] : 0,
+        part = (low, side) =>
+          pixels
+            .cut(
+              { ...painted, rows: [Math.max(painted.rows[0], top * ch), Math.min(painted.rows[1], low * ch)] },
+              scale() / steps(),
+              0,
+              back,
+              wall,
+            )
+            .filter(q => (side ? !wall || q.x >= wall : !wall || q.x < wall));
+      return wall ? [...part(band.low, false), ...part(band.bottom, true)] : part(band.low, false);
     };
     const beat = () => {
       const t0 = performance.now();
@@ -388,20 +464,69 @@ export default Plugin.define({
         foundAt = t0;
         list = messagesOf(box);
       }
-      if (box && page && place?.w > 10) {
+      const msgs = list; // the messages, before the scene below takes the name
+      const band = box ? strip() : null;
+      if (!band) {
+        /* no message box host on this page: they paint and fall nowhere, rather than off a stale floor (#137) */
+        paintedBand = null;
+        paintedTop = null;
+        if (page || place || pieces.length || seen || last) {
+          page = null;
+          place = null;
+          pieces = [];
+          seen = last = '';
+          moves = true;
+        }
+        if (!hidden) {
+          hidden = true;
+          stage.hide();
+        }
+      } else {
+        if (hidden) {
+          hidden = false;
+          stage.show();
+        }
+        /* the band of this beat goes in before the stage looks, so the ground it finds, the scene and the clip are one band (#3) */
+        paintedBand = band;
         stage.state(signals.read());
         const cells = grain();
         stage.letters(letters());
         stage.density(steps());
         const list = stage.beat({ width: Math.floor(page.w * cells[0]), height: Math.floor(page.h * cells[1]), focused });
-        const now = `${player.sign(list, steps())} ${Object.values(page)} ${place.x} ${place.y} ${look()} ${covered()} ${cells}`;
+        /* a mascot under the pointer may be above the band: the drawing reaches its top, and no further, so it
+           renders whole instead of being clipped away (#7). Automatic motion is not held, and stays inside the
+           band, so the newest messages stay uncovered (#137) */
+        paintedTop = dragTop(
+          band,
+          cells[1],
+          (stage.store?.world?.pets || []).filter(p => p.held).map(p => p.canvas.getBoundingClientRect().top),
+        );
+        /* pictures are baked against what lies behind them, so a change there — a hover that only lightens a box or a
+           row, no geometry moved — has to rebuild and recut too, or the stale pieces are stamped over the new
+           highlight (#8). Blocks read the live screen as they draw, so they need no signature */
+        const pictures = look() === 'pictures',
+          visual = pictures && !covered() ? sample(band, paintedTop) : '';
+        /* everything that moves the band or the scene, in one key: a piece left out leaves the sheet built
+           against geometry that moved on, and the draws flicker (#6) */
+        const now = bandKey({
+          sign: player.sign(list, steps()),
+          page,
+          place,
+          look: look(),
+          covered: covered(),
+          cells,
+          band: { ...band, top: paintedTop }, // the drawn extent, the band's or the held mascot's (#7), in the key
+          scrollTop: msgs.list?.scrollTop,
+          side: bar(),
+          visual,
+        });
         if (now !== seen || t0 - paintedAt > LOOK) {
           seen = now;
           paintedAt = t0;
           sheet.clear(page.w, page.h, cells, steps());
           sheet.scene(list, look() === 'pictures');
-          pieces = look() === 'pictures' && !covered() ? cut() : [];
-          const looks = `${sheet.sum()} ${page.y} ${place.x} ${place.y} ${look()} ${pieces.map(q => [q.x, q.y, q.key])}`;
+          pieces = look() === 'pictures' && !covered() ? cut(visual) : [];
+          const looks = `${sheet.sum()} ${page.y} ${place.x} ${place.y} ${look()} ${band.top} ${band.low} ${band.bottom} ${band.wall} ${pieces.map(q => [q.x, q.y, q.key])}`;
           moves = looks !== last;
           last = looks;
         }

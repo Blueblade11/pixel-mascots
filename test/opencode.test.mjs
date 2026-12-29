@@ -7,7 +7,22 @@ import { beat } from '../opencode/server.mjs';
 import { SHARED } from '../player/sound.js';
 import { createSheet, quarters } from '../opencode/src/blocks.js';
 import { filled, fits, held, stamp } from '../opencode/src/cut.js';
-import { createGround, depths, messagesOf, pageOf, sidebarOf, under } from '../opencode/src/ground.js';
+import {
+  bandKey,
+  bandOf,
+  blockGrain,
+  createGround,
+  depths,
+  dragTop,
+  messagesOf,
+  pageOf,
+  sidebarOf,
+  under,
+  underKey,
+  visualSig,
+} from '../opencode/src/ground.js';
+import { createStage } from '../opencode/src/stage.js';
+import { fitsSnail } from '../player/snailpost.js';
 import { feedAll } from '../opencode/src/menu.js';
 import { png } from '../opencode/src/png.js';
 import { reuse, thrift } from '../opencode/src/reuse.js';
@@ -214,6 +229,8 @@ test('the places in the terminal are found in what OpenCode draws', () => {
   );
   assert.deepEqual(pageOf(host, 160, 44), { x: 0, y: 1, w: 160, h: 43 });
   assert.deepEqual(pageOf(host, 160, 44, 1), { x: 0, y: 1, w: 160, h: 42 }, 'the lowest row stays free');
+  /* when the screen cannot be found there is no page, so they paint nowhere rather than over the top of it (#137) */
+  assert.equal(pageOf(host, 999, 999), null);
   assert.equal(messagesOf(host).list, list);
   assert.deepEqual(messagesOf(host).cards, [asked], 'an answer has no edge to stand on');
   assert.equal(sidebarOf(foot), bar);
@@ -223,6 +240,29 @@ test('the places in the terminal are found in what OpenCode draws', () => {
   assert.equal(ground.of(asked).getBoundingClientRect().top, 5);
   asked.y = 12;
   assert.equal(ground.of(asked).getBoundingClientRect().top, 55, 'it scrolled');
+});
+test('the page is found when the screen box is a column off or the sidebar shifts everything (#137)', () => {
+  const box = (at, o = {}, ...kids) => {
+    const [x, y, width, height] = at,
+      b = { x, y, width, height, visible: true, getChildren: () => kids, ...o };
+    for (const k of kids) k.parent = b;
+    return b;
+  };
+  /* the owner's shape: sidebar open, the screen box laid out one column narrower than the renderer says */
+  const host = box([32, 55, 100, 1]),
+    pane = box([30, 1, 220, 60], {}, host),
+    body = box([0, 1, 250, 60], {}, pane),
+    root = box([0, 0, 250, 61], {}, box([0, 0, 250, 1]), body);
+  assert.deepEqual(pageOf(host, 251, 61), { x: 0, y: 1, w: 251, h: 60 }, 'under the tabs, the whole width');
+  /* a screen box a few rows short of the renderer still gives a page within what it holds */
+  root.height = 57;
+  assert.deepEqual(pageOf(host, 251, 61), { x: 0, y: 1, w: 251, h: 56 });
+  /* far off the screen, or the host nowhere near it: nowhere to paint */
+  assert.equal(pageOf(host, 999, 999), null);
+  host.x = 300;
+  assert.equal(pageOf(host, 251, 61), null, 'a host outside the screen box has no page');
+  /* nothing above at all: no page */
+  assert.equal(pageOf(box([0, 0, 10, 1]), 80, 24), null);
 });
 test('the three dots are in the middle of their button', () => {
   for (const size of [9, 14, 19, 24]) {
@@ -914,4 +954,334 @@ test('the last in line has new pictures too, and whoever walks has one for every
   }
   assert.equal(seen.walk.size, 30);
   assert.ok(seen.last.size > 5, `${seen.last.size} pictures of 30`);
+});
+test('what is thrown below the message box paints nowhere over it or the footer (#137)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    grain = [2, 4],
+    band = bandOf(page, place, grain, 54, 210);
+  assert.deepEqual(band, { top: 39, low: 54, bottom: 59, wall: 420 }, 'the band stops at the box and above the footer');
+  const sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED });
+  sheet.clear(page.w, page.h, grain);
+  const tall = Array(22 * grain[1] * 4 * grain[0]).fill(RED); // from row 38 down past the footer
+  sheet.stamp({ w: 4 * grain[0], px: tall }, 20 * grain[0], 38 * grain[1]);
+  sheet.stamp({ w: 4 * grain[0], px: tall }, 215 * grain[0], 55 * grain[1]);
+  const seen = { main: [], side: [] };
+  sheet.show(
+    (x, y) => seen.main.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: band.top * grain[1], low: band.low * grain[1], from: 0, to: band.wall },
+  );
+  sheet.show(
+    (x, y) => seen.side.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: band.top * grain[1], low: band.bottom * grain[1], from: band.wall, to: page.w * grain[0] },
+  );
+  assert.ok(seen.main.length && seen.side.length);
+  assert.ok(
+    seen.main.every(y => y >= band.top && y < band.low),
+    'nothing over the box or below it',
+  );
+  assert.ok(
+    seen.side.every(y => y >= band.top && y < band.bottom),
+    'and nothing over the footer in the sidebar',
+  );
+  const { w, h, px, rows } = sheet.painted,
+    clipped = [Math.max(rows[0], band.top * grain[1]), Math.min(rows[1], band.low * grain[1])],
+    pieces = held({ w, h, px, rows: clipped }, 1, grain);
+  assert.ok(pieces.length);
+  assert.ok(
+    pieces.every(([, y, , qh]) => y >= band.top && y + qh <= band.low),
+    'pictures are cut to the same band',
+  );
+});
+test('the tall snail with its parcel does not come onto the newest messages (#137)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    grain = [2, 4],
+    band = bandOf(page, place, grain, 54, 210),
+    y = (place.y - page.y) * grain[1],
+    com = { x0: 0, x1: 206 * grain[0], y, hang: false, high: false },
+    desk = { x0: 0, x1: 600, y: 500, hang: false, high: false },
+    view = y0 => () => ({ x0: 0, y0, x1: 1000, y1: 600 });
+  assert.equal(fitsSnail({ unit: 1, view: view(band.top * grain[1]) }, com), false, 'no room above the composer');
+  assert.equal(fitsSnail({ unit: 1, view: view(0) }, desk), true, 'on a window it still comes');
+});
+test('tiny is genuinely smaller than small in blocks (#4)', () => {
+  assert.deepEqual(blockGrain('tiny'), [3, 6], 'tiny has a grain of its own');
+  assert.deepEqual(blockGrain('small'), [2, 4]);
+  assert.deepEqual(blockGrain('large'), [1, 2]);
+  assert.deepEqual(blockGrain(undefined), [2, 4], 'anything else keeps the grain of small');
+  assert.ok(
+    blockGrain('tiny')[0] > blockGrain('small')[0] && blockGrain('tiny')[1] > blockGrain('small')[1],
+    'more drawn pixels in a cell, so a smaller drawing',
+  );
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    small = bandOf(page, place, blockGrain('small'), 54, 0),
+    tiny = bandOf(page, place, blockGrain('tiny'), 54, 0);
+  assert.ok(tiny.low - tiny.top < small.low - small.top, 'the tiny band is shorter than the small one');
+  assert.ok(tiny.low - tiny.top >= Math.ceil(54 / blockGrain('tiny')[1]), 'and still tall enough for them');
+});
+test('the band leaves the whole head above the feet at every grain (#5)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 };
+  for (const grain of [blockGrain('tiny'), blockGrain('small'), blockGrain('large')]) {
+    const [cw, ch] = grain,
+      band = bandOf(page, place, grain, 54, 0);
+    /* they stand with their feet on the ground row, the band's last one, so the rows above it — low − 1 − top of them —
+       have to hold the whole 54px head, or its top is cut at rest and it vanishes when dragged up (#5) */
+    assert.ok(
+      (band.low - 1 - band.top) * ch >= 54,
+      `${cw}×${ch} leaves ${(band.low - 1 - band.top) * ch}px above the feet, short of the 54px head`,
+    );
+  }
+});
+test('a sheet reads back each cell whole, whatever its grain (#5)', () => {
+  for (const grain of [blockGrain('tiny'), blockGrain('small'), blockGrain('large')]) {
+    const [cw, ch] = grain,
+      sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED }),
+      cells = [];
+    sheet.clear(3, 2, grain);
+    /* paint the cell next to the first one, and only it */
+    sheet.stamp({ w: cw, px: Array(cw * ch).fill(BLUE) }, cw, 0);
+    sheet.show(
+      (...a) => cells.push(a),
+      () => {},
+      NIGHT,
+    );
+    assert.equal(cells.length, 1, `${cw}×${ch}: one cell painted, one cell read back`);
+    assert.deepEqual(cells[0].slice(0, 2), [1, 0], 'in the cell it was painted in, not a neighbour');
+    assert.equal(cells[0][3], BLUE);
+  }
+});
+test('the invalidation key covers the geometry that moves band and scene (#6)', () => {
+  const base = {
+    sign: 'picture 1 2 3',
+    page: { x: 0, y: 1, w: 252, h: 60 },
+    place: { x: 2, y: 54, w: 206, h: 3 },
+    look: 'plain',
+    covered: false,
+    cells: [2, 4],
+    band: { top: 39, low: 54, bottom: 59, wall: 420 },
+    scrollTop: 0,
+    side: { y: 1, scrollTop: 0 },
+    visual: 'sig-a',
+  };
+  /* a static scene keeps its key, so nothing is built anew for it */
+  assert.equal(bandKey(base), bandKey({ ...base, page: { ...base.page }, place: { ...base.place }, band: { ...base.band } }));
+  for (const [what, over] of [
+    ['the scene itself', { sign: 'picture 1 2 4' }],
+    ['the page', { page: { ...base.page, y: 2 } }],
+    ['the message box', { place: { ...base.place, y: 53 } }],
+    ['the box dragged wide', { place: { ...base.place, w: 200 } }],
+    ['the box grown tall, as it does on hover', { place: { ...base.place, h: 4 } }],
+    ['the look', { look: 'pictures' }],
+    ['a window over it', { covered: true }],
+    ['the grain', { cells: [3, 6] }],
+    ['the band', { band: { ...base.band, top: 38 } }],
+    ['the sidebar column', { band: { ...base.band, wall: 0 } }],
+    ['the messages scrolled', { scrollTop: 12 }],
+    ['the sidebar moved', { side: { ...base.side, y: 2 } }],
+    ['the sidebar scrolled', { side: { ...base.side, scrollTop: 8 } }],
+    ['the sidebar gone', { side: null }],
+    ['the background highlight changed, as on hover', { visual: 'sig-b' }],
+    ['the background gone', { visual: '' }],
+  ])
+    assert.notEqual(bandKey({ ...base, ...over }), bandKey(base), `${what} must invalidate the sheet (#6, #8)`);
+});
+test('the visual signature follows what is drawn behind the band, sampled at a fixed stride (#8)', () => {
+  const page = { x: 0, y: 1, w: 32, h: 12 },
+    band = { top: 2, low: 9, bottom: 11, wall: 0 },
+    buffer = (w = 40, h = 16) => {
+      const n = w * h;
+      return {
+        width: w,
+        char: new Uint32Array(n).fill(65),
+        bg: new Uint8Array(n * 4).fill(10),
+        fg: new Uint8Array(n * 4).fill(200),
+      };
+    },
+    at = (buf, x, y) => (page.y + y) * buf.width + x,
+    sig = (buf, over = {}, top = band.top, wall = 0) => visualSig(buf, page, { ...band, ...over }, top, wall);
+  assert.equal(visualSig(null, page, band, band.top), '', 'nothing to read, no signature');
+  assert.equal(visualSig({}, page, band, band.top), '', 'a buffer without a width is nothing to read');
+  const base = buffer();
+  assert.ok(sig(base).length, 'a signature is a string');
+  assert.equal(sig(base), sig(buffer()), 'the same screen keeps the same signature, so nothing is rebuilt for it');
+  /* a change on a sampled cell flips it: its colours, or the letter and its colour */
+  const bg = buffer(),
+    fg = buffer(),
+    ch = buffer();
+  bg.bg[at(bg, 0, band.top) * 4] = 99;
+  fg.fg[at(fg, 8, 5) * 4] = 77;
+  ch.char[at(ch, 16, 4)] = 66;
+  for (const [what, buf] of [
+    ['the background colour', bg],
+    ['the letter colour', fg],
+    ['the letter', ch],
+  ])
+    assert.notEqual(sig(buf), sig(base), `${what} inside the band must invalidate the sheet (#8)`);
+  assert.notEqual(sig(base, {}, band.top + 2), sig(base), 'where the drawing reaches is part of what is read');
+  /* outside the painted band it is not read: below the band's low row, above its top, or between two sampled columns */
+  const out = buffer();
+  out.bg[at(out, 0, band.low) * 4] = 99;
+  out.bg[at(out, 0, band.top - 1) * 4] = 99;
+  out.bg[at(out, 1, band.top) * 4] = 99;
+  assert.equal(sig(out), sig(base), 'below the band, above it, or between samples leaves the signature alone');
+  /* the columns are sampled at a fixed stride, first and last of the region included, not every cell */
+  const last = buffer();
+  last.bg[at(last, page.x + page.w - 1, band.top) * 4] = 99;
+  assert.notEqual(sig(last), sig(base), 'the last column of the region is sampled too');
+  /* under a picture the background colour is still OpenCode\'s, but the letter there is ours: only the colour counts */
+  const pict = marker => {
+    const b = buffer();
+    b.char[at(b, 0, band.top)] = 0x40000000 | marker;
+    b.char[at(b, 8, 5)] = 0x40000000 | marker;
+    return b;
+  };
+  const pic = pict(12345),
+    pic2 = pict(999),
+    picFg = pict(12345);
+  picFg.fg[at(picFg, 0, band.top) * 4] = 1;
+  assert.equal(sig(pic2), sig(pic), 'which picture lies over a cell does not matter, only what is behind it');
+  assert.equal(sig(picFg), sig(pic), 'nor the foreground colour of a picture cell');
+  pic.bg[at(pic, 0, band.top) * 4] = 99;
+  assert.notEqual(sig(pic), sig(pict(12345)), 'the background colour under a picture still counts');
+  /* the sidebar's taller rows past the wall are read to the bottom, and the main band stops at low */
+  const wall = 12; // the sidebar begins at column 12
+  assert.notEqual(sig(buffer(), {}, band.top, wall), sig(base), 'the wall changes which region is read');
+  const side = buffer(),
+    main = buffer();
+  side.bg[at(side, 12, band.bottom - 1) * 4] = 99;
+  assert.notEqual(sig(side, {}, band.top, wall), sig(base, {}, band.top, wall), 'the sidebar rows below low are read');
+  side.bg[at(side, 12, band.bottom - 1) * 4] = 10;
+  main.bg[at(main, 12, band.low) * 4] = 99;
+  assert.notEqual(
+    sig(main, {}, band.top, wall),
+    sig(base, {}, band.top, wall),
+    'the sidebar reads the rows past low from the wall on',
+  );
+  main.bg[at(main, 12, band.low) * 4] = 10;
+  main.bg[at(main, 0, band.low) * 4] = 99;
+  assert.equal(
+    sig(main, {}, band.top, wall),
+    sig(base, {}, band.top, wall),
+    'the main band still stops at the message box, past the wall',
+  );
+});
+test('pixels.under keeps its glyph-fg decisions by the visual signature too (#8)', () => {
+  const base = {
+    page: { w: 252, y: 1 },
+    place: { y: 54 },
+    scrollTop: 0,
+    covered: false,
+    side: { y: 1, scrollTop: 0 },
+    visual: 'sig-a',
+  };
+  assert.equal(
+    underKey(base),
+    underKey({ ...base, page: { ...base.page }, place: { ...base.place }, side: { ...base.side } }),
+    'the same screen keeps the cache',
+  );
+  for (const [what, over] of [
+    ['the page', { page: { ...base.page, y: 2 } }],
+    ['the message box', { place: { ...base.place, y: 53 } }],
+    ['the messages scrolled', { scrollTop: 12 }],
+    ['a window over it', { covered: true }],
+    ['the sidebar moved', { side: { ...base.side, y: 2 } }],
+    ['the sidebar scrolled', { side: { ...base.side, scrollTop: 8 } }],
+    ['the background changed, as on hover', { visual: 'sig-b' }],
+    ['the background gone', { visual: '' }],
+  ])
+    assert.notEqual(underKey({ ...base, ...over }), underKey(base), `${what} must drop stale glyph-fg decisions (#6, #8)`);
+});
+test('a mascot dragged above the band renders whole, and a throw stays clipped (#7)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    grain = [2, 4],
+    band = bandOf(page, place, grain, 54, 210);
+  /* nobody held: the band alone, as it always was */
+  assert.equal(dragTop(band, grain[1]), band.top, 'no mascot held, no change');
+  assert.equal(dragTop(band, grain[1], []), band.top);
+  /* one held above the band: the drawing reaches its row */
+  assert.equal(dragTop(band, grain[1], [10 * grain[1]]), 10, 'the held mascot’s own row');
+  /* one held below the band’s top: the band does not grow down, the messages stay uncovered */
+  assert.equal(dragTop(band, grain[1], [band.top * grain[1] + 8]), band.top, 'nothing below the band’s top');
+  /* above the page is the page’s edge, and of several held it is the highest */
+  assert.equal(dragTop(band, grain[1], [-20]), 0, 'above the page is row 0');
+  assert.equal(dragTop(band, grain[1], [30 * grain[1], 12 * grain[1]]), 12, 'the highest of them');
+
+  /* the sheet: a mascot held at row 10, its whole height reaching down to just above the band’s 39 */
+  const sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED });
+  sheet.clear(page.w, page.h, grain);
+  sheet.stamp({ w: 4 * grain[0], px: Array((band.top - 10) * grain[1] * 4 * grain[0]).fill(RED) }, 20 * grain[0], 10 * grain[1]);
+  const top = dragTop(band, grain[1], [10 * grain[1]]),
+    seen = [],
+    thrown = [];
+  sheet.show(
+    (x, y) => seen.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: top * grain[1], low: band.low * grain[1] },
+  );
+  assert.ok(
+    seen.some(y => y >= 10 && y < band.top),
+    'the dragged mascot renders above the band, whole',
+  );
+  /* let go: automatic motion is not held, so the clip is the band’s own again and it stays out of the messages */
+  sheet.show(
+    (x, y) => thrown.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: band.top * grain[1], low: band.low * grain[1] },
+  );
+  assert.equal(thrown.length, 0, 'let go above the band, it is clipped away until it falls back in (#137)');
+  /* and the pictures are cut to the dragged extent the same way */
+  const { w, h, px, rows } = sheet.painted,
+    clipped = [Math.max(rows[0], top * grain[1]), Math.min(rows[1], band.low * grain[1])],
+    pieces = held({ w, h, px, rows: clipped }, 1, grain);
+  assert.ok(
+    pieces.some(([, y]) => y < band.top),
+    'pictures are cut to the dragged extent too',
+  );
+  /* the key covers the dragged extent, so the sheet is built anew for it and the draws agree (#6, #7) */
+  const key = over =>
+    bandKey({ sign: 'picture', page, place, look: 'plain', covered: false, cells: grain, band: over, scrollTop: 0, side: null });
+  assert.notEqual(key({ ...band, top }), key(band), 'the dragged extent is in the key');
+});
+test('an empty session with no message box has no ground and nobody falls (#137)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 };
+  assert.equal(bandOf(page, null, [2, 4], 54, 210), null);
+  assert.equal(bandOf(null, place, [2, 4], 54, 210), null);
+  assert.equal(bandOf(page, { ...place, w: 0 }, [2, 4], 54, 210), null);
+  const stage = createStage({ packs: [], key: 'none', letters: { w: 7, h: 17, most: 30 } }),
+    classes = new Set();
+  let woke = 0,
+    rested = 0;
+  stage.store = {
+    world: {
+      measured: 9,
+      layer: { classList: { add: c => classes.add(c), remove: c => classes.delete(c) } },
+      rest: () => {
+        rested++;
+        classes.add('pxm-hidden');
+      },
+      wake: () => woke++,
+    },
+  };
+  stage.hide();
+  assert.equal(rested, 1, 'the clock stops while there is no box');
+  assert.ok(classes.has('pxm-hidden'), 'they are out of sight while there is no box');
+  assert.equal(stage.store.world.measured, 0, 'the old ground is forgotten');
+  stage.show();
+  assert.ok(!classes.has('pxm-hidden'));
+  assert.equal(woke, 1, 'they come back on the new ground');
 });

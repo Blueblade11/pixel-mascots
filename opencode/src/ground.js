@@ -13,7 +13,9 @@ const card = (b, deep = 3) => {
   return null;
 };
 
-/* the part of the screen they live on: everything under the tabs. free: so many rows at the bottom of the screen are left out */
+/* the part of the screen they live on: everything under the tabs. null when it cannot be found, for then they
+   paint nowhere: at the wrong place they would paint over what OpenCode draws there (#137). free: so many rows at
+   the bottom of the screen are left out, so no picture lies on the lowest row (#184) */
 export function pageOf(host, w, h, free = 0) {
   const low = h - free;
   for (let b = host.parent; b; b = b.parent)
@@ -21,7 +23,23 @@ export function pageOf(host, w, h, free = 0) {
       const y = Math.max(0, b.y);
       return { x: 0, y, w, h: Math.min(b.y + b.height, low) - y };
     }
-  return { x: 0, y: 0, w, h: low };
+  /* nothing full-width matched. The screen's own box can be laid out at another size than the renderer says — a
+     resize OpenCode did not hear of, or a column off over ConPTY — and with the sidebar open no inner box is
+     full-width either. So take the top of the chain: when it still holds the host and is close to the screen, the
+     page is what lies under its first rows, the tabs, as the match above would have given. Elsewhere, nowhere. */
+  let root = host.parent;
+  if (!root) return null;
+  for (let b = root.parent; b; b = b.parent) root = b;
+  if (root.x !== 0 || root.y !== 0 || Math.abs(root.width - w) > 3 || Math.abs(root.height - h) > 4) return null;
+  const [hx, hy, hw] = [host.x, host.y, host.width || 1];
+  if (!Number.isFinite(hx + hy + hw) || hx < root.x || hy < root.y || hx + hw > root.width || hy >= root.y + root.height)
+    return null;
+  /* the tabs are the first rows of the screen: the page starts under the highest box that begins below a box at the
+     very top. None found, nothing lies above them and the page starts at the top */
+  let top = 0;
+  for (let b = host.parent; b; b = b.parent) if (b.y > 0 && b.y <= 6 && b.parent.y === 0 && (!top || b.y < top)) top = b.y;
+  const rest = Math.min(root.height - top, low - top);
+  return rest > 0 ? { x: 0, y: top, w, h: rest } : null;
 }
 /* The list of messages that belongs to the message box our host stands on: { list, cards } */
 export function messagesOf(host) {
@@ -116,4 +134,110 @@ export function depths(page, box, foot, least) {
     { x: b, y: low, w: end - b },
     ...(foot ? [{ x: end, y: Math.min(foot.y, low), w: page.x + page.w - end }] : []),
   ].filter(q => q.w > 0);
+}
+
+/* The drawn pixels in a cell, across and down, for each size in blocks: tiny is smaller than small, large larger (#4).
+   Everything else — small, and any size unitOf does not know — keeps small's grain. */
+export const blockGrain = size => (size === 'large' ? [1, 2] : size === 'tiny' ? [3, 6] : [2, 4]);
+
+/* The strip of the page where they belong, in rows from its top (and a column for the sidebar). Their ground is the top
+   of the message box: nothing is painted over the box, the status bar or the footer, and only so much above the ground as
+   one of them is tall, so a tall snail with its parcel does not cover the newest messages. null when there is no box to
+   stand on, so they neither paint nor fall anywhere (#137). head: how many drawn pixels tall one of them is.
+   They stand with their feet on the ground row, the band's last one, so the rows above it — rows − 1 of them — hold the
+   whole head: one row more than head/ch, or the top is cut and, dragged up, a mascot vanishes (#5) */
+export function bandOf(page, place, [cw, ch] = [2, 4], head = 54, wall = 0) {
+  if (!page || !place || place.w <= 10) return null;
+  const ground = place.y - page.y,
+    bottom = Math.max(1, page.h - 1),
+    low = Math.min(bottom, Math.max(0, ground + 1)),
+    rows = Math.ceil(head / ch) + 1;
+  return {
+    top: Math.max(0, low - rows),
+    low,
+    bottom,
+    wall: wall > page.x ? (wall - page.x) * cw : 0,
+  };
+}
+
+/* One key for everything that moves the band or the scene: beat() builds the sheet anew when it changes, and
+   draw() and cut() read the band it was built for. What is left out of it leaves the sheet built against
+   geometry that moved on — the box's own width and height, as they change when it is hovered or dragged, and
+   what the messages and the sidebar have scrolled to — and the draws disagree with it and flicker (#6). The
+   band itself speaks for the sidebar's column and the box's place; these are the rest. visual: what is drawn
+   behind the band, as visualSig() reads it — a hover that only changes a highlight moves nothing else, and
+   left out it leaves the stale pieces stamped over the new highlight (#8). */
+export function bandKey({ sign, page, place, look, covered, cells, band, scrollTop, side, visual = '' }) {
+  return `${sign} ${Object.values(page)} ${place.x} ${place.y} ${place.w} ${place.h} ${look} ${covered} ${cells} ${band.top} ${band.low} ${band.bottom} ${band.wall} ${scrollTop} ${side?.y} ${side?.scrollTop} ${visual}`;
+}
+
+/* the key pixels.under() keeps its glyph-fg decisions by (#8): what lies under the mascots — the messages scrolled,
+   the sidebar moved, a window opened over all of it — and the visual signature of the band, so a recut after a
+   highlight changed does not reuse what the old colours had there */
+export function underKey({ page, place, scrollTop, covered, side, visual = '' }) {
+  return `${page.w} ${page.y} ${place.y} ${scrollTop} ${covered} ${side?.y} ${side?.scrollTop} ${visual}`;
+}
+
+/* from here on a character on the screen is not a letter but a piece of a picture (pixels.js) — ours, not something
+   OpenCode drew, so its colours and letters are left out of the signature */
+const PICTURE = 0x40000000,
+  STRIDE = 8; // columns between two sampled cells: a fixed set of spots, not the whole band (#8)
+
+/* A cheap fingerprint of what is drawn behind the band — the colours and letters OpenCode has in the buffer there —
+   for the invalidation key (#8). A hover that changes only a highlight (composer, message row, a mascot's grip) moves
+   nothing the geometry key sees, so without this the sheet stays built against the old colours and its baked pieces
+   are stamped over the new highlight. Every row of the painted band is read, since a highlight may be one row high,
+   but only every STRIDE-th column and the last of each region. Under a picture the background colour is still
+   OpenCode's, but its letter is ours: that cell contributes its colour only. buf: OpenCode's render buffer
+   ({ width, char, bg, fg }); page, band, top and wall in cells, wall the sidebar's first column (0 when none).
+   '' when there is nothing to read */
+export function visualSig(buf, page, band, top, wall = 0) {
+  if (!buf || !buf.width || !page || !band) return '';
+  const width = buf.width,
+    cells = Math.min(buf.char?.length ?? 0, (buf.bg?.length ?? 0) >> 2),
+    end = page.x + page.w,
+    first = Math.max(0, top);
+  let sum = 2166136261;
+  const mix = v => (sum = Math.imul(sum ^ (v >>> 0), 16777619));
+  const columns = (x0, x1) => {
+    const out = [];
+    for (let x = x0; x < x1; x += STRIDE) out.push(x);
+    if (x1 > x0 && out[out.length - 1] !== x1 - 1) out.push(x1 - 1);
+    return out;
+  };
+  const part = (x0, x1, y1) => {
+    x0 = Math.max(page.x, x0);
+    x1 = Math.max(x0, Math.min(end, x1));
+    if (x1 <= x0) return;
+    const cols = columns(x0, x1);
+    for (let y = first; y < y1; y++) {
+      const row = (page.y + y) * width;
+      if (row < 0 || row >= cells) continue;
+      for (const x of cols) {
+        const n = row + x;
+        if (n < 0 || n >= cells) continue;
+        const c = buf.char?.[n] ?? 0,
+          picture = c >= PICTURE;
+        mix(picture ? 0 : c);
+        for (let k = 0; k < 4; k++) {
+          mix(buf.bg?.[n * 4 + k] ?? 0);
+          mix(picture ? 0 : (buf.fg?.[n * 4 + k] ?? 0));
+        }
+      }
+    }
+  };
+  /* the main band from the page's left to the sidebar's wall (or its end), and the sidebar's taller rows past the wall */
+  part(page.x, wall > 0 ? wall : end, band.low);
+  if (wall > 0) part(wall, end, band.bottom);
+  return (sum >>> 0).toString(36);
+}
+
+/* The top row the drawing reaches (#7). The band's own top, or — while somebody holds a mascot — the row the
+   held one reaches, whichever is higher, so a dragged mascot renders whole above the band instead of being
+   clipped away. tops: the drawn tops of the mascots under the pointer, in pixels of the page; ch: drawn pixels
+   in a row. Nobody held, or none above the band, leaves the band alone: automatic motion (a throw, a leap)
+   stays inside it, and the newest messages stay uncovered (#137). A top above the page is the page's edge, row 0. */
+export function dragTop(band, ch, tops = []) {
+  if (!tops.length) return band.top;
+  return Math.min(band.top, ...tops.map(y => Math.max(0, Math.floor(y / ch))));
 }
