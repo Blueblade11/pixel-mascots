@@ -1,6 +1,6 @@
 # Pixel mascots for Pi
 
-Ten small mascots that live on the message box of [Pi](https://pi.dev). They show what Pi is doing: thinking, writing, using a tool, making room in its memory, waiting for you, done or failed. In between they wander about, bring you things, eat, grow, play together and have secrets to find.
+Eleven small mascots that live on the message box of [Pi](https://pi.dev). They show what Pi is doing: thinking, writing, using a tool, making room in its memory, waiting for you, done or failed. In between they wander about, bring you things, eat, grow, play together and have secrets to find.
 
 <p><img src="https://raw.githubusercontent.com/DumiFlex/pixel-mascots/main/docs/guides/images/pi.gif" width="800" alt="Pi in a terminal: Rollo changes colour while a question is thought over and Gus lays out things in front of Bruno, then Rollo hammers and Gus sorts folders. When the answer is there, Rollo holds up a tick and Gus gets a medal"></p>
 

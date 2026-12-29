@@ -4,9 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
 
-const WHITE = '#ffffff';
 /* how many differently shaped whites of an eye there are in the whole animation */
-const shapes = (pack, id) => {
+const shapes = (pack, id, WHITE = '#ffffff') => {
   const all = new Set();
   for (let f = 0; f < pack.total(id); f++) {
     const px = pack.draw(id, f, { outfit: 'plain', shadow: false }),
@@ -48,6 +47,7 @@ test('eyes keep their shape however the body is turned', () => {
     moby: { flee: 1, drag: 3 },
     dunk: { fall: 1, flee: 2, slip: 3, faint: 3 },
     mop: { fall: 2, shaken: 2, run: 2, flee: 3, jump: 4, leap: 4 },
+    lump: { flee: 4, scared: 4 },
   };
   for (const [name, l] of Object.entries(most))
     for (const [id, n] of Object.entries(l)) {
@@ -57,4 +57,23 @@ test('eyes keep their shape however the body is turned', () => {
       );
       assert.ok(found > 0 && found <= n, `${name} has ${found} shapes of eyes in ${id}, ${n} at most`);
     }
+});
+
+/* Lump's eyes are crosses while they fly, so there it is the nose: one shape for each quarter turn */
+test("Lump's nose keeps its shape when they are bowled over", () => {
+  const found = shapes(
+    packs.find(p => p.id === 'lump'),
+    'ko',
+    '#f2a0ac',
+  );
+  assert.ok(found > 0 && found <= 4, `${found} shapes`);
+});
+test('Lump grows only as far as the hat still fits in the picture', () => {
+  const lump = packs.find(p => p.id === 'lump');
+  for (const hat of ['witch', 'party', 'chef', 'cheesehat'])
+    for (const id of ['longcat', 'liquid', 'cucumber'])
+      for (let f = 0; f < lump.total(id); f += 3) {
+        const px = lump.draw(id, f, { steady: true, outfit: hat });
+        assert.ok(!px.slice(0, lump.W).some(Boolean), `${hat} is cut off in ${id}, frame ${f}`);
+      }
 });

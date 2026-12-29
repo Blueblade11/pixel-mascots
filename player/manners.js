@@ -9,6 +9,7 @@ import { now } from './util.js';
 import { Scene } from './scene.js';
 import { until } from './plays.js';
 import { GOLD, Page, is, royal, tipTo } from './court.js';
+import { pretender } from './kings.js';
 
 const AGAIN = { bow: 75e3, halt: 200e3, mimic: 240e3, knight: 150e3, guest: 150e3, rival: 300e3, ninja: 240e3, same: 900e3 }; // this long until the same two do it again
 
@@ -57,7 +58,7 @@ export class Manners {
     for (const p of w.pets) {
       if (!strolls(p)) continue;
       const near = q => q && q !== p && idle(q) && q.key === p.key && !w.together.show(q);
-      const crowned = q => q !== king && looks(q).includes('crown');
+      const crowned = q => q !== king && (looks(q).includes('crown') || pretender(q));
       if (king) {
         const other = p === king ? w.pets.find(q => crowned(q) && near(q)) : crowned(p) && near(king) && king;
         if (other && towards(p, other) && apart(p, other) < 26 * u && this.may('rival', p === king ? other : p))
@@ -101,6 +102,8 @@ export class Manners {
   }
   /* Two crowns. A king doesn't bow first, and the other one doesn't either */
   rival(p, q) {
+    const other = [p, q].find(pretender);
+    if (other) return this.world.together.play('kings', other); // that is one crown too many, see kings.js
     const on = p.onward(),
       each = async (x, y, wait, line) => {
         turn(x, y);

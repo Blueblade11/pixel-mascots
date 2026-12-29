@@ -7,7 +7,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const FPS = 30,
-  W = 2360,
+  W = 2600,
   H = 492; // the takes are twice as large, so a close-up of 2 still shows whole pixels
 
 /* from, to: seconds of the take, always at its real speed: to make it shorter, cut. zoom: 1 or 4/3, so that a drawn pixel
@@ -17,7 +17,7 @@ const FILM = [
   { take: 'wire', from: 1.2, to: 9.2, title: 1.8 },
   { take: 'wire', from: 11, to: 15.1, zoom: 4 / 3, x: 0.2, up: 48 },
   { take: 'wire', from: 15.1, to: 29.4 },
-  { take: 'boulder', from: 2.6, to: 7.9 },
+  { take: 'boulder', from: 2.8, to: 9.4 },
   { take: 'photo', from: 4.4, to: 9 },
 ];
 const CUTS = {

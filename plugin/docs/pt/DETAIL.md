@@ -12,6 +12,7 @@ Pequenos mascotes de pixel que vivem na sua janela. Eles ficam na caixa de mensa
 - **Nook**, a nossa versão do OpenCode: uma casinha com duas pernas, e quem mora nela
 - **Dunk**, um pato-real com ótimos modos, que devolve o que o Gus pegou
 - **Mop**, uma lhama com lã nos olhos, que cumprimenta o cabideiro e chama todo mundo pelo nome errado
+- **Lump**, um gato que nunca deu um passo, carregado por três ratos
 
 Comece com um, acabe com todos de uma vez.
 

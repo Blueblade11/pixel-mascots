@@ -688,7 +688,7 @@ module.exports = plugin.defineWindow(ctx => {
     id: 'panel',
     title: 'Pixel mascots',
     description: 'Feed them, dress them up, and their settings',
-    keywords: 'mascot pet cobble rollo bruno gus moby brick nimbo nook dunk mop',
+    keywords: 'mascot pet cobble rollo bruno gus moby brick nimbo nook dunk mop lump',
     slash: { name: 'mascots' },
     run: () => panel.toggle(),
   });

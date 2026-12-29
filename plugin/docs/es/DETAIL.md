@@ -12,6 +12,7 @@ Pequeñas mascotas de píxeles que viven en tu ventana. Están sobre el cuadro d
 - **Nook**, nuestra versión de OpenCode: una casita con dos piernas, y el que vive en ella
 - **Dunk**, un ánade real con muy buenos modales, que devuelve lo que se llevó Gus
 - **Mop**, una llama con la lana en los ojos, que saluda al perchero y llama a todos por el nombre equivocado
+- **Lump**, un gato que nunca ha dado un paso, llevado por tres ratones
 
 Empieza con una y acaba con todas a la vez.
 

@@ -12,6 +12,7 @@ De petites mascottes en pixels qui vivent dans ta fenêtre. Elles se tiennent su
 - **Nook**, notre version d'OpenCode : une petite maison sur deux jambes, et celui qui y habite
 - **Dunk**, un colvert très bien élevé, qui rapporte ce que Gus a pris
 - **Mop**, un lama avec la laine dans les yeux, qui salue le porte-manteau et appelle tout le monde par le mauvais nom
+- **Lump**, un chat qui n'a jamais fait un pas, porté par trois souris
 
 Commence avec une, tu finiras avec toutes à la fois.
 

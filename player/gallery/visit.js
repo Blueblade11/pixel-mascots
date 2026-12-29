@@ -22,6 +22,7 @@ export const LIKES = {
   nook: ['hearts', 'think', 'nod', 'wave', 'read'],
   mop: ['hearts', 'ponder', 'nod', 'proud', 'stare', 'lost', 'sway'],
   dunk: ['hearts', 'ponder', 'nod', 'proud', 'bow', 'read'],
+  lump: ['hearts', 'ponder', 'think', 'nod', 'proud', 'stare', 'yawn', 'wash'],
 };
 /* a mascot that came later does what all of them can */
 export const likesOf = pack => (LIKES[pack.id] || []).concat(LIKES[pack.id] ? [] : [pack.states.nod, pack.states.tap].flat(2)).filter(id => pack.anims[id]); // prettier-ignore

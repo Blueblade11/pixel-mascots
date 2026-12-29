@@ -371,7 +371,7 @@ async function snacks(s, g) {
   const run = P.moves.run || P.moves.walk,
     pace = 190 * u, // px a second, whoever it is
     rate = clamp(pace / (run.speed * p.cell * P.fps(run.id)), 0.8, 3),
-    dine = P.states.dine?.[0],
+    dine = P.games?.eats || P.states.dine?.[0],
     [bx, by, at] = P.games?.bite || [...(P.mouth || [P.body.w * 0.4, P.body.h * 0.5]), 7],
     likes = P.foods.some(f => f.id === 'chilli'),
     bad = likes ? SOCK : w.packs.flatMap(q => (q.foods.some(f => f.id === 'chilli') ? [q.thing('chilli')] : []))[0] || CHILLI,

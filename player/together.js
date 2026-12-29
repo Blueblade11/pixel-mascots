@@ -15,8 +15,10 @@ import { cheater, referee, sulks } from './referee.js';
 import { PLAYS } from './plays.js';
 import { PESKY } from './pesky.js';
 import { MISCHIEF } from './mischief.js';
+import { SEDAN } from './litter.js';
 import { HOUSECALLS } from './neighbours.js';
 import { COURT } from './court.js';
+import { KINGS } from './kings.js';
 import { DRAGON } from './court-dragon.js';
 import { NESTS } from './squatter.js';
 import { TIES, absent, friendNear } from './friends.js';
@@ -382,10 +384,12 @@ const SCENES = {
   ...MISCHIEF,
   ...HOUSECALLS,
   ...COURT,
+  ...KINGS,
   ...DRAGON,
   ...NESTS,
   ...GENTLE,
   ...BLIND,
+  ...SEDAN,
   ...TIES,
   ...PAIRS,
 };
@@ -452,6 +456,8 @@ const MEMORY = {
   ...Object.fromEntries(['sauna', 'siesta', 'cycle'].map(id => [id, 'cosy'])),
   repairs: 'help',
   hotel: 'cosy',
+  staff: 'cosy',
+  bed: 'cosy',
   fish: 'rob',
   tongue: 'rob',
 };
@@ -683,6 +689,7 @@ export class Together {
       ...['behind', 'shove'].map(id => [id, sour ? 6 : 2]),
       ['ice', 3],
       ['court', 8],
+      ['kings', 12],
       ['dragon', 5],
       ['carol', isChristmas(new Date()) && this.world.settings.season ? 9 : 0],
       ...[...this.brought].map(([id, x]) => [id, x.lead(lead) ? x.often * 2 : 0]),

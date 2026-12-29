@@ -1,5 +1,5 @@
 /* Films scenes of the real player, frame by frame, with their sound, so that nothing is ever dropped or blurred.
-   node tools/film/film.mjs out-folder [take ...] [--fps 30] [--width 1180] [--height 246] [--scale 4] [--seed 2]
+   node tools/film/film.mjs out-folder [take ...] [--fps 30] [--width 1300] [--height 246] [--scale 4] [--seed 2]
    Gives a folder of pictures and a .wav for every take in takes.mjs. Needs playwright with chromium. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -16,7 +16,7 @@ const { chromium } = createRequire(import.meta.url)('playwright'),
     return i < 0 ? or : +args.splice(i, 2)[1];
   };
 const fps = opt('fps', 30),
-  width = opt('width', 1180),
+  width = opt('width', 1300),
   height = opt('height', 246),
   deviceScaleFactor = opt('scale', 4),
   seed = opt('seed', 2),

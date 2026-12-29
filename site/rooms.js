@@ -1,5 +1,5 @@
 /* The rooms of the house on the front page, one for each mascot, 134 by 104 pixels. Whoever lives there stands on GROUND. */
-import { INK, Picture, hash, mix, tones } from './pixels.mjs?v=134';
+import { INK, Picture, hash, mix, tones } from './pixels.mjs?v=135';
 
 export const ROOM = { w: 134, h: 104, ground: 95 };
 const { w: W, h: H } = ROOM,
@@ -1515,9 +1515,9 @@ function mop(p) {
   p.block(113, 53, 17, 31, '#3c3a48');
   p.rect(115, 56, 13, 21, '#1a1a26');
   for (const [x, y] of [
-  [121, 63],
-  [121, 72],
-]) {
+    [121, 63],
+    [121, 72],
+  ]) {
     p.ell(x, y, 4, 4, '#4a5a70');
     p.ell(x, y, 3, 3, '#22283a');
     p.put(x, y, '#c8f4ff');
@@ -1539,7 +1539,169 @@ function mop(p) {
   dim(p, 0.36);
 }
 
-export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop };
+/* ---- Lump: the cellar, with a warm boiler, a patch of sun, and three small doors in the wall ---- */
+function lump(p) {
+  shell(p, {
+    stone: true,
+    wall: [
+      '#6a5a60',
+      q => {
+        for (let r = 0; r < 9; r++)
+          for (let i = -1; i < 9; i++) {
+            const wide = 13 + Math.round(hash(r * 7 + i + 4) * 4),
+              x = i * 17 + (r % 2) * 8,
+              c = mix('#75646a', '#8c7a7c', hash(r * 11 + i * 5 + 2));
+            q.rect(x, r * 9, 17, 9, '#4a3c44');
+            q.rect(x, r * 9, wide, 8, c);
+            q.rect(x + 1, r * 9, wide - 2, 1, mix(c, '#ffe6c8', 0.28));
+            q.rect(x, r * 9 + 7, wide, 1, mix(c, INK, 0.24));
+          }
+      },
+    ],
+    skirt: '#8a5a3c',
+    floor: '#94786a',
+  });
+  beam(p, '#8a5a3c');
+  /* pipes along the ceiling, down to the boiler */
+  for (const [x, y, w, h] of [
+    [17, 9, 100, 3],
+    [17, 9, 3, 24],
+    [114, 9, 3, 9],
+  ])
+    p.part(t => {
+      t.rect(x, y, w, h, '#b8764a');
+      t.rect(x, y, w > h ? w : 1, w > h ? 1 : h, '#e8a878');
+    });
+  for (const x of [36, 98]) p.block(x, 8, 4, 5, '#c98a58');
+  /* a window at the height of the street: grass, and somebody's boots */
+  frame(p, 48, 15, 40, 17, '#8f7a5c', t => {
+    sky(t, ['#8fd0f0', '#b4e2f4', '#d8f0f4']);
+    t.rect(0, 10, 36, 3, '#b8a898');
+    for (let i = 0; i < 18; i++) t.rect(i * 2 + (i % 3), 9 - Math.round(hash(i + 8) * 3), 1, 5, i % 2 ? '#5f9a4a' : '#7fb85c');
+    t.part(q => (q.rect(22, 0, 4, 9, '#7a4a34'), q.rect(20, 8, 6, 3, '#7a4a34')));
+    t.part(q => (q.rect(28, 0, 4, 8, '#8f5a3e'), q.rect(26, 7, 6, 3, '#8f5a3e')));
+    t.rect(23, 1, 1, 6, '#a8704c');
+    t.rect(29, 1, 1, 5, '#b8805a');
+  });
+  for (const x of [57, 67, 77]) p.rect(x, 17, 1, 13, '#4a3c44');
+  p.block(46, 32, 44, 3, '#a8968c');
+  /* the sun comes in at an angle and has a warm place on the floor */
+  for (let y = 35; y < 100; y++) {
+    const at = (y - 35) * 0.16,
+      open = 34 + (y - 35) * 0.24;
+    for (let i = 0; i < open; i++)
+      if (y < WALL || (i > 1 && i < open - 2)) p.put(51 - at + i, y, y < WALL ? '#ffe6a020' : '#ffe6a070');
+  }
+  for (let i = 0; i < 12; i++) p.rect(50 + hash(i + 31) * 34, 38 + hash(i + 71) * 40, 1, 1, '#fff2c8a0');
+  /* the boiler: the best thing in the whole house */
+  under(p, 4, 84, 34);
+  p.part(t => {
+    const [a, b, c] = tones('#4f7a78');
+    t.rect(6, 36, 28, 46, b);
+    for (let j = 0; j < 4; j++) t.rect(8 + 0 - (j > 1 ? 1 : 0), 32 + j, 24 + (j > 1 ? 2 : 0), 1, c);
+    t.rect(6, 36, 3, 46, c);
+    t.rect(29, 36, 5, 46, a);
+    t.rect(8, 82, 4, 3, a);
+    t.rect(28, 82, 4, 3, a);
+  });
+  for (const y of [42, 60, 78]) {
+    p.rect(6, y, 28, 1, '#2f4e50');
+    for (let x = 8; x < 33; x += 5) p.rect(x, y - 1, 1, 1, '#a8d0c8');
+  }
+  p.part(t => (t.ell(14, 51, 4.6, 4.6, '#e8c05a'), t.ell(14, 51, 3.2, 3.2, '#fff8e4')));
+  p.line(
+    [
+      [14, 51],
+      [16, 49],
+    ],
+    '#c0392f',
+  );
+  p.block(22, 47, 8, 3, '#c0392f');
+  p.block(24, 50, 3, 4, '#c0392f');
+  p.part(t => t.rect(11, 63, 17, 12, '#33262c'));
+  p.rect(12, 64, 15, 10, '#7a2a1c');
+  for (const [x, h, c] of [
+    [13, 5, '#ff8a3c'],
+    [16, 8, '#ffb347'],
+    [19, 6, '#ff8a3c'],
+    [22, 8, '#ffb347'],
+    [25, 4, '#ff8a3c'],
+  ])
+    p.rect(x, 74 - h, 2, h, c);
+  for (const x of [16, 20, 23]) p.rect(x, 71, 1, 3, '#fff0a8');
+  for (const x of [15, 19, 23]) p.rect(x, 63, 1, 12, '#33262c');
+  p.glow(19, 70, 34, 24, '#ff9a4a', 0.42);
+  /* His Majesty, in oil, a little too wide for the frame */
+  frame(p, 95, 22, 32, 25, '#d8a83c', t => {
+    t.rect(0, 0, 28, 21, '#5a2f40');
+    t.rect(0, 14, 28, 7, '#8a3a34');
+    t.part(q => {
+      q.ell(17, 13, 11, 6.6, '#f0c987');
+      q.ell(9, 11, 6.4, 5.6, '#f0c987');
+      q.poly(
+        [
+          [3, 8],
+          [4, 3],
+          [7, 6],
+        ],
+        '#f0c987',
+      );
+      q.poly(
+        [
+          [11, 6],
+          [14, 3],
+          [15, 8],
+        ],
+        '#f0c987',
+      );
+    });
+    for (const x of [15, 19, 23]) t.rect(x, 7, 2, 3, '#d39a58');
+    t.rect(5, 10, 3, 1, INK);
+    t.rect(11, 10, 3, 1, INK);
+    t.rect(5, 11, 2, 1, '#7fc04a');
+    t.rect(11, 11, 2, 1, '#7fc04a');
+    t.rect(8, 14, 4, 1, INK);
+    t.rect(9, 12, 1, 1, '#f08a9a');
+    t.part(q => q.art(6, 1, ['y..y..y', 'yy.y.yy', 'yyryryy'], { y: '#ffd45e', r: '#e2495b' }));
+  });
+  p.block(104, 48, 14, 5, '#e8c05a');
+  p.rect(107, 50, 8, 1, '#8a5a24');
+  /* the staff lives in the wall: one door each, and somebody is looking */
+  for (const [x, c, n] of [
+    [93, '#c0392f', 1],
+    [106, '#4a7ab0', 2],
+    [119, '#5f9a4a', 3],
+  ]) {
+    p.part(t => (t.ell(x + 4.5, 71, 5, 5, '#c9a878'), t.rect(x, 70, 10, 10, '#c9a878')));
+    p.part(t => (t.ell(x + 4.5, 71.6, 3.4, 3.4, n === 2 ? '#2a1f26' : c), t.rect(x + 1, 71, 7, 9, n === 2 ? '#2a1f26' : c)));
+    for (let i = 0; i < n; i++) p.rect(x + 5 - n + i * 2, 63, 1, 2, '#fff2c8');
+    if (n !== 2) {
+      p.rect(x + 2, 71, 1, 8, mix(c, '#ffffff', 0.35));
+      p.rect(x + 7, 75, 1, 1, '#ffd45e');
+    }
+  }
+  p.part(t =>
+    t.art(108, 71, ['p...p', 'gg.gg', 'ggggg', 'gkgkg', '.ggg.', '..p..', '.ggg.', '.ggg.'], {
+      g: '#a9a3b8',
+      p: '#f0a0b0',
+      k: INK,
+    }),
+  );
+  /* what is left of dinner */
+  under(p, 117, 92, 14);
+  p.part(t => {
+    for (let j = 0; j < 7; j++) t.rect(130 - j * 2, 85 + j, 1 + j * 2 - (j > 5 ? 1 : 0), 1, j < 1 ? '#fff0a8' : '#ffd45e');
+  });
+  p.rect(121, 90, 2, 1, '#d99526');
+  p.rect(126, 88, 2, 2, '#d99526');
+  /* what was lost in the house this year */
+  under(p, 36, 85, 13);
+  p.part(t => t.art(37, 79, ['.rrr...', 'rwrrr..', 'rrrrr..', 'rrrrrrr', '.rrr..r'], { r: '#e2607a', w: '#ffc0cc' }));
+  rug(p, 67, 62, '#8a2f42', '#e8c05a');
+  dim(p, 0.42);
+}
+
+export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, mop, lump };
 export function room(id) {
   const p = new Picture(W, H);
   ROOMS[id](p);

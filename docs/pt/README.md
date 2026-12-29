@@ -1,4 +1,4 @@
-<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Os dez mascotes em fila. Rollo desce por um cabo atrás de um biscoito, Brick corta o cabo, Gus leva a culpa e come o biscoito. Uma pedra rola por cima de quase todos, e no fim há uma foto em grupo."></a>
+<a href="https://mascots.dumiflex.dev/together.html"><img src="../../site/banner.gif" width="100%" alt="Os onze mascotes em fila. Rollo desce por um cabo atrás de um biscoito, Brick corta o cabo, Gus leva a culpa e come o biscoito. Uma pedra rola por cima de quase todos, e no fim há uma foto em grupo."></a>
 
 # Mascotes de pixel
 
@@ -18,7 +18,7 @@ Pequenos mascotes vivos, desenhados em código. Sem imagens, sem bibliotecas. El
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
-Veja **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)** e **[Mop](https://mascots.dumiflex.dev/mop.html)** ao vivo, ou **[todos de uma vez](https://mascots.dumiflex.dev/together.html)**: clique, arremesse, envie uma mensagem, clique no que trazem para você, ou deixe-os em paz e observe.
+Veja **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://mascots.dumiflex.dev/rollo.html)**, **[Bruno](https://mascots.dumiflex.dev/bruno.html)**, **[Gus](https://mascots.dumiflex.dev/gus.html)**, **[Moby](https://mascots.dumiflex.dev/moby.html)**, **[Brick](https://mascots.dumiflex.dev/brick.html)**, **[Nimbo](https://mascots.dumiflex.dev/nimbo.html)**, **[Nook](https://mascots.dumiflex.dev/nook.html)**, **[Dunk](https://mascots.dumiflex.dev/dunk.html)** e **[Mop](https://mascots.dumiflex.dev/mop.html)** e **[Lump](https://mascots.dumiflex.dev/lump.html)** ao vivo, ou **[todos de uma vez](https://mascots.dumiflex.dev/together.html)**: clique, arremesse, envie uma mensagem, clique no que trazem para você, ou deixe-os em paz e observe.
 
 ## Onde eles vivem
 
@@ -118,6 +118,14 @@ Uma lhama para quem roda os modelos em casa. A lã cai nos olhos dele, então el
 
 São 148 animações, cada uma também em GIF em [`mascots/mop/gifs/`](../../mascots/mop/gifs).
 
+## Lump
+
+Um gato que nunca deu um passo. Três ratos carregam Lump numa almofada, e Lump fica com o mérito.
+
+<p><img src="../../mascots/lump/gifs/walk.gif" width="190" alt="Três ratos carregam Lump"> <img src="../../mascots/lump/gifs/cucumber.gif" width="240" alt="Assusta-se com um pepino"> <img src="../../mascots/lump/gifs/maneki.gif" width="240" alt="Uma pata para dar sorte"></p>
+
+São 148 animações, cada uma também em GIF em [`mascots/lump/gifs/`](../../mascots/lump/gifs).
+
 ## Os seus
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus pulando em Morel, um cogumelo do arquivo inicial"></p>
@@ -130,7 +138,7 @@ Cada animação está lá como GIF em `gifs/`, e mais uma vez em `gifs/emoji/` p
 
 Há também figurinhas, de 128 x 128 pixels, 22 para cada mascote. As páginas têm uma por uma ou em um zip.
 
-<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty com seu cajado, não deixando ninguém passar"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty como cabeça de pedra"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo admirado"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo nas cores do arco-íris, rindo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno pensando"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno com um yuzu na cabeça"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus com uma faca"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus grasnando"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby chorando"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby com uma caneca, cercado de fogo"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick estalando as pinças"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick na frente de uma parede de tijolos"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo chovendo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo com a tela travada"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook com a persiana baixada"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook correndo com a mala"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk desejando um bom dia"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk de diabinho"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop achou a parede"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop cuspindo"></p>
+<p><img src="../../mascots/cobble/emojis/cobble_nope.png" width="64" alt="Salty com seu cajado, não deixando ninguém passar"> <img src="../../mascots/cobble/emojis/cobble_moai.png" width="64" alt="Salty como cabeça de pedra"> <img src="../../mascots/rollo/emojis/rollo_pog.png" width="64" alt="Rollo admirado"> <img src="../../mascots/rollo/emojis/rollo_vibe.png" width="64" alt="Rollo nas cores do arco-íris, rindo"> <img src="../../mascots/bruno/emojis/bruno_think.png" width="64" alt="Bruno pensando"> <img src="../../mascots/bruno/emojis/bruno_yuzu.png" width="64" alt="Bruno com um yuzu na cabeça"> <img src="../../mascots/gus/emojis/gus_knife.png" width="64" alt="Gus com uma faca"> <img src="../../mascots/gus/emojis/gus_honk.png" width="64" alt="Gus grasnando"> <img src="../../mascots/moby/emojis/moby_cry.png" width="64" alt="Moby chorando"> <img src="../../mascots/moby/emojis/moby_fine.png" width="64" alt="Moby com uma caneca, cercado de fogo"> <img src="../../mascots/brick/emojis/brick_snap.png" width="64" alt="Brick estalando as pinças"> <img src="../../mascots/brick/emojis/brick_wall.png" width="64" alt="Brick na frente de uma parede de tijolos"> <img src="../../mascots/nimbo/emojis/nimbo_rain.png" width="64" alt="Nimbo chovendo"> <img src="../../mascots/nimbo/emojis/nimbo_crash.png" width="64" alt="Nimbo com a tela travada"> <img src="../../mascots/nook/emojis/nook_home.png" width="64" alt="Nook com a persiana baixada"> <img src="../../mascots/nook/emojis/nook_move.png" width="64" alt="Nook correndo com a mala"> <img src="../../mascots/dunk/emojis/dunk_goodday.png" width="64" alt="Dunk desejando um bom dia"> <img src="../../mascots/dunk/emojis/dunk_devil.png" width="64" alt="Dunk de diabinho"> <img src="../../mascots/mop/emojis/mop_bonk.png" width="64" alt="Mop achou a parede"> <img src="../../mascots/mop/emojis/mop_spit.png" width="64" alt="Mop cuspindo"> <img src="../../mascots/lump/emojis/lump_loaf.png" width="64" alt="Lump em forma de pão"> <img src="../../mascots/lump/emojis/lump_majesty.png" width="64" alt="Lump com coroa, carregado por três ratos"></p>
 
 ## Usar um em uma página
 

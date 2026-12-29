@@ -18,6 +18,7 @@ import { LAMP } from './spots/lamp.js';
 import { POOL } from './spots/pool.js';
 import { WALL } from './spots/wall.js';
 import { CLOUD } from './spots/cloud.js';
+import { BOX } from './spots/box.js';
 import { GARDEN } from './spots/garden.js';
 import { POND } from './spots/pond.js';
 import { COATS } from './spots/coats.js';
@@ -36,6 +37,7 @@ const KINDS = {
   garden: GARDEN,
   pond: POND,
   coats: COATS,
+  box: BOX,
 };
 const MOST = 2,
   PACE = 150; // ms a picture stays while it only stands there
@@ -253,11 +255,12 @@ export class Spot {
       asleep = !!this.owner.asleep,
       { mood, sinks } = this,
       level = this.flow(),
-      key = [low, f, mood, sinks, flick, asleep, level].join();
+      knows = d.knows?.(this), // what else it depends on: key says when that is something else
+      key = [low, f, mood, sinks, flick, asleep, level, knows?.key].join();
     if (this.shown === key) return;
     this.shown = key;
     const kept = (d.kept ??= {}),
-      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep, level }));
+      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep, level, knows }));
     this.paint(far, near, true);
   }
   /* The water in it goes down and comes up again bit by bit, and never jumps. How low it is: 0 full, 1 as low as it gets */

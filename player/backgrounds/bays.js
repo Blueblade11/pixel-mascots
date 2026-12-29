@@ -196,6 +196,20 @@ const pile = (p, x, y, rows, wide) => {
 /* ---- up on the wall, 34 rows and more above the usual ceiling. main: in the middle of the room itself ---- */
 const MOON = ['..yyy..', '.yyd...', 'yyd....', 'yyd....', 'yyd....', '.yyd...', '..yyy..'],
   STAR = ['...y...', '...y...', '..yyy..', 'yyyyyyy', '..yyy..', '.yy.yy.', '.y...y.'];
+/* family, or a king */
+const FACE = [
+  '.o......o.',
+  'ooo....ooo',
+  'oopoooopoo',
+  'oooooooooo',
+  'okkooookko',
+  'oooooooooo',
+  'oowwppwwoo',
+  '.wwwkkwww.',
+  '..wwwwww..',
+];
+export const catHead = (t, x, y, c = '#ecc27e') =>
+  t.part(q => q.art(x, y, FACE, { o: c, p: '#e88a90', w: '#fff3dc', k: INK }), '#3a2430');
 const UP = {
   cobble(p, main) {
     /* a wheel full of candles */
@@ -393,10 +407,78 @@ const UP = {
     for (const i of [-10, -5, 5, 10]) p.rect(i, y + 4, 1, 3, '#d8f4ff');
     p.glow(0, y - 2, 40, 28, '#ffe0a0', 0.3);
   },
+  lump(p) {
+    /* those who lay here before */
+    for (const [x, y, c, wall] of [
+      [-48, -44, '#9a94a8', '#4f6a86'],
+      [-14, -48, '#5a4a5e', '#a8885a'],
+      [20, -43, '#e89a5a', '#5a7a5e'],
+    ])
+      frame(p, x, y, 24, 24, '#c9973c', t => {
+        view(t, [wall, mix(wall, INK, 0.2)]);
+        t.rect(3, 15, 14, 5, '#b8402f');
+        catHead(t, 5, 6, c);
+      });
+    /* a shelf for what mustn't fall down */
+    board(p, -30, -8, 64, '#8a4f36');
+    for (const [x, c] of [
+      [-24, '#5f8fb0'],
+      [-2, '#e8c05a'],
+      [22, '#6f9a5c'],
+    ])
+      p.part(t => {
+        t.ell(x, -13, 4, 4, c);
+        t.rect(x - 1, -19, 3, 3, c);
+        t.rect(x - 2, -15, 1, 3, '#ffffff');
+      });
+  },
 };
 
 /* ---- to the sides. Each stands between -52 and 52 ---- */
 const BAYS = {
+  lump: [
+    p => {
+      pane(p, -34, 14, 38, 34, '#e8d8b8', hills);
+      curtains(p, -39, 12, 48, 42, '#8a3a4c');
+      /* the radiator, with a place on top of it */
+      under(p, -34, 82, 40);
+      for (let i = 0; i < 6; i++) p.block(-33 + i * 6, 60, 5, 21, '#d8d4dc');
+      p.part(t => (t.ell(-15, 57, 18, 3.4, '#b8344c'), t.rect(-31, 55, 32, 1, '#e8707c')));
+      p.glow(-15, 60, 30, 26, '#ffb070', 0.2);
+      /* bought new. The box is the good part */
+      under(p, 14, 85, 34);
+      p.block(16, 62, 30, 22, '#c89a68');
+      p.rect(29, 63, 4, 20, '#e8c898');
+      p.part(t => (t.rect(10, 60, 9, 3, '#b88858'), t.rect(43, 60, 9, 3, '#d8aa78')));
+      p.part(t => t.art(21, 70, ['.r.r.', 'rrrrr', '.rrr.', '..r..'], { r: '#b8402f' }), '#c89a68');
+    },
+    p => {
+      frame(p, -44, 16, 26, 28, '#c9973c', t => {
+        view(t, ['#6fb7e2', '#9ed4ef', '#6aac6c']);
+        t.ell(11, 13, 6, 3, '#ff9a3c');
+        t.rect(17, 11, 3, 5, '#ff9a3c');
+        t.put(7, 12, INK);
+      });
+      /* a sofa for guests, as soon as the wool is back in it */
+      under(p, -46, 84, 52);
+      p.part(t => {
+        t.rect(-42, 58, 44, 22, '#4f7a78');
+        t.rect(-42, 58, 44, 2, '#7aa8a0');
+        t.rect(-46, 66, 8, 17, '#5f8f8a');
+        t.rect(-2, 66, 8, 17, '#3f6664');
+        t.rect(-38, 71, 36, 6, '#6a9c96');
+        t.rect(-38, 77, 36, 5, '#3f6664');
+      });
+      for (const x of [-1, 2, 4]) p.rect(x, 68, 1, 9, '#f0e8d8');
+      p.part(t => (t.ell(3, 82, 3, 2, '#f0e8d8'), t.ell(7, 83, 2, 1.4, '#ffffff')), '#8f8a80');
+      shelves(p, 20, 30, 30, 53, '#7a4032', [
+        (x, y, w) => books(p, x + 1, y, w - 1, 15),
+        (x, y) => p.part(t => (t.ell(x + 7, y - 4, 4, 4, '#e8c05a'), t.rect(x + 14, y - 3, 7, 3, '#b8402f'))),
+        (x, y, w) => books(p, x + 1, y, w - 9, 47),
+        (x, y, w) => books(p, x + 1, y, w - 1, 61),
+      ]);
+    },
+  ],
   cobble: [
     p => {
       night(p, 6, 27);

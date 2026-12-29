@@ -1,6 +1,6 @@
-/* The page with the emojis and GIFs of all ten. The emojis are small pictures and there at once. The GIFs together weigh
+/* The page with the emojis and GIFs of all eleven. The emojis are small pictures and there at once. The GIFs together weigh
    more than 150 MB, so they are drawn here by the player, which only comes when somebody wants to see them. */
-import { MASCOTS, NAMES, emojisOf } from './emojis.js?v=134';
+import { MASCOTS, NAMES, emojisOf } from './emojis.js?v=135';
 
 const $ = id => document.getElementById(id),
   still = matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -21,8 +21,8 @@ const button = (textContent, onclick, ...kids) => {
 /* a picture for each kind of screen, so a drawn pixel is always a whole one */
 const face = id =>
   make('img', {
-    srcset: [[32, 1], [40, 1.25], [48, 1.5], [64, 2]].map(([n, x]) => `site/icons/${id}-${n}.png?v=134 ${x}x`).join(', '), // prettier-ignore
-    src: `site/icons/${id}-32.png?v=134`,
+    srcset: [[32, 1], [40, 1.25], [48, 1.5], [64, 2]].map(([n, x]) => `site/icons/${id}-${n}.png?v=135 ${x}x`).join(', '), // prettier-ignore
+    src: `site/icons/${id}-32.png?v=135`,
     alt: '',
     width: 32,
     height: 32,
@@ -66,7 +66,7 @@ let player = null,
   coming = null,
   gifs = [];
 const load = () =>
-  (coming ||= Promise.all([import('../dist/pixel-mascots.mjs'), import('./kinds.mjs?v=134')]).then(([p, { byKind }]) => {
+  (coming ||= Promise.all([import('../dist/pixel-mascots.mjs'), import('./kinds.mjs?v=135')]).then(([p, { byKind }]) => {
     player = p;
     gifs = MASCOTS.flatMap(id => {
       const pack = p.packs.find(x => x.id === id);

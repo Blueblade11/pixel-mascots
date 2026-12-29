@@ -74,6 +74,12 @@ const guitar = (k, at, d, n) => [
     k.chip(at, d, k.note(n), { w: k.TRI, env: HOLD, g: 1.5 }),
     k.chip(at, d, k.note(n), { w: k.throat(k.note(n), [[260, 160, 1], [620, 260, 0.5]], 0.5), env: HOLD, g: 0.8 }), // prettier-ignore
   ],
+  /* one clear stroke that rings for a while, whatever is asked of it */
+  triangle = (k, at, d, n) => [
+    k.chip(at, 0.7, k.note(n), { w: k.TRI, env: RING, g: 0.9 }),
+    k.chip(at, 0.45, k.note(n) * 2.76, { w: k.TRI, env: RING, g: 0.3 }),
+    k.chip(at, 0.02, 7000, { w: 'metal', g: 0.35 }),
+  ],
   keys = (k, at, d, n) =>
     [0.996, 1.005].map(x => k.chip(at, d, k.note(n) * x, { w: k.table(t => 1 - 2 * t), env: DOWN, g: 0.6 }));
 
@@ -113,6 +119,8 @@ const WITH = {
   accordion: { play: accordion, own: strum([0, 8], 4), up: 0, loud: 0.5 },
   violin: { play: violin, own: every([[0, 7, 2, 12], [8, 3, 1, 12], [12, 4, 2, 12]]), up: 0, loud: 0.5 }, // prettier-ignore
   panpipes: { play: panpipes, own: every([[0, 2, 0, 12], [2, 2, 2, 12], [4, 4, 1, 12], [10, 2, 2, 12], [12, 4, 0, 12]]), up: 0, loud: 0.62 }, // prettier-ignore
+  /* once a bar, and the last one a little later than anybody hoped */
+  triangle: { play: triangle, own: [[4, 88, 4], [20, 88, 4], [36, 89, 4], [54, 91, 4]], up: 12, loud: 0.5 }, // prettier-ignore
   drums: { loud: 1 },
   microphone: { loud: 1.3 },
 };
@@ -128,6 +136,7 @@ export const PLAYS = {
   nook: 'accordion',
   dunk: 'violin',
   mop: 'panpipes',
+  lump: 'triangle',
 };
 export const INSTRUMENTS = Object.keys(WITH);
 /* `who` is everywhere one of our mascots, or an instrument */
@@ -140,7 +149,7 @@ const guest = sing => ({
   up: 0,
   loud: 0.6,
 });
-const LEADS = ['trumpet', 'violin', 'panpipes', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba'];
+const LEADS = ['trumpet', 'violin', 'panpipes', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba', 'triangle'];
 
 /* who of these has the tune */
 export const leadOf = l => LEADS.map(i => l.find(who => played(who) === i)).find(Boolean) ?? l[0];

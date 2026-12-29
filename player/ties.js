@@ -24,7 +24,7 @@ export const BOND = 12,
   TRIES = 3; // times somebody has to say sorry
 export const pair = (a, b) => [a, b].sort().join('|');
 /* those who already had something to settle before they met you */
-export const BORN = { 'brick|nimbo': -6, 'brick|nook': 4, 'nimbo|nook': 2, 'dunk|gus': -3, 'mop|nook': 4 };
+export const BORN = { 'brick|nimbo': -6, 'brick|nook': 4, 'nimbo|nook': 2, 'dunk|gus': -3, 'mop|nook': 4, 'bruno|lump': 3 };
 /* what they remember of each other */
 export const KINDS_OF_MEMORY = ['play', 'cosy', 'share', 'music', 'help', 'trick', 'rob', 'stage', 'sorry', 'over'];
 const DAY = 864e5,
