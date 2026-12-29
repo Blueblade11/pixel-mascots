@@ -24,8 +24,8 @@ const named = (p, text, x, y) =>
 
 /* i: which two pages. donors: all of them. says: why the names aren't here, if that is so. A frame leads to { visit: their page } or, an
    empty one, to { tip } */
-export function thanksPages({ donors, packs, i, says, half, news }, t) {
-  const p = open('thanks', t, half, news),
+export function* thanksPages({ donors, packs, i, says, half, news }, t) {
+  const p = yield* open('thanks', t, half, news),
     top = PAGE.y + 6,
     names = [];
   const lay = (pic, a, b) => p.x.drawImage(pic.onto(make(1, 1)[0]), a, b);

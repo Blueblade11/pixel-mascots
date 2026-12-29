@@ -26,7 +26,8 @@ const K = 4; // how large a pixel of the grid is in what you save
 export const ready = () => Promise.all([document.fonts.load(`19px '${TITLE}'`), document.fonts.load(`700 9px '${SMALL}'`)]);
 
 /* moment i of the list, cut out. film: also what came right before and after it */
-export function take({ list: all, i, only, store, now, film = true, from }) {
+/* later: what to do with a sheet that is still to be drawn. A place without a browser draws it only when somebody looks at it */
+export function take({ list: all, i, only, store, now, film = true, from, later = draw => draw() }) {
   const list = apart(moveUp(all, i), i),
     m = list[i],
     lead = only || m.on?.by || m.crew[0]?.id,
@@ -41,7 +42,7 @@ export function take({ list: all, i, only, store, now, film = true, from }) {
     ground: at.ground,
     /* x: where whoever it belongs to stands on the sheet */
     ...(stage && { stage: { scene: stage.scene, x: Math.round(stage.x - at.left), flip: stage.flip } }),
-    cuts: l.map(x => cutOut(x, at, lead)),
+    cuts: l.map(x => later(() => cutOut(x, at, lead))),
     ms: l.map((x, q) => Math.min(2000, Math.round((l[q + 1]?.t ?? x.t + 100) - x.t))),
     still,
     ...(film && { span: [l[0].t, l.at(-1).t + 100] }), // when it was, for what it sounded like

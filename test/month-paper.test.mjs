@@ -7,6 +7,7 @@ import path from 'node:path';
 import { journal } from '../desktop/main/journal.js';
 import { createDiary, dayKey } from '../desktop/src/diary.js';
 import { issueOf, lastOf, monthsOf } from '../desktop/src/issue.js';
+import { story } from '../desktop/src/pictures/paper.js';
 import { daysOf, newsOf } from '../desktop/src/shelves.js';
 
 const on = (m, d, h = 12) => +new Date(2026, m - 1, d, h),
@@ -145,4 +146,27 @@ test('the diary counts the time together while you are there, each easter egg on
   diary.look();
   diary.look();
   assert.deepEqual(days['2026-12-27'], { wear: [['gus', 'bow']] });
+});
+test('without a day of today there is no newspaper: the plugins have none', () => {
+  const at = new Date(2026, 10, 5, 12).getTime(),
+    book = { moments: [{ id: '0123456789ab', at, who: ['gus'], box: [0, 0, 9, 9] }], days: {} };
+  assert.deepEqual(
+    daysOf(book, dayKey).map(d => d.day),
+    ['2026-11-05'],
+  );
+  assert.ok(daysOf(book, dayKey, new Date(2026, 11, 5).getTime()).some(d => d.paper));
+});
+test('a small picture on it has a whole number of pixels, whatever its size', () => {
+  const seen = [],
+    c = new Proxy({}, { get: () => () => {}, set: () => true });
+  globalThis.document ??= { createElement: () => ({ getContext: () => c }) };
+  globalThis.ImageData = class {
+    constructor(data, w, h) {
+      seen.push(w, h);
+      assert.equal(data.length, w * h * 4);
+    }
+  };
+  /* too wide for one pixel each, so one and a half: 83 of those are 124.5 */
+  story({}, { box: [0, 0, 100, 60], ground: 60 }, { scene: 'meadow', season: 'winter' }, { w: 83, h: 72 });
+  assert.ok(seen.length && seen.every(Number.isInteger), seen.join());
 });

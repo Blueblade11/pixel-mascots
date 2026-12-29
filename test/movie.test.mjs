@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Dial, RATE, Tape, begins, level } from '../desktop/src/tape.js';
 import { keepSound, lead, mp4, openSound } from '../desktop/src/movie.js';
-import { cleanFilm } from '../desktop/main/journal.js';
+import { cleanFilm } from '../desktop/main/moment.js';
 import { kindOf } from '../desktop/main/pictures.js';
 
 test('a volume that fades is where it should be at any moment, and goes on from there', () => {

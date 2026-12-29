@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { createMascots, createShelf, css, packs } from '../../player/all.js';
 import { lookout } from '../../player/post.js';
 import look from '../../plugin/src/style.css';
+import bookLook from './book.css';
 import font from '../../plugin/src/jersey-10.woff2';
 import small from '../fonts/nunito-bold.woff2';
 import { createUi } from '../../plugin/src/ui.js';
@@ -23,7 +24,7 @@ import { createHung } from './hung.js';
 import { createLife } from './life.js';
 import { Moments, going } from './moments.js';
 import * as movie from './movie.js';
-import { begins } from './tape.js';
+import { Tape, begins } from './tape.js';
 import { createNews } from './news.js';
 import { frame as framed, hidden, pick } from './pick.js';
 import * as pictures from './pictures/index.js';
@@ -68,7 +69,7 @@ async function begin() {
     focus = null, // see focus.js
     quick = null; // what the three dots open
   const style = document.createElement('style');
-  style.textContent = `@font-face{font-family:'Pixel Mascots';src:url(${font}) format('woff2')}@font-face{font-family:'Pixel Mascots Small';font-weight:700;src:url(${small}) format('woff2')}${css}${look}`;
+  style.textContent = `@font-face{font-family:'Pixel Mascots';src:url(${font}) format('woff2')}@font-face{font-family:'Pixel Mascots Small';font-weight:700;src:url(${small}) format('woff2')}${css}${look}${bookLook}`;
   document.head.prepend(style);
 
   const away = createAway({ stream: () => own.stream, desktop });
@@ -144,7 +145,7 @@ async function begin() {
       store.show(null);
   };
   /* ---- the moments that were kept ---- */
-  const moments = new Moments(() => store.world),
+  const moments = new Moments(() => store.world, new Tape()),
     thanks = createThanks({ ask: () => desktop.gallery(), wanted: () => store.settings.updates, tell: () => album.thanked() }),
     album = createAlbum({
       React,
@@ -154,6 +155,7 @@ async function begin() {
       ours: packs,
       called: () => own.called,
       thanks,
+      news: true,
       shares: !!can.share,
       t: say,
       changed: () => peek.say(),

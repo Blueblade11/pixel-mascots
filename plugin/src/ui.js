@@ -264,6 +264,7 @@ export function createUi(React, store, marks, start, more) {
           { className: 'pxm-purse', title: t('coinsHelp'), role: 'img', 'aria-label': t('coins', { n: s.coins }) },
           h(Coins, { n: s.coins }),
         ),
+      !close && kit.hud && h(kit.hud),
       h(
         'button',
         {

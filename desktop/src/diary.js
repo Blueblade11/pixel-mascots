@@ -2,6 +2,7 @@
    you worked together. */
 import { levelOf } from '../../player/rules.js';
 import { goings } from './moments.js';
+import { low } from './dates.js';
 
 const two = n => String(n).padStart(2, '0');
 export const dayKey = t => {
@@ -40,7 +41,7 @@ export function news(was, now, { pack, nameOf, t }) {
     if (q.level > old.level) out.push(['star', t('book_level', { name, n: q.level })]);
     for (const f of q.foods) {
       const x = !old.foods.includes(f) && p.foods.find(y => `feed:${y.id}` === f);
-      if (x) out.push(['heart', t('book_tried', { name, food: x.name.toLowerCase() })]);
+      if (x) out.push(['heart', t('book_tried', { name, food: low(x.name) })]);
     }
   }
   return out;
@@ -90,7 +91,7 @@ export function createDiary({ store, t, days, write, now = Date.now }) {
       few = all.length > MOST ? [...all.filter(x => x[0] === 'egg'), ...all.filter(x => x[0] !== 'egg')].slice(0, MOST) : all;
     if (fresh.length) write(day, { lines: all.filter(x => few.includes(x)) });
   };
-  store.subscribe(() => {
+  const away = store.subscribe(() => {
     timer ||= setTimeout(look, 500);
   });
   return {
@@ -112,6 +113,10 @@ export function createDiary({ store, t, days, write, now = Date.now }) {
       if (sum.secs >= EVERY * 60) keep();
     },
     keep,
+    stop() {
+      away();
+      clearTimeout(timer);
+    },
     /* so many minutes of focus are over */
     worked(minutes) {
       const day = dayKey(now());

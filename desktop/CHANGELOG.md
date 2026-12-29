@@ -32,6 +32,7 @@
 - Fixed: in the window of a picture everything jumped each time you pressed **Copy**, **Share** or **Save**, and **Discard this picture** was gone for a moment. What it says has a place of its own now, and nothing moves.
 - Fixed: somebody took a picture, stood there and waited, and no question came. It comes now also when they had a long way to the camera, when whoever took it has gone in somewhere, when you had the panel open, and while a hat lies upside down on the ground. When they are called away before they press the button, somebody else or the bird takes the picture.
 - Fixed: on wide pictures and in wide views, pieces of a window or a sliding door no longer turn up on the wrong side of the wall. This was in the rooms of Rollo, Bruno, Gus, Nimbo and Nook.
+- The cover of the book says that a new picture is in it when you haven't kept any yet. It used to say that there was nothing.
 - **Pictures show what happened.** Many of them were taken a moment too early or too late, so you saw somebody running and not how they fell. The best part of a scene decides now, whatever belongs to it is in the picture (the goal, the gate, the ice, the bridge), and what is far apart moves closer together.
 - **Light and effects are in.** When a scene makes it dark, puts somebody in a spotlight, floods the room or lets lights go round, the picture and the film have it too.
 - **Films show all of it,** from the first moment of a scene to its last.

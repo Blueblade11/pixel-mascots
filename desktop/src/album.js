@@ -20,18 +20,20 @@ import {
   paperPages,
   pose,
   printBook,
+  whole,
   shelves,
   wardrobe,
 } from './pictures/book.js';
 import { ONE, onePage } from './pictures/one.js';
 import { spreadsOf, thanksPages } from './pictures/thanks.js';
+import { breaks } from './flat/breaks.js';
 import { roomOf, swingOne, swingOpen, turnOne, turnPage } from './pictures/turn.js';
 import { seasonAt } from './pictures/backdrop.js';
 import { canFilm, keepSound, lead, packSound } from './movie.js';
 import { begins } from './tape.js';
+import { longDate, monthYear } from './dates.js';
 import { dayKey, spelled } from './diary.js';
 import { issueOf } from './issue.js';
-import { WORDS } from './words.js';
 import { BIRD } from './reporter.js';
 import { LINKS, signed } from '../../plugin/src/tips.js';
 import { cardsOf, daysOf, newsOf, wideAsPhoto } from './shelves.js';
@@ -69,10 +71,31 @@ const image = src =>
   });
 
 const MAIL = ['postcard', 'airmail'];
-/* room(): { w, h } of the screen it is on   ours: the mascots everybody has   called(): your name, for airmail
-   moments: the last seconds (moments.js)   thanks: who left a tip (thanks.js) */
-export function createAlbum({ React, store, desktop, moments, shares, thanks, t, room, ours, called, changed = () => {} }) {
-  const h = React.createElement;
+/* room(): { w, h } of the screen it is on   moments: the last seconds (moments.js)   stills: only those can be copied here
+   Only the desktop app has all of these: ours: the mascots everybody has, and called(): your name, for airmail   thanks: who left
+   a tip (thanks.js)   news: there is a newspaper for every month
+   copies: whether there is a way to the clipboard at all
+   Where there is no page there is no React either, and src/flat/book.js puts it on the screen: then a picture is only drawn when
+   somebody looks at it (later), and only a few are at hand (cached) */
+export function createAlbum({
+  React,
+  store,
+  desktop,
+  moments,
+  shares,
+  thanks,
+  ours = [],
+  called = () => '',
+  news = false,
+  stills,
+  copies = true,
+  later,
+  cached = CACHED,
+  t,
+  room,
+  changed = () => {},
+}) {
+  const h = React?.createElement;
   const takerOf = (id, first) => (id === BIRD ? t(first ? 'shot_Bird' : 'shot_bird') : store.nameOf(id));
   let book = { moments: [], days: {} },
     view = null, // what is open: { tab, i, who, take, sure, note } or { shots, … }
@@ -80,9 +103,15 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     place = null, // where the book stood before it was opened
     tell = () => {};
   const films = new Map();
-  const loaded = desktop.book().then(b => {
-    if (b) book = b;
-  });
+  let edits = 0; // how often it was changed in here
+  const refresh = async () => {
+      const n = edits,
+        b = await desktop.book();
+      if (!b || n !== edits) return; // what is in here is newer
+      book = b;
+      changed();
+    },
+    loaded = refresh();
 
   /* ---- what is in the book ---- */
   async function drawn(id) {
@@ -96,7 +125,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       });
       f.catch(() => films.delete(id));
       films.set(id, f);
-      if (films.size > CACHED) films.delete(films.keys().next().value);
+      if (films.size > cached) films.delete(films.keys().next().value);
     }
     return films.get(id).catch(() => null);
   }
@@ -116,10 +145,12 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   const kept = () => book.moments.filter(m => !m.waits),
     stillOf = (m, f) => Math.min(f.cuts.length - 1, m.pic ?? f.still);
   const writeDay = (day, value) => {
+    edits++;
     book = { ...book, days: { ...book.days, [day]: { note: '', lines: [], minutes: 0, ...book.days[day], ...value } } };
     desktop.say('book', 'day', day, value);
   };
   const change = (id, value) => {
+    edits++;
     book = { ...book, moments: book.moments.map(m => (m.id === id ? { ...m, ...value } : m)) };
     desktop.say('book', 'change', id, value);
   };
@@ -165,22 +196,20 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   };
   const formOf = (r, as) => (as === 'airmail' && !visitOf(r) ? 'postcard' : as),
     lay = (r, as, low, issue) => pictures.layOut(r, formOf(r, as), { ...outfit(r, as), low, issue });
-  const dateOf = at => {
-    const d = new Date(at);
-    return `${d.getDate()} ${t(`mon_${d.getMonth()}`)} ${d.getFullYear()}`;
-  };
-  const whenOf = r => `${dateOf(r.at)}, ${new Date(r.at).toTimeString().slice(0, 5)}`;
+  const whenOf = r => `${longDate(r.at)}, ${new Date(r.at).toTimeString().slice(0, 5)}`;
 
   /* ---- the pages ---- */
   function drawCover() {
     const l = kept(),
+      asks = book.moments.length, // with nothing kept yet these all wait for an answer
       eggs = l.filter(m => m.kind === 'egg').length;
+    const none = !asks ? t('book_empty') : t(asks > 1 ? 'book_new_n' : 'book_new_1', { n: asks });
     const all = store.met.map(id => store.pack(id)).filter(Boolean);
     return cover(
       {
         name: t('book_name'),
-        count: !l.length ? t('book_empty') : l.length === 1 ? t('book_count_1') : t('book_count', { n: l.length, eggs }),
-        since: l.length ? t('book_since', { day: dateOf(Math.min(...l.map(m => m.at))) }) : t('book_hint'),
+        count: !l.length ? none : l.length === 1 ? t('book_count_1') : t('book_count', { n: l.length, eggs }),
+        since: l.length ? t('book_since', { day: longDate(Math.min(...l.map(m => m.at))) }) : t('book_hint'),
         crew: {
           view(w, hi) {
             /* in rows, the large ones behind, and nobody in front of a face */
@@ -212,7 +241,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     );
   }
   const spreads = () => {
-    const l = daysOf(book, dayKey, Date.now());
+    const l = daysOf(book, dayKey, news ? Date.now() : 0);
     return l.length ? l : [{ day: dayKey(Date.now()), moments: [] }];
   };
   /* What is new, apart from what is on the page you look at. at: that page */
@@ -229,6 +258,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       far = l.filter(x => !here(x) && !x.guest),
       mine = far.filter(x => at && x.tab === at.tab && (x.tab === 'days' || x.who === at.who));
     return {
+      tabs: TABS.filter(k => k !== 'thanks' || thanks),
       all: l,
       here: l.filter(here),
       days: far.filter(x => x.tab === 'days').length,
@@ -276,6 +306,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     for (const [n, m] of l.entries()) {
       const f = await film(m.id);
       if (!f) continue;
+      await pause?.();
       const cut = f.cuts[stillOf(m, f)];
       stuck.push({
         id: m.id,
@@ -288,37 +319,37 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
         card: n === 2 && { laid: lay(m, 'card'), cut },
       });
     }
+    await pause?.();
     const often = l.map(m => m.by).sort((a, b) => l.filter(m => m.by === b).length - l.filter(m => m.by === a).length)[0],
       pack = store.pack(often || store.met[0]);
     v.i = i;
     v.day = day;
     v.note = kept?.note || '';
     v.first = first;
-    return dayPages(
-      {
-        at,
-        under: `${dateOf(at)}, ${t(`in_${seasonAt(at)}`)}`,
-        page: i * 2 + 1,
-        half: narrow(),
-        season: seasonAt(at),
-        feet: often,
-        moments: stuck,
-        lines: first
-          ? [...(kept?.lines || []), ...(kept?.minutes ? [['time', t('book_worked', { time: spelled(kept.minutes, t) })]] : [])]
-          : [],
-        sits: pack && pose(pack, 'idle', 4, store.wears(pack)),
-        first,
-        turns: [i > 0, i < all.length - 1],
-        news: newIn({ tab: 'days', i }),
-      },
-      t,
+    return drawnBy(
+      dayPages(
+        {
+          at,
+          under: `${longDate(at)}, ${t(`in_${seasonAt(at)}`)}`,
+          page: i * 2 + 1,
+          half: narrow(),
+          season: seasonAt(at),
+          feet: often,
+          moments: stuck,
+          lines: first
+            ? [...(kept?.lines || []), ...(kept?.minutes ? [['time', t('book_worked', { time: spelled(kept.minutes, t) })]] : [])]
+            : [],
+          sits: pack && pose(pack, 'idle', 4, store.wears(pack)),
+          first,
+          turns: [i > 0, i < all.length - 1],
+          news: newIn({ tab: 'days', i }),
+        },
+        t,
+      ),
     );
   }
   /* ---- the newspaper of a month ---- */
-  const monthName = month => {
-    const [y, m] = month.split('-');
-    return `${t(`mon_${m - 1}`)} ${y}`;
-  };
+  const monthName = month => monthYear(`${month}-15T12:00`);
   const some = (key, n, o) => t(n === 1 ? `${key}_1` : key, { n, ...o });
   const short = day => `${day.slice(8)}/${day.slice(5, 7)}`;
   const issueFor = async (month, lost = []) => {
@@ -341,7 +372,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       wornBy = ([id, wear]) => pictures.wornBy(store.pack(id), wear),
       headOf = (w, id, wear, colour) => head(store.pack(id), w, 56, wear, colour ?? undefined),
       star = looks[Math.floor(any() * looks.length)]?.[0] || lead.by,
-      ads = store.met.filter(id => `paper_ad_${id}` in WORDS),
+      ads = store.met.filter(id => t(`paper_ad_${id}`) !== `paper_ad_${id}`),
       /* two of them, each from somebody else. In a quiet month there is room for both */
       adOf = () => {
         const [id] = ads.length ? ads.splice(Math.floor(any() * ads.length), 1) : [],
@@ -407,19 +438,21 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     }
     const inside = pictures.paper.inside({ issue: it, stories });
     stories.forEach((s, n) => (s.picture = pictures.paper.story(s.cut, s.m, pictures.lookOf(s.m), inside.room[n])));
-    return paperPages(
-      {
-        month,
-        front: { laid: lay(it.lead, 'paper', true, it), cut: it.film.cuts[stillOf(it.lead, it.film)] },
-        inside: { print: inside, stories },
-        name: t('paper_open', { month: it.month }),
-        page: i * 2 + 1,
-        half: narrow(),
-        turns: [i > 0, i < all.length - 1],
-        fresh: all[i].fresh || shown.has(month),
-        news: newIn({ tab: 'days', i }),
-      },
-      t,
+    return drawnBy(
+      paperPages(
+        {
+          month,
+          front: { laid: lay(it.lead, 'paper', true, it), cut: it.film.cuts[stillOf(it.lead, it.film)] },
+          inside: { print: inside, stories },
+          name: t('paper_open', { month: it.month }),
+          page: i * 2 + 1,
+          half: narrow(),
+          turns: [i > 0, i < all.length - 1],
+          fresh: all[i].fresh || shown.has(month),
+          news: newIn({ tab: 'days', i }),
+        },
+        t,
+      ),
     );
   }
   /* by itself, large, to send it to somebody */
@@ -441,8 +474,11 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       cut: f.cuts[at],
       name: it.name,
       under: `${it.month}, ${it.nr}`,
-      rows: [choices(v, lead)[1], ...(others.length > 1 ? [[t('paper_lead'), others, lead.id, id => ({ lead: id })]] : [])],
-      keys: sends(1, true),
+      rows: [
+        (await choices(v, lead))[1],
+        ...(others.length > 1 ? [[t('paper_lead'), others, lead.id, id => ({ lead: id })]] : []),
+      ],
+      keys: sends(1, true, v.moving),
       says: word ? wrap(word) : null,
       lines: linesOf(v, quiet),
       close: { close: true },
@@ -487,26 +523,29 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     };
     const slots = await Promise.all(eggs.map(s => s && (s.m ? card(s.m) : shape(s)))),
       others = await Promise.all(rest.map(m => m && card(m)));
-    return cardPages(
-      {
-        who: {
-          ...who,
-          got,
-          all: pack.secrets.length,
-          count: t('book_eggs', { n: got, all: pack.secrets.length }),
-          rest: t(more > 1 ? 'book_more' : `book_more_${more}`, { n: more, name: who.name }),
+    return drawnBy(
+      cardPages(
+        {
+          who: {
+            ...who,
+            got,
+            all: pack.secrets.length,
+            count: t('book_eggs', { n: got, all: pack.secrets.length }),
+            rest: t(more > 1 ? 'book_more' : `book_more_${more}`, { n: more, name: who.name }),
+          },
+          crew,
+          slots,
+          kept: others,
+          page: i * 2 + 1,
+          turns: [i > 0, i < all.length - 1],
+          half: narrow(),
+          news: newIn({ tab: 'cards', who: who.id, i }),
         },
-        crew,
-        slots,
-        kept: others,
-        page: i * 2 + 1,
-        turns: [i > 0, i < all.length - 1],
-        half: narrow(),
-        news: newIn({ tab: 'cards', who: who.id, i }),
-      },
-      t,
+        t,
+      ),
     );
   }
+  let pause = null; // see drawnBy
   const AS = ['postcard', 'airmail', 'photo', 'card'];
   /* everybody who left a tip */
   function drawThanks(v) {
@@ -514,41 +553,47 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       i = Math.max(0, Math.min(spreadsOf(donors.length) - 1, v.i || 0));
     v.i = i;
     thanks.look();
-    return thanksPages(
-      {
-        donors,
-        packs: signed(store.packs),
-        i,
-        says: known ? [] : wrap(t(store.settings.updates ? 'thanks_soon' : 'thanks_off')),
-        half: narrow(),
-        news: newIn({ tab: 'thanks', i }),
-      },
-      t,
+    return drawnBy(
+      thanksPages(
+        {
+          donors,
+          packs: signed(store.packs),
+          i,
+          says: known ? [] : wrap(t(store.settings.updates ? 'thanks_soon' : 'thanks_off')),
+          half: narrow(),
+          news: newIn({ tab: 'thanks', i }),
+        },
+        t,
+      ),
     );
   }
   /* only what is yours. Where it can have been: at home with anybody who is in it, on the meadow, and wherever a trip was paid for */
   const small = new Map();
-  const placesOf = r => {
+  const placesOf = async r => {
     const all = r.who.filter(id => store.pack(id)).flatMap(id => store.backs(id).filter(x => x.open)),
       order = ['place', 'room', 'meadow', 'trip', 'reward'],
       scenes = [...all].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)).map(x => x.scene),
       { season, dark } = pictures.lookOf(r);
-    return [...new Set(scenes)].map(scene => {
+    const out = [];
+    for (const scene of new Set(scenes)) {
       const key = [scene, season, dark].join();
       if (!small.has(key)) small.set(key, pictures.backdrop({ w: 80, h: 46, feet: 41, scene, season, dark }));
-      return [scene, placeOf(scene), small.get(key)];
-    });
+      out.push([scene, placeOf(scene), small.get(key)]);
+      await pause?.();
+    }
+    return out;
   };
   /* A moment that lives from what you hear can go out as a video. One in the book has its sound with it, and of the last seconds
      it is still on the tape */
-  const sounds = v => canFilm() && (v.shots ? moments.tape.music(v.shots[v.from].t, v.shots[v.to].t) : !!v.rec?.sound);
+  const sounds = v =>
+    !!moments.tape && canFilm() && (v.shots ? moments.tape.music(v.shots[v.from].t, v.shots[v.to].t) : !!v.rec?.sound);
   /* a film of moment i, with what it sounded like. What comes before the music isn't in the video, so most of the pictures are of
      what comes after */
   const filmed = async o => {
     let x = null,
       at = 0;
     try {
-      x = canFilm() && (await moments.tape.play(...pictures.spanOf(o.list, o.i)));
+      x = moments.tape && canFilm() && (await moments.tape.play(...pictures.spanOf(o.list, o.i)));
       if (x) at = begins([x.getChannelData(0)]);
     } catch (e) {
       console.error(e); // then there is a picture all the same
@@ -565,7 +610,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   };
   /* your own speakers may be silent, and the video isn't: you should know before you send it */
   const hushed = v => (v.moving === 'sound' && !(store.settings.sound && store.settings.volume > 0) ? t('talkingHush') : '');
-  const choices = (v, r) => [
+  const choices = async (v, r) => [
     [t('book_as'), AS.filter(a => a !== 'airmail' || visitOf(r)).map(a => [a, t(`as_${a}`)]), v.as, as => ({ as })],
     [
       t('book_picture'),
@@ -577,7 +622,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       moving => ({ moving }),
     ],
     /* an easter egg with a scene of its own stays there */
-    ...(pictures.lookOf(r).stage ? [] : [[t('book_where'), placesOf(r), pictures.lookOf(r).scene, place => ({ place })]]),
+    ...(pictures.lookOf(r).stage ? [] : [[t('book_where'), await placesOf(r), pictures.lookOf(r).scene, place => ({ place })]]),
   ];
   const wrap = text => {
     const out = [''];
@@ -601,7 +646,9 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
         ...(v.shots ? ['keptIn', 'keptNot'] : []),
         ...(sounds(v) ? ['talkingHush'] : []),
       ];
-    return Math.max(...[quiet, t('savedAs', { file: calledOf(v) + ext }), ...all.map(k => t(k))].map(x => wrap(x || '').length));
+    return Math.max(
+      ...[quiet, t('savedAs', { file: `Downloads/${calledOf(v)}${ext}` }), ...all.map(k => t(k))].map(x => wrap(x || '').length),
+    );
   };
   /* who can be dressed in it, and what they wear: [id, name, where they are, wear, colour, what there is to choose from] */
   async function peopleOf(m, f, at) {
@@ -631,8 +678,8 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   };
   /* the ways out of here, on so much of the row. first: they are what the window is for */
   const keep = shares ? 0.4 : 0.52;
-  const sends = (room, first) => {
-    const l = [...(shares ? ['share'] : []), 'copy', 'save'];
+  const sends = (room, first, moving) => {
+    const l = [...(shares ? ['share'] : []), ...(!copies || (stills && moving) ? [] : ['copy']), 'save'];
     return l.map((k, i) => [t(k), { [k]: true }, room / l.length, !!first && !i]);
   };
   /* somebody chooses what one of them wears in it */
@@ -719,7 +766,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       name: m.name,
       under: `${m.names[0]}${m.names.length > 1 ? ` +${m.names.length - 1}` : ''}, ${whenOf(m)}`,
       rows: [
-        ...choices(v, m),
+        ...(await choices(v, m)),
         ...(people.length
           ? [
               [
@@ -737,7 +784,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
           : []),
       ],
       people,
-      keys: m.waits ? [[t('keepIn'), { yes: true }, keep, true], ...sends(1 - keep)] : sends(1, true),
+      keys: m.waits ? [[t('keepIn'), { yes: true }, keep, true], ...sends(1 - keep, false, v.moving)] : sends(1, true, v.moving),
       more: [t(v.sure ? 'book_sure' : 'book_toss'), { remove: true }],
       says: word ? wrap(word) : null,
       lines: linesOf(v, quiet),
@@ -751,14 +798,17 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     });
   }
   /* the window that keeps one: v.shots are the last seconds as they were when you pressed */
-  function drawKeep(v) {
+  async function drawKeep(v) {
     const r = (v.rec = v.recs[v.at] ||= pictures.take({ list: v.shots, i: v.at, only: v.only, store, now: v.now, film: false }));
     if (!r) return null;
     if (v.place) r.back = v.place;
+    await pause?.();
     v.laid = lay(r, v.as);
+    await pause?.();
     if (!v.thumbs || v.where !== r.back) {
       v.where = r.back;
       v.thumbs = pictures.thumbs({ list: v.shots, at: v.at, only: v.only, from: v.from, to: v.to, n: THUMBS, look: r });
+      await pause?.();
     }
     const quiet = hushed(v) || (v.as === 'card' ? t(`keep_${r.kind}`) : ''),
       word = says || quiet;
@@ -768,10 +818,10 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       cut: r.cuts[r.still],
       name: t('keepNow'),
       under: `${r.names[0]}${r.names.length > 1 ? ` +${r.names.length - 1}` : ''}, ${whenOf(r)}`,
-      rows: choices(v, r),
+      rows: await choices(v, r),
       keys: [
         v.kept ? [t('book_open'), { open: true }, keep, true] : [t('keepIn'), { keep: true }, keep, true],
-        ...sends(1 - keep),
+        ...sends(1 - keep, false, v.moving),
       ],
       more: v.kept ? null : [t('book_toss'), { close: true }],
       says: word ? wrap(word) : null,
@@ -786,6 +836,30 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     });
   }
 
+  /* steps: how a page is drawn, bit by bit. Only a place without a browser takes a break in between */
+  const drawnBy = async steps => {
+    if (!pause) return whole(steps);
+    for (;;) {
+      const { done, value } = steps.next();
+      if (done) return value;
+      await pause();
+    }
+  };
+  const drawAny = v =>
+    v.shots
+      ? drawKeep(v)
+      : v.take
+        ? drawTaken(v)
+        : v.paper
+          ? drawPaper(v)
+          : v.tab === 'cards'
+            ? drawCards(v)
+            : v.tab === 'days'
+              ? drawDays(v)
+              : v.tab === 'thanks'
+                ? drawThanks(v)
+                : drawCover();
+
   /* ---- what the buttons do ---- */
   let leaves = null; // moves it off the screen
   const go = (next, word = '') => {
@@ -793,7 +867,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     view = next;
     tell();
   };
-  const asked = v => ({ list: v.shots, i: v.at, only: v.only, store, now: v.now, film: true }),
+  const asked = v => ({ list: v.shots, i: v.at, only: v.only, store, now: v.now, film: true, later }),
     placed = (v, r) => r && { ...r, back: v.place || r.back };
   const full = v => (v.shots ? placed(v, pictures.take(asked(v))) : v.rec),
     loud = async v => (v.shots ? placed(v, await filmed(asked(v))) : v.rec);
@@ -805,11 +879,11 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     return moving ? pictures.moving(r, as, o) : pictures.png(r, formOf(r, as), o);
   };
   /* dragging goes over many of them: only where it stops is written down */
-  let later = 0;
+  let writes = 0;
   const choose = (id, pic) => {
     book = { ...book, moments: book.moments.map(m => (m.id === id ? { ...m, pic } : m)) };
-    clearTimeout(later);
-    later = setTimeout(() => change(id, { pic }), 300);
+    clearTimeout(writes);
+    writes = setTimeout(() => change(id, { pic }), 300);
   };
   const calledOf = v =>
     v.paper ? `${t('paper_name')}, ${monthName(v.paper)}` : `${v.rec.names[0]}, ${v.rec.name} ${dayKey(v.rec.at)}`;
@@ -885,6 +959,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
           ok = await desktop.store({ ...m, cuts: cuts.map(c => c.toDataURL()) });
         if (ok) {
           const { ms, still, poses, dark, sound, ...plain } = m;
+          edits++;
           book = { ...book, moments: [...book.moments, plain] };
           changed();
         }
@@ -931,6 +1006,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   function settle(id, yes) {
     if (yes) change(id, { waits: false });
     else {
+      edits++;
       book = { ...book, moments: book.moments.filter(m => m.id !== id) };
       films.delete(id);
       desktop.say('book', 'remove', id);
@@ -996,10 +1072,25 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   const turned = (all, side) => ({ ...all, side, ...onePage(all.both, all.whole, all.fine, side, t) });
   /* one picture and what can be done with it: side by side, or one below the other where that comes out larger */
   /* what can be done comes beside the picture, or below it where it is larger that way or would hang over the side */
-  const fits = (draw, it) => {
-    const [beside, below] = [draw(it), draw({ ...it, below: true })],
+  const fits = async (draw, it) => {
+    await pause?.();
+    const beside = draw(it);
+    await pause?.();
+    const below = draw({ ...it, below: true }),
       [a, b] = [beside, below].map(p => sizeOf(p.w, p.h));
     return b > a || (b === a && beside.w * a > room().w) ? below : beside;
+  };
+  /* what comes on the screen. b: what is there now   first: which page comes first where both don't fit: 0 left, 1 right */
+  const printed = function* (v, p, b, first) {
+    const half = p.w === BOOK.w && narrow(),
+      k = sizeOf(half ? ONE : p.w, p.h),
+      fine = Math.ceil(k * (window.devicePixelRatio || 1)),
+      all = { v, p, k, half, fine, book: p.w === BOOK.w, both: p, picture: yield* printBook(p, fine) };
+    yield;
+    if (!half) return all;
+    /* a day begins on the left one and so do the easter eggs. What was only changed stays where it is */
+    const same = b?.half && b.v.tab === v.tab && b.v.who === v.who && b.v.i === v.i;
+    return turned({ ...all, whole: all.picture }, same ? b.side : first);
   };
   function View() {
     const [, again] = React.useReducer(n => n + 1, 0),
@@ -1029,33 +1120,13 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       }
       (async () => {
         await Promise.all([loaded, pictures.ready()]);
-        const p = v.shots
-          ? drawKeep(v)
-          : v.take
-            ? await drawTaken(v)
-            : v.paper
-              ? await drawPaper(v)
-              : v.tab === 'cards'
-                ? await drawCards(v)
-                : v.tab === 'days'
-                  ? await drawDays(v)
-                  : v.tab === 'thanks'
-                    ? drawThanks(v)
-                    : drawCover();
+        const p = await drawAny(v);
         if (n !== run.current) return;
         if (!p) return go(v.back || null);
         v.print = p;
-        const half = p.w === BOOK.w && narrow(),
-          k = sizeOf(half ? ONE : p.w, p.h),
-          d = window.devicePixelRatio || 1,
-          fine = Math.ceil(k * d);
-        const all = { v, p, k, half, fine, book: p.w === BOOK.w, both: p, picture: printBook(p, fine) },
-          b = was.current;
-        if (!half) return set(all);
-        /* a day begins on the left one and so do the easter eggs. What was only changed stays where it is */
-        const same = b?.half && b.v.tab === v.tab && b.v.who === v.who && b.v.i === v.i;
-        set(turned({ ...all, whole: all.picture }, same ? b.side : first.current));
-        first.current = 0;
+        const all = whole(printed(v, p, was.current, first.current));
+        set(all);
+        if (all.half) first.current = 0;
       })().catch(e => {
         console.error(e);
         go(null);
@@ -1139,6 +1210,10 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       if (!done) was.current = null;
       if (done) root.current?.focus({ preventScroll: true });
     }, [!!done]);
+    /* what you pressed may be gone, and the keys are still for the book */
+    React.useEffect(() => {
+      if (done && document.activeElement === document.body) root.current?.focus({ preventScroll: true });
+    }, [done]);
     if (!v || !done) return null;
     const { p, k, half, side, book } = done,
       { w } = p;
@@ -1156,14 +1231,8 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       }
       const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
       if (!by || /TEXTAREA|INPUT/.test(e.target.tagName)) return undefined;
-      if (v.to > v.from) return move(v.at + by);
+      if (v.to > v.from) return move(v, v.at + by);
       return step(by);
-    };
-    const move = at => {
-      const to = Math.max(v.from, Math.min(v.to, Math.round(at)));
-      if (to === v.at) return;
-      if (v.take) choose(v.take, to);
-      go({ ...v, at: to, kept: false });
     };
     const drag = e => {
       if (!(e.buttons & 1) && e.type !== 'pointerdown') return;
@@ -1171,10 +1240,10 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       const b = e.currentTarget.getBoundingClientRect(),
         each = 1 / THUMBS,
         f = ((e.clientX - b.left) / b.width - each / 2) / (1 - each);
-      move(v.from + f * (v.to - v.from));
+      move(v, v.from + f * (v.to - v.from));
     };
     /* the picture itself, to drag out of here. Whoever can be dressed lies on top of it and takes it along */
-    const lie = v.laid && !v.dress && p.lies[0],
+    const lie = desktop.hold && v.laid && !v.dress && p.lies[0],
       out = lie && { x: lie.x, y: lie.y, w: v.laid.print.w, h: v.laid.print.h };
     const pulls = async e => {
       e.preventDefault();
@@ -1340,8 +1409,40 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       book && shut({ top: 44 * k - 40, right: half ? 0 : (BOOK.w - 700) * k }),
     );
   }
+  /* another one of the pictures it is made of */
+  const move = (v, at) => {
+    const to = Math.max(v.from, Math.min(v.to, Math.round(at)));
+    if (to === v.at) return;
+    if (v.take) choose(v.take, to);
+    go({ ...v, at: to, kept: false });
+  };
   return {
     View,
+    /* for src/flat/book.js, which shows it without a page */
+    flat: {
+      /* b: what is on the screen now. Gives null when there is nothing to draw */
+      async draw(v, b, first) {
+        await Promise.all([loaded, pictures.ready()]);
+        pause = breaks(r => setTimeout(r));
+        const p = await drawAny(v);
+        await pause();
+        return p && drawnBy(printed(v, (v.print = p), b, first));
+      },
+      does,
+      move,
+      see,
+      turned,
+      writeDay,
+      get view() {
+        return view;
+      },
+      get says() {
+        return says;
+      },
+      hear: fn => (tell = fn),
+      /* gone from the screen without a word: there was nothing to draw */
+      lost: v => go(v.back || null),
+    },
     close,
     get open() {
       return !!view;
@@ -1360,14 +1461,16 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       return new Set(newIn().all.map(x => x.id)).size;
     },
     writeDay,
+    fit: () => view && go({ ...view }), // the window has another size
     loaded,
+    refresh, // another window may have changed it
     /* Somebody took a picture: the best of the last seconds, or the last one. It is written down at once, so nothing is lost when you
        aren't looking */
     async shoot({ by, shots, on, last, first }) {
       await Promise.all([loaded, pictures.ready()]);
       const k = pick(shots, on?.by);
       if (!k) return null;
-      const r = await filmed({ list: shots, i: last ? shots.length - 1 : k.at, only: on?.by, store, now: new Date() });
+      const r = await filmed({ list: shots, i: last ? shots.length - 1 : k.at, only: on?.by, store, now: new Date(), later });
       if (!r) return null;
       const { span: _, ...rest } = r,
         { cuts, ms, still, poses, dark, sound, ...plain } = {
@@ -1382,8 +1485,9 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
         },
         ok = await desktop.store({ ...plain, ms, still, poses, dark, sound, cuts: cuts.map(c => c.toDataURL()) });
       if (!ok) return null;
+      edits++;
       book = { ...book, moments: [...book.moments, plain] };
-      films.set(plain.id, Promise.resolve({ cuts, ms, still, poses, dark, sound }));
+      if (!later) films.set(plain.id, Promise.resolve({ cuts, ms, still, poses, dark, sound }));
       const waits = book.moments.filter(m => m.waits && !m.first);
       if (waits.length > WAITING) settle(waits[0].id, false);
       changed();
@@ -1415,7 +1519,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
               ],
         }),
         e = document.createElement('div'),
-        c = printBook(p, Math.max(1, Math.round(k * d)));
+        c = whole(printBook(p, Math.max(1, Math.round(k * d))));
       e.className = 'pxm-asked';
       e.setAttribute('role', 'dialog');
       e.setAttribute('aria-label', word);
@@ -1470,6 +1574,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       const all = { ...m, id: newId(), fresh: true, diary: true };
       if (!(await desktop.store({ ...all, cuts: m.cuts.map(c => c.toDataURL()) }))) return false;
       const { ms, still, cuts, ...plain } = all;
+      edits++;
       book = { ...book, moments: [...book.moments, plain] };
       changed();
       return true;

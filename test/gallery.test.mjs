@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { gallery } from '../desktop/main/gallery.js';
+import { whole } from '../desktop/src/pictures/book.js';
 import { spreadsOf, thanksPages } from '../desktop/src/pictures/thanks.js';
 import { createThanks } from '../desktop/src/thanks.js';
 import { packs } from '../dist/pixel-mascots.mjs';
@@ -382,7 +383,7 @@ test('in the book everybody has one frame, in order, and the last one is free', 
   globalThis.document ??= { createElement: () => ({ getContext: () => c }) };
   globalThis.ImageData ??= class {};
   const t = (k, x) => (x ? `${k} ${x.name}` : k),
-    pages = (donors, i, says = []) => thanksPages({ donors, packs, i, says, half: false }, t);
+    pages = (donors, i, says = []) => whole(thanksPages({ donors, packs, i, says, half: false }, t));
   for (const n of [0, 1, 9, 10, 27, 28, 60]) {
     const donors = clean({ donors: some(n) }),
       all = Array.from({ length: spreadsOf(n) }, (_, i) => pages(donors, i).names);

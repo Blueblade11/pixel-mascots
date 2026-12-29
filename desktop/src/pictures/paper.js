@@ -142,9 +142,10 @@ export function inside({ issue, stories }) {
 /* the small picture of another moment on it, as large as it is drawn from far away */
 export function story(cut, { box: b, ground }, look, { w, h }) {
   const s = [1, 1.5, 2, 3].find(q => b[2] - b[0] <= (w - 4) * q && ground - b[1] <= (h - 10) * q) || 3,
-    { under, dx, dy } = behind(w * s, h * s, Math.round((h - 7) * s), { box: b, ground }, look),
+    [wide, high] = [Math.round(w * s), Math.round(h * s)], // half a pixel would be no picture at all
+    { under, dx, dy } = behind(wide, high, Math.round((h - 7) * s), { box: b, ground }, look),
     x = under.getContext('2d');
-  dim(x, cut, w * s, h * s);
+  dim(x, cut, wide, high);
   x.drawImage(cut, dx, dy);
   return under;
 }
