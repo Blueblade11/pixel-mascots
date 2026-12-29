@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Your own name.** Under **Friends** in the panel you can type the name you go by. Your friends see it over your mascot unless they call you something else, and so do their friends in the same room, who only saw "Somebody's" until now. It stands on your cards by airmail, too. Without a name everything stays as it was.
+- **Choose who goes along.** Everybody who lives with you stands under **Friends › Who goes along**. Pick one that isn't out right now, and it comes out for it.
+- Fixed: with three or more in a room, a scene for two could show another partner on each screen, and a race could begin a second or two apart.
+
 ## 0.4.0
 
 - **Bruno has a tub, and Salty a campfire.** They stay on the desktop, like Gus's nest. Bruno's bird flies off, dives and hauls the tub up on a rope, all by itself, and there is room in the warm water for one more. Salty's whole camp comes out of his hat: a log, stones, wood, a kettle. The others sit down around the fire, and he toasts a marshmallow for each of them. Click it to get in or out, drag it somewhere else with everybody in it, right-click and it is packed up. There are never more than two of these things at once.

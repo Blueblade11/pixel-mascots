@@ -115,6 +115,7 @@ async function begin() {
     ours: [...packs],
     say,
     desktop,
+    called: () => own.called,
     focus: {
       get on() {
         return !!focus?.on;
