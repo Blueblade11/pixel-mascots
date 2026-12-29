@@ -59,6 +59,7 @@ export const SCENES = {
   squatter: 'That is my nest!',
   court: 'At court',
   dragon: 'The knight and the dragon',
+  tornmap: 'The torn map',
 };
 /* and what one of them does alone, by the name of the animation */
 const ALONE = [

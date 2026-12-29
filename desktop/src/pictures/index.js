@@ -14,6 +14,7 @@ import { show } from './show.js';
 
 export * as paper from './paper.js';
 export * as book from './book.js';
+export { storyPages } from './story.js';
 export * as little from './little.js';
 export * as clothes from './clothes.js';
 export * as airmail from './airmail.js';

@@ -187,6 +187,7 @@ export const around = (a, b) =>
 const SMALL = 114, // what fits on a card of the usual size
   NEAR = 60, // so far from who it is about something still belongs to it, in pixels of the drawing
   WIDE = 254,
+  LOOSE = 24,
   CLOSE = 0.4, // so much closer they may move for a selfie
   HIGH = 150; // what fits on the largest card
 
@@ -204,8 +205,9 @@ const keyBox = m =>
     ...m.crew.filter(c => m.on.key.includes(c.id)).map(c => boxAround(m, c)),
     ...m.parts.filter(p => p.key === m.on.run && p.fade !== 0).map(spot),
   ].reduce(around, null);
-/* what belongs in the picture, and the box around all of it */
-export function frame(m, only) {
+/* what belongs in the picture, and the box around all of it
+   stay: who is in the picture itself. In a moving one they don't leave because somebody jumps and takes up a little more room */
+export function frame(m, only, stay = []) {
   let who = cast(m, only),
     box = null;
   const key = keyBox(m),
@@ -222,7 +224,8 @@ export function frame(m, only) {
     box = key;
     for (const { c, b } of l) {
       const all = around(box, b);
-      if (c !== first && (all[2] - all[0] > WIDE || all[3] - all[1] > HIGH)) continue;
+      const more = stay.includes(c.id) ? LOOSE : 0;
+      if (c !== first && (all[2] - all[0] > WIDE + more || all[3] - all[1] > HIGH + more)) continue;
       box = all;
       who.push(c);
     }

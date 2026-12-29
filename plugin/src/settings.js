@@ -254,6 +254,7 @@ export function createSettings(kit) {
       ],
       progress: () => [
         tick('snail', t('snail'), snailLine(s.snail, PARCELS)),
+        s.story && tick('stories', t('stories'), t('storiesHelp')),
         tick('unlocked', t('unlocked'), t('unlockedHelp')),
         tick('snacks', t('earn')),
       ],

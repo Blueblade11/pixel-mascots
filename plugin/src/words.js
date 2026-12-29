@@ -431,6 +431,9 @@ export const WORDS = {
   snailNext: 'Bundle {next} has something in it that can’t be bought. You have had {had}.',
   snailOdds:
     'Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing comes twice, and at least one bundle in {sure} has something to keep.',
+  stories: 'Stories',
+  storiesHelp:
+    'Now and then an easter egg goes on: a story in small parts, one a day at most. What has happened so far is in the book.',
   hunger: 'Get peckish now and then',
   wishes: 'Wish for something now and then',
   earn: 'Earn snacks',

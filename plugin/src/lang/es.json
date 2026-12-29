@@ -422,6 +422,8 @@
     "snailDone": "Eso es todo por hoy. Mañana el caracol vuelve a ponerse en camino.",
     "snailNext": "El hatillo {next} trae algo que no se puede comprar. Hasta ahora has tenido {had}.",
     "snailOdds": "Siempre de {a} a {b} bocaditos. Además: monedas {coins} %, común {common} %, poco común {uncommon} %, raro {rare} %, épico {epic} %, legendario {legendary} %. Nada se repite, y al menos uno de cada {sure} hatillos trae algo para siempre.",
+    "stories": "Historias",
+    "storiesHelp": "A veces un easter egg continúa: una historia en partes pequeñas, una al día como mucho. Lo que ha pasado hasta ahora está en el libro.",
     "hunger": "Tener hambre de vez en cuando",
     "wishes": "Pedir un deseo de vez en cuando",
     "earn": "Ganar bocaditos",
@@ -1971,6 +1973,16 @@
     "Come on in": "Pasa, pasa",
     "That is my nest!": "¡Ese nido es mío!",
     "At court": "En la corte",
-    "The knight and the dragon": "El caballero y el dragón"
+    "The knight and the dragon": "El caballero y el dragón",
+    "What is this?": "¿Qué es esto?",
+    "Another piece!": "¡Otro trozo!",
+    "And one more!": "¡Y uno más!",
+    "Only one is missing!": "¡Solo falta uno!",
+    "The last one!": "¡El último!",
+    "It fits!": "¡Encaja!",
+    "Today we dig!": "¡Hoy cavamos!",
+    "Clonk?": "¿Clonc?",
+    "A hat for everybody!": "¡Un sombrero para cada uno!",
+    "The torn map": "El mapa roto"
   }
 }

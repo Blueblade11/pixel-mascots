@@ -86,6 +86,7 @@ async function begin() {
     emojis: true,
     elsewhere: away,
     snail: { runsOn: 30, hush: () => focus.on },
+    stories: { hush: () => focus.on },
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
     heard: () => !locked && !!desk.now?.at && !desk.now.full,
@@ -573,6 +574,7 @@ async function begin() {
     hush: () => focus.on || open,
     known: (id, egg) => !!store.save.pets?.[id]?.secrets?.includes(egg),
     pictured: on => album.pictured(on),
+    part: (on, shots, story) => album.shoot({ shots, on, story }),
     taken: x => asked.show(x),
     asking: () => asked.busy,
     missed: () => asked.missed,

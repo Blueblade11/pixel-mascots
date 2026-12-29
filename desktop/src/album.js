@@ -24,6 +24,7 @@ import {
   shelves,
   wardrobe,
 } from './pictures/book.js';
+import { SIDES as STORY_SIDES } from './pictures/story.js';
 import { ONE, onePage } from './pictures/one.js';
 import { spreadsOf, thanksPages } from './pictures/thanks.js';
 import { breaks } from './flat/breaks.js';
@@ -34,6 +35,7 @@ import { begins } from './tape.js';
 import { longDate, monthYear } from './dates.js';
 import { dayKey, spelled } from './diary.js';
 import { issueOf } from './issue.js';
+import { PARTS } from '../../player/story.js';
 import { BIRD } from './reporter.js';
 import { LINKS, signed } from '../../plugin/src/tips.js';
 import { cardsOf, daysOf, newsOf, wideAsPhoto } from './shelves.js';
@@ -44,12 +46,14 @@ const CACHED = 40, // moments whose pictures are at hand
   TURNS = 560, // ms for a page to go over
   OPENS = 700,
   RISES = 260;
+/* whoever finds a piece of the story for the first time has words of its own, `story_text_<id>` */
+const FINDERS = ['cobble', 'bruno', 'gus', 'moby', 'rollo', 'brick', 'nimbo', 'nook', 'noodle', 'mop', 'dunk', 'lump'];
 /* where a button lights up, see spot() in pictures/book.js */
 const lights = ({ lit, w, h }, k) =>
   lit && {
     '--lit': `${lit[0] * k}px ${lit[1] * k}px / ${(w - lit[0] - lit[2]) * k}px ${(h - lit[1] - lit[3]) * k}px`,
   };
-const TABS = ['days', 'cards', 'thanks']; // in the order they lie in it
+const TABS = ['days', 'cards', 'stories', 'thanks']; // in the order they lie in it
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLOURS = {
   gus: '#f2a23c',
@@ -244,6 +248,54 @@ export function createAlbum({
     const l = daysOf(book, dayKey, news ? Date.now() : 0);
     return l.length ? l : [{ day: dayKey(Date.now()), moments: [] }];
   };
+  /* ---- the story ---- */
+  /* what has been told of it, one after another, the end as well */
+  const told = () => {
+    const { story: s } = store;
+    return s ? [...s.parts, ...(s.end ? [s.end] : [])] : [];
+  };
+  /* Its picture. One that was told anew has others */
+  const partOf = (n, day) => kept().findLast(m => m.story === n && dayKey(m.at) === day);
+  function drawStories(v) {
+    const l = told();
+    if (!l.length) return null;
+    const n = l.length,
+      { by } = l[n - 1],
+      shown = seenOn(v, 'stories'),
+      news = newIn({ tab: 'stories', i: 0 }),
+      /* what somebody finds for the first time has words of its own */
+      own = n < PARTS && l.findIndex(p => p.by === by) === n - 1 && FINDERS.includes(by);
+    v.i = 0;
+    return drawnBy(
+      pictures.storyPages(
+        {
+          parts: l.map((p, i) => {
+            const pack = i < PARTS && (store.pack(p.by) || store.pack(store.met[0])),
+              m = partOf(i + 1, p.day),
+              id = `story ${i + 1}`;
+            return {
+              day: short(p.day),
+              ...(pack && { pack, wear: store.wears(pack) }),
+              take: m?.id,
+              name: m?.name,
+              fresh: news.here.some(x => x.id === id) || shown.has(id),
+            };
+          }),
+          pieces: PARTS,
+          words: {
+            map: t('story_map'),
+            title: t(`story_${n}`),
+            lines: t(`story_text_${own ? by : n}`, { name: store.nameOf(by) }).split('|'),
+            count: t('story_count', { n, all: PARTS }),
+            scribble: t('story_scribble'),
+          },
+          half: narrow(),
+          news,
+        },
+        t,
+      ),
+    );
+  }
   /* What is new, apart from what is on the page you look at. at: that page */
   const newIn = at => {
     const l = newsOf({
@@ -253,16 +305,18 @@ export function createAlbum({
         .map(id => store.pack(id))
         .filter(Boolean)
         .map(p => [p.id, p.secrets]),
+      story: { sides: told().map((_, i) => STORY_SIDES[i]), seen: store.story?.seen || 0 },
     });
-    const here = x => at && x.tab === at.tab && x.i === at.i && (x.tab === 'days' || x.who === at.who),
+    const here = x => at && x.tab === at.tab && x.i === at.i && (x.tab !== 'cards' || x.who === at.who),
       far = l.filter(x => !here(x) && !x.guest),
-      mine = far.filter(x => at && x.tab === at.tab && (x.tab === 'days' || x.who === at.who));
+      mine = far.filter(x => at && x.tab === at.tab && (x.tab !== 'cards' || x.who === at.who));
     return {
-      tabs: TABS.filter(k => k !== 'thanks' || thanks),
+      tabs: TABS.filter(k => (k !== 'thanks' || thanks) && (k !== 'stories' || told().length)),
       all: l,
       here: l.filter(here),
       days: far.filter(x => x.tab === 'days').length,
       cards: far.filter(x => x.tab === 'cards').length,
+      stories: far.filter(x => x.tab === 'stories').length,
       of: id => far.filter(x => x.who === id).length,
       back: mine.filter(x => x.i < at.i).length,
       on: mine.filter(x => x.i > at.i).length,
@@ -279,6 +333,12 @@ export function createAlbum({
     let any = false;
     for (const x of now) {
       here.splice(here.indexOf(x), 1);
+      if (x.tab === 'stories') {
+        v.shown.add(x.id);
+        store.readStory();
+        any = true;
+        continue;
+      }
       if (x.paper) {
         v.shown.add(x.id);
         writeDay(`${x.paper}-01`, { read: true });
@@ -856,9 +916,11 @@ export function createAlbum({
             ? drawCards(v)
             : v.tab === 'days'
               ? drawDays(v)
-              : v.tab === 'thanks'
-                ? drawThanks(v)
-                : drawCover();
+              : v.tab === 'stories'
+                ? drawStories(v)
+                : v.tab === 'thanks'
+                  ? drawThanks(v)
+                  : drawCover();
 
   /* ---- what the buttons do ---- */
   let leaves = null; // moves it off the screen
@@ -1090,7 +1152,7 @@ export function createAlbum({
     if (!half) return all;
     /* a day begins on the left one and so do the easter eggs. What was only changed stays where it is */
     const same = b?.half && b.v.tab === v.tab && b.v.who === v.who && b.v.i === v.i;
-    return turned({ ...all, whole: all.picture }, same ? b.side : first);
+    return turned({ ...all, whole: all.picture }, same ? b.side : (p.first ?? first));
   };
   function View() {
     const [, again] = React.useReducer(n => n + 1, 0),
@@ -1465,8 +1527,8 @@ export function createAlbum({
     loaded,
     refresh, // another window may have changed it
     /* Somebody took a picture: the best of the last seconds, or the last one. It is written down at once, so nothing is lost when you
-       aren't looking */
-    async shoot({ by, shots, on, last, first }) {
+       aren't looking. story: which part of it this is. That one stays, and lies only on the page of the story as something new */
+    async shoot({ by, shots, on, last, first, story }) {
       await Promise.all([loaded, pictures.ready()]);
       const k = pick(shots, on?.by);
       if (!k) return null;
@@ -1477,11 +1539,9 @@ export function createAlbum({
           ...rest,
           id: newId(),
           as: 'photo',
-          fresh: true,
-          diary: true,
-          waits: true,
-          ...(first && { first }),
-          taker: by,
+          ...(story
+            ? { story, name: t(`story_${story}`) }
+            : { fresh: true, diary: true, waits: true, ...(first && { first }), taker: by }),
         },
         ok = await desktop.store({ ...plain, ms, still, poses, dark, sound, cuts: cuts.map(c => c.toDataURL()) });
       if (!ok) return null;

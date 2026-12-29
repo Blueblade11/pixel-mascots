@@ -422,6 +422,8 @@
     "snailDone": "Das war alles für heute. Morgen macht sich die Schnecke wieder auf den Weg.",
     "snailNext": "In Bündel {next} steckt etwas, das man nicht kaufen kann. Bisher hattest du {had}.",
     "snailOdds": "Immer {a} bis {b} Snacks. Dazu: Münzen {coins} %, gewöhnlich {common} %, ungewöhnlich {uncommon} %, selten {rare} %, episch {epic} %, legendär {legendary} %. Nichts kommt doppelt, und mindestens eins von {sure} Bündeln enthält etwas zum Behalten.",
+    "stories": "Geschichten",
+    "storiesHelp": "Manchmal geht ein Easter Egg weiter: eine Geschichte in kleinen Teilen, höchstens einer am Tag. Was bisher geschah, steht im Buch.",
     "hunger": "Ab und zu Hunger bekommen",
     "wishes": "Sich ab und zu etwas wünschen",
     "earn": "Snacks verdienen",
@@ -1971,6 +1973,16 @@
     "Come on in": "Komm rein",
     "That is my nest!": "Das ist mein Nest!",
     "At court": "Am Hof",
-    "The knight and the dragon": "Der Ritter und der Drache"
+    "The knight and the dragon": "Der Ritter und der Drache",
+    "What is this?": "Was ist das denn?",
+    "Another piece!": "Noch ein Stück!",
+    "And one more!": "Und noch eins!",
+    "Only one is missing!": "Nur eins fehlt noch!",
+    "The last one!": "Das letzte!",
+    "It fits!": "Es passt!",
+    "Today we dig!": "Heute wird gegraben!",
+    "Clonk?": "Klonk?",
+    "A hat for everybody!": "Hüte für alle!",
+    "The torn map": "Die zerrissene Karte"
   }
 }

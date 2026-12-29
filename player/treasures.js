@@ -21,6 +21,9 @@ export const TREASURES = [
   { at: 70, id: 'hwmon:propeller', name: 'Propeller cap', on: 'head', rarity: 'legendary' },
 ].map(x => ({ kind: 'wear', ...x, reward: `snail-${x.id.replace(':', '-')}` }));
 
+/* and what they are given for something else: the hat in the chest at the end of the story (story.js) */
+export const GIFTS = [{ id: 'story:pirate', name: 'Pirate hat', kind: 'wear', on: 'head', rarity: 'epic', reward: 'story-map' }];
+
 const given = new WeakMap(),
   things = new WeakMap(); // the same ones when they come back, with the names they have in another language
 /* Puts with this pack what it doesn't have yet. Twice does no harm */
@@ -32,7 +35,7 @@ export function treasures(pack) {
   }
   const mine = given.get(pack),
     all = things.get(pack);
-  for (const { id, name, kind, on, rarity, reward } of TREASURES) {
+  for (const { id, name, kind, on, rarity, reward } of [...TREASURES, ...GIFTS]) {
     const pic = fitted(id, pack.id);
     if (!pic || pack[kind].some(x => x.id === id)) continue;
     const thing = (all[id] ||= { id, name, rarity, reward, auto: false });

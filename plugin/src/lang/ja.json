@@ -422,6 +422,8 @@
     "snailDone": "今日はこれでおしまいです。明日また、かたつむりが出発します。",
     "snailNext": "{next}個目の包みには、買えないものが入っています。これまでに{had}個届きました。",
     "snailOdds": "おやつは必ず{a}〜{b}個。さらに、コイン{coins}%、ふつう{common}%、やや珍しい{uncommon}%、レア{rare}%、激レア{epic}%、伝説{legendary}%。同じものは二度出ません。{sure}個に1個は必ず、ずっと使えるものが入っています。",
+    "stories": "物語",
+    "storiesHelp": "ときどきイースターエッグに続きがあります。1日に最大1話の、少しずつ進む物語です。これまでの話は本に載っています。",
     "hunger": "ときどきおなかがすく",
     "wishes": "ときどきお願いごとをする",
     "earn": "おやつをもらえる",
@@ -1971,6 +1973,16 @@
     "Come on in": "どうぞ入って",
     "That is my nest!": "それ、ぼくの巣だよ！",
     "At court": "お城にて",
-    "The knight and the dragon": "騎士とドラゴン"
+    "The knight and the dragon": "騎士とドラゴン",
+    "What is this?": "これは何？",
+    "Another piece!": "またひとつ！",
+    "And one more!": "もうひとつ！",
+    "Only one is missing!": "あと1枚！",
+    "The last one!": "最後の1枚！",
+    "It fits!": "ぴったり！",
+    "Today we dig!": "今日は掘るぞ！",
+    "Clonk?": "カチン？",
+    "A hat for everybody!": "みんなに帽子を！",
+    "The torn map": "ちぎれた地図"
   }
 }
