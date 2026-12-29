@@ -20,7 +20,7 @@ Object.assign(own, {
   cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [27, 21], word: 'MUNCH', tell: 'hum', eats: true },
   pranks: { lead: 5, mistaken: 5, buff: 4, stray: 3, block: 2 }, // what he starts with the others, see player/blind.js
   insulated: true,
-  foods: [{ id: 'hay', name: 'Hay', eat: 'eat-hay' }, { id: 'apple', name: 'Apple', eat: 'eat' }, { id: 'carrot', name: 'Carrot', eat: 'eat-carrot' }, { id: 'cactus', name: 'Cactus', eat: 'eat-cactus' }, { id: 'popcorn', name: 'Popcorn', eat: 'eat-popcorn', rarity: 'common' }],
+  foods: [{ id: 'hay', name: 'Hay', eat: 'eat-hay' }, { id: 'apple', name: 'Apple', eat: 'eat' }, { id: 'carrot', name: 'Carrot', eat: 'eat-carrot' }, { id: 'cactus', name: 'Cactus', eat: 'eat-cactus' }, { id: 'popcorn', name: 'Popcorn', eat: 'eat-popcorn', rarity: 'common' }, { id: 'bunch', name: 'Bunch of flowers', eat: 'eat-bunch' }, { id: 'floss', name: 'Candy floss', eat: 'eat-floss', rarity: 'uncommon' }],
   things: [
     { id: 'comb', name: 'Comb', use: 'comb', quick: true }, { id: 'clip', name: 'Hair clip', use: 'clip', quick: true }, { id: 'specs', name: 'Glasses', use: 'specs', quick: true }, { id: 'torch', name: 'Torch', use: 'torch', quick: true }, { id: 'tome', name: 'Thick book', use: 'story', quick: true, says: true }, { id: 'dart', name: 'Dart', use: 'darts', quick: true },
     { id: 'pipes', name: 'Pan pipes', use: 'flute', quick: true }, { id: 'ball', name: 'Ball', use: 'ball', quick: true }, { id: 'map', name: 'Old map', use: 'read', quick: true }, { id: 'gift', name: 'Present', use: 'party', gives: 'snack' }, { id: 'egg', name: 'An egg', gives: 'friend' },

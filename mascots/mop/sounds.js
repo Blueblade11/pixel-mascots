@@ -114,6 +114,8 @@
       coin: { 8: 'rustle', 30: 'coin', 38: 'what', 58: 'glad' },
       ...Object.fromEntries(['eat', 'eat-hay', 'eat-carrot', 'eat-popcorn'].map(a => [a, meal])),
       'eat-cactus': { ...meal, 12: 'what' },
+      'eat-bunch': { 12: 'sniff', 20: 'sniff', 36: 'glad', 61: 'munch', 78: 'chew', 90: 'chew', 102: 'chew', 114: 'munch', 126: 'glad' },
+      'eat-floss': { 8: 'munch', 16: 'chew', 34: 'munch', 42: 'chew', 60: 'munch', 68: 'chew', 88: 'snap', 106: 'chew', 116: 'munch', 134: 'gulp', 138: 'glad' },
       drink: { 12: 'slurp', 28: 'slurp', 44: 'slurp', 68: 'drip', 77: 'rustle' },
       tummy: { 8: 'tummy', 42: 'hello' },
       hungry: { 8: 'sniff', 26: 'sniff', 44: 'sniff', 68: 'sorry' },
