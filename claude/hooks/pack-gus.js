@@ -586,10 +586,10 @@ d,...hoopAt(f,P),!0,nibbled(f))},held:(d,f,P)=>{if(f>=4&&f<HOOP.up){const[x,y]=t
 f>=HOOP.up&&f<HOOP.over){const t=ramp(f,HOOP.up,HOOP.over),[a,b]=[4,18],flat=1-.5*ramp(f,HOOP.over-5,HOOP.over-1);inFrame(lerp2(a,17,t),lerp2(b,8,t)-18*arc(t),.6+Math.min(1,t*1.4)*
 5.68,0,0,()=>bun(d,0,7*flat,flat))}f>=HOOP.over&&f<HOOP.on-4&&ring(d,...hoopAt(f,P),!0);for(const s of NIBBLES){const k=f-s;if(k>=0&&k<12){const[x,y]=tip(P);for(const i of[-1,0,1])
 raw(d,x+i*(2+k*.3),Math.min(55,y+k*k*.12),i?"#ff8fb0":"#e6b06a")}}}});const pool=(d,k)=>{k>.05&&(ell(d,6,56,11*k,1.8*Math.min(1,k*1.6),"#3568b8"),ell(d,6,55.6,9*k,Math.min(1,k*1.6),
-"#7cc7ff"))},LEAK=[0,9,17,24],leaked=f=>LEAK.reduce((n,s)=>n+go(f,s+8,s+13)/4,0);add("drink","Eating","Drinks what drips down",{len:72,once:1,keep:1,bg:(d,f)=>pool(d,1-.35*go(f,14,
-24)-.65*go(f,40,56)),pose:f=>{const a=bump(f,8,14,18,24)+bump(f,34,40,44,50),b=bump(f,22,27,30,35)+bump(f,48,53,56,62);return{...pose({hx:-7,hy:18,ha:-34,lean:-9},a),hy:18*a-3*b,ha:-34*
-a+46*b,beak:a>.8?.3:0,eye:a+b>.5?"shut":"calm"}},fx:(d,f)=>{for(const s of[14,40]){const k=f-s;k>0&&k<8&&(raw(d,3-k,55,WHITE),raw(d,9+k,55,WHITE))}},intro:{len:38,bg:(d,f)=>pool(d,
-leaked(f)),pose:f=>({hx:-2*bump(f,4,8,32,38),hy:3*bump(f,4,8,32,38)*Math.abs(Math.sin(f*.37)),ha:12*bump(f,0,3,5,8),ly:LEAK.some(s=>f>=s&&f<s+5)?-1:1,lx:-1,eye:"open"}),fx:(d,f)=>{
+"#7cc7ff"))},LEAK=[0,9,17,24],leaked=f=>LEAK.reduce((n,s)=>n+go(f,s+8,s+13)/4,0);add("drink","Eating","Drinks what drips down",{len:72,once:1,keep:1,bg:(d,f,P,o)=>{o.laid||pool(d,1-
+.35*go(f,14,24)-.65*go(f,40,56))},pose:f=>{const a=bump(f,8,14,18,24)+bump(f,34,40,44,50),b=bump(f,22,27,30,35)+bump(f,48,53,56,62);return{...pose({hx:-7,hy:18,ha:-34,lean:-9},a),hy:18*
+a-3*b,ha:-34*a+46*b,beak:a>.8?.3:0,eye:a+b>.5?"shut":"calm"}},fx:(d,f)=>{for(const s of[14,40]){const k=f-s;k>0&&k<8&&(raw(d,3-k,55,WHITE),raw(d,9+k,55,WHITE))}},intro:{len:38,bg:(d,f)=>pool(
+d,leaked(f)),pose:f=>({hx:-2*bump(f,4,8,32,38),hy:3*bump(f,4,8,32,38)*Math.abs(Math.sin(f*.37)),ha:12*bump(f,0,3,5,8),ly:LEAK.some(s=>f>=s&&f<s+5)?-1:1,lx:-1,eye:"open"}),fx:(d,f)=>{
 for(const s of LEAK){const k=f-s;if(k>=0&&k<9)drop(d,6,-18+73*(k/9)**1.5);else if(k>=9&&k<13)for(const u of[-1,1])raw(d,6+u*(k-7),54-3*arc((k-9)/4),WHITE)}}},outro:{len:1,pose:()=>({})}}),
 add("hungry","Hungry","Asks for bread",{len:96,pose:f=>{const k=bump(f,48,54,78,86);return{...breathe(f),face:1-.9*k,hy:1+2*k,beak:.8*honks(f,12),ha:f<46?10:0,eye:k>.5?"open":f<46?
 "sad":"calm"}},fx:(d,f)=>{const k=Math.min(ramp(f,2,9),1-ramp(f,86,93));bubble(d,-4,2,17,13,(x,y)=>ITEMS.bread(d,x+8,y+9),k)}}),add("tummy","Hungry","His tummy rumbles",{len:48,pose:f=>({

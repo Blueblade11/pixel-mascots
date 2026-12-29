@@ -108,7 +108,7 @@ A mallard with manners, and the cousin of Gus. What Gus takes, Dunk brings back,
 
 <p><img src="mascots/dunk/gifs/fiddle.gif" width="190" alt="Playing the violin"> <img src="mascots/dunk/gifs/tea.gif" width="190" alt="Tea at four"> <img src="mascots/dunk/gifs/jekyll.gif" width="240" alt="The other Dunk"></p>
 
-There are 152 animations, each also a GIF in [`mascots/dunk/gifs/`](mascots/dunk/gifs).
+There are 159 animations, each also a GIF in [`mascots/dunk/gifs/`](mascots/dunk/gifs).
 
 ## Mop
 
