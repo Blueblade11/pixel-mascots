@@ -9,6 +9,7 @@ export const OWN = {
   brick: 'site',
   nimbo: 'clouds',
   nook: 'street',
+  dunk: 'river',
   fringe: 'pasture',
 };
 /* what they are called, by what is drawn; `room:<id>` is a room */
@@ -21,6 +22,7 @@ export const NAMES = {
   site: 'Building site',
   clouds: 'Above the clouds',
   street: 'Evening street',
+  river: 'Morning by the river',
   pasture: 'Mountain pasture',
   room: 'Room',
   meadow: 'Meadow',

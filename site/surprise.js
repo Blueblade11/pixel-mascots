@@ -151,7 +151,70 @@ const SURPRISES = (() => {
     box(4, 35, w - 8, 1, '#c9965e');
     for (let i = 6; i < w - 5; i += 4) box(i, 37, 2, 2, '#7a5230');
   };
-  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook };
+  /* Dunk: dinner is served under a silver cover, and it is him. A click, and he hands over the bread */
+  const dunk = p => {
+    const { w, h, box } = p,
+      up = Math.round(14 * p.up),
+      tip = p.wig > 0 ? Math.round(Math.sin(p.wig * 1.3)) : 0,
+      hop = p.pop >= 0 ? Math.round(Math.sin((p.pop / 11) * Math.PI) * 5) : 0,
+      cx = 33,
+      foot = 33;
+    if (up) {
+      /* his head, as far as the cover lets it be seen */
+      const y = foot - Math.min(17, up + 3);
+      for (const [a, b, c] of [[-7, 14, 0], [-8, 16, 1], [-9, 18, 2]]) box(cx + a, y + c, b, foot - y - c, INK);
+      box(cx - 7, y + 1, 14, foot - y - 1, '#2f8a5c');
+      box(cx - 8, y + 3, 16, foot - y - 3, '#2f8a5c');
+      box(cx - 5, y + 1, 9, 1, '#5cb884');
+      box(cx + 5, y + 4, 3, foot - y - 4, '#1f6446');
+      for (const s of [-1, 1]) {
+        const e = cx + s * 5 - 1 - (s < 0 ? 1 : 0);
+        if (p.f % 44 < 3) box(e, y + 6, 3, 1, INK);
+        else {
+          box(e, y + 4, 3, 4, INK);
+          box(e + (p.look > 0 ? 2 : 0), y + 4, 1, 1, '#fff');
+        }
+      }
+      if (up > 7) {
+        box(cx - 5, y + 9, 10, 5, INK);
+        box(cx - 4, y + 9, 8, 2, '#f7c64a');
+        box(cx - 4, y + 12, 8, 1, '#d8962a');
+      }
+      if (up > 11) box(cx - 8, foot - 3, 16, 3, '#ffffff');
+    }
+    /* the cover */
+    const base = foot - up - hop;
+    for (let j = 0; j < 20; j++) {
+      const a = Math.round(20 * Math.sqrt(1 - ((19 - j) / 20.5) ** 2)),
+        x = cx + tip,
+        y = base - 20 + j;
+      box(x - a - 1, y, a * 2 + 2, 1, INK);
+      box(x - a, y, a * 2, 1, '#c4ccd8');
+      box(x - a + 2, y, Math.max(2, Math.round(a * 0.5)), 1, '#eef3f8');
+      box(x + Math.round(a * 0.55), y, a - Math.round(a * 0.55), 1, '#8e9aac');
+    }
+    box(cx + tip - 9, base - 21, 18, 1, INK);
+    box(cx + tip - 22, base - 2, 44, 3, INK);
+    box(cx + tip - 21, base - 2, 42, 1, '#eef3f8');
+    box(cx + tip - 21, base - 1, 42, 1, '#8e9aac');
+    box(cx + tip - 3, base - 26, 6, 6, INK);
+    box(cx + tip - 2, base - 25, 4, 4, '#e8b83a');
+    box(cx + tip - 2, base - 25, 2, 1, '#fff0a8');
+    /* the tray, and a cloth */
+    box(3, foot, w - 6, 3, INK);
+    box(4, foot, w - 8, 1, '#eef3f8');
+    box(4, foot + 1, w - 8, 1, '#8e9aac');
+    box(1, foot + 3, w - 2, h - foot - 3, INK);
+    box(2, foot + 4, w - 4, h - foot - 5, '#fffaf0');
+    for (let x = 4; x < w - 4; x += 6) box(x, foot + 4, 1, h - foot - 5, '#d8d0c4');
+    if (p.pop >= 0)
+      for (let i = 0; i < 9; i++) {
+        const a = (Math.PI * (i + 0.5)) / 9,
+          r = 8 + p.pop * 2.8;
+        box(cx - Math.cos(a) * r * 1.3, foot - 6 - Math.sin(a) * r * 0.9 + p.pop * p.pop * 0.12, 2, 2, ['#e6b06a', '#ffe0a8', '#c98f4e'][i % 3]);
+      }
+  };
+  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk };
   return { draw };
 })();
 /* press: what a click does. still: no movement for people who asked for none. who: whose page this is */

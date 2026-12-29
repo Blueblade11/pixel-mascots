@@ -1199,7 +1199,178 @@ function nook(p) {
   dim(p, 0.36);
 }
 
-export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook };
+/* ---- Dunk: a parlour, and on the shelf what has to go back to its owners ---- */
+const portrait = (p, x, y) => {
+  p.part(t => (t.ell(x, y, 9, 11.4, '#c8963c'), t.ell(x - 0.6, y - 0.6, 8, 10.4, '#f0cc70')));
+  p.ell(x, y, 6.8, 9.2, INK);
+  p.ell(x, y, 6, 8.4, '#d8c49c');
+  p.art(
+    x - 5,
+    y - 7,
+    [
+      '...hhhh....',
+      '...hhhh....',
+      '...rrrr....',
+      '..hhhhhh...',
+      '...gggg....',
+      '..ogkgg....',
+      '.oogggg....',
+      '....ggg....',
+      '...wwwww...',
+      '..cccccccc.',
+      '..cycccccc.',
+      '..cccccccc.',
+    ],
+    { h: '#2b2838', r: '#b8564a', g: '#2f8a5c', k: INK, o: '#f0b43c', w: '#ffffff', c: '#5a4a72', y: '#ffd45e' },
+  );
+};
+function dunk(p) {
+  shell(p, {
+    wall: [
+      '#4f7a6c',
+      q => {
+        for (let x = 0; x < W; x += 16) {
+          q.rect(x, 0, 1, WALL, '#5f8c7c');
+          q.rect(x + 8, 0, 1, WALL, '#456c60');
+        }
+        for (let r = 0; r < 5; r++)
+          for (let i = 0; i < W / 16; i++)
+            q.art(i * 16 + 2, r * 16 + (i % 2) * 8 + 3, ['..l..', '.lgl.', 'lgggl', '.lgl.', '..l..'], {
+              l: '#6b9a88',
+              g: '#5a8676',
+            });
+        /* panels along the foot of it */
+        q.rect(0, 58, W, 18, '#e6dcc4');
+        q.rect(0, 57, W, 1, INK);
+        q.rect(0, 58, W, 1, '#fffaf0');
+        q.rect(0, 60, W, 1, '#c4b698');
+        for (let x = 3; x < W; x += 20) {
+          q.rect(x, 63, 15, 10, '#cdbf9f');
+          q.rect(x + 1, 64, 14, 9, '#f4ecd8');
+          q.rect(x + 1, 64, 13, 8, '#e0d5ba');
+        }
+      },
+    ],
+    skirt: '#f0e8d4',
+    floor: '#8a5f44',
+  });
+  beam(p, '#f0e8d4');
+  /* the window, with his river in it */
+  pane(p, 50, 14, 34, 34, '#f6eeda', t => {
+    sky(t, ['#9ab8dc', '#c4d2dc', '#f4e2c0', '#5b95b4', '#4a86ae']);
+    t.ell(5, 18, 9, 4, '#7ba064');
+    t.ell(24, 18, 9, 5, '#b89850');
+    t.rect(0, 18, 30, 1, '#4f7a66');
+    for (let i = 0; i < 9; i++) t.rect(hash(i) * 28, 20 + hash(i + 5) * 9, 4, 1, '#a8cbd8');
+  });
+  for (const [x, s] of [
+    [45, 1],
+    [79, -1],
+  ])
+    p.part(t => {
+      for (let j = 0; j < 40; j++) {
+        const w = 10 - Math.round(4 * Math.sin(Math.min(1, j / 26) * Math.PI * 0.5)) + (j > 27 ? 2 : 0),
+          at = s > 0 ? x : x + 10 - w;
+        t.rect(at, 12 + j, w, 1, '#7a2f45');
+        for (let i = 1; i < w; i += 3) t.put(at + i, 12 + j, '#a34a60');
+        t.put(at + w - 1, 12 + j, '#561f35');
+        if (j === 26 || j === 27) t.rect(at, 12 + j, w, 1, '#e8c05a');
+      }
+    });
+  p.wood(41, 9, 52, 3, '#c99b5a');
+  /* what Gus took this week, with a label on each */
+  under(p, 5, 83, 34);
+  shelves(p, 6, 26, 32, 55, '#7a4a2e', [
+    (x, y) => {
+      p.part(t => {
+        for (let j = 0; j < 8; j++) t.rect(x + 6 - Math.min(4, j * 0.8), y - 9 + j, 2 + Math.min(8, j * 1.6), 1, '#e8b83a');
+        t.rect(x + 1, y - 1, 12, 1, '#c08c22');
+      });
+      p.part(t => {
+        t.rect(x + 17, y - 5, 5, 5, '#4a86ae');
+        t.rect(x + 17, y - 5, 1, 5, '#7cb4d0');
+        t.rect(x + 22, y - 4, 2, 3, '#4a86ae');
+      });
+    },
+    (x, y) => {
+      p.part(t => {
+        t.rect(x + 3, y - 10, 4, 8, '#5a7a4c');
+        t.rect(x + 3, y - 4, 9, 4, '#5a7a4c');
+        t.rect(x + 3, y - 10, 1, 9, '#86a86c');
+        t.rect(x + 2, y - 1, 11, 1, '#33402c');
+      });
+      p.part(t => {
+        for (let j = 0; j < 5; j++) t.rect(x + 19 - j / 2, y - 11 + j, 1 + j, 1, '#d6453d');
+        t.rect(x + 17, y - 6, 5, 3, '#f2c9a4');
+        t.rect(x + 17, y - 4, 5, 4, '#f4f0e8');
+        t.rect(x + 16, y - 2, 7, 2, '#4a7ab0');
+      });
+    },
+    (x, y) => {
+      p.part(t => {
+        t.ell(x + 7, y - 5, 5, 5, '#f4ecdc');
+        t.ell(x + 7, y - 5, 3.6, 3.6, '#ffffff');
+        t.rect(x + 3, y - 11, 3, 2, '#d0453c');
+        t.rect(x + 9, y - 11, 3, 2, '#d0453c');
+      });
+      p.rect(x + 7, y - 8, 1, 4, INK);
+      p.rect(x + 7, y - 5, 3, 1, INK);
+      p.part(t => {
+        t.rect(x + 16, y - 6, 8, 2, '#c8d0dc');
+        t.rect(x + 18, y - 3, 6, 3, '#d8a04a');
+        t.ell(x + 17, y - 4, 2, 2, '#c8d0dc');
+      });
+    },
+  ]);
+  for (const [x, y] of [
+    [20, 40],
+    [33, 40],
+    [21, 57],
+    [32, 57],
+    [21, 75],
+    [33, 75],
+  ]) {
+    p.rect(x - 2, y - 1, 4, 3, '#fff8e4');
+    p.rect(x - 1, y, 2, 1, '#b8564a');
+  }
+  p.block(11, 17, 22, 8, '#fff8ea');
+  /* an arrow that means: back to where it came from */
+  p.art(15, 19, ['..r..........', '.rr..........', 'rrrrrrrrrrrrr', '.rr..........', '..r..........'], { r: '#b8564a' });
+  /* the desk: a letter, a pen, tea and a green lamp */
+  under(p, 90, 84, 44);
+  p.wood(92, 66, 3, 18, '#6e4429');
+  p.wood(129, 66, 3, 18, '#6e4429');
+  p.wood(115, 66, 14, 13, '#8a5736');
+  p.rect(119, 69, 6, 1, '#e8c05a');
+  p.rect(116, 72, 12, 1, '#54301e');
+  p.rect(119, 75, 6, 1, '#e8c05a');
+  p.wood(89, 62, 46, 4, '#8a5736');
+  p.part(t => {
+    t.rect(96, 58, 6, 4, '#f8f2e4');
+    t.rect(102, 59, 1, 2, '#f8f2e4');
+    t.rect(94, 61, 10, 1, '#c8dce4');
+  });
+  p.rect(97, 58, 4, 1, '#a8683c');
+  p.part(t => t.rect(106, 60, 10, 2, '#fff8e8'), '#8a7a64');
+  p.rect(108, 60, 5, 1, '#8a9ab0');
+  p.part(t => {
+    t.rect(118, 59, 3, 3, '#34405c');
+    for (let j = 0; j < 9; j++) t.rect(119 + j / 2, 58 - j, j > 2 ? 2 : 1, 1, '#ffffff');
+  });
+  p.part(t => {
+    t.rect(127, 52, 1, 9, '#d8a83c');
+    t.rect(124, 60, 7, 2, '#d8a83c');
+    for (let j = 0; j < 5; j++) t.rect(123 - j * 0.5, 47 + j, 9 + j, 1, j < 1 ? '#7fd09c' : j < 4 ? '#3f9a66' : '#2c7a50');
+  });
+  p.rect(122, 52, 11, 1, '#fff2c0');
+  p.glow(127, 56, 24, 18, '#ffe2a0', 0.5);
+  /* great-grandfather, who had the hat first */
+  portrait(p, 111, 32);
+  rug(p, 67, 66, '#34506e', '#e8c878');
+  dim(p, 0.4);
+}
+
+export const ROOMS = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk };
 export function room(id) {
   const p = new Picture(W, H);
   ROOMS[id](p);

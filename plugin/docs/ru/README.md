@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Все восемь маскотов в ряд, явно что-то замышляют"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Все девять маскотов в ряд, явно что-то замышляют"></a>
 
 # Пиксельные маскоты для DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · **Русский** · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Восемь маленьких маскотов, которые живут на поле сообщения. Они показывают, чем заняты твои чаты, говорят, когда ты кому-то нужен, а в остальное время едят, растут, играют и хулиганят.
+Девять маленьких маскотов, которые живут на поле сообщения. Они показывают, чем заняты твои чаты, говорят, когда ты кому-то нужен, а в остальное время едят, растут, играют и хулиганят.
 
 ## Установка
 
@@ -37,6 +37,7 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # в приложении д
 | <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html) | наша версия Claude: маленький глиняный кирпичик                             |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | наша версия ChatGPT: облако с лицом на экране                               |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | наша версия OpenCode: домик, и дома кто-то есть                             |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | кряква с хорошими манерами, возвращает то, что взял Gus                     |
 
 Первого выбираешь ты. Остальные приходят, когда он набирает уровни, или все сразу, если включить настройку.
 

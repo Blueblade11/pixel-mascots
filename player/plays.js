@@ -53,7 +53,7 @@ export const teller = (s, l) => {
 export const heights = l => Object.fromEntries(l.map(q => [q.pack.id, q.pack.sounds?.tone]));
 export const everyone = (s, l) => [s.pet, ...l.map(g => g.pet)];
 /* What their instruments need in front of them and behind them, in drawn pixels */
-const STAND = { gus: [16, 0], moby: [24, 0], rollo: [10, 0], cobble: [9, 0], brick: [6, 16], bruno: [2, 0] };
+const STAND = { gus: [16, 0], moby: [24, 0], rollo: [10, 0], cobble: [9, 0], brick: [6, 16], bruno: [2, 0], dunk: [14, 0] };
 /* Where the band stands: whoever sings in the middle, the others in the order they are in, everybody turned to the middle
    and with room for what they play. Closer together where there is little room */
 const lineUp = (all, singer, { x0, x1 }, u) => {

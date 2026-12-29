@@ -64,7 +64,7 @@ pre { font-size: 14px; }
 code { font: 0.92em ui-monospace, Consolas, monospace; }
 @media (max-width: 760px) {
   .who { position: static; }
-  .who .in { display: grid; grid-template-columns: repeat(5, 1fr); padding-inline: 4px; }
+  .who .in { display: grid; grid-template-columns: repeat(6, 1fr); padding-inline: 4px; }
   .g { grid-template-columns: repeat(3, 1fr); }
   .g button { font-size: 14px; line-height: 1.3; padding-inline: 2px; }
   .do { gap: 6px; }
@@ -179,7 +179,7 @@ code { font: 0.92em ui-monospace, Consolas, monospace; }
   .tabs small { margin-left: 4px; font-size: 18px; }
   #play { grid-template-columns: 1fr; }
   #play .surprise { grid-row: auto; justify-self: center; }
-  .cast { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cast { display: grid; grid-template-columns: repeat(3, 1fr); }
   .cast legend { grid-column: 1 / -1; }
   .friend .cast button { flex-direction: column; gap: 4px; padding: 8px 4px 5px; font-size: 14px; }
   .gallery .g { grid-template-columns: repeat(3, 1fr); gap: 8px; }

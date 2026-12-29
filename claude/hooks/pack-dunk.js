@@ -324,10 +324,10 @@ d,6,55),fx:(d,f,P)=>{const k=Math.min(ramp(f,44,52),1-ramp(f,98,106));if(k>0){co
  stone",{len:96,once:1,item:"stone",at:[14,55],bg:(d,f)=>{const k=Math.min(ramp(f,4,12),1-ramp(f,82,94));k>0&&(ell(d,-2,56,13*k,1.8*k,"#2f62b8"),ell(d,-2,55.7,11*k,1.1*k,"#6cb6f2"))},
 back:"gone",pose:f=>({...glide(f,[0,{}],[8,DOWN(15,52)],[12,DOWN(15,52)],[22,{hx:3,hy:-2,ha:18,lean:6,eye:"half"}],[27,{hx:3,hy:-1,ha:18,lean:7,eye:"half"}],[30,{hx:-6,hy:5,ha:-12,
 lean:-9}],[40,{hx:-3,hy:1}],[70,{hy:0}],[96,{}]),eye:f>30&&f<58?"open":f>58&&f<80?"happy":"calm",tail:f>58&&f<78?f%4<2?1:-1:0}),held:(d,f,P)=>{if(f>9&&f<30){const[x,y]=tip(P);ITEMS.
-stone(d,x-1,y+2)}},fx:(d,f)=>{f<10&&ITEMS.stone(d,14,55);const H2=[[30,38,14,4,34],[38,45,4,-3,8],[45,51,-3,-8,5],[51,55,-8,-11,3]];for(const[a,b,u,v,h]of H2)if(f>=a&&f<b){const t=(f-
-a)/(b-a);ITEMS.stone(d,lerp(u,v,t),a===30?lerp(36,54,t*t):54-h*arc(t))}for(const[s,x]of[[38,4],[45,-3],[51,-8],[55,-11]]){const k=f-s;k>=0&&k<10&&splash(d,k+2,x,4)}}}),add("boat","\
-Toys and hobbies","Launches a paper boat",{len:128,item:"boat",at:[4,55],intro:{len:16,pose:f=>({...pose(DOWN(14,48),bump(f,0,4,6,14))}),bg:(d,f)=>{pondOf(d,go(f,0,12)),ITEMS.boat(
-d,4,55)}},bg:(d,f)=>{pondOf(d,1,f);const w=Math.round(Math.sin(TAU*f/32));ITEMS.boat(d,Math.round(1+6*Math.cos(TAU*f/128)-3),54+(w>0?1:0))},pose:f=>{const b=bump(f,40,48,60,68),c=bump(
+stone(d,x-1,y+2)}},fx:(d,f)=>{f<10&&ITEMS.stone(d,14,55);const H2=[[30,38,14,4,34],[38,45,4,-3,8],[45,51,-3,-6,5],[51,55,-6,-8,3]];for(const[a,b,u,v,h]of H2)if(f>=a&&f<b){const t=(f-
+a)/(b-a);ITEMS.stone(d,lerp(u,v,t),a===30?lerp(36,54,t*t):54-h*arc(t))}for(const[s,x]of[[38,4],[45,-3],[51,-6],[55,-8]]){const k=f-s;k>=0&&k<10&&splash(d,k+2,x,4)}}}),add("boat","T\
+oys and hobbies","Launches a paper boat",{len:128,item:"boat",at:[4,55],intro:{len:16,pose:f=>({...pose(DOWN(14,48),bump(f,0,4,6,14))}),bg:(d,f)=>{pondOf(d,go(f,0,12)),ITEMS.boat(d,
+4,55)}},bg:(d,f)=>{pondOf(d,1,f);const w=Math.round(Math.sin(TAU*f/32));ITEMS.boat(d,Math.round(1+6*Math.cos(TAU*f/128)-3),54+(w>0?1:0))},pose:f=>{const b=bump(f,40,48,60,68),c=bump(
 f,88,94,106,114);return{hx:-4*b,hy:7*b+2,ha:-10*b-8,lean:-5*b,beak:b>.8?.5:0,ly:1,arm:.9*c,eye:b>.6?"shut":c>.3?"happy":"calm",lx:-1}},fx:(d,f,P)=>{if(f>48&&f<62)for(const o of[0,4,
 8]){const k=(f+o)%12;raw(d,10-k,42+o*.4,"#e6f4ff"),raw(d,9-k,42+o*.4,"#e6f4ff")}}});const pondOf=(d,k,f=0)=>{k<.06||(ell(d,1,56,15*k,2*Math.min(1,k*1.4),"#2f62b8"),ell(d,1,55.8,13*
 k,1.2*k,"#6cb6f2"),k>.8&&(rect(d,-7+(f>>3)%3,55,3,1,"#d8f0ff"),rect(d,7-(f>>3)%3,56,2,1,"#d8f0ff")))};add("polish","Toys and hobbies","Shines your shoe",{len:80,item:"shoe",at:[15,
@@ -613,16 +613,16 @@ f/24);return{dy:-20*u,rot:u>.2?5*DEG*s:0,l1y:3*u,l2y:3*u,l1x:2*s*u,l2x:-2*s*u,wi
 70?"wide":f<100?"half":"calm",ly:f<40?-1:0,face:f>74&&f<96?0:1}},neck:(d,f,P)=>{},fx:(d,f,P)=>{const u=go(f,44,66)*(1-go(f,100,116)),x=40,y=f<44?lerp(-24,33,go(f,10,38)):f>116?lerp(
 33,-24,go(f,118,134)):33-20*u,g=Math.min(go(f,0,8),1-go(f,126,135));if(f>8&&f<135&&rod(d,x,y,f),g>.1&&grow(d,g,x,34-20*u,l=>{const Y=Math.round(35-20*u);art(l,x-3,Y-4,["..ooo..",".\
 oyyyo.","oy...yo","oy...yo","oy...yo",".oyyyo.","..ooo.."],{o:INK,y:GOLD[1]})}),f>70&&f<100){const[x2,y2]=tip(P),k=Math.min(ramp(f,70,74),1-ramp(f,96,100));grow(d,k,x2,y2,l=>{line(
-l,x2+1,y2,x2+1,y2+7,INK),framed(l,x2+1,y2+21,11,11,WOOD),word(l,x2,y2+12,"7",REDS[1])})}}});const HEAPS=[],HEAP=l=>{if(!HEAPS[0]){const h=layer();part(h,m=>blob(m,[[-13,57],[-9,50],
+l,x2+1,y2,x2+1,y2+7,INK),framed(l,x2+1,y2+21,11,11,WOOD),word(l,x2,y2+12,"7",REDS[1])})}}});const HEAPS=[],HEAP=l=>{if(!HEAPS[0]){const h=layer();part(h,m=>blob(m,[[-10,57],[-7,51],
 [2,45],[14,43],[26,44],[38,47],[48,52],[53,57]]),GOLD,{tidy:!1});for(let r=0;r<5;r++)for(let i=0;i<12;i++){const x=-10+i*5.6+r%2*2.8,top=43+((x-18)/32)**2*14,y=top+r*3.4;y<55.5&&x<
-52&&part(h,m=>ell(m,x,y,3.2,i%3?1.7:2.6),["#c9851a","#ffc94d","#fff0a0"],{tidy:!1,ink:"#8a5510"})}HEAPS.push(h)}HEAPS[0].forEach((c,i)=>{c&&(l[i]=c)})};E("vault","A dip before brea\
-kfast",152,{post:CUT,pose:f=>{const j=ramp(f,24,44),down=f>42&&f<78,up=bump(f,80,92,122,136);return{...glide(f,[0,{}],[16,{}],[22,{by:4,hy:3}],[30,{dy:-26,rot:-20*DEG,wing:.9}],[44,
-{dy:26,dx:-14,rot:-100*DEG,wing:.1}],[78,{dy:34,dx:-16,rot:-100*DEG}],[80,{dy:30,dx:-14}],[94,{dy:5,dx:-12,by:3}],[122,{dy:5,dx:-12,by:3}],[136,{dy:0,dx:0}],[151,{}]),eye:f<22?"hap\
-py":f<78?"shut":f<122?"happy":"calm",beak:f>96&&f<112?.7:0,wing:f>24&&f<38?.8:f>96&&f<122?.4+.3*Math.sin(f/2):0,noshadow:f>20&&f<136?1:0,tail:wag(f,138,150)}},bg:(d,f)=>scene(d,f,152,
-l=>{part(l,m=>blob(m,[[4,57],[10,46],[22,42],[36,43],[46,48],[52,57]]),["#a86f14","#dba02f","#ffd76a"])},20),fx:(d,f,P)=>{scene(d,f,152,l=>HEAP(l,f),20);const s=f-42;if(s>=0&&s<16)
-for(let i=0;i<9;i++){const a=(i/8-.5)*2.6,x=14+a*s*1.3,y=42-26*arc(s/18)*(1-Math.abs(a)*.3);penny(d,x,y+4,Math.sin(s+i))}if(f>98&&f<112){const k=(f-98)%7,[x,y]=tip(P);penny(d,x-4-k*
-1.8,y+4-4*arc(k/9),1)}}}),E("agent","The name is Dunk",152,{dress:f=>f>10&&f<142?{outfit:"tux"}:null,pose:f=>{const w=f>16&&f<58,t=bump(f,60,66,116,126),a=bump(f,64,70,104,114);return{
-...w?step(f,1.2,16,3):{},dx:w?lerp(20,0,ramp(f,16,58)):f<16?20*go(f,4,14):0,arm:1.02*a,hy:-1*t,face:f>112&&f<130?0:1,eye:t>.5?f>78&&f<100?"half":"open":"calm"}},bg:(d,f)=>{const k=go(
+52&&x>-7&&part(h,m=>ell(m,x,y,3.2,i%3?1.7:2.6),["#c9851a","#ffc94d","#fff0a0"],{tidy:!1,ink:"#8a5510"})}HEAPS.push(h)}HEAPS[0].forEach((c,i)=>{c&&(l[i]=c)})};E("vault","A dip befor\
+e breakfast",152,{post:CUT,pose:f=>{const j=ramp(f,24,44),down=f>42&&f<78,up=bump(f,80,92,122,136);return{...glide(f,[0,{}],[16,{}],[22,{by:4,hy:3}],[30,{dy:-26,rot:-20*DEG,wing:.9}],
+[44,{dy:26,dx:-14,rot:-100*DEG,wing:.1}],[78,{dy:34,dx:-16,rot:-100*DEG}],[80,{dy:30,dx:-14}],[94,{dy:5,dx:-12,by:3}],[122,{dy:5,dx:-12,by:3}],[136,{dy:0,dx:0}],[151,{}]),eye:f<22?
+"happy":f<78?"shut":f<122?"happy":"calm",beak:f>96&&f<112?.7:0,wing:f>24&&f<38?.8:f>96&&f<122?.4+.3*Math.sin(f/2):0,noshadow:f>20&&f<136?1:0,tail:wag(f,138,150)}},bg:(d,f)=>scene(d,
+f,152,l=>{part(l,m=>blob(m,[[4,57],[10,46],[22,42],[36,43],[46,48],[52,57]]),["#a86f14","#dba02f","#ffd76a"])},20),fx:(d,f,P)=>{scene(d,f,152,l=>HEAP(l,f),20);const s=f-42;if(s>=0&&
+s<16)for(let i=0;i<9;i++){const a=(i/8-.5)*2.6,x=14+a*s*1.3,y=42-26*arc(s/18)*(1-Math.abs(a)*.3);penny(d,x,y+4,Math.sin(s+i))}if(f>98&&f<112){const k=(f-98)%7,[x,y]=tip(P);penny(d,
+x-4-k*1.8,y+4-4*arc(k/9),1)}}}),E("agent","The name is Dunk",152,{dress:f=>f>10&&f<142?{outfit:"tux"}:null,pose:f=>{const w=f>16&&f<58,t=bump(f,60,66,116,126),a=bump(f,64,70,104,114);
+return{...w?step(f,1.2,16,3):{},dx:w?lerp(20,0,ramp(f,16,58)):f<16?20*go(f,4,14):0,arm:1.02*a,hy:-1*t,face:f>112&&f<130?0:1,eye:t>.5?f>78&&f<100?"half":"open":"calm"}},bg:(d,f)=>{const k=go(
 f,4,14)*(1-go(f,136,148));if(k<.05)return;const x=38+(f<58?lerp(20,0,ramp(f,16,58)):0),r=33*k;ell(d,Math.min(x,53),27,r+1,r+1,INK),ell(d,Math.min(x,53),27,r,r,"#f4f1ff"),ell(d,Math.
 min(x,53),27,r-3,r-3,"#ffffff")},fx:(d,f,P)=>{const k=Math.min(go(f,67,72),1-go(f,102,108));if(k>.1){const[x,y]=hand(P);grow(d,k,x,y,l=>{part(l,m=>rect(m,x-9,y-1,8,2),NAVY,{tidy:!1}),
 rect(l,x-11,y-1,2,1,GOLD[1])})}if(f>78&&f<98)for(let i=0;i<3;i++){const q=f-78-i*5;if(q>0&&q<12){const[x,y]=hand(P);drop(d,x-12-q*1.2,y+q*q*.12-1,"#5b9bec")}}}});const DECOY=(l,x)=>{
@@ -844,7 +844,7 @@ beg"],full:["full"],kick:["flap"],growing:["grow"],hello:["bow","wave"],coin:["c
 "woozy"],air:["fall"],land:["land"],music:["fiddle"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["fiddle-wait"],scared:["scared"],slip:["slip"],
 sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],unmoved:["count"],snubbed:["tuts"],leap:["leap"],party:["cheer"],hero:["hero"],takeoff:["takeoff"],touchdown:[
 "touchdown"]},glide:[44,60],pace:{id:"pace",speed:ANIM.pace.speed},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak"],["fly",{level:2}],["glide",{hidden:!0}],
-["skate",{wear:SNOWY,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[30,27],word:"\
+["skate",{wear:SNOWY,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),mishap:{odds:.05,level:2,play:MISHAP},cuts:{play:"steal-wire",bites:[24,40,56],at:[27,23],word:"\
 SNIP",tell:"tuts"},pranks:{glove:5,halves:5,returns:5},loves:["rain"],foods:[{id:"bread",name:"Bread",eat:"eat"},{id:"peas",name:"Peas",eat:"eat-peas"},{id:"sandwich",name:"Cucumbe\
 r sandwich",eat:"eat-sandwich"},{id:"tart",name:"Cherry tart",eat:"eat-tart",rarity:"common"}],things:[{id:"key",name:"Your key",use:"keyback",quick:!0},{id:"shoe",name:"Somebody's\
  shoe",use:"polish",quick:!0},{id:"letter",name:"His post",use:"letter",quick:!0,says:!0},{id:"tome",name:"Long novel",use:"story",quick:!0},{id:"stone",name:"Flat stone",use:"ston\
