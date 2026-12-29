@@ -51,6 +51,7 @@
 - Fixed: Nook's smoke no longer shows in small pictures of him, also when it touches a hat.
 - Fixed: the green face in the sidebar has even pixels at every zoom. One eye used to be wider than the other.
 - Fixed: whoever you took first is still the first one after a reload. They used to be sorted anew every time.
+- Fixed: the example under **Use it** on every mascot's page on the website stopped with an error. Mascots on a page of your own now speak English until you give them words of your own.
 
 ## 1.5.0 — 2026-12-29
 
