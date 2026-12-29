@@ -163,7 +163,7 @@ export function createLife({ front = () => null, store, desk, own, say, desktop,
           w.count(p, 'play');
           w.earn(p, 'play');
         }
-        w.together.bond(a, b, 1);
+        w.together.bond(a, b, 1, { kind: 'play' });
       },
       { lead: a },
     );

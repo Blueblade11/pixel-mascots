@@ -353,7 +353,7 @@ export class World {
   }
   /* somebody has arrived, and those who have something to say about that say it */
   greet(p) {
-    if (this.gone || p.dead) return;
+    if (this.gone || p.dead || this.together.welcome(p)) return;
     for (const q of this.pets) {
       if (q === p || q.busy || q.status !== 'idle' || q.roof || q.key !== p.key) continue;
       const x = q.reaction('arrives', p);

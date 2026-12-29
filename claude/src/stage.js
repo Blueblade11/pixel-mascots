@@ -306,12 +306,12 @@ function draws(t) {
     t0 = performance.now();
   let size = 0;
   for (const name of list) {
-    if (name.startsWith('land ')) {
+    if (/^(land|board) /.test(name)) {
       /* one at a time, for a post may only be so long */
       if (drawing || size) continue;
       drawing = true;
       sent.set(name, t);
-      scenery(name)
+      scenery(name, packs)
         .then(p => tell({ pictures: { ...box?.pictures, [name]: p } }))
         .catch(() => {}) // then it stays away, and they stand on a plain wall
         .finally(() => (drawing = false));

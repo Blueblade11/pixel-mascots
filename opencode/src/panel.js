@@ -760,10 +760,51 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
       more,
     ];
   };
+  /* the pinboard: a photo of everybody, and why whoever is chosen likes whom */
+  const friends = () => {
+    const { board } = menu,
+      who =
+        board.who.find(x => x.id === (see.friend?.[0] === p.id && see.friend[1])) ||
+        board.who.find(x => x.id === p.id) ||
+        board.who[0],
+      k = 1.5, // so what it says is still in sight under it
+      [w, h] = board.size.map(v => v * k);
+    return [
+      dim(board.help, { w: 'full' }),
+      ui.col({ key: 'board', w: 'full', align: 'center', shrink: false }, [
+        ui.box({ w, h, shrink: false }, [
+          pic(board.name + who.id, w, h, k),
+          ...board.photos.map(q =>
+            ui.box({
+              key: `friend-${q.id}`,
+              role: 'button',
+              label: board.who.find(x => x.id === q.id).name,
+              pin: { left: q.x * k, top: q.y * k },
+              w: board.photo[0] * k,
+              h: board.photo[1] * k,
+              cursor: 'pointer',
+              onPress: () => look({ friend: [p.id, q.id] }),
+            }),
+          ),
+        ]),
+      ]),
+      say(who.name, { size: 16, weight: 'semibold' }),
+      ...(who.notes.length ? [] : [dim(who.alone, { w: 'full' })]),
+      ...who.notes.map(n =>
+        ui.row({ key: `note-${n.id}`, w: 'full', gap: 0, shrink: false }, [
+          ui.box({ w: 4, fill: n.ink }),
+          ui.col({ grow: 1, minW: 0, gap: 2, px: 12, py: 8, fill: 'surface-1' }, [
+            say(`${n.name}: ${n.word}`, { weight: 'semibold' }),
+            ...n.why.map(x => dim(x)),
+          ]),
+        ]),
+      ),
+    ];
+  };
   const finds = () => {
     const found = p.secrets.filter(x => x.found).length,
       got = p.badges.filter(x => x.got).length,
-      kind = see.finds,
+      kind = see.finds === 'board' && !menu.board ? 'secrets' : see.finds,
       [have, all] = kind === 'secrets' ? [found, p.secrets.length] : [got, p.badges.length];
     const item = (key, left, name, more, right) =>
       col(
@@ -787,16 +828,19 @@ export function createPanel({ ui, shelf, ask, onChange, quick, menu: tray, updat
       ui.box({ w: 48, h: 44, align: 'center', justify: 'center', fill: 'surface-1', radius: 4, shrink: false }, [
         pixels('?', 1.5, '#8a8a8a'),
       ]);
+    const tabs = kinds(
+      'finds',
+      [
+        ['secrets', `Secrets ${found}/${p.secrets.length}`],
+        ['badges', `Achievements ${got}/${p.badges.length}`],
+        ...(menu.board ? [['board', menu.board.title]] : []),
+      ],
+      kind,
+      k => look({ finds: k, page: 0 }),
+    );
+    if (kind === 'board') return [tabs, ...friends()];
     return [
-      kinds(
-        'finds',
-        [
-          ['secrets', `Secrets ${found}/${p.secrets.length}`],
-          ['badges', `Achievements ${got}/${p.badges.length}`],
-        ],
-        kind,
-        k => look({ finds: k, page: 0 }),
-      ),
+      tabs,
       row([bar(have / all, across - 2 * PAD - 84), dim(have < all ? `${all - have} to go` : 'All found')], { gap: 12 }),
       dim(
         kind === 'secrets'

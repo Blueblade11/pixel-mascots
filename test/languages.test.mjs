@@ -63,7 +63,7 @@ for (const s of [
   ...packs.flatMap(p => ['secrets', 'acts', 'pack'].flatMap(f => where(`mascots/${p.id}/${f}.js`))),
 ])
   for (const x of [...spoken(s), ...literals(s.match(/\b(?:JOKES|WATCHES) = [[{]([^]*?)[\]}];/)?.[1] || '')])
-    if (/[A-Z]/.test(x)) texts.add(x);
+    if (/[A-Z]/.test(x) || /^[a-z ]+\.$/.test(x)) texts.add(x); // or the end of somebody else's sentence
 /* what they do in a picture, together or alone, and what stands beside it */
 for (const m of names.matchAll(/(?:^  \w+: |^  \[\/.*\/, |line\()('(?:[^']*)')/gm)) texts.add(m[1].slice(1, -1));
 for (const s of texts) if (!/\p{L}/u.test(s) || s in WORDS) texts.delete(s);

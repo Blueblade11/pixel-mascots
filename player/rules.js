@@ -3,6 +3,7 @@ import { cleanMedals, mergeMedals } from './book.js';
 import { cleanPace, mergePace } from './odds.js';
 import { isEmojiKey } from './emojis.js';
 import { cleanSnail, mergeSnail } from './parcels.js';
+import { cleanBonds, cleanTies, sortOut } from './ties.js';
 import { SLOTS, fits, pieces } from './wear.js';
 
 export { SLOTS, fits, has, isOn, pieces, putOn } from './wear.js';
@@ -376,6 +377,7 @@ export const hungry = (own, settings) => settings.hunger && own.empty >= HUNGRY;
      snail: how far the snail post is, from parcels.js, where there is one,
      purse: { found: coins found, made: coins to make up for a mascot that started over, rooms: { <id>: paid }, trips: { <background>: paid }, day, lucky: found by luck that day, won: the last day a small game brought a snack },
      wish: { day, had: whether somebody has wished for something that day }, from wishes.js,
+     bonds, ties: how each pair gets along and what that comes from, from ties.js,
      away: the same as pets, for mascots that are not here right now,
      pets: { <id>: { name, xp, bought: { 'wear:<id>': paid }, wear, colour, back: '' for its own place or another background, snacks: { <food>: n }, empty, place, at, secrets: [ids], badges: [ids], medals: { <achievement>: { step, at } }, n: { <counter>: n }, day, days } } } */
 const counters = raw =>
@@ -385,11 +387,8 @@ const counters = raw =>
       .slice(0, 200)
       .map(([k, v]) => [k, count(v)]),
   );
-/* how two of them get along: 'a|b', in alphabetical order, from rivals to friends. Nothing there means they don't mind */
-export const BOND = 12,
-  FRIENDS = 5,
-  RIVALS = -5;
-export const pair = (a, b) => [a, b].sort().join('|');
+/* how two of them get along, and why: ties.js */
+export { BOND, BORN, FRIENDS, RIVALS, bondOf, pair } from './ties.js';
 /* The record of a mascot that is only visiting: like everybody else's, but never saved. What it wears was paid for at home */
 export function visiting(pack, { name, xp, wear, colour, place, at } = {}) {
   const own = cleanSave({ pets: { [pack.id]: { name, xp, wear, colour, place, at } } }, [pack]).pets[pack.id];
@@ -400,18 +399,6 @@ export function visiting(pack, { name, xp, wear, colour, place, at } = {}) {
     for (const id of l) if (pack[kind].some(x => x.id === id)) own.bought[keyOf(kind, id)] = 0;
   return own;
 }
-/* those who already had something to settle before they met you */
-export const BORN = { 'brick|nimbo': -6, 'brick|nook': 4, 'nimbo|nook': 2 };
-export const bondOf = (save, k) => save.bonds[k] ?? BORN[k] ?? 0;
-const bonds = raw => {
-  const out = {};
-  for (const [k, n] of Object.entries(raw && typeof raw === 'object' ? raw : {}).slice(0, 1000)) {
-    const [a, b] = k.split('|');
-    if (b && isId(a) && isId(b) && a !== b && pair(a, b) === k && Number.isFinite(n) && n)
-      out[k] = clamp(Math.round(n), -BOND, BOND);
-  }
-  return out;
-};
 /* a price for each of these; free ones count as 0 */
 const paid = (raw, ok) =>
   Object.fromEntries(
@@ -434,7 +421,17 @@ const cleanPurse = raw => {
 };
 export function cleanSave(raw, packs) {
   const s = raw && typeof raw === 'object' ? raw : {},
-    out = { v: 1, met: [], anew: count(s.anew), pets: {}, away: {}, purse: cleanPurse(s.purse), bonds: bonds(s.bonds) };
+    out = {
+      v: 1,
+      met: [],
+      anew: count(s.anew),
+      pets: {},
+      away: {},
+      purse: cleanPurse(s.purse),
+      bonds: cleanBonds(s.bonds),
+      ties: cleanTies(s.ties),
+    };
+  if (!s.ties) out.bonds = sortOut(out.bonds);
   if (s.pace) out.pace = cleanPace(s.pace);
   if (s.snail) out.snail = cleanSnail(s.snail);
   if (isDay(s.wish?.day)) out.wish = { day: s.wish.day, had: s.wish.had === true };
@@ -519,11 +516,15 @@ export function mergeSaves(a, b, packs) {
     again = (s, k) => k.split('|').reduce((n, id) => n + (s.pets[id]?.again || s.away[id]?.again || 0), s.anew * 1e6),
     ahead = known(other) > known(out),
     [mine, theirs] = [out.bonds, other.bonds];
+  const [ours, others] = [out.ties, other.ties];
   out.bonds = {};
-  for (const k of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
+  out.ties = {};
+  for (const k of new Set([mine, theirs, ours, others].flatMap(Object.keys))) {
     const later = again(other, k) - again(out, k),
-      n = later > 0 ? theirs[k] : later < 0 ? mine[k] : ahead ? (theirs[k] ?? mine[k]) : (mine[k] ?? theirs[k]);
+      take = later ? later > 0 : ahead ? k in theirs || k in others : !(k in mine || k in ours),
+      [n, tie] = take ? [theirs[k], others[k]] : [mine[k], ours[k]];
     if (n) out.bonds[k] = n;
+    if (tie) out.ties[k] = tie;
   }
   if (other.anew > out.anew) out.away = other.away;
   else if (other.anew === out.anew)

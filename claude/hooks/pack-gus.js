@@ -1118,13 +1118,13 @@ name:"Corn cob",eat:"eat-corn"},{id:"grass",name:"Grass",eat:"eat-grass"},{id:"s
 {id:"fish",name:"Fish",eat:"eat-fish",rarity:"common"},{id:"chips",name:"Chips",eat:"eat-chips",rarity:"uncommon"}].map(f=>({...f,skip:!0})),things:[{id:"shoe",name:"Somebody's sho\
 e",use:"boots",quick:!0},{id:"note",name:"A note",use:"letter",quick:!0,says:!0},{id:"feather",name:"Feather",use:"plume",quick:!0},{id:"egg",name:"An egg",gives:"friend"},{id:"gif\
 t",name:"Present",use:"party",gives:"snack"},{id:"book",name:"Book",use:"story",quick:!0},{id:"puddle",name:"Bucket of water",use:"bucket",quick:!0},{id:"key",name:"Your key",use:"\
-bury",quick:!0},{id:"ball",name:"Ball",use:"ball",quick:!0}],thing:(id,o)=>kit.as(o,()=>kit.crop(l=>kit.ITEMS[id](l,30,50))),lifts:{run:3,at:18},blamed:!0,pranks:{chase:4,wake:3,fish:3,
-hat:3},loves:["rain"],grabs:.34,stages:{singin:{scene:"wetstreet",up:[2,16],down:[142,158]},kong:{scene:"skyline",up:[2,18],down:[148,166]},nils:{scene:"north",up:[2,16],down:[158,
-174],moves:[32,54,132,154]},joust:{scene:"lists",up:[2,16],down:[134,150]},wingman:{scene:"deck",up:[2,16],down:[124,140]}},copies:{"cobble:sword":"steal-sword","rollo:magic":"stea\
-l-magic","moby:orchestra":"steal-opera","bruno:zen":"steal-zen"},spot:{...kit.NEST,build:"nest",sits:["nest","brood"],apart:"unnest",torn:kit.torn,pic:kit.nestPic,left:kit.nestLeft,
-name:"A nest",tools:{sweep:kit.SWEEPS,loud:[24,36,59],knife:[44,60,84]},quiet:["knife"],mine:["That is MY nest.","Out. Now.","I built that. Myself.","Excuse me?"],back:["Mine.","St\
-ill warm. Disgusting.","As it should be."],spite:["Then nobody gets it.","My nest, my rules."],top:["Fine. I have a cushion.","I can wait."],moved:["Careful. I live there.","Put it\
- down gently.","Moving day. Fine."]},steals:.75,costume:"bat",wear:[{id:"plain",name:"Just feathers"},{id:"bow",name:"Bow tie",rarity:"common"},{id:"tophat",name:"Top hat",rarity:"\
+bury",quick:!0},{id:"ball",name:"Ball",use:"ball",quick:!0}],thing:(id,o)=>kit.as(o,()=>kit.crop(l=>kit.ITEMS[id](l,30,50))),lifts:{run:3,at:18},blamed:!0,sorry:!0,pranks:{chase:4,
+wake:3,fish:3,hat:3},loves:["rain"],grabs:.34,stages:{singin:{scene:"wetstreet",up:[2,16],down:[142,158]},kong:{scene:"skyline",up:[2,18],down:[148,166]},nils:{scene:"north",up:[2,
+16],down:[158,174],moves:[32,54,132,154]},joust:{scene:"lists",up:[2,16],down:[134,150]},wingman:{scene:"deck",up:[2,16],down:[124,140]}},copies:{"cobble:sword":"steal-sword","roll\
+o:magic":"steal-magic","moby:orchestra":"steal-opera","bruno:zen":"steal-zen"},spot:{...kit.NEST,build:"nest",sits:["nest","brood"],apart:"unnest",torn:kit.torn,pic:kit.nestPic,left:kit.
+nestLeft,name:"A nest",tools:{sweep:kit.SWEEPS,loud:[24,36,59],knife:[44,60,84]},quiet:["knife"],mine:["That is MY nest.","Out. Now.","I built that. Myself.","Excuse me?"],back:["M\
+ine.","Still warm. Disgusting.","As it should be."],spite:["Then nobody gets it.","My nest, my rules."],top:["Fine. I have a cushion.","I can wait."],moved:["Careful. I live there.",
+"Put it down gently.","Moving day. Fine."]},steals:.75,costume:"bat",wear:[{id:"plain",name:"Just feathers"},{id:"bow",name:"Bow tie",rarity:"common"},{id:"tophat",name:"Top hat",rarity:"\
 common"},{id:"tie",name:"Office tie",rarity:"common"},{id:"winter",name:"Winter scarf",rarity:"common",season:"winter"},{id:"beanie",name:"Woolly hat",rarity:"common",season:"winte\
 r",auto:!1},{id:"santa",name:"Santa hat",rarity:"uncommon",season:"christmas",auto:!1},{id:"straw",name:"Straw hat",rarity:"uncommon"},{id:"bell",name:"Little bell",rarity:"uncommo\
 n"},{id:"sailor",name:"Sailor hat",rarity:"uncommon"},{id:"party",name:"Party hat",rarity:"common"},{id:"crown",name:"Crown",rarity:"rare"},{id:"glitter",name:"Glitter top hat",rarity:"\

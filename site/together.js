@@ -80,6 +80,18 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Sing a lullaby', 'lullaby'],
         ['Pass on a yawn', 'yawn'],
         ['Let the fish go', 'setfree'],
+        ['Say sorry', 'sorry'],
+        ['Rub out the line', 'rub'],
+        ['Secret handshake', 'shake'],
+        ["Finish each other's sentences", 'finish'],
+        ['Keep half for a friend', 'keep'],
+        ['Welcome a friend back', 'door'],
+        ['Stand up for a friend', 'standup'],
+        ['Heat up the sauna', 'sauna'],
+        ['Have a quiet hour', 'siesta'],
+        ['Send the water round', 'cycle'],
+        ['Fix the house', 'repairs'],
+        ['Turn with the wind', 'weathercock'],
         ['Bring something', () => here().forEach((p, i) => setTimeout(() => p.fetch(), i * 400))],
       ],
     ],
@@ -123,6 +135,9 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Let the yarn loose', 'yarn', true],
         ['Flood the place', 'flood', true],
         ['Settle who was first', 'rival', true],
+        ['Draw a line', 'line'],
+        ['Pass a message on', 'tellhim'],
+        ['Wall somebody off', 'fence'],
       ],
     ],
   ];
@@ -156,6 +171,25 @@ const LEADS = {
   soak: 'nimbo',
   shock: 'nimbo',
   housecall: 'nook',
+  sorry: 'gus',
+  standup: 'gus',
+  sauna: 'cobble',
+  siesta: 'bruno',
+  cycle: 'moby',
+  repairs: 'brick',
+  weathercock: 'rollo',
+  fence: 'brick',
+};
+/* and with whom it happens, when only one will do */
+const WITH = {
+  rival: 'nimbo',
+  unplug: 'nimbo',
+  sauna: 'moby',
+  siesta: 'gus',
+  cycle: 'nimbo',
+  repairs: 'nook',
+  weathercock: 'nook',
+  fence: 'nimbo',
 };
 async function start(id, secret) {
   const lead = LEADS[id],
@@ -163,8 +197,8 @@ async function start(id, secret) {
   if (lead && !l.includes(lead)) mascots.set({ pets: ids.filter(x => l.includes(x) || x === lead) });
   for (let i = 0; lead && i < 20 && !(mascots.pet(lead) && !mascots.pet(lead).gone && !mascots.pet(lead).busy); i++)
     await new Promise(ok => setTimeout(ok, 250));
-  if (['rival', 'unplug'].includes(id) && !mascots.settings.pets.includes('nimbo'))
-    mascots.set({ pets: ids.filter(x => mascots.settings.pets.includes(x) || x === 'nimbo') });
+  if (WITH[id] && !mascots.settings.pets.includes(WITH[id]))
+    mascots.set({ pets: ids.filter(x => mascots.settings.pets.includes(x) || x === WITH[id]) });
   if (secret) mascots.pet(lead)?.secret(id);
   else world.together.play(id, ['party', 'heroes', 'race', 'snow'].includes(id) ? one(here().filter(p => !p.held)) : null, true);
 }

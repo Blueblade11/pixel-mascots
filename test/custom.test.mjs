@@ -276,7 +276,7 @@ test('a bond with one that is not here is kept, and it takes no room', async () 
     a = { ...pack, custom: undefined, id: 'a' },
     raw = { met: ['a'], pets: { a: { xp: 5 }, morel: { xp: 90, secrets: ['ring'] } }, bonds: { 'a|morel': 6 } },
     without = cleanSave(raw, [a]);
-  assert.equal(without.bonds['a|morel'], 6);
+  assert.equal(without.bonds['a|morel'], 5);
   assert.equal(without.away.morel.xp, 90);
   const both = cleanSave(without, [a, pack]);
   assert.deepEqual(both.pets.morel.secrets, ['ring']);
