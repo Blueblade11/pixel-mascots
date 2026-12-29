@@ -35,14 +35,14 @@ Object.assign(own, {
     { id: 'bubbly', name: 'Bottle of bubbly', rarity: 'epic', season: 'newyear' }, { id: 'jack', name: 'Jack of hearts', rarity: 'epic', season: 'valentine' }, { id: 'pond', name: 'A whole pond', rarity: 'epic', season: 'spring' }, { id: 'carrot', name: 'Carrot', rarity: 'epic', season: 'easter' }, { id: 'bather', name: 'Bathing suit of 1900', rarity: 'epic', season: 'summer' }, { id: 'scarecrow', name: 'Scarecrow', rarity: 'epic', season: 'autumn' }, { id: 'phantom', name: 'Phantom', rarity: 'epic', season: 'halloween' }, { id: 'nutcracker', name: 'Nutcracker', rarity: 'legendary', season: 'christmas' },
     { id: 'tux', name: 'Dinner jacket', rarity: 'epic' }, { id: 'squire', name: 'Tweed', rarity: 'epic' }, { id: 'ace', name: 'Flying ace', rarity: 'epic' }, { id: 'rubber', name: 'Rubber duck', rarity: 'epic' }, { id: 'swan', name: 'Swan, one day', rarity: 'legendary' }, { id: 'hero', name: 'The masked mallard', rarity: 'legendary' }, { id: 'devil', name: 'Real devil', rarity: 'legendary' },
     { id: 'postie', name: 'Star postie', rarity: 'legendary', reward: 'shared' },
-    { id: 'court', name: 'Duke with a wig', rarity: 'legendary', reward: 'tip' },
+    { id: 'court', name: 'Quack of arms', rarity: 'legendary', reward: 'tip' },
   ],
   colours: [{ id: 'mallard', name: 'Mallard' }, { id: 'hen', name: 'Brown, like his mother', rarity: 'common' }, { id: 'white', name: 'White', rarity: 'common' }, { id: 'teal', name: 'Teal', rarity: 'uncommon' }, { id: 'tufted', name: 'Tufted', rarity: 'uncommon' }, { id: 'mandarin', name: 'Mandarin', rarity: 'rare' }, { id: 'gold', name: 'Gold', rarity: 'epic' }].map(c => ({ swatch: DRAKES[c.id][0][1], ...c })),
   hands: { items: kit.ITEMS, rect: kit.rect, at: [-1, -5] }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [22, 24], swim: { id: 'float', deep: 8, say: 'At last, a proper pond.' },
   watches: { notice: ['guard', 'Oh?'], warn: ['cough', 'Pardon me! Behind you!'], ouch: ['sorry', 'Are you hurt?'], blame: ['tuts', 'Gus. Really.'], gotcha: ['well', 'Well played.'], laugh: ['ruffle'] }, // what he does while others are on stage
   onlooker: { wakes: 0.5, nosy: 0.35, shy: 0.5, own: ['preen', 'watch', 'dust'] }, // while others are on stage: he doesn't stare, that isn't done
-  crowd: { jekyll: 'scared', season: 'scared', band: 'dance', rolls: 'laugh', silly: 'laugh', minuet: 'dance', giant: 'scared', poppins: 'laugh', nessie: 'scared', vault: 'laugh' }, // how the others take his easter eggs
+  crowd: { jekyll: 'scared', season: 'scared', band: 'dance', rolls: 'laugh', silly: 'laugh', giant: 'scared', poppins: 'laugh', nessie: 'scared', vault: 'laugh' }, // how the others take his easter eggs
   recalls: { odds: .4, lines: ['Ah yes. Wings.', 'I beg your pardon!', 'No harm done.', 'That was on purpose, was it?'] }, // thrown, he sometimes remembers what the wings are for
   shake: { bits: dress => { const c = DRAKES[dress?.colour] || DRAKES.mallard; return [c[0][1], c[2][1], c[1][1]]; }, after: 'ruffle' },
   slots: LOOKS,
@@ -59,7 +59,7 @@ Object.assign(own, {
     { id: 'flake', name: 'One of a kind', hint: 'He needs something warm to wear, and a moment', wear: SNOWY }, { id: 'snowduck', name: 'The same, in white', hint: 'Dress him for the snow, and he has company soon', wear: SNOWY },
     { id: 'icehole', name: 'It was a puddle yesterday', hint: 'He needs something warm to wear, and he should have looked first', wear: SNOWY }, { id: 'midnight', name: 'When the clock strikes twelve', hint: 'Dress him warmly, and wait until the toys wake up', wear: SNOWY, play: SCENES.midnight },
     /* the thank-you for a tip: only with the costume that comes with it, and it is never counted as missing */
-    { id: 'minuet', name: 'One, two, three, and bow', hint: 'A duke has to know the steps', wear: ['court'], reward: 'tip' },
+    { id: 'announce', name: 'Hear ye, but quietly', hint: 'It is a very long trumpet', wear: ['court'], reward: 'tip' },
   ],
   achievements: [
     { id: 'keys-5', name: 'Lost and found', how: 'Let him bring back your key 5 times', when: { count: 'item:key', of: 5 } }, { id: 'peas-10', name: 'Better than bread', how: 'Give him 10 helpings of peas', when: { count: 'feed:peas', of: 10 } }, { id: 'letters-5', name: 'Yours sincerely', how: 'Give him his post 5 times', when: { count: 'item:letter', of: 5 } }, { id: 'tea-10', name: 'Tea at four', how: 'Have tea with him 10 times', when: { count: 'anim:tea', of: 10 } },

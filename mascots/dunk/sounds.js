@@ -204,7 +204,7 @@
         132: 'chuckle',
       },
       midnight: { 26: 'twinkle', 38: 'march', 104: 'crack', 118: 'crack', 128: 'peck' },
-      minuet: { 8: 'minuet', 160: 'hallo' },
+      announce: { 14: 'step', 36: 'whoosh', 54: 'whoosh', 72: 'strain', 92: 'squeak' },
       letter: { 8: 'page', 30: 'scribble', 54: 'scribble', 84: 'glad', 100: 'stamp' },
       boat: { 14: 'rustle', 30: 'rustle', 50: 'whoosh', 80: 'drip', 100: 'glad' },
       polish: { ...again([12, 20, 28, 36, 44], 'squeak'), 64: 'twinkle' },

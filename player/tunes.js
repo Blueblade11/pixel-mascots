@@ -64,8 +64,6 @@ export const tunesOf = ({ chip, mix, note, TRI, DOWN, FADE, SWELL }) => {
     romance: () => song(0.24, 'E5:3 F5 G5:2 C5:2 A5:3 G5 E5:4 D5:3 E5 F5:2 B4:2 C5:5', 'C3:4 E3:4 F3:4 C3:4 G2:4 G2:4 C3:5', { w: TRI, vib: [5, 0.35], loud: 0.6, echo: [0.24, 0.3], low: { duty: 0.5, w: 'pulse', g: 0.35 } }), // prettier-ignore
     /* the band plays on, whatever the ship does */
     evensong: () => song(0.26, 'G4:3 C5 D5:2 E5:4 D5 C5 A4:2 G4:5 A4:2 C5:2 B4 C5 D5:6', 'C3:4 E3:4 F3:4 C3:4 F3:4 G2:2 G2:6', { duty: 0.25, vib: [5, 0.35], lead2: 'E4:4 G4:4 F4:4 E4:4 F4:4 D4:2 G4:6', loud: 0.55, echo: [0.26, 0.35] }), // prettier-ignore
-    /* bow, turn, and don't step on anybody */
-    minuet: () => song(0.17, 'G5:2 F5 E5:2 D5 C5 D5 E5 G4:3 A5:2 G5 F5:2 E5 D5 E5 F5 D5:3 G5:2 F5 E5:2 G5 C6:2 B5 A5:3 F5 E5 D5 E5 D5 B4 C5:5', 'C3:2 E3 C3:2 E3 F3:2 E3 C3:3 F3:2 A3 D3:2 F3 G3:2 F3 G2:3 C3:2 E3 A3:2 G3 F3:2 G3 F3:3 D3:3 G2:3 C3:5', { duty: 0.25, vib: [5.5, 0.25], short: 0.85, loud: 0.55, echo: [0.17, 0.3], low: { duty: 0.5, w: 'pulse', g: 0.45, env: FADE } }), // prettier-ignore
     /* the sun comes up over the plain */
     savanna: () => song(0.17, 'G4:4 A4:2 C5:6 D5:2 C5:2 A4:4 G4:4 A4:2 C5:2 E5:4 D5:2 C5:6', 'C3:2 G3:2 C3:2 G3:2 F3:2 C4:2 F3:2 C4:2 F3:2 C4:2 C3:2 G3:2 F3:2 C4:2 G3:2 D4:2 C3:8', { duty: 0.5, drums: 'k..k.hk..k.hk..k.hk..k.hk..k.hk..k.h', loud: 0.6, echo: [0.17, 0.2] }), // prettier-ignore
     /* getting stronger, one more time */

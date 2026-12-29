@@ -106,7 +106,7 @@ const BEST = {
     snowduck: ['snowduck', 65],
     icehole: ['icehole', 111],
     midnight: ['midnight', 122],
-    minuet: ['minuet', 52],
+    announce: ['announce', 80],
   },
 };
 /* the same for the shape in an empty pocket */
