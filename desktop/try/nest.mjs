@@ -18,6 +18,11 @@ const { ps, tell, launch, connect } = begin({
 let app = null,
   code = 0;
 try {
+  /* somebody is there: after minutes without anybody, Gus would get up for the first move and say "Welcome back!" */
+  await tell('mouse 300 200');
+  await wait(100);
+  await tell('mouse 310 200');
+  await wait(1500);
   app = launch();
   const page = await connect();
   await until(() => page.run(() => !!window.pixelMascots?.store.world), 30000);
