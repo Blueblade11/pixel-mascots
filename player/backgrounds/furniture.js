@@ -59,14 +59,7 @@ export function frame(p, x, y, w, h, c, view) {
   const t = new Picture(w - 4, h - 4);
   view(t);
   p.part(q => q.rect(x + 2, y + 2, w - 4, h - 4, '#000000'), tones(c)[0]);
-  for (let j = 0; j < t.h; j++)
-    for (let i = 0; i < t.w; i++) {
-      /* one that hangs over the end of the picture must not come in again at the other end */
-      const u = x + 2 + i + p.ox,
-        v = y + 2 + j + p.oy,
-        q = (j * t.w + i) * 4;
-      if (u >= 0 && u < p.w && v >= 0 && v < p.h) p.data.set(t.data.subarray(q, q + 4), (v * p.w + u) * 4);
-    }
+  p.paste(t, x + 2 + p.ox, y + 2 + p.oy);
 }
 export function pane(p, x, y, w, h, c, view) {
   frame(p, x, y, w, h, c, view);

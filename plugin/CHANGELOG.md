@@ -3,7 +3,6 @@
 ## Unreleased
 
 - New: Noodle, a fennec for everybody who uses ComfyUI. He is mostly ears, hears everything, and would rather lie down. He plays the harp, digs, builds sandcastles and now and then eats a wire, and some days the end of his tail hasn't finished loading. He has 29 secrets, 47 looks (one is his duvet, and he stays in it), dunes and a room of his own, and three scenes with the others: he wires everybody up as a workflow, shares his tail as a pillow, and hears you coming.
-- Fixed: things that are drawn in front of a window in a room no longer show up a second time at its other side.
 - **The settings page uses the whole width.** On the page of the plugin in DeepSeek Harness the settings stand in two columns now, with up to twelve mascots in one row. In a narrow window they are one column, as before.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
 - Fixed: whoever sat in Gus's nest stayed up in quiet hours. Now they get out of it and hide like everybody else.
@@ -12,6 +11,7 @@
 - Fixed: hats stay on in every movement, and look like proper hats when they lean. Gus's are drawn leaning forward and leaning back and go with his head, also when he looks at you, looks back or sleeps. Brick's and Nimbo's lean with them when they bow, tumble or get up, and get narrower with them when they stretch. Rollo's doesn't float above him during a somersault.
 - Fixed: Gus's bow, tie, bell and scarf stay round his neck when he slides down the window, tips over or faints. They used to end up on his beak. The flag stays on Brick's sand castle when he stretches, and Nimbo's rainbow stays whole when he tilts.
 - **Funnier names for the hero costumes.** Gus is The Dark Honk now, Bruno The Ironed Man, and the other six have a new name too. The costumes themselves stay as they were, and so does what you own.
+- Fixed: in wide views, pieces of a window or a sliding door no longer turn up on the wrong side of the wall. This was in the rooms of Rollo, Bruno, Gus, Nimbo and Nook.
 
 ## 1.5.0 — 2026-12-29
 
