@@ -62,7 +62,8 @@ test('everything of theirs can be drawn, at every moment, and is the same at the
       bird = { at: [40, 30], draw: () => ({ px: new Array(100).fill('#ffffff'), w: 10, x: 5, y: 5 }) };
     for (const id of [...d.sits, ...d.leads, ...Object.values(d.unpacks || {}), d.treats].filter(Boolean))
       assert.ok(p.anims[id], id);
-    for (let t = 0; t <= 1; t += 0.02) d.pic({ k: 'in', t, f: Math.round(t * 80), at: [-44, -40], bird });
+    for (let t = 0; t <= 1; t += 0.02)
+      d.pic({ k: 'in', t, f: Math.round(t * 80), at: [-44, -40], bird, x: 70, has: true, lips: p.spot.lips });
     for (const low of [false, true])
       for (let f = 0; f < d.loop; f++) {
         const { far, near } = d.pic({ f, low });
@@ -193,6 +194,20 @@ test('Gus drinks from the pond, and it is full again when Dunk comes up out of i
   assert.ok(await n.enter(o));
   assert.ok(await n.enter(g));
   assert.deepEqual(n.inside, [o, g], 'there is room for one more in the water');
+});
+test('Mop walks onto his rug, and leans the hat straight again', async () => {
+  const w = world(),
+    o = somebody(w, 'mop', 700),
+    n = lies(w, o, 500),
+    { pic, tease, tends } = n.def,
+    px = mood => JSON.stringify(pic({ f: 0, mood }).far.px);
+  assert.notEqual(px(tease.mood), px(''));
+  assert.equal(px(tends.mood), px(undefined));
+  assert.ok(o.pack.spot.sits.includes(tends.plays));
+  o.jump = () => assert.fail('it is a rug');
+  assert.ok(await n.enter(o));
+  assert.equal(o.perch, 0);
+  assert.equal(o.dir, -1, 'he looks at the coat stand');
 });
 test('nothing that is noted down on a mascot has the name of something it can do', () => {
   const files = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)].filter(

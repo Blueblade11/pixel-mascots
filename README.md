@@ -116,7 +116,7 @@ Our take on Llama and Ollama: a llama for people who run their models at home. T
 
 <p><img src="mascots/mop/gifs/flute.gif" width="200" alt="Playing the pan pipes"> <img src="mascots/mop/gifs/greet.gif" width="170" alt="Saying hello to somebody he knows"> <img src="mascots/mop/gifs/carpet.gif" width="260" alt="There is a flying carpet under his fringe"></p>
 
-There are 148 animations, each also a GIF in [`mascots/mop/gifs/`](mascots/mop/gifs).
+There are 153 animations, each also a GIF in [`mascots/mop/gifs/`](mascots/mop/gifs).
 
 ## Your own
 
