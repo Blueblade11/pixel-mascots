@@ -1068,10 +1068,10 @@ fpsOf,A,ANIMS,ITEMS,W:104,H:80,OX:16,OY:20,FPS:16,FLOOR:55,PULL,total,draw,thing
 ()=>fn(l)),l};return phase!=="loop"?it&&it.size!==0?[alone(l=>{let[x,y]=tip(P);hold(l,phase==="out"&&a.back||a.item,Math.round(x),Math.round(y)+1,1-it.held,it.x,it.y)})]:[]:["bg","\
 mid","held","fx"].filter(k=>q[k]).map(k=>alone(l=>q[k](l,g,P,o)))},seams:id=>{let a=A[id],S=a.item?PULL:0,I=S+(a.intro?.len||0),E2=I+a.len;return[S,I,E2,E2+(a.outro?.len||0)]},layer,
 paint,Mascot,kit:kit2,tailor};typeof module2<"u"?module2.exports=api:(root.PIXEL_MASCOTS??={})[ID]=api})(typeof globalThis<"u"?globalThis:this);let smooth=t=>t*t*(3-2*t),SCENES={wall:async s=>{
-let p=s.pet;p.dir=p.x<s.w/2?-1:1,await s.play("dizzy"),s.say("The wall is louder than it looks.",3e3),await s.play("listen"),s.say("There is somebody typing behind it.",2800),await s.
-play("greet")},space:async s=>{s.say("Nobody can hear you up there. Not even me.",3600),await s.play("dizzy"),await s.play("shake"),s.say("I have never slept so well.",3e3),await s.
-play("yawn")}},MISHAP=async s=>{let p=s.pet,u=s.u;s.sound("wind"),await s.play("ears"),s.set("leap"),s.say("Oh. Not again.",1500),await s.soar("glide",{up:86,along:70,ms:2600}),s.say(
-"Big ears. No brakes.",1900);let x0=p.x,y0=p.y;await s.carry(2100,t=>{p.x=x0+9*u*Math.sin(t*9),p.y=y0+5*u*Math.sin(t*12)*smooth(Math.min(1,t*3))}),s.sound("sneeze"),s.set("fall"),await s.
+let p=s.pet;p.dir=s.wall,await s.play("dizzy"),s.say("The wall is louder than it looks.",3e3),await s.play("listen"),s.say("There is somebody typing behind it.",2800),await s.play(
+"greet")},space:async s=>{s.say("Nobody can hear you up there. Not even me.",3600),await s.play("dizzy"),await s.play("shake"),s.say("I have never slept so well.",3e3),await s.play(
+"yawn")}},MISHAP=async s=>{let p=s.pet,u=s.u;s.sound("wind"),await s.play("ears"),s.set("leap"),s.say("Oh. Not again.",1500),await s.soar("glide",{up:86,along:70,ms:2600}),s.say("B\
+ig ears. No brakes.",1900);let x0=p.x,y0=p.y;await s.carry(2100,t=>{p.x=x0+9*u*Math.sin(t*9),p.y=y0+5*u*Math.sin(t*12)*smooth(Math.min(1,t*3))}),s.sound("sneeze"),s.set("fall"),await s.
 descend(null,{fast:190}),s.sound("thump"),s.burst(p.x,p.y,["#f3cf86","#ffe9b8","#d9a85a"],12,34,2*u),await s.play("land"),s.say("I fold them up now.",2600),await s.play("gaveup")},
 own=PIXEL_MASCOTS.noodle,{kit,COLOURS:FURS,FLOOR:GROUND,OX:LEFT,OY:TOP,FPS:RATE,A:ANIM}=own,WARM=["beanie","scarf","earmuffs","santa","duvet","reindeer"],LOOKS=own.SLOTS,KIDS=["san\
 d","snow","red","ash","coal"];Object.assign(own,{about:"Our take on ComfyUI: a fennec who is about to lie down",basedOn:{what:"ComfyUI, and on the fennec its users are fond of",owner:"\

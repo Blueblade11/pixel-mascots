@@ -3,7 +3,7 @@ const smooth = t => t * t * (3 - 2 * t);
 
 const SCENES = {
   /* half an hour ago there were no walls. He heard it, he just didn't believe it */
-  wall: async s => { const p = s.pet; p.dir = p.x < s.w / 2 ? -1 : 1; await s.play('dizzy'); s.say('The wall is louder than it looks.', 3000); await s.play('listen'); s.say('There is somebody typing behind it.', 2800); await s.play('greet'); },
+  wall: async s => { const p = s.pet; p.dir = s.wall; await s.play('dizzy'); s.say('The wall is louder than it looks.', 3000); await s.play('listen'); s.say('There is somebody typing behind it.', 2800); await s.play('greet'); },
   space: async s => { s.say('Nobody can hear you up there. Not even me.', 3600); await s.play('dizzy'); await s.play('shake'); s.say('I have never slept so well.', 3000); await s.play('yawn'); },
 };
 /* The one time he takes to the air: the wind gets under both ears, and with ears like that, that is enough */

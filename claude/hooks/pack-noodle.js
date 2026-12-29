@@ -1078,18 +1078,18 @@ id:ID,name:NAME,OUTFITS,SLOTS,COLOURS,CREW:[],fpsOf,A,ANIMS,ITEMS,W:104,H:80,OX:
 _,a=A[id],alone=fn=>{const l=layer();return still(()=>fn(l)),l};return phase!=="loop"?it&&it.size!==0?[alone(l=>{const[x,y]=tip(P);hold(l,phase==="out"&&a.back||a.item,Math.round(x),
 Math.round(y)+1,1-it.held,it.x,it.y)})]:[]:["bg","mid","held","fx"].filter(k=>q[k]).map(k=>alone(l=>q[k](l,g,P,o)))},seams:id=>{const a=A[id],S=a.item?PULL:0,I=S+(a.intro?.len||0),
 E2=I+a.len;return[S,I,E2,E2+(a.outro?.len||0)]},layer,paint,Mascot,kit:kit2,tailor};typeof module<"u"?module.exports=api:(root.PIXEL_MASCOTS??={})[ID]=api})(typeof globalThis<"u"?globalThis:
-this);const smooth=t=>t*t*(3-2*t),SCENES={wall:async s=>{const p=s.pet;p.dir=p.x<s.w/2?-1:1,await s.play("dizzy"),s.say("The wall is louder than it looks.",3e3),await s.play("liste\
-n"),s.say("There is somebody typing behind it.",2800),await s.play("greet")},space:async s=>{s.say("Nobody can hear you up there. Not even me.",3600),await s.play("dizzy"),await s.
-play("shake"),s.say("I have never slept so well.",3e3),await s.play("yawn")}},MISHAP=async s=>{const p=s.pet,u=s.u;s.sound("wind"),await s.play("ears"),s.set("leap"),s.say("Oh. Not\
- again.",1500),await s.soar("glide",{up:86,along:70,ms:2600}),s.say("Big ears. No brakes.",1900);const x0=p.x,y0=p.y;await s.carry(2100,t=>{p.x=x0+9*u*Math.sin(t*9),p.y=y0+5*u*Math.
-sin(t*12)*smooth(Math.min(1,t*3))}),s.sound("sneeze"),s.set("fall"),await s.descend(null,{fast:190}),s.sound("thump"),s.burst(p.x,p.y,["#f3cf86","#ffe9b8","#d9a85a"],12,34,2*u),await s.
-play("land"),s.say("I fold them up now.",2600),await s.play("gaveup")},own=PIXEL_MASCOTS.noodle,{kit,COLOURS:FURS,FLOOR:GROUND,OX:LEFT,OY:TOP,FPS:RATE,A:ANIM}=own,WARM=["beanie","s\
-carf","earmuffs","santa","duvet","reindeer"],LOOKS=own.SLOTS,KIDS=["sand","snow","red","ash","coal"];Object.assign(own,{about:"Our take on ComfyUI: a fennec who is about to lie dow\
-n",basedOn:{what:"ComfyUI, and on the fennec its users are fond of",owner:"Comfy Org"},feet:{x:38+LEFT,y:GROUND+1+TOP},body:{seat:5,w:46,h:40,over:8,reach:30,back:18},turn:"flip",faces:-1,
-anims:kit.infoOf(),draw:(id,f,o)=>kit.frame(id,f,o),intro:kit.introOf,outro:kit.outroOf,undo:!0,stands:id=>ANIM[id]?.at&&38-ANIM[id].at[0],fps:id=>ANIM[id]?.fps||RATE,gaze:{speed:4,
-patience:14},peeks:.2,states:{idle:["idle","idle","doze","ears","tailrest","queue"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["jump","drink","shake",
-"yawn","unfinished","wire","gaveup","chase","scratch","fly","plump","listen","sneeze","dig","develop","stack","sunbath","shadows","skid"],snowy:["flakes","snowfox","muff"],thinking:[
-"think","pace","ponder"],writing:["work","rush","scribe","boxes"],tool:["read","connect","mend","sift"],subagents:["tailrest","connect","boxes"],calling:["wave"],thanks:["proud"],compacting:[
+this);const smooth=t=>t*t*(3-2*t),SCENES={wall:async s=>{const p=s.pet;p.dir=s.wall,await s.play("dizzy"),s.say("The wall is louder than it looks.",3e3),await s.play("listen"),s.say(
+"There is somebody typing behind it.",2800),await s.play("greet")},space:async s=>{s.say("Nobody can hear you up there. Not even me.",3600),await s.play("dizzy"),await s.play("shak\
+e"),s.say("I have never slept so well.",3e3),await s.play("yawn")}},MISHAP=async s=>{const p=s.pet,u=s.u;s.sound("wind"),await s.play("ears"),s.set("leap"),s.say("Oh. Not again.",1500),
+await s.soar("glide",{up:86,along:70,ms:2600}),s.say("Big ears. No brakes.",1900);const x0=p.x,y0=p.y;await s.carry(2100,t=>{p.x=x0+9*u*Math.sin(t*9),p.y=y0+5*u*Math.sin(t*12)*smooth(
+Math.min(1,t*3))}),s.sound("sneeze"),s.set("fall"),await s.descend(null,{fast:190}),s.sound("thump"),s.burst(p.x,p.y,["#f3cf86","#ffe9b8","#d9a85a"],12,34,2*u),await s.play("land"),
+s.say("I fold them up now.",2600),await s.play("gaveup")},own=PIXEL_MASCOTS.noodle,{kit,COLOURS:FURS,FLOOR:GROUND,OX:LEFT,OY:TOP,FPS:RATE,A:ANIM}=own,WARM=["beanie","scarf","earmuf\
+fs","santa","duvet","reindeer"],LOOKS=own.SLOTS,KIDS=["sand","snow","red","ash","coal"];Object.assign(own,{about:"Our take on ComfyUI: a fennec who is about to lie down",basedOn:{what:"\
+ComfyUI, and on the fennec its users are fond of",owner:"Comfy Org"},feet:{x:38+LEFT,y:GROUND+1+TOP},body:{seat:5,w:46,h:40,over:8,reach:30,back:18},turn:"flip",faces:-1,anims:kit.
+infoOf(),draw:(id,f,o)=>kit.frame(id,f,o),intro:kit.introOf,outro:kit.outroOf,undo:!0,stands:id=>ANIM[id]?.at&&38-ANIM[id].at[0],fps:id=>ANIM[id]?.fps||RATE,gaze:{speed:4,patience:14},
+peeks:.2,states:{idle:["idle","idle","doze","ears","tailrest","queue"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["jump","drink","shake","yawn","unf\
+inished","wire","gaveup","chase","scratch","fly","plump","listen","sneeze","dig","develop","stack","sunbath","shadows","skid"],snowy:["flakes","snowfox","muff"],thinking:["think","\
+pace","ponder"],writing:["work","rush","scribe","boxes"],tool:["read","connect","mend","sift"],subagents:["tailrest","connect","boxes"],calling:["wave"],thanks:["proud"],compacting:[
 "load","pack"],waiting:["wave","ask","knock","ring","sign"],done:["party","dance","proud","drop"],failed:["red","sorry","dizzy","faint","tangle","bonk"],asleep:["sleep","sit","bell\
 y","chew"],waking:["wake","stretch","snooze"],tap:["hearts","nuzzle","paw"],tickle:["tickle","hide"],hungry:["hungry","tummy","plate","beg"],full:["full"],kick:["shake"],growing:["\
 grow"],hello:["greet","wave"],coin:["coin"],meet:["greet","who"],give:["give"],take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["harp"],
