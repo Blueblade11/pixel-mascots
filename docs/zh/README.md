@@ -13,6 +13,7 @@
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -28,6 +29,7 @@
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | 在消息框上，桌面应用和终端里都有                                     | 可用，在 npm 上    | [指南](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | 在消息框上，任何终端都可以。它们会跟着你的对话                       | 可用，在 npm 上    | [指南](guides/pi.md)               |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | 沿着任务栏和窗口边缘走，任何程序都行                                 | 测试版，可下载     | [指南](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | 沿着程序坞和它的两边，还有窗口边缘走                                 | 测试版，可下载     | [指南](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | 沿着屏幕底部走，桌面允许时也沿着窗口边缘走                           | 测试版，可下载     | [指南](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="DeepSeek Harness 消息框上的 Moby：发送问题时它扑通落下来，写回答时喷水，写完就唱歌"></p>

@@ -55,6 +55,10 @@ try {
       return { state: q.state, busy: q.busy, opens: !!q.opens, by: q.opens?.pet.id };
     });
   let shots = 0;
+  /* on a small screen somebody could stand right where it comes in, in front of it */
+  await page.run(() => {
+    for (const p of pixelMascots.store.world.pets) p.go(() => p.jump(p.world.surface('floor', 160), 160));
+  });
   const picture = async name => {
     const clip = await page.run(() => {
       const q = pixelMascots.store.world.snailpost,

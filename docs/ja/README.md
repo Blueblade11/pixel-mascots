@@ -13,6 +13,7 @@
 <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="30" alt="OpenCode"></picture></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -28,6 +29,7 @@
 | <a href="guides/opencode.md" title="OpenCode"><picture><source media="(prefers-color-scheme: dark)" srcset="../icons/opencode-dark.svg"><img src="../icons/opencode-light.svg" height="22" alt="OpenCode"></picture></a> | **OpenCode**         | メッセージ入力欄の上。デスクトップアプリとターミナルで                                    | 公開中（npm）                  | [ガイド](guides/opencode.md)         |
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | メッセージ入力欄の上。どのターミナルでも、チャットを見守ります                            | 公開中（npm）                  | [ガイド](guides/pi.md)               |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | タスクバーとウィンドウの縁の上。どのプログラムでも                                        | テスト版（ダウンロード）       | [ガイド](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Dock の上とその横、そしてウィンドウの縁の上                                               | テスト版（ダウンロード）       | [ガイド](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | 画面の下と、デスクトップが許すならウィンドウの縁の上                                      | テスト版（ダウンロード）       | [ガイド](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="DeepSeek Harness のメッセージ入力欄の上の Moby。質問を送ると飛び乗り、回答が書かれている間は潮を吹き、終わると歌います"></p>

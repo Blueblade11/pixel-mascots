@@ -10,6 +10,7 @@ How to get the mascots, one guide for each place they can live in:
 - [OpenCode](opencode.md), a plugin for the desktop app and the terminal
 - [Pi](pi.md), an extension for the terminal
 - [Windows](windows.md), an app for the desktop itself
+- [Mac](mac.md), an app for the desktop itself
 - [Linux](linux.md), an app for the desktop itself
 
 Every place keeps its own mascots. Levels, coins and clothes don't travel between them.

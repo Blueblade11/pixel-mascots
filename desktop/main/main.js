@@ -801,23 +801,20 @@ async function start() {
       return false;
     }
   });
-  answer('drag', () => {
+  answer('drag', async () => {
     if (!given || dragged) return false;
     dragged = true;
     try {
       touchable(false);
       overlay.webContents.startDrag(given); // comes back when it was let go
+      while (win.down?.()) await new Promise(ok => setTimeout(ok, 50)); // on a Mac it comes back at once
       return true;
     } catch (e) {
       console.error('pixel mascots:', e.message);
       return false;
     } finally {
-      const over = () => {
-        if (win.down?.()) return setTimeout(over, 50); // on a Mac it comes back at once, while you still drag
-        dragged = false;
-        if (overlay && !overlay.isDestroyed()) touchable(last);
-      };
-      over();
+      dragged = false;
+      if (overlay && !overlay.isDestroyed()) touchable(last);
     }
   });
   /* The share window of Windows, or the Mac's menu for it, over the picture: x and y are its middle on the page */

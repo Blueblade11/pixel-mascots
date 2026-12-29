@@ -10,6 +10,7 @@ Como ter os mascotes, um guia para cada lugar onde eles podem viver:
 - [OpenCode](opencode.md), um plugin para o app de computador e o terminal
 - [Pi](pi.md), uma extensão para o terminal
 - [Windows](windows.md), um app para a própria área de trabalho
+- [Mac](mac.md), um app para a própria área de trabalho
 - [Linux](linux.md), um app para a própria área de trabalho
 
 Cada lugar tem seus próprios mascotes. Níveis, moedas e roupas não passam de um para o outro.

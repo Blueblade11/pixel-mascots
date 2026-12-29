@@ -10,6 +10,7 @@ So bekommst du die Maskottchen, eine Anleitung für jeden Ort, an dem sie leben 
 - [OpenCode](opencode.md), ein Plugin für die Desktop-App und das Terminal
 - [Pi](pi.md), eine Erweiterung für das Terminal
 - [Windows](windows.md), eine App für den Desktop selbst
+- [Mac](mac.md), eine App für den Desktop selbst
 - [Linux](linux.md), eine App für den Desktop selbst
 
 Jeder Ort hat seine eigenen Maskottchen. Level, Münzen und Kleidung wandern nicht mit.
