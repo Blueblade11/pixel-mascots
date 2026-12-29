@@ -163,6 +163,10 @@ try {
     await wait(4000);
   }
   if (only.includes('window')) {
+    if (!linux) {
+      await tell('new two 700 120');
+      await tell('new one 380 120');
+    }
     await tell('front one');
     await wait(2500);
     check('one begins', (await play('bruno', 'Rock')) === 'rps');
