@@ -16951,77 +16951,77 @@ PULL3:0,I=S+(a2.intro?.len||0),E=I+a2.len;return[S,I,E,E+(a2.outro?.len||0)]},la
 {})[ID2]=api})(typeof globalThis2<"u"?globalThis2:this);let rnd9=n=>Math.random()*n,smooth2=t=>t*t*(3-2*t),SOLE=44,SCENES3={dot:async s=>{let p=s.pet,u=s.u,on2=s.ground;if(s.still){
 await s.play("dot");return}let x0=p.x,side=s.side(170*u),far=s.inside(x0+side*150*u,60*u),y=on2.y-2*u,stops=[[0,x0+side*34*u],[.18,x0+side*34*u],[.42,far],[.55,far],[.8,x0-side*20*
 u],[1,x0+side*26*u]];p.dir=side,s.set("stare");let where=t=>{let i=Math.max(1,stops.findIndex(q=>q[0]>=t)),[a2,b]=stops[i-1],[c,e2]=stops[i];return lerp2(b,e2,smooth2((t-a2)/(c-a2)))},
-dot=s.actor("dot",7600,t=>({x:where(t),y:y-5*u*Math.abs(Math.sin(t*40))}));await s.wait(1300),await s.walk(far,"run"),p.dir=-side,await s.wait(250),await s.walk(x0,"run"),p.dir=side,
-s.set("stare"),await s._(dot),await s.play("dot")},piper:async s=>{let p=s.pet,u=s.u,on2=s.ground;if(await s.play("piper"),s.still)return;let side=s.side(200*u),to=s.inside(p.x+side*
-170*u,60*u),T2=Math.abs(to-p.x)/u/32*1e3+1500,from=side>0?p.view.x0-10*u:p.view.x1+10*u,crowd=[0,1,2,3,4,5,6].map(i=>{let x=from-side*i*15*u;return s.actor("mouse",T2+1800,t=>{let want=p.
-x-side*(46+i*13)*u;return x+=Math.max(-1.6*u,Math.min(1.6*u,want-x)),{x:t>.82?x-side*(t-.82)*5*(p.view.x1-p.view.x0):x,y:on2.y-SOLE*u,flip:t>.82?side<0:side>0}},{look:i,start:i*5})});
-await s.wait(700),await s.walk(to),s.say("No vacancies.",2600),s.set("stare"),await s.all(crowd)},fourth:async s=>{let p=s.pet,u=s.u,on2=s.ground,v=p.view;if(p.dir=p.x>(v.x0+v.x1)/
-2?-1:1,s.set("stare"),s.say("Were there not four of them?",3200),await s.wait(1200),s.still){s.found(),await s.play("thanks");return}let got=null,L2=v.x0-20*u,R4=v.x1+20*u;for(let n=0;n<
-3&&!got;n++){let dir=n%2?-1:1,stop=.3+rnd9(.35),y=on2.y-SOLE*u;await s.actor("holiday",5200,t=>{let k=t<stop?t:t<stop+.14?stop:t-.14;return{x:lerp2(dir>0?L2:R4,dir>0?R4:L2,k/.86),y,
-flip:dir>0,o:{rest:t>=stop&&t<stop+.14}}},{onclick:at3=>(got=at3,!0)}),got||await s.wait(500)}if(!got){await s.play("blame");return}s.found(),s.burst(got.x,on2.y-8*u,["#ffd166","#f\
-fffff","#f0657c"],16,60,5),s.sound("peeps"),s.say("Your holiday is noted.",3200),await s.play("thanks")},wall:async s=>{s.say("Fine. I live here now.",3e3),await s.play("knead",{cycles:2}),
-await s.play("sigh")},space:async s=>{s.say("They float too. Nobody had to carry anything.",4e3),await s.play("blimp")}},MISHAP=async s=>{let p=s.pet,u=s.u,room2=44*u,[l,r2]=[p.view.
-x0+room2,p.view.x1-room2];(p.x<l||p.x>r2)&&await s.walk(Math.max(l,Math.min(r2,p.x))),await s.play("carpet-up"),await s.soar("carpet",{up:70,along:40,ms:2400});let{side,hold:hold2}=await s.
-glass("carpet",{speed:60,clear:0,big:"wall-slide"});if(s.quake(.4),!await s.cling("wall-slide",hold2,(f,n)=>f>118?!0:f<40?0:(f<88?.12:.4)*n)){let x0=p.x,[a2,b]=p.range(),x1=Math.max(
-a2,Math.min(b,x0-side*20*u)),y0=p.y;s.set("fall"),await s.carry(260,t=>{p.x=x0+(x1-x0)*smooth2(t),p.y=y0-5*u*4*t*(1-t)}),s.quake(Math.min(1,.3+await s.descend("fall")/200))}await s.
-play("land"),await s.play("sigh")},own3=PIXEL_MASCOTS.lump,{kit:kit2,COLOURS:FURS,OX:LEFT2,OY:TOP4,FLOOR:GROUND2,FPS:RATE2,A:ANIM}=own3,{lerp:lerp2}=kit2,SNOWY2=["winter","scarf","\
-santa","sleigh"],LOOKS3=own3.SLOTS,middle2=fn2=>{let l=kit2.layer();return fn2(l),l},SOLO={mouse:(f,o={})=>middle2(l=>kit2.mouse(l,38,GROUND2,f+(o.start||0),{ramp:FURS[["cream","gi\
-nger","night","smoke"][(o.look||0)%4]][3],bare:1})),holiday:(f,o={})=>middle2(l=>kit2.holiday(l,38,GROUND2,f,o.rest)),dot:()=>middle2(l=>kit2.dot(l))},look2=(id3,name,rarity,more)=>({
-id:id3,name,rarity,...more});Object.assign(own3,{about:"A cat who has never walked a step, and the three mice who see to that",feet:{x:38+LEFT2,y:GROUND2+1+TOP4},body:{seat:8,back:30,
-w:42,h:35,over:14,reach:34},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>SOLO[id3]?SOLO[id3](f,o):kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.outroOf,undo:!0,stands:id3=>ANIM[id3]?.
-at&&38-ANIM[id3].at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:2.8,patience:12},peeks:.3,states:{idle:["idle","idle","swap","stare","tailwatch"],quiet:["quiet","roof"],bedtime:[
-"off"],peek:["peek"],over:["over"],moment:["yawn","wash","sneeze","knead","scratch","sigh","cup","jump","wand","yarn","chess","spa","portrait","tower","fishbowl","story"],snowy:["c\
-ocoa"],thinking:["think","ponder","meditate"],writing:["work","rush","scribe"],tool:["read","dig","fix"],subagents:["scribe","read","work"],calling:["wave"],thanks:["proud"],compacting:[
-"load","pump"],waiting:["wave","ask","sign","knock"],done:["party","dance","proud"],failed:["blame","flop","dizzy","sulk","rain"],asleep:["sleep","snore"],waking:["wake","stretch"],
-tap:["hearts","butt"],tickle:["enough","puffed"],hungry:["hungry","tummy","menu","drool"],full:["full"],kick:["stretch"],growing:["grow"],hello:["wave"],coin:["coin"],meet:["butt",
-"wave","hearts"],give:["give"],take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["triangle"],listen:["tunes"],nod:["nod"],mind:["mind"],
-types:["types"],well:["well"],ready:["triangle-wait"],scared:["scared"],slip:["slip"],unmoved:["stare"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],
-leap:["leap"],party:["cheer"],hero:["hero"]},glide:[40,70],mishap:{odds:.05,level:2,play:MISHAP},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak",
-{holds:!0}],["crew",{level:2}],["float",{hidden:!0}],["sled",{wear:SNOWY2,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),cuts:{play:"steal-wire",bites:[24,40,56],
-at:[41,5],word:"NIBBLE",tell:"proud"},heavy:.8,pranks:{lapcat:5,tower:3,ride:2},foods:[{id:"fish",name:"Fish",eat:"eat"},{id:"shrimp",name:"Shrimp",eat:"eat-shrimp"},{id:"tin",name:"\
-The good tin",eat:"eat-tin",rarity:"common"},{id:"cheese",name:"Cheese",eat:"eat-cheese"},{id:"meatballs",name:"Meatballs",eat:"eat-meatballs"},{id:"cream",name:"Strawberry cream",
-eat:"eat-cream"},{id:"chicken",name:"Roast chicken",eat:"eat-chicken",rarity:"uncommon"}].map(f=>({...f,skip:!0})),things:[{id:"saucer",name:"Saucer of milk",use:"drink",quick:!0},
-{id:"yarn",name:"Ball of wool",use:"yarn",quick:!0},{id:"box",name:"Cardboard box",use:"fits",quick:!0},{id:"bowl",name:"Fish channel",use:"fishbowl",quick:!0},{id:"ball",name:"Bal\
-l",use:"ball",quick:!0},{id:"bell",name:"Bell for the staff",use:"call",quick:!0,says:!0},{id:"book",name:"Book",use:"story",quick:!0},{id:"gift",name:"Present",use:"party",gives:"\
-snack"},{id:"basket",name:"Basket",gives:"friend"}],crown:()=>kit2.crop(l=>kit2.crown(l,38,40)),crew:(at3,{f,runs:runs4,dir,arms:arms2,low},look3)=>kit2.picture(52,18,l=>at3.forEach(
-({x,i})=>kit2.crew(l,x,0,runs4?{...kit2.legs(f+i*2,6,1.8,2),side:-dir}:{arms:arms2?"up":0,sq:low?1.5:0,happy:0,up:arms2&&!low&&(f+i*5)%14<5},look3))),thing:id3=>kit2.crop(l=>kit2.ITEMS[id3](
-l,30,50)),costume:"hero",wear:[{id:"plain",name:"Just the cat"},look2("bell","Little bell","common"),look2("bowtie","Bow tie","common"),look2("bandana","Bandana","common"),look2("b\
-ow","Bow","common"),look2("party","Party hat","common"),look2("straw","Straw hat","common"),look2("nightcap","Nightcap","common"),look2("winter","Woolly hats","common",{season:"win\
-ter"}),look2("scarf","Scarf","common",{season:"winter"}),look2("eggshell","Eggshell","common",{season:"easter"}),look2("acorn","Acorn cap","common",{season:"autumn"}),look2("sprout",
-"Sprout","common",{season:"spring"}),look2("shades","Sunglasses","common",{season:"summer"}),look2("cheesehat","Cheese hat","uncommon"),look2("chef","Chef","uncommon"),look2("cowbo\
-y","Cowboy hat","uncommon"),look2("lei","Garland of flowers","uncommon"),look2("ruff","Ruff","uncommon"),look2("medal","Medal for lying down","uncommon"),look2("santa","Santa hats",
-"uncommon",{season:"christmas"}),look2("witch","Witch hat","uncommon",{season:"halloween"}),look2("glitter","Glitter for midnight","uncommon",{season:"newyear"}),look2("hearts","He\
-arts","uncommon",{season:"valentine"}),look2("tophat","Top hats","uncommon"),look2("flowers","Flowers","rare"),look2("pirate","Pirates","rare"),look2("crown","Crown","rare"),look2(
-"goldchain","Gold chain","rare"),look2("maneki","Lucky cat","epic",{season:"newyear"}),look2("cupcake","Cupcake","epic",{season:"valentine"}),look2("chick","The last to hatch","epi\
-c",{season:"easter"}),look2("bee","Bumblebee","epic",{season:"spring"}),look2("flamingo","Pool party","epic",{season:"summer"}),look2("mushroom","Toadstool","epic",{season:"autumn"}),
-look2("pumpkin","Pumpkin","epic",{season:"halloween"}),look2("sleigh","Santa, delivered","epic",{season:"christmas"}),look2("sushi","Salmon on rice","epic"),look2("bread","Loaf","e\
-pic"),look2("pharaoh","As in the old days","legendary"),look2("hero","Weapon Zzz","legendary"),look2("postie","Post, lying down","legendary",{reward:"shared"}),look2("king","His Ma\
-jesty","legendary"),look2("court","Lord of the change","legendary",{reward:"tip"})],colours:[{id:"cream",name:"Cream"},{id:"ginger",name:"Ginger",rarity:"common"},{id:"smoke",name:"\
-Smoke",rarity:"common"},{id:"night",name:"Night",rarity:"uncommon"},{id:"seal",name:"Dipped in cocoa",rarity:"uncommon"},{id:"mint",name:"Mint",rarity:"rare"},{id:"gold",name:"Gold",
-rarity:"epic"}].map(c=>({swatch:FURS[c.id][0][1],...c})),hands:{items:kit2.ITEMS,rect:kit2.rect,at:[0,-5],hook:[4,1]},mouth:[25,18],swim:{id:"float",deep:6},watches:{notice:["stare"],
-warn:["ask","Hm."],ouch:["blame"],blame:["blame","$."],gotcha:["sigh","Fine."],laugh:["well"]},onlooker:{wakes:1.3,nosy:.3,shy:.1,own:["wash","yawn","swap","knead"]},crowd:{serenade:"\
-scared",boss:"scared",vacuum:"scared",liquid:"laugh",cucumber:"laugh",flap:"laugh",dejavu:"laugh",strike:"dance",piper:"dance"},shake:{out:["yarn","ball","bell","book","box"],after:"\
-puffed",bits:({colour:colour3})=>FURS[colour3||"cream"][0].slice(1)},slots:LOOKS3,dress:(outfit,colour3)=>({outfit,colour:colour3}),copies:{"rollo:ufo":"steal-ufo","brick:rave":"st\
-eal-rave","bruno:mona":"steal-mona","gus:kong":"steal-kong"},secrets:[{id:"boss",name:"An offer",hint:"You come here, on this day, and ask for a favour"},{id:"longcat",name:"How lo\
-ng is this cat",hint:"There seems to be more of it"},{id:"cheshire",name:"All mad here",hint:"The smile stays a little longer than the cat"},{id:"schrod",name:"Do not open",hint:"P\
-hysics would like to put something into a box"},{id:"plead",name:"Those eyes",hint:"Nobody has ever said no to them"},{id:"piper",name:"The tune they follow",hint:"Lump has found a\
- flute",play:SCENES3.piper},{id:"pea",name:"Of royal blood",hint:"There is something under the mattresses"},{id:"blimp",name:"Lighter than expected",hint:"A very deep breath"},{id:"\
-belt",name:"Always one more plate",hint:"Dinner comes past by itself"},{id:"vacuum",name:"The staff has been replaced",hint:"It is round, it hums, and it needs no cheese"},{id:"str\
-ike",name:"More cheese",hint:"The three have put something in writing"},{id:"dot",name:"So close",hint:"It is red and nobody has ever caught it",play:SCENES3.dot},{id:"cucumber",name:"\
-Behind you",hint:"It is only a vegetable"},{id:"loaf",name:"Freshly baked",hint:"Paws in, and three minutes on medium"},{id:"serenade",name:"Song for the moon",hint:"The neighbours\
- have an opinion about it, and shoes"},{id:"flap",name:"It used to fit",hint:"There is a small door for this"},{id:"liquid",name:"Takes the shape of the glass",hint:"Science has a \
-paper on this"},{id:"maneki",name:"Raise a paw for luck",hint:"It brings customers. Leave a coin"},{id:"lion",name:"Before every film",hint:"It was supposed to be a roar"},{id:"saw\
-n",name:"And for my next trick",hint:"A magician needed a volunteer who does not run"},{id:"xray",name:"Anything in your pockets",hint:"The belt goes through the machine, and so do\
-es the cat"},{id:"dejavu",name:"The same mouse twice",hint:"Something has been changed"},{id:"sumo",name:"Undefeated",hint:"The ring is small, and that helps"},{id:"keyspam",name:"\
-jjjjjjjjkl;",hint:"Your keyboard was warm"},{id:"fourth",name:"There were four of them",hint:"Somebody took a holiday. Catch them",play:SCENES3.fourth,byHand:!0},{id:"wall",name:"L\
-ies on that as well",hint:"Throw Lump at the side of the window, hard",on:"wall",play:SCENES3.wall},{id:"space",name:"Nobody had to carry",hint:"Throw Lump straight up, out of sigh\
-t",on:"space",play:SCENES3.space},{id:"flake",name:"An outrage",hint:"Something warm to wear, and something cold on the nose",wear:SNOWY2},{id:"snowcat",name:"Under all that snow",
-hint:"Dress Lump for a whole day in the snow",wear:SNOWY2},{id:"fanfare",name:"Announced twice",hint:"The staff has practised. The king has not",wear:["king"]},{id:"audit",name:"On\
-e is missing",hint:"He counts it every evening. So does somebody else",wear:["court"],reward:"tip"}],achievements:[{id:"cheese-10",name:"Fair wages",how:"Give Lump 10 pieces of che\
-ese",when:{count:"feed:cheese",of:10}},{id:"bell-10",name:"You rang",how:"Ring for the staff 10 times",when:{count:"item:bell",of:10}},{id:"boxes-5",name:"If it fits",how:"Give Lum\
-p 5 boxes",when:{count:"item:box",of:5}},{id:"kittens-5",name:"Next generation",how:"Open 5 baskets",when:{count:"item:basket",of:5}},{id:"thrown",name:"Did not have to walk",how:"\
-Throw Lump into a wall and into space",when:{secretsOf:["wall","space"]}},{id:"internet",name:"Famous on the internet",how:"See five things cats are known for",when:{secretsOf:["lo\
-ngcat","loaf","cucumber","liquid","keyspam"]}},{id:"coats",name:"Every coat",how:"Try on all of the colours",when:{each:["cream","ginger","smoke","night","seal","mint","gold"].map(
+dot=s.actor("red-dot",7600,t=>({x:where(t),y:y-5*u*Math.abs(Math.sin(t*40))}));await s.wait(1300),await s.walk(far,"run"),p.dir=-side,await s.wait(250),await s.walk(x0,"run"),p.dir=
+side,s.set("stare"),await s._(dot),await s.play("dot")},piper:async s=>{let p=s.pet,u=s.u,on2=s.ground;if(await s.play("piper"),s.still)return;let side=s.side(200*u),to=s.inside(p.
+x+side*170*u,60*u),T2=Math.abs(to-p.x)/u/32*1e3+1500,from=side>0?p.view.x0-10*u:p.view.x1+10*u,crowd=[0,1,2,3,4,5,6].map(i=>{let x=from-side*i*15*u;return s.actor("mouse",T2+1800,t=>{
+let want=p.x-side*(46+i*13)*u;return x+=Math.max(-1.6*u,Math.min(1.6*u,want-x)),{x:t>.82?x-side*(t-.82)*5*(p.view.x1-p.view.x0):x,y:on2.y-SOLE*u,flip:t>.82?side<0:side>0}},{look:i,
+start:i*5})});await s.wait(700),await s.walk(to),s.say("No vacancies.",2600),s.set("stare"),await s.all(crowd)},fourth:async s=>{let p=s.pet,u=s.u,on2=s.ground,v=p.view;if(p.dir=p.
+x>(v.x0+v.x1)/2?-1:1,s.set("stare"),s.say("Were there not four of them?",3200),await s.wait(1200),s.still){s.found(),await s.play("thanks");return}let got=null,L2=v.x0-20*u,R4=v.x1+
+20*u;for(let n=0;n<3&&!got;n++){let dir=n%2?-1:1,stop=.3+rnd9(.35),y=on2.y-SOLE*u;await s.actor("holiday",5200,t=>{let k=t<stop?t:t<stop+.14?stop:t-.14;return{x:lerp2(dir>0?L2:R4,dir>
+0?R4:L2,k/.86),y,flip:dir>0,o:{rest:t>=stop&&t<stop+.14}}},{onclick:at3=>(got=at3,!0)}),got||await s.wait(500)}if(!got){await s.play("blame");return}s.found(),s.burst(got.x,on2.y-8*
+u,["#ffd166","#ffffff","#f0657c"],16,60,5),s.sound("peeps"),s.say("Your holiday is noted.",3200),await s.play("thanks")},wall:async s=>{s.say("Fine. I live here now.",3e3),await s.
+play("knead",{cycles:2}),await s.play("sigh")},space:async s=>{s.say("They float too. Nobody had to carry anything.",4e3),await s.play("blimp")}},MISHAP=async s=>{let p=s.pet,u=s.u,
+room2=44*u,[l,r2]=[p.view.x0+room2,p.view.x1-room2];(p.x<l||p.x>r2)&&await s.walk(Math.max(l,Math.min(r2,p.x))),await s.play("carpet-up"),await s.soar("carpet",{up:70,along:40,ms:2400});
+let{side,hold:hold2}=await s.glass("carpet",{speed:60,clear:0,big:"wall-slide"});if(s.quake(.4),!await s.cling("wall-slide",hold2,(f,n)=>f>118?!0:f<40?0:(f<88?.12:.4)*n)){let x0=p.
+x,[a2,b]=p.range(),x1=Math.max(a2,Math.min(b,x0-side*20*u)),y0=p.y;s.set("fall"),await s.carry(260,t=>{p.x=x0+(x1-x0)*smooth2(t),p.y=y0-5*u*4*t*(1-t)}),s.quake(Math.min(1,.3+await s.
+descend("fall")/200))}await s.play("land"),await s.play("sigh")},own3=PIXEL_MASCOTS.lump,{kit:kit2,COLOURS:FURS,OX:LEFT2,OY:TOP4,FLOOR:GROUND2,FPS:RATE2,A:ANIM}=own3,{lerp:lerp2}=kit2,
+SNOWY2=["winter","scarf","santa","sleigh"],LOOKS3=own3.SLOTS,middle2=fn2=>{let l=kit2.layer();return fn2(l),l},SOLO={mouse:(f,o={})=>middle2(l=>kit2.mouse(l,38,GROUND2,f+(o.start||
+0),{ramp:FURS[["cream","ginger","night","smoke"][(o.look||0)%4]][3],bare:1})),holiday:(f,o={})=>middle2(l=>kit2.holiday(l,38,GROUND2,f,o.rest)),"red-dot":()=>middle2(l=>kit2.dot(l))},
+look2=(id3,name,rarity,more)=>({id:id3,name,rarity,...more});Object.assign(own3,{about:"A cat who has never walked a step, and the three mice who see to that",feet:{x:38+LEFT2,y:GROUND2+
+1+TOP4},body:{seat:8,back:30,w:42,h:35,over:14,reach:34},turn:"flip",faces:-1,anims:kit2.infoOf(),draw:(id3,f,o)=>SOLO[id3]?SOLO[id3](f,o):kit2.frame(id3,f,o),intro:kit2.introOf,outro:kit2.
+outroOf,undo:!0,stands:id3=>ANIM[id3]?.at&&38-ANIM[id3].at[0],fps:id3=>ANIM[id3]?.fps||RATE2,gaze:{speed:2.8,patience:12},peeks:.3,states:{idle:["idle","idle","swap","stare","tailw\
+atch"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:["over"],moment:["yawn","wash","sneeze","knead","scratch","sigh","cup","jump","wand","yarn","chess","spa","portrait",
+"tower","fishbowl","story"],snowy:["cocoa"],thinking:["think","ponder","meditate"],writing:["work","rush","scribe"],tool:["read","dig","fix"],subagents:["scribe","read","work"],calling:[
+"wave"],thanks:["proud"],compacting:["load","pump"],waiting:["wave","ask","sign","knock"],done:["party","dance","proud"],failed:["blame","flop","dizzy","sulk","rain"],asleep:["slee\
+p","snore"],waking:["wake","stretch"],tap:["hearts","butt"],tickle:["enough","puffed"],hungry:["hungry","tummy","menu","drool"],full:["full"],kick:["stretch"],growing:["grow"],hello:[
+"wave"],coin:["coin"],meet:["butt","wave","hearts"],give:["give"],take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["triangle"],listen:[
+"tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],ready:["triangle-wait"],scared:["scared"],slip:["slip"],unmoved:["stare"],sing:["sing"],dine:["dine"],homage:["homa\
+ge"],faint:["ko"],revive:["getup"],leap:["leap"],party:["cheer"],hero:["hero"]},glide:[40,70],mishap:{odds:.05,level:2,play:MISHAP},moves:Object.fromEntries([["walk"],["run"],["fle\
+e",{hidden:!0}],["carry"],["sneak",{holds:!0}],["crew",{level:2}],["float",{hidden:!0}],["sled",{wear:SNOWY2,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),cuts:{
+play:"steal-wire",bites:[24,40,56],at:[41,5],word:"NIBBLE",tell:"proud"},heavy:.8,pranks:{lapcat:5,tower:3,ride:2},foods:[{id:"fish",name:"Fish",eat:"eat"},{id:"shrimp",name:"Shrim\
+p",eat:"eat-shrimp"},{id:"tin",name:"The good tin",eat:"eat-tin",rarity:"common"},{id:"cheese",name:"Cheese",eat:"eat-cheese"},{id:"meatballs",name:"Meatballs",eat:"eat-meatballs"},
+{id:"cream",name:"Strawberry cream",eat:"eat-cream"},{id:"chicken",name:"Roast chicken",eat:"eat-chicken",rarity:"uncommon"}].map(f=>({...f,skip:!0})),things:[{id:"saucer",name:"Sa\
+ucer of milk",use:"drink",quick:!0},{id:"yarn",name:"Ball of wool",use:"yarn",quick:!0},{id:"box",name:"Cardboard box",use:"fits",quick:!0},{id:"bowl",name:"Fish channel",use:"fish\
+bowl",quick:!0},{id:"ball",name:"Ball",use:"ball",quick:!0},{id:"bell",name:"Bell for the staff",use:"call",quick:!0,says:!0},{id:"book",name:"Book",use:"story",quick:!0},{id:"gift",
+name:"Present",use:"party",gives:"snack"},{id:"basket",name:"Basket",gives:"friend"}],crown:()=>kit2.crop(l=>kit2.crown(l,38,40)),crew:(at3,{f,runs:runs4,dir,arms:arms2,low},look3)=>kit2.
+picture(52,18,l=>at3.forEach(({x,i})=>kit2.crew(l,x,0,runs4?{...kit2.legs(f+i*2,6,1.8,2),side:-dir}:{arms:arms2?"up":0,sq:low?1.5:0,happy:0,up:arms2&&!low&&(f+i*5)%14<5},look3))),thing:id3=>kit2.
+crop(l=>kit2.ITEMS[id3](l,30,50)),costume:"hero",wear:[{id:"plain",name:"Just the cat"},look2("bell","Little bell","common"),look2("bowtie","Bow tie","common"),look2("bandana","Ban\
+dana","common"),look2("bow","Bow","common"),look2("party","Party hat","common"),look2("straw","Straw hat","common"),look2("nightcap","Nightcap","common"),look2("winter","Woolly hat\
+s","common",{season:"winter"}),look2("scarf","Scarf","common",{season:"winter"}),look2("eggshell","Eggshell","common",{season:"easter"}),look2("acorn","Acorn cap","common",{season:"\
+autumn"}),look2("sprout","Sprout","common",{season:"spring"}),look2("shades","Sunglasses","common",{season:"summer"}),look2("cheesehat","Cheese hat","uncommon"),look2("chef","Chef",
+"uncommon"),look2("cowboy","Cowboy hat","uncommon"),look2("lei","Garland of flowers","uncommon"),look2("ruff","Ruff","uncommon"),look2("medal","Medal for lying down","uncommon"),look2(
+"santa","Santa hats","uncommon",{season:"christmas"}),look2("witch","Witch hat","uncommon",{season:"halloween"}),look2("glitter","Glitter for midnight","uncommon",{season:"newyear"}),
+look2("hearts","Hearts","uncommon",{season:"valentine"}),look2("tophat","Top hats","uncommon"),look2("flowers","Flowers","rare"),look2("pirate","Pirates","rare"),look2("crown","Cro\
+wn","rare"),look2("goldchain","Gold chain","rare"),look2("maneki","Lucky cat","epic",{season:"newyear"}),look2("cupcake","Cupcake","epic",{season:"valentine"}),look2("chick","The l\
+ast to hatch","epic",{season:"easter"}),look2("bee","Bumblebee","epic",{season:"spring"}),look2("flamingo","Pool party","epic",{season:"summer"}),look2("mushroom","Toadstool","epic",
+{season:"autumn"}),look2("pumpkin","Pumpkin","epic",{season:"halloween"}),look2("sleigh","Santa, delivered","epic",{season:"christmas"}),look2("sushi","Salmon on rice","epic"),look2(
+"bread","Loaf","epic"),look2("pharaoh","As in the old days","legendary"),look2("hero","Weapon Zzz","legendary"),look2("postie","Post, lying down","legendary",{reward:"shared"}),look2(
+"king","His Majesty","legendary"),look2("court","Lord of the change","legendary",{reward:"tip"})],colours:[{id:"cream",name:"Cream"},{id:"ginger",name:"Ginger",rarity:"common"},{id:"\
+smoke",name:"Smoke",rarity:"common"},{id:"night",name:"Night",rarity:"uncommon"},{id:"seal",name:"Dipped in cocoa",rarity:"uncommon"},{id:"mint",name:"Mint",rarity:"rare"},{id:"gol\
+d",name:"Gold",rarity:"epic"}].map(c=>({swatch:FURS[c.id][0][1],...c})),hands:{items:kit2.ITEMS,rect:kit2.rect,at:[0,-5],hook:[4,1]},mouth:[25,18],swim:{id:"float",deep:6},watches:{
+notice:["stare"],warn:["ask","Hm."],ouch:["blame"],blame:["blame","$."],gotcha:["sigh","Fine."],laugh:["well"]},onlooker:{wakes:1.3,nosy:.3,shy:.1,own:["wash","yawn","swap","knead"]},
+crowd:{serenade:"scared",boss:"scared",vacuum:"scared",liquid:"laugh",cucumber:"laugh",flap:"laugh",dejavu:"laugh",strike:"dance",piper:"dance"},shake:{out:["yarn","ball","bell","b\
+ook","box"],after:"puffed",bits:({colour:colour3})=>FURS[colour3||"cream"][0].slice(1)},slots:LOOKS3,dress:(outfit,colour3)=>({outfit,colour:colour3}),copies:{"rollo:ufo":"steal-uf\
+o","brick:rave":"steal-rave","bruno:mona":"steal-mona","gus:kong":"steal-kong"},secrets:[{id:"boss",name:"An offer",hint:"You come here, on this day, and ask for a favour"},{id:"lo\
+ngcat",name:"How long is this cat",hint:"There seems to be more of it"},{id:"cheshire",name:"All mad here",hint:"The smile stays a little longer than the cat"},{id:"schrod",name:"D\
+o not open",hint:"Physics would like to put something into a box"},{id:"plead",name:"Those eyes",hint:"Nobody has ever said no to them"},{id:"piper",name:"The tune they follow",hint:"\
+Lump has found a flute",play:SCENES3.piper},{id:"pea",name:"Of royal blood",hint:"There is something under the mattresses"},{id:"blimp",name:"Lighter than expected",hint:"A very de\
+ep breath"},{id:"belt",name:"Always one more plate",hint:"Dinner comes past by itself"},{id:"vacuum",name:"The staff has been replaced",hint:"It is round, it hums, and it needs no \
+cheese"},{id:"strike",name:"More cheese",hint:"The three have put something in writing"},{id:"dot",name:"So close",hint:"It is red and nobody has ever caught it",play:SCENES3.dot},
+{id:"cucumber",name:"Behind you",hint:"It is only a vegetable"},{id:"loaf",name:"Freshly baked",hint:"Paws in, and three minutes on medium"},{id:"serenade",name:"Song for the moon",
+hint:"The neighbours have an opinion about it, and shoes"},{id:"flap",name:"It used to fit",hint:"There is a small door for this"},{id:"liquid",name:"Takes the shape of the glass",
+hint:"Science has a paper on this"},{id:"maneki",name:"Raise a paw for luck",hint:"It brings customers. Leave a coin"},{id:"lion",name:"Before every film",hint:"It was supposed to \
+be a roar"},{id:"sawn",name:"And for my next trick",hint:"A magician needed a volunteer who does not run"},{id:"xray",name:"Anything in your pockets",hint:"The belt goes through th\
+e machine, and so does the cat"},{id:"dejavu",name:"The same mouse twice",hint:"Something has been changed"},{id:"sumo",name:"Undefeated",hint:"The ring is small, and that helps"},
+{id:"keyspam",name:"jjjjjjjjkl;",hint:"Your keyboard was warm"},{id:"fourth",name:"There were four of them",hint:"Somebody took a holiday. Catch them",play:SCENES3.fourth,byHand:!0},
+{id:"wall",name:"Lies on that as well",hint:"Throw Lump at the side of the window, hard",on:"wall",play:SCENES3.wall},{id:"space",name:"Nobody had to carry",hint:"Throw Lump straig\
+ht up, out of sight",on:"space",play:SCENES3.space},{id:"flake",name:"An outrage",hint:"Something warm to wear, and something cold on the nose",wear:SNOWY2},{id:"snowcat",name:"Und\
+er all that snow",hint:"Dress Lump for a whole day in the snow",wear:SNOWY2},{id:"fanfare",name:"Announced twice",hint:"The staff has practised. The king has not",wear:["king"]},{id:"\
+audit",name:"One is missing",hint:"He counts it every evening. So does somebody else",wear:["court"],reward:"tip"}],achievements:[{id:"cheese-10",name:"Fair wages",how:"Give Lump 1\
+0 pieces of cheese",when:{count:"feed:cheese",of:10}},{id:"bell-10",name:"You rang",how:"Ring for the staff 10 times",when:{count:"item:bell",of:10}},{id:"boxes-5",name:"If it fits",
+how:"Give Lump 5 boxes",when:{count:"item:box",of:5}},{id:"kittens-5",name:"Next generation",how:"Open 5 baskets",when:{count:"item:basket",of:5}},{id:"thrown",name:"Did not have t\
+o walk",how:"Throw Lump into a wall and into space",when:{secretsOf:["wall","space"]}},{id:"internet",name:"Famous on the internet",how:"See five things cats are known for",when:{secretsOf:[
+"longcat","loaf","cucumber","liquid","keyspam"]}},{id:"coats",name:"Every coat",how:"Try on all of the colours",when:{each:["cream","ginger","smoke","night","seal","mint","gold"].map(
 c=>"colour:"+c)}},{id:"hats",name:"Hats for four",how:"Try on every hat",when:{each:LOOKS3.head.map(c=>"wear:"+c)}}],post:["There is a parcel. Somebody should get it."],sayings:["H\
 ave somebody do it.","I could walk. I choose not to.","That is under me somewhere.","We are a team. They carry, I am carried.","It works on my cushion.","Wake me when it compiles.",
 "I approve. Carry on. No, really: carry on."],little:{names:kit2.KITTENS,w:40,h:28,feet:{x:20,y:27},gap:27,scale:1,speed:22,fps:RATE2,total:(i,state)=>state==="happy"?24:48,draw:(i,state,f,{

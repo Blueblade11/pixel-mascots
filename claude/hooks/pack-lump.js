@@ -1094,7 +1094,7 @@ l,g,P,o)))},seams:id=>{const a=A[id],S=a.item?PULL:0,I=S+(a.intro?.len||0),E=I+a
 exports=api:(root.PIXEL_MASCOTS??={})[ID]=api})(typeof globalThis<"u"?globalThis:this);const rnd=n=>Math.random()*n,smooth=t=>t*t*(3-2*t),SOLE=44,SCENES={dot:async s=>{const p=s.pet,
 u=s.u,on=s.ground;if(s.still){await s.play("dot");return}const x0=p.x,side=s.side(170*u),far=s.inside(x0+side*150*u,60*u),y=on.y-2*u,stops=[[0,x0+side*34*u],[.18,x0+side*34*u],[.42,
 far],[.55,far],[.8,x0-side*20*u],[1,x0+side*26*u]];p.dir=side,s.set("stare");const where=t=>{const i=Math.max(1,stops.findIndex(q=>q[0]>=t)),[a,b]=stops[i-1],[c,e]=stops[i];return lerp(
-b,e,smooth((t-a)/(c-a)))},dot=s.actor("dot",7600,t=>({x:where(t),y:y-5*u*Math.abs(Math.sin(t*40))}));await s.wait(1300),await s.walk(far,"run"),p.dir=-side,await s.wait(250),await s.
+b,e,smooth((t-a)/(c-a)))},dot=s.actor("red-dot",7600,t=>({x:where(t),y:y-5*u*Math.abs(Math.sin(t*40))}));await s.wait(1300),await s.walk(far,"run"),p.dir=-side,await s.wait(250),await s.
 walk(x0,"run"),p.dir=side,s.set("stare"),await s._(dot),await s.play("dot")},piper:async s=>{const p=s.pet,u=s.u,on=s.ground;if(await s.play("piper"),s.still)return;const side=s.side(
 200*u),to=s.inside(p.x+side*170*u,60*u),T=Math.abs(to-p.x)/u/32*1e3+1500,from=side>0?p.view.x0-10*u:p.view.x1+10*u,crowd=[0,1,2,3,4,5,6].map(i=>{let x=from-side*i*15*u;return s.actor(
 "mouse",T+1800,t=>{const want=p.x-side*(46+i*13)*u;return x+=Math.max(-1.6*u,Math.min(1.6*u,want-x)),{x:t>.82?x-side*(t-.82)*5*(p.view.x1-p.view.x0):x,y:on.y-SOLE*u,flip:t>.82?side<
@@ -1109,25 +1109,25 @@ ms:2400});const{side,hold}=await s.glass("carpet",{speed:60,clear:0,big:"wall-sl
 x,[a,b]=p.range(),x1=Math.max(a,Math.min(b,x0-side*20*u)),y0=p.y;s.set("fall"),await s.carry(260,t=>{p.x=x0+(x1-x0)*smooth(t),p.y=y0-5*u*4*t*(1-t)}),s.quake(Math.min(1,.3+await s.descend(
 "fall")/200))}await s.play("land"),await s.play("sigh")},own=PIXEL_MASCOTS.lump,{kit,COLOURS:FURS,OX:LEFT,OY:TOP,FLOOR:GROUND,FPS:RATE,A:ANIM}=own,{lerp}=kit,SNOWY=["winter","scarf",
 "santa","sleigh"],LOOKS=own.SLOTS,middle=fn=>{const l=kit.layer();return fn(l),l},SOLO={mouse:(f,o={})=>middle(l=>kit.mouse(l,38,GROUND,f+(o.start||0),{ramp:FURS[["cream","ginger",
-"night","smoke"][(o.look||0)%4]][3],bare:1})),holiday:(f,o={})=>middle(l=>kit.holiday(l,38,GROUND,f,o.rest)),dot:()=>middle(l=>kit.dot(l))},look=(id,name,rarity,more)=>({id,name,rarity,
-...more});Object.assign(own,{about:"A cat who has never walked a step, and the three mice who see to that",feet:{x:38+LEFT,y:GROUND+1+TOP},body:{seat:8,back:30,w:42,h:35,over:14,reach:34},
-turn:"flip",faces:-1,anims:kit.infoOf(),draw:(id,f,o)=>SOLO[id]?SOLO[id](f,o):kit.frame(id,f,o),intro:kit.introOf,outro:kit.outroOf,undo:!0,stands:id=>ANIM[id]?.at&&38-ANIM[id].at[0],
-fps:id=>ANIM[id]?.fps||RATE,gaze:{speed:2.8,patience:12},peeks:.3,states:{idle:["idle","idle","swap","stare","tailwatch"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],over:[
-"over"],moment:["yawn","wash","sneeze","knead","scratch","sigh","cup","jump","wand","yarn","chess","spa","portrait","tower","fishbowl","story"],snowy:["cocoa"],thinking:["think","p\
-onder","meditate"],writing:["work","rush","scribe"],tool:["read","dig","fix"],subagents:["scribe","read","work"],calling:["wave"],thanks:["proud"],compacting:["load","pump"],waiting:[
-"wave","ask","sign","knock"],done:["party","dance","proud"],failed:["blame","flop","dizzy","sulk","rain"],asleep:["sleep","snore"],waking:["wake","stretch"],tap:["hearts","butt"],tickle:[
-"enough","puffed"],hungry:["hungry","tummy","menu","drool"],full:["full"],kick:["stretch"],growing:["grow"],hello:["wave"],coin:["coin"],meet:["butt","wave","hearts"],give:["give"],
-take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["triangle"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],well:["well"],
-ready:["triangle-wait"],scared:["scared"],slip:["slip"],unmoved:["stare"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],leap:["leap"],party:["cheer"],
-hero:["hero"]},glide:[40,70],mishap:{odds:.05,level:2,play:MISHAP},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak",{holds:!0}],["crew",{level:2}],
-["float",{hidden:!0}],["sled",{wear:SNOWY,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),cuts:{play:"steal-wire",bites:[24,40,56],at:[41,5],word:"NIBBLE",tell:"\
-proud"},heavy:.8,pranks:{lapcat:5,tower:3,ride:2},foods:[{id:"fish",name:"Fish",eat:"eat"},{id:"shrimp",name:"Shrimp",eat:"eat-shrimp"},{id:"tin",name:"The good tin",eat:"eat-tin",
-rarity:"common"},{id:"cheese",name:"Cheese",eat:"eat-cheese"},{id:"meatballs",name:"Meatballs",eat:"eat-meatballs"},{id:"cream",name:"Strawberry cream",eat:"eat-cream"},{id:"chicke\
-n",name:"Roast chicken",eat:"eat-chicken",rarity:"uncommon"}].map(f=>({...f,skip:!0})),things:[{id:"saucer",name:"Saucer of milk",use:"drink",quick:!0},{id:"yarn",name:"Ball of woo\
-l",use:"yarn",quick:!0},{id:"box",name:"Cardboard box",use:"fits",quick:!0},{id:"bowl",name:"Fish channel",use:"fishbowl",quick:!0},{id:"ball",name:"Ball",use:"ball",quick:!0},{id:"\
-bell",name:"Bell for the staff",use:"call",quick:!0,says:!0},{id:"book",name:"Book",use:"story",quick:!0},{id:"gift",name:"Present",use:"party",gives:"snack"},{id:"basket",name:"Ba\
-sket",gives:"friend"}],crown:()=>kit.crop(l=>kit.crown(l,38,40)),crew:(at,{f,runs,dir,arms,low},look2)=>kit.picture(52,18,l=>at.forEach(({x,i})=>kit.crew(l,x,0,runs?{...kit.legs(f+
-i*2,6,1.8,2),side:-dir}:{arms:arms?"up":0,sq:low?1.5:0,happy:0,up:arms&&!low&&(f+i*5)%14<5},look2))),thing:id=>kit.crop(l=>kit.ITEMS[id](l,30,50)),costume:"hero",wear:[{id:"plain",
+"night","smoke"][(o.look||0)%4]][3],bare:1})),holiday:(f,o={})=>middle(l=>kit.holiday(l,38,GROUND,f,o.rest)),"red-dot":()=>middle(l=>kit.dot(l))},look=(id,name,rarity,more)=>({id,name,
+rarity,...more});Object.assign(own,{about:"A cat who has never walked a step, and the three mice who see to that",feet:{x:38+LEFT,y:GROUND+1+TOP},body:{seat:8,back:30,w:42,h:35,over:14,
+reach:34},turn:"flip",faces:-1,anims:kit.infoOf(),draw:(id,f,o)=>SOLO[id]?SOLO[id](f,o):kit.frame(id,f,o),intro:kit.introOf,outro:kit.outroOf,undo:!0,stands:id=>ANIM[id]?.at&&38-ANIM[id].
+at[0],fps:id=>ANIM[id]?.fps||RATE,gaze:{speed:2.8,patience:12},peeks:.3,states:{idle:["idle","idle","swap","stare","tailwatch"],quiet:["quiet","roof"],bedtime:["off"],peek:["peek"],
+over:["over"],moment:["yawn","wash","sneeze","knead","scratch","sigh","cup","jump","wand","yarn","chess","spa","portrait","tower","fishbowl","story"],snowy:["cocoa"],thinking:["thi\
+nk","ponder","meditate"],writing:["work","rush","scribe"],tool:["read","dig","fix"],subagents:["scribe","read","work"],calling:["wave"],thanks:["proud"],compacting:["load","pump"],
+waiting:["wave","ask","sign","knock"],done:["party","dance","proud"],failed:["blame","flop","dizzy","sulk","rain"],asleep:["sleep","snore"],waking:["wake","stretch"],tap:["hearts",
+"butt"],tickle:["enough","puffed"],hungry:["hungry","tummy","menu","drool"],full:["full"],kick:["stretch"],growing:["grow"],hello:["wave"],coin:["coin"],meet:["butt","wave","hearts"],
+give:["give"],take:["take"],drag:["drag"],shaken:["shaken"],woozy:["woozy"],air:["fall"],land:["land"],music:["triangle"],listen:["tunes"],nod:["nod"],mind:["mind"],types:["types"],
+well:["well"],ready:["triangle-wait"],scared:["scared"],slip:["slip"],unmoved:["stare"],sing:["sing"],dine:["dine"],homage:["homage"],faint:["ko"],revive:["getup"],leap:["leap"],party:[
+"cheer"],hero:["hero"]},glide:[40,70],mishap:{odds:.05,level:2,play:MISHAP},moves:Object.fromEntries([["walk"],["run"],["flee",{hidden:!0}],["carry"],["sneak",{holds:!0}],["crew",{
+level:2}],["float",{hidden:!0}],["sled",{wear:SNOWY,ice:!0}]].map(([k,more])=>[k,{id:k,speed:ANIM[k].speed,...more}])),cuts:{play:"steal-wire",bites:[24,40,56],at:[41,5],word:"NIBB\
+LE",tell:"proud"},heavy:.8,pranks:{lapcat:5,tower:3,ride:2},foods:[{id:"fish",name:"Fish",eat:"eat"},{id:"shrimp",name:"Shrimp",eat:"eat-shrimp"},{id:"tin",name:"The good tin",eat:"\
+eat-tin",rarity:"common"},{id:"cheese",name:"Cheese",eat:"eat-cheese"},{id:"meatballs",name:"Meatballs",eat:"eat-meatballs"},{id:"cream",name:"Strawberry cream",eat:"eat-cream"},{id:"\
+chicken",name:"Roast chicken",eat:"eat-chicken",rarity:"uncommon"}].map(f=>({...f,skip:!0})),things:[{id:"saucer",name:"Saucer of milk",use:"drink",quick:!0},{id:"yarn",name:"Ball \
+of wool",use:"yarn",quick:!0},{id:"box",name:"Cardboard box",use:"fits",quick:!0},{id:"bowl",name:"Fish channel",use:"fishbowl",quick:!0},{id:"ball",name:"Ball",use:"ball",quick:!0},
+{id:"bell",name:"Bell for the staff",use:"call",quick:!0,says:!0},{id:"book",name:"Book",use:"story",quick:!0},{id:"gift",name:"Present",use:"party",gives:"snack"},{id:"basket",name:"\
+Basket",gives:"friend"}],crown:()=>kit.crop(l=>kit.crown(l,38,40)),crew:(at,{f,runs,dir,arms,low},look2)=>kit.picture(52,18,l=>at.forEach(({x,i})=>kit.crew(l,x,0,runs?{...kit.legs(
+f+i*2,6,1.8,2),side:-dir}:{arms:arms?"up":0,sq:low?1.5:0,happy:0,up:arms&&!low&&(f+i*5)%14<5},look2))),thing:id=>kit.crop(l=>kit.ITEMS[id](l,30,50)),costume:"hero",wear:[{id:"plain",
 name:"Just the cat"},look("bell","Little bell","common"),look("bowtie","Bow tie","common"),look("bandana","Bandana","common"),look("bow","Bow","common"),look("party","Party hat","c\
 ommon"),look("straw","Straw hat","common"),look("nightcap","Nightcap","common"),look("winter","Woolly hats","common",{season:"winter"}),look("scarf","Scarf","common",{season:"winte\
 r"}),look("eggshell","Eggshell","common",{season:"easter"}),look("acorn","Acorn cap","common",{season:"autumn"}),look("sprout","Sprout","common",{season:"spring"}),look("shades","S\

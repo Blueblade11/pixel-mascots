@@ -6,7 +6,7 @@ const middle = fn => { const l = kit.layer(); fn(l); return l; };
 const SOLO = {
   mouse: (f, o = {}) => middle(l => kit.mouse(l, 38, GROUND, f + (o.start || 0), { ramp: FURS[['cream', 'ginger', 'night', 'smoke'][(o.look || 0) % 4]][3], bare: 1 })),
   holiday: (f, o = {}) => middle(l => kit.holiday(l, 38, GROUND, f, o.rest)),
-  dot: () => middle(l => kit.dot(l)),
+  'red-dot': () => middle(l => kit.dot(l)),
 };
 /* one of the four sizes and prices of a look */
 const look = (id, name, rarity, more) => ({ id, name, rarity, ...more });

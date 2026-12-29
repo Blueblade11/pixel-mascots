@@ -9,7 +9,7 @@ const SCENES = {
     const x0 = p.x, side = s.side(170 * u), far = s.inside(x0 + side * 150 * u, 60 * u), y = on.y - 2 * u, stops = [[0, x0 + side * 34 * u], [.18, x0 + side * 34 * u], [.42, far], [.55, far], [.8, x0 - side * 20 * u], [1, x0 + side * 26 * u]];
     p.dir = side; s.set('stare');
     const where = t => { const i = Math.max(1, stops.findIndex(q => q[0] >= t)), [a, b] = stops[i - 1], [c, e] = stops[i]; return lerp(b, e, smooth((t - a) / (c - a))); };
-    const dot = s.actor('dot', 7600, t => ({ x: where(t), y: y - 5 * u * Math.abs(Math.sin(t * 40)) })); await s.wait(1300);
+    const dot = s.actor('red-dot', 7600, t => ({ x: where(t), y: y - 5 * u * Math.abs(Math.sin(t * 40)) })); await s.wait(1300);
     await s.walk(far, 'run'); p.dir = -side; await s.wait(250); await s.walk(x0, 'run'); p.dir = side; s.set('stare'); await s._(dot); await s.play('dot');
   },
   /* word gets round among the mice as well */
