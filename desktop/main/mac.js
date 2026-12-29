@@ -296,7 +296,7 @@ export const up = id => floats?.(id);
 export const back = () => false;
 
 /* ---- what plays ---- */
-/* Every program that makes a sound is known to the system by its name, since macOS 14.4. Whether it does is all we ask */
+/* Every program that makes a sound is known to the system by its name, since macOS 14.2. Whether it does is all we ask */
 const four = s => Buffer.from(s, 'latin1').readUInt32BE(),
   about = (object, what, size) => {
     const b = Buffer.alloc(size),
