@@ -1,6 +1,6 @@
 /* The rooms in wide and in tall pictures: more of the same room to both sides, and what hangs up high on the wall.
    Everything is drawn around x = 0 and moved to where it belongs. */
-import { INK, T, mix, tones } from './brushes.js';
+import { INK, T, hash, mix, tones } from './brushes.js';
 import { barrel, board, books, frame, hole, lantern, night, pane, plant, rack, shelves, under, view } from './furniture.js';
 
 const MIDDLE = 67,
@@ -301,6 +301,30 @@ const UP = {
       thread(x, y);
       p.part(t => t.art(x - 2, y, ['..y..', '.yyy.', 'yyyyy', '.yyy.', '.y.y.'], { y: '#ffe27a' }), '#2c2858');
     }
+  },
+  fringe(p) {
+    /* skeins of wool hang to dry, straight from the pot */
+    p.wood(-52, -40, 104, 3, '#8f5f3c');
+    [
+      ['#d8743c', 19],
+      ['#e8c04a', 15],
+      ['#c04e3c', 21],
+      ['#4a8a9c', 16],
+      ['#f0dcb8', 19],
+      ['#8a5a9a', 14],
+      ['#6f9a5c', 20],
+      ['#d8743c', 16],
+    ].forEach(([c, long], i) =>
+      p.part(t => {
+        const [a, b, d] = tones(c),
+          x = -46 + i * 12;
+        for (let j = 0; j < long; j++) {
+          const half = j < 2 ? 2 : j > long - 3 ? 2 : 3;
+          for (let q = -half; q <= half; q++) t.put(x + q, -37 + j, (q + (j >> 2)) % 3 === 0 ? a : q < 0 ? d : b);
+        }
+        t.rect(x - 3, -31, 7, 1, '#f8ecd4');
+      }),
+    );
   },
   nook(p) {
     /* a long shelf with tiny houses, and a cuckoo clock */
@@ -679,6 +703,78 @@ const BAYS = {
       under(p, 8, 82, 36);
       rack(p, 10, 33);
       rack(p, 27, 52);
+    },
+  ],
+  fringe: [
+    p => {
+      pane(p, -40, 13, 32, 26, '#8f5f3c', hills);
+      curtains(p, -44, 11, 40, 32, '#c04e3c');
+      /* a stove of clay with a pot of colour on it */
+      under(p, -16, 86, 38);
+      p.block(8, T + 5, 6, 58 - T - 5, '#8a7a70');
+      p.part(t => {
+        const [a, b, d] = tones('#c8784c');
+        for (let j = 0; j < 28; j++) {
+          const half = 18 - Math.max(0, 4 - j);
+          for (let i = -half; i < half; i++) t.put(3 + i, 58 + j, i < -half + 3 ? d : i > half - 5 ? a : b);
+        }
+        t.rect(-15, 82, 36, 4, '#7a6a64');
+      });
+      p.part(t => (t.ell(-3, 75, 6, 6, '#3a2020'), t.rect(-9, 75, 13, 6, '#3a2020')));
+      for (const [x, h, c] of [
+        [-7, 4, '#f47420'],
+        [-4, 7, '#ffae38'],
+        [-1, 5, '#f47420'],
+      ])
+        p.rect(x, 81 - h, 3, h, c);
+      p.rect(-4, 78, 2, 3, '#fff0a8');
+      p.glow(-3, 76, 22, 18, '#ff9a4a', 0.5);
+      p.part(t => {
+        for (let j = 0; j < 9; j++) t.rect(-11 + (j > 6 ? 1 : 0), 49 + j, 15 - (j > 6 ? 2 : 0), 1, j < 1 ? '#8a8a98' : '#4a4a58');
+        t.rect(-10, 49, 13, 2, '#e0584a');
+      });
+      plant(p, 40, 86, '#4a7a8c', '#7a9a4c', 30, 5);
+      barrel(p, -38, 86, 22, 22, '#8f5f3c');
+    },
+    p => {
+      /* blankets, folded, and hats */
+      shelves(p, -46, 30, 36, 53, '#8f5f3c', [
+        (x, y, w) => {
+          for (const [i, c] of [
+            [3, '#c04e3c'],
+            [17, '#4a8a9c'],
+          ])
+            p.part(t => {
+              const [a, b, d] = tones(c);
+              for (let j = 0; j < 7; j++) t.rect(x + i + 5 - j * 0.6, y - 8 + j, 1 + j * 1.2, 1, j < 2 ? d : b);
+              t.rect(x + i - 1, y - 2, 13, 2, a);
+            });
+        },
+        (x, y, w) => ['#e8c04a', '#c04e3c'].forEach((c, i) => p.block(x + 2, y - 5 - i * 5, w - 5, 4, c)),
+        (x, y, w) => ['#4a8a9c', '#d8743c', '#f0dcb8'].forEach((c, i) => p.block(x + 2, y - 4 - i * 4, w - 5, 3, c)),
+      ]);
+      /* a poncho on the wall */
+      p.wood(2, 18, 42, 2, '#a87148');
+      p.part(t => {
+        const cols = ['#c04e3c', '#e8a03c', '#4a8a9c', '#f0dcb8', '#8a3a4c'];
+        for (let j = 0; j < 27; j++) {
+          const half = 9 + j * 0.42;
+          t.rect(23 - half, 20 + j, half * 2, 1, cols[Math.floor(j / 3) % 5]);
+          if (j % 3 === 1) for (let i = -half; i < half; i += 4) t.put(23 + i, 20 + j, '#fff4dc');
+        }
+        for (let i = -19; i < 20; i += 2) t.rect(23 + i, 47, 1, 3, '#f0dcb8');
+        t.ell(23, 20, 4, 2, '#4a2c20');
+      });
+      /* a bale to sit on */
+      under(p, 8, 86, 32);
+      p.part(t => {
+        for (let y = 70; y < 86; y++)
+          for (let x = 9; x < 39; x++) {
+            const k = hash(Math.floor((x + (y % 3) * 4) / 4) * 3 + y * 7);
+            t.put(x, y, k > 0.66 ? '#f0d078' : k > 0.3 ? '#dcb458' : '#b88a3c');
+          }
+        for (const x of [16, 30]) t.rect(x, 70, 1, 16, '#8a4a34');
+      });
     },
   ],
   nook: [

@@ -14,11 +14,13 @@ const has = (p, state) => !!p.pack.states[state],
     s.voice(p);
     await s.wait(ms);
   };
+/* somebody's name in a text, in any language */
+const with$ = (s, text, name) => s.world.line(text).replace('$', () => name);
 /* anybody's name but this one's: rather of somebody who is here */
 const wrong = (s, ...not) => {
   const free = l => l.map(p => p.name).filter(n => !not.includes(n)),
-    here = free(s.world.pets.filter(p => p !== s.pet).map(p => p.pack)),
-    all = free(s.world.packs.filter(p => p !== s.pet.pack));
+    here = free(s.world.pets.filter(p => p !== s.pet)),
+    all = free(s.world.packs.filter(p => !s.world.pets.some(x => x.pack === p)));
   return one(here.length ? here : all) || 'Carl';
 };
 /* in step with somebody else's walk: its own legs, as much faster or slower as it takes */
@@ -128,7 +130,7 @@ export const BLIND = {
         u = p.cell,
         [g] = s.invite(true, q);
       if (!g) return;
-      const name = wrong(s, p.pack.name, q.pack.name),
+      const name = wrong(s, p.name, q.name),
         [a, b] = p.range(),
         gap = q.half + p.half + 8 * u,
         room = gap + p.half + 46 * u; // for the lamp behind him, later on
@@ -146,8 +148,8 @@ export const BLIND = {
       await s.walk(clamp(q.x + side * gap, a, b));
       p.dir = -side;
       s.set('idle');
-      await says(s, p, `Good day, ${name}!`, 1700);
-      s.says(q, `I am ${q.pack.name}.`, 1600);
+      await says(s, p, with$(s, 'Good day, $!', name), 1700);
+      s.says(q, with$(s, 'I am $.', q.name), 1600);
       await s.wait(1700);
       /* so he makes sure */
       g.do(async x => {
@@ -156,11 +158,11 @@ export const BLIND = {
         x.loop(x.idle());
       });
       await s.play('who');
-      await says(s, p, `Yes. ${name}. You have changed.`, 2300);
+      await says(s, p, with$(s, 'Yes. $. You have changed.', name), 2300);
       await s._(g.do(x => x.act('thinking', { rate: 1.3 })));
       s.says(q, 'I give up.', 1500);
       await s.wait(1700);
-      await says(s, p, `And if you see ${q.pack.name}, say hello.`, 2200);
+      await says(s, p, with$(s, 'And if you see $, say hello.', q.name), 2200);
       g.do(async x => {
         await huff(x);
         face(x, p);
@@ -170,7 +172,7 @@ export const BLIND = {
       p.dir = side;
       s.set('lamp');
       await s.wait(1900);
-      s.says(p, `${q.pack.name}! There you are.`, 2300);
+      s.says(p, with$(s, '$! There you are.', q.name), 2300);
       await s.wait(2500);
       s.react('laugh');
       await s._(g.do(x => x.act(Math.random() < 0.5 ? 'done' : 'failed')));
@@ -288,7 +290,9 @@ export const BLIND = {
       );
       await says(s, p, 'Ready or not!', 1300);
       /* the first one he finds */
-      const found = [...l].filter(g => g.here && g.pet.key === p.key).sort((g, h) => Math.abs(g.pet.x - p.x) - Math.abs(h.pet.x - p.x));
+      const found = [...l]
+        .filter(g => g.here && g.pet.key === p.key)
+        .sort((g, h) => Math.abs(g.pet.x - p.x) - Math.abs(h.pet.x - p.x));
       for (const g of found.slice(0, 2)) {
         const q = g.pet,
           side = Math.sign(p.x - q.x) || 1;
@@ -312,7 +316,7 @@ export const BLIND = {
       p.dir = d;
       await s.play('bonk');
       s.set('nuzzle');
-      s.says(p, `Got you, ${wrong(s)}!`, 2300);
+      s.says(p, with$(s, 'Got you, $!', wrong(s)), 2300);
       await s.wait(900);
       l.forEach((g, i) => g.do(async x => (await x.wait(i * 240), face(x, p), await x.act('done'))));
       await s.wait(1700);

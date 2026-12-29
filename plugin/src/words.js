@@ -208,6 +208,7 @@ export const WORDS = {
   back_site: NAMES.site,
   back_clouds: NAMES.clouds,
   back_street: NAMES.street,
+  back_pasture: NAMES.pasture,
   back_room: NAMES.room,
   back_meadow: NAMES.meadow,
   back_beach: NAMES.beach,
