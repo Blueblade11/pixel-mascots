@@ -4082,7 +4082,7 @@ p2).some(s=>s.key===b.surface)),l=able.filter(p2=>w.free(p2,!0)).sort(near3);if(
 {...b.look,sway:k<1?Math.round(2*Math.sin(k*4*Math.PI)):0});return}this.wish=0;let p=null,loot=this.box.open(pack=>(p=l.find(q=>q.pack===pack)||l.find(q=>q.key===b.surface)||l[0],p||
 w.pets.find(q=>q.pack===pack)||w.pets[0]));if(this.opener=p,this.opens={loot,pet:loot.pet,run:0,given:!1},!p||w.still)return this.hurry();p.go(async()=>{if(!await this.meet(p))return this.
 hurry();let s=p.scene=new Scene(p);await s._(this.unpack(s,loot));let rank=loot.find?TIERS3.indexOf(rarityOf(loot.find.thing)):-1;s.close(),p.scene===s&&(p.scene=null),this.opens=null,
-this.run(()=>this.home()),await p.act(rank>0?"party":"happy")},"secret"),p.asked=asked,this.opens.run=p.run}async meet(p){let b=this.bundle,{way}=this,x=b.x+way*STRING_END*this.world.
+this.run(()=>this.home()),await p.act(rank>0?"party":"thanks")},"secret"),p.asked=asked,this.opens.run=p.run}async meet(p){let b=this.bundle,{way}=this,x=b.x+way*STRING_END*this.world.
 unit;return p.approach({surface:b.surface,x,live:!0},this.far(p),way)}async unpack(s,loot){let w=this.world,p=s.pet,b=this.bundle,q=this.snail,{u}=s,{find:find2}=loot,rank=find2?TIERS3.
 indexOf(rarityOf(find2.thing)):-1,glow=rank>1?LIGHT2[rank]:"",way=Math.sign(p.x-b.x),base=s.ground.y+u,take2=p.pack.states.take[0],tie=o=>b.look={flat:0,sway:0,ears:0,string:0,...o},
 eyes=o=>q&&(q.look={...q.look,load:"",...o});eyes({eyes:"open",look:1}),p.hush(),p.dir=-way;let held2=!0,grip=()=>{let{id:id3,f}=p.player,n=p.pack.total(id3),at4=wayOf(p.pack,id3,id3===
@@ -4122,7 +4122,7 @@ zIndex=5)}),wide3(1),c.at(x,lip(1));for(let i=0;i<show2.sparks;i++)s.wait(i*(sho
 130)*u,high2=(30+Math.random()*(rank>3?70:40))*u,low=base-from-1.25*u;s.bit(x,from,{color:one([colour3,"#ffd34d","#ff5f6d","#5fd38a","#6ea0ff","#ffffff"]),size:2.5*u,to:[[far*.45,-high2*
 .85],[far*.65,-high2],[far*.82,-high2*.7],[far,low],[far,low,0]],ms:1100+Math.random()*700})}}s.bit(x,base-Math.max(h+15*u,(up+show2.rays*.9)*u),{text:w.line(find2.thing.name),color:rank>
 3?"#ffffff":colour3,size:Math.max(15,9*u),to:[[0,-9*u],[0,-11*u],[0,-12*u,0]],ms:show2.ms+900,easing:"ease-out"}),eyes({eyes:rank>2?"wide":"glad"});for(let q of watch2)q.go(()=>q.act(
-rank>2?"party":"happy"),"moment");await s.wait(show2.ms),await this.give(s,c,pic2,find2,lip(1)),eyes({eyes:"glad"})}rays(s,x,up,reach3,colour3,ms){if(s.still)return;let n=2*reach3+
+rank>2?"party":"thanks"),"moment");await s.wait(show2.ms),await this.give(s,c,pic2,find2,lip(1)),eyes({eyes:"glad"})}rays(s,x,up,reach3,colour3,ms){if(s.still)return;let n=2*reach3+
 1,h=reach3+up,blank=()=>Array(n*h).fill(null),c=s.prop({w:n,h,px:blank()},x,s.ground.y+s.u);c.el.style.zIndex=0;let last="";s.carry(ms,k=>{let r2=Math.round(reach3*Math.min(1,back2(
 Math.min(1,k*5)),(1-k)*6)),turn2=Math.floor(k*ms/90),key=`${r2} ${turn2}`;if(key===last||r2<4)return;last=key;let p=beams(r2,turn2*.05,colour3),px=blank(),off2=reach3-r2;p.px.forEach(
 (ink2,i)=>{let y=off2+Math.floor(i/p.w);ink2&&y<h&&(px[y*n+off2+i%p.w]=ink2)}),paint(c.el,n,h,px)}).then(()=>c.away(0))}place(q,pic2){let[x,y]=pic2.at||[0,q.pack.body.h*(pic2.how===
@@ -4135,13 +4135,13 @@ pack.body.h*q.cell*.6],[d*1.1,b===void 0?0:q.y-b,1],[d*1.1,q.y-b,0]],ms:480,easi
 el.style.zIndex=0,s.carry(300,k=>c.at(a2,lerp(b,q.y-q.pack.body.h*q.cell*.3,k*k))).then(()=>c.away(0))));return}w.sounds.effect("dressed",{x:a2,loud:.6}),pic2.how==="costume"&&s.burst(
 a2,q.y-q.pack.body.h*q.cell*.5,["#ffffff","#e9edf5",LIGHT2[TIERS3.indexOf(rarityOf(find2.thing))]],26,34*u,3*u),on2(),c.away(0),q.wobble(.1)}hurry(){let{loot,pet,run,given:given2}=this.
 opens,w=this.world,{find:find2}=loot;if(this.opens=null,find2&&!given2){let q=w.pets.find(p=>p.pack===find2.pack),look2=q&&!q.gone&&this.box.look(find2);look2&&this.tries(q,find2,look2)}
-pet?.run===run&&run&&!pet.dead&&pet.go(()=>pet.act(find2?"party":"happy"),"moment");let l=[find2&&find2.thing.name,loot.coins&&w.t("coins",{n:loot.coins}),...loot.snacks.map(f=>f.name)].
-filter(Boolean);if(pet&&!pet.dead&&w.news(pet,w.t("snailBrought",{what:l.map(x=>w.line(x)).join(", ")}),"looks"),!!this.bundle){if(this.bundle.look={open:1},w.sounds.effect("unfold",
-{x:this.bundle.x,loud:.5}),this.inside?this.inside.look={open:1,inside:!0}:(this.inside=new Lying(w,{surface:this.bundle.surface,x:this.bundle.x,look:{open:1,inside:!0},pic:bundle,
+pet?.run===run&&run&&!pet.dead&&pet.go(()=>pet.act(find2?"party":"thanks"),"moment");let l=[find2&&find2.thing.name,loot.coins&&w.t("coins",{n:loot.coins}),...loot.snacks.map(f=>f.
+name)].filter(Boolean);if(pet&&!pet.dead&&w.news(pet,w.t("snailBrought",{what:l.map(x=>w.line(x)).join(", ")}),"looks"),!!this.bundle){if(this.bundle.look={open:1},w.sounds.effect(
+"unfold",{x:this.bundle.x,loud:.5}),this.inside?this.inside.look={open:1,inside:!0}:(this.inside=new Lying(w,{surface:this.bundle.surface,x:this.bundle.x,look:{open:1,inside:!0},pic:bundle,
 mid:BUNDLE.x,z:3}),this.bundle.el.before(this.inside.el)),!this.string){let{surface,x}=this.bundle;this.string=new Lying(w,{surface,x:x+this.way*34*w.unit,pic:()=>STRING,mid:STRING.
 w>>1})}this.run(()=>this.home())}}tries(q,find2,look2){q.tryOn(look2),this.trial={q,find:find2,until:now()+SEEN}}tried(t){let{q,find:find2,until:until3}=this.trial,w=this.world;if(q.
 dead||!q.tries)return this.trial=null;if(!(t<until3||!w.free(q,!0)&&t<until3+4*SEEN)){if(this.trial=null,!w.free(q,!0)||w.still)return q.tryOn(null),this.kept(q,find2);q.go(async()=>{
-let s=q.scene=new Scene(q);await s._(this.change(s,q,find2)),s.close(),q.scene===s&&(q.scene=null),this.kept(q,find2),await q.act("happy")},"moment")}}kept(q,find2){let w=this.world;
+let s=q.scene=new Scene(q);await s._(this.change(s,q,find2)),s.close(),q.scene===s&&(q.scene=null),this.kept(q,find2),await q.act("thanks")},"moment")}}kept(q,find2){let w=this.world;
 w.news(q,w.t("snailKept",{what:w.line(find2.thing.name)}),"looks","",()=>this.box.wear(find2))}async change(s,q,find2){let w=this.world,{u}=s,pic2=findOf(find2.pack,find2.kind,find2.
 thing),[x,y]=this.place(q,pic2),mid=q.y-q.pack.body.h*q.cell*.5;if(pic2.how==="colours"){q.wobble(.2),w.sounds.effect("splash",{x,loud:.5,pitch:1.2});for(let i=0;i<26;i++){let d=i%
 2?1:-1,far=q.half+(6+Math.random()*22)*u;s.bit(q.x+d*q.half*.7,mid-Math.random()*q.half*.6,{color:find2.thing.swatch,size:one([2,3])*u,delay:i*9,to:[[d*far*.5,-10*u],[d*far*.8,q.y-
