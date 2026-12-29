@@ -30,7 +30,7 @@ export function posesOf(l, at, only) {
     return known.get(key);
   };
   const frames = l.map(m =>
-    (frame(m, only)?.parts || [])
+    (frame(m, only, at.who)?.parts || [])
       .filter(p => !p.pet || at.who.includes(p.pet))
       .map(p => {
         const [a, b, c, d, e, f] = p.m,

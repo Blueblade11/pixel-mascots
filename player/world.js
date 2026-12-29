@@ -12,6 +12,7 @@ import { Pet } from './pet.js';
 import { Scene } from './scene.js';
 import { Crew } from './little.js';
 import { SnailPost } from './snailpost.js';
+import { Stories } from './storytelling.js';
 import { Ball, Things } from './things.js';
 import { Tag } from './tag.js';
 import { Together } from './together.js';
@@ -80,6 +81,7 @@ export class World {
     taken = null,
     mail = null,
     parcels = null,
+    tale = null,
     naps = null,
     glides = true,
     points = true,
@@ -142,6 +144,7 @@ export class World {
     this.spots = new Spots(this);
     this.post = new Post(this, mail);
     this.snailpost = new SnailPost(this, parcels);
+    this.stories = new Stories(this, tale);
     this.crew = new Crew(this);
     this.together = new Together(this);
     this.manners = new Manners(this);

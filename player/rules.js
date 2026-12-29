@@ -4,6 +4,7 @@ import { cleanPace, mergePace } from './odds.js';
 import { isEmojiKey } from './emojis.js';
 import { cleanSnail, mergeSnail } from './parcels.js';
 import { cleanBonds, cleanTies, sortOut } from './ties.js';
+import { cleanStory, mergeStory } from './story.js';
 import { SLOTS, fits, pieces } from './wear.js';
 
 export { SLOTS, fits, has, isOn, pieces, putOn } from './wear.js';
@@ -34,6 +35,7 @@ export const DEFAULTS = {
   photos: true, // one of them may take a picture, where the host has the book of moments
   askMe: false, // and ask about it at once; otherwise it waits in the book
   snail: true, // the snail post, where the host has it, see snailpost.js
+  stories: true, // a story in small parts, where the host has it, see story.js
   quietFrom: '',
   quietTo: '',
   bubbles: true,
@@ -74,6 +76,7 @@ const SWITCHES = [
   'snail',
   'photos',
   'askMe',
+  'stories',
   'company',
   'eyes',
   'through',
@@ -242,10 +245,13 @@ export const bought = (kind, thing, own, settings) =>
 export const onShow = (kind, thing, own) => !thing.reward || keyOf(kind, thing.id) in own.bought;
 /* but what thanks for a tip can be shown under a seal, by who has a mark for it: tried on, and never bought */
 export const sealed = (kind, thing, own) => thing.reward === 'tip' && !onShow(kind, thing, own);
-/* what the awards in a save are worth to a mascot: theirs from now on. Gives back what is new */
+/* What the awards in a save are worth to a mascot: theirs from now on. Gives back what is new. `gift`: something with a price
+   that comes free with that award */
 export function rewards(pack, own, awards) {
   const l = KINDS.flatMap(k =>
-    pack[k].filter(x => awards.includes(x.reward) && !(keyOf(k, x.id) in own.bought)).map(x => [k, x]),
+    pack[k]
+      .filter(x => (awards.includes(x.reward) || awards.includes(x.gift)) && !(keyOf(k, x.id) in own.bought))
+      .map(x => [k, x]),
   );
   for (const [k, x] of l) own.bought[keyOf(k, x.id)] = 0;
   return l.map(x => x[1]);
@@ -375,6 +381,7 @@ export const hungry = (own, settings) => settings.hunger && own.empty >= HUNGRY;
    { v, awards: [what was earned on the page they live on, for good], met: [ids of those who moved in], anew: how often everything was started over,
      pace: { t: seconds on screen, due, rare, past }, from odds.js, once something happened by itself,
      snail: how far the snail post is, from parcels.js, where there is one,
+     story: how far the story is, from story.js, once there is one,
      purse: { found: coins found, made: coins to make up for a mascot that started over, rooms: { <id>: paid }, trips: { <background>: paid }, day, lucky: found by luck that day, won: the last day a small game brought a snack },
      wish: { day, had: whether somebody has wished for something that day }, from wishes.js,
      bonds, ties: how each pair gets along and what that comes from, from ties.js,
@@ -435,6 +442,7 @@ export function cleanSave(raw, packs) {
   if (s.pace) out.pace = cleanPace(s.pace);
   if (s.snail) out.snail = cleanSnail(s.snail);
   if (isDay(s.wish?.day)) out.wish = { day: s.wish.day, had: s.wish.had === true };
+  if (s.story) out.story = cleanStory(s.story);
   out.awards = Array.isArray(s.awards) ? [...new Set(s.awards.filter(isAward))].slice(0, 40) : [];
 
   for (const p of packs) {
@@ -548,6 +556,8 @@ export function mergeSaves(a, b, packs) {
   else if (other.snail && other.anew === out.anew) out.snail = mergeSnail(out.snail, other.snail);
   if (other.wish && !(out.wish?.day > other.wish.day))
     out.wish = { day: other.wish.day, had: other.wish.had || (out.wish?.day === other.wish.day && out.wish.had) };
+  if (other.story && (!out.story || other.anew > out.anew)) out.story = other.story;
+  else if (other.story && other.anew === out.anew) out.story = mergeStory(out.story, other.story);
   if (out.pace && other.pace) out.pace = mergePace(out.pace, other.pace);
   else if (other.pace) out.pace = other.pace;
   out.anew = Math.max(out.anew, other.anew);

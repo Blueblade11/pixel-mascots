@@ -1896,6 +1896,7 @@ export class Pet {
       if (!taken) await (typeof s.play === 'function' ? stage._(s.play(stage)) : this.play(s.play || s.id));
       clearTimeout(soon);
       if (!s.byHand) found();
+      if (!id && !s.byHand) await w.stories.follow(this, s.id);
     }, 'secret');
     this.asked ||= !!id;
     return true;

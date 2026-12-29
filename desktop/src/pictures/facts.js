@@ -74,6 +74,7 @@ export const SCENES = {
   repairs: 'Fixing the house',
   weathercock: 'Where the wind blows',
   fence: 'A wall between them',
+  tornmap: 'The torn map',
 };
 /* and what one of them does alone, by the name of the animation */
 const ALONE = [

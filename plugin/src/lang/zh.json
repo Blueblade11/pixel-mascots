@@ -462,6 +462,8 @@
     "snailDone": "今天就到这里。明天蜗牛会再次出发。",
     "snailNext": "第 {next} 个包袱里有买不到的东西。你已经收到 {had} 个。",
     "snailOdds": "每次都有 {a} 到 {b} 份零食。另外：金币 {coins}%，普通 {common}%，少见 {uncommon}%，稀有 {rare}%，史诗 {epic}%，传说 {legendary}%。不会重复，每 {sure} 个包袱里至少有一个装着能永久保留的东西。",
+    "stories": "故事",
+    "storiesHelp": "有时彩蛋还有后续：一个分成小段的故事，每天最多一段。到目前为止发生的事都在书里。",
     "hunger": "偶尔会饿",
     "wishes": "偶尔许个愿",
     "earn": "获得零食",
@@ -2074,6 +2076,16 @@
     "See?": "看吧？",
     "Finally. Peace.": "终于清静了。",
     "That was a wall.": "那本来是一堵墙。",
-    "Now it is a puddle.": "现在是一滩水。"
+    "Now it is a puddle.": "现在是一滩水。",
+    "What is this?": "这是什么？",
+    "Another piece!": "又一块！",
+    "And one more!": "再来一块！",
+    "Only one is missing!": "只差一块了！",
+    "The last one!": "最后一块！",
+    "It fits!": "拼上了！",
+    "Today we dig!": "今天开挖！",
+    "Clonk?": "咣当？",
+    "A hat for everybody!": "人人有帽子！",
+    "The torn map": "撕碎的地图"
   }
 }

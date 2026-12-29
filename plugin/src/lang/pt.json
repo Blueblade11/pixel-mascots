@@ -462,6 +462,8 @@
     "snailDone": "Por hoje é só. Amanhã o caracol parte de novo.",
     "snailNext": "A trouxinha {next} traz algo que não se compra. Até agora foram {had}.",
     "snailOdds": "Sempre de {a} a {b} petiscos. Além disso: moedas {coins} %, comum {common} %, incomum {uncommon} %, raro {rare} %, épico {epic} %, lendário {legendary} %. Nada vem repetido, e pelo menos uma em cada {sure} trouxinhas traz algo para guardar.",
+    "stories": "Histórias",
+    "storiesHelp": "Às vezes um easter egg continua: uma história em partes pequenas, no máximo uma por dia. O que aconteceu até agora está no livro.",
     "hunger": "Ficar com fome de vez em quando",
     "wishes": "Fazer um pedido de vez em quando",
     "earn": "Ganhar petiscos",
@@ -2074,6 +2076,16 @@
     "See?": "Vês?",
     "Finally. Peace.": "Finalmente. Paz.",
     "That was a wall.": "Isso era um muro.",
-    "Now it is a puddle.": "Agora é uma poça."
+    "Now it is a puddle.": "Agora é uma poça.",
+    "What is this?": "O que é isto?",
+    "Another piece!": "Mais um pedaço!",
+    "And one more!": "E mais um!",
+    "Only one is missing!": "Só falta um!",
+    "The last one!": "O último!",
+    "It fits!": "Encaixa!",
+    "Today we dig!": "Hoje a gente cava!",
+    "Clonk?": "Clonc?",
+    "A hat for everybody!": "Um chapéu para cada um!",
+    "The torn map": "O mapa rasgado"
   }
 }

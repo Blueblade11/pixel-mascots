@@ -462,6 +462,8 @@
     "snailDone": "C’est tout pour aujourd’hui. L’escargot repart demain.",
     "snailNext": "Le baluchon {next} contient quelque chose qui ne s’achète pas. Tu en as eu {had} jusqu’ici.",
     "snailOdds": "Toujours de {a} à {b} friandises. En plus : pièces {coins} %, commun {common} %, peu commun {uncommon} %, rare {rare} %, épique {epic} %, légendaire {legendary} %. Rien n’arrive en double, et au moins un baluchon sur {sure} contient quelque chose à garder.",
+    "stories": "Histoires",
+    "storiesHelp": "Parfois, un easter egg continue : une histoire en petits épisodes, un par jour au plus. Ce qui s’est passé jusqu’ici est dans le livre.",
     "hunger": "Avoir un petit creux de temps en temps",
     "wishes": "Faire un vœu de temps en temps",
     "earn": "Gagner des friandises",
@@ -2074,6 +2076,16 @@
     "See?": "Tu vois ?",
     "Finally. Peace.": "Enfin. La paix.",
     "That was a wall.": "C’était un mur.",
-    "Now it is a puddle.": "Maintenant, c’est une flaque."
+    "Now it is a puddle.": "Maintenant, c’est une flaque.",
+    "What is this?": "C’est quoi, ça ?",
+    "Another piece!": "Encore un morceau !",
+    "And one more!": "Et un de plus !",
+    "Only one is missing!": "Il n’en manque qu’un !",
+    "The last one!": "Le dernier !",
+    "It fits!": "Ça colle !",
+    "Today we dig!": "Aujourd’hui, on creuse !",
+    "Clonk?": "Clonk ?",
+    "A hat for everybody!": "Un chapeau pour chacun !",
+    "The torn map": "La carte déchirée"
   }
 }
