@@ -1,8 +1,8 @@
 /* Teach: what it can do and what it has. A kind on top, below it what is there already, and ideas to add with one press */
-import { ART, IDEAS } from './workshop-ideas.mjs?v=133';
-import { EVENTS, SCHEMA, forms } from './workshop-form.js?v=133';
-import { pad, TOOLS } from './workshop-pad.js?v=133';
-import { blank, copy } from './workshop-sheet.mjs?v=133';
+import { ART, IDEAS } from './workshop-ideas.mjs?v=134';
+import { EVENTS, SCHEMA, forms } from './workshop-form.js?v=134';
+import { pad, TOOLS } from './workshop-pad.js?v=134';
+import { blank, copy } from './workshop-sheet.mjs?v=134';
 
 const KINDS = {
   outfits: ['Clothes', 'Hats, scarves and things to hold. They sit where you put them under Fit.'],
