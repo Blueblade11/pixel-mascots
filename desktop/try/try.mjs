@@ -476,7 +476,9 @@ try {
     ]);
   }
 
-  check('and screenshot programs pass it over', (await tell('picked')) === 'no');
+  /* on a Mac the window goes for a moment to give the keyboard back, and a slow one takes a while to list it again */
+  const passed = await until(() => tell('picked'), 10000);
+  check('and screenshot programs pass it over', passed === 'no', passed);
 
   /* one switch for all of them: they leave, and nothing runs. Starting the app again only opens the panel, as the icon does */
   const seen = () => page.run(() => document.visibilityState === 'visible'),

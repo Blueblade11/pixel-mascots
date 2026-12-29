@@ -80,7 +80,7 @@ export async function pack({ cuts, poses, ...plain }, rest = async () => {}) {
 
 export async function unpack(text) {
   const all = await inflate(bytesOf(text)),
-    size = new DataView(all.buffer).getUint32(0),
+    size = new DataView(all.buffer, all.byteOffset).getUint32(0), // Node 24 hands out parts of a larger piece of memory
     { v, n, w, h, things, frames, colours, ...plain } = JSON.parse(new TextDecoder().decode(all.subarray(4, 4 + size)));
   if (v !== VERSION || !(n > 0) || !(w * h > 0) || w * h > 1e6) throw new Error('not one of our pictures');
   const starts = [4 + size];
