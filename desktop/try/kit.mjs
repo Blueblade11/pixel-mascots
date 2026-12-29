@@ -67,20 +67,21 @@ export function begin({ exe, port, own, more = [], env = {} }) {
       stdio: 'inherit',
     });
   /* Taken hold of too early, before the app has loaded its page, the line can stay silent for good. A new one answers */
-  async function connect() {
+  /* which: 'index' is the page over the desktop, 'stream' and 'frame' are the window for streams */
+  async function connect(which = 'index') {
     for (let i = 0; i < 4; i++) {
-      const page = await attach();
+      const page = await attach(which);
       if (page) return page;
       console.log('the page doesn’t answer, once more');
     }
     throw new Error('the page never came');
   }
-  async function attach() {
+  async function attach(which) {
     const target = await until(
       /* one question can stay unanswered for good, and fetch would wait five minutes for it */
       async () =>
         (await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(5000) })).json()).find(
-          t => t.type === 'page',
+          t => t.type === 'page' && t.url.endsWith(`/${which}.html`),
         ),
       60000,
     );
@@ -155,7 +156,7 @@ export const climb = (page, id, win) =>
         s = store.world.surfaces().find(q => desk.lineOf(q.el)?.win === win);
       if (!s) return false;
       p.go(() => p.jump(s, (s.x0 + s.x1) / 2));
-      for (let i = 0; i < 80 && p.key !== s.key; i++) await new Promise(ok => setTimeout(ok, 50));
+      for (let i = 0; i < 500 && p.key !== s.key; i++) await new Promise(ok => setTimeout(ok, 50));
       await new Promise(ok => setTimeout(ok, 1300));
       return desk.under(p)?.win === win;
     },

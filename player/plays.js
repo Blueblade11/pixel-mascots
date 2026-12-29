@@ -716,7 +716,7 @@ export const PLAYS = {
       p.loop(p.idle());
       let up = false,
         off = false;
-      const sudden = Math.random() < 0.5;
+      const sudden = s.luck('sudden') < 0.5;
       const ride = g.do(async x => {
         await hop(x, p.x, p.y - back(p), 34 * s.u);
         x.dir = p.dir;
@@ -1245,7 +1245,7 @@ export const PLAYS = {
         mid = (x0 + x1) / 2,
         right = p.x < mid,
         d = right ? 1 : -1,
-        keeper = one(l).pet,
+        keeper = s.pickOne('keeper', l).pet,
         line = (right ? x1 : x0) - d * (30 * u + keeper.half),
         team = all.filter(q => q !== keeper),
         most = Math.max(...team.map(q => q.half)),
@@ -1287,7 +1287,7 @@ export const PLAYS = {
       const watch = ball.where,
         kid = s.little({ x: s.inside((line + spot) / 2), watch });
       kid.rise();
-      const bird = referee(s, watch),
+      const bird = referee(s, watch, team.slice(0, 3)),
         cheat = cheater(team.slice(0, 3), s);
       if (bird) await bird.come((right ? x1 : x0) - d * 15 * u, y - net.h * u);
       let goals = 0,
@@ -1336,8 +1336,8 @@ export const PLAYS = {
           await tell(q, x => x.walk(clamp(places.get(x), ...x.range())));
         }
         /* He takes a megaphone to the one who runs up, and the ball ends up in it. With his next word it comes out again */
-        const plug = !plugged && keeper.pack.plugs && s.world.odds.rare('plug', s.asked),
-          save = plug || Math.random() < 0.42,
+        const plug = !plugged && keeper.pack.plugs && s.rare('plug'),
+          save = plug || s.luck('save') < 0.42,
           high = rnd(4, 26) * u,
           into = (right ? x1 : x0) - d * 12 * u,
           hands = line - d * keeper.half * 0.6;
@@ -1489,7 +1489,7 @@ export const PLAYS = {
     several: true,
     whole: true,
     mood: 2,
-    play: async (s, l, { early = s.world.odds.rare('early', s.asked) } = {}) => {
+    play: async (s, l, { early = s.rare('early') } = {}) => {
       const p = s.pet,
         u = s.u,
         tell = teller(s, l),
@@ -1711,8 +1711,8 @@ export const PLAYS = {
         left = (p.x - p.view.x0) / u,
         max = Math.max(1.2, Math.min(3, (y - p.view.y0 - 10) / (shape.h * u))),
         lean = clamp(shape.foot * max - left, 0, 24), // near the edge of the page it leans in, and none of its face is cut off
-        size = room(shape, max, lean + SWAY),
-        wall = { ...size, px: cast(shape, size, { size: 1 }) },
+        area = room(shape, max, lean + SWAY),
+        wall = { ...area, px: cast(shape, area, { size: 1 }) },
         dark = s.prop(wall, p.x, y, 'pxm-back');
       let big = 1,
         open = 0,
@@ -1724,7 +1724,7 @@ export const PLAYS = {
         if (t - drawn < 66) return true; // as often as the others are drawn, or its edge would swim
         drawn = t;
         const k = (big - 1) / Math.max(0.1, max - 1);
-        paint(dark.el, size.w, size.h, cast(shape, size, { size: big, lean: k * (lean + SWAY * Math.sin(t / 620)), open }));
+        paint(dark.el, area.w, area.h, cast(shape, area, { size: big, lean: k * (lean + SWAY * Math.sin(t / 620)), open }));
         return true;
       });
       st.opacity = 0;
@@ -1733,8 +1733,8 @@ export const PLAYS = {
       st.opacity = 0.88;
       for (const [k, g] of [
         [0.35, null],
-        [0.7, one(l)],
-        [1, one(l)],
+        [0.7, s.pickOne('scared', l)],
+        [1, s.pickOne('scared', l)],
       ]) {
         const from = big,
           to = 1 + (max - 1) * k;
@@ -1830,7 +1830,7 @@ export const PLAYS = {
       await s.walk(own, 'run');
       p.dir = d;
       p.loop(p.pick('party'));
-      const away = l.length > 1 && Math.random() < 0.6 ? one(l) : null; // there is always one
+      const away = l.length > 1 && s.luck('away') < 0.6 ? s.pickOne('who looks away', l) : null; // there is always one
       away?.do(z => ((z.dir = -d), z.loop(z.pick('moment'))));
       s.shot([p]);
       await s.wait(1500);

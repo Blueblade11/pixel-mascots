@@ -15,11 +15,16 @@ import * as clothes from '../desktop/src/pictures/clothes.js';
 import { lookOf, wornBy } from '../desktop/src/pictures/facts.js';
 import { apart, hidden } from '../desktop/src/pick.js';
 import { gif } from '../desktop/src/pictures/gif.js';
+import { stageIn } from '../desktop/src/pictures/cut.js';
+import { partsOf } from '../desktop/src/pictures/poses.js';
 import { share } from '../desktop/src/pictures/share.js';
 import { shortcutOf } from '../desktop/src/settings.js';
 import { cardsOf, daysOf, fill } from '../desktop/src/shelves.js';
-import { WORDS } from '../desktop/src/words.js';
-import { packs } from '../dist/pixel-mascots.mjs';
+import { WORDS as OWN } from '../desktop/src/words.js';
+import { WORDS as SHARED } from '../plugin/src/words.js';
+import { backgrounds, packs } from '../dist/pixel-mascots.mjs';
+
+const WORDS = { ...SHARED, ...OWN };
 
 const PNG = 'data:image/png;base64,iVBORw0KGgo=',
   AT = +new Date(2026, 11, 26, 21, 5),
@@ -553,4 +558,28 @@ test('what lies between them goes along', () => {
     ball = { px: new Uint32Array(4).fill(1), w: 2, h: 2, m: [1, 0, 0, 1, 24, 98] },
     q = apart([{ ...m, parts: [...m.parts, ball] }], 0)[0];
   assert.equal(q.parts[2].m[4] - 24, q.parts[1].m[4] - 6);
+});
+
+test('an easter egg with a scene is kept with that scene, and one that knows none is where it always was', () => {
+  const stage = { scene: 'savanna', x: 132, flip: false },
+    kept = cleanMoment(moment(1, { back: 'beach', stage: { ...stage, more: 1 } }));
+  assert.deepEqual(kept.stage, stage);
+  assert.deepEqual(lookOf(kept).stage, stage);
+  assert.equal(lookOf({ ...kept, stage: { ...stage, scene: 'nowhere' } }).stage, undefined);
+  assert.equal(lookOf(cleanMoment(moment(1, { back: 'beach' }))).scene, 'beach');
+  assert.equal('stage' in cleanMoment(moment(1, { stage: { scene: '../x', x: 1 } })), false);
+  const { STAGES } = backgrounds;
+  for (const s of STAGES) assert.ok(WORDS[`stage_${s}`], `${s} has no name for the back of a card`);
+});
+test('what is cut out of an easter egg is the mascot and not the frame around it', () => {
+  const bruno = packs.find(p => p.id === 'bruno'),
+    on = { run: {}, by: 'bruno', kind: 'egg', id: 'cub', with: [] },
+    f = bruno.intro('cub') + 40,
+    who = { id: 'bruno', x: 200, y: 200, floor: 200, half: 20, high: 30 },
+    m = { on, crew: [who], parts: [], stages: [{ by: 'bruno', x: 200, scene: 'savanna', on: 0.5, flip: false }] },
+    at = { who: ['bruno'], left: 60 };
+  assert.equal(stageIn([m], at, 'bruno').on, 0.5);
+  assert.equal(stageIn([m], { who: ['gus'] }, 'gus'), undefined, 'somebody else stands in front of their own background');
+  const [part] = partsOf([{ pet: 'bruno', shown: ['cub', f, {}], wears: ['plain'], m: [1, 0, 0, 1, 0, 0] }], [], () => bruno);
+  assert.equal(part.shown[2].solo, true, 'an old one gets no scene when somebody in it changes clothes');
 });

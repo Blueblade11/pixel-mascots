@@ -22,9 +22,10 @@ const mascot = id =>
     .join('\n');
 const packs = `import { achievementsFor } from ${JSON.stringify(file('player/book.js'))};
 import { badge } from ${JSON.stringify(file('player/icons.js'))};
+import { staged } from ${JSON.stringify(file('player/staged.js'))};
 const PIXEL_MASCOTS = {}, HOME = { PIXEL_MASCOTS };
 ${ids.map(id => `(function (globalThis, module) {\n${mascot(id)}\n})(HOME);`).join('\n')}
-export const packs = ${JSON.stringify(ids)}.map(id => { const p = PIXEL_MASCOTS[id]; p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(id, a, got); return p; });`;
+export const packs = ${JSON.stringify(ids)}.map(id => { const p = PIXEL_MASCOTS[id]; p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(id, a, got); return staged(p); });`;
 export const plugins = [
   {
     name: 'mascots',

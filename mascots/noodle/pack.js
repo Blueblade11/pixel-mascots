@@ -27,6 +27,8 @@ Object.assign(own, {
     { id: 'harp', name: 'Harp', use: 'harp', quick: true }, { id: 'ball', name: 'Ball', use: 'ball', quick: true }, { id: 'clock', name: 'Alarm clock', use: 'snooze', quick: true }, { id: 'gift', name: 'Present', use: 'party', gives: 'snack' }, { id: 'egg', name: 'An egg', gives: 'friend' },
   ],
   thing: id => kit.crop(l => kit.ITEMS[id](l, 30, 50)),
+  games: { hand: 'stays', glad: 'proud', bite: [16, 10, 14] }, // when it plays with you, see mascots/README.md
+  wish: { act: 'harp', pic: 'harp-10' }, // what only he wishes for
   copies: { 'rollo:rocket': 'steal-rocket', 'bruno:zen': 'steal-zen', 'moby:orchestra': 'steal-orchestra', 'brick:qblock': 'steal-qblock' }, // whose easter egg he has a version of his own of, after he has watched it
   costume: 'hero', // what he wears among the heroes
   wear: [
@@ -40,11 +42,12 @@ Object.assign(own, {
     { id: 'duvet', name: 'Not getting up', rarity: 'legendary' }, { id: 'pyjamas', name: 'Pyjamas', rarity: 'epic' }, { id: 'noise', name: 'Step one of twenty', rarity: 'legendary' }, { id: 'node', name: 'A box with wires', rarity: 'legendary' }, { id: 'sushi', name: 'Sushi', rarity: 'epic' }, { id: 'dino', name: 'Dinosaur', rarity: 'epic' }, { id: 'pharaoh', name: 'Pharaoh', rarity: 'legendary' }, { id: 'hero', name: 'The Ears Without Fear', rarity: 'legendary' },
     { id: 'postie', name: 'Star postie', rarity: 'legendary', reward: 'shared' },
   ],
-  colours: [{ id: 'sand', name: 'Sand' }, { id: 'snow', name: 'Snow', rarity: 'common' }, { id: 'red', name: 'Red fox', rarity: 'common' }, { id: 'ash', name: 'Ash', rarity: 'common' }, { id: 'coal', name: 'Coal', rarity: 'uncommon' }, { id: 'galaxy', name: 'Galaxy in a bottle', rarity: 'epic' }, { id: 'latent', name: 'Not decoded yet', rarity: 'epic' }].map(c => ({ swatch: FURS[c.id].F[1], ...c })),
+  colours: [{ id: 'sand', name: 'Sand' }, { id: 'snow', name: 'Snow', rarity: 'common' }, { id: 'red', name: 'Red fox', rarity: 'common' }, { id: 'ash', name: 'Ash', rarity: 'common' }, { id: 'coal', name: 'Coal', rarity: 'uncommon' }, { id: 'galaxy', name: 'Galaxy in a bottle', rarity: 'epic' }, { id: 'undecoded', name: 'Not decoded yet', rarity: 'epic' }].map(c => ({ swatch: FURS[c.id].F[1], ...c })),
   hands: { items: kit.ITEMS, rect: kit.rect, at: [-1, -4] }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [16, 15], swim: { id: 'walk', deep: 14, say: 'I fell asleep in the bath again.' },
   watches: { notice: ['ears', 'I heard that.'], warn: ['listen', 'Something is coming!'], ouch: ['scared', 'That was loud.'], blame: ['spat', 'I was asleep.'], gotcha: ['well', 'I heard you coming.'], laugh: ['tickle'] }, // what he does while others are on stage
   onlooker: { wakes: 1.3, nosy: 0.3, shy: 0.5, own: ['yawn', 'doze', 'scratch'] }, // while others are on stage: he watches from where he lies, and nods off
+  stages: { mirage: { scene: 'dunes', up: [0, 14], down: [158, 174] }, prince: { scene: 'wheat', up: [0, 14], down: [158, 174] }, signal: { scene: 'dishes', up: [2, 18], down: [158, 174] }, nine: { scene: 'maples', up: [0, 14], down: [158, 174] }, horse: { scene: 'moonland', up: [2, 18], down: [156, 172] }, anubis: { scene: 'temple', up: [0, 14], down: [166, 182] }, telemark: { scene: 'piste', up: [0, 14], down: [158, 174] } }, // the scenes behind his easter eggs, player/staged.js
   crowd: { alarm: 'scared', pin: 'laugh', twin: 'laugh', theremin: 'dance', say: 'laugh', anubis: 'scared', sandman: 'laugh', count: 'laugh', horse: 'laugh', harvest: 'dance' }, // how the others take his easter eggs
   shake: { bits: dress => { const c = FURS[dress?.colour] || FURS.sand; return [c.F[1], c.F[2], '#ffe9b8']; }, after: 'shake' },
   slots: LOOKS,
