@@ -6,6 +6,7 @@ import { FORMATS, little as small } from './formats.js';
 import { apart, moveUp } from '../pick.js';
 import { partsOf, posesOf } from './poses.js';
 import { gif } from './gif.js';
+import { movie } from '../movie.js';
 import { SMALL, TITLE } from './grid.js';
 import { backdrop } from './backdrop.js';
 import { show } from './show.js';
@@ -23,13 +24,13 @@ const K = 4; // how large a pixel of the grid is in what you save
 export const ready = () => Promise.all([document.fonts.load(`19px '${TITLE}'`), document.fonts.load(`700 9px '${SMALL}'`)]);
 
 /* moment i of the list, cut out. film: also what came right before and after it */
-export function take({ list: all, i, only, store, now, film = true }) {
+export function take({ list: all, i, only, store, now, film = true, from }) {
   const list = apart(moveUp(all, i), i),
     m = list[i],
     lead = only || m.on?.by || m.crew[0]?.id,
     at = aim(m, lead);
   if (!at) return null;
-  const { l, still } = film ? round(list, i) : { l: [m], still: 0 },
+  const { l, still } = film ? round(list, i, from) : { l: [m], still: 0 },
     stage = stageIn([m, ...l], at, lead),
     on = l.map(x => stageIn([x], at, lead)?.on ?? 1);
   return {
@@ -39,13 +40,19 @@ export function take({ list: all, i, only, store, now, film = true }) {
     /* x: where whoever it belongs to stands on the sheet */
     ...(stage && { stage: { scene: stage.scene, x: Math.round(stage.x - at.left), flip: stage.flip } }),
     cuts: l.map(x => cutOut(x, at, lead)),
-    ms: l.map((x, q) => Math.min(500, Math.round((l[q + 1]?.t ?? x.t + 100) - x.t))),
+    ms: l.map((x, q) => Math.min(2000, Math.round((l[q + 1]?.t ?? x.t + 100) - x.t))),
     still,
+    ...(film && { span: [l[0].t, l.at(-1).t + 100] }), // when it was, for what it sounded like
     ...(l.some(x => x.dark) && { dark: l.map(x => x.dark || 0) }),
     ...(stage && film && on.some(k => k < 1) && { on }), // how far the sun has got in each
     ...(film && { poses: posesOf(l, at, lead) }),
   };
 }
+/* from when to when a film of it goes, to hear what that sounded like before it is made */
+export const spanOf = (list, i) => {
+  const { l } = round(list, i);
+  return [l[0].t, l.at(-1).t + 100];
+};
 const words = t => new Proxy({}, { get: (_, k) => t(`card_${String(k)}`) });
 /* as: postcard, airmail, photo, card or little   visit: what airmail says   title, from: what stands on it instead */
 export const layOut = (r, as, { t, face, visit, title, from, low }) =>
@@ -80,6 +87,22 @@ export const moving = (r, as, o) => {
     return to[1].getImageData(0, 0, w, h).data;
   };
   return gif(w, h, next, r.ms, o.rest);
+};
+/* the same as a video, with what they sounded like */
+export const talking = (r, as, o) => {
+  const k = 4,
+    laid = layOut(r, as, o),
+    to = show(laid, r.cuts[0], k);
+  /* it may begin later than the film does, see lead() in movie.js */
+  let first = 0,
+    ms = 0;
+  while (r.sound && ms < r.sound.from && first < r.cuts.length - 1) ms += r.ms[first++];
+  const draw = i => {
+    show(laid, r.cuts[first + i], k, to, ms);
+    ms += r.ms[first + i];
+    return to[0];
+  };
+  return movie({ w: to[0].width, h: to[0].height, draw, ms: r.ms.slice(first), sound: r.sound });
 };
 /* the same for a moment that is in the book already: r with its sheets */
 export const strip = (r, cuts, n) => ({

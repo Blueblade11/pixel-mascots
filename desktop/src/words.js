@@ -271,6 +271,8 @@ export const WORDS = {
   stage_deck: 'Flight deck at sunset',
   still: 'Still',
   moving: 'Moving',
+  talking: 'With sound',
+  talkingHush: 'You hear them in the video, although their sounds are switched off here.',
   save: 'Save',
   copy: 'Copy',
   book_waits: 'Keep it?',
