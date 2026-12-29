@@ -3,6 +3,7 @@
 import { aim, cutOut, round, stageIn } from './cut.js';
 import { factsOf, lookOf, recordOf } from './facts.js';
 import { FORMATS, little as small } from './formats.js';
+import { paper } from './paper.js';
 import { apart, moveUp } from '../pick.js';
 import { partsOf, posesOf } from './poses.js';
 import { gif } from './gif.js';
@@ -11,6 +12,7 @@ import { SMALL, TITLE } from './grid.js';
 import { backdrop } from './backdrop.js';
 import { show } from './show.js';
 
+export * as paper from './paper.js';
 export * as book from './book.js';
 export * as little from './little.js';
 export * as clothes from './clothes.js';
@@ -54,9 +56,10 @@ export const spanOf = (list, i) => {
   return [l[0].t, l.at(-1).t + 100];
 };
 const words = t => new Proxy({}, { get: (_, k) => t(`card_${String(k)}`) });
-/* as: postcard, airmail, photo, card or little   visit: what airmail says   title, from: what stands on it instead */
-export const layOut = (r, as, { t, face, visit, title, from, low }) =>
-  (as === 'little' ? small : FORMATS[as])({
+/* as: postcard, airmail, photo, card or little   visit: what airmail says   title, from: what stands on it instead
+   issue: what is in the newspaper with it, when it becomes one (paper) */
+export const layOut = (r, as, { t, face, visit, title, from, low, issue }) =>
+  (({ little: small, paper })[as] || FORMATS[as])({
     facts: { ...factsOf(r, t), ...(title && { name: title }), ...(from && { who: from }) },
     cut: r,
     look: lookOf(r),
@@ -64,6 +67,7 @@ export const layOut = (r, as, { t, face, visit, title, from, low }) =>
     face,
     visit,
     low,
+    issue,
   });
 
 export const png = (r, as, o) =>

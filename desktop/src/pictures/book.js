@@ -1,6 +1,7 @@
 /* The book your moments are kept in: the cover, a page for every day, and pockets for the cards of each mascot. Drawn on the same
    grid as the pictures. A page is a list of what lies on it, from the bottom to the top. */
 import { paint } from '../../../player/index.js';
+import { ICONS, INKS } from './icons.js';
 import { show } from './show.js';
 import { DARK, Print, SMALL, box, dice, dim, dots, grain, line, make, mix } from './grid.js';
 
@@ -388,13 +389,6 @@ function steps(p, id, a, b, n, colour = '#e4d2ab') {
     dots(p.x, turned, { o: colour }, a + i * 12, b + (i % 2 ? 6 : 0) - Math.round(4 * Math.sin(i / 3)));
   }
 }
-const ICONS = {
-  egg: ['..kkk..', '.kwyyk.', 'kwyyyyk', 'kryyryk', 'kyrryrk', '.kyyyk.', '..kkk..'],
-  heart: ['.kk.kk.', 'kwrkrrk', 'krrrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'],
-  time: ['..kkk..', '.kwkwk.', 'kwwkwwk', 'kwwkkwk', 'kwwwwwk', '.kwwwk.', '..kkk..'],
-  star: ['...k...', '..kyk..', 'kkkykkk', 'kyyyyyk', '.kyyyk.', 'kyykyyk', 'kkk.kkk'],
-};
-const INKS = { k: DARK, w: '#ffffff', y: '#ffd45e', r: '#e2495b' };
 
 /* the same for who listens to the page */
 const told = (t, word, n) => (n ? `${word}. ${t(n > 1 ? 'book_new_n' : 'book_new_1', { n })}` : word);
@@ -523,6 +517,27 @@ export function fold(p, side, a, t, news) {
     fold: side,
   });
   mark(p, side < 0 ? a + 22 : a - 14, b - 14, news);
+}
+
+/* ---- the newspaper of a month ---- */
+/* front: { laid, cut } and inside: { print, stories: [{ id, name, picture }] }, see paper.js */
+export function paperPages({ month, front, inside, name, page, turns, half, news, fresh }, t) {
+  const p = open('days', t, half, news),
+    [a, b, y] = [LEFT - 6, RIGHT - 6, PY + 12],
+    { print } = front.laid;
+  put(p, front.laid, front.cut, a, y);
+  put(p, { print: inside.print }, null, b, y);
+  spot(p, { paper: month }, a, y, print.w, print.h, name);
+  if (fresh) label(p, t('book_new'), a + print.w - 44, y - 9, 30);
+  inside.stories.forEach((s, i) => {
+    const r = inside.print.room[i];
+    p.lies.push({ picture: s.picture, x: b + r.x, y: y + r.y, w: r.w, h: r.h });
+    spot(p, { take: s.id }, b + r.x, y + r.y, r.w, r.h, s.name);
+  });
+  numbers(p, page);
+  turn(p, turns, t, news);
+  ribbon(p);
+  return p;
 }
 
 /* ---- the cards ---- */

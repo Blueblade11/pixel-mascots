@@ -9,7 +9,7 @@ import { BLUE, CREAM, RED, around, stripes } from './airmail.js';
 
 /* Behind them the background, with its ground under their feet. When they are high up, the picture goes up with them.
    paint: what else lies behind them   at(ms): the same picture, that much later */
-function behind(w, h, feet, cut, look, top = 6, paint = () => {}) {
+export function behind(w, h, feet, cut, look, top = 6, paint = () => {}) {
   const { box: b, ground } = cut;
   let dy = feet - ground;
   if (b[1] + dy < top) dy = Math.min(top - b[1], h - 4 - b[3]);

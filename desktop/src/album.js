@@ -17,6 +17,7 @@ import {
   doll,
   face,
   head,
+  paperPages,
   pose,
   printBook,
   shelves,
@@ -29,6 +30,8 @@ import { seasonAt } from './pictures/backdrop.js';
 import { canFilm, keepSound, lead, packSound } from './movie.js';
 import { begins } from './tape.js';
 import { dayKey, spelled } from './diary.js';
+import { issueOf } from './issue.js';
+import { WORDS } from './words.js';
 import { BIRD } from './reporter.js';
 import { LINKS, signed } from '../../plugin/src/tips.js';
 import { cardsOf, daysOf, newsOf, wideAsPhoto } from './shelves.js';
@@ -161,7 +164,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     };
   };
   const formOf = (r, as) => (as === 'airmail' && !visitOf(r) ? 'postcard' : as),
-    lay = (r, as, low) => pictures.layOut(r, formOf(r, as), { ...outfit(r, as), low });
+    lay = (r, as, low, issue) => pictures.layOut(r, formOf(r, as), { ...outfit(r, as), low, issue });
   const dateOf = at => {
     const d = new Date(at);
     return `${d.getDate()} ${t(`mon_${d.getMonth()}`)} ${d.getFullYear()}`;
@@ -209,7 +212,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     );
   }
   const spreads = () => {
-    const l = daysOf(book, dayKey);
+    const l = daysOf(book, dayKey, Date.now());
     return l.length ? l : [{ day: dayKey(Date.now()), moments: [] }];
   };
   /* What is new, apart from what is on the page you look at. at: that page */
@@ -246,6 +249,12 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     let any = false;
     for (const x of now) {
       here.splice(here.indexOf(x), 1);
+      if (x.paper) {
+        v.shown.add(x.id);
+        writeDay(`${x.paper}-01`, { read: true });
+        any = true;
+        continue;
+      }
       const m = book.moments.find(q => q.id === x.id),
         what = x.tab === 'days' ? 'diary' : 'fresh';
       v.shown.add(x.id);
@@ -263,6 +272,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       first = !all[i - 1] || all[i - 1].day !== day,
       shown = seenOn(v, `days ${i}`),
       stuck = [];
+    if (all[i].paper) return drawPapers(v, all, i, shown);
     for (const [n, m] of l.entries()) {
       const f = await film(m.id);
       if (!f) continue;
@@ -303,6 +313,140 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       },
       t,
     );
+  }
+  /* ---- the newspaper of a month ---- */
+  const monthName = month => {
+    const [y, m] = month.split('-');
+    return `${t(`mon_${m - 1}`)} ${y}`;
+  };
+  const some = (key, n, o) => t(n === 1 ? `${key}_1` : key, { n, ...o });
+  const short = day => `${day.slice(8)}/${day.slice(5, 7)}`;
+  const issueFor = async (month, lost = []) => {
+    const all = { ...book, moments: book.moments.filter(m => !lost.includes(m)) },
+      is = issueOf({ month, book: all, dayKey, now: Date.now() });
+    if (!is) return null;
+    const { lead, stars, sums: s, any } = is,
+      f = await film(lead.id);
+    if (!f) return issueFor(month, [...lost, lead]);
+    /* nothing new this month, or it was before anybody wrote that down: then what they have on in its pictures */
+    const seen = new Map();
+    if (!is.wear.length)
+      for (const m of [lead, ...is.stories]) {
+        const x = m === lead ? f : await film(m.id);
+        if (canDress(x))
+          for (const [id, [wear, colour]] of pictures.clothes.worn(x))
+            if (!seen.has(id) || pictures.wornBy(store.pack(id), wear)) seen.set(id, [id, m.clothes?.[id] || wear, colour]);
+      }
+    const looks = (is.wear.length ? is.wear : [...seen.values()]).filter(([id]) => store.pack(id)).slice(0, 3),
+      wornBy = ([id, wear]) => pictures.wornBy(store.pack(id), wear),
+      headOf = (w, id, wear, colour) => head(store.pack(id), w, 56, wear, colour ?? undefined),
+      star = looks[Math.floor(any() * looks.length)]?.[0] || lead.by,
+      ads = store.met.filter(id => `paper_ad_${id}` in WORDS),
+      /* two of them, each from somebody else. In a quiet month there is room for both */
+      adOf = () => {
+        const [id] = ads.length ? ads.splice(Math.floor(any() * ads.length), 1) : [],
+          end = id ? `_${id}` : '';
+        return {
+          title: t(`paper_ad${end}`),
+          words: t(`paper_adText${end}`).split('|'),
+          by: id && pose(store.pack(id), 'idle', 0, store.wears(store.pack(id))),
+        };
+      },
+      numbers = [
+        s.together > 9 && ['time', t('paper_together', { time: spelled(s.together, t) })],
+        s.eggs && ['egg', some('paper_eggs', s.eggs)],
+        s.found > 1 && s.found < s.eggs && ['egg', t('paper_first', { n: s.found })],
+        ['cam', some('paper_pictures', s.pictures)],
+        s.levels && ['star', some('paper_levels', s.levels)],
+        s.scenes && ['heart', some('paper_scenes', s.scenes)],
+        s.minutes && ['time', t('paper_focus', { time: spelled(s.minutes, t) })],
+      ];
+    return {
+      ...is,
+      film: f,
+      name: t('paper_name'),
+      motto: t('paper_motto'),
+      month: monthName(month),
+      nr: t('paper_nr', { n: is.nr }),
+      taken:
+        lead.taker && !lead.who.includes(lead.taker)
+          ? t('paper_taken', { name: takerOf(lead.taker), day: short(dayKey(lead.at)) })
+          : t('paper_kept', { day: short(dayKey(lead.at)) }),
+      fashion: {
+        title: t('paper_fashion'),
+        l: looks.map(([id, wear, colour]) => ({
+          head: headOf(54, id, wear, colour),
+          word: wornBy([id, wear]) || store.nameOf(id),
+        })),
+        words: [
+          is.wear.length ? some('paper_new', is.looks) : t(looks.some(wornBy) ? 'paper_worn' : 'paper_bare'),
+          t(`paper_quip_${Math.floor(any() * 6)}`, { name: store.nameOf(star) }),
+        ],
+      },
+      title: t('paper_numbers'),
+      numbers: numbers.filter(Boolean),
+      also: t('paper_also'),
+      briefly: t('paper_short'),
+      short: is.short.map(([icon, day, text]) => [icon, short(day), text]),
+      rest: is.rest > 0 && is.short.length ? some('paper_rest', is.rest) : '',
+      most: t('paper_most'),
+      stars: stars
+        .filter(([id]) => store.pack(id))
+        .map(([id, n]) => ({ head: headOf(51, id, store.wears(store.pack(id))), word: some('paper_shots', n) })),
+      ads: [adOf(), adOf()],
+    };
+  };
+  async function drawPapers(v, all, i, shown) {
+    const month = all[i].day,
+      it = await issueFor(month);
+    Object.assign(v, { i, day: month, note: '', first: false });
+    const stories = [];
+    for (const m of it?.stories || []) {
+      const f = await film(m.id);
+      if (f) stories.push({ id: m.id, name: m.name, day: short(dayKey(m.at)), m, cut: f.cuts[stillOf(m, f)] });
+    }
+    const inside = pictures.paper.inside({ issue: it, stories });
+    stories.forEach((s, n) => (s.picture = pictures.paper.story(s.cut, s.m, pictures.lookOf(s.m), inside.room[n])));
+    return paperPages(
+      {
+        month,
+        front: { laid: lay(it.lead, 'paper', true, it), cut: it.film.cuts[stillOf(it.lead, it.film)] },
+        inside: { print: inside, stories },
+        name: t('paper_open', { month: it.month }),
+        page: i * 2 + 1,
+        half: narrow(),
+        turns: [i > 0, i < all.length - 1],
+        fresh: all[i].fresh || shown.has(month),
+        news: newIn({ tab: 'days', i }),
+      },
+      t,
+    );
+  }
+  /* by itself, large, to send it to somebody */
+  async function drawPaper(v) {
+    const it = await issueFor(v.paper);
+    if (!it) return null;
+    const { lead, film: f } = it,
+      at = stillOf(lead, f);
+    Object.assign(v, { from: 0, to: 0, at, as: 'paper', issue: it, rec: { ...lead, ...f, still: at } });
+    const quiet = hushed(v),
+      word = says || quiet,
+      others = [];
+    for (const m of it.best.toSpliced(0, 0, lead).sort((a, b) => a.at - b.at)) {
+      const x = await film(m.id);
+      if (x) others.push([m.id, m.name, pictures.paper.story(x.cuts[stillOf(m, x)], m, pictures.lookOf(m), { w: 80, h: 46 })]);
+    }
+    return fits(alone, {
+      laid: (v.laid = lay(lead, 'paper', false, it)),
+      cut: f.cuts[at],
+      name: it.name,
+      under: `${it.month}, ${it.nr}`,
+      rows: [choices(v, lead)[1], ...(others.length > 1 ? [[t('paper_lead'), others, lead.id, id => ({ lead: id })]] : [])],
+      keys: sends(1, true),
+      says: word ? wrap(word) : null,
+      lines: linesOf(v, quiet),
+      close: { close: true },
+    });
   }
   async function drawCards(v) {
     const crew = store.met
@@ -656,7 +800,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
   const made = async (v, as) => {
     const moving = as !== 'airmail' && v.moving,
       r = moving === 'sound' ? await loud(v) : full(v),
-      o = outfit(r, as);
+      o = { ...outfit(r, as), issue: v.issue };
     if (moving === 'sound') return pictures.talking(r, as, o);
     return moving ? pictures.moving(r, as, o) : pictures.png(r, formOf(r, as), o);
   };
@@ -667,7 +811,8 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     clearTimeout(later);
     later = setTimeout(() => change(id, { pic }), 300);
   };
-  const calledOf = v => `${v.rec.names[0]}, ${v.rec.name} ${dayKey(v.rec.at)}`;
+  const calledOf = v =>
+    v.paper ? `${t('paper_name')}, ${monthName(v.paper)}` : `${v.rec.names[0]}, ${v.rec.name} ${dayKey(v.rec.at)}`;
   const newId = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join('');
   async function does(what) {
     const v = view;
@@ -702,6 +847,11 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
       const m = book.moments.find(x => x.id === what.take);
       if (m.fresh || m.diary) change(m.id, { fresh: false, diary: false });
       return go({ take: m.id, as: m.as, moving: !m.waits && m.as !== 'airmail', back: v });
+    }
+    if (what.paper) return go({ paper: what.paper, moving: true, back: v });
+    if (what.lead) {
+      writeDay(`${v.paper}-01`, { lead: what.lead });
+      return go({ ...v });
     }
     if (what.close) return v.back ? go(v.back) : leaves ? leaves() : close();
     if (what.open) return go({ tab: 'days' });
@@ -760,7 +910,7 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
     pulled = false;
   const hold = v => {
     const m = v.rec,
-      key = JSON.stringify([v.take, m.at, v.at, v.as, v.moving, v.place, m.back, m.name, m.clothes]);
+      key = JSON.stringify([v.take, v.paper, m.at, v.at, v.as, v.moving, v.place, m.back, m.name, m.clothes]);
     if (held?.key === key) return held;
     const it = (held = { key, ready: false });
     it.done = (async () => {
@@ -883,13 +1033,15 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
           ? drawKeep(v)
           : v.take
             ? await drawTaken(v)
-            : v.tab === 'cards'
-              ? await drawCards(v)
-              : v.tab === 'days'
-                ? await drawDays(v)
-                : v.tab === 'thanks'
-                  ? drawThanks(v)
-                  : drawCover();
+            : v.paper
+              ? await drawPaper(v)
+              : v.tab === 'cards'
+                ? await drawCards(v)
+                : v.tab === 'days'
+                  ? await drawDays(v)
+                  : v.tab === 'thanks'
+                    ? drawThanks(v)
+                    : drawCover();
         if (n !== run.current) return;
         if (!p) return go(v.back || null);
         v.print = p;
@@ -1117,7 +1269,16 @@ export function createAlbum({ React, store, desktop, moments, shares, thanks, t,
               'data-fold': s.fold,
               'aria-pressed': 'on' in s ? !!s.on : undefined,
               title:
-                s.does.take || s.does.who || s.does.piece || s.does.dress || s.does.visit || s.does.tip ? s.label : undefined,
+                s.does.take ||
+                s.does.paper ||
+                s.does.lead ||
+                s.does.who ||
+                s.does.piece ||
+                s.does.dress ||
+                s.does.visit ||
+                s.does.tip
+                  ? s.label
+                  : undefined,
               style: at(s),
               className: s.rise ? 'pxm-rises' : undefined,
               ...(inside(s) && { draggable: true, onPointerEnter: () => hold(v), onDragStart: pulls }),

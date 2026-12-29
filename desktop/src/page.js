@@ -463,6 +463,7 @@ async function begin() {
   desktop.on('idle', s => {
     life?.idle(s);
     friends.idle(s);
+    diary.tick(s, store.world);
   });
   desktop.on('friends', friends.set);
   desktop.on('friend', friends.heard);
@@ -486,6 +487,7 @@ async function begin() {
   desktop.on('home', () => store.goHome());
   desktop.on('out', on => store.set({ on }));
   const diary = createDiary({ store, t: say, days: () => album.days, write: album.writeDay });
+  addEventListener('pagehide', diary.keep);
   desktop.on('news', kind => {
     focus.news(kind);
     /* the time you worked is over: the break begins, or that was all of it */

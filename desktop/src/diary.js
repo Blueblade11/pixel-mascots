@@ -1,12 +1,14 @@
 /* What happens on a day, for its page in the book: an easter egg nobody had seen before, a first taste, a new level, and how long
    you worked together. */
 import { levelOf } from '../../player/rules.js';
+import { goings } from './moments.js';
 
 const two = n => String(n).padStart(2, '0');
 export const dayKey = t => {
   const d = new Date(t);
   return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
 };
+const EVERY = 5; // minutes until what is counted is written down
 export const MOST = 5; // lines a day, the time you worked not counted
 /* 1 h 40, 25 min */
 export const spelled = (m, t) => (m < 60 ? t('minutes', { n: m }) : t('book_hours', { h: Math.floor(m / 60), m: two(m % 60) }));
@@ -19,6 +21,7 @@ export const known = save =>
       {
         eggs: [...(p.secrets || [])],
         level: levelOf(p.xp || 0),
+        wear: Object.keys(p.bought || {}).filter(k => k.startsWith('wear:')),
         foods: Object.keys(p.n || {}).filter(k => k.startsWith('feed:') && p.n[k] > 0),
       },
     ]),
@@ -43,15 +46,41 @@ export function news(was, now, { pack, nameOf, t }) {
   return out;
 }
 
+/* the clothes that are new: [who, which] */
+export const dressed = (was, now) =>
+  Object.entries(now).flatMap(([id, q]) =>
+    was[id] ? q.wear.filter(k => !was[id].wear.includes(k)).map(k => [id, k.slice(5)]) : [],
+  );
+
 /* write(day, { lines } or { minutes }) keeps it */
 export function createDiary({ store, t, days, write, now = Date.now }) {
   let was = known(store.save),
-    timer = 0;
+    timer = 0,
+    sum = { secs: 0, eggs: 0, scenes: 0 },
+    day = '';
+  const seen = new WeakSet();
+  /* what was counted since the last time goes to the day it was on */
+  const keep = () => {
+    const minutes = Math.floor(sum.secs / 60),
+      had = days()[day] || {},
+      more = {
+        ...(minutes && { together: (had.together || 0) + minutes }),
+        ...(sum.eggs && { eggs: (had.eggs || 0) + sum.eggs }),
+        ...(sum.scenes && { scenes: (had.scenes || 0) + sum.scenes }),
+      };
+    sum = { secs: sum.secs - minutes * 60, eggs: 0, scenes: 0 };
+    if (Object.keys(more).length) write(day, more);
+  };
   const look = () => {
     timer = 0;
     const is = known(store.save),
       l = news(was, is, { pack: id => store.pack(id), nameOf: id => store.nameOf(id), t });
+    const wear = dressed(was, is);
     was = is;
+    if (wear.length) {
+      const k = dayKey(now());
+      write(k, { wear: [...(days()[k]?.wear || []), ...wear] });
+    }
     if (!l.length) return;
     const day = dayKey(now()),
       before = days()[day]?.lines || [],
@@ -66,6 +95,23 @@ export function createDiary({ store, t, days, write, now = Date.now }) {
   });
   return {
     look,
+    /* once a second. idle: seconds since you last did anything, world: the one they are in */
+    tick(idle, world) {
+      if (!world?.pets.length || idle >= 60) return;
+      const today = dayKey(now());
+      if (today !== day) {
+        if (day) keep();
+        day = today;
+      }
+      sum.secs++;
+      for (const { run, kind } of goings(world)) {
+        if (seen.has(run)) continue;
+        seen.add(run);
+        sum[kind === 'egg' ? 'eggs' : 'scenes']++;
+      }
+      if (sum.secs >= EVERY * 60) keep();
+    },
+    keep,
     /* so many minutes of focus are over */
     worked(minutes) {
       const day = dayKey(now());

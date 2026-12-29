@@ -181,9 +181,18 @@ const cleanDays = raw =>
           note: text(v?.note, 400),
           minutes: whole(v?.minutes, 0, 1440),
           lines: list(v?.lines, 12, l => [ICONS.includes(l?.[0]) ? l[0] : 'star', text(l?.[1], 90)]).filter(l => l[1]),
+          /* for the newspaper of the month: minutes with them, easter eggs and scenes you saw, and new clothes */
+          ...(v?.together > 0 && { together: whole(v.together, 0, 1440) }),
+          ...(v?.eggs > 0 && { eggs: whole(v.eggs, 0, 9999) }),
+          ...(v?.scenes > 0 && { scenes: whole(v.scenes, 0, 9999) }),
+          ...(Array.isArray(v?.wear) &&
+            v.wear.length && { wear: list(v.wear, 40, l => [text(l?.[0], 60), text(l?.[1], 60)]).filter(l => l[0] && l[1]) }),
+          /* on the first day of a month: the picture you put on its front page, and that you have seen it */
+          ...(ID.test(v?.lead) && { lead: v.lead }),
+          ...(v?.read === true && { read: true }),
         },
       ])
-      .filter(([, v]) => v.note || v.minutes || v.lines.length),
+      .filter(([, v]) => v.minutes || Object.values(v).some(x => x?.length || x === true || x > 0)),
   );
 
 export function journal(dir, now = Date.now()) {
