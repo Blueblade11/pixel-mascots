@@ -51,7 +51,7 @@
               [0.6, 390],
               [1, 420],
             ],
-            { },
+            {},
           ),
           { loud: 0.65 },
         ),
@@ -176,7 +176,9 @@
         ]),
       munch: k =>
         k.mix(
-          [0, 0.13, 0.25].map((t, i) => k.chip(t, 0.06, 1200 + 450 * (i % 2), { w: 'noise', env: k.FADE })).concat(low(k, 0, 0.08, 120)),
+          [0, 0.13, 0.25]
+            .map((t, i) => k.chip(t, 0.06, 1200 + 450 * (i % 2), { w: 'noise', env: k.FADE }))
+            .concat(low(k, 0, 0.08, 120)),
           { loud: 0.55 },
         ),
       lap: k =>
@@ -374,7 +376,16 @@
       'steal-ufo': { 10: 'ufo', 48: 'ufo', 60: 'strain', 84: 'strain', 110: 'powerdown', 136: 'thump', 164: 'ufo', 178: 'mrp' },
       'steal-rave': { 26: 'techno', 138: 'powerdown', 146: 'peeps' },
       'steal-mona': { 34: 'camera', 60: 'camera', 88: 'hm', 100: 'camera', 130: 'camera', 158: 'purr' },
-      'steal-kong': { 24: 'grunt', 48: 'heave', 70: 'meow', 90: 'whirr', 116: 'whirr', 132: 'whoosh', 142: 'thump', 166: 'peeps' },
+      'steal-kong': {
+        24: 'grunt',
+        48: 'heave',
+        70: 'meow',
+        90: 'whirr',
+        116: 'whirr',
+        132: 'whoosh',
+        142: 'thump',
+        166: 'peeps',
+      },
       'steal-wire': { 5: 'patter', 24: 'snap', 40: 'snap', 56: 'snap', 62: 'mrp', 74: 'patter' },
       fanfare: { 36: 'horn', 46: 'yawn', 62: 'sigh', 86: 'snooze', 119: 'horn', 124: 'eek', 154: 'hm', 170: 'peeps' },
       'carpet-up': { 2: 'heave', 10: 'magic', 26: 'mrp' },

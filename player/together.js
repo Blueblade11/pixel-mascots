@@ -13,6 +13,7 @@ import { cheater, referee, sulks } from './referee.js';
 import { PLAYS } from './plays.js';
 import { PESKY } from './pesky.js';
 import { MISCHIEF } from './mischief.js';
+import { SEDAN } from './litter.js';
 import { HOUSECALLS } from './neighbours.js';
 import { COURT } from './court.js';
 import { DRAGON } from './court-dragon.js';
@@ -313,7 +314,7 @@ export const GROUP = {
 };
 
 /* everything somebody has in mind with somebody else */
-const SCENES = { ...PRANKS, ...PLAYS, ...PESKY, ...MISCHIEF, ...HOUSECALLS, ...COURT, ...DRAGON, ...NESTS };
+const SCENES = { ...PRANKS, ...PLAYS, ...PESKY, ...MISCHIEF, ...HOUSECALLS, ...SEDAN, ...COURT, ...DRAGON, ...NESTS };
 /* who a scene of a custom mascot can be with; anything else is the id of a mascot */
 const KIND = {
   anyone: () => true,

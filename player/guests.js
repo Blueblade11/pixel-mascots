@@ -300,6 +300,18 @@ const V = (w, up, n, low = 0) => [
     [n, low],
   ],
 ];
+/* Lump lies on whatever hangs in front, so it hangs at the side, by a strap that goes over the back */
+const OVER = [
+    [
+      [-4, -11],
+      [-4, 1],
+    ],
+    [
+      [4, -10],
+      [4, 1],
+    ],
+  ],
+  SIDE = [-20, 8];
 /* drawn by hand, in the colours of the beret */
 const own = (l, pin, more) => ({
   w: l[0].length,
@@ -347,6 +359,16 @@ const PIECES = {
         deep: 6,
       }),
     nook: () => propeller({ w: 23, h: 9, blade: 10, band: '#1f8a40', deep: 2 }),
+    lump: () =>
+      propeller({
+        w: 21,
+        h: 8,
+        blade: 9,
+        panels: ['#4fa8e8', '#fff3d6'],
+        blades: ['#e2495b', '#ffd45e'],
+        band: '#2f6fb0',
+        deep: 2,
+      }),
   },
   'comfy-chat:beret': {
     /* flat and wide, and slipping down behind his eye. From the front it stays between his eyes */
@@ -403,6 +425,7 @@ const PIECES = {
       }),
     nimbo: () => beret({ w: 27, h: 11, hang: 1.5, deep: 6 }),
     nook: () => beret({ w: 23, h: 9, deep: 2 }),
+    lump: () => beret({ w: 21, h: 8, hang: 1.5, deep: 2 }),
   },
   'clean-paste:hat': {
     rollo: () => paper({ w: 14, h: 8, out: 1 }),
@@ -414,6 +437,7 @@ const PIECES = {
     brick: () => paper({ w: 28, h: 13, brim: 5, news: '#6b7690', deep: 3 }),
     nimbo: () => paper({ w: 27, h: 12, brim: 5, news: '#e2495b', deep: 6 }),
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
+    lump: () => paper({ w: 22, h: 10, brim: 4, news: '#6b7690', deep: 2 }),
   },
   'comfy-chat:camera': {
     rollo: () =>
@@ -446,6 +470,7 @@ const PIECES = {
     nimbo: () => camera({ w: 15, h: 8, strap: V(16, 2, 7, 1), pin: [0, 3] }),
     /* one that watches the street */
     nook: () => camera({ w: 11, h: 7, lens: 2, pin: [0, -1] }),
+    lump: () => camera({ w: 13, h: 8, strap: OVER, band: ['#35b5ac', '#1f7f7a'], pin: SIDE }),
   },
   'hwmon:fan': {
     rollo: () =>
@@ -468,6 +493,7 @@ const PIECES = {
     nimbo: () => fan({ size: 11, strap: V(16, 2, 5, 1), pin: [0, 4], c: ['#8a3fc4', '#c77dff', '#f0d6ff'] }),
     /* air conditioning */
     nook: () => fan({ size: 11, pin: [-14, 7] }),
+    lump: () => fan({ size: 11, strap: OVER, band: ['#4fa8e8', '#2f6fb0'], pin: SIDE }),
   },
   'clean-paste:clip': {
     rollo: () =>
@@ -495,6 +521,7 @@ const PIECES = {
     brick: () => ({ ...clip({ w: 9, h: 8, long: 6, pin: [1, 0] }), cord: { at: [5, 3], colours: ['#7ddb8f', '#2f9a55'] } }),
     nimbo: () => clip({ w: 12, h: 10, long: 7, strap: V(16, 2, 5, 1), pin: [0, 3] }),
     nook: () => clip({ w: 10, h: 8, long: 6, pin: [0, -2] }),
+    lump: () => clip({ w: 11, h: 9, long: 7, strap: OVER, band: ['#e2495b', '#a82c47'], pin: SIDE }),
   },
 };
 
@@ -597,7 +624,7 @@ const SNACKS = {
     COOKIE,
   ],
 };
-const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1 };
+const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, lump: 1 };
 
 /* how much a head slopes when it looks to the side */
 const SLOPE = { bruno: -0.14, rollo: 0.12 };

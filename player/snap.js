@@ -61,7 +61,7 @@ const PLAYED = {
   nimbo: ['photo', 39], // he has one himself
 };
 /* how far behind the camera it stands, in drawn pixels in front of its feet. side: the only one it can turn to */
-const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34 },
+const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34, lump: 46 },
   SIDES = { cobble: -1 },
   OWN = 34; // how far off somebody with a camera of his own stays
 

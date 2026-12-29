@@ -54,6 +54,12 @@ const guitar = (k, at, d, n) => [
     k.chip(at, d, k.note(n), { w: k.TRI, env: HOLD, g: 1.5 }),
     k.chip(at, d, k.note(n), { w: k.throat(k.note(n), [[260, 160, 1], [620, 260, 0.5]], 0.5), env: HOLD, g: 0.8 }), // prettier-ignore
   ],
+  /* one clear stroke that rings for a while, whatever is asked of it */
+  triangle = (k, at, d, n) => [
+    k.chip(at, 0.7, k.note(n), { w: k.TRI, env: RING, g: 0.9 }),
+    k.chip(at, 0.45, k.note(n) * 2.76, { w: k.TRI, env: RING, g: 0.3 }),
+    k.chip(at, 0.02, 7000, { w: 'metal', g: 0.35 }),
+  ],
   keys = (k, at, d, n) =>
     [0.996, 1.005].map(x => k.chip(at, d, k.note(n) * x, { w: k.table(t => 1 - 2 * t), env: DOWN, g: 0.6 }));
 
@@ -91,6 +97,8 @@ const WITH = {
   marimba: { play: marimba, own: every([[0, 1, 0], [2, 1, 1], [3, 1, 2], [5, 1, 1], [6, 1, 0], [8, 1, 2], [10, 1, 1], [11, 1, 0], [13, 1, 1], [14, 1, 2]].map(([i, d, n]) => [i, d, n, 12])), up: 12, loud: 0.62 }, // prettier-ignore
   tuba: { play: tuba, own: every([[0, 3, -1], [3, 2, -1], [6, 2, -1, 12], [8, 3, -1, 7], [11, 2, -1], [14, 2, -1, 12]]), up: -24, loud: 0.75 }, // prettier-ignore
   accordion: { play: accordion, own: strum([0, 8], 4), up: 0, loud: 0.5 },
+  /* once a bar, and the last one a little later than anybody hoped */
+  triangle: { play: triangle, own: [[4, 88, 4], [20, 88, 4], [36, 89, 4], [54, 91, 4]], up: 12, loud: 0.5 }, // prettier-ignore
   drums: { loud: 1 },
   microphone: { loud: 1.3 },
 };
@@ -104,6 +112,7 @@ export const PLAYS = {
   brick: 'drums',
   gus: 'microphone',
   nook: 'accordion',
+  lump: 'triangle',
 };
 export const INSTRUMENTS = Object.keys(WITH);
 /* `who` is everywhere one of our mascots, or an instrument */
@@ -116,7 +125,7 @@ const guest = sing => ({
   up: 0,
   loud: 0.6,
 });
-const LEADS = ['trumpet', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba'];
+const LEADS = ['trumpet', 'guitar', 'accordion', 'keys', 'marimba', 'microphone', 'tuba', 'triangle'];
 
 /* who of these has the tune */
 export const leadOf = l => LEADS.map(i => l.find(who => played(who) === i)).find(Boolean) ?? l[0];

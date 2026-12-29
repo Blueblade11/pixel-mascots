@@ -60,7 +60,7 @@ export function frame(p, x, y, w, h, c, view) {
   view(t);
   p.part(q => q.rect(x + 2, y + 2, w - 4, h - 4, '#000000'), tones(c)[0]);
   for (let j = 0; j < t.h; j++)
-    for (let i = 0; i < t.w; i++)
+    for (let i = Math.max(0, -(x + 2 + p.ox)); i < t.w && x + 2 + i + p.ox < p.w; i++)
       p.data.set(t.data.subarray((j * t.w + i) * 4, (j * t.w + i) * 4 + 4), ((y + 2 + j + p.oy) * p.w + x + 2 + i + p.ox) * 4);
 }
 export function pane(p, x, y, w, h, c, view) {

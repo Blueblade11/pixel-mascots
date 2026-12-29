@@ -25,7 +25,7 @@ Object.assign(own, {
   glide: [40, 70],
   mishap: { odds: .05, level: 2, play: MISHAP },
   moves: Object.fromEntries([['walk'], ['run'], ['flee', { hidden: true }], ['carry'], ['sneak', { holds: true }], ['crew', { level: 2 }], ['float', { hidden: true }], ['sled', { wear: SNOWY, ice: true }]].map(([k, more]) => [k, { id: k, speed: ANIM[k].speed, ...more }])),
-  cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [41, 5], word: 'NIBBLE', tell: 'proud' }, heavy: .8, pranks: { tower: 3, ride: 2 },                          // what Lump starts with the others: whatever can be done lying down
+  cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [41, 5], word: 'NIBBLE', tell: 'proud' }, heavy: .8, pranks: { lapcat: 5, tower: 3, ride: 2 },                          // what Lump starts with the others: whatever can be done lying down
   foods: [{ id: 'fish', name: 'Fish', eat: 'eat' }, { id: 'shrimp', name: 'Shrimp', eat: 'eat-shrimp' }, { id: 'tin', name: 'The good tin', eat: 'eat-tin', rarity: 'common' }, { id: 'cheese', name: 'Cheese', eat: 'eat-cheese' }].map(f => ({ ...f, skip: true })),
   things: [
     { id: 'saucer', name: 'Saucer of milk', use: 'drink', quick: true }, { id: 'yarn', name: 'Ball of wool', use: 'yarn', quick: true }, { id: 'box', name: 'Cardboard box', use: 'fits', quick: true }, { id: 'bowl', name: 'Fish channel', use: 'fishbowl', quick: true }, { id: 'ball', name: 'Ball', use: 'ball', quick: true },
