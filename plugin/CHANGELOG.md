@@ -4,8 +4,13 @@
 
 - New: Dunk, a mallard with manners and the cousin of Gus. He bows, he knocks, he has tea, plays the violin, and gives back what Gus took. He has 32 secrets, 41 looks (one of them a real devil), a river and a parlour to stand in, and three scenes against Gus: a duel with a glove, a slice of bread that is to be shared fairly, and a shoe that finds its way home. Gus wins most of them. Dunk stays polite.
 - New: Lump, a fat cat who has never walked a step, and the three mice who carry the cushion. Lump lies on everything that was ever lost, pays the staff in cheese, plays the triangle when the time has come, and has 30 secrets and 43 looks, with something for each of the mice in most of them. Whoever has a warm back can be a lap: Lump is set down on it and falls asleep, and then nobody dares to move.
+- The snail post is there much sooner. The snail used to crawl for as long as you had to work for its bundle, 15 minutes and more. Now it only comes when the bundle is ready, moves more than twice as fast and is there within seconds, however wide the screen is.
+- The snail no longer stands about while you work. It keeps going while you type, focus or have it quiet, puts the bundle down and leaves. The bundle waits until you click it, and one of them folds the cloth up afterwards. When the edge it lies on goes, it falls onto the next one.
+- Click the snail while it still has the bundle on its back, and it puts it down right there for somebody to open.
+- You can pick the snail up like a mascot and put it down somewhere else. It hides in its shell and holds on to the bundle. When it has a long way home, it slides there in its shell.
 - Fixed: switching to another mascot in the panel could stop the picture at the top, now and then.
 - Fixed: one button under **Everybody** had no proper name. It is **Visit the small house**, for a visit to Nook.
+- Fixed: in football the referee and the little one looked away from the game. They keep their eyes on the ball now. In a race the referee looks at whoever is in front, and the little ones at a party, by the campfire and in a few easter eggs look at what is going on.
 
 ## 1.4.0 — 2026-12-28
 
