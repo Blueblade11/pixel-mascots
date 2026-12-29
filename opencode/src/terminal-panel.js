@@ -53,6 +53,7 @@ const HOST = {
   cross: false, // the window it is in has one
   quick: 'Snacks in the sidebar', // the setting for that, or nothing
 };
+const MARKS = { best: '♥', friends: '+', rivals: '×' };
 const PUTS = { wear: 'put', colours: 'colour', backs: 'back' }; // what is asked for once it is theirs
 const STOPS = { foods: 'Not now', backs: t('backStop') };
 export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, setOwn, update, notes, open: visit, host = HOST }) {
@@ -262,6 +263,50 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
       flexWrap: 'no-wrap',
       marginBottom: 1,
     });
+  /* the pinboard: a photo of everybody, and why whoever is chosen likes whom */
+  const friends = () => {
+    const { board } = menu,
+      who =
+        board.who.find(x => x.id === (see.friend?.[0] === p.id && see.friend[1])) ||
+        board.who.find(x => x.id === p.id) ||
+        board.who[0],
+      [cw, ch] = pixels.cell(),
+      room = Math.min(88, renderer.width - 2) - 4 - (beside() ? left() + 2 : 0),
+      k = Math.max(1, Math.min(half(1.5 * unit()), Math.floor(((room * cw) / board.size[0]) * 2) / 2)),
+      [w, h] = [Math.ceil((board.size[0] * k) / cw), Math.ceil((board.size[1] * k) / ch)],
+      notes = section(
+        say(who.name, { bold: true }),
+        ...(who.notes.length ? [] : [say(who.alone, { dim: true })]),
+        ...who.notes.map(n =>
+          col([
+            say(`${MARKS[n.tie]} ${n.name}: ${n.word}`, { fg: theme().text.action.secondary.base, marginTop: 1 }),
+            col(
+              n.why.map(x => say(x, { dim: true })),
+              { paddingLeft: 2 },
+            ),
+          ]),
+        ),
+      );
+    return [
+      section(say(board.help, { dim: true })),
+      section(
+        row(
+          board.who.map(x => press(`friend-${x.id}`, x.name, () => look({ friend: [p.id, x.id] }), { on: x === who })),
+          { columnGap: 1, rowGap: 0 },
+        ),
+      ),
+      ...(!rich
+        ? [notes]
+        : room >= w + 26
+          ? [
+              row([pic(board.name + who.id, w, h, false), col([notes], { flexGrow: 1, flexShrink: 1, flexBasis: 0 })], {
+                flexWrap: 'no-wrap',
+                columnGap: 2,
+              }),
+            ]
+          : [pic(board.name + who.id, w, h, false), notes]),
+    ];
+  };
   const pages = {
     care() {
       const list = KINDS.filter(([k]) => menu.scenes.some(s => s[2] === k)),
@@ -370,7 +415,7 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
     finds() {
       const found = p.secrets.filter(x => x.found).length,
         got = p.badges.filter(x => x.got).length,
-        kind = see.finds;
+        kind = see.finds === 'board' && !menu.board ? 'secrets' : see.finds;
       return [
         section(
           kinds(
@@ -378,47 +423,50 @@ export function createPanel({ ctx, player, stage, pixels, look: drawnAs, own, se
             [
               ['secrets', `Secrets ${found}/${p.secrets.length}`],
               ['badges', `Achievements ${got}/${p.badges.length}`],
+              ...(menu.board ? [['board', menu.board.title]] : []),
             ],
             kind,
             k => look({ finds: k }),
           ),
         ),
-        ...(kind === 'secrets'
-          ? [...p.secrets]
-              .sort((a, b) => !!b.found - !!a.found || (a.level || 0) - (b.level || 0))
-              .map(x =>
-                x.found
-                  ? withPic(
-                      x.drawn ? `play ${p.id} ${x.id} ${x.wear}` : `wear ${p.id} ${x.wear} ${p.looks[1]}`,
-                      row([
-                        say(x.name, { bold: true }),
-                        !x.always && press(`secret-${x.id}`, 'Play', () => show('secret', p.id, x.id)),
-                        press(
-                          `mute-${x.id}`,
-                          x.off ? 'By itself: off' : 'By itself: on ',
-                          () => ask('mute', p.id, x.id, !x.off),
-                          {
-                            dim: true,
-                            plain: true,
-                          },
-                        ),
-                      ]),
-                      say(x.hint, { dim: true }),
-                    )
-                  : say(`?  ${x.hint}${x.level ? `, from level ${x.level}` : ''}`, { dim: true }),
-              )
-          : [...p.badges]
-              .sort((a, b) => !!b.got - !!a.got || b.n / b.of - a.n / a.of)
-              .map(a => {
-                const far = a.done || a.of < 2 ? '' : ` (${a.n} of ${a.of})`;
-                return rich
-                  ? withPic(
-                      `badge ${p.id} ${a.id} ${a.metal || 'none'}`,
-                      say(a.name, { bold: a.got }),
-                      say(a.how + far, { dim: true }),
-                    )
-                  : say(`${a.got ? '✓' : '·'}  ${a.name}: ${a.how}${far}`, { dim: !a.got });
-              })),
+        ...(kind === 'board'
+          ? friends()
+          : kind === 'secrets'
+            ? [...p.secrets]
+                .sort((a, b) => !!b.found - !!a.found || (a.level || 0) - (b.level || 0))
+                .map(x =>
+                  x.found
+                    ? withPic(
+                        x.drawn ? `play ${p.id} ${x.id} ${x.wear}` : `wear ${p.id} ${x.wear} ${p.looks[1]}`,
+                        row([
+                          say(x.name, { bold: true }),
+                          !x.always && press(`secret-${x.id}`, 'Play', () => show('secret', p.id, x.id)),
+                          press(
+                            `mute-${x.id}`,
+                            x.off ? 'By itself: off' : 'By itself: on ',
+                            () => ask('mute', p.id, x.id, !x.off),
+                            {
+                              dim: true,
+                              plain: true,
+                            },
+                          ),
+                        ]),
+                        say(x.hint, { dim: true }),
+                      )
+                    : say(`?  ${x.hint}${x.level ? `, from level ${x.level}` : ''}`, { dim: true }),
+                )
+            : [...p.badges]
+                .sort((a, b) => !!b.got - !!a.got || b.n / b.of - a.n / a.of)
+                .map(a => {
+                  const far = a.done || a.of < 2 ? '' : ` (${a.n} of ${a.of})`;
+                  return rich
+                    ? withPic(
+                        `badge ${p.id} ${a.id} ${a.metal || 'none'}`,
+                        say(a.name, { bold: a.got }),
+                        say(a.how + far, { dim: true }),
+                      )
+                    : say(`${a.got ? '✓' : '·'}  ${a.name}: ${a.how}${far}`, { dim: !a.got });
+                })),
       ];
     },
     settings() {

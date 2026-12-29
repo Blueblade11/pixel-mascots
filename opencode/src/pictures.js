@@ -1,8 +1,10 @@
 /* Small still pictures for the panel, by name: { w, h, px }, or null when there is no such thing. */
+import { drawNamed } from '../../player/board.js';
 import { document } from './page.js';
 import { paint } from '../../player/animator.js';
 import { tidy } from '../../player/tidy.js';
 import { coin, landscape, written } from './land.js';
+import { dotsOf } from './written.js';
 
 /* one frame round where the mascot stands. whole: a tail or a tall hat that sticks out makes it larger */
 function cut(pack, px, pad, whole) {
@@ -64,6 +66,7 @@ export function picture(packs, name) {
     pack = packs.find(p => p.id === id);
   try {
     if (READY[kind]) return READY[kind](id, ...rest);
+    if (kind === 'board') return trim(drawNamed(packs, id, dotsOf));
     return trim(MAKE[kind](pack, ...rest));
   } catch {
     return null;

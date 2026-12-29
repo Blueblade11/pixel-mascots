@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **They remember each other now.** Every pair keeps in mind what happened between the two: who played, sang or shared a snack with whom, and who took something. Friendship grows a little a day instead of all at once, everybody has room for a few real friends, and close friends look for each other. If nearly all of yours were friends already, each keeps up to three of them and starts from there.
+- **Gus has to earn it.** When he takes something, somebody may have had enough and stops talking to him. He gets one try a day to say sorry: a sign he can't spell, a sandwich with a bite in it, and only the third time is it good enough. Others get over it by themselves after a week.
+- **A pinboard of friends.** Under **Finds** there is a third tab, **Friends**, once two of them live with you: a photo of everybody, green strings between friends, gold ones between best friends and red ones between those who don't talk. Tap somebody and it says why.
+- **15 new scenes together.** Friends have a secret handshake, finish each other's sentences, keep half for one another, welcome each other back and stand up for each other. Those who fell out draw a line and pass messages on. And some are only for two: Salty and Moby's sauna, Bruno and Gus's quiet hour, Nimbo and Moby's water going round, Brick fixing Nook, Rollo turning with the wind on Nook's roof, and Brick's wall against Nimbo.
+- Fixed: Salty's scary story stopped in the middle when neither Bruno nor Brick was listening.
 - **The settings page uses the whole width.** On the page of the plugin in DeepSeek Harness the settings stand in two columns now, with up to twelve mascots in one row. In a narrow window they are one column, as before.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
 - Fixed: whoever sat in Gus's nest stayed up in quiet hours. Now they get out of it and hide like everybody else.

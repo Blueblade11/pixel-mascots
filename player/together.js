@@ -384,7 +384,7 @@ const MEMORY = {
   fish: 'rob',
   tongue: 'rob',
 };
-const TEMPER = 0.12; // how often somebody has had enough when something like this is done to him
+const TEMPER = 0.4; // how often somebody has had enough when something like this is done to him
 const LONGEST = 75000, // no scene goes on for longer, whatever happens in it
   NEAR = 380, // how far away somebody still notices, at normal size
   TRY = 0.4; // how often an easter egg takes another turn, where there is one for it

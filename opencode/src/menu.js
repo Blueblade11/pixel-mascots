@@ -1,4 +1,5 @@
 /* What the panel shows, as plain data. The app and the terminal draw it. */
+import { boardMenu } from '../../plugin/src/board.js';
 import { achievementsOf, medalDay, secretsOf } from '../../player/book.js';
 import {
   CHOICES,
@@ -41,6 +42,18 @@ const GAMES = ['race', 'goal', 'hide', 'snow', 'ice', 'chase', 'tower', 'heroes'
     'setfree',
     'court',
     'dragon',
+    'sorry',
+    'rub',
+    'shake',
+    'finish',
+    'keep',
+    'door',
+    'standup',
+    'sauna',
+    'siesta',
+    'cycle',
+    'repairs',
+    'weathercock',
   ];
 
 const goods = (s, pack, own, kind, more) =>
@@ -178,6 +191,7 @@ export function menuOf(s, pet) {
               s.world.together.nameOf(k) ? 'yours' : GAMES.includes(k) ? 'games' : COSY.includes(k) ? 'cosy' : 'pranks',
             ])
         : [],
+    board: boardMenu(s),
     pets: settings.pets.map(id => {
       const pack = s.pack(id),
         own = s.save.pets[id],

@@ -13,7 +13,7 @@ export const BOND = 12,
   FRIENDS = 5,
   RIVALS = -5,
   BEST = 10, // from here on they can be best friends
-  KEEPS = 5, // things a pair remembers
+  KEEPS = 3, // nice things a pair remembers, and as many of the others
   ROOM = 3, // real friends one of them has
   SMALL = 2, // as far as small things go
   DAILY = [2, 1], // how much closer in a day: until they are friends, and after
@@ -74,10 +74,11 @@ export const cleanTies = raw => {
       f = t.f && plain(t.f);
     if (!isId(a) || !isId(b) || a === b || pair(a, b) !== k) continue;
     const y = {
-      l: (Array.isArray(t.l) ? t.l : [])
-        .filter(m => Array.isArray(m) && KINDS_OF_MEMORY.includes(m[0]) && [a, b].includes(m[1]) && isDay(m[2]))
-        .map(m => m.slice(0, 3))
-        .slice(-KEEPS),
+      l: kept(
+        (Array.isArray(t.l) ? t.l : [])
+          .filter(m => Array.isArray(m) && KINDS_OF_MEMORY.includes(m[0]) && [a, b].includes(m[1]) && isDay(m[2]))
+          .map(m => m.slice(0, 3)),
+      ),
     };
     if (isDay(t.up)) Object.assign(y, { up: t.up, got: whole(t.got, 9) });
     if (isDay(t.down)) y.down = t.down;
@@ -114,10 +115,17 @@ const set = (save, k, n) => {
   if (is) save.bonds[k] = is;
   else delete save.bonds[k];
 };
+/* what they hold against each other */
+export const SORE = ['trick', 'rob', 'stage'];
+const kept = l => {
+  const sore = m => SORE.includes(m[0]),
+    [nice, bad] = [l.filter(m => !sore(m)).slice(-KEEPS), l.filter(sore).slice(-KEEPS)];
+  return l.filter(m => nice.includes(m) || bad.includes(m));
+};
 /* They remember it. Of the same kind of thing only the last one, so an ordinary week doesn't push out what mattered */
 export function remember(save, k, kind, who, today) {
   const t = entry(save, k);
-  t.l = [...t.l.filter(m => m[0] !== kind || m[1] !== who), [kind, who, today]].slice(-KEEPS);
+  t.l = kept([...t.l.filter(m => m[0] !== kind || m[1] !== who), [kind, who, today]]);
 }
 /* Something nice (n more than 0) or not so nice happened. who: whose idea it was.
    What comes of it: 'friends' or 'best' when they are that from now on, 'feud' when it was too much, or ''.
