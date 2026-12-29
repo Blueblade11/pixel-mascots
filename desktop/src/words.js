@@ -210,6 +210,8 @@ export const WORDS = {
   paper_adText_nimbo: 'I was here first.|Nimbo',
   paper_ad_nook: 'House for rent',
   paper_adText_nook: 'It moves a lot.|Nook',
+  paper_ad_dunk: 'Lost and returned',
+  paper_adText_dunk: 'One shoe. Sorry|about Gus. Dunk',
   as_airmail: 'Airmail',
   /* the scenes of easter eggs, player/backgrounds/stages.js */
   stage_savanna: 'Savanna at sunrise',
@@ -231,6 +233,7 @@ export const WORDS = {
   stage_loch: 'Loch in the mist',
   stage_icesea: 'Sea of ice at night',
   stage_chimneys: 'Over the chimneys',
+  stage_airfield: 'Airfield in the fog',
   stage_backyard: 'Backyard at night',
   stage_minarets: 'Desert city at night',
   stage_piste: 'Snowy slope',

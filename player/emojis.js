@@ -36,6 +36,7 @@ const OWN = {
   brick: { snap: 'Snap', wall: 'Talking to a wall' },
   nimbo: { rain: 'Raining', crash: 'Crashed' },
   nook: { home: 'Nobody home', move: 'Moving out' },
+  dunk: { goodday: 'Good day', devil: 'A bit of a devil' },
 };
 const EGGS = [3, 8];
 const made = (id, name, how = {}) => ({ id, name, ...how, price: COSTS[how.rarity] || 0 });

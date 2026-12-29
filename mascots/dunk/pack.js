@@ -2,6 +2,7 @@
 const own = PIXEL_MASCOTS.dunk, { kit, COLOURS: DRAKES, FLOOR: GROUND, OX: LEFT, OY: TOP, FPS: RATE, A: ANIM } = own;
 const SNOWY = ['beanie', 'scarf', 'santa', 'nutcracker'], LOOKS = own.SLOTS, SOLO = { giant: GIANT }, KIDS = ['yellow', 'brown', 'gold', 'grey', 'pink'];
 Object.assign(own, {
+  wish: { act: 'tea', pic: 'tea-10' }, // what only he wishes for
   about: 'A mallard with manners. He brings back what Gus took', feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 38, h: 33, over: 6, reach: 24 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => (SOLO[id] ? SOLO[id](f, o) : kit.frame(id, f, o)), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 6, patience: 16 }, // how he looks at the pointer, see player/gaze.js
@@ -33,7 +34,7 @@ Object.assign(own, {
     { id: 'beanie', name: 'Woolly hat', rarity: 'common', season: 'winter' }, { id: 'santa', name: 'Santa hat', rarity: 'uncommon', season: 'christmas', auto: false }, { id: 'sparkler', name: 'Sparkler', rarity: 'uncommon', season: 'newyear' }, { id: 'rose', name: 'A rose, held with care', rarity: 'uncommon', season: 'valentine' }, { id: 'lily', name: 'Water lily', rarity: 'uncommon', season: 'spring' }, { id: 'frog', name: 'A frog who likes it there', rarity: 'rare', season: 'spring' },
     { id: 'cosy', name: 'Egg cosy', rarity: 'uncommon', season: 'easter' }, { id: 'knots', name: 'Knotted handkerchief', rarity: 'uncommon', season: 'summer' }, { id: 'leaf', name: 'A leaf that fell on him', rarity: 'common', season: 'autumn' }, { id: 'bat', name: 'A bat, asleep', rarity: 'uncommon', season: 'halloween' },
     { id: 'bubbly', name: 'Bottle of bubbly', rarity: 'epic', season: 'newyear' }, { id: 'jack', name: 'Jack of hearts', rarity: 'epic', season: 'valentine' }, { id: 'pond', name: 'A whole pond', rarity: 'epic', season: 'spring' }, { id: 'carrot', name: 'Carrot', rarity: 'epic', season: 'easter' }, { id: 'bather', name: 'Bathing suit of 1900', rarity: 'epic', season: 'summer' }, { id: 'scarecrow', name: 'Scarecrow', rarity: 'epic', season: 'autumn' }, { id: 'phantom', name: 'Phantom', rarity: 'epic', season: 'halloween' }, { id: 'nutcracker', name: 'Nutcracker', rarity: 'legendary', season: 'christmas' },
-    { id: 'tux', name: 'Dinner jacket', rarity: 'epic' }, { id: 'squire', name: 'Tweed', rarity: 'epic' }, { id: 'ace', name: 'Flying ace', rarity: 'epic' }, { id: 'rubber', name: 'Rubber duck', rarity: 'epic' }, { id: 'swan', name: 'Swan, one day', rarity: 'legendary' }, { id: 'hero', name: 'The masked mallard', rarity: 'legendary' }, { id: 'devil', name: 'Real devil', rarity: 'legendary' },
+    { id: 'tux', name: 'Dinner jacket', rarity: 'epic' }, { id: 'squire', name: 'Tweed', rarity: 'epic' }, { id: 'ace', name: 'Flying ace', rarity: 'epic' }, { id: 'rubber', name: 'Rubber duck', rarity: 'epic' }, { id: 'swan', name: 'Swan, one day', rarity: 'legendary' }, { id: 'hero', name: 'The Duck Wonder', rarity: 'legendary' }, { id: 'devil', name: 'Real devil', rarity: 'legendary' },
     { id: 'postie', name: 'Star postie', rarity: 'legendary', reward: 'shared' },
     { id: 'court', name: 'Quack of arms', rarity: 'legendary', reward: 'tip' },
   ],
@@ -42,6 +43,8 @@ Object.assign(own, {
   mouth: [22, 24], swim: { id: 'float', deep: 8, say: 'At last, a proper pond.' },
   watches: { notice: ['guard', 'Oh?'], warn: ['cough', 'Pardon me! Behind you!'], ouch: ['sorry', 'Are you hurt?'], blame: ['tuts', 'Gus. Really.'], gotcha: ['well', 'Well played.'], laugh: ['ruffle'] }, // what he does while others are on stage
   onlooker: { wakes: 0.5, nosy: 0.35, shy: 0.5, own: ['preen', 'watch', 'dust'] }, // while others are on stage: he doesn't stare, that isn't done
+  stages: { nessie: { scene: 'loch', up: [0, 14], down: [142, 158] }, band: { scene: 'icesea', up: [2, 18], down: [168, 186] }, raft: { scene: 'icesea', up: [0, 14], down: [158, 174] }, poppins: { scene: 'chimneys', up: [2, 18], down: [150, 166] }, fog: { scene: 'airfield', up: [2, 18], down: [158, 174], moves: [90, 152] } }, // the scenes behind his easter eggs, player/staged.js
+  games: { hand: 'copies', glad: 'bow', sad: 'well', bite: [21, 12, 7] }, // when he plays with you: after you, always
   crowd: { jekyll: 'scared', season: 'scared', band: 'dance', rolls: 'laugh', silly: 'laugh', giant: 'scared', poppins: 'laugh', nessie: 'scared', vault: 'laugh' }, // how the others take his easter eggs
   recalls: { odds: .4, lines: ['Ah yes. Wings.', 'I beg your pardon!', 'No harm done.', 'That was on purpose, was it?'] }, // thrown, he sometimes remembers what the wings are for
   shake: { bits: dress => { const c = DRAKES[dress?.colour] || DRAKES.mallard; return [c[0][1], c[2][1], c[1][1]]; }, after: 'ruffle' },

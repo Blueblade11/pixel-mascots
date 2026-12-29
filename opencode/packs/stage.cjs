@@ -136,10 +136,10 @@ mmon"}],["cool","Deal with it",{rarity:"uncommon"}],["sip","Sipping tea",{rarity
 pcorn","Popcorn",{rarity:"rare"}],["cry","Crying",{rarity:"rare"}],["rage","Rage",{rarity:"rare"}],["stonks","Stonks",{rarity:"epic"}],["fine","This is fine",{rarity:"epic"}],["fac\
 epalm","Facepalm",{rarity:"epic"}],["comfy","Comfy",{level:5}],["clown","Clown",{level:8}],["bigbrain","Big brain",{level:10}]],OWN={cobble:{moai:"Stone face",nope:"You shall not p\
 ass"},rollo:{hide:"Not here",vibe:"Vibing"},bruno:{yuzu:"Unbothered",spa:"Hot spring"},gus:{honk:"Honk",knife:"Knife"},moby:{spout:"Fountain",gulp:"Gulp"},brick:{snap:"Snap",wall:"\
-Talking to a wall"},nimbo:{rain:"Raining",crash:"Crashed"},nook:{home:"Nobody home",move:"Moving out"}},EGGS=[3,8],made=(id3,name2,how={})=>({id:id3,name:name2,...how,price:COSTS[how.
-rarity]||0}),emojisOf=id3=>Object.hasOwn(OWN,id3)?[...MOODS.map(x=>made(...x)),...Object.entries(OWN[id3]).map(([k,name2],i)=>made(k,name2,{eggs:EGGS[i]}))]:[],hasEmoji=(x,own3,settings)=>settings.
-unlocked||keyOf("emojis",x.id)in own3.bought||(x.level?levelOf(own3.xp)>=x.level:x.eggs?own3.secrets.length>=x.eggs:!x.price),KEYS=new Set([...MOODS.map(x=>x[0]),...Object.values(OWN).
-flatMap(o=>Object.keys(o))].map(id3=>`emojis:${id3}`)),isEmojiKey=k=>KEYS.has(k);var DRIFTS={cobble:["campfire","marshmallow","tale"],moby:["full","load","over","ponder","proud","rush","scribe","shaken","shower","snore","sulk","teach"]},LIVELY={cobble:["flowers",
+Talking to a wall"},nimbo:{rain:"Raining",crash:"Crashed"},nook:{home:"Nobody home",move:"Moving out"},dunk:{goodday:"Good day",devil:"A bit of a devil"}},EGGS=[3,8],made=(id3,name2,how={})=>({
+id:id3,name:name2,...how,price:COSTS[how.rarity]||0}),emojisOf=id3=>Object.hasOwn(OWN,id3)?[...MOODS.map(x=>made(...x)),...Object.entries(OWN[id3]).map(([k,name2],i)=>made(k,name2,
+{eggs:EGGS[i]}))]:[],hasEmoji=(x,own3,settings)=>settings.unlocked||keyOf("emojis",x.id)in own3.bought||(x.level?levelOf(own3.xp)>=x.level:x.eggs?own3.secrets.length>=x.eggs:!x.price),
+KEYS=new Set([...MOODS.map(x=>x[0]),...Object.values(OWN).flatMap(o=>Object.keys(o))].map(id3=>`emojis:${id3}`)),isEmojiKey=k=>KEYS.has(k);var DRIFTS={cobble:["campfire","marshmallow","tale"],moby:["full","load","over","ponder","proud","rush","scribe","shaken","shower","snore","sulk","teach"]},LIVELY={cobble:["flowers",
 "none","moss","clay","disco","quartz","cauldron","potion"],bruno:["goldbow","butterfly"],dunk:["pond","ace","hero","devil"],gus:["glitter","peacock","hen","tree"],moby:["scarf","mo\
 nocle","firework","cupid","meadow","balloons"],brick:"lights rocket hearts nest squirrel candle clock flowerbox castle telly chimney robot court".split(" "),nimbo:"propeller dish b\
 ulb goblin antlers frog chicks owl ghost lantern gale thunder".split(" "),nook:"vane aerial cat washing stuck wreath lovebirds stork ears swallows witch stand birdhouse rabbit tree\
@@ -5625,9 +5625,10 @@ x,12+(y>>2),5)*4;e<2&&p.put(97+x,y,e>.6?"#a8c0e0":y===93?"#8a90b0":hash((x>>2)*3
 down2);sky(p,["#3f8fe0","#58a4ea","#78b8f0","#9ccdf4","#c4e2f8","#e4f2f8"],84);let cl=["#ffffff","#ffffff","#e0ecf8","#b8d0ec"];high(p,cl),puff(p,[[122,32,5],[131,28,8],[142,31,7],
 [150,35,4]],cl,37),puff(p,[[50,42,4],[58,39,6],[66,42,5]],cl,45),mountains(p,{tops:chain(8,26,30,1.4),base:88,to:92,c:"#8fa4c8",seed:3,snow:null});let pine=(x,y,h,c)=>{for(let j=0;j<
 h;j++){let w=(j%5+1.5+j*.42)*.62;for(let i=-w;i<=w;i++)p.put(x+i,y-h+j,i<-w*.3?mix5(c,"#c8f0a0",.22):i>w*.4?mix5(c,INK15,.3):c)}};for(let x=Math.floor(L/6)*6;x<R3+6;x+=6)pine(x+hash(
-x)*4,96,15+hash(x+3)*9,"#4f8a74");for(let x=Math.floor(L/9)*9;x<R3+9;x+=9)pine(x+hash(x+1)*5,B2,20+hash(x+5)*11,"#2f6a4c");return p}var scenery_exports={};__export(scenery_exports,{arctic:()=>arctic,backyard:()=>backyard,birches:()=>birches,boardwalk:()=>boardwalk,canyon:()=>canyon,chimneys:()=>chimneys,deck:()=>deck3,
-dishes:()=>dishes,dunes:()=>dunes,emerald:()=>emerald,halls:()=>halls,heads:()=>heads,icesea:()=>icesea,lists:()=>lists,loch:()=>loch,maples:()=>maples,minarets:()=>minarets,moonland:()=>moonland,
-north:()=>north,oldtown:()=>oldtown,pasture:()=>pasture,piste:()=>piste,rainwood:()=>rainwood,starry:()=>starry,stormsea:()=>stormsea,temple:()=>temple,volcano:()=>volcano,wheat:()=>wheat});var land=(p,y0,seed,tall,long,c,d,speck)=>{for(let x=L;x<R3;x++){let y=Math.round(y0-rough(x,seed,long)*tall);for(let j=y;j<B2;j++)p.put(x,j,j===y?d:speck&&hash(x*3.1+j*7.7+seed)>.93?
+x)*4,96,15+hash(x+3)*9,"#4f8a74");for(let x=Math.floor(L/9)*9;x<R3+9;x+=9)pine(x+hash(x+1)*5,B2,20+hash(x+5)*11,"#2f6a4c");return p}var scenery_exports={};__export(scenery_exports,{airfield:()=>airfield,arctic:()=>arctic,backyard:()=>backyard,birches:()=>birches,boardwalk:()=>boardwalk,canyon:()=>canyon,chimneys:()=>chimneys,
+deck:()=>deck3,dishes:()=>dishes,dunes:()=>dunes,emerald:()=>emerald,halls:()=>halls,heads:()=>heads,icesea:()=>icesea,lists:()=>lists,loch:()=>loch,maples:()=>maples,minarets:()=>minarets,
+moonland:()=>moonland,north:()=>north,oldtown:()=>oldtown,pasture:()=>pasture,piste:()=>piste,rainwood:()=>rainwood,starry:()=>starry,stormsea:()=>stormsea,temple:()=>temple,volcano:()=>volcano,
+wheat:()=>wheat});var land=(p,y0,seed,tall,long,c,d,speck)=>{for(let x=L;x<R3;x++){let y=Math.round(y0-rough(x,seed,long)*tall);for(let j=y;j<B2;j++)p.put(x,j,j===y?d:speck&&hash(x*3.1+j*7.7+seed)>.93?
 speck:c)}},each=(gap,fn2)=>{for(let k=Math.floor((L-97)/gap);97+k*gap<R3+gap;k++)fn2(97+k*gap,k)},spruce=(p,x,y,h,c,{snow,wide:wide3=.62}={})=>{for(let j=0;j<h;j++){let w=(j%5+1.4+
 j*.42)*wide3;for(let i=-w;i<=w;i++)p.put(x+i,y-h+j,snow&&j%5<2&&i<w*.5?i<-w*.2?"#ffffff":snow:i<-w*.3?mix5(c,"#c8f0c0",.2):i>w*.4?mix5(c,INK15,.3):c)}};function dunes(more,{up,down:down2}={}){
 let p=sheet2(more,up,down2);sky(p,["#58b0e8","#7cc2ec","#a8d4e8","#d4e2d4","#f6e4b4","#ffe2a0"],84),disc(p,128,37,13,"#ffeeb0"),disc(p,128,37,10,"#fffbe4");let dune=(tops,base,light2,dark2,edge4)=>{
@@ -5825,7 +5826,21 @@ a0","#e88c84","#a85c80","#6c4474"]),sea(p,74,["#c86c6c","#84507c","#4c3c70"],["#
 55,13,3,"#ffd890");for(let x of[133,137,141])p.rect(x,55,1,3,INK15);p.rect(136,34,2,2,"#ff5a5a"),p.part(t=>{t.rect(134,70,2,8,"#f4f0ff"),t.rect(138,70,6,2,"#f4f0ff"),t.rect(142,70,
 2,8,"#f4f0ff"),t.rect(138,76,6,2,"#f4f0ff"),t.rect(138,70,2,8,"#f4f0ff")},"#5c6480");for(let y=86;y<B2;y++)for(let x=L;x<R3;x++)p.put(x,y,y===86?"#98a0b8":y===87?INK15:mod2(x+(y-87)*
 2,26)===0?"#40465e":hash(x*3+y*7)>.95?"#6c7490":"#50566f");for(let x=97-Math.ceil((97-L)/20)*20;x<R3;x+=20)p.rect(x,98,12,2,"#f0e4b8");return each(16,x=>{p.glow(x,89,5,4,"#70e0ff",
-.6),p.rect(x,89,2,1,"#b8f4ff")}),p}var DRAW={meadow,cave,river,seafloor,site,throne:throneRoom};for(let id3 of["rainforest","spring","pond","harbour","clouds","street"])DRAW[id3]=places_exports[id3];for(let id3 of["\
+.6),p.rect(x,89,2,1,"#b8f4ff")}),p}function airfield(more,{up,down:down2,on:on2=0}={}){let p=sheet2(more,up,down2);sky(p,["#262b48","#30365a","#3d4469","#4d5478","#626a8c","#7a819e"],
+84),p.glow(120,34,24,22,"#fff4c8",.34),disc(p,120,34,8,"#fff3c4"),disc(p,121,35,6,"#fffbe6"),streaks(p,[[118,40,34],[58,30,40],[84,46,30],[4,38,40],[160,32,34]],["#6a7296","#555c80"]);
+for(let x=L;x<R3;x++){let y=78-Math.round(rough(x,5,30)*5);for(let j=y;j<86;j++)p.put(x,j,"#565d80")}let hangar=(x,w)=>p.part(t=>{for(let i=0;i<w;i++){let h=11+Math.round(9*Math.sqrt(
+Math.max(0,1-((i-w/2)/(w/2))**2)));t.rect(x+i,88-h,1,h,i%6?"#474d6c":"#3f4562"),t.rect(x+i,88-h,1,2,"#7d84a6")}t.rect(x+7,77,w-14,11,"#ffd98a"),t.rect(x+7,77,w-14,2,"#c99a5c");for(let i=13;i<
+w-8;i+=7)t.rect(x+i,77,1,11,"#a87e50")});hangar(30,42),hangar(-24,42),hangar(196,42),p.part(t=>{t.rect(134,60,8,28,"#4c5272"),t.rect(134,60,2,28,"#7d84a6"),t.rect(130,50,16,9,"#ffe\
+6a0");for(let x of[134,138,142])t.rect(x,50,1,9,"#5a5470");t.rect(129,47,18,3,"#5c6384"),t.rect(129,59,18,2,"#3f4562"),t.rect(138,41,1,6,"#7d84a6")}),p.glow(138,40,8,7,"#ff6a5a",.7),
+p.rect(137,39,3,2,"#ff9a86");for(let y=86;y<B2;y++)for(let x=L;x<R3;x++)p.put(x,y,y===86?"#8088a6":hash(x*.5+y*9.1)>.9?"#535a78":y<91?"#454b69":"#3b415d");if(each(18,x=>{p.glow(x,89,
+6,4,"#ffd87a",.6),p.rect(x,88,2,2,"#fff0b8"),p.rect(x,91,2,1,"#c8a866"),p.rect(x,93,1,2,"#8a7a66")}),on2<1){let x0=62+124*on2,rise=Math.max(0,Math.min(1,(on2-.12)/.8)),y0=78-66*rise*
+rise*(3-2*rise),nose=(on2<.12?.16*(1-on2/.12):0)+.26*Math.min(1,rise*4),at4=u=>y0-u*nose;p.part(t=>{for(let u=-20;u<=18;u++){let h=u>15?4:u>12?6:u>-6?8:u>-13?6:4,y=Math.round(at4(u)-
+h/2);t.rect(x0+u,y,1,h,"#b4bccd"),t.rect(x0+u,y,1,2,"#eef2f8"),t.rect(x0+u,y+h-1,1,1,"#7c86a0")}for(let u=-21;u<-14;u++)t.rect(x0+u,Math.round(at4(u)-3-Math.min(8,(-13-u)*1.5)),1,4+
+Math.min(8,(-13-u)*1.5),"#c8505a");for(let u=-23;u<-13;u++)t.rect(x0+u,Math.round(at4(u)),1,2,"#8c96b0")});for(let u of[-9,-5,-1,3,7])p.rect(x0+u,Math.round(at4(u)-2),2,2,"#ffe08a");
+p.rect(x0+13,Math.round(at4(13)-2),3,2,"#39405c"),p.part(t=>{for(let u=-7;u<9;u++)t.rect(x0+u,Math.round(at4(u)+2),1,3,u>5?"#eef2f8":"#8c96b0");for(let u=5;u<12;u++)t.rect(x0+u,Math.
+round(at4(u)+2),1,4,"#6b748e");rise<.3&&t.rect(x0+4,Math.round(at4(4)+5),3,4,"#39405c")});let long=Math.round(on2*24)%2;p.rect(x0+13,Math.round(at4(13)+(long?-2:1)),1,long?12:6,"#f\
+fffffb0")}for(let[x,y,w]of[[48,82,34],[108,79,30],[128,86,28],[66,91,26],[4,80,38],[166,82,36]])p.rect(x,y,w,2,"#a4aac470"),p.rect(x+5,y-1,w-13,1,"#a4aac470"),p.rect(x+3,y+2,w-9,1,
+"#a4aac450");return p}var DRAW={meadow,cave,river,seafloor,site,throne:throneRoom};for(let id3 of["rainforest","spring","pond","harbour","clouds","street"])DRAW[id3]=places_exports[id3];for(let id3 of["\
 beach","city","desert","woods","cabin","moon"])DRAW[id3]=trips_exports[id3];for(let id3 in rooms)DRAW["room:"+id3]=rooms[id3];var SCENES3=Object.keys(DRAW),extra=width=>Math.max(0,
 Math.ceil((width-194)/2/8)*8),KEEP=12,kept2=new Map;function backdrop(scene2,{width=194,season="summer",dark:dark2=!1,up=0,down:down2=0}={}){DRAW[scene2]||(scene2="meadow");let more=extra(
 width),key=[scene2,more,up,down2,scene2==="meadow"&&season,scene2==="meadow"&&dark2].join(),p=kept2.get(key);return p?kept2.delete(key):p=DRAW[scene2](more,{season,dark:dark2,up,down:down2}),
