@@ -87,8 +87,9 @@ const stitch = (x, y, row) => {
 export const knit = framed(wool, 'pasture', (s, t, a, p) => {
   const wide = s.wide(a.name, p.k),
     from = p.mid - wide / 2 - 3,
-    top = p.y - 4,
-    high = p.k * Math.max(10, ...s.letters(a.name).map(g => g.top + g.rows.length)) + 12,
+    above = p.k * Math.min(0, ...s.letters(a.name).map(g => g.top)), // some letters reach higher than ours
+    top = p.y - 4 + above,
+    high = p.k * Math.max(10, ...s.letters(a.name).map(g => g.top + g.rows.length)) + 12 - above,
     rows = Math.min(9, Math.ceil(high / 3)),
     q = upTo(0.25, 2.7, t) * rows,
     row = Math.floor(q),
@@ -99,7 +100,7 @@ export const knit = framed(wool, 'pasture', (s, t, a, p) => {
     done = q >= rows,
     there = (X, Y) => {
       const r = Math.floor((top + high - Y) / tall);
-      return r < row || (r === row && (row % 2 ? X >= x : X <= x));
+      return done || r < row || (r === row && (row % 2 ? X >= x : X <= x));
     },
     /* the ball gets smaller while it rolls about */
     big = lerp(17, 7, upTo(0.2, 2.7, t)),
