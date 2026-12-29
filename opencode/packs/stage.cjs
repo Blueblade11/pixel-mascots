@@ -226,19 +226,19 @@ m:REDS.mid,l:REDS.light,d:REDS.dark,b:REDS.band})[k]||null)),pin,...more}),PIECE
 fd0e8","#e2495b"]}),cobble:()=>propeller({w:25,h:10,blade:9,band:"#1f8a40",deep:3}),bruno:()=>propeller({w:18,h:8,blade:8,band:"#1f8a40",peak:4,deep:1}),gus:()=>propeller({w:11,h:5,
 blade:6,peak:3,deep:1}),moby:()=>propeller({w:21,h:9,blade:9,panels:["#ffb02e","#fff3d6"],blades:["#e2495b","#35c26a"],band:"#e2495b",deep:3}),brick:()=>propeller({w:27,h:10,blade:11,
 panels:["#2f9a9a","#eef3f6"],blades:["#ffd45e","#5b8cff"],band:"#20757a",deep:3}),nimbo:()=>propeller({w:27,h:10,blade:11,panels:["#2fb457","#2fb457","#ffd45e"],blades:["#ffffff","\
-#e2495b"],band:"#1f8a40",deep:6}),nook:()=>propeller({w:23,h:9,blade:10,band:"#1f8a40",deep:2}),dunk:()=>propeller({w:13,h:6,blade:7,panels:["#e2495b","#fff3d6"],blades:["#5b8cff",
-"#ffd45e"],deep:1})},"comfy-chat:beret":{rollo:()=>own([".......dm...........","....mmmmmmmm........","..mlllmmmmmmmmm.....",".mllmmmmmmmmmmmmm...",".mmmmmmmmmmmmmmmmmd.","..dmmmmm\
+#e2495b"],band:"#1f8a40",deep:6}),nook:()=>propeller({w:23,h:9,blade:10,band:"#1f8a40",deep:2}),dunk:()=>propeller({w:15,h:7,blade:7,panels:["#e2495b","#fff3d6"],blades:["#5b8cff",
+"#ffd45e"],deep:2})},"comfy-chat:beret":{rollo:()=>own([".......dm...........","....mmmmmmmm........","..mlllmmmmmmmmm.....",".mllmmmmmmmmmmmmm...",".mmmmmmmmmmmmmmmmmd.","..dmmmmm\
 mmmmmmmmmddd","...bbbbbbbbbmmmddddd","...........dddddddd.",".............dddd..."],[9,6],{flat:!0,front:own([".........d.........","........mm.........",".....mmmmmmmmmm....","..m\
 mmllmmmmmmmmmm..","mmmllmmmmmmmmmmmmm.","mmmmmmmmmmmmmmmmmd.","mmmmmmmmmmmmmmdddd.",".ddddmmmmmdddddd...","....bbbbbbbbbb....."],[8,6])}),cobble:()=>beret({w:25,h:10,hang:1.5,deep:3}),
 bruno:()=>beret({w:18,h:8,deep:1}),gus:()=>own(["......dm.....","..mmmmmmmmm..",".mllmmmmmmmm.","mllmmmmmmmmmd","mmmmmmmmmmmdd",".bbbbbbbbdddd","..........dd."],[6,2]),moby:()=>beret(
 {w:21,h:9,aside:2,badge:"#ffd45e",deep:3}),brick:()=>beret({w:27,h:10,hang:1.5,c:{light:"#7f9bff",mid:"#3f5fd0",dark:"#2a3f96",band:"#1d2c6b"},deep:3}),nimbo:()=>beret({w:27,h:11,hang:1.5,
-deep:6}),nook:()=>beret({w:23,h:9,deep:2}),dunk:()=>beret({w:14,h:6,deep:1})},"clean-paste:hat":{rollo:()=>paper({w:14,h:8,out:1}),cobble:()=>paper({w:26,h:13,brim:5,news:"#e2495b",
+deep:6}),nook:()=>beret({w:23,h:9,deep:2}),dunk:()=>beret({w:15,h:7,deep:2})},"clean-paste:hat":{rollo:()=>paper({w:14,h:8,out:1}),cobble:()=>paper({w:26,h:13,brim:5,news:"#e2495b",
 deep:3}),bruno:()=>paper({w:19,h:10,brim:4,news:"#6b7690",deep:1}),gus:()=>paper({w:11,h:7,out:1,deep:1}),moby:()=>paper({w:20,h:8,out:4,brim:5,boat:"#e2495b",deep:3}),brick:()=>paper(
-{w:28,h:13,brim:5,news:"#6b7690",deep:3}),nimbo:()=>paper({w:27,h:12,brim:5,news:"#e2495b",deep:6}),nook:()=>paper({w:26,h:11,out:1,brim:4,news:"#6b7690",deep:2}),dunk:()=>paper({w:13,
-h:7,out:1,deep:1})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(14,3,7,1),pin:[0,1]}),bruno:()=>({
+{w:28,h:13,brim:5,news:"#6b7690",deep:3}),nimbo:()=>paper({w:27,h:12,brim:5,news:"#e2495b",deep:6}),nook:()=>paper({w:26,h:11,out:1,brim:4,news:"#6b7690",deep:2}),dunk:()=>paper({w:15,
+h:7,out:1,deep:2})},"comfy-chat:camera":{rollo:()=>camera({w:11,h:7,lens:2,strap:[[[9,-9],[4,-1]]],pin:[1,1]}),cobble:()=>camera({w:15,h:8,strap:V(14,3,7,1),pin:[0,1]}),bruno:()=>({
 ...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),gus:()=>({...camera({w:13,h:8}),cord:{colours:["#35b5ac","#1f7f7a"]}}),moby:()=>({...camera({w:13,h:8,c:{light:"#ffe58a",
 mid:"#ffc62e",dark:"#c98a12",metal:"#fff1b8",shade:"#e0a52a"},pin:[0,4]}),back:{x:48,y:40,strap:"#ff8a3d"}}),brick:()=>({...camera({w:13,h:9}),cord:{at:[5,4.4],colours:["#ffd45e","\
-#d99526"]}}),nimbo:()=>camera({w:15,h:8,strap:V(16,2,7,1),pin:[0,3]}),nook:()=>camera({w:11,h:7,lens:2,pin:[0,-1]}),dunk:()=>({...camera({w:13,h:8}),cord:{colours:["#ffd45e","#d995\
+#d99526"]}}),nimbo:()=>camera({w:15,h:8,strap:V(16,2,7,1),pin:[0,3]}),nook:()=>camera({w:11,h:7,lens:2,pin:[0,-1]}),dunk:()=>({...camera({w:11,h:8}),cord:{colours:["#ffd45e","#d995\
 26"]}})},"hwmon:fan":{rollo:()=>fan({size:9,strap:[[[9,-9],[3,0]]],pin:[1,1]}),cobble:()=>fan({size:11,strap:V(14,3,5,1),pin:[0,3]}),bruno:()=>({...fan({size:11}),cord:{colours:["#\
 e2495b","#a82c47"]}}),gus:()=>({...fan({size:11,pin:[0,2]}),cord:{colours:["#e2495b","#a82c47"]}}),moby:()=>fan({size:15,bare:!0,c:["#a82c47","#e2495b","#ff8f9c"],back:"#1f5f9e",pin:[
 0,4]}),brick:()=>({...fan({size:11}),cord:{at:[5,3],colours:["#e2495b","#a82c47"]}}),nimbo:()=>fan({size:11,strap:V(16,2,5,1),pin:[0,4],c:["#8a3fc4","#c77dff","#f0d6ff"]}),nook:()=>fan(
@@ -246,20 +246,20 @@ e2495b","#a82c47"]}}),gus:()=>({...fan({size:11,pin:[0,2]}),cord:{colours:["#e24
 pin:[1,1]}),cobble:()=>clip({w:12,h:9,long:7,strap:V(14,3,5,1),pin:[0,1]}),bruno:()=>({...clip({w:10,h:11}),cord:{colours:["#6cb4f0","#2f6fb0"]}}),gus:()=>({...clip({w:9,h:9,c:{...SLIP,
 page:"#ffe98a",shade:"#e0b83e",ink:"#c49a2c"},at:2}),cord:{colours:["#6cb4f0","#2f6fb0"]}}),moby:()=>({...clip({w:11,h:10}),back:{x:50,y:37}}),brick:()=>({...clip({w:9,h:8,long:6,pin:[
 1,0]}),cord:{at:[5,3],colours:["#7ddb8f","#2f9a55"]}}),nimbo:()=>clip({w:12,h:10,long:7,strap:V(16,2,5,1),pin:[0,3]}),nook:()=>clip({w:10,h:8,long:6,pin:[0,-2]}),dunk:()=>({...clip(
-{w:9,h:9,at:2}),cord:{colours:["#6cb4f0","#2f6fb0"]}})}},INK="#17131f",rows=(l,key)=>{let w=l[0].length,of={k:INK,...key};return{w,h:l.length,px:l.flatMap(r=>[...r].map(c=>of[c]||null))}},
-RAM={g:"#2fb457",G:"#1f8a40",d:"#2f3440",D:"#4d5566",y:"#ffd45e"},PAINTS={o:"#d9a05f",O:"#b87b3c",l:"#f0c083",r:"#e2495b",y:"#ffd45e",b:"#4fa8e8",g:"#4fb963",w:"#ffffff"},COOKIE={o:"\
-#e8b566",l:"#ffdf9e",O:"#c08a3e",w:"#ffffff",r:"#e2495b"},SNACKS={"hwmon:ram":[["kkkkkkkkkkk","kgggggggggk","kgddgddgddk","kgddgddgddk","kyykyyyyyyk",".kkkkkkkkk."],["kkkkkkkkkkkkk\
-k","kggggggggggggk","kgDDdgDDdgDDdk","kgdddgdddgdddk","kgdddgdddgdddk","kGGGGGGGGGGGGk","kyykyyyyyykyyk",".kkkkkkkkkkkk."],["kkkkkkkkkkkkkkk","kgggggggggggggk","kgggggggggggggk","k\
-gDDdgDDdgDDdgk","kgDddgDddgDddgk","kgdddgdddgdddgk","kgdddgdddgdddgk","kGGGGGGGGGGGGGk","kyykyykyykyykyk","kyykyykyykyykyk",".kkkkkkkkkkkkk."],RAM],"comfy-chat:palette":[["..kkkkkk\
-..",".klooooook","klrroyyook","korroyyobk","koooooobbk","kokkoggoOk",".kkkoggOk.","...kkkkk.."],["...kkkkkkk...",".kklllllookk.","klloyyoorrook","kloyyyyorrrok","koooyyoooooOk","ko\
-bbooooggoOk","kobbbookkggOk",".koooookkoOk.","..kkOOOOOkk..","....kkkkk...."],["....kkkkkkk....","..kklllllookk..",".kllooyyoooook.","kllooyyyyorrrok","klobboyyoorwrok","kobbbboooo\
-orrOk","kobwbooooooooOk","koobbokkkoggoOk",".koooookkgggOk.",".kkOoooooggOkk.","...kkOOOOOkk...",".....kkkkk....."],PAINTS],"clean-paste:cookie":[["...kkkkk..",".kklloookk","kloooo\
-oook","kooookoooO","kooOkkkoOk",".kkkwwkkk.","...kwrwk..","....kkkk.."],["....kkkkk....","..kklllookk..",".kllooooooOk.","klloooooooOOk","koooookoooOOk","kooookkkooOOk","kOOOkwwwkO\
-Ok.",".kkkkwrrwkk..","....kwwwwk...",".....kkkk...."],[".....kkkkkk....","...kkllllookk..","..kllloooooOOk.",".klloooooooooOk","klloooookoooOOk","klooooookkooOOk","kooooookkkooOOk",
-"koooOkwwwwkOOk.",".kOOkkwrrrwkk..","..kkk.kwwwwwk..","......kwrrwwk..",".......kkkkk..."],COOKIE]},MOUTH={rollo:0,gus:1,cobble:1,bruno:2,moby:2,brick:2,nimbo:2,nook:1,dunk:1},SLOPE={
-bruno:-.14,rollo:.12},made=new Map;function fitted(thing,mascot){let key=`${thing}/${mascot}`;if(!made.has(key)){let own3=Object.hasOwn(PIECES,thing)&&PIECES[thing][mascot],bite=Object.
-hasOwn(SNACKS,thing)&&Object.hasOwn(MOUTH,mascot)&&SNACKS[thing],p=own3?own3():bite?rows(bite[MOUTH[mascot]],bite[3]):null,head=/propeller|beret|hat$/.test(thing);made.set(key,p&&head&&
-!p.flat&&SLOPE[mascot]?{...sloped(p,SLOPE[mascot]),front:p}:p)}return made.get(key)}var FITTED=[...Object.keys(PIECES),...Object.keys(SNACKS)];var kitchens=new WeakMap;function kitchen(pack){if(kitchens.has(pack))return kitchens.get(pack);let food=Object.create(null),{draw:draw3,thing}=pack,[base,stands2]=pack.tailor?.bite||
+{w:8,h:8,wide:4,long:6,at:2}),cord:{colours:["#6cb4f0","#2f6fb0"]}})}},INK="#17131f",rows=(l,key)=>{let w=l[0].length,of={k:INK,...key};return{w,h:l.length,px:l.flatMap(r=>[...r].map(
+c=>of[c]||null))}},RAM={g:"#2fb457",G:"#1f8a40",d:"#2f3440",D:"#4d5566",y:"#ffd45e"},PAINTS={o:"#d9a05f",O:"#b87b3c",l:"#f0c083",r:"#e2495b",y:"#ffd45e",b:"#4fa8e8",g:"#4fb963",w:"\
+#ffffff"},COOKIE={o:"#e8b566",l:"#ffdf9e",O:"#c08a3e",w:"#ffffff",r:"#e2495b"},SNACKS={"hwmon:ram":[["kkkkkkkkkkk","kgggggggggk","kgddgddgddk","kgddgddgddk","kyykyyyyyyk",".kkkkkkk\
+kk."],["kkkkkkkkkkkkkk","kggggggggggggk","kgDDdgDDdgDDdk","kgdddgdddgdddk","kgdddgdddgdddk","kGGGGGGGGGGGGk","kyykyyyyyykyyk",".kkkkkkkkkkkk."],["kkkkkkkkkkkkkkk","kgggggggggggggk",
+"kgggggggggggggk","kgDDdgDDdgDDdgk","kgDddgDddgDddgk","kgdddgdddgdddgk","kgdddgdddgdddgk","kGGGGGGGGGGGGGk","kyykyykyykyykyk","kyykyykyykyykyk",".kkkkkkkkkkkkk."],RAM],"comfy-chat:\
+palette":[["..kkkkkk..",".klooooook","klrroyyook","korroyyobk","koooooobbk","kokkoggoOk",".kkkoggOk.","...kkkkk.."],["...kkkkkkk...",".kklllllookk.","klloyyoorrook","kloyyyyorrrok",
+"koooyyoooooOk","kobbooooggoOk","kobbbookkggOk",".koooookkoOk.","..kkOOOOOkk..","....kkkkk...."],["....kkkkkkk....","..kklllllookk..",".kllooyyoooook.","kllooyyyyorrrok","klobboyyo\
+orwrok","kobbbbooooorrOk","kobwbooooooooOk","koobbokkkoggoOk",".koooookkgggOk.",".kkOoooooggOkk.","...kkOOOOOkk...",".....kkkkk....."],PAINTS],"clean-paste:cookie":[["...kkkkk..","\
+.kklloookk","kloooooook","kooookoooO","kooOkkkoOk",".kkkwwkkk.","...kwrwk..","....kkkk.."],["....kkkkk....","..kklllookk..",".kllooooooOk.","klloooooooOOk","koooookoooOOk","kooookk\
+kooOOk","kOOOkwwwkOOk.",".kkkkwrrwkk..","....kwwwwk...",".....kkkk...."],[".....kkkkkk....","...kkllllookk..","..kllloooooOOk.",".klloooooooooOk","klloooookoooOOk","klooooookkooOOk",
+"kooooookkkooOOk","koooOkwwwwkOOk.",".kOOkkwrrrwkk..","..kkk.kwwwwwk..","......kwrrwwk..",".......kkkkk..."],COOKIE]},MOUTH={rollo:0,gus:1,cobble:1,bruno:2,moby:2,brick:2,nimbo:2,nook:1,
+dunk:1},SLOPE={bruno:-.14,rollo:.12},made=new Map;function fitted(thing,mascot){let key=`${thing}/${mascot}`;if(!made.has(key)){let own3=Object.hasOwn(PIECES,thing)&&PIECES[thing][mascot],
+bite=Object.hasOwn(SNACKS,thing)&&Object.hasOwn(MOUTH,mascot)&&SNACKS[thing],p=own3?own3():bite?rows(bite[MOUTH[mascot]],bite[3]):null,head=/propeller|beret|hat$/.test(thing);made.
+set(key,p&&head&&!p.flat&&SLOPE[mascot]?{...sloped(p,SLOPE[mascot]),front:p}:p)}return made.get(key)}var FITTED=[...Object.keys(PIECES),...Object.keys(SNACKS)];var kitchens=new WeakMap;function kitchen(pack){if(kitchens.has(pack))return kitchens.get(pack);let food=Object.create(null),{draw:draw3,thing}=pack,[base,stands2]=pack.tailor?.bite||
 [];pack.draw=(n,f,o={})=>{let items=pack.hands?.items;if(n!==base||!stands2||!food[o.item]||!items?.[o.item])return draw3(n,f,o);let mine=items[stands2];items[stands2]=items[o.item];
 try{return draw3(n,f,o)}finally{items[stands2]=mine}},pack.thing=(n,o)=>food[n]||thing(n,o);let k={food,base};return kitchens.set(pack,k),k}function serve(pack,x,pic2){let{food,base}=kitchen(
 pack),items=!pack.custom&&pack.hands?.items,own3=pack.foods.find(f=>f.eat===base)||pack.foods[0],snack=Object.assign(x,{eat:base||own3.eat,...own3.skip&&{skip:!0}});if(food[x.id]=pic2,
@@ -1602,24 +1602,25 @@ let n=x1-x0+1,m=y1-y0+1;return{w:n,h:m,px:Array.from({length:n*m},(_,i)=>px[(y0+
 l","marsh"].includes(id3);function borrow(pack,owner,id3,dress){let{hands}=pack;if(!hands)return"";if(pack===owner)return id3;let look2=dress&&owner.thing.length>1?Object.values(dress).
 join(",")+" ":"",name2=owner.id+" "+look2+id3;return hands.items[name2]||lend2(pack,name2,owner.thing(id3,dress)),name2}function lend2({hands},name2,picture6,pulls=!1){let pic2=picture6&&
 trim(picture6);return hands.items[name2]=(d,x,y)=>{if(!pic2)return;let a=Math.round(x)-(pic2.w>>1),b=Math.round(y)-pic2.h+1,draw3=()=>pic2.px.forEach((c,i)=>c&&hands.rect(d,a+i%pic2.
-w,b+Math.floor(i/pic2.w),1,1,c));hands.whole?hands.whole(x,y,draw3):draw3()},hands.items[name2].pulls=pulls,name2}var mouth=p=>{let[x,y]=p.pack.mouth||[p.pack.body.w*.4,p.pack.body.
-h*.5];return[p.x+p.dir*x*p.cell,p.y-y*p.cell]},DOTS=[0,1,-1,2,-2,3,-3,4,-4].map(y=>[y,"#01020"+(y+5)]),grips=new WeakMap,floors=new WeakMap,floorOf=pack=>{let h=pack.hands,id3=pack.
-states.give?.[0];if(!floors.has(pack)&&id3){let row3=1/0;h.items.floor=(d,x,y)=>row3=Math.round(y),pack.draw(id3,pack.total(id3)-1,{item:"floor",had:!0,steady:!0,dir:pack.turn==="d\
-ir"?1:pack.faces}),floors.set(pack,row3)}return floors.get(pack)??1/0},holds=q=>{let{pack}=q,h=pack.hands;if(!h)return mouth(q);grips.has(pack)||grips.set(pack,{});let known6=grips.
-get(pack),dir=pack.turn==="dir"?q.dir:pack.faces;if(!(dir in known6)){h.items.nothing??=()=>{},h.items.dot??=(d,x,y)=>{let draw3=()=>DOTS.forEach(([v,c])=>h.rect(d,Math.round(x+h.at[0]),
-Math.round(y+h.at[1])+v,1,1,c));h.whole?h.whole(x,y,draw3):draw3()},h.items.dot.grip=h.at;let px=pack.draw(pack.moves.carry.id,0,{item:"dot",had:!0,steady:!0,cycles:1e6,dir}),seen2=DOTS.
-map(([v,c])=>[v,px.indexOf(c)]).find(([,i])=>i>=0);known6[dir]=seen2?[seen2[1]%pack.W+.5-pack.feet.x,pack.feet.y-Math.floor(seen2[1]/pack.W)-.5+seen2[0]]:null}let at4=known6[dir];return at4?
-[q.x+(q.mirrored?-1:1)*at4[0]*q.cell,q.y-at4[1]*q.cell]:mouth(q)};function bottomOf(q,item){let{pack}=q,dir=pack.turn==="dir"?q.dir:pack.faces,draw3=item2=>pack.draw(pack.moves.carry.
-id,0,{item:item2,had:!0,steady:!0,cycles:1e6,dir}),empty2=draw3(lend2(pack,"nothing")),t=draw3(item),x0=1/0,x1=-1,y1=-1;return t.forEach((c,i)=>{if(c===empty2[i])return;let x=i%pack.
-W;x0=Math.min(x0,x),x1=Math.max(x1,x),y1=Math.floor(i/pack.W)}),x1<0?holds(q):[q.x+(q.mirrored?-1:1)*((x0+x1+1)/2-pack.feet.x)*q.cell,q.y-(pack.feet.y-y1-1)*q.cell]}var spots=new WeakMap;
-function spotOf(pack,id3,item,dir,last=!1){spots.has(pack)||spots.set(pack,new Map);let known6=spots.get(pack),d=pack.turn==="dir"?dir:pack.faces,key=`${id3} ${item} ${d} ${last}`;
-return known6.has(key)||known6.set(key,look(pack,id3,item,d,last)),known6.get(key)}function look(pack,id3,item,dir,last){let t=trim(pack.thing(item)),px=last?pack.draw(id3,pack.total(
-id3)-1,{item,dir,had:!0,steady:!0}):pack.draw(id3,pack.intro(id3),{item,dir,lying:!0}),{W:W5,feet}=pack,all2=t.px.filter(Boolean).length,best=0,at4=0;for(let y=feet.y-t.h-3;y<=feet.
-y-t.h+3;y++)for(let x=0;x<=W5-t.w;x++){let n=0;for(let i=0;i<t.px.length;i++)t.px[i]&&px[(y+Math.floor(i/t.w))*W5+x+i%t.w]===t.px[i]&&n++;n<=best||(best=n,at4=(x+t.w/2-feet.x)*(pack.
-turn==="dir"?1:dir))}return best>all2*.7&&at4>pack.body.w*.4?at4:0}var ways=new WeakMap;function wayOf(pack,id3,f,item,dir){ways.has(pack)||ways.set(pack,new Map);let known6=ways.get(
-pack),d=pack.turn==="dir"?dir:pack.faces,key=`${id3} ${f} ${item} ${d}`;if(!known6.has(key)){let draw3=item2=>pack.draw(id3,f,{item:item2,dir:d,lying:!0,had:!0,steady:!0,shadow:!1,
-cycles:1e6}),empty2=draw3(lend2(pack,"nothing there",null,!!pack.hands.items[item]?.pulls)),x0=1/0,x1=-1,y1=-1;draw3(item).forEach((c,i)=>{c!==empty2[i]&&(x0=Math.min(x0,i%pack.W),
-x1=Math.max(x1,i%pack.W),y1=Math.floor(i/pack.W))}),known6.set(key,x1<0?null:[(x0+x1+1)/2-pack.feet.x-.5,pack.feet.y-y1])}return known6.get(key)}var ONLOOKER={wakes:.7,nosy:.55,shy:.4,own:[]},temperOf=p=>({...ONLOOKER,...p.pack.onlooker}),rnd=(a,b)=>a+Math.random()*(b-a),drawn2=o=>{let n=Math.random()*Object.values(o).reduce(
+w,b+Math.floor(i/pic2.w),1,1,c));hands.whole?hands.whole(x,y,draw3):draw3()},hands.items[name2].pulls=pulls,hands.items[name2].box=pic2&&[pic2.w,pic2.h],name2}var mouth=p=>{let[x,y]=p.
+pack.mouth||[p.pack.body.w*.4,p.pack.body.h*.5];return[p.x+p.dir*x*p.cell,p.y-y*p.cell]},DOTS=[0,1,-1,2,-2,3,-3,4,-4].map(y=>[y,"#01020"+(y+5)]),grips=new WeakMap,floors=new WeakMap,
+floorOf=pack=>{let h=pack.hands,id3=pack.states.give?.[0];if(!floors.has(pack)&&id3){let row3=1/0;h.items.floor=(d,x,y)=>row3=Math.round(y),pack.draw(id3,pack.total(id3)-1,{item:"f\
+loor",had:!0,steady:!0,dir:pack.turn==="dir"?1:pack.faces}),floors.set(pack,row3)}return floors.get(pack)??1/0},holds=q=>{let{pack}=q,h=pack.hands;if(!h)return mouth(q);grips.has(pack)||
+grips.set(pack,{});let known6=grips.get(pack),dir=pack.turn==="dir"?q.dir:pack.faces;if(!(dir in known6)){h.items.nothing??=()=>{},h.items.dot??=(d,x,y)=>{let draw3=()=>DOTS.forEach(
+([v,c])=>h.rect(d,Math.round(x+h.at[0]),Math.round(y+h.at[1])+v,1,1,c));h.whole?h.whole(x,y,draw3):draw3()},h.items.dot.grip=h.at;let px=pack.draw(pack.moves.carry.id,0,{item:"dot",
+had:!0,steady:!0,cycles:1e6,dir}),seen2=DOTS.map(([v,c])=>[v,px.indexOf(c)]).find(([,i])=>i>=0);known6[dir]=seen2?[seen2[1]%pack.W+.5-pack.feet.x,pack.feet.y-Math.floor(seen2[1]/pack.
+W)-.5+seen2[0]]:null}let at4=known6[dir];return at4?[q.x+(q.mirrored?-1:1)*at4[0]*q.cell,q.y-at4[1]*q.cell]:mouth(q)};function bottomOf(q,item){let{pack}=q,dir=pack.turn==="dir"?q.
+dir:pack.faces,draw3=item2=>pack.draw(pack.moves.carry.id,0,{item:item2,had:!0,steady:!0,cycles:1e6,dir}),empty2=draw3(lend2(pack,"nothing")),t=draw3(item),x0=1/0,x1=-1,y1=-1;return t.
+forEach((c,i)=>{if(c===empty2[i])return;let x=i%pack.W;x0=Math.min(x0,x),x1=Math.max(x1,x),y1=Math.floor(i/pack.W)}),x1<0?holds(q):[q.x+(q.mirrored?-1:1)*((x0+x1+1)/2-pack.feet.x)*
+q.cell,q.y-(pack.feet.y-y1-1)*q.cell]}var spots=new WeakMap;function spotOf(pack,id3,item,dir,last=!1){spots.has(pack)||spots.set(pack,new Map);let known6=spots.get(pack),d=pack.turn===
+"dir"?dir:pack.faces,key=`${id3} ${item} ${d} ${last}`;return known6.has(key)||known6.set(key,look(pack,id3,item,d,last)),known6.get(key)}function look(pack,id3,item,dir,last){let t=trim(
+pack.thing(item)),px=last?pack.draw(id3,pack.total(id3)-1,{item,dir,had:!0,steady:!0}):pack.draw(id3,pack.intro(id3),{item,dir,lying:!0}),{W:W5,feet}=pack,all2=t.px.filter(Boolean).
+length,best=0,at4=0;for(let y=feet.y-t.h-3;y<=feet.y-t.h+3;y++)for(let x=0;x<=W5-t.w;x++){let n=0;for(let i=0;i<t.px.length;i++)t.px[i]&&px[(y+Math.floor(i/t.w))*W5+x+i%t.w]===t.px[i]&&
+n++;n<=best||(best=n,at4=(x+t.w/2-feet.x)*(pack.turn==="dir"?1:dir))}return best>all2*.7&&at4>pack.body.w*.4?at4:0}var ways=new WeakMap;function wayOf(pack,id3,f,item,dir){ways.has(
+pack)||ways.set(pack,new Map);let known6=ways.get(pack),d=pack.turn==="dir"?dir:pack.faces,key=`${id3} ${f} ${item} ${d}`;if(!known6.has(key)){let draw3=item2=>pack.draw(id3,f,{item:item2,
+dir:d,lying:!0,had:!0,steady:!0,shadow:!1,cycles:1e6}),empty2=draw3(lend2(pack,"nothing there",null,!!pack.hands.items[item]?.pulls)),x0=1/0,x1=-1,y1=-1;draw3(item).forEach((c,i)=>{
+c!==empty2[i]&&(x0=Math.min(x0,i%pack.W),x1=Math.max(x1,i%pack.W),y1=Math.floor(i/pack.W))}),known6.set(key,x1<0?null:[(x0+x1+1)/2-pack.feet.x-.5,pack.feet.y-y1])}return known6.get(
+key)}var ONLOOKER={wakes:.7,nosy:.55,shy:.4,own:[]},temperOf=p=>({...ONLOOKER,...p.pack.onlooker}),rnd=(a,b)=>a+Math.random()*(b-a),drawn2=o=>{let n=Math.random()*Object.values(o).reduce(
 (a,b)=>a+b,0);return Object.keys(o).find(k=>(n-=o[k])<0)??"look"},STEP3=8,clearOf=(p,from,d,taken,[x0,x1],unit=1)=>{for(let x=from;x>=x0&&x<=x1;x+=d*STEP3*unit)if(taken.every(([at4,
 half])=>Math.abs(at4-x)>half+p.half))return x},makeRoom=(l,[a,b],range,others2=[],unit=1)=>{let mid=(a+b)/2,inside3=p=>p.x+p.half>a&&p.x-p.half<b,taken=[...others2,...l.filter(p=>!inside3(
 p))].map(p=>[p.bound??p.x,p.half]),to=new Map,far=(p,x)=>Math.abs(x-p.x)+((x-mid)*(p.x-mid)<0?160*unit:0);for(let p of l.filter(inside3).sort((p2,q)=>Math.abs(q.x-mid)-Math.abs(p2.

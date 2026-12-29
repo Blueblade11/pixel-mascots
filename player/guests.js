@@ -348,7 +348,7 @@ const PIECES = {
       }),
     nook: () => propeller({ w: 23, h: 9, blade: 10, band: '#1f8a40', deep: 2 }),
     /* green would be lost on him as well */
-    dunk: () => propeller({ w: 13, h: 6, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 1 }),
+    dunk: () => propeller({ w: 15, h: 7, blade: 7, panels: ['#e2495b', '#fff3d6'], blades: ['#5b8cff', '#ffd45e'], deep: 2 }),
   },
   'comfy-chat:beret': {
     /* flat and wide, and slipping down behind his eye. From the front it stays between his eyes */
@@ -406,7 +406,7 @@ const PIECES = {
     nimbo: () => beret({ w: 27, h: 11, hang: 1.5, deep: 6 }),
     nook: () => beret({ w: 23, h: 9, deep: 2 }),
     /* straight, as one wears it */
-    dunk: () => beret({ w: 14, h: 6, deep: 1 }),
+    dunk: () => beret({ w: 15, h: 7, deep: 2 }),
   },
   'clean-paste:hat': {
     rollo: () => paper({ w: 14, h: 8, out: 1 }),
@@ -418,7 +418,7 @@ const PIECES = {
     brick: () => paper({ w: 28, h: 13, brim: 5, news: '#6b7690', deep: 3 }),
     nimbo: () => paper({ w: 27, h: 12, brim: 5, news: '#e2495b', deep: 6 }),
     nook: () => paper({ w: 26, h: 11, out: 1, brim: 4, news: '#6b7690', deep: 2 }),
-    dunk: () => paper({ w: 13, h: 7, out: 1, deep: 1 }),
+    dunk: () => paper({ w: 15, h: 7, out: 1, deep: 2 }),
   },
   'comfy-chat:camera': {
     rollo: () =>
@@ -451,7 +451,7 @@ const PIECES = {
     nimbo: () => camera({ w: 15, h: 8, strap: V(16, 2, 7, 1), pin: [0, 3] }),
     /* one that watches the street */
     nook: () => camera({ w: 11, h: 7, lens: 2, pin: [0, -1] }),
-    dunk: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
+    dunk: () => ({ ...camera({ w: 11, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
   },
   'hwmon:fan': {
     rollo: () =>
@@ -502,7 +502,7 @@ const PIECES = {
     brick: () => ({ ...clip({ w: 9, h: 8, long: 6, pin: [1, 0] }), cord: { at: [5, 3], colours: ['#7ddb8f', '#2f9a55'] } }),
     nimbo: () => clip({ w: 12, h: 10, long: 7, strap: V(16, 2, 5, 1), pin: [0, 3] }),
     nook: () => clip({ w: 10, h: 8, long: 6, pin: [0, -2] }),
-    dunk: () => ({ ...clip({ w: 9, h: 9, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
+    dunk: () => ({ ...clip({ w: 8, h: 8, wide: 4, long: 6, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
   },
 };
 

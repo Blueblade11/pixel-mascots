@@ -47,6 +47,7 @@ export function lend({ hands }, name, picture, pulls = false) {
     else draw();
   };
   hands.items[name].pulls = pulls;
+  hands.items[name].box = pic && [pic.w, pic.h]; // for who takes it by an edge
   return name;
 }
 

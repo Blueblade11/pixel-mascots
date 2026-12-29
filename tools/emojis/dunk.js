@@ -118,24 +118,29 @@ const m = (module.exports = {
       ),
     /* what the site in the request was after */
     devil() {
-      const red = {
+      const black = {
           ...m,
-          skins: () => ['#8f1626', '#d9303a', '#ff7f78'],
+          skins: () => ['#26223a', '#4a4562', '#7d769c'],
           clothes: [
-            ['#2b1a26', '#4a2c3c'],
-            ['#6d1020', '#a81f2e'],
+            ['#c4561c', '#ff8b2b'],
+            ['#1f1c2b', '#3b3750'],
           ],
         },
-        horn = (d, n) => solid(d, '#fff0cf', path(n, '#cf9f6a', NONE));
+        horn = (d, n, c) => solid(d, c[1], path(n, c[0], NONE));
       return (
-        horn('M56 24 C44 8 42 -12 52 -30 C58 -12 70 2 84 12Z', 'M64 -10 L92 14 L62 30Z') +
-        horn('M96 14 C108 4 116 -10 116 -30 C130 -10 130 16 116 32Z', 'M118 -20 L140 -20 L124 40 L108 26Z') +
+        /* one behind his head, one on the side of it */
+        horn('M58 26 C44 10 42 -8 54 -24 C58 -8 70 2 82 12Z', 'M64 -10 L92 14 L62 30Z', ['#6d1a26', '#a5382a']) +
         posed(
-          face(red, {
+          face(black, {
             eyes: [look(-0.4, 0.2, { size: 0.75, lid: 0.4, tilt: -20 }), look(-0.6, 0.2, { size: 0.75, lid: 0.36, tilt: -20 })],
             mouth: 'smirk',
           }),
           -2,
+        ) +
+        horn(
+          'M98 26 C112 24 120 2 114 -28 C138 -10 146 26 126 44 C114 50 98 42 98 26Z',
+          'M112 -30 L156 -30 L150 60 L104 56 C126 40 132 14 112 -30Z',
+          ['#d8343f', '#ff9a35'],
         )
       );
     },
