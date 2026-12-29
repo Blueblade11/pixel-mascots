@@ -61,6 +61,24 @@ export function risen(p, down, fn) {
   if (c >= a)
     p.box = [Math.min(p.box[0], a), Math.min(p.box[1], b), Math.max(p.box[2], c), Math.max(p.box[3], Math.min(d, Y + 1))];
 }
+/* what fn draws standing on the ground, k of its height: a flat thing that is just being put up */
+export function stands(p, k, fn) {
+  if (k <= 0.02) return;
+  const t = new Picture(W, H);
+  t.ox = X;
+  t.oy = Y;
+  fn(t);
+  const [x0, y0, x1, y1] = t.box;
+  for (let y = Math.floor(y0 * k + Y * (1 - k)); y <= Math.max(y1, Y); y++) {
+    const v = y > Y ? y : Math.round(Y + (y - Y) / k);
+    if (v < 0 || v >= H) continue;
+    for (let x = x0; x <= x1; x++) {
+      const i = (v * W + x) * 4,
+        d = t.data;
+      if (d[i + 3]) p.put(x - X, y - Y, code(d[i], d[i + 1], d[i + 2], d[i + 3]));
+    }
+  }
+}
 /* a drawing of its own, for things that fly and turn: gives put(p, x, y, a), which draws it with its middle at (x, y), turned by a */
 export function piece(fn, r = 40) {
   let pic = null;

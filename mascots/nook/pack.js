@@ -37,6 +37,8 @@ Object.assign(own, {
     { id: 'court', name: 'Throne room', rarity: 'legendary', reward: 'tip' },
   ],
   colours: [{ id: 'paper', name: 'Paper' }, { id: 'night', name: 'Night', rarity: 'common' }, { id: 'oak', name: 'Oak', rarity: 'common' }, { id: 'barn', name: 'Barn', rarity: 'uncommon' }, { id: 'harbour', name: 'Harbour', rarity: 'uncommon' }, { id: 'plum', name: 'Plum', rarity: 'rare' }, { id: 'gold', name: 'Gold', rarity: 'epic' }].map(c => ({ swatch: SKINS[c.id].f[1], ...c })),
+  /* a thing of his own that stays on the page (player/spot.js) */
+  spot: { kind: 'garden', sits: ['lounge', 'garden', 'idle'], leads: ['garden'], unpacks: { in: 'lawn', out: 'unlawn' }, name: 'A front garden', moved: ['My lawn!', 'We are moving.', 'Mind the flowers.'] },
   costume: 'caped', // what he wears among the heroes
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -1], hook: [0, 2], up: true, whole: kit.whole, cell: kit.cell }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [3, 15], swim: { id: 'walk', deep: 12, say: 'We have a pool now.' },

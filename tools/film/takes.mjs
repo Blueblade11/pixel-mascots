@@ -75,6 +75,90 @@ export const TAKES = {
       n.call(q => n.takeApart(q), true);
     })()`,
   },
+  /* Rollo gets his lamp out, goes to sleep, and Gus is at the switch */
+  lamp: {
+    cast: ['rollo', 'gus'],
+    at: { rollo: 0.35, gus: 0.8 },
+    before: 1,
+    seconds: 46,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('rollo'), n = w.spots.of(o);
+      o.go(() => o.play('yawn'), 'act');
+      await wait(12000);
+      const g = film.pet('gus');
+      o.go(async () => { await n.flicks(o); o.sleep(); }, 'nest');
+      await wait(5000);
+      n.teases(g);
+      await wait(14000);
+      o.stay();
+      await wait(1000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Moby blows up his pool, and Rollo jumps in */
+  pool: {
+    cast: ['moby', 'rollo'],
+    at: { moby: 0.3, rollo: 0.85 },
+    before: 1,
+    seconds: 34,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('moby'), n = w.spots.of(o);
+      o.go(() => o.play('shower'), 'act');
+      await wait(12000);
+      const g = film.pet('rollo');
+      g.go(() => n.enter(g), 'nest');
+      await wait(11000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Brick builds his wall, and is gone */
+  wall: {
+    cast: ['brick', 'rollo'],
+    at: { brick: 0.3, rollo: 0.85 },
+    before: 1,
+    seconds: 34,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('brick'), n = w.spots.of(o);
+      o.go(() => o.play('bricks'), 'act');
+      await wait(12000);
+      const g = film.pet('rollo');
+      g.go(() => n.enter(g), 'nest');
+      await wait(11000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Nimbo blows a cloud, and Gus bounces on it */
+  cloud: {
+    cast: ['nimbo', 'gus'],
+    at: { nimbo: 0.3, gus: 0.85 },
+    before: 1,
+    seconds: 36,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('nimbo'), n = w.spots.of(o);
+      o.go(() => o.play('fluff'), 'act');
+      await wait(12000);
+      const g = film.pet('gus');
+      g.go(() => n.enter(g), 'nest');
+      await wait(14000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
+  /* Nook rolls out his garden, and Gus has the flowers */
+  garden: {
+    cast: ['nook', 'gus'],
+    at: { nook: 0.3, gus: 0.85 },
+    before: 1,
+    seconds: 50,
+    start: `void (async () => {
+      const w = film.world, wait = ms => new Promise(ok => setTimeout(ok, ms)), o = film.pet('nook'), n = w.spots.of(o);
+      o.go(() => o.play('garden'), 'act');
+      await wait(12000);
+      const g = film.pet('gus');
+      n.teases(g);
+      await wait(26000);
+      n.call(q => n.takeApart(q), true);
+    })()`,
+  },
   /* both on one page, and your hand moves them, with whoever sits in them */
   carried: {
     cast: ['cobble', 'bruno', 'gus'],

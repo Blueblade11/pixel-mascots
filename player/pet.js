@@ -2464,7 +2464,8 @@ export class Pet {
     /* whatever went wrong: nobody stays behind in a scene that is over */
     if (!this.part || this.part.open || this.busy !== 'group') this.late = 0;
     else if (t - (this.late ||= t) > 9000) this.go(() => this.back());
-    const n = this.player.step(t, { ...eyes, gaze: gaze && gaze.view(flip), ...minds, flip, room: this.margins }),
+    const shade = this.perch && this.world.spots.under(this)?.def.floats ? { shadow: false } : null; // there is no ground under him
+    const n = this.player.step(t, { ...eyes, gaze: gaze && gaze.view(flip), ...minds, ...shade, flip, room: this.margins }),
       from = this.x + this.behind(t);
     let strode = false;
     if (this.moves.length) {
@@ -2688,7 +2689,7 @@ export class Pet {
         bh = Math.max(0, this.high - seen),
         top = roof ? this.y : this.y - bh;
       this.root.style.visibility = hide ? 'hidden' : '';
-      this.root.style.zIndex = this.row || '';
+      this.root.style.zIndex = this.row || this.above || '';
       s.width = p.W * c + 'px';
       s.height = p.H * c + 'px';
       s.transform = `translate(${crisp(at - feet.x * c)}px,${crisp(this.y - feet.y * c + (roof ? -off : off) + lane)}px)${flip ? ` translateX(${2 * feet.x * c}px) scaleX(-1)` : ''}${thin === 1 ? '' : ` translateX(${feet.x * c}px) scaleX(${thin}) translateX(${-feet.x * c}px)`}${flat === 1 ? '' : ` translate(${feet.x * c}px,${feet.y * c}px) scale(${1 + (1 - flat) * 0.45},${flat}) translate(${-feet.x * c}px,${-feet.y * c}px)`}`;

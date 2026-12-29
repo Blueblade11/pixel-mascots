@@ -41,6 +41,8 @@ Object.assign(own, {
     { id: 'court', name: 'Minstrel', rarity: 'legendary', reward: 'tip' },
   ],
   colours: [{ id: 'sky', name: 'Sky' }, { id: 'fair', name: 'Fair weather', rarity: 'common' }, { id: 'storm', name: 'Storm', rarity: 'common' }, { id: 'dusk', name: 'Dusk', rarity: 'uncommon' }, { id: 'mint', name: 'Mint', rarity: 'uncommon' }, { id: 'lilac', name: 'Lilac', rarity: 'rare' }, { id: 'terminal', name: 'Terminal', rarity: 'epic' }].map(c => ({ swatch: SKINS[c.id].skin[1], ...c })),
+  /* a thing of his own that stays on the page (player/spot.js) */
+  spot: { kind: 'cloud', sits: ['idle', 'hover', 'sway'], leads: ['fluff'], unpacks: { in: 'cloud', out: 'uncloud' }, name: 'A small cloud', moved: ['Migrating the cloud.', 'Light rain ahead.', 'Please hold.'] },
   costume: 'thunder', // what he wears among the heroes
   hands: { items: kit.ITEMS, rect: kit.rect, at: [0, -1], hook: [0, 2], up: true, whole: kit.whole, cell: kit.cell }, // what he can carry, how a thing is drawn, and where his grip is from the spot his things are drawn at
   mouth: [5, 14], swim: { id: 'walk', deep: 12, say: 'I made this.' },
