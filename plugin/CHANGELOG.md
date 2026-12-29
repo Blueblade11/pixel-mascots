@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Bruno has a tub, and Salty a campfire.** They stay on the page, like Gus's nest. Bruno's bird flies off, dives and hauls the tub up on a rope, all by itself, and there is room in the warm water for one more. Salty's whole camp comes out of his hat: a log, stones, wood, a kettle. The others sit down around the fire, and he toasts a marshmallow for each of them. Click it to get in or out, drag it somewhere else with everybody in it, right-click and it is packed up. There are never more than two of these things at once.
 - **The settings page uses the whole width.** On the page of the plugin in DeepSeek Harness the settings stand in two columns now, with up to twelve mascots in one row. In a narrow window they are one column, as before.
 - **More to eat.** Every mascot has seven things on the menu now. New are a geode, coal and a block of salt for Salty, grapes, a banana and a lollipop for Rollo, a lettuce, a pumpkin and dango for Bruno, somebody's sandwich, a doughnut and chips for Gus, and bubble tea for Moby. Everything is eaten in its own way.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.

@@ -1,12 +1,13 @@
-/* The nest that stays on the page: Gus builds it, sits in it, and it is still there when he isn't (player/nest.js) */
+/* The nest that stays on the page: Gus builds it, sits in it, and it is still there when he isn't (player/spot.js) */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
 import { NEST } from '../player/odds.js';
-import { NESTS, Nest } from '../player/nest.js';
+import { Spots, defOf } from '../player/spot.js';
+import { NESTS } from '../player/squatter.js';
 
-const gus = packs.find(p => p.nest),
-  { nest } = gus,
+const gus = packs.find(p => p.spot?.build),
+  nest = gus.spot,
   FAR = 1e9;
 
 /* he is drawn with the nest while he builds it, and without it as soon as it lies on the page. Nobody may see that change */
@@ -73,7 +74,8 @@ function world(l = [floor]) {
     calm: () => false,
     crowded: () => false,
   };
-  w.nest = new Nest(w);
+  w.spots = new Spots(w);
+  w.nest = w.spots.of({ id: 'gus' });
   return w;
 }
 const somebody = (w, id, x, on = 'floor') => {
@@ -108,15 +110,15 @@ const somebody = (w, id, x, on = 'floor') => {
 const built = (w, p, x = 500, on = p.on) => {
   const n = w.nest;
   Object.assign(n, { on: true, owner: p, key: on, ground: w.surface(on), y: w.surface(on).y, high: nest.rim, x });
-  Object.assign(n, { show() {}, order() {}, put() {}, until: FAR, notice: FAR, back: FAR, guest: FAR, old: FAR });
+  Object.assign(n, { show() {}, order() {}, put() {}, notice: FAR, back: FAR, guest: FAR, old: FAR });
   return n;
 };
 
 test('it lies on the ground with both ends, and only where there is room for it', () => {
   const w = world(),
     p = somebody(w, 'gus', 500);
-  assert.equal(w.nest.room(5, floor), 54);
-  assert.equal(w.nest.room(999, floor), 946);
+  assert.equal(w.nest.room(5, floor, defOf(p)), 54);
+  assert.equal(w.nest.room(999, floor, defOf(p)), 946);
   assert.ok(w.nest.fits(p));
   assert.ok(!w.nest.fits({ ...p, ground: { ...floor, x1: 120 } }));
 });
@@ -193,7 +195,8 @@ test('what it lies on goes away: it falls to the next edge below, and never hang
   n.step(0.03);
   w.last = 1200;
   Object.assign(n, { far: { style: {} }, near: { style: {} }, front: { style: {} } });
-  Nest.prototype.put.call(n);
+  n.pics = [nest, nest];
+  Object.getPrototypeOf(n).put.call(n);
   assert.notEqual(n.near.style.visibility, 'hidden', 'it is seen until it falls');
   w.last = 1400;
   n.step(0.03);
@@ -335,9 +338,9 @@ test('nobody takes it out of a scene, or away from who is just getting in', () =
     n = built(w, g);
   g.player = { id: 'idle' };
   assert.ok(!n.busy);
-  n.hop = { p: q };
+  n.hops = [{ p: q }];
   assert.ok(n.busy);
-  n.hop = null;
+  n.hops = [];
   n.sits(q);
   assert.ok(!n.busy);
   n.keeps = q;
@@ -374,8 +377,9 @@ test('its tag says what a click does right now', () => {
     n = built(w, g),
     first = () => n.tips(k => k)[0];
   assert.equal(first(), 'nestIn');
-  n.sitter = q;
+  n.sits(q);
   assert.equal(first(), 'nestBack');
-  n.sitter = g;
+  n.leaves(q);
+  n.sits(g);
   assert.equal(first(), 'nestOut');
 });

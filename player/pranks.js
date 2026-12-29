@@ -539,7 +539,7 @@ export const PRANKS = {
   },
   /* somebody has a fire, and everybody sits down with him */
   campfire: {
-    lead: p => !!p.pack.pranks?.campfire,
+    lead: p => !!p.pack.pranks?.campfire && !p.world?.spots?.of(p).on, // with his own there, they sit down at that one (spot.js)
     several: true,
     play: async (s, l) => {
       const p = s.pet,

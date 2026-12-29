@@ -20,7 +20,7 @@ import { Sounds } from './sound.js';
 import { Company } from './company.js';
 import { Odds } from './odds.js';
 import { order } from './order.js';
-import { Nest } from './nest.js';
+import { Spots } from './spot.js';
 import { Post } from './post.js';
 
 const STEP = 28, // px between two cards they just step over
@@ -127,7 +127,7 @@ export class World {
     this.odds = new Odds(this);
     this.things = new Things(this);
     this.tag = new Tag(this);
-    this.nest = new Nest(this);
+    this.spots = new Spots(this);
     this.post = new Post(this, mail);
     this.snailpost = new SnailPost(this, parcels);
     this.crew = new Crew(this);
@@ -406,7 +406,7 @@ export class World {
       if (!was || !shifted(was, s)) continue;
       const to = (x, half) => carriedAlong(x, was, s, half);
       for (const p of this.pets) p.slide(s.key, to);
-      this.nest.slide(s.key, to);
+      this.spots.slide(s.key, to);
       this.snailpost.slide(s.key, to);
       for (const l of this.littles)
         if (l.surface === s.key) {
@@ -515,7 +515,7 @@ export class World {
   /* is there room for one more? */
   roomy(pet, s) {
     const l = this.pets.filter(p => p !== pet && !p.gone && (p.heading || p.on) === s.key);
-    const taken = this.nest.on && this.nest.key === s.key && !this.nest.sitter ? this.nest.half * 1.7 : 0;
+    const taken = this.spots.taken(s.key);
     return l.reduce((sum, p) => sum + p.half * 1.7, pet.half * 1.7 + taken) <= s.x1 - s.x0;
   }
   standing(pet) {
@@ -549,7 +549,7 @@ export class World {
       x = at && at.x - b.left,
       y = at && at.y - b.top,
       t = now();
-    this.nest.yield(at, x, y);
+    this.spots.yield(at, x, y);
     for (const p of this.pets) {
       const up = at && (p.roof ? y - p.y : p.y - y), // how far from its feet, towards its head
         far = at && x - p.x,
@@ -585,7 +585,7 @@ export class World {
     return free(true) ?? free(false);
   }
   crowded(p, x, s) {
-    if (this.nest.crowds(p, x, s)) return true;
+    if (this.spots.crowds(p, x, s)) return true;
     return this.pets.some(
       q =>
         q !== p &&
@@ -899,10 +899,10 @@ export class World {
     if (this.pets.length && this.odds.step(Math.min(1, past))) this.store();
     const look = this.settings.eyes && t - this.touched < 4000 ? this.look : null;
     this.safely(() => this.slide());
-    this.safely(() => this.nest.ride());
+    this.safely(() => this.spots.ride());
     for (const p of [...this.pets, ...this.parting]) this.safely(() => p.step(t, dt, look), p);
     this.safely(() => order(this.pets));
-    this.safely(() => this.nest.step(dt));
+    this.safely(() => this.spots.step(dt));
     this.safely(() => this.crew.step(t));
     this.safely(() => this.together.step(t));
     for (const l of [...this.littles]) this.safely(() => l.step(t));

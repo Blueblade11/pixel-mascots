@@ -16,7 +16,7 @@ import { MISCHIEF } from './mischief.js';
 import { HOUSECALLS } from './neighbours.js';
 import { COURT } from './court.js';
 import { DRAGON } from './court-dragon.js';
-import { NESTS } from './nest.js';
+import { NESTS } from './squatter.js';
 import { TWISTS } from './twists.js';
 
 const COLOURS = ['#ff5f6d', '#ffd45e', '#5fd0c0', '#c39bff', '#7fd46a', '#6cc4ec'];

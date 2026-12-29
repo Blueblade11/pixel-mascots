@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Bruno has a tub, and Salty a campfire.** They stay on the desktop, like Gus's nest. Bruno's bird flies off, dives and hauls the tub up on a rope, all by itself, and there is room in the warm water for one more. Salty's whole camp comes out of his hat: a log, stones, wood, a kettle. The others sit down around the fire, and he toasts a marshmallow for each of them. Click it to get in or out, drag it somewhere else with everybody in it, right-click and it is packed up. There are never more than two of these things at once.
 - **They stand on the picture frame.** With **A picture frame on the desktop** on, they get up on it, walk along it and sit there, and somebody comes to see it when it is new. Carry it about and they hold on, unless you yank it. It rocks a little when somebody heavy jumps on it, and when you put it away they fall.
 - **Nothing comes out of thin air any more.** Everybody's movements were gone through picture by picture. Gus pulls his megaphone and his laptop out from under the wing again instead of just having them, and puts his sunglasses on with his beak. Rollo's hats, helmet and headphones come from behind his back, Nimbo's things slide out from behind him, Salty's golden glove and diamond come from behind the hat. Bruno's chick fetches what it carries, Brick's bricks and pigeon come from above, and snow, ice and flowers go one by one.
 - **And on the panel.** They can get up on its upper edge while it is open, beside the book, and come down when it closes. Both are one place under **Where they may go**.

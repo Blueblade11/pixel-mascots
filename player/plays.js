@@ -1664,7 +1664,7 @@ export const PLAYS = {
   },
   /* a story by the fire. There is something behind him */
   story: {
-    lead: p => !!p.pack.pranks?.story && !!p.pack.anims.campfire,
+    lead: p => !!p.pack.pranks?.story && !!p.pack.anims.campfire && !p.world?.spots?.of(p).on,
     several: true,
     mood: 2,
     play: async (s, l) => {
