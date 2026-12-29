@@ -215,6 +215,36 @@ test('every dive of his fills the pond up again, whoever asked for it', async ()
     assert.equal(n.mood, '');
   }
 });
+test('the water sinks only while Gus has his beak in it, half of it with each gulp', async () => {
+  const w = world(),
+    n = lies(w, somebody(w, 'dunk', 300), 500),
+    g = somebody(w, 'gus', 900),
+    from = g.pack.intro('drink'),
+    seen = [];
+  g.player = {
+    id: '',
+    f: 0,
+    play(id, o) {
+      assert.ok(o.skip, 'without the drops he waits for elsewhere');
+      Object.assign(this, { id, f: from - 1 });
+      return Promise.resolve();
+    },
+  };
+  g.each = async fn => {
+    while (!fn()) {
+      seen.push([g.player.f - from, n.mood && n.drunk]);
+      g.player.f++;
+    }
+  };
+  let does;
+  g._ = p => p;
+  g.act = () => {};
+  g.go = fn => (does = fn());
+  assert.ok(n.teases(g));
+  await does;
+  for (const [f, had] of seen) assert.equal(had, f < n.def.tease.at[0] ? '' : 0.5, `picture ${f}`);
+  assert.equal(n.drunk, 1);
+});
 test('the water in the pond goes down and comes up again bit by bit', () => {
   const w = world(),
     n = lies(w, somebody(w, 'dunk', 700), 500),

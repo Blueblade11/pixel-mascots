@@ -74,6 +74,8 @@ export class Spot {
       flies: null, // what one of them throws to another
       mood: '', // what somebody has done to it: the light is on, the flowers are gone
       moodTill: 0,
+      teaser: null,
+      drunk: 1, // how much of it whoever drinks from it has had so far
       level: 0, // and how far that has come, where it doesn't happen at once: the water sinks slowly
       flowed: 0,
       flick: 0, // since when he has his tongue at the switch
@@ -263,7 +265,7 @@ export class Spot {
     const { flows } = this.def,
       { last, still } = this.world;
     if (!flows) return 0;
-    const to = this.mood === flows.low ? 1 : 0,
+    const to = this.mood === flows.low ? this.drunk : 0,
       up = to < this.level,
       step = (up ? flows.up : flows.down) / flows.steps;
     if (still) this.level = to;
@@ -515,14 +517,16 @@ export class Spot {
       z = all.length ? Math.max(...all.map(p => p.tier ?? AMONG)) : 1,
       /* a guest is in front of whoever it belongs to, and whoever jumps in from outside in front of all of it */
       ahead = all.length > 1 ? all.filter(p => p !== this.owner || !l.includes(p)) : [],
-      how = [all.map(p => p.id), l.length, z].join();
+      { teaser } = this;
+    if (teaser && !all.includes(teaser)) ahead.push(teaser); // and so is whoever has his beak in it
+    const how = [all.map(p => p.id), l.length, z, teaser?.id].join();
     if (how === this.at) return;
     this.at = how;
     for (const p of this.raised || []) if (!ahead.includes(p)) raise(p);
     for (const p of ahead) raise(p, z + (l.includes(p) ? 1 : 2));
     this.raised = ahead;
     this.far.style.zIndex = z;
-    this.near.style.zIndex = l.length && ahead.length ? z + 1 : z;
+    this.near.style.zIndex = l.length && ahead.some(p => l.includes(p)) ? z + 1 : z;
     if (!all.length) for (const e of [this.near, this.far]) this.world.layer.prepend(e);
     else {
       const row = [...all].sort((p, q) => (p.root.compareDocumentPosition(q.root) & 4 ? -1 : 1)),
@@ -621,6 +625,7 @@ export class Spot {
       }
     }
     if (this.sinks && !this.inside.some(p => this.springs(p))) this.sinks = 0;
+    if (this.teaser && this.teaser.busy !== 'act') this.teaser = null;
     if (this.moodTill && w.last > this.moodTill) this.settles();
     this.tended();
     this.hops = this.hops.filter(h => {
@@ -718,14 +723,21 @@ export class Spot {
     if (to < a || to > b || this.world.crowded(p, to, p.ground)) return false;
     p.go(async () => {
       await p.walk(to);
+      this.teaser = p;
       for (let i = 0; i < d.times; i++) {
         if (!this.on || this.busy || p.key !== this.key || Math.abs(this.x + far + reach - p.x) > 8 * this.u) return;
         p.dir = -side;
-        const done = p.player.play(d.plays, { dir: -side, laid: true });
-        await p.each(() => p.player.id !== d.plays || p.player.f >= d.at);
-        if (p.player.id !== d.plays || !this.on) return;
-        this.world.sounds.effect(d.cue, { by: p, x: p.x, loud: 0.7 });
-        this.mood = d.mood;
+        /* what comes before it in other places, like the drops he waits for, has nothing to do with this */
+        const done = p.player.play(d.plays, { dir: -side, laid: true, skip: true }),
+          at = [d.at].flat(),
+          from = p.pack.intro(d.plays);
+        for (const [k, f] of at.entries()) {
+          await p.each(() => p.player.id !== d.plays || p.player.f >= from + f);
+          if (p.player.id !== d.plays || !this.on) return;
+          this.world.sounds.effect(d.cue, { by: p, x: p.x, loud: 0.7 });
+          this.drunk = (k + 1) / at.length;
+          this.mood = d.mood;
+        }
         if (this.def.flicks) this.moodTill = this.world.last + 6000;
         await p._(done);
       }

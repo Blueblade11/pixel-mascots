@@ -208,8 +208,9 @@ export const POND = {
   },
   loop: LOOP,
   /* Gus helps himself. It is a pond, after all */
-  tease: { by: 'gus', plays: 'drink', times: 1, at: 12, x: 41, when: s => s.mood !== 'low', mood: 'low', cue: 'slurp' },
-  flows: { low: 'low', down: 2400, up: 2400, steps: 8 }, // as long as he drinks, and as long as Dunk is under
+  /* at: when his beak is in the water, twice */
+  tease: { by: 'gus', plays: 'drink', times: 1, at: [14, 40], x: 33, when: s => s.mood !== 'low', mood: 'low', cue: 'slurp' },
+  flows: { low: 'low', down: 700, up: 2400, steps: 8 }, // half of it with each gulp, while his beak is in it, and as long as Dunk is under
   tends: { plays: 'dabble', at: 0.4, mood: '' },
   calls: (p, k) => ({ id: p.pack.spot.unpacks[k], cycles: 1 }),
   with: (p, far) => ({ at: [far - Math.sign(far) * BILL, -1] }),
