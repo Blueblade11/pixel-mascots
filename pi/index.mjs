@@ -121,86 +121,115 @@ paddingLeft:children?0:1,paddingRight:children?0:1,height:h,...w?{width:w}:{},..
 over=key,b.backgroundColor=colour2()},onMouseOut(){over===key&&(over=""),pressed===key&&(pressed=""),b.backgroundColor=colour2()},onMouseDown(e){e.button||(pressed=key,since=performance.
 now(),b.backgroundColor=colour2())},onMouseUp(e){e.stopPropagation(),since=0,pressed===key&&(pressed="",b.backgroundColor=colour2(),buttons.at="",run())}});for(let c of children?children(
 word2):[word2])c&&b.add(c);let plainly=x=>{x.selectable=!1,x.getChildren().forEach(plainly)};return plainly(b),b}};return buttons}var TIPS=[{id:"github",name:"GitHub Sponsors",short:"Sponsors",url:"https://github.com/sponsors/DumiFlex"},{id:"kofi",name:"Ko-fi",short:"Ko-fi",url:"https://ko-fi.com/dumiflex"},{
-id:"paypal",name:"PayPal",short:"PayPal",url:"https://paypal.me/DumiFlex"}],LINKS=[["website","https://mascots.dumiflex.dev/"],["problem","https://github.com/DumiFlex/pixel-mascots\
-/issues"],["creditsAll","https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md"],["impressum","https://wp.dumiflex.dev/impressum"]];var NAMES={cave:"Lava cave",rainforest:"Rainforest",spring:"Hot spring",pond:"Village pond",harbour:"Harbour",site:"Building site",clouds:"Above the clouds",street:"Evening street",
+id:"paypal",name:"PayPal",short:"PayPal",url:"https://paypal.me/DumiFlex"}],LINKS=[["website","https://mascots.dumiflex.dev/"],["gallery","https://mascots.dumiflex.dev/gallery.html"],
+["problem","https://github.com/DumiFlex/pixel-mascots/issues"],["creditsAll","https://github.com/DumiFlex/pixel-mascots/blob/main/CREDITS.md"],["impressum","https://wp.dumiflex.dev\
+/impressum"]];var NAMES={cave:"Lava cave",rainforest:"Rainforest",spring:"Hot spring",pond:"Village pond",harbour:"Harbour",site:"Building site",clouds:"Above the clouds",street:"Evening street",
 room:"Room",meadow:"Meadow",beach:"Beach",city:"City roof",desert:"Desert",woods:"Magic forest",cabin:"Northern lights",seafloor:"Sea floor",moon:"Moon",throne:"Throne room"};var WORDS={found:"You found a secret: {name}",badge:"Achievement: {name}",snack:"I got a snack: {name}",level:"Level {n}!",levelCoins:"Level {n}! Coins for you: {coins}",coin:"A co\
-in",coinTip:"Click to pick it up",coinToday:"Your coin for today",coinFound:"Look what I found!",snailParcel:"A bundle from the snail post: open it",snailHere:"The snail post!",snailBrought:"\
-From the snail post: {what}",snailKept:"New among the outfits: {what}. Click here to put it on.",seasonNew:"New for the season: {what}",rewardNew:"A present for you: {what}",coins:"\
-Coins: {n}",coinsHelp:"Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer something is, the more it costs. Season clothes are free on\
-ce their season is here.",buyFor:"Buy {name} for {n}",buy:"Buy",short:"{n} coins short",shortOne:"1 coin short",free_newyear:"Free at New Year",free_valentine:"Free on Valentine's",
-free_spring:"Free in spring",free_easter:"Free at Easter",free_summer:"Free in summer",free_autumn:"Free in autumn",free_halloween:"Free at Halloween",free_christmas:"Free at Chris\
-tmas",free_winter:"Free in winter",needsYou:"A chat needs you",needsYouIn:"“{name}” needs you",doneIn:"“{name}” is done",failedIn:"“{name}” ran into a problem",open:"Op\
-en {name}'s panel",ball:"Ball",ballTip:"Drag it to throw it",thingTip:`Brought by {name}
+in",coinTip:"Click to pick it up",coinToday:"Your coin for today",coinFound:"Look what I found!",wishThanks:"Thank you! This is for you.",wishTip:"Click and it happens. There is a \
+coin in it for you.",wishPhoto:"A picture with {name}",wishPhotoAll:"A picture of all of us",wishDance:"Everybody dances",wishBand:"Make music together",wishHide:"Play hide and see\
+k",wishGoal:"Play football",wishSit:"Sit down beside {name}",wishRace:"Have a race",wishStory:"Hear a story from {name}",wishSnack:"A snack: {what}",wishWear:"Put this on: {what}",
+wishStroke:"Be stroked",wishQuiet:"Five quiet minutes",wishColour:"Another colour: {what}",wishTower:"Build a tower of friends",snailParcel:"A bundle from the snail post: open it",
+snailHere:"The snail post!",snailBrought:"From the snail post: {what}",snailKept:"New among the outfits: {what}. Click here to put it on.",seasonNew:"New for the season: {what}",rewardNew:"\
+A present for you: {what}",coins:"Coins: {n}",coinsHelp:"Every new level brings a coin, and so does the first bundle of the snail post each day. The rarer something is, the more it\
+ costs. Season clothes are free once their season is here.",buyFor:"Buy {name} for {n}",buy:"Buy",short:"{n} coins short",shortOne:"1 coin short",free_newyear:"Free at New Year",free_valentine:"\
+Free on Valentine's",free_spring:"Free in spring",free_easter:"Free at Easter",free_summer:"Free in summer",free_autumn:"Free in autumn",free_halloween:"Free at Halloween",free_christmas:"\
+Free at Christmas",free_winter:"Free in winter",needsYou:"A chat needs you",needsYouIn:"“{name}” needs you",doneIn:"“{name}” is done",failedIn:"“{name}” ran into a problem",
+open:"Open {name}'s panel",ball:"Ball",ballTip:"Drag it to throw it",thingTip:`Brought by {name}
 Click to use, right-click to remove`,nestIn:"Click: {name} sits down",nestOut:"Click: {name} gets up",nestBack:"Click: {name} takes it back",nestPack:"Right-click: {name} packs it \
 away",nestDrag:"Drag: put it somewhere else",version:"Version {v}",parcelNew:"A new version",parcelTip:"Click to unpack, right-click to remove",newer:"Version {v} is here",newerNew:"\
 A new version is here",whatsNew:"What is new",update:"Update",download:"Download",dismiss:"Hide this until the next version",newest:"This is the newest one.",updates:"Tell me about\
  new versions",updatesHelp:"Once a day {who} is asked for the newest version. Nothing about you is sent.",care:"Care",finds:"Finds",looks:"Outfits",settings:"Settings",about:"About",
 close:"Close",name:"Name",rename:"Click to give it another name",levelLine:"Level {n}, {pct}% to the next",topLevel:"Level {n}, as high as it goes",snacks:"Snacks",snacksHelp:"Fini\
 shed answers earn more",snackNew:"Answers will earn these too",left:"{n} left",atLevel:"Level {n}",fromLevel:"Not found yet, from level {n}",notYet:"Not found yet",with:"With {name\
-}",poke:"Tickle {name}",playBall:"Play ball",ballAway:"Put the ball away",bring:"Bring me something",trick:"Show a trick",room:"There is room for one more!",first:"Who moves in fir\
-st?",firstHelp:"The others follow later, once you know each other better.",more:"Somebody new can move in",moreHelp:"There is room for one more. Pick who comes next.",moreDo:"Choos\
-e",sooner:"Somebody new",soonerHelp:"Somebody new moves in for free when your mascots have {of} levels together. Now: {n}. Or right away, for coins.",on:"Show mascots",onHelp:"All \
-of them at once. Levels and finds stay",away:"Nobody is out, and nothing runs. This switch is also on the Plugins page, under Pixel mascots.",whoHelp:"Click one to let it in or sen\
-d it out for a while.",free:"Free",take:"Take {name}",later:"Later",rival:"Claude Style's own mascot",rivalHelp:"The little one the Claude Style plugin puts on the message box.",rivalAsk:"\
-One mascot too many?",rivalWhy:"Claude Style also puts a mascot on the message box, right where yours like to be. You can change this later in our settings.",rivalOff:"Turn off Cla\
-ude Style's",rivalKeep:"Keep both",everybody:"All together",surprise:"Surprise me",kind_games:"Games",kind_cosy:"Cosy",kind_pranks:"Pranks",kind_yours:"Your own",all_party:"Have a \
-party",all_heroes:"Heroes, assemble",all_race:"Run a race",all_snow:"Snowball fight",all_chase:"Chase somebody",all_wake:"Wake a sleeper",all_fish:"Steal a fish",all_ice:"Slide on \
-the ice",all_lullaby:"Sing a lullaby",all_tower:"Build a tower",all_campfire:"Light a campfire",all_fountain:"Ride the fountain",all_bath:"Share a hot bath",all_ride:"Give a ride",
-all_hat:"Swap a hat",all_tongue:"Snatch a snack",all_revenge:"Get even",all_peck:"Set the bird on somebody",all_nest:"Move into a hat",all_squatter:"Take over a nest",all_spell:"En\
-chant a snack",all_setfree:"Let the fish go",all_morning:"Say good morning",all_hatjet:"Juggle a hat",all_hide:"Hide and seek",all_goal:"Play football",all_copy:"Copycat",all_band:"\
-Start a band",all_listen:"Listen to music",all_housecall:"Visit the small house",all_carol:"Sing a carol",all_story:"Tell a scary story",all_photo:"Take a group photo",all_yawn:"Pa\
-ss on a yawn",all_share:"Share something",all_sit:"Sit together",all_huff:"Have a sulk",all_block:"Stand in the way",all_unplug:"Pull the plug",all_soak:"Rain on somebody",all_shock:"\
-Give a small shock",all_behind:"Tap and hide",all_shove:"Shove somebody along",all_steal:"Steal the show",all_court:"Spend a day at court",all_dragon:"Meet the dragon",friendsWith:"\
-Friends with {names}.",rivalsWith:"Not on speaking terms with {names}.",noTies:"Nobody is a friend or a rival yet. That comes with what they do together.",hush:"Quiet for now, they\
- only peek over the edge",unhush:"End quiet",stats:"Fed {fed} times, played {played} times, days in a row: {days}.",peckish:"Could eat something.",content:"Well fed.",secrets:"Secr\
-ets",secretsHelp:"They happen by themselves, or when you do something clever. The switch says whether one may play by itself.",secretsNone:"They happen by themselves, or when you d\
-o something clever. Here is a hint for each.",toGo:"{n} to go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"Show {name} again",
-achievements:"Achievements",achievementsHelp:"Every one is a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"Bronze",medal_silver:"\
-Silver",medal_gold:"Gold",reached:"Reached",progressOf:"{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a tip",sealedTip:"Tip",sealedGo:"\
-Read their letter",wearsNow:"Wears: {what}",tryHelp:"Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go together.",rarity_common:"Comm\
-on",rarity_uncommon:"Uncommon",rarity_rare:"Rare",rarity_epic:"Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"Costumes",colours:"C\
-olours",backs:"Backgrounds",backLook:"Look at {name}",backNow:"Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip is paid for once, an\
-d then all of them can go.",backStop:"Go back",back_cave:NAMES.cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.harbour,back_site:NAMES.
-site,back_clouds:NAMES.clouds,back_street:NAMES.street,back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_desert:NAMES.desert,back_woods:NAMES.
-woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"\
-Places",group_does:"Behaviour",group_sound:"Sound",group_progress:"Progress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"\
-we live here for free, and that stays so. DumiFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.",letterFrom:"F\
-rom all of us",tipAsk:"Did you leave one? Then we dress up for you.",tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each of us, under Outfits\
-.",website:"Website",problem:"Report a problem",impressum:"Impressum",sOwn:"Your own mascots",ownHelp:"Add one that somebody made, or make one yourself: a picture with a few animat\
-ions and a list of what it can do. No programming.",ownAdd:"Add a mascot",ownDrop:"or drop its file here: a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"\
-How to make one",ownLooking:"Looking at it...",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations. The rest is played\
- with those.",ownHasOne:"Drawn: 1 animation. The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secr\
-ets",ownN_scenes:"scenes with the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"Needs y\
-ou",ownShow_done:"Finished",ownShow_failed:"Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{na\
-me} is here already. The new one keeps its level, snacks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here aga\
-in:",ownTips:"It works. Something could be better:",ownMore:"And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use it s\
-omewhere else.",ownSave:"Save as file",ownSaveOf:"Save {name} as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case it \
-comes back, the file is not.",ownYes:"Yes, remove",ownKeep:"Keep it",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound of\
-f",sound:"Volume",soundHelp:"How loud all of them are. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo co\
-mes from the side they are on. Single sounds the same in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",size_medium:"\
-Medium",size_large:"Large",size_huge:"Huge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Your messages \
-in the chat",place_cards:"Cards on the start page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the chat (only tho\
-se who can hang)",placesHelp:"Click where they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least one place",map_box:"\
-Message box",map_floor:"Bottom of the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title bar",wander:"How much \
-they wander",wander_none:"Stay put",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",side_middle:"Middle",
-side_right:"Right",sideHelp:"Drag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window too when something heav\
-y lands",shakeHelp:"The mascots are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"Without an open chat\
- there is no sidebar, so it opens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers for subagents",min:"{n\
-} min",never:"Never",surprisesOften:"Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"Quiet mode",quiet_off:"\
-Off",quiet_calm:"Sit still",quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They peek over the edge betwee\
-n these times.",from:"From",to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through them",throughHelp:"You can\
- still open this from Plugins.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Snail post",snailHelp:"Whi\
-le you work, a snail brings a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active minutes away.",snailReady:"\
-A bundle is waiting to be opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it that can’t be bought. You hav\
-e had {had}.",snailOdds:"Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing\
- comes twice, and at least one bundle in {sure} has something to keep.",hunger:"Get peckish now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"Reset settings",resetHelp:"\
-Back to how they came. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements. Names and settings stay. S\
-tarting over with all of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}? This cannot be undone.",againSureAll:"\
-Start over with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made mascot based on {what}. Not affiliated with\
- {owner}.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are a nod to films, games and memes.",creditsAll:"\
-All credits",fromPlugin:"From the plugin {name}",addons:"From other plugins",addonsHelp:"Switch one off and nothing of it is here. What you bought is kept.",addonTells:"Tells them \
-what is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"colours",brings_snacks:"snacks",brings_tricks:"tricks",brings_mascots:"mascots",forget:"Everybody\
- back home",forgetHelp:"After you dragged them around",forgetDo:"Send"},other={};var say=(k,v={})=>(other[k]??WORDS[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");var AWAY="Nobody is out, and nothing runs. /mascots brings you back here.",PAGES=[["care","Care"],["looks","Outfits"],["finds","Finds"],["settings","Settings"],["about",say("about")]],
+}",poke:"Tickle {name}",playBall:"Play ball",ballAway:"Put the ball away",game:"Small games",gameHelp:"Under a minute each, only with the mouse. A win brings experience, the first \
+one of the day a snack.",game_rps:"Rock, paper, scissors",game_catch:"Catch the snack",game_sneak:"Get it back",game_sign0:"Rock",game_sign1:"Paper",game_sign2:"Scissors",game_score:"\
+You {you} : {them} {name}",game_caught:"{n} of {of} · {time}",game_has:"{name} has your key",game_away:"{name} looks away. Sneak up!",game_looks:"{name} is looking. Hold still!",game_seen:"\
+Seen! Tries left: {n}",game_lost:"Seen again",game_got:"You have it! Now away with it",game_yours:"Yours again",game_prize:"First win of the day. {what}",game_stop:"Stop playing",game_yes:"\
+Play",game_no:"Not now",bring:"Bring me something",trick:"Show a trick",room:"There is room for one more!",first:"Who moves in first?",firstHelp:"The others follow later, once you \
+know each other better.",more:"Somebody new can move in",moreHelp:"There is room for one more. Pick who comes next.",moreDo:"Choose",sooner:"Somebody new",soonerHelp:"Somebody new \
+moves in for free when your mascots have {of} levels together. Now: {n}. Or right away, for coins.",on:"Show mascots",onHelp:"All of them at once. Levels and finds stay",away:"Nobo\
+dy is out, and nothing runs. This switch is also on the Plugins page, under Pixel mascots.",whoHelp:"Click one to let it in or send it out for a while.",free:"Free",take:"Take {nam\
+e}",later:"Later",rival:"Claude Style's own mascot",rivalHelp:"The little one the Claude Style plugin puts on the message box.",rivalAsk:"One mascot too many?",rivalWhy:"Claude Sty\
+le also puts a mascot on the message box, right where yours like to be. You can change this later in our settings.",rivalOff:"Turn off Claude Style's",rivalKeep:"Keep both",everybody:"\
+All together",surprise:"Surprise me",kind_games:"Games",kind_cosy:"Cosy",kind_pranks:"Pranks",kind_yours:"Your own",all_party:"Have a party",all_heroes:"Heroes, assemble",all_race:"\
+Run a race",all_snow:"Snowball fight",all_chase:"Chase somebody",all_wake:"Wake a sleeper",all_fish:"Steal a fish",all_ice:"Slide on the ice",all_lullaby:"Sing a lullaby",all_tower:"\
+Build a tower",all_campfire:"Light a campfire",all_fountain:"Ride the fountain",all_bath:"Share a hot bath",all_ride:"Give a ride",all_hat:"Swap a hat",all_tongue:"Snatch a snack",
+all_revenge:"Get even",all_peck:"Set the bird on somebody",all_nest:"Move into a hat",all_squatter:"Take over a nest",all_spell:"Enchant a snack",all_setfree:"Let the fish go",all_morning:"\
+Say good morning",all_hatjet:"Juggle a hat",all_hide:"Hide and seek",all_goal:"Play football",all_copy:"Copycat",all_band:"Start a band",all_listen:"Listen to music",all_housecall:"\
+Visit the small house",all_carol:"Sing a carol",all_story:"Tell a scary story",all_photo:"Take a group photo",all_yawn:"Pass on a yawn",all_share:"Share something",all_sit:"Sit tog\
+ether",all_huff:"Have a sulk",all_block:"Stand in the way",all_unplug:"Pull the plug",all_soak:"Rain on somebody",all_shock:"Give a small shock",all_behind:"Tap and hide",all_shove:"\
+Shove somebody along",all_steal:"Steal the show",all_court:"Spend a day at court",all_dragon:"Meet the dragon",all_standoff:"Have a slow duel",all_bathhouse:"Open the bath",all_pile:"\
+Climb on each other",all_tilt:"Hold a joust",all_vee:"Fly in formation",all_heist:"Pull off a heist",all_wall:"Build a wall",all_shimmer:"Pass a colour on",all_street:"Light up the\
+ street",all_tempest:"Make a real storm",all_fountains:"Put on a fountain show",all_taller:"Tell tall tales",friendsWith:"Friends with {names}.",rivalsWith:"Not on speaking terms w\
+ith {names}.",noTies:"Nobody is a friend or a rival yet. That comes with what they do together.",hush:"Quiet for now, they only peek over the edge",unhush:"End quiet",stats:"Fed {f\
+ed} times, played {played} times, days in a row: {days}.",peckish:"Could eat something.",content:"Well fed.",secrets:"Secrets",secretsHelp:"They happen by themselves, or when you d\
+o something clever. The switch says whether one may play by itself.",secretsNone:"They happen by themselves, or when you do something clever. Here is a hint for each.",toGo:"{n} to\
+ go",allFound:"All found",play:"Play",byItself:"By itself",byItselfOf:"{name} plays by itself",replay:"Show {name} again",achievements:"Achievements",achievementsHelp:"Every one is\
+ a medal. Most start in bronze and go on to silver and gold.",medal_none:"Not earned yet",medal_bronze:"Bronze",medal_silver:"Silver",medal_gold:"Gold",reached:"Reached",progressOf:"\
+{n} of {all}",wardrobe:"Outfits",tryOn:"Try on {name}",tryStop:"Take off",sealed:"A thank-you for a tip",sealedTip:"Tip",sealedGo:"Read their letter",wearsNow:"Wears: {what}",tryHelp:"\
+Click something to try it on. You pay only to keep it.",pickHelp:"A hat, a scarf and more can go together.",rarity_common:"Common",rarity_uncommon:"Uncommon",rarity_rare:"Rare",rarity_epic:"\
+Epic",rarity_legendary:"Legendary",wear_head:"Head",wear_neck:"Neck",wear_hand:"Hand",wear_full:"Costumes",colours:"Colours",backs:"Backgrounds",backLook:"Look at {name}",backNow:"\
+Background: {what}",backHelp:"It is behind them here. Each mascot has its own.",backTrip:"A trip is paid for once, and then all of them can go.",backStop:"Go back",back_cave:NAMES.
+cave,back_rainforest:NAMES.rainforest,back_spring:NAMES.spring,back_pond:NAMES.pond,back_harbour:NAMES.harbour,back_site:NAMES.site,back_clouds:NAMES.clouds,back_street:NAMES.street,
+back_room:NAMES.room,back_meadow:NAMES.meadow,back_beach:NAMES.beach,back_city:NAMES.city,back_desert:NAMES.desert,back_woods:NAMES.woods,back_cabin:NAMES.cabin,back_seafloor:NAMES.
+seafloor,back_moon:NAMES.moon,back_throne:NAMES.throne,hiddenNow:"Quiet mode is hiding them right now.",group_who:"Mascots",group_where:"Places",group_does:"Behaviour",group_sound:"\
+Sound",group_progress:"Progress",group_app:"App",sWho:"Who is here",sCredits:"Credits",sTips:"Leave a tip",letterTo:"Dear you,",letter:"we live here for free, and that stays so. Du\
+miFlex draws us, builds our toys and cleans up after Gus. If you like having us around, a tip makes all of us very proud.",letterFrom:"From all of us",tipAsk:"Did you leave one? Th\
+en we dress up for you.",tipped:"I left a tip",tipThanks:"Thank you! We put on our finest: a royal costume for each of us, under Outfits.",website:"Website",gallery:"Who left a tip",
+problem:"Report a problem",impressum:"Impressum",sOwn:"Your own mascots",ownHelp:"Add one that somebody made, or make one yourself: a picture with a few animations and a list of wh\
+at it can do. No programming.",ownAdd:"Add a mascot",ownDrop:"or drop its file here: a .mascot, a Codex pet, or a sheet from Aseprite with its JSON",ownGuide:"How to make one",ownLooking:"\
+Looking at it...",ownBy:"by {name}",ownFrom_codex:"From a Codex pet",ownFrom_aseprite:"From Aseprite",ownHas:"Drawn: {n} animations. The rest is played with those.",ownHasOne:"Draw\
+n: 1 animation. The rest is played with it.",ownExtras:"Brings {list}.",ownN_wear:"outfits",ownN_things:"things",ownN_foods:"snacks",ownN_secrets:"secrets",ownN_scenes:"scenes with\
+ the others",ownN_acts:"special moves",ownShow:"Show",ownShow_idle:"Standing",ownShow_walk:"Walking",ownShow_writing:"Working",ownShow_waiting:"Needs you",ownShow_done:"Finished",ownShow_failed:"\
+Went wrong",ownShow_asleep:"Sleeping",ownShow_party:"Dancing",ownIn:"Let {name} move in",ownInstead:"Replace {name}",ownInsteadHelp:"{name} is here already. The new one keeps its l\
+evel, snacks and secrets.",ownNo:"Not now",ownBad:"This one can’t move in yet",ownBadHelp:"Fix this in the file, then drop it here again:",ownTips:"It works. Something could be b\
+etter:",ownMore:"And {n} more.",ownFull:"It couldn’t be kept: {why}",ownHere:"Kept in this browser only. Save it as a file to use it somewhere else.",ownSave:"Save as file",ownSaveOf:"\
+Save {name} as a file",ownOut:"Remove",ownOutOf:"Remove {name}",ownSure:"Remove {name}? Its level and secrets are kept in case it comes back, the file is not.",ownYes:"Yes, remove",
+ownKeep:"Keep it",ownBroken:"{file} is kept, but can’t be used:",sSound:"Sound",soundOn:"Turn sound on",soundOff:"Turn sound off",sound:"Volume",soundHelp:"How loud all of them a\
+re. All the way down is off, and they make no sound while you type or in quiet mode.",ears:"Stereo or single",earsHelp:"Stereo comes from the side they are on. Single sounds the sa\
+me in both ears.",ears_stereo:"Stereo",ears_single:"Single",volume:"Volume",size:"Size",size_small:"Tiny",size_compact:"Small",size_medium:"Medium",size_large:"Large",size_huge:"Hu\
+ge",places:"Where they may go",place_box:"Message box",place_floor:"Bottom of the window",place_sidebar:"Sidebar",place_chat:"Your messages in the chat",place_cards:"Cards on the s\
+tart page and in the sidebar",place_panel:"Cards beside the chat",place_ceiling:"Under the title bar and the cards beside the chat (only those who can hang)",placesHelp:"Click wher\
+e they may go. Messages and the start page are for those who fly, but you can put anybody there.",lastPlace:"They need at least one place",map_box:"Message box",map_floor:"Bottom o\
+f the window",map_sidebar:"Sidebar",map_chat:"Messages",map_cards:"Start page",map_panel:"Beside the chat",map_ceiling:"Title bar",wander:"How much they wander",wander_none:"Stay p\
+ut",wander_little:"A little",wander_some:"Some",wander_lots:"Everywhere",side:"Home side",side_auto:"Automatic",side_left:"Left",side_middle:"Middle",side_right:"Right",sideHelp:"D\
+rag a mascot to give it its own spot.",things:"Things lying around",thingsHelp:"All mascots together.",shake:"Shake the window too when something heavy lands",shakeHelp:"The mascot\
+s are thrown in the air either way.",panel:"Open this panel in",panel_side:"The sidebar",panel_window:"A small window",panelHelp:"Without an open chat there is no sidebar, so it op\
+ens as a window.",tabTitle:"Mascots",tabHelp:"Feed them, dress them, see their secrets",tidy:"Tidied up after",helpers:"Helpers for subagents",min:"{n} min",never:"Never",surprisesOften:"\
+Secrets happen",surprises_never:"Never",surprises_rarely:"Rarely",surprises_sometimes:"Sometimes",surprises_often:"Often",quiet:"Quiet mode",quiet_off:"Off",quiet_calm:"Sit still",
+quiet_peek:"Only peek",quiet_hidden:"Hide",quietTyping:"Hold still while I type",quietHours:"Quiet hours",quietHoursHelp:"They peek over the edge between these times.",from:"From",
+to:"To",bubbles:"Speech bubbles",eyes:"Look at the pointer",company:"Keep me company while I type",through:"Clicks go through them",throughHelp:"You can still open this from Plugin\
+s.",season:"Dress for the season",unlocked:"Open everything now",unlockedHelp:"Every mascot, outfit, colour and snack",snail:"Snail post",snailHelp:"While you work, a snail brings \
+a bundle, at most twice a day. The first one of a day has your coin of the day in it.",snailLeft:"The next bundle is {n} active minutes away.",snailReady:"A bundle is waiting to be\
+ opened.",snailDone:"That was all for today. The snail sets out again tomorrow.",snailNext:"Bundle {next} has something in it that can’t be bought. You have had {had}.",snailOdds:"\
+Always {a} to {b} snacks. On top: coins {coins} %, common {common} %, uncommon {uncommon} %, rare {rare} %, epic {epic} %, legendary {legendary} %. Nothing comes twice, and at leas\
+t one bundle in {sure} has something to keep.",hunger:"Get peckish now and then",wishes:"Wish for something now and then",earn:"Earn snacks",sleep:"Fall asleep after",reset:"Reset \
+settings",resetHelp:"Back to how they came. Mascots and progress stay.",resetDo:"Reset",sAgain:"Start over",againHelp:"Wipes level, snacks, outfits, secrets and achievements. Names\
+ and settings stay. Starting over with all of them also empties the purse and lets you choose your first one again.",againAll:"All of them",againSure:"Start over with {name}? This \
+cannot be undone.",againSureAll:"Start over with every mascot? This cannot be undone.",againYes:"Yes, start over",againNo:"Keep everything",basedOn:"{name} is a fan-made mascot bas\
+ed on {what}. Not affiliated with {owner}.",inspiredBy:"Some of {name}'s tricks are inspired by {what}. Not affiliated with them.",credits:"Many easter eggs and costumes are a nod \
+to films, games and memes.",creditsAll:"All credits",fromPlugin:"From the plugin {name}",addons:"From other plugins",addonsHelp:"Switch one off and nothing of it is here. What you \
+bought is kept.",addonTells:"Tells them what is going on.",brings_places:"places",brings_outfits:"outfits",brings_colours:"colours",brings_snacks:"snacks",brings_tricks:"tricks",brings_mascots:"\
+mascots",forget:"Everybody back home",forgetHelp:"After you dragged them around",forgetDo:"Send",minutes:"{n} min",nothing:"nothing special",nrOf:"{n} of {all}",justOne:"Just {name\
+}",friendsN:"{n} friends",card_when:"When",card_wears:"Wears",card_where:"Where",card_everyday:"Everyday",card_season:"Dressed up",card_together:"Together",card_egg:"Easter egg",stage_any:"\
+Somewhere special",in_winter:"winter",in_spring:"spring",in_summer:"summer",in_autumn:"autumn",book:"The book of moments",book_open:"Open the book",book_days:"Days",book_cards:"Car\
+ds",book_name:"Our moments",book_close:"Close",book_new:"new",book_rest:"Everyday and together",book_since:"since {day}",book_count:"{n} moments, {eggs} easter eggs",book_count_1:"\
+1 moment",book_empty:"Nothing in it yet",book_none:"No picture on this day.",book_hint:"Say yes when one of them has taken a picture.",book_found:"{name} found {egg}. First time!",
+book_level:"{name} is level {n} now.",book_tried:"{name} tried {food}.",book_hours:"{h} h {m}",book_worked:"You worked side by side for {time}.",book_note:"Write something about th\
+is day",book_eggs:"{n} of {all} easter eggs",book_more:"{n} more cards of {name}",book_more_1:"1 more card of {name}",book_more_0:"The other cards of {name} go here",book_back:"Bac\
+k",book_on:"Turn the page",book_sure:"Really? Press once more",book_as:"Save it as",book_where:"Background",book_room:"{name}’s room",book_picture:"Picture",book_waits:"Keep it?",
+book_name_edit:"The name of this moment",book_new_n:"{n} new pictures in it",book_new_1:"A new picture in it",book_toss:"Discard this picture",dress_them:"What they wear",dress_who:"\
+What does {name} wear?",dress_now:"Now: {what}",dress_other:"Click somebody else to dress them",dress_done:"Done",dress_was:"As it was",as_postcard:"Postcard",as_photo:"Photo",as_card:"\
+Card",still:"Still",moving:"Moving",save:"Save",copy:"Copy",before:"a moment before",after:"a moment after",pressed:"when you pressed",makes:"One moment …",ago:"{n} seconds ago",
+ago_1:"A second ago",dragIt:"Drag to choose the moment",shot_took:"{name} took a picture!",shot_self:"We took a selfie!",shot_us:"We took a picture!",shot_by:"Taken by {name}.",shot_bird:"\
+a little bird",shot_Bird:"A bird",shot_waits:"It stays here for a week, unless you keep it.",shot_first:"The first time! It stays here until you decide.",shot_share:"Share …",shot_keep:"\
+Keep",shot_no:"Discard",shot_now:"{name}, just now",shot_copied:"Copied! Paste me into a chat.",photos:"They take pictures",photosHelp:"Now and then one of them takes a picture of \
+something special. It waits in the book for a week, unless you keep it. Only the mascots are in it.",askMe:"Ask me about each picture",askMeHelp:"A small window shows it right away\
+. Without it, a number on the book says how many are waiting for you.",keepNow:"Keep this moment",keepNowHelp:"The last ten seconds are still there. Only the mascots get into the p\
+icture, never your screen.",keepNobody:"There is nobody to see right now.",keepIn:"Keep in the book",keep_egg:"An easter egg, so the card shines.",keep_together:"They are together,\
+ so the card is gold.",keep_season:"Dressed up, so the card is silver.",keep_everyday:"Only the mascots are in it, never your screen.",keptIn:"It is in the book now.",keptNot:"The \
+book is full. Take something out first.",savedAs:"Saved as {file}",savedNot:"That didn’t work. Try another folder.",copied:"Copied. Paste it into a chat or a picture.",copiedNot:"\
+That didn’t work. Try Save.",share:"Share"},other={};var say=(k,v={})=>(other[k]??WORDS[k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");var AWAY="Nobody is out, and nothing runs. /mascots brings you back here.",PAGES=[["care","Care"],["looks","Outfits"],["finds","Finds"],["settings","Settings"],["about",say("about")]],
 RACKS=["head","neck","hand","full","colours","backs"],KINDS=[["games","Games"],["cosy","Cosy"],["pranks","Pranks"],["yours","Your own"]],GROUPS=["who","where","does","sound","progr\
 ess","app"],BLOCKS=[["auto","Automatic"],["fine","Fine blocks"],["plain","Plain blocks"]],WHAT={pictures:"real pictures",fine:"fine blocks",plain:"plain blocks"},CREW=9,STAGE=40,LOW=7,
 WHITE=4294967295,INK=4281013015,GOLD=4283285759,HOST={places:[["box","Message box"],["sidebar","Sidebar"],["chat","Your messages"],["ceiling","Under the tabs"]],placesHelp:"Those w\
@@ -262,27 +291,27 @@ line(say("size"),answers("size",[drawnAs()==="pictures"&&["tiny","Tiny"],["small
 tick("season",say("season")))],where:()=>[line(say("places"),col(host.places.map(([id,name])=>box2(`at-${id}`,v.places.includes(id),name,()=>{let l=v.places.includes(id)?v.places.filter(
 x=>x!==id):[...v.places,id];l.length&&set("places",l)}))),note(host.placesHelp)),pick("wander",say("wander")),pick("side",say("side"),void 0,say("sideHelp")),line(say("forget"),row2(
 [press("home",say("forgetDo"),()=>ask("home"))]),say2(say("forgetHelp"),{dim:!0}))],does:()=>[pick("surprises",say("surprisesOften")),many("things",say("things"),say("thingsHelp")),
-pick("tidy",say("tidy"),minutes),pick("sleep",say("sleep"),minutes),section(tick("hunger",say("hunger")),tick("bubbles",say("bubbles")),tick("eyes",say("eyes")),tick("company",say(
-"company"))),many("helpers",say("helpers"))],sound:()=>[pick("quiet",say("quiet")),say2("There is no sound in the terminal.",{dim:!0})],progress:()=>[tick("snail",say("snail")),say2(
-menu.snail,{dim:!0}),section(tick("unlocked",say("unlocked")),tick("snacks",say("earn"))),line(say("sAgain"),...see.sure?[say2(sure?say("againSure",{name:sure.name}):say("againSure\
-All"),{marginBottom:1}),row2([press("no",say("againNo"),()=>look({sure:""})),press("yes",say("againYes"),()=>(ask("restart",sure?sure.id:void 0),look({sure:"",tab:"care"})),{main:!0})])]:
-[row2([...met.map(x=>press(`over-${x.id}`,x.name,()=>look({sure:x.id}))),press("over-all",say("againAll"),()=>look({sure:"all"}))]),note(say("againHelp"))])],app:()=>[menu.looks&&section(
-tick("updates",say("updates")),say2(host.updates,{dim:!0})),line("Drawn as",answers("blocks",BLOCKS,own().blocks,k=>setOwn({blocks:k})),say2(own().blocks==="auto"?`In this terminal\
- that is ${WHAT[drawnAs()]}.`:own().blocks==="fine"?"Do you see empty boxes instead of a mascot? Then the font has no fine blocks yet.":"They look the same in every font.",{dim:!0})),
-host.quick&&section(box2("quick",own().quick,host.quick,()=>setOwn({quick:!own().quick}),first2)),line(say("reset"),row2([press("reset",say("resetDo"),()=>ask("reset"))]),say2(say(
-"resetHelp"),{dim:!0}))]}[see.group]():[section(tick("on",say("on")),say2(AWAY,{dim:!0}))]},about(){return[section(head(say("letterTo")),say2(say("letter"),{marginTop:rich?0:1}),rich?
-row2(menu.crew.map(x=>col([pic(looksOf(x),CREW,3),say2(x.name)],{width:CREW,alignItems:"center"})),{marginTop:1,columnGap:1}):say2(menu.crew.map(x=>x.name).join(", "),{bold:!0,marginTop:1}),
-row2(TIPS.map(x=>press(`tip-${x.id}`,x.name,()=>visit(x.url),{main:!0})),{marginTop:1}),say2(say(menu.tipped?"tipThanks":"tipAsk"),{marginTop:1}),!menu.tipped&&press("left-a-tip",say(
-"tipped"),()=>show("thank"))),menu.version&&line(say("version",{v:menu.version}),menu.newer?row2([say2(say("newerNew")),again("app-update")]):!panel.told&&say2(host.newest,{dim:!0}),
-panel.told&&say2(panel.told,{dim:!0})),line(say("sCredits"),say2("Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT and Nook\
- on the OpenCode logo. Not affiliated with any of them.",{dim:!0})),row2(LINKS.map(([k,url])=>press(`link-${k}`,say(k),()=>visit(url))))]}},first=()=>[section(!rich&&head("Who move\
-s in first?"),say2("The others follow later, once you know each other better.",{dim:!0,marginTop:rich?1:0})),rich&&row2(menu.others.map(x=>card(`in-${x.id}`,x.name,()=>ask("choose",
-x.id),{image:looksOf(x),w:across(38),h:4,note:x.about}))),...(rich?[]:menu.others).map(x=>row2([press(`in-${x.id}`,x.name.padEnd(7),()=>ask("choose",x.id),{on:see.pet===x.id}),say2(
-x.about,{dim:!0,flexGrow:1,flexShrink:1,flexBasis:0})],{flexWrap:"no-wrap",marginBottom:1}))],offer=x=>row2([say2(`${x.name}. ${x.about}`,{bold:!0,flexShrink:1}),row2([press("not-n\
-ow",STOPS[see.trying.type]||"Take off",()=>look({trying:null})),x.sealed?press("letter",say("sealedGo"),()=>look({tab:"about",trying:null,sure:""}),{main:!0}):x.price>menu.coins?say2(
-`${coins(x.price-menu.coins)} short`,{dim:!0}):press("buy",`Buy for ${coins(x.price)}`,()=>{let{type}=see.trying;ask("buy",p.id,type,x.id),type!=="foods"&&ask(PUTS[type],p.id,x.id),
-look({trying:null}),type!=="foods"&&act("party")},{main:!0})],{flexShrink:0})],{marginTop:1}),beside=()=>rich&&renderer.width>=76&&renderer.height<40,left=()=>renderer.width<90?26:
-28,face=()=>Math.floor(left()/4),faces=()=>Math.ceil(((menu?.pets.length||0)+(menu?.others.length&&p?1:0))/4),high=()=>Math.max(12,Math.min(rich?38:26,renderer.height-6)),tall=()=>high()>
+pick("tidy",say("tidy"),minutes),pick("sleep",say("sleep"),minutes),section(tick("hunger",say("hunger")),tick("wishes",say("wishes")),tick("bubbles",say("bubbles")),tick("eyes",say(
+"eyes")),tick("company",say("company"))),many("helpers",say("helpers"))],sound:()=>[pick("quiet",say("quiet")),say2("There is no sound in the terminal.",{dim:!0})],progress:()=>[tick(
+"snail",say("snail")),say2(menu.snail,{dim:!0}),section(tick("unlocked",say("unlocked")),tick("snacks",say("earn"))),line(say("sAgain"),...see.sure?[say2(sure?say("againSure",{name:sure.
+name}):say("againSureAll"),{marginBottom:1}),row2([press("no",say("againNo"),()=>look({sure:""})),press("yes",say("againYes"),()=>(ask("restart",sure?sure.id:void 0),look({sure:"",
+tab:"care"})),{main:!0})])]:[row2([...met.map(x=>press(`over-${x.id}`,x.name,()=>look({sure:x.id}))),press("over-all",say("againAll"),()=>look({sure:"all"}))]),note(say("againHelp"))])],
+app:()=>[menu.looks&&section(tick("updates",say("updates")),say2(host.updates,{dim:!0})),line("Drawn as",answers("blocks",BLOCKS,own().blocks,k=>setOwn({blocks:k})),say2(own().blocks===
+"auto"?`In this terminal that is ${WHAT[drawnAs()]}.`:own().blocks==="fine"?"Do you see empty boxes instead of a mascot? Then the font has no fine blocks yet.":"They look the same \
+in every font.",{dim:!0})),host.quick&&section(box2("quick",own().quick,host.quick,()=>setOwn({quick:!own().quick}),first2)),line(say("reset"),row2([press("reset",say("resetDo"),()=>ask(
+"reset"))]),say2(say("resetHelp"),{dim:!0}))]}[see.group]():[section(tick("on",say("on")),say2(AWAY,{dim:!0}))]},about(){return[section(head(say("letterTo")),say2(say("letter"),{marginTop:rich?
+0:1}),rich?row2(menu.crew.map(x=>col([pic(looksOf(x),CREW,3),say2(x.name)],{width:CREW,alignItems:"center"})),{marginTop:1,columnGap:1}):say2(menu.crew.map(x=>x.name).join(", "),{bold:!0,
+marginTop:1}),row2(TIPS.map(x=>press(`tip-${x.id}`,x.name,()=>visit(x.url),{main:!0})),{marginTop:1}),say2(say(menu.tipped?"tipThanks":"tipAsk"),{marginTop:1}),!menu.tipped&&press(
+"left-a-tip",say("tipped"),()=>show("thank"))),menu.version&&line(say("version",{v:menu.version}),menu.newer?row2([say2(say("newerNew")),again("app-update")]):!panel.told&&say2(host.
+newest,{dim:!0}),panel.told&&say2(panel.told,{dim:!0})),line(say("sCredits"),say2("Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on\
+ ChatGPT and Nook on the OpenCode logo. Not affiliated with any of them.",{dim:!0})),row2(LINKS.map(([k,url])=>press(`link-${k}`,say(k),()=>visit(url))))]}},first=()=>[section(!rich&&
+head("Who moves in first?"),say2("The others follow later, once you know each other better.",{dim:!0,marginTop:rich?1:0})),rich&&row2(menu.others.map(x=>card(`in-${x.id}`,x.name,()=>ask(
+"choose",x.id),{image:looksOf(x),w:across(38),h:4,note:x.about}))),...(rich?[]:menu.others).map(x=>row2([press(`in-${x.id}`,x.name.padEnd(7),()=>ask("choose",x.id),{on:see.pet===x.
+id}),say2(x.about,{dim:!0,flexGrow:1,flexShrink:1,flexBasis:0})],{flexWrap:"no-wrap",marginBottom:1}))],offer=x=>row2([say2(`${x.name}. ${x.about}`,{bold:!0,flexShrink:1}),row2([press(
+"not-now",STOPS[see.trying.type]||"Take off",()=>look({trying:null})),x.sealed?press("letter",say("sealedGo"),()=>look({tab:"about",trying:null,sure:""}),{main:!0}):x.price>menu.coins?
+say2(`${coins(x.price-menu.coins)} short`,{dim:!0}):press("buy",`Buy for ${coins(x.price)}`,()=>{let{type}=see.trying;ask("buy",p.id,type,x.id),type!=="foods"&&ask(PUTS[type],p.id,
+x.id),look({trying:null}),type!=="foods"&&act("party")},{main:!0})],{flexShrink:0})],{marginTop:1}),beside=()=>rich&&renderer.width>=76&&renderer.height<40,left=()=>renderer.width<
+90?26:28,face=()=>Math.floor(left()/4),faces=()=>Math.ceil(((menu?.pets.length||0)+(menu?.others.length&&p?1:0))/4),high=()=>Math.max(12,Math.min(rich?38:26,renderer.height-6)),tall=()=>high()>
 24?10:7,wide=()=>renderer.width>=84,empty=b=>{for(let c of b.getChildren())c.destroyRecursively()},build=()=>{let now=`${rich} ${wide()} ${high()} ${renderer.width} ${beside()&&faces()}`,
 page=`${see.tab} ${see.tab==="settings"&&see.group} ${see.pet}`;now!==frame?(frame=now,empty(root),setUp()):[crowd,top,body.content,foot].forEach(b=>b&&empty(b)),see.page!==page&&(body.
 scrollTop=0),see.page=page,items=[];let x=trying(),room=Math.min(10,Math.floor((Math.min(88,renderer.width-2)-8)/(menu?.pets.length||1))-1),portraits=w=>[...menu.pets.map(q=>press(
@@ -392,36 +421,37 @@ s"?"small":own.size||"small",scale=()=>Math.max(1,Math.round(pictures.cell()[1]/
 s"?[5,4,3,2,1].find(n=>scale()%n===0):1,grain=()=>look()==="pictures"?pictures.cell().map(v=>v/scale()):size()==="large"?[1,2]:[2,4],letters=()=>({w:grain()[0],h:grain()[1],most:30}),
 ground=createGround({size:grain,page:()=>page,edge:EDGE}),top=()=>({...place,y:place.y+(look()==="pictures"?.45:-1/grain()[1])}),box=ground.element(()=>place&&{...top(),h:3}),deep=()=>page&&
 place?depths(page,top(),null,Math.ceil(LEAST/grain()[0])):[],floors=[0,1,2].map(i=>ground.element(()=>deep()[i]&&{...deep()[i],h:1})),visit=url=>{openPage(url),ctx.ui.notify(`Opene\
-d in your browser: ${url}`,"info")},stage=player2.createStage({packs:player2.packs,key:`pi-${NAME}`,kept:{save:copy(own.save),settings:copy(own.settings)},letters:letters(),density:1,
-still:()=>!1,screens:()=>deep().map(q=>{let[w,h]=grain();return{x0:q.x*w,y0:0,x1:(q.x+q.w)*w,y1:q.y*h}}),places:[{id:"box",elements:()=>place?[box]:[]},{id:"chat",fresh:!0,high:!0,
-elements:()=>cards.filter(b=>!b.isDestroyed).map(ground.of)},{id:"ceiling",fresh:!0,hang:!0},{id:"floor",elements:()=>floors.slice(0,deep().length)}],defaults:{sound:!1,size:"small",
-places:["box","chat","ceiling"]},onKeep:(kind,v)=>keep.set({[kind]:JSON.parse(v)}),onOpen(){},onPanel(id,tab){return panel.show(tab||"care",id),!0}}),panel=createPanel({ctx:window.
-ctx,player:player2,stage,pixels:pictures,look,own:()=>({size:size(),blocks:own.blocks||"auto"}),setOwn:change=>keep.set(change),update(){},notes(){},open:visit,host:HOST2}),signals=createSignals(
-kind=>stage.moment(kind)),findCards=()=>{let colour2=theme().getBgAnsi("userMessageBg"),lines=colour2&&screen.full?screen.lines():[],found=[],now=null;lines.slice(0,place.y).forEach(
-(line,y)=>{let mine=line.includes(colour2)&&groundOf(line);if(!mine||mine.grounds[1]!==colour2)return void(now=null);now?(now.height++,now.words+=mine.text.trim()):found.push(now={
-x:0,y,width:page.w,height:1,words:mine.text.trim()})});let l=found.filter(q=>q.y>=ROOM),next=l.map(q=>{let b=cards.find(c=>c.words===q.words&&!c.taken)||{};return Object.assign(b,q,
-{taken:!0,isDestroyed:!1})});for(let b of cards)next.includes(b)||(b.isDestroyed=!0);for(let b of next)b.taken=!1;cards=next},behind=()=>theme().appearance==="light"?4294967295:4279769114,
-spare=()=>{let{w,px}=sheet.painted,[cw,ch]=grain(),from=place.y*ch*w;for(let x=0;x<w;x+=cw){let low=0;for(let y=1;y<ch;y++)for(let i=0;i<cw;i++)low|=px[from+y*w+x+i];if(!low)for(let i=0;i<
-cw;i++)px[from+x+i]=0}},held=!1,over=!1,point=(type,{x,y,button})=>{let[w,h]=grain();stage.point(type,(x+.5)*w,(y+.5)*h,button&3)},there=({x,y})=>{let q=window.bounds();return(q?x>=
-q.col&&x<q.col+q.width&&y>=q.row&&y<q.row+q.height:!screen.alone)?!1:pictures.at(x,y)||screen.at(x,y)};screen.mouse(raw=>{if(window.beside(raw))return!0;let moves=raw.button&32,free2=(raw.
-button&3)===3;return held?(point(raw.release?"up":"move",raw),raw.release&&(held=!1),!0):!raw.release&&(!moves||free2)&&there(raw)?(over=!0,held=!moves,point(held?"down":"move",raw),
-!0):(over&&stage.point("out"),over=!1)});let painted=!1,opens=0,free=()=>`${JSON.stringify(window.bounds())} ${window.open||screen.alone}`,cut=()=>{cutFor=free();let lies=window.bounds(),
-under=(x,y)=>x>=lies.col&&x<lies.col+lies.width&&y>=lies.row&&y<lies.row+lies.height;pieces=painted&&(window.open||screen.alone)?pictures.cut(sheet.painted,scale()/steps(),lies&&under):
-[],lies&&(pieces=pieces.filter(q=>covered(q,lies)<HIDDEN))},all=()=>(free()!==cutFor&&cut(),[...pieces,...window.images()]);pictures.latest=all,pictures.scrolled=()=>{gone||window.
-open||!cards.length||(foundAt=0,clearTimeout(timer),timer=setTimeout(turn,0))};let beat=()=>{let t0=performance.now(),{w,h}=screen.size(),moves=!1;if(screen.listen(),pictures.ask(),
-pictures.told&&!own.told&&keep.set({told:!0,...own.blocks&&{blocks:"auto"}}),panel.open?window.bounds()||(place=screen.box()||place):place=w>=NARROW&&h>=LOWEST?screen.box():null,page=
-{x:0,y:0,w,h},place){t0-foundAt>FIND&&(foundAt=t0,findCards()),stage.state(signals.read()),stage.letters(letters()),stage.density(steps());let cells=grain(),list=stage.beat({width:Math.
-floor(w*cells[0]),height:Math.floor(h*cells[1])}),real=look()==="pictures",lies=window.bounds(),now=`${player2.sign(list,steps())} ${w} ${h} ${place.y} ${look()} ${cells} ${theme().
-name} ${lies&&Object.values(lies)} ${screen.alone}`;if(now!==seen||t0-movedAt>REST){seen=now,sheet.clear(w,h,cells,steps()),sheet.scene(list,real);let grid=createGrid(w,h),[cell,text]=painter(
-grid,0,0);painted=real,real?sheet.words(text):(spare(),sheet.show(cell,text,behind(),look()==="fine")),cut(),moves=screen.show(grid)}!own.greeted&&stage.store&&!stage.store.settings.
-pets.length&&(keep.set({greeted:!0}),panel.show("care")),stage.store&&!stage.store.version&&(stage.store.version=version())}else screen.hide(),painted=!1,pieces=[];opens?opens--:moves=
-panel.beat()||moves,window.beat(),moves=pictures.put(all())||moves,keep.beat(),moves&&(movedAt=t0);let took=performance.now()-t0;gone||(timer=setTimeout(turn,Math.max(5,took,(!place||
-stage.store?.settings.on===!1?AWAY2:t0-movedAt<CALM?BEAT:REST)-took)))},turn=()=>{try{beat()}catch(e){stop(),ctx.ui.notify(`The pixel mascots stopped: ${e?.message||e}`,"warning")}},
-deaf=ctx.ui.onTerminalInput(data=>{if(pictures.hear(data))return{consume:!0};panel.open||stage.typing()}),stop=()=>{gone||(gone=!0,clearTimeout(timer),deaf?.(),keep.waits&&keep.write(),
-window.close(),pictures.stop(),screen.stop(),stage.stop())};return timer=setTimeout(turn,BEAT),{signals,stop,show(tab){return gone?ctx.ui.notify("The pixel mascots have stopped. /r\
-eload brings them back.","info"):(opens=2,panel.show(tab))},feed(){let{store}=stage;!store?.world||player2.ask(store,"feedAll")||ctx.ui.notify(store.settings.on===!1?"All of them a\
-re away. /mascots brings them back.":"No snacks left. Finished answers earn more.","info")}}}function pi_default(pi){let here=null,stop=()=>{here?.stop(),here=null};pi.on("session_\
-start",(_,ctx)=>{ctx.mode==="tui"&&(stop(),ctx.ui.setWidget(NAME,tui=>{if(!here)try{here=start(ctx,tui)}catch(e){ctx.ui.notify(`The pixel mascots can't come: ${e?.message||e}`,"war\
-ning")}return{render:()=>[],invalidate(){}}}))}),pi.on("session_shutdown",stop);for(let name of createSignals(()=>{}).names)pi.on(name,e=>void here?.signals.hear(name,e));let command=(name,description,run)=>pi.
-registerCommand(name,{description,handler:async(_,ctx)=>{here?run():ctx.hasUI&&ctx.ui.notify("The mascots only live in the terminal window of Pi.","info")}});command("mascots","Fee\
-d your pixel mascots, dress them up, and their settings",()=>here.show()),command("feed","Every pixel mascot who is here gets a snack",()=>here.feed())}export{pi_default as default};
+d in your browser: ${url}`,"info")};for(let p of player2.packs)p.loose=!0;let stage=player2.createStage({packs:player2.packs,key:`pi-${NAME}`,kept:{save:copy(own.save),settings:copy(
+own.settings)},letters:letters(),density:1,still:()=>!1,clouds:!1,screens:()=>deep().map(q=>{let[w,h]=grain();return{x0:q.x*w,y0:0,x1:(q.x+q.w)*w,y1:q.y*h}}),places:[{id:"box",elements:()=>place?
+[box]:[]},{id:"chat",fresh:!0,high:!0,elements:()=>cards.filter(b=>!b.isDestroyed).map(ground.of)},{id:"ceiling",fresh:!0,hang:!0},{id:"floor",elements:()=>floors.slice(0,deep().length)}],
+defaults:{sound:!1,size:"small",places:["box","chat","ceiling"]},onKeep:(kind,v)=>keep.set({[kind]:JSON.parse(v)}),onOpen(){},onPanel(id,tab){return panel.show(tab||"care",id),!0}}),
+panel=createPanel({ctx:window.ctx,player:player2,stage,pixels:pictures,look,own:()=>({size:size(),blocks:own.blocks||"auto"}),setOwn:change=>keep.set(change),update(){},notes(){},open:visit,
+host:HOST2}),signals=createSignals(kind=>stage.moment(kind)),findCards=()=>{let colour2=theme().getBgAnsi("userMessageBg"),lines=colour2&&screen.full?screen.lines():[],found=[],now=null;
+lines.slice(0,place.y).forEach((line,y)=>{let mine=line.includes(colour2)&&groundOf(line);if(!mine||mine.grounds[1]!==colour2)return void(now=null);now?(now.height++,now.words+=mine.
+text.trim()):found.push(now={x:0,y,width:page.w,height:1,words:mine.text.trim()})});let l=found.filter(q=>q.y>=ROOM),next=l.map(q=>{let b=cards.find(c=>c.words===q.words&&!c.taken)||
+{};return Object.assign(b,q,{taken:!0,isDestroyed:!1})});for(let b of cards)next.includes(b)||(b.isDestroyed=!0);for(let b of next)b.taken=!1;cards=next},behind=()=>theme().appearance===
+"light"?4294967295:4279769114,spare=()=>{let{w,px}=sheet.painted,[cw,ch]=grain(),from=place.y*ch*w;for(let x=0;x<w;x+=cw){let low=0;for(let y=1;y<ch;y++)for(let i=0;i<cw;i++)low|=px[from+
+y*w+x+i];if(!low)for(let i=0;i<cw;i++)px[from+x+i]=0}},held=!1,over=!1,point=(type,{x,y,button})=>{let[w,h]=grain();stage.point(type,(x+.5)*w,(y+.5)*h,button&3)},there=({x,y})=>{let q=window.
+bounds();return(q?x>=q.col&&x<q.col+q.width&&y>=q.row&&y<q.row+q.height:!screen.alone)?!1:pictures.at(x,y)||screen.at(x,y)};screen.mouse(raw=>{if(window.beside(raw))return!0;let moves=raw.
+button&32,free2=(raw.button&3)===3;return held?(point(raw.release?"up":"move",raw),raw.release&&(held=!1),!0):!raw.release&&(!moves||free2)&&there(raw)?(over=!0,held=!moves,point(held?
+"down":"move",raw),!0):(over&&stage.point("out"),over=!1)});let painted=!1,opens=0,free=()=>`${JSON.stringify(window.bounds())} ${window.open||screen.alone}`,cut=()=>{cutFor=free();
+let lies=window.bounds(),under=(x,y)=>x>=lies.col&&x<lies.col+lies.width&&y>=lies.row&&y<lies.row+lies.height;pieces=painted&&(window.open||screen.alone)?pictures.cut(sheet.painted,
+scale()/steps(),lies&&under):[],lies&&(pieces=pieces.filter(q=>covered(q,lies)<HIDDEN))},all=()=>(free()!==cutFor&&cut(),[...pieces,...window.images()]);pictures.latest=all,pictures.
+scrolled=()=>{gone||window.open||!cards.length||(foundAt=0,clearTimeout(timer),timer=setTimeout(turn,0))};let beat=()=>{let t0=performance.now(),{w,h}=screen.size(),moves=!1;if(screen.
+listen(),pictures.ask(),pictures.told&&!own.told&&keep.set({told:!0,...own.blocks&&{blocks:"auto"}}),panel.open?window.bounds()||(place=screen.box()||place):place=w>=NARROW&&h>=LOWEST?
+screen.box():null,page={x:0,y:0,w,h},place){t0-foundAt>FIND&&(foundAt=t0,findCards()),stage.state(signals.read()),stage.letters(letters()),stage.density(steps());let cells=grain(),
+list=stage.beat({width:Math.floor(w*cells[0]),height:Math.floor(h*cells[1])}),real=look()==="pictures",lies=window.bounds(),now=`${player2.sign(list,steps())} ${w} ${h} ${place.y} ${look()}\
+ ${cells} ${theme().name} ${lies&&Object.values(lies)} ${screen.alone}`;if(now!==seen||t0-movedAt>REST){seen=now,sheet.clear(w,h,cells,steps()),sheet.scene(list,real);let grid=createGrid(
+w,h),[cell,text]=painter(grid,0,0);painted=real,real?sheet.words(text):(spare(),sheet.show(cell,text,behind(),look()==="fine")),cut(),moves=screen.show(grid)}!own.greeted&&stage.store&&
+!stage.store.settings.pets.length&&(keep.set({greeted:!0}),panel.show("care")),stage.store&&!stage.store.version&&(stage.store.version=version())}else screen.hide(),painted=!1,pieces=
+[];opens?opens--:moves=panel.beat()||moves,window.beat(),moves=pictures.put(all())||moves,keep.beat(),moves&&(movedAt=t0);let took=performance.now()-t0;gone||(timer=setTimeout(turn,
+Math.max(5,took,(!place||stage.store?.settings.on===!1?AWAY2:t0-movedAt<CALM?BEAT:REST)-took)))},turn=()=>{try{beat()}catch(e){stop(),ctx.ui.notify(`The pixel mascots stopped: ${e?.
+message||e}`,"warning")}},deaf=ctx.ui.onTerminalInput(data=>{if(pictures.hear(data))return{consume:!0};panel.open||stage.typing()}),stop=()=>{gone||(gone=!0,clearTimeout(timer),deaf?.(),
+keep.waits&&keep.write(),window.close(),pictures.stop(),screen.stop(),stage.stop())};return timer=setTimeout(turn,BEAT),{signals,stop,show(tab){return gone?ctx.ui.notify("The pixel\
+ mascots have stopped. /reload brings them back.","info"):(opens=2,panel.show(tab))},feed(){let{store}=stage;!store?.world||player2.ask(store,"feedAll")||ctx.ui.notify(store.settings.
+on===!1?"All of them are away. /mascots brings them back.":"No snacks left. Finished answers earn more.","info")}}}function pi_default(pi){let here=null,stop=()=>{here?.stop(),here=
+null};pi.on("session_start",(_,ctx)=>{ctx.mode==="tui"&&(stop(),ctx.ui.setWidget(NAME,tui=>{if(!here)try{here=start(ctx,tui)}catch(e){ctx.ui.notify(`The pixel mascots can't come: ${e?.
+message||e}`,"warning")}return{render:()=>[],invalidate(){}}}))}),pi.on("session_shutdown",stop);for(let name of createSignals(()=>{}).names)pi.on(name,e=>void here?.signals.hear(name,
+e));let command=(name,description,run)=>pi.registerCommand(name,{description,handler:async(_,ctx)=>{here?run():ctx.hasUI&&ctx.ui.notify("The mascots only live in the terminal windo\
+w of Pi.","info")}});command("mascots","Feed your pixel mascots, dress them up, and their settings",()=>here.show()),command("feed","Every pixel mascot who is here gets a snack",()=>here.
+feed())}export{pi_default as default};

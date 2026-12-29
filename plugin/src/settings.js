@@ -19,7 +19,8 @@ export function createSettings(kit) {
       left = [...here];
     const sits = {};
     /* the difficult places choose first */
-    for (const id of ['ceiling', 'cards', 'chat', 'windows', 'things', 'panel', 'box', 'sidebar', 'floor']) {
+    const seats = 'ceiling cards chat windows things nodes panel box sidebar minimap floor'.split(' ');
+    for (const id of seats) {
       if (!on.includes(id)) continue;
       const i = left.findIndex(p => (id === 'ceiling' ? p.hang : ['chat', 'cards'].includes(id) ? p.moves.fly : true));
       if (i >= 0) sits[id] = left.splice(i, 1)[0];
@@ -236,11 +237,12 @@ export function createSettings(kit) {
         pick('tidy', t('tidy'), minutesOr),
         pick('sleep', t('sleep'), minutesOr),
         tick('hunger', t('hunger')),
+        tick('wishes', t('wishes')),
         tick('bubbles', t('bubbles')),
         tick('eyes', t('eyes')),
         kit.types !== false && tick('company', t('company')),
         kit.shakes !== false && tick('shake', t('shake'), t('shakeHelp')),
-        !kit.alone && slide('helpers', t('helpers'), MAX_HELPERS),
+        !kit.alone && kit.helpers !== false && slide('helpers', t('helpers'), MAX_HELPERS),
         s.rival?.here && h(Switch, { label: t('rival'), help: t('rivalHelp'), off, on: s.rival.on, set: x => s.rival.turn(x) }),
       ],
       sound: () => [

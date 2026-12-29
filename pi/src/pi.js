@@ -111,6 +111,7 @@ function start(ctx, tui) {
     openPage(url);
     ctx.ui.notify(`Opened in your browser: ${url}`, 'info');
   };
+  for (const p of player.packs) p.loose = true; // a scene behind somebody would hide the messages
   const stage = player.createStage({
     packs: player.packs,
     key: `pi-${NAME}`,
@@ -118,6 +119,7 @@ function start(ctx, tui) {
     letters: letters(),
     density: 1,
     still: () => false,
+    clouds: false,
     screens: () =>
       deep().map(q => {
         const [w, h] = grain();

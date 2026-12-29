@@ -5,6 +5,7 @@ const { lerp } = kit, SNOWY = ['winter', 'santa', 'beanie'], LOOKS = own.SLOTS;
 const SOLO = { feather: (f, o) => { const l = kit.layer(); kit.feather(l, 36, 25, 0, o); return l; } };
 const KIDS = ['yellow', 'grey', 'gold', 'pink', 'blue'];
 Object.assign(own, {
+  wish: { act: 'honk', pic: 'honk-25' }, // what only he wishes for
   about: 'A goose. He knows what he did', inspiredBy: 'Desktop Goose and Untitled Goose Game', feet: { x: 38 + LEFT, y: GROUND + 1 + TOP }, body: { seat: 5, w: 38, h: 36, over: 8, reach: 30 }, turn: 'flip', faces: -1,
   anims: kit.infoOf(), draw: (id, f, o) => (SOLO[id] ? SOLO[id](f, o) : kit.frame(id, f, o)), intro: kit.introOf, outro: kit.outroOf, undo: true, stands: id => ANIM[id]?.at && 38 - ANIM[id].at[0], fps: id => ANIM[id]?.fps || RATE,
   gaze: { speed: 9, patience: 12 }, // how it looks at the pointer, see player/gaze.js
@@ -28,6 +29,7 @@ Object.assign(own, {
   thing: (id, o) => kit.as(o, () => kit.crop(l => kit.ITEMS[id](l, 30, 50))),
   lifts: { run: 3, at: 18 },                                                       // his take-off: runs from frame 3, in the air from 18
   blamed: true, pranks: { chase: 4, wake: 3, fish: 3, hat: 3 }, loves: ['rain'], grabs: .34,                               // what he starts with the others, and how far into `snatch` he has it
+  stages: { singin: { scene: 'wetstreet', up: [2, 16], down: [142, 158] }, kong: { scene: 'skyline', up: [2, 18], down: [148, 166] }, nils: { scene: 'north', up: [2, 16], down: [158, 174], moves: [32, 54, 132, 154] }, joust: { scene: 'lists', up: [2, 16], down: [134, 150] }, wingman: { scene: 'deck', up: [2, 16], down: [124, 140] } },   // the scenes behind his easter eggs (player/staged.js)
   copies:    { 'cobble:sword': 'steal-sword', 'rollo:magic': 'steal-magic', 'moby:orchestra': 'steal-opera', 'bruno:zen': 'steal-zen' },   // whose easter egg he has a version of his own of, after he has watched it
   /* the nest that stays on the page when he gets up, see player/spot.js: how he builds it, sits in it, takes it apart, and gets somebody out of it */
   spot: { ...kit.NEST, build: 'nest', sits: ['nest', 'brood'], apart: 'unnest', torn: kit.torn, pic: kit.nestPic, left: kit.nestLeft, name: 'A nest',
@@ -45,6 +47,7 @@ Object.assign(own, {
   mouth: [21, 32],
   swim: { id: 'walk', deep: 9 },                                                                     // when the page is under water (player/water.js)
   watches: { notice: ['flap', '!'], warn: ['honk'], ouch: ['ruffle'], blame: ['stare', 'Not me!'], gotcha: ['proud', 'Ha!'], laugh: ['party'] }, // what it does while others are on stage
+  games: { hand: 'late', cheats: true, glad: 'sniggers', sad: 'sulk', bite: [24, 17, 7] }, // when it plays with you, see mascots/README.md
   onlooker: { wakes: 0.2, nosy: 0.95, shy: 0.35, own: ['preen', 'oneleg'] }, // while others are on stage: first there, and as close as it gets
   crowd: { kong: 'scared', scream: 'scared', knife: 'scared', roll: 'dance', flappy: 'laugh', wall: 'laugh', sling: 'laugh', crate: 'scared', choir: 'dance' }, // how the others take his easter eggs
   recalls: { odds: .5, lines: ['Oh. Right. Wings.', 'I can FLY?', 'Meant to do that.', 'Nearly forgot.'] },    // thrown, he sometimes remembers what the wings are for
