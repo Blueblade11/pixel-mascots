@@ -115,6 +115,15 @@ export function createGuests({ world, layer, letters }) {
       else await Promise.race([l.walk(clamp(l.x + far, x0 + 10, Math.max(x0 + 10, x1 - 10))), wait(9000)]);
     }
   }
+  /* also in the middle of a stroll: somebody waits for it */
+  function does(l, what, again = true) {
+    if (!l.alive || l.leaving) return;
+    if (l.lift) return again && setTimeout(does, 450, l, what, false);
+    if (what === 'jump') return l.hop(34);
+    const was = l.state;
+    l.set('happy');
+    setTimeout(() => l.alive && l.state === 'happy' && l.set(l.moves.length ? was : 'resting'), what === 'dance' ? 3500 : 1600);
+  }
   function bye(g) {
     if (g.gone) return;
     g.gone = now();
@@ -260,14 +269,7 @@ export function createGuests({ world, layer, letters }) {
       wild = [...wild.filter(q => t - q.t < TOGETHER && q.name !== name), { t, name }];
       const join = wild.length >= 3 ? [...all].filter(g => !g.falls && !g.gone) : mine;
       if (wild.length >= 3) wild = [];
-      for (const { l } of join) {
-        if (l.moves.length) continue;
-        if (what === 'jump') l.hop(34);
-        else {
-          l.set('happy');
-          setTimeout(() => l.alive && l.state === 'happy' && l.set('resting'), what === 'dance' ? 3500 : 1600);
-        }
-      }
+      for (const { l } of join) does(l, what);
     },
     get names() {
       return [...all].filter(g => g.name && !g.gone).map(g => g.name.trim());
