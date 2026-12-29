@@ -7,6 +7,7 @@ import { isKept } from '../../player/kept.js';
    wire or sits in something */
 const BEST = {
   gus: {
+    wall: ['dizzy', 20],
     scream: ['scream', 81],
     reeds: ['reeds', 46],
     golden: ['golden', 54],
@@ -26,6 +27,7 @@ const BEST = {
     wire: [],
   },
   bruno: {
+    wall: ['hearts', 20],
     yuzus: ['yuzus', 121],
     trojan: ['trojan', 108],
     flock: ['sneeze', 20],
@@ -35,6 +37,7 @@ const BEST = {
   },
   cobble: { saber: ['saber', 37], chase: ['run', 58], boulder: ['boulder', 41] },
   moby: {
+    wall: ['dizzy', 28],
     lonely: ['sink', 49],
     birds: ['birds', 66],
     balloon: ['balloon', 76],
@@ -43,6 +46,7 @@ const BEST = {
     snowwhale: ['snowwhale', 62],
   },
   brick: {
+    wall: ['knock', 14],
     kiln: ['kiln', 130],
     igloo: ['igloo', 122],
     oz: ['oz', 124],
@@ -53,6 +57,7 @@ const BEST = {
     thinker: ['thinker', 136],
   },
   nimbo: {
+    wall: ['dizzy', 20],
     thumbs: ['thumbs', 89],
     hamster: ['hamster', 41],
     snake: ['scared', 38],
@@ -63,6 +68,7 @@ const BEST = {
     goblins: ['goblins', 164],
   },
   nook: {
+    wall: ['dizzy', 20],
     sudo: ['sudo', 112],
     football: ['football', 69],
     balcony: ['balcony', 151],
@@ -247,10 +253,11 @@ export function worth(m, only) {
   }
   const sum = seen.size * 16,
     group = m.on?.kind === 'group',
-    dull = c => DULL.test(c.anim) || (ASLEEP.test(c.anim) && m.on.id !== 'lullaby'),
+    /* 1 for somebody who does something, less for one who only stands there, nothing for one who sleeps */
+    does = c => (ASLEEP.test(c.anim) && m.on.id !== 'lullaby' ? 0 : DULL.test(c.anim) ? 0.35 : 1),
     /* whoever it is about counts as much as all of them, so it isn't the moment they wave at each other before it begins */
     lead = x.who.find(c => c.id === m.on?.by),
-    busy = group ? (x.who.filter(c => !dull(c)).length / x.who.length + (lead && !dull(lead) ? 1 : 0)) / 2 : 1,
+    busy = group ? (x.who.reduce((n, c) => n + does(c), 0) / x.who.length + (lead ? does(lead) : 0)) / 2 : 1,
     good = x.who.length ? x.who.filter(p => p.good).length / x.who.length : 1,
     fits = Math.min(1, (group ? WIDE : SMALL) / (c - a), HIGH / (d - b));
   return (
@@ -262,6 +269,7 @@ export function worth(m, only) {
     fits ** 2 *
     (group ? 1.1 - Math.min(1, Math.max(0, ...Object.values(hidden(x.parts)).map(([a, b]) => Math.max(a, b)))) : 1) *
     (group && m.on.id === 'tower' ? ((d - b) / 40) ** 3 : 1) * // the higher the better
+    (group && m.on.id === 'carol' && !m.said ? 0.2 : 1) * // while they sing, not how they cheer afterwards
     (isBest(m, x.who[0]) ? 99 : 1)
   );
 }
@@ -280,7 +288,7 @@ export function pick(list, only) {
     const what = m => m.crew.find(c => c.id === on.by)?.anim,
       before = what(list[from]),
       after = list.findIndex((m, i) => i > from && i <= to && what(m) !== before);
-    if (before !== on.id && after > 0) from = after;
+    if (before !== on.id && before !== bestOf(on.by, on.id)?.[0] && after > 0) from = after;
   } else from = list.findIndex(m => last.t - m.t < 1500);
   let at = to,
     best = -1;

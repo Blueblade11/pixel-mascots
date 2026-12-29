@@ -1,8 +1,8 @@
 /* The front page: a house with somebody in each room. Everything is drawn in the pixels the mascots are drawn in, and each
    of those is a whole number of pixels of the screen. */
-import { room, workshop } from './rooms.js?v=132';
-import { OVER, cloud, earth, kerb, outside, plan, roof, shop, street, walls } from './outside.js?v=132';
-import { INK, Picture, hash, tones } from './pixels.mjs?v=132';
+import { room, workshop } from './rooms.js?v=133';
+import { OVER, cloud, earth, kerb, outside, plan, roof, shop, street, walls } from './outside.js?v=133';
+import { INK, Picture, hash, tones } from './pixels.mjs?v=133';
 
 const $ = id => document.getElementById(id),
   all = q => [...document.querySelectorAll(q)],
@@ -210,13 +210,23 @@ function answer(e, wait) {
   if (!p) return;
   setTimeout(() => {
     if (p.dead || !p.world) return;
-    p.go(() => p.act('hello'));
     e.querySelector('.hi')?.remove();
     const hi = Object.assign(document.createElement('span'), { className: 'hi', textContent: ANSWERS[e.dataset.id] });
     e.append(hi);
-    const half = hi.offsetWidth / 2 + 4;
-    hi.style.left = `${Math.max(half, Math.min(e.clientWidth - half, p.x))}px`;
-    setTimeout(() => hi.remove(), 2800);
+    /* whoever was out comes in first, and the words come along */
+    const half = hi.offsetWidth / 2 + 4,
+      follow = () => {
+        if (!hi.isConnected) return;
+        hi.style.left = `${Math.max(half, Math.min(e.clientWidth - half, p.x))}px`;
+        requestAnimationFrame(follow);
+      };
+    follow();
+    let last = setTimeout(() => hi.remove(), 8000);
+    p.go(() => {
+      clearTimeout(last);
+      last = setTimeout(() => hi.remove(), 2800);
+      return p.act('hello');
+    });
   }, wait);
 }
 /* pressed before anybody has moved in, it is answered as soon as they have */
