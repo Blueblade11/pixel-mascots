@@ -17,7 +17,7 @@ Object.assign(own, {
   pace: { id: 'pace', speed: ANIM.pace.speed },
   moves: Object.fromEntries([['walk'], ['run'], ['flee', { hidden: true }], ['carry'], ['sneak'], ['fly', { level: 2 }], ['glide', { hidden: true }], ['skate', { wear: SNOWY, ice: true }]].map(([k, more]) => [k, { id: k, speed: ANIM[k].speed, ...more }])),
   mishap: { odds: .05, level: 2, play: MISHAP },
-  cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [27, 23], word: 'SNIP', tell: 'tuts' },
+  cuts: { play: 'steal-wire', bites: [24, 40, 56], at: [28, 13], word: 'SNIP', tell: 'tuts' },
   pranks: { glove: 5, halves: 5, returns: 5 }, loves: ['rain'], // what he starts with the others, see player/gentleman.js
   foods: [{ id: 'bread', name: 'Bread', eat: 'eat' }, { id: 'peas', name: 'Peas', eat: 'eat-peas' }, { id: 'sandwich', name: 'Cucumber sandwich', eat: 'eat-sandwich' }, { id: 'tart', name: 'Cherry tart', eat: 'eat-tart', rarity: 'common' }],
   things: [
