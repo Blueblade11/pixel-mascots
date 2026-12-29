@@ -104,7 +104,7 @@ Our take on what people who use ComfyUI are fond of: a fennec, and mostly ears. 
 
 <p><img src="mascots/noodle/gifs/wire.gif" width="190" alt="Eating a wire"> <img src="mascots/noodle/gifs/harp.gif" width="190" alt="Playing the harp"> <img src="mascots/noodle/gifs/castle.gif" width="190" alt="Building a sandcastle"></p>
 
-There are 163 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/noodle/gifs).
+There are 164 animations, each also a GIF in [`mascots/noodle/gifs/`](mascots/noodle/gifs).
 
 ## Your own
 

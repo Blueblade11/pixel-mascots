@@ -104,7 +104,7 @@ ComfyUI を使う人たちに愛されているものを、私たちなりに描
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="ワイヤーを食べる"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="ハープをひく"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="砂のお城を作る"></p>
 
-アニメーションは 163 種類あり、どれも [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) に GIF があります。
+アニメーションは 164 種類あり、どれも [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) に GIF があります。
 
 ## 自分のマスコット
 

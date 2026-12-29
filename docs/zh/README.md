@@ -104,7 +104,7 @@
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="吃电线"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="弹竖琴"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="堆沙堡"></p>
 
-共有 163 个动画，每个在 [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) 里也有 GIF。
+共有 164 个动画，每个在 [`mascots/noodle/gifs/`](../../mascots/noodle/gifs) 里也有 GIF。
 
 ## 你自己的
 

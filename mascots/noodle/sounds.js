@@ -125,6 +125,7 @@
       ...Object.fromEntries(['eat', 'eat-pancake', 'eat-melon', 'eat-popcorn'].map(a => [a, meal])),
       'eat-noodles': { 9: 'noodle', 30: 'chew', 45: 'noodle', 66: 'chew', 81: 'noodle', 104: 'chew', 118: 'glad' },
       'eat-cricket': { 12: 'nose', 26: 'cricket', 54: 'hop', 62: 'munch', 72: 'chew', 84: 'chew', 94: 'glad' },
+      'eat-pear': { 6: 'nose', 12: 'squeal', 29: 'flap', 37: 'flap', 53: 'whoosh', 82: 'munch', 88: 'chew', 106: 'munch', 114: 'chew', 128: 'glad' },
       drink: { 12: 'slurp', 28: 'slurp', 44: 'slurp', 60: 'slurp', 80: 'drip', 88: 'glad' },
       tummy: { 8: 'tummy', 38: 'what' },
       hungry: { 24: 'nose', 38: 'nose', 52: 'nose', 66: 'sorry' },

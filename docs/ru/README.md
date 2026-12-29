@@ -104,7 +104,7 @@ Moby за работой в DeepSeek Harness. Твои собственные м
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Ест провод"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Играет на арфе"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Строит замок из песка"></p>
 
-Анимаций: 163, каждая есть и в виде GIF в [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+Анимаций: 164, каждая есть и в виде GIF в [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
 
 ## Свои маскоты
 

@@ -104,7 +104,7 @@ Nuestra versión de algo a lo que tiene cariño la gente que usa ComfyUI: un fé
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Se come un cable"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Toca el arpa"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Hace un castillo de arena"></p>
 
-Hay 163 animaciones, cada una también como GIF en [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+Hay 164 animaciones, cada una también como GIF en [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
 
 ## Las tuyas
 

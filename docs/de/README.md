@@ -104,7 +104,7 @@ Unsere Version von dem, was Leute mit ComfyUI gern haben: ein Fennek, und vor al
 
 <p><img src="../../mascots/noodle/gifs/wire.gif" width="190" alt="Frisst einen Draht"> <img src="../../mascots/noodle/gifs/harp.gif" width="190" alt="Spielt Harfe"> <img src="../../mascots/noodle/gifs/castle.gif" width="190" alt="Baut eine Sandburg"></p>
 
-Es gibt 163 Animationen, jede auch als GIF in [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
+Es gibt 164 Animationen, jede auch als GIF in [`mascots/noodle/gifs/`](../../mascots/noodle/gifs).
 
 ## Deine eigenen
 
