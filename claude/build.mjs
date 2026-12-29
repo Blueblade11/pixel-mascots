@@ -42,6 +42,7 @@ export async function claude(ids) {
     setup(b) {
       b.onResolve({ filter: /^mascots$/ }, () => ({ path: 'mascots', namespace: 'mascots' }));
       b.onResolve({ filter: /^\.\/addons\.js$/ }, () => ({ path: at('claude/src/no-addons.js').pathname }));
+      b.onResolve({ filter: /^\.\/cakes\.js$/ }, () => ({ path: './cakes.js', external: true }));
       b.onResolve({ filter: /^\.\/pack-\w+\.js$/ }, a => ({ path: a.path, external: true }));
       b.onLoad({ filter: /.*/, namespace: 'mascots' }, () => ({
         resolveDir: at('player/').pathname,
@@ -106,6 +107,8 @@ for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); 
   }
   const many = files.outputFiles.length - Object.keys(PARTS).length;
   if (Object.keys(out).filter(f => !/pack-/.test(f)).length !== many) throw new Error('two chunks have the same name');
+  /* the birthday cakes too, or what everybody shares would be over that */
+  out['claude/hooks/cakes.js'] = await text({ bundle: true, entryPoints: [at('player/cakes.js').pathname] });
   /* Claude Code reads this one to see what the mod does, so these stay as they were written, except for the version */
   const { version } = JSON.parse(read('claude/package.json'));
   for (const f of ['register', 'panel', 'land', 'letters', 'mail', 'open', 'shelf'])

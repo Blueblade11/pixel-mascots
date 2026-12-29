@@ -244,7 +244,7 @@ export function menuOf(s, pet) {
         plain: pack.wear[0].id,
         level: levelOf(own.xp),
         part: Math.round(progress(own.xp) * 100) / 100,
-        mood: `${settings.hunger ? `${t(hungry(own, settings) ? 'peckish' : 'content')} ` : ''}${t('stats', { fed: own.n.feed || 0, played: own.n.play || 0, days: own.days || 1 })}`,
+        mood: `${settings.hunger ? `${t(hungry(own, settings) ? 'peckish' : 'content')} ` : ''}${t('stats', { fed: own.n.feed || 0, played: own.n.play || 0, days: own.days || 1 })}${own.since ? ` ${t('since', { day: medalDay(own.since) })}` : ''}`,
         racks: Object.fromEntries(['head', 'neck', 'hand', 'full'].map(k => [k, pack.slotNames?.[k] || t(`wear_${k}`)])),
         foods: goods(s, pack, own, 'foods', f => ({
           left: own.snacks[f.id] || 0,

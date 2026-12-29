@@ -88,6 +88,7 @@ async function begin() {
     elsewhere: away,
     snail: { runsOn: 30, hush: () => focus.on },
     stories: { hush: () => focus.on },
+    hush: () => focus.on || locked || !!desk.now?.full, // no birthday over a film either
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
     heard: () => !locked && !!desk.now?.at && !desk.now.full,
