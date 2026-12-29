@@ -75,10 +75,10 @@ async function film(name) {
   const from = await page.evaluate(() => performance.now());
   for (let i = 0; i < frames; i++) {
     if (i === began) await page.evaluate(take.start);
-    await on(1040 / fps);
+    await on(1000 / fps);
     await page.screenshot({ path: join(dir, String(i).padStart(5, '0') + '.png'), omitBackground: !!take.clear });
   }
-  const sound = await page.evaluate(([a, b]) => window.tape(a, b), [from, from + (frames / fps) * 1040]);
+  const sound = await page.evaluate(([a, b]) => window.tape(a, b), [from, from + (frames / fps) * 1000]);
   writeFileSync(join(out, `${name}.wav`), wav(Buffer.from(sound, 'base64')));
   await page.close();
 }
