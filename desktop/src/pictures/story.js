@@ -1,8 +1,9 @@
 /* The story in the book. The torn map is the page: it lies across both of them and grows with every piece, and whoever found one
    stands on it as a sticker. */
 import { BOX, HOARD, OPEN } from '../../../player/story-art.js';
-import { GREEN, INK, PAGE, SOFT, drawn, label, open, ribbon, soft, spot, under } from './book.js';
+import { GREEN, INK, PAGE, SOFT, drawn, label, open, ribbon, soft, spot, turn, under } from './book.js';
 import { DARK, box, dots, make, title } from './grid.js';
+import { ISLANDS } from './islands.js';
 import { H, W, mapOf } from './map.js';
 
 const AT = [PAGE.x + 9, PAGE.y + 9], // where the map lies
@@ -18,8 +19,9 @@ const AT = [PAGE.x + 9, PAGE.y + 9], // where the map lies
     [452, 226],
     [520, 288],
   ];
+const seatsOf = id => ISLANDS[id].seats || SPOTS;
 /* on which page of both that is */
-export const SIDES = SPOTS.map(([a]) => (AT[0] + a < MID ? 0 : 1));
+export const sidesOf = id => seatsOf(id).map(([a]) => (AT[0] + a < MID ? 0 : 1));
 /* how they stand there. Everybody else just stands */
 const POSES = {
   cobble: ['wave', 20],
@@ -136,8 +138,8 @@ const paper = (x, a, y, w, h) => {
 };
 
 /* parts: what has been told, in order, the end as well: { day, pack, wear, colour, take, name, fresh }, take: its picture in the
-   book   words: { map, title, lines, count, scribble } */
-export function* storyPages({ parts, pieces, words, half, news }, t) {
+   book   words: { map, title, lines, count, scribble }   turns: is there a map before it, and one after it */
+export function* storyPages({ parts, pieces, words, half, news, id = 'map', turns = [] }, t) {
   const p = yield* open('stories', t, half, news),
     { x } = p,
     [a, y] = AT,
@@ -147,13 +149,15 @@ export function* storyPages({ parts, pieces, words, half, news }, t) {
     outline(x);
     if (n < 4) pencil(x, 'ask', 516, 40);
   }
-  x.drawImage(mapOf(n, words.map), a, y);
+  x.drawImage(mapOf(n, words.map, id), a, y);
   if (!half) bend(x);
   parts.forEach(({ day, pack, wear, colour, take, name, fresh }, i) => {
-    const [u, v] = SPOTS[i],
+    const [u, v] = seatsOf(id)[i],
       [l, top, w, h] = sticker(
         x,
-        ...((c, fa, fy) => [c, a + u, y + v, fa, fy])(...(pack ? standing(pack, wear, colour) : chest())),
+        ...((c, fa, fy) => [c, a + u, y + v, fa, fy])(
+          ...(pack ? standing(pack, wear, colour) : ISLANDS[id].treasure?.() || chest()),
+        ),
       );
     tag(p, i + 1, day, a + u - 24, y + v + 5, i === n - 1);
     if (take) spot(p, { take }, Math.min(l, a + u - 24), top, Math.max(w, 47), h + 22, name);
@@ -162,7 +166,7 @@ export function* storyPages({ parts, pieces, words, half, news }, t) {
   if (whole) {
     /* the map takes all the room, so there is only a strip for it at the bottom */
     const w = 236,
-      q = a + W - 14 - w;
+      q = a + W - (turns[1] ? 44 : 14) - w; // the corner is there to turn the page
     paper(x, q, y + 314, w, 18);
     p.small(words.lines.join(' '), q + w / 2, y + 326, { colour: INK, size: 9.2, align: 'center', most: w - 12 });
   } else {
@@ -180,6 +184,7 @@ export function* storyPages({ parts, pieces, words, half, news }, t) {
   }
   /* the map lies over the ribbon, only where one page is shown it hangs beside it */
   if (half) ribbon(p, GREEN);
-  p.first = SIDES[n - 1]; // where the latest is
+  turn(p, turns, t, news);
+  p.first = sidesOf(id)[n - 1]; // where the latest is
   return p;
 }
