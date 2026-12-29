@@ -410,12 +410,14 @@ try {
   const typed = (await ask()).typed;
   await page.run(() => (document.querySelector('.pxm-name').focus(), document.querySelector('.pxm-name').select()));
   await tell('keys Pebble');
-  await wait(500);
-  check(
-    'you can type a name',
-    (await page.run(() => pixelMascots.store.nameOf('cobble'))) === 'Pebble',
-    await page.run(() => pixelMascots.store.nameOf('cobble')),
-  );
+  /* a slow machine takes a while for six letters */
+  const named = async name => {
+    const is = () => page.run(() => pixelMascots.store.nameOf('cobble'));
+    await until(async () => (await is()) === name, 5000);
+    return is();
+  };
+  const name = await named('Pebble');
+  check('you can type a name', name === 'Pebble', [name, await page.run(() => document.querySelector('.pxm-name')?.value)]);
   /* it stays where it opened, whatever goes on around it: looked at in every picture the page draws */
   await page.run(() => {
     window.stood = new Set();
@@ -459,7 +461,7 @@ try {
   await page.run(() => document.querySelector('.pxm-name').select());
   await tell('keys Boulder');
   await wait(500);
-  check('a click into it, and you can type again', (await page.run(() => pixelMascots.store.nameOf('cobble'))) === 'Boulder');
+  check('a click into it, and you can type again', (await named('Boulder')) === 'Boulder');
   await page.run(() => pixelMascots.store.show(null));
   await wait(900);
   const last = await ask();
