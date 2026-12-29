@@ -51,20 +51,38 @@ const shot = name => tell(`shot ${path.join(out, `games-${++n}-${name}.png`)}`),
       q,
       text,
     ),
-  click = async (q, text) => {
+  click = async (q, text, rest = 250) => {
     const p = await until(() => spot(q, text), 5000);
     if (!p) return check(`there is ${q} ${text || ''}`, false);
     await go(...p);
-    await wait(250);
+    await wait(rest);
     await tell('down');
     await wait(60);
     await tell('up');
   },
   on = () => page.run(() => pixelMascots.store.world.games.on?.id || ''),
+  why = () => page.run(() => pixelMascots.store.world.games.ended),
   count = id => page.run(id => pixelMascots.store.save.pets[id].n?.played || 0, id),
   /* over its head and through the small menu, the way you would */
   play = async (id, name, face) => {
-    const p = await until(() => page.run(id => (p => !p.busy && [p.x, p.y - p.high / 2])(pixelMascots.store.pet(id)), id), 15000);
+    /* nobody stands in front of it, or the click is theirs, and both are where they mean to be */
+    const p = await until(
+      () =>
+        page.run(id => {
+          const { store } = pixelMascots,
+            p = store.pet(id),
+            q = store.world.pets.find(q => q !== p);
+          if (p.busy || q?.busy) return null;
+          if (!q || Math.abs(q.x - p.x) > q.half + p.half + 60) return [p.x, p.y - p.high / 2];
+          q.go(() => q.walk(innerWidth * (p.x > innerWidth / 2 ? 0.15 : 0.85))); // there is room, on a small screen too
+          return null;
+        }, id),
+      30000,
+    );
+    if (!p) {
+      const at = () => pixelMascots.store.world.pets.map(q => [q.id, Math.round(q.x), Math.round(q.half), q.busy, q.status]);
+      return check(`${id} is free, with nobody in front`, false, await page.run(at));
+    }
     await go(...p);
     await wait(300);
     await page.run(id => {
@@ -114,12 +132,16 @@ try {
       if (!i) await shot('rps-hands');
       await wait(500);
       await page.run((free, i) => (document.querySelectorAll(free)[(i * 2) % 3].id = `choice${i}`), free, i);
-      await click(`#choice${i}`);
+      /* now and then you think about it, with the pointer at rest: the click is no typing */
+      await click(`#choice${i}`, '', i % 2 ? 250 : 1900);
       await wait(900);
       if (!i) await shot('rps-shown');
       await until(async () => !(await spot(free)), 2000);
     }
-    check('it is played to its end', !!(await until(async () => !(await on()), 15000)) && (await count('gus')) === 1);
+    check('it is played to its end', !!(await until(async () => !(await on()), 15000)) && (await count('gus')) === 1, [
+      await count('gus'),
+      await why(),
+    ]);
     await wait(2500);
   }
   if (only.includes('catch')) {
@@ -141,7 +163,7 @@ try {
       if (Date.now() - t0 > 7000 && !fs.existsSync(path.join(out, 'games-catch.png')))
         await tell(`shot ${path.join(out, 'games-catch.png')}`);
     }
-    check('and is over after a while', !(await on()) && (await count('bruno')) === 1);
+    check('and is over after a while', !(await on()) && (await count('bruno')) === 1, [await count('bruno'), await why()]);
     await wait(3000);
   }
   if (only.includes('sneak')) {
@@ -169,7 +191,7 @@ try {
         await put(at[0] + (to[0] - at[0]) * k, at[1] + (to[1] - at[1]) * k);
       }
     }
-    check('and ends', !(await on()) && (await count('gus')) === was + 1);
+    check('and ends', !(await on()) && (await count('gus')) === was + 1, [was, await count('gus'), await why()]);
     await wait(4000);
   }
   if (only.includes('window')) {
