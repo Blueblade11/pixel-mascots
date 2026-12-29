@@ -4,6 +4,7 @@
 
 - New: Dunk, a mallard with manners and the cousin of Gus. He bows, he knocks, he has tea, plays the violin, and gives back what Gus took. He has 32 secrets, 41 looks (one of them a real devil), a river and a parlour to stand in, and three scenes against Gus: a duel with a glove, a slice of bread that is to be shared fairly, and a shoe that finds its way home. Gus wins most of them. Dunk stays polite.
 - **Put Gus's nest where you want it.** Drag it by its rim onto any other edge: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
+- Fixed: whoever sat in Gus's nest stayed up in quiet hours. Now they get out of it and hide like everybody else.
 
 ## 1.5.0 — 2026-12-29
 
