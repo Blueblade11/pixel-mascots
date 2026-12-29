@@ -20,8 +20,8 @@ const { data, ps, tell, launch, connect } = begin({
 });
 let app = null,
   page = null;
-/* Linux switches its consoles with Ctrl, Alt and an F key */
-const [AWAY, KEEP] = process.platform === 'linux' ? ['J', 'K'] : ['F11', 'F12'];
+/* Linux switches its consoles with Ctrl, Alt and an F key, and a Mac may keep F11 for itself */
+const [AWAY, KEEP] = process.platform !== 'win32' ? ['J', 'K'] : ['F11', 'F12'];
 /* asked at its door: under Wayland the one that runs isn't the one that was started */
 const gone = () =>
   fetch('http://127.0.0.1:9336/json').then(

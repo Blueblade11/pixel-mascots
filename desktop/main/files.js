@@ -51,6 +51,7 @@ export const cleanOwn = raw => {
     frameAt:
       Array.isArray(s.frameAt) && s.frameAt.length === 2 && s.frameAt.every(Number.isFinite) ? s.frameAt.map(Math.round) : null,
     asked: yes('asked', false), // whether they may
+    stays: yes('stays', false), // on a Mac: it isn't to be moved into the folder of the programs
     pointer: yes('pointer', false), // Gus may fly off with it
     tools: Object.fromEntries(TOOLS.map(x => [x, name(s.tools?.[x])])), // who works for which coding tool, '' for the usual one
     keys: { away: key(s.keys?.away), keep: key(s.keys?.keep) }, // shortcuts, none from the start
