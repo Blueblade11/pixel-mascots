@@ -8,6 +8,7 @@ import { BoxRenderable } from '@opentui/core';
 import { Plugin } from '@opencode/plugin/tui';
 import { createSheet } from './blocks.js';
 import { FREE } from './cut.js';
+import { folder } from './folder.js';
 import { createGround, depths, messagesOf, pageOf, sidebarOf, under } from './ground.js';
 import { player as load } from './load.js';
 import { createSignals } from './signals.js';
@@ -15,6 +16,7 @@ import { NOTES, hearNews, ownEntry } from './news.js';
 import { openPage } from './open.js';
 import { painter } from './paint.js';
 import { createPixels } from './pixels.js';
+import { say } from '../../plugin/src/words.js';
 import { createCare } from './terminal-care.js';
 import { createPanel } from './terminal-panel.js';
 
@@ -136,6 +138,8 @@ export default Plugin.define({
         return true;
       },
     });
+    /* the book of moments, once they are there */
+    let slides = null;
     const panel = createPanel({
       ctx,
       player,
@@ -147,6 +151,7 @@ export default Plugin.define({
       update: () => update(),
       notes: () => visit(NOTES),
       open: url => visit(url),
+      slides: () => slides,
     });
 
     const care = createCare({
@@ -409,6 +414,8 @@ export default Plugin.define({
           panel.show('care');
         }
       }
+      if (!slides && stage.store?.world)
+        slides = player.createSlides({ store: stage.store, t: say, dir: folder(undefined, undefined, 'terminal-book') });
       if (news && stage.store?.world) {
         hearNews(stage.store, news);
         news = null;
@@ -482,6 +489,7 @@ export default Plugin.define({
       if (saved) keep();
       for (const end of ends) end?.();
       for (const b of hosts) b.isDestroyed || b.destroy();
+      slides?.stop();
       stage.stop();
       pixels.stop();
     };

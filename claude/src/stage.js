@@ -251,7 +251,7 @@ function others(t) {
       store.receive('settings', settings.on && !store.settings.on ? { ...settings, pets: oneByOne(settings.pets) } : settings);
     if (save) {
       store.receive('save', save);
-      book.refresh();
+      book.stand.refresh();
       const now = JSON.parse(JSON.stringify(store.save));
       if (plain(now) !== plain(save)) tell({ kept: { save: now } });
     }
@@ -434,7 +434,7 @@ function beat(surface) {
   if (stale && t0 - menuAt > 500) {
     stale = false;
     menuAt = t0;
-    tell({ menu: { ...menuOf(store, focus), book: book.menu } });
+    tell({ menu: { ...menuOf(store, focus), book: book.stand.menu } });
   }
   const t1 = performance.now(),
     list = scene(t1),

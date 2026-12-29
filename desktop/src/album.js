@@ -1,6 +1,6 @@
 /* The book on the screen, and the window that keeps a moment. Both are one picture each (pictures/book.js), with buttons over the
    places in it that can be pressed, so the keyboard and a screen reader find them too. */
-import { bestOf, boxOf, pick } from './pick.js';
+import { bestOf, boxOf, pick, picks } from './pick.js';
 import { whose } from './friends.js';
 import * as pictures from './pictures/index.js';
 import {
@@ -898,14 +898,15 @@ export function createAlbum({
   }
 
   /* steps: how a page is drawn, bit by bit. Only a place without a browser takes a break in between */
-  const drawnBy = async steps => {
-    if (!pause) return whole(steps);
-    for (;;) {
-      const { done, value } = steps.next();
-      if (done) return value;
-      await pause();
-    }
-  };
+  const stepped = async (steps, rest) => {
+      if (!rest) return whole(steps);
+      for (;;) {
+        const { done, value } = steps.next();
+        if (done) return value;
+        await rest();
+      }
+    },
+    drawnBy = steps => stepped(steps, pause);
   const drawAny = v =>
     v.shots
       ? drawKeep(v)
@@ -1480,7 +1481,7 @@ export function createAlbum({
     if (v.take) choose(v.take, to);
     go({ ...v, at: to, kept: false });
   };
-  return {
+  const me = {
     View,
     /* for src/flat/book.js, which shows it without a page */
     flat: {
@@ -1507,6 +1508,30 @@ export function createAlbum({
       /* gone from the screen without a word: there was nothing to draw */
       lost: v => go(v.back || null),
     },
+    /* one picture after the other, for a place that is too small for a book (flat/slides.js) */
+    single: {
+      get all() {
+        return [...book.moments].sort((a, b) => a.at - b.at);
+      },
+      /* as it lies on a page: what is printed, and what is in its window */
+      async print(id) {
+        await Promise.all([loaded, pictures.ready()]);
+        const m = book.moments.find(x => x.id === id),
+          f = m && (await film(id));
+        return f ? { laid: lay(m, 'photo'), cut: f.cuts[stillOf(m, f)], box: m.box } : null;
+      },
+      async save(id, moving) {
+        const m = book.moments.find(x => x.id === id),
+          f = m && (await film(id));
+        if (!f) return false;
+        const rec = { ...m, ...f, still: stillOf(m, f) };
+        return desktop.save(await made({ rec, moving }, 'photo'), calledOf({ rec }));
+      },
+      /* the last seconds, without a question */
+      take: () => me.shoot({ shots: [...moments.list], yours: true }),
+      seen: id => change(id, { fresh: false, diary: false }),
+      settle,
+    },
     close,
     get open() {
       return !!view;
@@ -1529,12 +1554,21 @@ export function createAlbum({
     loaded,
     refresh, // another window may have changed it
     /* Somebody took a picture: the best of the last seconds, or the last one. It is written down at once, so nothing is lost when you
-       aren't looking. story: which part of it this is. That one stays, and lies only on the page of the story as something new */
-    async shoot({ by, shots, on, last, first, story }) {
+       aren't looking. story: which part of it this is. That one stays, and lies only on the page of the story as something new.
+       yours: you wanted it, so it doesn't have to ask */
+    async shoot({ by, shots, on, last, first, story, yours }) {
       await Promise.all([loaded, pictures.ready()]);
-      const k = pick(shots, on?.by);
+      const calm = later ? breaks(r => setTimeout(r)) : null,
+        k = await stepped(picks(shots, on?.by), calm);
       if (!k) return null;
-      const r = await filmed({ list: shots, i: last ? shots.length - 1 : k.at, only: on?.by, store, now: new Date(), later });
+      const r = await filmed({
+        list: shots,
+        i: last ? shots.length - 1 : k.at,
+        only: on?.by || (yours && k.on?.by),
+        store,
+        now: new Date(),
+        later,
+      });
       if (!r) return null;
       const { span: _, ...rest } = r,
         { cuts, ms, still, poses, dark, sound, ...plain } = {
@@ -1543,7 +1577,7 @@ export function createAlbum({
           as: 'photo',
           ...(story
             ? { story, name: t(`story_${story}`) }
-            : { fresh: true, diary: true, waits: true, ...(first && { first }), taker: by }),
+            : { fresh: true, diary: true, ...(first && { first }), ...(!yours && { waits: true, taker: by }) }),
         },
         ok = await desktop.store({ ...plain, ms, still, poses, dark, sound, cuts: cuts.map(c => c.toDataURL()) });
       if (!ok) return null;
@@ -1659,4 +1693,5 @@ export function createAlbum({
       return true;
     },
   };
+  return me;
 }

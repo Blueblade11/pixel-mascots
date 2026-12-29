@@ -56,30 +56,65 @@ export function crop(q, x0, y0, x1, y1) {
   return { ...q, x: a, y: b, w: c - a, h: d - b, wide, high, px, key: `${q.key} ${a - q.x} ${b - q.y} ${c - a} ${d - b}` };
 }
 
+/* A terminal has 256 colours for a Sixel picture. When there are more, as in a photo of the album, the group that is furthest apart is
+   cut in two until there are 256 groups, and each is shown as the colour in its middle.
+   Gives [the colours, which of them each one is] */
+export function fewer(px, most = 256) {
+  const often = new Map();
+  for (const v of px) if (v) often.set(v, (often.get(v) || 0) + 1);
+  const all = [...often.keys()];
+  if (all.length <= most) return [all, new Map(all.map((v, i) => [v, i]))];
+  const at = (v, c) => (v >>> (8 * c)) & 255;
+  const group = l => {
+    let wide = -1,
+      by = 0;
+    for (let c = 0; c < 3; c++) {
+      let [a, b] = [255, 0];
+      for (const v of l) [a, b] = [Math.min(a, at(v, c)), Math.max(b, at(v, c))];
+      if (b - a > wide) [wide, by] = [b - a, c];
+    }
+    return { l, wide, by };
+  };
+  const groups = [group(all)];
+  while (groups.length < most) {
+    const i = groups.reduce((best, g, n) => (g.wide > groups[best].wide ? n : best), 0),
+      { l, by } = groups[i];
+    l.sort((a, b) => at(a, by) - at(b, by));
+    const mid = (at(l[0], by) + at(l.at(-1), by)) / 2,
+      cut = l.findIndex(v => at(v, by) > mid);
+    groups.splice(i, 1, group(l.slice(0, cut)), group(l.slice(cut)));
+  }
+  const numbers = new Map();
+  return [
+    groups.map(({ l }, n) => {
+      const sum = [0, 0, 0];
+      let many = 0;
+      for (const v of l) {
+        const k = often.get(v);
+        numbers.set(v, n);
+        many += k;
+        for (let c = 0; c < 3; c++) sum[c] += at(v, c) * k;
+      }
+      return (
+        (0xff000000 | (Math.round(sum[2] / many) << 16) | (Math.round(sum[1] / many) << 8) | Math.round(sum[0] / many)) >>> 0
+      );
+    }),
+    numbers,
+  ];
+}
 /* Sixel: six rows of pixels at a time, one colour after the other. Clear stays clear */
 export function sixel(px, wide, high) {
-  /* a terminal has 256 colours for a picture: when there are more, those that are nearly the same become one */
-  let numbers,
-    mask = 0xffffffff;
-  for (const m of [0xffffffff, 0xfffcfcfc, 0xfff8f8f8, 0xfff0f0f0, 0xffe0e0e0]) {
-    mask = m;
-    numbers = new Map();
-    for (let i = 0; i < px.length && numbers.size <= 256; i++) {
-      const v = (px[i] & m) >>> 0;
-      if (px[i] && !numbers.has(v)) numbers.set(v, numbers.size);
-    }
-    if (numbers.size <= 256) break;
-  }
+  const [colours, numbers] = fewer(px);
   let out = `\x1bP0;1;0q"1;1;${wide};${high}`;
   const part = v => Math.round((v & 255) / 2.55);
-  for (const [v, n] of numbers) out += `#${n};2;${part(v)};${part(v >>> 8)};${part(v >>> 16)}`;
+  colours.forEach((v, n) => (out += `#${n};2;${part(v)};${part(v >>> 8)};${part(v >>> 16)}`));
   for (let y = 0; y < high; y += 6) {
     const rows = new Map();
     for (let j = 0; j < 6 && y + j < high; j++)
       for (let x = 0; x < wide; x++) {
         const v = px[(y + j) * wide + x];
         if (!v) continue;
-        const n = numbers.get((v & mask) >>> 0);
+        const n = numbers.get(v);
         if (!rows.has(n)) rows.set(n, new Uint8Array(wide));
         rows.get(n)[x] |= 1 << j;
       }
