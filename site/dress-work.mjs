@@ -9,7 +9,7 @@ import { blank, bounds, cut, hex, lay } from './workshop-sheet.mjs?v=134';
 /* the room there is, and the spot in it: on top of the head, or at the throat */
 export const FRAME = { head: { w: 44, h: 44, pin: [22, 30] }, neck: { w: 44, h: 42, pin: [22, 8] } };
 /* how far a hat goes down over the top of the head */
-export const DEEP = { gus: 1, dunk: 1, rollo: 0, bruno: 1, moby: 3, nook: 2, cobble: 3, nimbo: 5, brick: 3, mop: 3 };
+export const DEEP = { gus: 1, dunk: 2, rollo: 0, bruno: 1, moby: 3, nook: 2, cobble: 3, nimbo: 5, brick: 3, mop: 5 };
 const LETTERS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+=',
   headOf = id => HEADS[id] || 20,
   deepOf = id => DEEP[id] ?? 2;
