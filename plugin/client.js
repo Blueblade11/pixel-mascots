@@ -17906,7 +17906,55 @@ escue":"Zur Rettung","Be heroes together":"Seid zusammen Helden","One more page"
 und ums Feuer","Sit at the campfire with the others":"Sitze mit den anderen am Lagerfeuer","A nest":"Ein Nest","That is MY nest.":"Das ist MEIN Nest.","Out. Now.":"Raus. Sofort.","\
 I built that. Myself.":"Das habe ich gebaut. Ganz allein.","Excuse me?":"Wie bitte?","Mine.":"Meins.","Still warm. Disgusting.":"Noch warm. Widerlich.","As it should be.":"So gehör\
 t sich das.","Then nobody gets it.":"Dann kriegt es keiner.","My nest, my rules.":"Mein Nest, meine Regeln.","Fine. I have a cushion.":"Gut. Dann habe ich eben ein Kissen.","I can \
-wait.":"Ich kann warten.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
+wait.":"Ich kann warten.","I was just leaving.":"Ich wollte gerade gehen.","Hm. Nobody.":"Hm. Niemand da.","A mallard with manners. He brings back what Gus took":"Eine Stockente mi\
+t Manieren. Er bringt zurück, was Gus genommen hat","At last, a proper pond.":"Endlich ein ordentlicher Teich.",Peas:"Erbsen","Cucumber sandwich":"Gurkensandwich","Cherry tart":"K\
+irschtörtchen","His post":"Seine Post","Long novel":"Langer Roman","Flat stone":"Flacher Stein","Paper boat":"Papierboot","Croquet ball":"Krocketkugel",Brush:"Bürste",Cravat:"Kra\
+wattentuch",Pearls:"Perlen","Bowler hat":"Melone",Cap:"Schirmmütze",Deerstalker:"Deerstalker","Straw boater":"Strohhut",Sparkler:"Wunderkerze","A rose, held with care":"Eine Rose,\
+ vorsichtig gehalten","A frog who likes it there":"Ein Frosch, dem es dort gefällt","Egg cosy":"Eierwärmer","Knotted handkerchief":"Taschentuch mit Knoten","A leaf that fell on h\
+im":"Ein Blatt, das auf ihn gefallen ist","A bat, asleep":"Eine Fledermaus, sie schläft","Bottle of bubbly":"Flasche Sekt","Jack of hearts":"Herzbube","A whole pond":"Ein ganzer T\
+eich",Carrot:"Karotte","Bathing suit of 1900":"Badeanzug von 1900",Scarecrow:"Vogelscheuche",Phantom:"Phantom",Nutcracker:"Nussknacker","Dinner jacket":"Smoking",Tweed:"Tweed","Fly\
+ing ace":"Fliegerass","Swan, one day":"Schwan, eines Tages","The masked mallard":"Der maskierte Erpel","Real devil":"Echter Teufel","Duke with a wig":"Herzog mit Perücke",Mallard:"\
+Stockente","Brown, like his mother":"Braun, wie seine Mutter",Tufted:"Reiherente",Mandarin:"Mandarinente","Play the violin":"Geige spielen","Be the devil for once":"Einmal der Teuf\
+el sein","Dive in":"Hineinspringen","Walk the red carpet":"Über den roten Teppich gehen","Have tea":"Tee trinken","Throw down the glove":"Den Handschuh hinwerfen","Share his bread":"\
+Sein Brot teilen","Bring back what Gus took":"Zurückbringen, was Gus genommen hat","Duck, or rabbit":"Ente oder Hase","An old picture has two answers":"Ein altes Bild hat zwei Ant\
+worten","Made in 1739":"Gebaut 1739","Somebody in France built one that could eat":"Jemand in Frankreich baute eine, die fressen konnte","Lost at sea":"Auf See verloren","A ship lo\
+st a box in 1992, and they are still arriving":"Ein Schiff verlor 1992 eine Kiste, und sie kommen immer noch an","Number seven":"Nummer sieben","There is a game like this at the fa\
+ir":"So ein Spiel gibt es auf dem Jahrmarkt","A dip before breakfast":"Ein Bad vor dem Frühstück","Some people keep it in the bank. He swims in it":"Manche bringen es auf die Ban\
+k. Er schwimmt darin","The name is Dunk":"Mein Name ist Dunk","Shaken, and he would rather not have been":"Geschüttelt, und das wäre er lieber nicht gewesen","She does not say mu\
+ch":"Sie sagt nicht viel","He has met somebody. She is a bit wooden":"Er hat jemanden kennengelernt. Sie ist etwas hölzern","The case of the wet feet":"Der Fall der nassen Füße",
+"Somebody has been here, and left tracks":"Jemand war hier und hat Spuren hinterlassen","The last plane":"Das letzte Flugzeug","There is fog, and somebody has to stay":"Es ist nebl\
+ig, und jemand muss bleiben",Manners:"Manieren","He never goes out without his umbrella":"Ohne seinen Schirm geht er nie aus dem Haus","He went for a swim":"Er ging schwimmen","It \
+is a hot day in Derbyshire":"Es ist ein heißer Tag in Derbyshire","One more song":"Noch ein Lied","The water is rising, and he plays on":"Das Wasser steigt, und er spielt weiter",
+"There was room for two":"Es war Platz für zwei","It is only a door, but it floats":"Es ist nur eine Tür, aber sie schwimmt","The other Dunk":"Der andere Dunk","Even a gentleman \
+has another side. He keeps it in a bottle":"Auch ein Gentleman hat eine andere Seite. Er hat sie in einer Flasche","The dance of the rolls":"Der Tanz der Brötchen","Two forks, two\
+ rolls, and time until dinner":"Zwei Gabeln, zwei Brötchen und Zeit bis zum Essen","A perfectly normal walk":"Ein völlig normaler Gang","There is a ministry for this":"Dafür gibt\
+ es ein Ministerium","No room, no room":"Kein Platz, kein Platz","It is always six o'clock there":"Dort ist es immer sechs Uhr","After you":"Nach dir","There is a puddle in the way\
+ of somebody small":"Eine Pfütze ist jemand Kleinem im Weg","Things fall down":"Dinge fallen herunter","He sits under a tree and thinks of nothing":"Er sitzt unter einem Baum und \
+denkt an nichts","A mistake on the sign":"Ein Fehler auf dem Schild","It is the season for something. But for what?":"Es ist Saison für etwas. Aber wofür?","The most famous photo\
+graph":"Das berühmteste Foto","Something has been seen in the loch":"Im See wurde etwas gesehen","That is the question":"Das ist die Frage","He has an egg, a collar and a great de\
+al to say":"Er hat ein Ei, einen Kragen und sehr viel zu sagen","The wind has turned":"Der Wind hat gedreht","When it does, he takes his umbrella and goes":"Wenn er das tut, nimmt \
+er seinen Schirm und geht","Every day at eleven":"Jeden Tag um elf","It starts at the lift and ends at the fountain":"Es beginnt am Aufzug und endet am Brunnen","Good heavens":"Du \
+meine Güte","Something large and yellow is in the harbour":"Etwas Großes und Gelbes ist im Hafen","Somebody said duck":"Jemand hat Ente gesagt","Higher than ducks go":"Höher, als\
+ Enten fliegen","One of a kind":"Einzigartig","He needs something warm to wear, and a moment":"Er braucht etwas Warmes zum Anziehen und einen Moment","The same, in white":"Dasselbe\
+ in Weiß","Dress him for the snow, and he has company soon":"Zieh ihn für den Schnee an, und bald hat er Gesellschaft","It was a puddle yesterday":"Gestern war es noch eine Pfütz\
+e","He needs something warm to wear, and he should have looked first":"Er braucht etwas Warmes zum Anziehen und hätte vorher hinsehen sollen","When the clock strikes twelve":"Wenn\
+ die Uhr zwölf schlägt","Dress him warmly, and wait until the toys wake up":"Zieh ihn warm an und warte, bis die Spielsachen aufwachen","One, two, three, and bow":"Eins, zwei, dr\
+ei und verbeugen","A duke has to know the steps":"Ein Herzog muss die Schritte kennen","Lost and found":"Fundbüro","Let him bring back your key 5 times":"Lass dir 5-mal deinen Sch\
+lüssel von ihm zurückbringen","Better than bread":"Besser als Brot","Give him 10 helpings of peas":"Gib ihm 10 Portionen Erbsen","Yours sincerely":"Hochachtungsvoll","Give him hi\
+s post 5 times":"Gib ihm 5-mal seine Post","Tea at four":"Tee um vier","Have tea with him 10 times":"Trink 10-mal Tee mit ihm","I beg your pardon":"Ich bitte um Verzeihung","A life\
+ at sea":"Ein Leben auf See","See him with the band, on the door and among the lost ones":"Sieh ihn mit der Kapelle, auf der Tür und unter den Verlorenen","He takes it off to nobo\
+dy":"Er zieht ihn vor niemandem","Every duck on the pond":"Jede Ente auf dem Teich","Dear sir, your goose is in my pond again.":"Sehr geehrter Herr, Ihre Gans ist schon wieder in m\
+einem Teich.","My aunt writes. She has been to a lake.":"Meine Tante schreibt. Sie war an einem See.","They thank me for the shoe. It was no trouble.":"Man dankt mir für den Schuh.\
+ Es war keine Mühe.","With the kindest regards, and one feather.":"Mit den herzlichsten Grüßen und einer Feder.","An invitation! It says to bring no bread.":"Eine Einladung! Man\
+ soll kein Brot mitbringen.","It is from Gus. It says honk.":"Sie ist von Gus. Da steht: Honk.","This came for you. I have not opened it.":"Das kam für dich an. Ich habe es nicht g\
+eöffnet.","I signed for it. I hope that was all right.":"Ich habe dafür unterschrieben. Ich hoffe, das war recht.","Ah yes. Wings.":"Ach ja. Flügel.","I beg your pardon!":"Ich m\
+uss doch sehr bitten!","No harm done.":"Nichts passiert.","That was on purpose, was it?":"Das war Absicht, ja?","Oh?":"Oh?","Pardon me! Behind you!":"Verzeihung! Hinter dir!","Are \
+you hurt?":"Bist du verletzt?","Gus. Really.":"Gus. Also wirklich.","Well played.":"Gut gespielt.","Sir, this cannot go on.":"Mein Herr, so geht das nicht weiter.","I brought a sec\
+ond one.":"Ich habe einen zweiten mitgebracht.","I shall take that as an apology.":"Ich werte das als Entschuldigung.","Would you care for some bread?":"Möchtest du etwas Brot?","\
+Please, have mine as well.":"Bitte, nimm meins auch noch.","Why?":"Warum?","I have time.":"Ich habe Zeit.","Thank you, Gus.":"Danke, Gus.",Gus:"Gus","I believe this is yours.":"Ich\
+ glaube, das gehört dir.","Same time tomorrow.":"Morgen um dieselbe Zeit.","Good heavens.":"Du meine Güte.","Lovely chap. Hardly said a word.":"Netter Kerl. Hat kaum ein Wort ges\
+agt.","Somebody said duck. I said: yes?":"Jemand hat Ente gesagt. Ich sagte: ja, bitte?","One does feel rather small up there.":"Man fühlt sich recht klein dort oben.","I waved. N\
+obody was in.":"Ich habe gewinkt. Es war niemand da.","Oh, a pond!":"Oh, ein Teich!","It was three centimetres deep.":"Er war drei Zentimeter tief."}};var es_default={words:{found:"Has encontrado un secreto: {name}",badge:"Logro: {name}",snack:"Tengo un bocadito: {name}",level:"¡Nivel {n}!",levelCoins:"¡Nivel {n}! Monedas para t\
 i: {coins}",coin:"Una moneda",coinTip:"Haz clic para recogerla",coinToday:"Tu moneda de hoy",coinFound:"¡Mira lo que he encontrado!",snailParcel:"Un hatillo del correo caracol: áb\
 relo",snailHere:"¡El correo caracol!",snailBrought:"Del correo caracol: {what}",snailKept:"Nuevo entre los atuendos: {what}. Haz clic aquí para ponérselo.",seasonNew:"Nuevo para\
  la temporada: {what}",rewardNew:"Un regalo para ti: {what}",coins:"Monedas: {n}",coinsHelp:"Cada nivel nuevo trae una moneda, y el primer hatillo del correo caracol de cada día, t\
@@ -18320,7 +18368,55 @@ n la banda","Top heavy":"Mucho peso arriba","Be part of a tower":"Forma parte de
 Una página más","Listen to a story together":"Escuchad un cuento juntos","Round the fire":"Alrededor del fuego","Sit at the campfire with the others":"Siéntate junto a la hoguera\
  con los demás","A nest":"Un nido","That is MY nest.":"Ese nido es MÍO.","Out. Now.":"Fuera. Ya.","I built that. Myself.":"Lo hice yo. Yo solo.","Excuse me?":"¿Perdona?","Mine.":"\
 Mío.","Still warm. Disgusting.":"Todavía está caliente. Qué asco.","As it should be.":"Como debe ser.","Then nobody gets it.":"Entonces no es para nadie.","My nest, my rules.":"\
-Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
+Mi nido, mis normas.","Fine. I have a cushion.":"Vale. Tengo un cojín.","I can wait.":"Puedo esperar.","I was just leaving.":"Ya me iba.","Hm. Nobody.":"Mmm. Nadie.","A mallard wi\
+th manners. He brings back what Gus took":"Un ánade real con modales. Devuelve lo que se llevó Gus","At last, a proper pond.":"Por fin, un estanque de verdad.",Peas:"Guisantes","\
+Cucumber sandwich":"Sándwich de pepino","Cherry tart":"Tartaleta de cerezas","His post":"Su correo","Long novel":"Novela larga","Flat stone":"Piedra plana","Paper boat":"Barco de \
+papel","Croquet ball":"Bola de croquet",Brush:"Cepillo",Cravat:"Fular",Pearls:"Perlas","Bowler hat":"Bombín",Cap:"Gorra",Deerstalker:"Gorra de detective","Straw boater":"Sombrero \
+de paja",Sparkler:"Bengala","A rose, held with care":"Una rosa, sujeta con cuidado","A frog who likes it there":"Una rana que está a gusto ahí","Egg cosy":"Cubrehuevos","Knotted \
+handkerchief":"Pañuelo con nudos","A leaf that fell on him":"Una hoja que le cayó encima","A bat, asleep":"Un murciélago dormido","Bottle of bubbly":"Botella de espumoso","Jack \
+of hearts":"Jota de corazones","A whole pond":"Un estanque entero",Carrot:"Zanahoria","Bathing suit of 1900":"Traje de baño de 1900",Scarecrow:"Espantapájaros",Phantom:"Fantasma",
+Nutcracker:"Cascanueces","Dinner jacket":"Esmoquin",Tweed:"Tweed","Flying ace":"As de la aviación","Swan, one day":"Cisne, algún día","The masked mallard":"El ánade enmascarado",
+"Real devil":"Diablo de verdad","Duke with a wig":"Duque con peluca",Mallard:"Ánade real","Brown, like his mother":"Marrón, como su madre",Tufted:"Porrón moñudo",Mandarin:"Mand\
+arín","Play the violin":"Tocar el violín","Be the devil for once":"Ser el diablo por una vez","Dive in":"Zambullirse","Walk the red carpet":"Pasear por la alfombra roja","Have te\
+a":"Tomar el té","Throw down the glove":"Arrojar el guante","Share his bread":"Compartir su pan","Bring back what Gus took":"Devolver lo que se llevó Gus","Duck, or rabbit":"Pato\
+ o conejo","An old picture has two answers":"Un dibujo antiguo tiene dos respuestas","Made in 1739":"Hecho en 1739","Somebody in France built one that could eat":"Alguien en Franci\
+a construyó uno que comía","Lost at sea":"Perdido en el mar","A ship lost a box in 1992, and they are still arriving":"Un barco perdió una caja en 1992, y todavía siguen llegando",
+"Number seven":"Número siete","There is a game like this at the fair":"Hay un juego así en la feria","A dip before breakfast":"Un chapuzón antes del desayuno","Some people keep \
+it in the bank. He swims in it":"Algunos lo guardan en el banco. Él nada en ello","The name is Dunk":"Me llamo Dunk","Shaken, and he would rather not have been":"Agitado, y habría\
+ preferido que no","She does not say much":"Ella no dice gran cosa","He has met somebody. She is a bit wooden":"Ha conocido a alguien. Es un poco de madera","The case of the wet fe\
+et":"El caso de los pies mojados","Somebody has been here, and left tracks":"Alguien ha estado aquí y ha dejado huellas","The last plane":"El último avión","There is fog, and so\
+mebody has to stay":"Hay niebla, y alguien tiene que quedarse",Manners:"Modales","He never goes out without his umbrella":"Nunca sale sin su paraguas","He went for a swim":"Se fue \
+a nadar","It is a hot day in Derbyshire":"Hace calor en Derbyshire","One more song":"Una canción más","The water is rising, and he plays on":"El agua sube y él sigue tocando","T\
+here was room for two":"Había sitio para dos","It is only a door, but it floats":"Solo es una puerta, pero flota","The other Dunk":"El otro Dunk","Even a gentleman has another sid\
+e. He keeps it in a bottle":"Hasta un caballero tiene otro lado. Él lo guarda en una botella","The dance of the rolls":"La danza de los panecillos","Two forks, two rolls, and time\
+ until dinner":"Dos tenedores, dos panecillos y tiempo hasta la cena","A perfectly normal walk":"Unos andares de lo más normales","There is a ministry for this":"Hay un ministerio\
+ para esto","No room, no room":"No hay sitio, no hay sitio","It is always six o'clock there":"Allí siempre son las seis","After you":"Tú primero","There is a puddle in the way of\
+ somebody small":"Hay un charco en el camino de alguien pequeño","Things fall down":"Las cosas se caen","He sits under a tree and thinks of nothing":"Se sienta bajo un árbol y no \
+piensa en nada","A mistake on the sign":"Un error en el cartel","It is the season for something. But for what?":"Es temporada de algo. ¿Pero de qué?","The most famous photograph":"\
+La fotografía más famosa","Something has been seen in the loch":"Se ha visto algo en el lago","That is the question":"Esa es la cuestión","He has an egg, a collar and a great de\
+al to say":"Tiene un huevo, una gorguera y mucho que decir","The wind has turned":"El viento ha cambiado","When it does, he takes his umbrella and goes":"Cuando cambia, coge su par\
+aguas y se va","Every day at eleven":"Todos los días a las once","It starts at the lift and ends at the fountain":"Empieza en el ascensor y acaba en la fuente","Good heavens":"Cie\
+lo santo","Something large and yellow is in the harbour":"Hay algo grande y amarillo en el puerto","Somebody said duck":"Alguien ha dicho pato","Higher than ducks go":"Más alto de \
+lo que vuelan los patos","One of a kind":"Único en su especie","He needs something warm to wear, and a moment":"Necesita ropa de abrigo y un momento","The same, in white":"Lo mism\
+o, en blanco","Dress him for the snow, and he has company soon":"Vístelo para la nieve y pronto tendrá compañía","It was a puddle yesterday":"Ayer era un charco","He needs some\
+thing warm to wear, and he should have looked first":"Necesita ropa de abrigo, y debería haber mirado antes","When the clock strikes twelve":"Cuando el reloj da las doce","Dress h\
+im warmly, and wait until the toys wake up":"Abrígalo y espera a que despierten los juguetes","One, two, three, and bow":"Un, dos, tres y reverencia","A duke has to know the steps":"\
+Un duque tiene que saberse los pasos","Lost and found":"Objetos perdidos","Let him bring back your key 5 times":"Deja que te devuelva la llave 5 veces","Better than bread":"Mejor q\
+ue el pan","Give him 10 helpings of peas":"Dale 10 raciones de guisantes","Yours sincerely":"Atentamente","Give him his post 5 times":"Dale su correo 5 veces","Tea at four":"El té \
+de las cuatro","Have tea with him 10 times":"Toma el té con él 10 veces","I beg your pardon":"Le ruego que me disculpe","A life at sea":"Una vida en el mar","See him with the ban\
+d, on the door and among the lost ones":"Míralo con la banda, en la puerta y entre los perdidos","He takes it off to nobody":"No se lo quita ante nadie","Every duck on the pond":"\
+Todos los patos del estanque","Dear sir, your goose is in my pond again.":"Muy señor mío: su ganso está otra vez en mi estanque.","My aunt writes. She has been to a lake.":"Escr\
+ibe mi tía. Ha estado en un lago.","They thank me for the shoe. It was no trouble.":"Me dan las gracias por el zapato. No fue molestia.","With the kindest regards, and one feather\
+.":"Con un cordial saludo y una pluma.","An invitation! It says to bring no bread.":"¡Una invitación! Dice que no lleve pan.","It is from Gus. It says honk.":"Es de Gus. Dice hon\
+k.","This came for you. I have not opened it.":"Ha llegado esto para ti. No lo he abierto.","I signed for it. I hope that was all right.":"He firmado por ello. Espero que no te imp\
+orte.","Ah yes. Wings.":"Ah, sí. Las alas.","I beg your pardon!":"¡Usted perdone!","No harm done.":"No ha sido nada.","That was on purpose, was it?":"Eso ha sido a propósito, ¿ve\
+rdad?","Oh?":"¿Oh?","Pardon me! Behind you!":"¡Perdona! ¡Detrás de ti!","Are you hurt?":"¿Te has hecho daño?","Gus. Really.":"Gus. Por favor.","Well played.":"Bien jugado.","\
+Sir, this cannot go on.":"Caballero, esto no puede seguir así.","I brought a second one.":"He traído otro.","I shall take that as an apology.":"Lo tomaré como una disculpa.","Wo\
+uld you care for some bread?":"¿Te apetece un poco de pan?","Please, have mine as well.":"Por favor, toma también el mío.","Why?":"¿Por qué?","I have time.":"Tengo tiempo.","T\
+hank you, Gus.":"Gracias, Gus.",Gus:"Gus","I believe this is yours.":"Creo que esto es tuyo.","Same time tomorrow.":"Mañana a la misma hora.","Good heavens.":"Cielo santo.","Lovel\
+y chap. Hardly said a word.":"Un tipo encantador. Apenas dijo una palabra.","Somebody said duck. I said: yes?":"Alguien dijo pato. Yo dije: ¿sí?","One does feel rather small up t\
+here.":"Uno se siente bastante pequeño ahí arriba.","I waved. Nobody was in.":"Saludé. No había nadie.","Oh, a pond!":"¡Oh, un estanque!","It was three centimetres deep.":"Ten\
+ía tres centímetros de profundidad."}};var fr_default={words:{found:"Tu as trouvé un secret : {name}",badge:"Succès : {name}",snack:"J’ai une friandise : {name}",level:"Niveau {n} !",levelCoins:"Niveau {n} ! Des piè\
 ces pour toi : {coins}",coin:"Une pièce",coinTip:"Clique pour la ramasser",coinToday:"Ta pièce du jour",coinFound:"Regarde ce que j’ai trouvé !",snailParcel:"Un baluchon de la\
  poste escargot : ouvre-le",snailHere:"La poste escargot !",snailBrought:"De la poste escargot : {what}",snailKept:"Nouveau parmi les tenues : {what}. Clique ici pour le mettre.",seasonNew:"\
 Nouveau pour la saison : {what}",rewardNew:"Un cadeau pour toi : {what}",coins:"Pièces : {n}",coinsHelp:"Chaque nouveau niveau rapporte une pièce, et le premier baluchon de la pos\
@@ -18751,7 +18847,56 @@ o the rescue":"À la rescousse","Be heroes together":"Soyez des héros ensemble"
 und the fire":"Autour du feu","Sit at the campfire with the others":"Assieds-toi au feu de camp avec les autres","A nest":"Un nid","That is MY nest.":"C'est MON nid.","Out. Now.":"\
 Dehors. Tout de suite.","I built that. Myself.":"Je l'ai construit. Tout seul.","Excuse me?":"Pardon ?","Mine.":"À moi.","Still warm. Disgusting.":"Encore chaud. Dégoûtant.","As\
  it should be.":"Comme il se doit.","Then nobody gets it.":"Alors personne ne l'aura.","My nest, my rules.":"Mon nid, mes règles.","Fine. I have a cushion.":"Très bien. J'ai un co\
-ussin.","I can wait.":"Je peux attendre.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
+ussin.","I can wait.":"Je peux attendre.","I was just leaving.":"J'allais justement partir.","Hm. Nobody.":"Hum. Personne.","A mallard with manners. He brings back what Gus took":"\
+Un colvert bien élevé. Il rapporte ce que Gus a pris","At last, a proper pond.":"Enfin un véritable étang.",Peas:"Petits pois","Cucumber sandwich":"Sandwich au concombre","Cher\
+ry tart":"Tartelette aux cerises","His post":"Son courrier","Long novel":"Long roman","Flat stone":"Pierre plate","Paper boat":"Bateau en papier","Croquet ball":"Boule de croquet",
+Brush:"Brosse",Cravat:"Foulard",Pearls:"Perles","Bowler hat":"Chapeau melon",Cap:"Casquette",Deerstalker:"Casquette de détective","Straw boater":"Canotier",Sparkler:"Cierge magiqu\
+e","A rose, held with care":"Une rose, tenue avec soin","A frog who likes it there":"Une grenouille qui s'y plaît","Egg cosy":"Couvre-œuf","Knotted handkerchief":"Mouchoir à nœud\
+s","A leaf that fell on him":"Une feuille qui lui est tombée dessus","A bat, asleep":"Une chauve-souris endormie","Bottle of bubbly":"Bouteille de mousseux","Jack of hearts":"Vale\
+t de cœur","A whole pond":"Tout un étang",Carrot:"Carotte","Bathing suit of 1900":"Maillot de bain de 1900",Scarecrow:"Épouvantail",Phantom:"Fantôme",Nutcracker:"Casse-noisette",
+"Dinner jacket":"Smoking",Tweed:"Tweed","Flying ace":"As de l'aviation","Swan, one day":"Cygne, un jour","The masked mallard":"Le colvert masqué","Real devil":"Vrai diable","Duke \
+with a wig":"Duc à perruque",Mallard:"Colvert","Brown, like his mother":"Brun, comme sa mère",Tufted:"Morillon",Mandarin:"Mandarin","Play the violin":"Jouer du violon","Be the de\
+vil for once":"Être le diable pour une fois","Dive in":"Plonger","Walk the red carpet":"Marcher sur le tapis rouge","Have tea":"Prendre le thé","Throw down the glove":"Jeter le g\
+ant","Share his bread":"Partager son pain","Bring back what Gus took":"Rapporter ce que Gus a pris","Duck, or rabbit":"Canard ou lapin","An old picture has two answers":"Une vieill\
+e image a deux réponses","Made in 1739":"Fabriqué en 1739","Somebody in France built one that could eat":"Quelqu'un en France en a construit un qui mangeait","Lost at sea":"Perdu\
+ en mer","A ship lost a box in 1992, and they are still arriving":"Un bateau a perdu une caisse en 1992, et ils arrivent encore","Number seven":"Numéro sept","There is a game like\
+ this at the fair":"Il y a un jeu comme ça à la fête foraine","A dip before breakfast":"Un plongeon avant le petit-déjeuner","Some people keep it in the bank. He swims in it":"\
+Certains le mettent à la banque. Lui, il y nage","The name is Dunk":"Je m'appelle Dunk","Shaken, and he would rather not have been":"Secoué, et il s'en serait bien passé","She d\
+oes not say much":"Elle ne dit pas grand-chose","He has met somebody. She is a bit wooden":"Il a rencontré quelqu'un. Elle est un peu en bois","The case of the wet feet":"L'affair\
+e des pieds mouillés","Somebody has been here, and left tracks":"Quelqu'un est passé ici et a laissé des traces","The last plane":"Le dernier avion","There is fog, and somebody \
+has to stay":"Il y a du brouillard, et quelqu'un doit rester",Manners:"Les bonnes manières","He never goes out without his umbrella":"Il ne sort jamais sans son parapluie","He wen\
+t for a swim":"Il est allé nager","It is a hot day in Derbyshire":"Il fait chaud dans le Derbyshire","One more song":"Encore une chanson","The water is rising, and he plays on":"L\
+'eau monte, et il joue toujours","There was room for two":"Il y avait de la place pour deux","It is only a door, but it floats":"Ce n'est qu'une porte, mais elle flotte","The other\
+ Dunk":"L'autre Dunk","Even a gentleman has another side. He keeps it in a bottle":"Même un gentleman a un autre côté. Le sien est dans une bouteille","The dance of the rolls":"\
+La danse des petits pains","Two forks, two rolls, and time until dinner":"Deux fourchettes, deux petits pains et du temps avant le dîner","A perfectly normal walk":"Une démarche t\
+out à fait normale","There is a ministry for this":"Il y a un ministère pour ça","No room, no room":"Plus de place, plus de place","It is always six o'clock there":"Là-bas, il e\
+st toujours six heures","After you":"Après toi","There is a puddle in the way of somebody small":"Une flaque barre la route à quelqu'un de petit","Things fall down":"Les choses t\
+ombent","He sits under a tree and thinks of nothing":"Il est assis sous un arbre et ne pense à rien","A mistake on the sign":"Une erreur sur le panneau","It is the season for some\
+thing. But for what?":"C'est la saison de quelque chose. Mais de quoi ?","The most famous photograph":"La photo la plus célèbre","Something has been seen in the loch":"On a vu qu\
+elque chose dans le loch","That is the question":"Telle est la question","He has an egg, a collar and a great deal to say":"Il a un œuf, une collerette et beaucoup à dire","The w\
+ind has turned":"Le vent a tourné","When it does, he takes his umbrella and goes":"Quand il tourne, il prend son parapluie et s'en va","Every day at eleven":"Tous les jours à onze\
+ heures","It starts at the lift and ends at the fountain":"Ça commence à l'ascenseur et ça finit à la fontaine","Good heavens":"Bonté divine","Something large and yellow is in\
+ the harbour":"Il y a quelque chose de grand et de jaune dans le port","Somebody said duck":"Quelqu'un a dit canard","Higher than ducks go":"Plus haut que ne vont les canards","One\
+ of a kind":"Unique en son genre","He needs something warm to wear, and a moment":"Il lui faut quelque chose de chaud, et un moment","The same, in white":"Le même, en blanc","Dres\
+s him for the snow, and he has company soon":"Habille-le pour la neige, et il aura bientôt de la compagnie","It was a puddle yesterday":"Hier, c'était une flaque","He needs somet\
+hing warm to wear, and he should have looked first":"Il lui faut quelque chose de chaud, et il aurait dû regarder avant","When the clock strikes twelve":"Quand sonne minuit","Dres\
+s him warmly, and wait until the toys wake up":"Habille-le chaudement et attends que les jouets se réveillent","One, two, three, and bow":"Un, deux, trois, et on salue","A duke ha\
+s to know the steps":"Un duc doit connaître les pas","Lost and found":"Objets trouvés","Let him bring back your key 5 times":"Laisse-le te rapporter ta clé 5 fois","Better than \
+bread":"Mieux que le pain","Give him 10 helpings of peas":"Donne-lui 10 portions de petits pois","Yours sincerely":"Veuillez agréer","Give him his post 5 times":"Donne-lui son cou\
+rrier 5 fois","Tea at four":"Le thé de quatre heures","Have tea with him 10 times":"Prends le thé avec lui 10 fois","I beg your pardon":"Je vous demande pardon","A life at sea":"\
+Une vie en mer","See him with the band, on the door and among the lost ones":"Vois-le avec l'orchestre, sur la porte et parmi les perdus","He takes it off to nobody":"Il ne l'enlèv\
+e devant personne","Every duck on the pond":"Tous les canards de l'étang","Dear sir, your goose is in my pond again.":"Cher monsieur, votre oie est encore dans mon étang.","My au\
+nt writes. She has been to a lake.":"Ma tante m'écrit. Elle est allée au bord d'un lac.","They thank me for the shoe. It was no trouble.":"On me remercie pour la chaussure. Ce n'\
+était rien.","With the kindest regards, and one feather.":"Avec mes salutations les plus cordiales, et une plume.","An invitation! It says to bring no bread.":"Une invitation ! Il\
+ est écrit de ne pas apporter de pain.","It is from Gus. It says honk.":"C'est de Gus. Il est écrit honk.","This came for you. I have not opened it.":"C'est arrivé pour toi. Je n\
+e l'ai pas ouvert.","I signed for it. I hope that was all right.":"J'ai signé. J'espère que j'ai bien fait.","Ah yes. Wings.":"Ah oui. Les ailes.","I beg your pardon!":"Je vous d\
+emande pardon !","No harm done.":"Il n'y a pas de mal.","That was on purpose, was it?":"C'était exprès, n'est-ce pas ?","Oh?":"Oh ?","Pardon me! Behind you!":"Pardon ! Derrière t\
+oi !","Are you hurt?":"Tu t'es fait mal ?","Gus. Really.":"Gus. Enfin.","Well played.":"Bien joué.","Sir, this cannot go on.":"Monsieur, cela ne peut plus durer.","I brought a sec\
+ond one.":"J'en ai apporté un deuxième.","I shall take that as an apology.":"Je prendrai cela pour des excuses.","Would you care for some bread?":"Veux-tu un peu de pain ?","Plea\
+se, have mine as well.":"Je t'en prie, prends aussi le mien.","Why?":"Pourquoi ?","I have time.":"J'ai le temps.","Thank you, Gus.":"Merci, Gus.",Gus:"Gus","I believe this is yours\
+.":"Je crois que c'est à toi.","Same time tomorrow.":"Demain, même heure.","Good heavens.":"Bonté divine.","Lovely chap. Hardly said a word.":"Charmant garçon. Il a à peine dit \
+un mot.","Somebody said duck. I said: yes?":"Quelqu'un a dit canard. J'ai dit : oui ?","One does feel rather small up there.":"On se sent plutôt petit, là-haut.","I waved. Nobody\
+ was in.":"J'ai fait signe. Il n'y avait personne.","Oh, a pond!":"Oh, un étang !","It was three centimetres deep.":"Il avait trois centimètres de profondeur."}};var ja_default={words:{found:"ひみつを発見：{name}",badge:"実績：{name}",snack:"おやつがあるよ：{name}",level:"レベル{n}！",levelCoins:"レベル{n}！コインをどうぞ：{coins}",
 coin:"コイン",coinTip:"クリックで拾う",coinToday:"今日のコイン",coinFound:"見て、見つけたよ！",snailParcel:"かたつむり便の包み：開ける",snailHere:"\
 かたつむり便だ！",snailBrought:"かたつむり便から：{what}",snailKept:"新しい衣装：{what}。ここをクリックすると着せられます。",seasonNew:"季節の\
 新作：{what}",rewardNew:"プレゼントです：{what}",coins:"コイン：{n}",coinsHelp:"レベルが上がるたびに、そして毎日最初のかたつむり便の包みから、コインが1枚もらえます。珍しいものほど高くなります。季節の衣装は、その季節になると無料です。",
@@ -19178,7 +19323,58 @@ al":"ゴールへのシュートを止める",Encore:"アンコール","Play in 
 "Out. Now.":"出てって。今すぐ。","I built that. Myself.":"ぼくが作ったんだ。ひとりで。","Excuse me?":"はあ？","Mine.":"ぼくの。","Still warm. Disgusti\
 ng.":"まだあったかい。気持ち悪い。","As it should be.":"こうでなくちゃ。","Then nobody gets it.":"じゃあ、だれにもやらない。","My nest, my rules.":"\
 ぼくの巣、ぼくのルール。","Fine. I have a cushion.":"まあいい。クッションができた。","I can wait.":"待てるよ。","I was just leaving.":"ちょうど帰るところでした。",
-"Hm. Nobody.":"ふむ。だれもいない。"}};var pt_default={words:{found:"Você encontrou um segredo: {name}",badge:"Conquista: {name}",snack:"Tenho um petisco: {name}",level:"Nível {n}!",levelCoins:"Nível {n}! Moedas para \
+"Hm. Nobody.":"ふむ。だれもいない。","A mallard with manners. He brings back what Gus took":"礼儀正しいマガモ。Gus が取ったものを返しに来ます","At l\
+ast, a proper pond.":"やっと、ちゃんとした池です。",Peas:"えんどう豆","Cucumber sandwich":"きゅうりサンドイッチ","Cherry tart":"さくらんぼのタルト",
+"His post":"彼宛ての郵便","Long novel":"長い小説","Flat stone":"平たい石","Paper boat":"紙の船","Croquet ball":"クロッケーの球",Brush:"ブラシ",Cravat:"クラ\
+バット",Pearls:"真珠","Bowler hat":"山高帽",Cap:"ハンチング帽",Deerstalker:"鹿撃ち帽","Straw boater":"カンカン帽",Sparkler:"手持ち花火","A rose, held wi\
+th care":"そっと持ったバラ","A frog who likes it there":"そこが気に入ったカエル","Egg cosy":"エッグコージー","Knotted handkerchief":"結び目のあるハンカチ",
+"A leaf that fell on him":"彼の上に落ちてきた葉っぱ","A bat, asleep":"眠っているコウモリ","Bottle of bubbly":"スパークリングワインの瓶","Jack of he\
+arts":"ハートのジャック","A whole pond":"池をまるごと",Carrot:"にんじん","Bathing suit of 1900":"1900年の水着",Scarecrow:"かかし",Phantom:"怪人",Nutcracker:"\
+くるみ割り人形","Dinner jacket":"タキシード",Tweed:"ツイード","Flying ace":"空のエース","Swan, one day":"いつかは白鳥","The masked mallard":"覆面のマガモ",
+"Real devil":"本物の悪魔","Duke with a wig":"かつらの公爵",Mallard:"マガモ","Brown, like his mother":"お母さんと同じ茶色",Tufted:"キンクロハジロ",Mandarin:"\
+オシドリ","Play the violin":"バイオリンを弾く","Be the devil for once":"一度だけ悪魔になる","Dive in":"飛び込む","Walk the red carpet":"レッドカーペットを歩く",
+"Have tea":"お茶を飲む","Throw down the glove":"手袋を投げつける","Share his bread":"パンを分ける","Bring back what Gus took":"Gus が取ったものを返す","\
+Duck, or rabbit":"アヒルか、ウサギか","An old picture has two answers":"古い絵には答えが二つあります","Made in 1739":"1739年製","Somebody in France built o\
+ne that could eat":"フランスの誰かが、食べるアヒルを作りました","Lost at sea":"海で迷子","A ship lost a box in 1992, and they are still arriving":"1992年に船が\
+箱を一つ落とし、今もまだ流れ着いています","Number seven":"7番","There is a game like this at the fair":"お祭りにこんなゲームがあります","A dip b\
+efore breakfast":"朝食前のひと泳ぎ","Some people keep it in the bank. He swims in it":"銀行に預ける人もいます。彼はその中で泳ぎます","The name is Dunk":"\
+名前は Dunk","Shaken, and he would rather not have been":"振られました。できれば遠慮したかったそうです","She does not say much":"彼女は無口","He has m\
+et somebody. She is a bit wooden":"出会いがありました。彼女は少し木のようです","The case of the wet feet":"ぬれた足跡の事件","Somebody has been here, a\
+nd left tracks":"誰かがここに来て、足跡を残しました","The last plane":"最後の飛行機","There is fog, and somebody has to stay":"霧の中、誰かが残らなければなりません",
+Manners:"マナー","He never goes out without his umbrella":"傘を持たずに出かけることはありません","He went for a swim":"彼は泳ぎに行った","It is a hot d\
+ay in Derbyshire":"ダービーシャーの暑い日です","One more song":"もう一曲","The water is rising, and he plays on":"水が上がってきても、弾き続けます",
+"There was room for two":"二人分の場所はあった","It is only a door, but it floats":"ただのドアですが、浮きます","The other Dunk":"もう一人の Dunk","Even\
+ a gentleman has another side. He keeps it in a bottle":"紳士にも別の顔があります。彼は瓶にしまっています","The dance of the rolls":"ロールパンのダンス",
+"Two forks, two rolls, and time until dinner":"フォーク2本、パン2個、夕食まではまだ時間があります","A perfectly normal walk":"ごく普通の歩き方","The\
+re is a ministry for this":"これを担当する省があります","No room, no room":"席はない、席はない","It is always six o'clock there":"そこではいつも6時です",
+"After you":"お先にどうぞ","There is a puddle in the way of somebody small":"小さな誰かの前に水たまりがあります","Things fall down":"物は落ちる","He sit\
+s under a tree and thinks of nothing":"木の下に座って、何も考えていません","A mistake on the sign":"看板のまちがい","It is the season for something. But for\
+ what?":"何かの季節です。でも、何の？","The most famous photograph":"いちばん有名な写真","Something has been seen in the loch":"湖で何かが目撃されました",
+"That is the question":"それが問題だ","He has an egg, a collar and a great deal to say":"卵とえり飾りと、言いたいことがたくさんあります","The wind has \
+turned":"風向きが変わった","When it does, he takes his umbrella and goes":"風が変わると、傘を持って去っていきます","Every day at eleven":"毎日11時","I\
+t starts at the lift and ends at the fountain":"エレベーターから始まり、噴水で終わります","Good heavens":"なんとまあ","Something large and yellow is in the\
+ harbour":"港に大きくて黄色い何かがいます","Somebody said duck":"誰かが「ダック」と言った","Higher than ducks go":"カモが行くより高く","One of a\
+ kind":"世界に一つだけ","He needs something warm to wear, and a moment":"暖かい服と、少しの時間が必要です","The same, in white":"白くて、そっくり","D\
+ress him for the snow, and he has company soon":"雪の服を着せると、すぐに仲間ができます","It was a puddle yesterday":"昨日は水たまりだった","He needs s\
+omething warm to wear, and he should have looked first":"暖かい服が必要です。それに、先に確かめるべきでした","When the clock strikes twelve":"時計が12時を打つとき",
+"Dress him warmly, and wait until the toys wake up":"暖かく着せて、おもちゃが目を覚ますのを待ちましょう","One, two, three, and bow":"1、2、3、そしておじぎ",
+"A duke has to know the steps":"公爵たるもの、ステップを知らなくては","Lost and found":"落とし物係","Let him bring back your key 5 times":"鍵を5回返してもらう",
+"Better than bread":"パンよりいいもの","Give him 10 helpings of peas":"えんどう豆を10回あげる","Yours sincerely":"敬具","Give him his post 5 times":"郵便を5回渡す",
+"Tea at four":"4時のお茶","Have tea with him 10 times":"一緒に10回お茶を飲む","I beg your pardon":"失礼いたしました","A life at sea":"海の暮らし","See him\
+ with the band, on the door and among the lost ones":"楽団にいる彼、ドアの上の彼、迷子の中の彼を見る","He takes it off to nobody":"誰の前でも脱ぎません",
+"Every duck on the pond":"池のカモ全員","Dear sir, your goose is in my pond again.":"拝啓、おたくのガチョウがまた私の池におります。","My aunt writes. S\
+he has been to a lake.":"おばからの手紙です。湖に行ってきたそうです。","They thank me for the shoe. It was no trouble.":"靴のお礼です。お安いご用でしたのに。",
+"With the kindest regards, and one feather.":"心をこめて、羽根を1枚添えて。","An invitation! It says to bring no bread.":"招待状です！パンは持ってこないように、と。",
+"It is from Gus. It says honk.":"Gus からです。「ガー」と書いてあります。","This came for you. I have not opened it.":"あなた宛てに届きました。開けていません。",
+"I signed for it. I hope that was all right.":"受け取りのサインをしておきました。よろしかったでしょうか。","Ah yes. Wings.":"ああ、そうだ。翼。",
+"I beg your pardon!":"これは失礼！","No harm done.":"お気になさらず。","That was on purpose, was it?":"今のは、わざとですね？","Oh?":"おや？","Pardon me\
+! Behind you!":"失礼！うしろです！","Are you hurt?":"おけがは？","Gus. Really.":"Gus。まったくもう。","Well played.":"お見事。","Sir, this cannot go on.":"\
+あなた、もう見過ごせません。","I brought a second one.":"もう一つ持ってきました。","I shall take that as an apology.":"おわびと受け取っておきます。",
+"Would you care for some bread?":"パンはいかがですか？","Please, have mine as well.":"どうぞ、私のぶんも。","Why?":"どうして？","I have time.":"時間ならあります。",
+"Thank you, Gus.":"ありがとう、Gus。",Gus:"Gus","I believe this is yours.":"こちら、あなたのですね。","Same time tomorrow.":"また明日、同じ時間に。","\
+Good heavens.":"なんとまあ。","Lovely chap. Hardly said a word.":"すてきな方でした。ほとんど話しませんでしたが。","Somebody said duck. I said: yes?":"誰\
+かが「ダック」と。私は「はい？」と答えました。","One does feel rather small up there.":"上にいると、自分がずいぶん小さく感じます。","I w\
+aved. Nobody was in.":"手を振りました。お留守でした。","Oh, a pond!":"おや、池だ！","It was three centimetres deep.":"深さは3センチでした。"}};var pt_default={words:{found:"Você encontrou um segredo: {name}",badge:"Conquista: {name}",snack:"Tenho um petisco: {name}",level:"Nível {n}!",levelCoins:"Nível {n}! Moedas para \
 você: {coins}",coin:"Uma moeda",coinTip:"Clique para pegar",coinToday:"Sua moeda de hoje",coinFound:"Olha o que eu achei!",snailParcel:"Uma trouxinha do correio caracol: abra",snailHere:"\
 O correio caracol!",snailBrought:"Do correio caracol: {what}",snailKept:"Novo entre as roupas: {what}. Clique aqui para vestir.",seasonNew:"Novo para a estação: {what}",rewardNew:"\
 Um presente para você: {what}",coins:"Moedas: {n}",coinsHelp:"Cada nível novo rende uma moeda, e a primeira trouxinha do correio caracol de cada dia também. Quanto mais raro, mais\
@@ -19589,7 +19785,54 @@ Ao resgate","Be heroes together":"Sejam heróis juntos","One more page":"Só mai
  do fogo","Sit at the campfire with the others":"Sente-se à fogueira com os outros","A nest":"Um ninho","That is MY nest.":"Esse ninho é MEU.","Out. Now.":"Fora. Agora.","I built\
  that. Myself.":"Fui eu que fiz. Sozinho.","Excuse me?":"Como é que é?","Mine.":"Meu.","Still warm. Disgusting.":"Ainda está quente. Que nojo.","As it should be.":"Como deve ser\
 .","Then nobody gets it.":"Então não fica para ninguém.","My nest, my rules.":"Meu ninho, minhas regras.","Fine. I have a cushion.":"Está bem. Tenho uma almofada.","I can wait.":"\
-Eu posso esperar.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
+Eu posso esperar.","I was just leaving.":"Eu já estava de saída.","Hm. Nobody.":"Hum. Ninguém.","A mallard with manners. He brings back what Gus took":"Um pato-real com bons mod\
+os. Ele devolve o que o Gus pegou","At last, a proper pond.":"Finalmente, um lago de verdade.",Peas:"Ervilhas","Cucumber sandwich":"Sanduíche de pepino","Cherry tart":"Tortinha de\
+ cereja","His post":"O correio dele","Long novel":"Romance longo","Flat stone":"Pedra chata","Paper boat":"Barco de papel","Croquet ball":"Bola de croqué",Brush:"Escova",Cravat:"L\
+enço de pescoço",Pearls:"Pérolas","Bowler hat":"Chapéu-coco",Cap:"Boné",Deerstalker:"Boné de detetive","Straw boater":"Chapéu de palha",Sparkler:"Estrelinha","A rose, held w\
+ith care":"Uma rosa, segurada com cuidado","A frog who likes it there":"Um sapo que gosta de ficar ali","Egg cosy":"Capa de ovo","Knotted handkerchief":"Lenço com nós","A leaf th\
+at fell on him":"Uma folha que caiu nele","A bat, asleep":"Um morcego dormindo","Bottle of bubbly":"Garrafa de espumante","Jack of hearts":"Valete de copas","A whole pond":"Um lago\
+ inteiro",Carrot:"Cenoura","Bathing suit of 1900":"Traje de banho de 1900",Scarecrow:"Espantalho",Phantom:"Fantasma",Nutcracker:"Quebra-nozes","Dinner jacket":"Smoking",Tweed:"Twee\
+d","Flying ace":"Ás da aviação","Swan, one day":"Cisne, um dia","The masked mallard":"O pato mascarado","Real devil":"Diabo de verdade","Duke with a wig":"Duque de peruca",Mallard:"\
+Pato-real","Brown, like his mother":"Marrom, como a mãe",Tufted:"Zarro-negrinha",Mandarin:"Mandarim","Play the violin":"Tocar violino","Be the devil for once":"Ser o diabo por uma\
+ vez","Dive in":"Mergulhar","Walk the red carpet":"Andar no tapete vermelho","Have tea":"Tomar chá","Throw down the glove":"Jogar a luva","Share his bread":"Dividir o pão","Bring\
+ back what Gus took":"Devolver o que o Gus pegou","Duck, or rabbit":"Pato ou coelho","An old picture has two answers":"Um desenho antigo tem duas respostas","Made in 1739":"Feito e\
+m 1739","Somebody in France built one that could eat":"Alguém na França construiu um que comia","Lost at sea":"Perdido no mar","A ship lost a box in 1992, and they are still arri\
+ving":"Um navio perdeu uma caixa em 1992, e eles ainda estão chegando","Number seven":"Número sete","There is a game like this at the fair":"Tem um jogo assim no parque de divers\
+ões","A dip before breakfast":"Um mergulho antes do café","Some people keep it in the bank. He swims in it":"Tem gente que guarda no banco. Ele nada nele","The name is Dunk":"Meu\
+ nome é Dunk","Shaken, and he would rather not have been":"Batido, e ele preferia que não","She does not say much":"Ela não fala muito","He has met somebody. She is a bit wooden":"\
+Ele conheceu alguém. Ela é meio de madeira","The case of the wet feet":"O caso dos pés molhados","Somebody has been here, and left tracks":"Alguém esteve aqui e deixou pegadas",
+"The last plane":"O último avião","There is fog, and somebody has to stay":"Tem neblina, e alguém precisa ficar",Manners:"Bons modos","He never goes out without his umbrella":"E\
+le nunca sai sem o guarda-chuva","He went for a swim":"Ele foi nadar","It is a hot day in Derbyshire":"É um dia quente em Derbyshire","One more song":"Só mais uma música","The w\
+ater is rising, and he plays on":"A água sobe, e ele continua tocando","There was room for two":"Havia lugar para dois","It is only a door, but it floats":"É só uma porta, mas flu\
+tua","The other Dunk":"O outro Dunk","Even a gentleman has another side. He keeps it in a bottle":"Até um cavalheiro tem outro lado. Ele guarda o dele numa garrafa","The dance of \
+the rolls":"A dança dos pãezinhos","Two forks, two rolls, and time until dinner":"Dois garfos, dois pãezinhos e tempo até o jantar","A perfectly normal walk":"Um jeito de andar\
+ perfeitamente normal","There is a ministry for this":"Existe um ministério para isso","No room, no room":"Não tem lugar, não tem lugar","It is always six o'clock there":"Lá são\
+ sempre seis horas","After you":"Você primeiro","There is a puddle in the way of somebody small":"Tem uma poça no caminho de alguém pequeno","Things fall down":"As coisas caem",
+"He sits under a tree and thinks of nothing":"Ele se senta debaixo de uma árvore e não pensa em nada","A mistake on the sign":"Um erro na placa","It is the season for something. \
+But for what?":"É temporada de alguma coisa. Mas de quê?","The most famous photograph":"A fotografia mais famosa","Something has been seen in the loch":"Viram alguma coisa no lag\
+o","That is the question":"Eis a questão","He has an egg, a collar and a great deal to say":"Ele tem um ovo, uma gola e muito a dizer","The wind has turned":"O vento mudou","When \
+it does, he takes his umbrella and goes":"Quando muda, ele pega o guarda-chuva e vai embora","Every day at eleven":"Todo dia às onze","It starts at the lift and ends at the founta\
+in":"Começa no elevador e termina na fonte","Good heavens":"Santo Deus","Something large and yellow is in the harbour":"Tem uma coisa grande e amarela no porto","Somebody said duc\
+k":"Alguém disse pato","Higher than ducks go":"Mais alto do que os patos vão","One of a kind":"Único no mundo","He needs something warm to wear, and a moment":"Ele precisa de um\
+a roupa quente e de um momento","The same, in white":"O mesmo, em branco","Dress him for the snow, and he has company soon":"Vista-o para a neve, e logo ele terá companhia","It wa\
+s a puddle yesterday":"Ontem era uma poça","He needs something warm to wear, and he should have looked first":"Ele precisa de uma roupa quente, e devia ter olhado antes","When the\
+ clock strikes twelve":"Quando o relógio bate meia-noite","Dress him warmly, and wait until the toys wake up":"Agasalhe-o bem e espere os brinquedos acordarem","One, two, three, a\
+nd bow":"Um, dois, três e reverência","A duke has to know the steps":"Um duque tem que saber os passos","Lost and found":"Achados e perdidos","Let him bring back your key 5 times":"\
+Deixe-o devolver a sua chave 5 vezes","Better than bread":"Melhor que pão","Give him 10 helpings of peas":"Dê a ele 10 porções de ervilhas","Yours sincerely":"Atenciosamente","\
+Give him his post 5 times":"Entregue o correio dele 5 vezes","Tea at four":"Chá das quatro","Have tea with him 10 times":"Tome chá com ele 10 vezes","I beg your pardon":"Peço per\
+dão","A life at sea":"Uma vida no mar","See him with the band, on the door and among the lost ones":"Veja-o com a banda, na porta e entre os perdidos","He takes it off to nobody":"\
+Ele não o tira para ninguém","Every duck on the pond":"Todos os patos do lago","Dear sir, your goose is in my pond again.":"Prezado senhor, o seu ganso está no meu lago de novo.",
+"My aunt writes. She has been to a lake.":"Minha tia escreveu. Ela esteve num lago.","They thank me for the shoe. It was no trouble.":"Estão me agradecendo pelo sapato. Não foi inc\
+ômodo.","With the kindest regards, and one feather.":"Com os melhores cumprimentos e uma pena.","An invitation! It says to bring no bread.":"Um convite! Diz para não levar pão.",
+"It is from Gus. It says honk.":"É do Gus. Diz honk.","This came for you. I have not opened it.":"Isto chegou para você. Eu não abri.","I signed for it. I hope that was all righ\
+t.":"Eu assinei o recebimento. Espero que não tenha problema.","Ah yes. Wings.":"Ah, sim. Asas.","I beg your pardon!":"Como disse?!","No harm done.":"Não foi nada.","That was on \
+purpose, was it?":"Isso foi de propósito, não foi?","Oh?":"Oh?","Pardon me! Behind you!":"Com licença! Atrás de você!","Are you hurt?":"Você se machucou?","Gus. Really.":"Gus\
+. Francamente.","Well played.":"Bem jogado.","Sir, this cannot go on.":"Senhor, isto não pode continuar.","I brought a second one.":"Eu trouxe outra.","I shall take that as an apo\
+logy.":"Vou considerar isso um pedido de desculpas.","Would you care for some bread?":"Você aceita um pouco de pão?","Please, have mine as well.":"Por favor, fique com o meu tamb\
+ém.","Why?":"Por quê?","I have time.":"Eu tenho tempo.","Thank you, Gus.":"Obrigado, Gus.",Gus:"Gus","I believe this is yours.":"Acho que isto é seu.","Same time tomorrow.":"Ama\
+nhã, no mesmo horário.","Good heavens.":"Santo Deus.","Lovely chap. Hardly said a word.":"Sujeito adorável. Mal disse uma palavra.","Somebody said duck. I said: yes?":"Alguém di\
+sse pato. Eu disse: pois não?","One does feel rather small up there.":"A gente se sente bem pequeno lá em cima.","I waved. Nobody was in.":"Eu acenei. Não tinha ninguém em casa.",
+"Oh, a pond!":"Oh, um lago!","It was three centimetres deep.":"Tinha três centímetros de profundidade."}};var ru_default={words:{found:"Ты нашёл секрет: {name}",badge:"Достижение: {name}",snack:"У меня есть угощение: {name}",level:"Уровень {n}!",
 levelCoins:"Уровень {n}! Монеты для тебя: {coins}",coin:"Монета",coinTip:"Нажми, чтобы поднять",coinToday:"Твоя монета за сегодня",
 coinFound:"Смотри, что я нашёл!",snailParcel:"Узелок от улиточной почты: открыть",snailHere:"Улиточная почта!",snailBrought:"\
 От улиточной почты: {what}",snailKept:"Новое среди нарядов: {what}. Нажми сюда, чтобы надеть.",seasonNew:"Новое к сезону: {what\
@@ -20114,7 +20357,66 @@ pfire with the others":"Посиди у костра с другими","A nest"
 "I built that. Myself.":"Я сам его построил. Сам.","Excuse me?":"Простите?","Mine.":"Моё.","Still warm. Disgusting.":"Ещё тёплое. Гадость.",
 "As it should be.":"Вот так и надо.","Then nobody gets it.":"Тогда никому не достанется.","My nest, my rules.":"Моё гнездо, мои правила.",
 "Fine. I have a cushion.":"Ладно. Зато есть подушка.","I can wait.":"Я подожду.","I was just leaving.":"Я как раз собирался уходить.",
-"Hm. Nobody.":"Хм. Никого."}};var zh_default={words:{found:"你发现了一个秘密：{name}",badge:"成就：{name}",snack:"我有零食：{name}",level:"{n} 级！",levelCoins:"{n} 级！送你金币：{coins}",
+"Hm. Nobody.":"Хм. Никого.","A mallard with manners. He brings back what Gus took":"Кряква с хорошими манерами. Он возвращает то, что взял Gus",
+"At last, a proper pond.":"Наконец-то приличный пруд.",Peas:"Горошек","Cucumber sandwich":"Сэндвич с огурцом","Cherry tart":"Вишнёвая та\
+рталетка","His post":"Его почта","Long novel":"Длинный роман","Flat stone":"Плоский камень","Paper boat":"Бумажный кораблик",
+"Croquet ball":"Крокетный шар",Brush:"Щётка",Cravat:"Шейный платок",Pearls:"Жемчуг","Bowler hat":"Котелок",Cap:"Кепка",Deerstalker:"Ш\
+ляпа сыщика","Straw boater":"Соломенное канотье",Sparkler:"Бенгальский огонь","A rose, held with care":"Роза, которую держат бережно",
+"A frog who likes it there":"Лягушка, которой там нравится","Egg cosy":"Грелка для яйца","Knotted handkerchief":"Носовой платок с узлами",
+"A leaf that fell on him":"Лист, который на него упал","A bat, asleep":"Спящая летучая мышь","Bottle of bubbly":"Бутылка игристого",
+"Jack of hearts":"Валет червей","A whole pond":"Целый пруд",Carrot:"Морковка","Bathing suit of 1900":"Купальный костюм 1900 года",Scarecrow:"\
+Пугало",Phantom:"Призрак",Nutcracker:"Щелкунчик","Dinner jacket":"Смокинг",Tweed:"Твид","Flying ace":"Лётчик-ас","Swan, one day":"Когда-ниб\
+удь лебедь","The masked mallard":"Селезень в маске","Real devil":"Настоящий дьявол","Duke with a wig":"Герцог в парике",Mallard:"\
+Кряква","Brown, like his mother":"Коричневый, как мама",Tufted:"Хохлатая чернеть",Mandarin:"Мандаринка","Play the violin":"Сыграть н\
+а скрипке","Be the devil for once":"Разок побыть дьяволом","Dive in":"Нырнуть","Walk the red carpet":"Пройтись по красной дорожке",
+"Have tea":"Выпить чаю","Throw down the glove":"Бросить перчатку","Share his bread":"Поделиться хлебом","Bring back what Gus took":"Вернуть \
+то, что взял Gus","Duck, or rabbit":"Утка или кролик","An old picture has two answers":"У старой картинки два ответа","Made in 1739":"\
+Сделано в 1739 году","Somebody in France built one that could eat":"Кто-то во Франции построил такую, которая умела есть","Lo\
+st at sea":"Потерянные в море","A ship lost a box in 1992, and they are still arriving":"В 1992 году корабль потерял ящик, и они всё ещё приплывают",
+"Number seven":"Номер семь","There is a game like this at the fair":"На ярмарке есть такая игра","A dip before breakfast":"Заплыв перед завтраком",
+"Some people keep it in the bank. He swims in it":"Одни хранят это в банке. Он в этом плавает","The name is Dunk":"Меня зовут Dunk","Shake\
+n, and he would rather not have been":"Взболтан, и он предпочёл бы обойтись без этого","She does not say much":"Она неразговорчива",
+"He has met somebody. She is a bit wooden":"Он кое-кого встретил. Она немного деревянная","The case of the wet feet":"Дело о мокрых ногах",
+"Somebody has been here, and left tracks":"Здесь кто-то был и оставил следы","The last plane":"Последний самолёт","There is fog, and someb\
+ody has to stay":"Туман, и кому-то придётся остаться",Manners:"Манеры","He never goes out without his umbrella":"Он никогда не выходит без зонта",
+"He went for a swim":"Он пошёл купаться","It is a hot day in Derbyshire":"В Дербишире жаркий день","One more song":"Ещё одна песня","\
+The water is rising, and he plays on":"Вода поднимается, а он играет дальше","There was room for two":"Там хватило бы места двоим",
+"It is only a door, but it floats":"Это всего лишь дверь, но она плавает","The other Dunk":"Другой Dunk","Even a gentleman has another side. He k\
+eeps it in a bottle":"Даже у джентльмена есть другая сторона. Он держит её в бутылке","The dance of the rolls":"Танец булочек",
+"Two forks, two rolls, and time until dinner":"Две вилки, две булочки и время до ужина","A perfectly normal walk":"Совершенно нормальная походка",
+"There is a ministry for this":"Для этого есть министерство","No room, no room":"Мест нет, мест нет","It is always six o'clock there":"Там все\
+гда шесть часов","After you":"После вас","There is a puddle in the way of somebody small":"На пути у кого-то маленького лужа","Thing\
+s fall down":"Всё падает вниз","He sits under a tree and thinks of nothing":"Он сидит под деревом и ни о чём не думает","A mistake on t\
+he sign":"Ошибка на табличке","It is the season for something. But for what?":"Сейчас сезон чего-то. Но чего?","The most famous photograph":"\
+Самая знаменитая фотография","Something has been seen in the loch":"В озере что-то видели","That is the question":"Вот в чём вопрос",
+"He has an egg, a collar and a great deal to say":"У него есть яйцо, воротник и очень много слов","The wind has turned":"Ветер переменился",
+"When it does, he takes his umbrella and goes":"Когда ветер меняется, он берёт зонт и уходит","Every day at eleven":"Каждый день в одиннадцать",
+"It starts at the lift and ends at the fountain":"Начинается у лифта и кончается у фонтана","Good heavens":"Боже правый","Something larg\
+e and yellow is in the harbour":"В гавани что-то большое и жёлтое","Somebody said duck":"Кто-то сказал «утка»","Higher than ducks go":"Вы\
+ше, чем летают утки","One of a kind":"Единственный в своём роде","He needs something warm to wear, and a moment":"Ему нужно что-нибудь тёплое и\
+ минутка","The same, in white":"То же самое, но белое","Dress him for the snow, and he has company soon":"Одень его для снега, и скоро он будет не один",
+"It was a puddle yesterday":"Вчера это была лужа","He needs something warm to wear, and he should have looked first":"Ему нужно что-нибудь тёплое, и сначала стоило \
+посмотреть","When the clock strikes twelve":"Когда часы пробьют двенадцать","Dress him warmly, and wait until the toys wake up":"Одень его потеп\
+лее и подожди, пока проснутся игрушки","One, two, three, and bow":"Раз, два, три и поклон","A duke has to know the steps":"Герцог обя\
+зан знать эти шаги","Lost and found":"Бюро находок","Let him bring back your key 5 times":"Пусть он 5 раз вернёт тебе ключ","Bette\
+r than bread":"Лучше хлеба","Give him 10 helpings of peas":"Дай ему 10 порций горошка","Yours sincerely":"Искренне ваш","Give him his post 5\
+ times":"Отдай ему почту 5 раз","Tea at four":"Чай в четыре","Have tea with him 10 times":"Выпей с ним чаю 10 раз","I beg your pardon":"Про\
+шу прощения","A life at sea":"Жизнь в море","See him with the band, on the door and among the lost ones":"Увидь его с оркестром, на двери и среди потерянных",
+"He takes it off to nobody":"Он ни перед кем её не снимает","Every duck on the pond":"Все утки пруда","Dear sir, your goose is in my pond again.":"\
+Уважаемый сэр, ваш гусь снова в моём пруду.","My aunt writes. She has been to a lake.":"Пишет моя тётя. Она побывала на озере.",
+"They thank me for the shoe. It was no trouble.":"Меня благодарят за ботинок. Пустяки.","With the kindest regards, and one feather.":"С наилучшими пож\
+еланиями и одним пёрышком.","An invitation! It says to bring no bread.":"Приглашение! Просят не приносить хлеб.","It is from G\
+us. It says honk.":"Это от Gus. Там написано «хонк».","This came for you. I have not opened it.":"Это пришло тебе. Я не открывал.","I \
+signed for it. I hope that was all right.":"Я за это расписался. Надеюсь, ничего страшного.","Ah yes. Wings.":"Ах да. Крылья.","I be\
+g your pardon!":"Прошу прощения!","No harm done.":"Ничего страшного.","That was on purpose, was it?":"Это было нарочно, верно?","Oh?":"\
+О?","Pardon me! Behind you!":"Простите! Сзади!","Are you hurt?":"Тебе больно?","Gus. Really.":"Gus. Ну право же.","Well played.":"Хорошо сыграно.",
+"Sir, this cannot go on.":"Сударь, так больше продолжаться не может.","I brought a second one.":"Я принёс вторую.","I shall take that\
+ as an apology.":"Сочту это за извинение.","Would you care for some bread?":"Не желаешь ли хлеба?","Please, have mine as well.":"Прошу, возьми и \
+мой.","Why?":"Зачем?","I have time.":"Я не спешу.","Thank you, Gus.":"Спасибо, Gus.",Gus:"Gus","I believe this is yours.":"Кажется, это твоё.",
+"Same time tomorrow.":"Завтра в то же время.","Good heavens.":"Боже правый.","Lovely chap. Hardly said a word.":"Милейший парень. Почти ни слова не сказал\
+.","Somebody said duck. I said: yes?":"Кто-то сказал «утка». Я сказал: да?","One does feel rather small up there.":"Там, наверху, чувствуешь себя довольно\
+ маленьким.","I waved. Nobody was in.":"Я помахал. Никого не было дома.","Oh, a pond!":"О, пруд!","It was three centimetres deep.":"Он был три\
+ сантиметра глубиной."}};var zh_default={words:{found:"你发现了一个秘密：{name}",badge:"成就：{name}",snack:"我有零食：{name}",level:"{n} 级！",levelCoins:"{n} 级！送你金币：{coins}",
 coin:"金币",coinTip:"点击捡起",coinToday:"今天的金币",coinFound:"看我找到了什么！",snailParcel:"蜗牛邮递的包袱：打开",snailHere:"蜗牛邮递来啦！",
 snailBrought:"蜗牛邮递送来：{what}",snailKept:"新服装：{what}。点这里穿上。",seasonNew:"本季新品：{what}",rewardNew:"送你的礼物：{what}",coins:"金币：{n}",
 coinsHelp:"每升一级得一枚金币，每天第一个蜗牛邮递包袱里也有一枚。越稀有的东西越贵。季节服装在当季免费。",buyFor:"用 {n} 枚金币购买{name}",
@@ -20485,7 +20787,52 @@ ou are given":"每样递给你的东西都用一次","Click 100 times":"点击 1
 en to a story together":"一起听一个故事","Round the fire":"围着火堆","Sit at the campfire with the others":"和其他伙伴一起坐在篝火旁","A nest":"一个窝","T\
 hat is MY nest.":"那是我的窝。","Out. Now.":"出去。马上。","I built that. Myself.":"那是我搭的。亲自搭的。","Excuse me?":"你说什么？","Mine.":"我的。",
 "Still warm. Disgusting.":"还是热的。真恶心。","As it should be.":"这才对嘛。","Then nobody gets it.":"那谁也别想要。","My nest, my rules.":"我的窝，我说了算。",
-"Fine. I have a cushion.":"行吧。我有坐垫了。","I can wait.":"我可以等。","I was just leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。"}};var LANGS={zh:zh_default,ja:ja_default,es:es_default,fr:fr_default,de:de_default,ru:ru_default,pt:pt_default};function*readable(p){yield*[[p,"about"],[p,"inspiredBy"],[p.basedOn,"w\
+"Fine. I have a cushion.":"行吧。我有坐垫了。","I can wait.":"我可以等。","I was just leaving.":"我正要走呢。","Hm. Nobody.":"嗯。没人。","A mallard with m\
+anners. He brings back what Gus took":"一只彬彬有礼的绿头鸭。Gus 拿走的东西，他会还回来","At last, a proper pond.":"终于有个像样的池塘了。",Peas:"豌\
+豆","Cucumber sandwich":"黄瓜三明治","Cherry tart":"樱桃挞","His post":"他的信件","Long novel":"长篇小说","Flat stone":"扁石头","Paper boat":"纸船","Croquet b\
+all":"槌球",Brush:"刷子",Cravat:"领巾",Pearls:"珍珠项链","Bowler hat":"圆顶礼帽",Cap:"鸭舌帽",Deerstalker:"猎鹿帽","Straw boater":"平顶草帽",Sparkler:"仙女棒",
+"A rose, held with care":"一枝小心拿着的玫瑰","A frog who likes it there":"一只喜欢待在那儿的青蛙","Egg cosy":"鸡蛋保温套","Knotted handkerchief":"打了结的手帕",
+"A leaf that fell on him":"落在他身上的一片叶子","A bat, asleep":"一只睡着的蝙蝠","Bottle of bubbly":"一瓶气泡酒","Jack of hearts":"红桃 J","A whole pond":"\
+一整个池塘",Carrot:"胡萝卜","Bathing suit of 1900":"1900 年的泳装",Scarecrow:"稻草人",Phantom:"幽灵",Nutcracker:"胡桃夹子","Dinner jacket":"晚礼服",Tweed:"粗\
+花呢","Flying ace":"王牌飞行员","Swan, one day":"总有一天是天鹅","The masked mallard":"蒙面绿头鸭","Real devil":"真正的恶魔","Duke with a wig":"戴假发的公爵",
+Mallard:"绿头鸭","Brown, like his mother":"棕色，像他妈妈",Tufted:"凤头潜鸭",Mandarin:"鸳鸯","Play the violin":"拉小提琴","Be the devil for once":"当一回恶魔",
+"Dive in":"跳进水里","Walk the red carpet":"走红毯","Have tea":"喝茶","Throw down the glove":"扔下手套","Share his bread":"分享他的面包","Bring back what Gus too\
+k":"归还 Gus 拿走的东西","Duck, or rabbit":"是鸭还是兔","An old picture has two answers":"一张老图有两个答案","Made in 1739":"1739 年制造","Somebody in Fran\
+ce built one that could eat":"有人在法国造了一只会吃东西的","Lost at sea":"迷失在海上","A ship lost a box in 1992, and they are still arriving":"1992 年一艘船掉了一箱，到现\
+在它们还在靠岸","Number seven":"七号","There is a game like this at the fair":"游乐会上有个这样的游戏","A dip before breakfast":"早餐前泡一泡","Some peopl\
+e keep it in the bank. He swims in it":"有人把它存银行。他在里面游泳","The name is Dunk":"我叫 Dunk","Shaken, and he would rather not have been":"摇匀的，他宁可不要被摇",
+"She does not say much":"她话不多","He has met somebody. She is a bit wooden":"他认识了一位姑娘。她有点木","The case of the wet feet":"湿脚印之谜","Somebody h\
+as been here, and left tracks":"有人来过，还留下了脚印","The last plane":"最后一班飞机","There is fog, and somebody has to stay":"起雾了，总得有人留下",Manners:"\
+礼仪","He never goes out without his umbrella":"他出门从不忘带伞","He went for a swim":"他去游了个泳","It is a hot day in Derbyshire":"德比郡，炎热的一天",
+"One more song":"再来一曲","The water is rising, and he plays on":"水在上涨，他还在演奏","There was room for two":"那上面够两个人待","It is only a door, but i\
+t floats":"只是一扇门，但它能漂","The other Dunk":"另一个 Dunk","Even a gentleman has another side. He keeps it in a bottle":"绅士也有另一面。他把它装在瓶子里",
+"The dance of the rolls":"小面包之舞","Two forks, two rolls, and time until dinner":"两把叉子，两个小面包，离晚餐还有一会儿","A perfectly normal walk":"非常正常\
+的走路姿势","There is a ministry for this":"这事归一个部门管","No room, no room":"没位子了，没位子了","It is always six o'clock there":"那里永远是六点钟",
+"After you":"您先请","There is a puddle in the way of somebody small":"有个小家伙的路被水坑挡住了","Things fall down":"东西总会往下掉","He sits under a tree \
+and thinks of nothing":"他坐在树下，什么也没想","A mistake on the sign":"告示牌写错了","It is the season for something. But for what?":"现在是某种东西的季节。可是什么呢？",
+"The most famous photograph":"最有名的照片","Something has been seen in the loch":"有人在湖里看见了什么","That is the question":"这是个问题","He has an egg, a \
+collar and a great deal to say":"他有一颗蛋、一圈领子和满肚子的话","The wind has turned":"风向变了","When it does, he takes his umbrella and goes":"风向一变，他就拿起伞离开",
+"Every day at eleven":"每天十一点","It starts at the lift and ends at the fountain":"从电梯开始，到喷泉结束","Good heavens":"我的天","Something large and yellow \
+is in the harbour":"港口里有个又大又黄的东西","Somebody said duck":"有人喊了一声鸭","Higher than ducks go":"比鸭子飞得更高","One of a kind":"独一无二",
+"He needs something warm to wear, and a moment":"他需要穿暖和点，再等一会儿","The same, in white":"一模一样，不过是白的","Dress him for the snow, and he has \
+company soon":"给他穿好雪天的衣服，很快他就有伴了","It was a puddle yesterday":"昨天这还是个水坑","He needs something warm to wear, and he should have look\
+ed first":"他需要穿暖和点，而且该先看一眼的","When the clock strikes twelve":"当钟敲响十二下","Dress him warmly, and wait until the toys wake up":"给他穿暖和，等玩具们\
+醒来","One, two, three, and bow":"一、二、三，鞠躬","A duke has to know the steps":"公爵必须会这些舞步","Lost and found":"失物招领","Let him bring back your \
+key 5 times":"让他把钥匙还给你 5 次","Better than bread":"比面包好","Give him 10 helpings of peas":"给他吃 10 份豌豆","Yours sincerely":"此致敬礼","Give him \
+his post 5 times":"把信件交给他 5 次","Tea at four":"四点钟的茶","Have tea with him 10 times":"和他喝 10 次茶","I beg your pardon":"请您原谅","A life at sea":"\
+海上生涯","See him with the band, on the door and among the lost ones":"看他和乐队在一起、在门板上，还有在走失的那些当中","He takes it off to nobody":"他\
+不为任何人摘下它","Every duck on the pond":"池塘里的每一只鸭","Dear sir, your goose is in my pond again.":"尊敬的先生，您的鹅又跑到我的池塘里了。",
+"My aunt writes. She has been to a lake.":"姨妈来信了。她去了一个湖。","They thank me for the shoe. It was no trouble.":"他们感谢我送还鞋子。举手之劳。",
+"With the kindest regards, and one feather.":"致以最亲切的问候，外加一根羽毛。","An invitation! It says to bring no bread.":"一封请柬！上面说别带面包。",
+"It is from Gus. It says honk.":"是 Gus 寄来的。上面写着：嘎。","This came for you. I have not opened it.":"这是寄给你的。我没有拆开。","I signed for it. I\
+ hope that was all right.":"我替你签收了。希望没关系。","Ah yes. Wings.":"啊，对。翅膀。","I beg your pardon!":"您这是做什么！","No harm done.":"没事没事。",
+"That was on purpose, was it?":"你是故意的，对吧？","Oh?":"哦？","Pardon me! Behind you!":"打扰了！小心身后！","Are you hurt?":"你受伤了吗？","Gus. Really\
+.":"Gus。真是的。","Well played.":"玩得漂亮。","Sir, this cannot go on.":"先生，不能再这样下去了。","I brought a second one.":"我带了第二只。","I shall\
+ take that as an apology.":"我就当这是道歉了。","Would you care for some bread?":"要来点面包吗？","Please, have mine as well.":"请把我的也拿去吧。","Why?":"\
+为什么？","I have time.":"我有的是时间。","Thank you, Gus.":"谢谢你，Gus。",Gus:"Gus","I believe this is yours.":"我想这是你的。","Same time tomorrow.":"明天同一\
+时间。","Good heavens.":"我的天。","Lovely chap. Hardly said a word.":"很不错的家伙。几乎没说话。","Somebody said duck. I said: yes?":"有人喊鸭。我说：在，什么事？",
+"One does feel rather small up there.":"在那上面真觉得自己很渺小。","I waved. Nobody was in.":"我挥了挥手。没人在家。","Oh, a pond!":"哦，是个池塘！",
+"It was three centimetres deep.":"只有三厘米深。"}};var LANGS={zh:zh_default,ja:ja_default,es:es_default,fr:fr_default,de:de_default,ru:ru_default,pt:pt_default};function*readable(p){yield*[[p,"about"],[p,"inspiredBy"],[p.basedOn,"w\
 hat"],[p.basedOn,"owner"],[p.swim,"say"]];for(let k of["foods","things","wear","colours","acts"])for(let x of p[k]||[])yield[x,"name"];for(let x of p.secrets||[])yield*["name","hin\
 t"].map(k=>[x,k]);for(let x of p.achievements||[])yield*["name","how"].map(k=>[x,k]);p.nest&&(yield[p.nest,"name"]);for(let l of[p.slotNames,p.sayings,p.post,p.recalls?.lines,p.pane?.
 lines,...["mine","back","spite","top"].map(k=>p.nest?.[k])])if(l)for(let k of Object.keys(l))yield[l,k]}function createTongue(langs=LANGS){let id3="en",texts={},english=new WeakMap,

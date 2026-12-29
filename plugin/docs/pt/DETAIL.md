@@ -10,6 +10,7 @@ Pequenos mascotes de pixel que vivem na sua janela. Eles ficam na caixa de mensa
 - **Brick**, a nossa versão do Claude: um pequeno bloco de argila, sólido em todos os sentidos
 - **Nimbo**, a nossa versão do ChatGPT: uma nuvem com um rosto em uma tela, e um tempo que combina com o humor dele
 - **Nook**, a nossa versão do OpenCode: uma casinha com duas pernas, e quem mora nela
+- **Dunk**, um pato-real com ótimos modos, que devolve o que o Gus pegou
 
 Comece com um, acabe com todos de uma vez.
 
