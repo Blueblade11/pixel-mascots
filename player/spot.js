@@ -63,6 +63,8 @@ export class Spot {
       flies: null, // what one of them throws to another
       mood: '', // what somebody has done to it: the light is on, the flowers are gone
       moodTill: 0,
+      level: 0, // and how far that has come, where it doesn't happen at once: the water sinks slowly
+      flowed: 0,
       flick: 0, // since when he has his tongue at the switch
       sinks: 0, // how far somebody who bounces on it has pushed it down
       keeps: null,
@@ -225,6 +227,7 @@ export class Spot {
         f: Math.floor((w.last - g.t0) / 62),
         at: g.at,
         mood: this.mood,
+        level: this.flow(),
         bird: g.bird?.(),
       });
       return this.paint(far, near);
@@ -235,12 +238,29 @@ export class Spot {
       flick = this.flick && d.flicks ? Math.round(6 * arch((w.last - this.flick) / d.flicks.ms)) / 6 : 0,
       asleep = !!this.owner.asleep,
       { mood, sinks } = this,
-      key = [low, f, mood, sinks, flick, asleep].join();
+      level = this.flow(),
+      key = [low, f, mood, sinks, flick, asleep, level].join();
     if (this.shown === key) return;
     this.shown = key;
     const kept = (d.kept ??= {}),
-      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep }));
+      { far, near } = (kept[key] ??= d.pic({ f, low, mood, sinks, flick, asleep, level }));
     this.paint(far, near, true);
+  }
+  /* The water in it goes down and comes up again bit by bit, and never jumps. How low it is: 0 full, 1 as low as it gets */
+  flow() {
+    const { flows } = this.def,
+      { last, still } = this.world;
+    if (!flows) return 0;
+    const to = this.mood === flows.low ? 1 : 0,
+      up = to < this.level,
+      step = (up ? flows.up : flows.down) / flows.steps;
+    if (still) this.level = to;
+    else if (to === this.level) this.flowed = last;
+    else if (last - this.flowed >= step) {
+      this.flowed = last;
+      this.level = Math.round(this.level * flows.steps + (up ? -1 : 1)) / flows.steps;
+    }
+    return this.level;
   }
   /* far, near: { w, h, px, x, y }, with the ground under its middle at (x, y). none for one without a pixel in it */
   paint(far, near, idles) {

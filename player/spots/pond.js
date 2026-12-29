@@ -1,6 +1,7 @@
 /* A pond with reeds. He has always got his things out of a puddle that is there wherever he puts his bill, and this one stays: he
    taps the ground three times, each time it is larger, and then he pulls out of it what belongs around it. The lilies come up
-   by themselves. When Gus has drunk half of it, he dips under once and it is full again. */
+   by themselves. When Gus has drunk half of it, he dips under once and it
+   fills up again. */
 import { arc, ease, hash, lerp, picture, piece, ramp } from './draw.js';
 import { stone } from '../backgrounds/brushes.js';
 
@@ -116,13 +117,20 @@ const drops = (p, x, y, k) => {
     p.rect(x + a * (3 + 11 * k), y - (9 + 5 * (i % 2)) * arc(k), 1, 2, i % 2 ? '#7cc7ff' : '#d8f0ff');
   }
 };
+/* it comes up from below, where he has his bill */
+const wells = (p, f) => {
+  for (let i = 0; i < 5; i++) {
+    const k = ((f / LOOP) * 3 + i / 5) % 1;
+    p.rect(-16 + ((i * 11) % 26), LINE + 2 - 5 * k, 1 + (k > 0.5), 1 + (k > 0.5), k > 0.5 ? '#e2f8ff' : '#8edaf4');
+  }
+};
 const hop = (since, high = 3) => (since > 0 && since < 0.03 ? high * arc(since / 0.03) : 0);
 
-const coming = ({ t, f, at, mood }) => {
+const coming = ({ t, f, at, level = 0 }) => {
   const [x0, y0] = at || [60, -2],
     side = Math.sign(x0) || 1,
     grown = TAPS.reduce((n, a) => n + ease(ramp(t, at0(a), at0(a + 7))) / TAPS.length, 0),
-    low = mood === 'low' ? 1 : 0,
+    low = level,
     edge = side * WIDE,
     to = edge - side * 2 * WIDE * grown,
     a = Math.min(edge, to),
@@ -200,13 +208,14 @@ export const POND = {
   },
   loop: LOOP,
   /* Gus helps himself. It is a pond, after all */
-  tease: { by: 'gus', plays: 'drink', times: 2, at: 40, x: 41, when: s => s.mood !== 'low', mood: 'low', cue: 'slurp' },
+  tease: { by: 'gus', plays: 'drink', times: 1, at: 12, x: 41, when: s => s.mood !== 'low', mood: 'low', cue: 'slurp' },
+  flows: { low: 'low', down: 2400, up: 2400, steps: 8 }, // as long as he drinks, and as long as Dunk is under
   tends: { plays: 'dabble', at: 0.4, mood: '' },
   calls: (p, k) => ({ id: p.pack.spot.unpacks[k], cycles: 1 }),
   with: (p, far) => ({ at: [far - Math.sign(far) * BILL, -1] }),
   pic: s => {
     if (s.k) return coming(s);
-    const low = s.mood === 'low' ? 1 : 0;
+    const low = s.level || 0;
     return {
       far: picture(p => {
         water(p, -WIDE, WIDE, -1, s.f, low);
@@ -214,6 +223,7 @@ export const POND = {
       }),
       near: picture(p => {
         water(p, -WIDE, WIDE, 1, s.f, low);
+        if (low && s.mood !== 'low') wells(p, s.f);
         LILIES.forEach(l => lily(p, l, 1));
         flower(p, 1);
         for (const x of STONES) pebble(p, x, 1);
