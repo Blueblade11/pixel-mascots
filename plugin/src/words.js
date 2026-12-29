@@ -217,6 +217,7 @@ export const WORDS = {
   back_meadow: NAMES.meadow,
   back_beach: NAMES.beach,
   back_city: NAMES.city,
+  back_dunes: NAMES.dunes,
   back_desert: NAMES.desert,
   back_woods: NAMES.woods,
   back_cabin: NAMES.cabin,

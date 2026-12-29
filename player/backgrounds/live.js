@@ -1,10 +1,12 @@
 /* What moves in each background, drawn on an empty sheet above it. f counts up, SPEED times a second; what comes back does so
    after a while of its own, so nothing ever jumps. Pictures that stand still show f = 0. */
+import { POOL, WIRES, along as wire } from './dunes.js';
 import { BAY, THRONE, candles } from './throne.js';
 import { HIGH, INK, L, R, T, WIDE, across, along, hash, mix, mod, within } from './brushes.js';
 import { lavafall } from './cave.js';
 import { brink, floors, lantern, steam, waterfall } from './places.js';
 import { bricks, drum, jib } from './site.js';
+import { NOODLES } from './rooms.js';
 import { aurora } from './trips.js';
 
 export const SPEED = 6;
@@ -464,6 +466,37 @@ export const live = {
     p.ox = at;
     for (let i = 0; i < 8; i++) bubbles(p, f, i, [22, 30, 41, 155, 164, 118, 86, 176][i], 84, 84);
   },
+  dunes(p, f, below) {
+    within(p, below, night, () => {
+      twinkle(p, f, 26, 50, '#ffffff', 31);
+      /* a falling star, not very often */
+      const k = mod(f, 97);
+      if (k < 7)
+        for (let i = 0; i < 9; i++)
+          p.put(58 - k * 6 + i, 14 + k * 2.4 - i * 0.4, i < 2 ? '#ffffff' : i < 5 ? '#c8ccff' : '#8f94e0');
+    });
+    glints(p, f, 7, [POOL[0], POOL[1], POOL[2] - 4, POOL[3] - 1], '#c8c4f8');
+    /* something runs through the wires and in at the door */
+    WIRES.forEach(([c, pts], i) => {
+      const l = wire(pts),
+        at = Math.floor(mod(f * 2.2 + i * 23, l.length + 26));
+      for (let j = 0; j < 4; j++) {
+        const q = l[at - j];
+        if (q) p.rect(q[0], q[1], 1, j < 2 ? 2 : 1, j < 1 ? '#ffffff' : mix(c, '#ffffff', 0.6 - j * 0.15));
+      }
+    });
+    /* he has left the light on, and it isn't quite steady */
+    if (hash(Math.floor(f / 3)) > 0.4) p.ell(161, 90, 5, 5, '#ffc87a60');
+    for (let i = 0; i < across(5); i++) {
+      const on = Math.sin(f / 5 + i * 1.9);
+      if (on > 0)
+        p.put(
+          POOL[0] - 30 + hash(i + 2) * 60 + Math.sin(f / 13 + i) * 6,
+          72 + hash(i + 9) * 14 + Math.sin(f / 8 + i * 2) * 3,
+          on > 0.5 ? '#fbffc8' : '#c8e870',
+        );
+    }
+  },
   desert(p, f) {
     /* a tumbleweed comes by */
     const long = R - L + 120,
@@ -600,6 +633,43 @@ const inside = {
       p.rect(149, 63, 1, 2, '#ffffff');
       p.rect(148, 65, 1, 2, '#ffffff');
     }
+  },
+  noodle(p, f) {
+    /* something runs through his plan, box by box */
+    const n = Math.floor(f / 2) % 30;
+    NOODLES.forEach(([, l], i) => {
+      const at = n - (i < 2 ? 2 : 13);
+      if (at < 0 || at > 8) return;
+      const u = (at / 8) * 3,
+        k = Math.min(2, Math.floor(u)),
+        [x, y] = [0, 1].map(q => l[k][q] + (l[k + 1][q] - l[k][q]) * (u - k));
+      p.rect(x - 0.5, y - 0.5, 2, 2, '#ffffff');
+    });
+    /* and on the screen a picture comes out of the noise, again and again */
+    const done = mod(f, 60) / 60;
+    for (let y = 0; y < 5; y++)
+      for (let x = 0; x < 8; x++) {
+        const clear = hash(x * 5 + y * 11) < done * 1.25,
+          sun = Math.hypot(x - 5, y - 1.5) < 1.3;
+        p.rect(
+          113 + x * 2,
+          49 + y * 2,
+          2,
+          2,
+          clear
+            ? sun
+              ? '#fff0c0'
+              : y > 2
+                ? '#e0a080'
+                : '#6a5ab0'
+            : ['#64b5f6', '#ff7a7a', '#ffd24a', '#7fcf8d', '#b39ddb', '#5b5678'][
+                Math.floor(hash(x + y * 9 + Math.floor(f / 2) * 3) * 6)
+              ],
+        );
+      }
+    for (let i = 0; i < 2; i++) fumes(p, f, 118 + i * 5, 37, 9, i, '#ffffff');
+    /* one of the lights has a bad contact */
+    if (hash(Math.floor(f / 2)) > 0.7) p.rect(4, 15, 2, 3, '#7a5a4a');
   },
   nook(p, f) {
     const x = 18 + Math.round(Math.sin(f / 3) * 2);

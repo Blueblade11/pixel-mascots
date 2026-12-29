@@ -60,8 +60,13 @@ export function frame(p, x, y, w, h, c, view) {
   view(t);
   p.part(q => q.rect(x + 2, y + 2, w - 4, h - 4, '#000000'), tones(c)[0]);
   for (let j = 0; j < t.h; j++)
-    for (let i = 0; i < t.w; i++)
-      p.data.set(t.data.subarray((j * t.w + i) * 4, (j * t.w + i) * 4 + 4), ((y + 2 + j + p.oy) * p.w + x + 2 + i + p.ox) * 4);
+    for (let i = 0; i < t.w; i++) {
+      /* one that hangs over the end of the picture must not come in again at the other end */
+      const u = x + 2 + i + p.ox,
+        v = y + 2 + j + p.oy,
+        q = (j * t.w + i) * 4;
+      if (u >= 0 && u < p.w && v >= 0 && v < p.h) p.data.set(t.data.subarray(q, q + 4), (v * p.w + u) * 4);
+    }
 }
 export function pane(p, x, y, w, h, c, view) {
   frame(p, x, y, w, h, c, view);

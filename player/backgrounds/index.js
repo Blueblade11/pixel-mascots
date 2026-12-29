@@ -8,6 +8,7 @@
    middle with their feet on row FEET. One pixel of it is one pixel of a mascot. */
 import { FEET, HIGH, Picture, WIDE, sheet } from './brushes.js';
 import { cave } from './cave.js';
+import { dunes } from './dunes.js';
 import { live, SPEED } from './live.js';
 import { meadow } from './meadow.js';
 import * as places from './places.js';
@@ -19,7 +20,7 @@ import * as trips from './trips.js';
 export { FEET, HIGH, SPEED, WIDE };
 export { NAMES, OWN, REWARDS, TRIPS, backsOf, nameOf } from './list.js';
 
-const DRAW = { meadow, cave, seafloor, site, throne: throneRoom };
+const DRAW = { meadow, cave, dunes, seafloor, site, throne: throneRoom };
 for (const id of ['rainforest', 'spring', 'pond', 'harbour', 'clouds', 'street']) DRAW[id] = places[id];
 for (const id of ['beach', 'city', 'desert', 'woods', 'cabin', 'moon']) DRAW[id] = trips[id];
 for (const id in rooms) DRAW['room:' + id] = rooms[id];

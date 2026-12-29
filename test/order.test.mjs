@@ -23,7 +23,7 @@ const mark = px => {
   return n;
 };
 
-for (const name of ['cobble', 'rollo', 'bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook'])
+for (const name of ['cobble', 'rollo', 'bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'noodle'])
   test(`${name} looks the same whatever was drawn before`, () => {
     const pack = fresh(name),
       jobs = [],

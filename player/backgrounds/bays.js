@@ -302,6 +302,35 @@ const UP = {
       p.part(t => t.art(x - 2, y, ['..y..', '.yyy.', 'yyyyy', '.yyy.', '.y.y.'], { y: '#ffe27a' }), '#2c2858');
     }
   },
+  noodle(p, main) {
+    /* a hammock right under the ceiling, for when the bed is too far away, and more lights */
+    const y = main ? -30 : -34;
+    p.rect(-46, y - 12, 1, 12, '#e8d0a8');
+    for (const m of [-1, 1]) {
+      p.wood(m * 44 - 2, y - 14, 4, 4, '#7a4a48');
+      p.line(
+        [
+          [m * 44, y - 11],
+          [m * 30, y + 1],
+        ],
+        '#e8d0a8',
+      );
+    }
+    p.part(t => {
+      for (let x = -30; x <= 30; x++) {
+        const low = Math.cos((x / 30) * 1.5) * 11,
+          c = ['#e0705a', '#fff0d8', '#2f8f98', '#fff0d8'][Math.floor((x + 30) / 4) % 4];
+        for (let j = 0; j < 6; j++) t.put(x, y + low - 4 + j, j === 5 ? mix(c, '#3a2038', 0.4) : c);
+      }
+    });
+    p.part(t => (t.ell(-9, y + 4, 8, 3.4, '#8264cf'), t.ell(-10, y + 3, 6, 1.6, '#a98ff0')));
+    for (let i = 0; i < 7; i++) {
+      const x = -42 + i * 14;
+      cord(p, x, y + 20 + (i % 2) * 6, '#5a3444');
+      p.rect(x - 1, y + 20 + (i % 2) * 6, 3, 3, ['#ffd86a', '#ff9ab8', '#8fd8ff'][i % 3]);
+      p.glow(x, y + 21 + (i % 2) * 6, 10, 10, '#ffd890', 0.4);
+    }
+  },
   nook(p) {
     /* a long shelf with tiny houses, and a cuckoo clock */
     const l = [
@@ -679,6 +708,66 @@ const BAYS = {
       under(p, 8, 82, 36);
       rack(p, 10, 33);
       rack(p, 27, 52);
+    },
+  ],
+  noodle: [
+    p => {
+      night(p, -24, 30);
+      /* a niche in the wall with a bed for guests, and a lamp */
+      under(p, 0, 86, 46);
+      p.part(t => (t.ell(22, 46, 24, 24, '#6a3a48'), t.rect(-2, 46, 49, 40, '#6a3a48')));
+      p.glow(22, 50, 30, 34, '#ffb870', 0.5);
+      p.block(-1, 72, 47, 14, '#8a5a40');
+      p.part(t => (t.rect(2, 65, 41, 8, '#fff0dc'), t.rect(2, 71, 41, 2, '#d8bca4')));
+      p.part(t => {
+        for (let x = 15; x < 45; x++)
+          for (let y = 63 + Math.round(Math.sin(x / 5)); y < 75; y++)
+            t.put(x, y, (x + y) % 9 === 0 ? '#1f6a74' : (x - y + 90) % 9 === 0 ? '#5fc0c0' : '#2f8f98');
+      });
+      p.part(t => (t.ell(9, 63, 7, 4, '#ffd45e'), t.rect(4, 60, 8, 1, '#fff0b0')));
+      cord(p, 22, 28);
+      p.part(t => t.ell(22, 32, 5, 5, '#ffe0a0'));
+      p.glow(22, 32, 22, 22, '#ffd890', 0.5);
+      barrel(p, -36, 86, 20, 20, '#8a5a40');
+    },
+    p => {
+      /* books, for falling asleep over */
+      shelves(p, -46, 24, 34, 58, '#8a5a40', [
+        (x, y, w) => books(p, x + 1, y, w - 12, 31),
+        (x, y, w) => ['#e0705a', '#2f8f98', '#e8b84a'].forEach((c, i) => p.block(x + 3 + i * 9, y - 6, 8, 6, c)),
+        (x, y, w) => books(p, x + 1, y, w - 2, 77),
+        (x, y, w) => books(p, x + 6, y, w - 8, 12),
+      ]);
+      /* a fennec, by himself. It took him twenty steps, and he slept through eleven of them */
+      frame(p, 0, 18, 38, 30, '#d8a03c', t => {
+        t.rect(0, 0, t.w, t.h, '#8f94c8');
+        t.ell(17, 30, 22, 8, '#d8988a');
+        t.poly([[8, 14], [5, 2], [14, 9]], '#f0bf7c'); // prettier-ignore
+        t.poly([[24, 14], [28, 2], [19, 9]], '#f0bf7c'); // prettier-ignore
+        t.ell(16.5, 15, 9, 7, '#f0bf7c');
+        t.ell(16.5, 18, 6, 3.6, '#fff4e0');
+        t.rect(11, 14, 3, 1, INK);
+        t.rect(19, 14, 3, 1, INK);
+        t.rect(16, 16, 2, 1, INK);
+        for (let y = 0; y < t.h; y += 2)
+          for (let x = 22; x < t.w; x += 2)
+            if ((x * 7 + y * 13) % 11 < (x - 20) / 1.4)
+              t.rect(x, y, 2, 2, ['#64b5f6', '#ff7a7a', '#ffd24a', '#7fcf8d', '#b39ddb', '#5b5678'][(x * 3 + y * 5) % 6]);
+      });
+      /* what is left of the cushions */
+      under(p, 4, 86, 38);
+      for (const [x, y, c] of [
+        [15, 86, '#c86a94'],
+        [33, 86, '#e8b84a'],
+        [24, 77, '#6f9a5c'],
+      ])
+        p.part(t => {
+          const [a, b, d] = tones(c);
+          t.ell(x, y - 5, 11, 5, b);
+          t.rect(x - 7, y - 9, 11, 1, d);
+          t.rect(x - 7, y - 1, 14, 1, a);
+        });
+      plant(p, 46, 86, '#c8784c', '#5f8a5a', 26, 6);
     },
   ],
   nook: [

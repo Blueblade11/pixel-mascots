@@ -61,7 +61,7 @@ const PLAYED = {
   nimbo: ['photo', 39], // he has one himself
 };
 /* how far behind the camera it stands, in drawn pixels in front of its feet. side: the only one it can turn to */
-const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34 },
+const GAPS = { gus: 44, moby: 48, cobble: 46, bruno: 46, nook: 36, nimbo: 0, rollo: 50, brick: 34, noodle: 44 },
   SIDES = { cobble: -1 },
   OWN = 34; // how far off somebody with a camera of his own stays
 
@@ -105,6 +105,33 @@ const WAYS = {
     await s._(until(p, () => p.player.id === 'switch' && p.player.f >= 10, 6000));
     press();
     await s._(until(p, () => p.player.id !== 'switch' || p.player.f >= 23, 3000));
+  },
+  /* he plugs himself in: a wire out of his tail, over to the button */
+  async noodle(s, at, press) {
+    const p = s.pet;
+    p.act('take', { rate: 1.2, item: lend(p.pack, 'nothing') });
+    await s.wait(420);
+    let out = 0;
+    const from = () => [p.x + p.dir * 15 * p.cell, p.y - 15 * p.cell];
+    for (const [colour, wide] of [
+      ['#17131f', 3],
+      ['#ff9cf9', 1],
+    ])
+      s.line(
+        colour,
+        wide * s.u,
+        () => {
+          if (out <= 0) return null;
+          const [x, y] = from();
+          return [x, y, lerp(x, at.x, out), lerp(y, at.y, out)];
+        },
+        p,
+      );
+    await s.carry(380, t => (out = t));
+    press();
+    await s.wait(260);
+    await s.carry(320, t => (out = 1 - t));
+    out = -1;
   },
   /* the last stone lands on the button */
   async brick(s, at, press) {
