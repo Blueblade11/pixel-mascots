@@ -1319,6 +1319,7 @@ export function createAlbum({
             draggable: true,
             style: { left: out.x * k, top: out.y * k, width: out.w * k, height: out.h * k },
             onPointerEnter: () => hold(v),
+            onPointerMove: () => pulled || hold(v), // on a Mac nobody says it comes back after it was dragged out
             onDragStart: pulls,
           }),
         h('canvas', {

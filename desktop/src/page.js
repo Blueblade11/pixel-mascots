@@ -36,7 +36,7 @@ import { createQuick } from './quick.js';
 import { reach } from './reach.js';
 import { extra } from './settings.js';
 import { timePage } from './time.js';
-import { LINUX, NO_WINDOWS, WORDS as MINE } from './words.js';
+import { LINUX, MAC, NO_WINDOWS, WORDS as MINE } from './words.js';
 
 const OURS = '.pxm-panel, .pxm-book', // what wants the keyboard
   CORNER = 8, // px: the panel is round there
@@ -59,6 +59,7 @@ async function begin() {
     desk = createDesk({ layer, marks: $('desk'), over: [$('shot'), $('quick'), $('hung')] }),
     { can } = kept.own;
   if (can.linux) Object.assign(WORDS, LINUX);
+  if (can.mac) Object.assign(WORDS, MAC);
   if (!can.windows) Object.assign(WORDS, NO_WINDOWS);
   let own = kept.own,
     life = null,

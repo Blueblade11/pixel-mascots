@@ -11,6 +11,7 @@ Cómo conseguir las mascotas, una guía para cada lugar donde pueden vivir:
 - [Pi](pi.md), una extensión para el terminal
 - [ComfyUI](comfyui.md), una extensión para el lienzo y el modo App
 - [Windows](windows.md), una app para el propio escritorio
+- [Mac](mac.md), una app para el propio escritorio
 - [Linux](linux.md), una app para el propio escritorio
 
 Cada lugar tiene sus propias mascotas. Los niveles, las monedas y la ropa no viajan de uno a otro.

@@ -11,6 +11,7 @@ Comment avoir les mascottes, un guide pour chaque endroit où elles peuvent vivr
 - [Pi](pi.md), une extension pour le terminal
 - [ComfyUI](comfyui.md), une extension pour le canevas et le mode App
 - [Windows](windows.md), une app pour le bureau lui-même
+- [Mac](mac.md), une app pour le bureau lui-même
 - [Linux](linux.md), une app pour le bureau lui-même
 
 Chaque endroit a ses propres mascottes. Niveaux, pièces et vêtements ne voyagent pas de l'un à l'autre.

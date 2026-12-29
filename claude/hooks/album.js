@@ -1148,37 +1148,37 @@ drag(),pulled=!1,box3?.classList.remove("pxm-aside")},inside2=s=>out&&s.does.dre
 h*k,...lights(s,k)});return h("div",{ref:root,className:`pxm-book${book3?"":" pxm-one"}`,role:"dialog","aria-label":t(v.shots?"keepNow":"book"),tabIndex:-1,onKeyDown:key,style:{width:w*
 k,height:tall,...shift}},h("div",{className:"pxm-leaf",style:{width:w*k,height:tall}},h("p",{className:"pxm-said",role:"status"},says),p.names&&h("ol",{className:"pxm-said"},p.names.
 map((n,i)=>h("li",{key:i},n))),h("canvas",{ref:sheet5,"aria-hidden":!0,style:{left:0,top:0,width:p.w*k,height:p.h*k}}),v.moving&&done.v===v&&v.laid&&h(Moving,{v,k}),out&&h("div",{className:"\
-pxm-out",title:t("dragOut"),draggable:!0,style:{left:out.x*k,top:out.y*k,width:out.w*k,height:out.h*k},onPointerEnter:()=>hold(v),onDragStart:pulls}),h("canvas",{ref:over4,className:"\
-pxm-over","aria-hidden":!0,width:0,height:0}),p.spots.map((s,i)=>h("button",{key:`${JSON.stringify(s.does)}${i}`,type:"button","aria-label":s.label==="close"?t("book_close"):s.label,
-"data-fold":s.fold,"aria-pressed":"on"in s?!!s.on:void 0,title:s.does.take||s.does.paper||s.does.lead||s.does.who||s.does.piece||s.does.dress||s.does.visit||s.does.tip?s.label:void 0,
-style:at3(s),className:s.rise?"pxm-rises":void 0,...inside2(s)&&{draggable:!0,onPointerEnter:()=>hold(v),onDragStart:pulls},onClick:()=>s.does.turn?step2(s.does.turn):does(s.does)},
-s.rise&&h(Rises,{of:s.rise,k,fine:done.fine}))),p.strip&&h("div",{className:"pxm-strip",role:"slider",tabIndex:0,"aria-label":t("dragIt"),"aria-valuemin":0,"aria-valuemax":v.to-v.from,
-"aria-valuenow":v.at-v.from,style:at3(p.strip),onPointerDown:drag,onPointerMove:drag}),p.name&&h("input",{key:`${v.take} ${v.rec?.name}`,className:"pxm-name",defaultValue:v.rec?.name,
-maxLength:40,"aria-label":t("book_name_edit"),title:t("book_name_edit"),spellCheck:!1,style:{...at3(p.name),fontSize:18.7*k},onKeyDown:e=>{e.key==="Escape"?e.target.value=v.rec.name:
-e.stopPropagation(),(e.key==="Escape"||e.key==="Enter")&&(e.stopPropagation(),e.target.blur(),root.current?.focus({preventScroll:!0}))},onBlur:e=>{let name=e.target.value.trim();name&&
-name!==v.rec.name&&does({name})}}),p.note&&h("textarea",{key:v.day,defaultValue:v.note,maxLength:400,placeholder:t("book_note"),"aria-label":t("book_note"),spellCheck:!1,style:{...at3(
-p.note),fontSize:p.note.size*k,lineHeight:`${p.note.step*k}px`},onKeyDown:e=>e.key!=="Escape"&&e.stopPropagation(),onChange:e=>writeDay(v.day,{note:e.target.value})})),book3&&shut(
-{top:44*k-40,right:half?0:(BOOK.w-700)*k}))}let move=(v,at3)=>{let to=Math.max(v.from,Math.min(v.to,Math.round(at3)));to!==v.at&&(v.take&&choose(v.take,to),go({...v,at:to,kept:!1}))};
-return{View,flat:{async draw(v,b,first){await Promise.all([loaded,ready()]),pause=breaks(r=>setTimeout(r));let p=await drawAny(v);return await pause(),p&&drawnBy(printed(v,v.print=
-p,b,first))},does,move,see,turned:turned2,writeDay,get view(){return view},get says(){return says},hear:fn=>tell=fn,lost:v=>go(v.back||null)},close,get open(){return!!view},get days(){
-return book2.days},get kept(){return kept()},pictured:({kind,by,id:id2})=>book2.moments.some(m=>m.of===id2&&kind==="egg"==(m.kind==="egg")&&(kind!=="egg"||m.by===by)),get news(){return new Set(
-newIn().all.map(x=>x.id)).size},writeDay,fit:()=>view&&go({...view}),loaded,refresh,async shoot({by,shots,on,last,first}){await Promise.all([loaded,ready()]);let k=pick(shots,on?.by);
-if(!k)return null;let r=await filmed({list:shots,i:last?shots.length-1:k.at,only:on?.by,store,now:new Date,later:later2});if(!r)return null;let{span:_,...rest2}=r,{cuts,ms,still:still2,
-poses,dark,sound,...plain3}={...rest2,id:newId(),as:"photo",fresh:!0,diary:!0,waits:!0,...first&&{first},taker:by};if(!await desktop.store({...plain3,ms,still:still2,poses,dark,sound,
-cuts:cuts.map(c=>c.toDataURL())}))return null;edits++,book2={...book2,moments:[...book2.moments,plain3]},later2||films.set(plain3.id,Promise.resolve({cuts,ms,still:still2,poses,dark,
-sound}));let waits2=book2.moments.filter(m=>m.waits&&!m.first);return waits2.length>WAITING&&settle(waits2[0].id,!1),changed2(),plain3},async card(m,by,k,does2,asked2){let f=await film(
-m.id),d=devicePixelRatio||1,name=takerOf(by,!0),word3=asked2?t("shot_now",{name}):t(m.who.includes(by)?m.of==="selfie"?"shot_self":"shot_us":"shot_took",{name}),p=asks({laid:lay(m,
-"photo"),cut:f.cuts[stillOf(m,f)],word:word3,keys:asked2?[...shares?[[t("shot_share"),"send",.4,!0]]:[],[t("copy"),"copy",shares?.3:.5,!shares],[t("shot_keep"),"yes",shares?.3:.5]]:
-[[t("shot_share"),"share",.42,!0],[t("shot_keep"),"yes",.3],[t("shot_no"),"no",.28]]}),e=document.createElement("div"),c=whole3(printBook(p,Math.max(1,Math.round(k*d))));return e.className=
-"pxm-asked",e.setAttribute("role","dialog"),e.setAttribute("aria-label",word3),Object.assign(e.style,{width:`${p.w*k}px`,height:`${p.h*k}px`}),Object.assign(c.style,{width:"100%",height:"\
-100%"}),e.append(c,...p.spots.map(s=>{let b=document.createElement("button");return b.type="button",b.setAttribute("aria-label",s.label),Object.assign(b.style,{left:`${s.x*k}px`,top:`${s.
-y*k}px`,width:`${s.w*k}px`,height:`${s.h*k}px`}),b.style.setProperty("--lit",lights(s,k)?.["--lit"]||""),b.onclick=()=>does2(s.does),b})),e},async out(id2,what2,x,y){let m=book2.moments.
-find(q=>q.id===id2),f=m&&await drawn3(id2);if(!f)return!1;let rec={...m,...f,still:stillOf(m,f)},bytes2=await made2({rec,moving:!1},m.as),called2=calledOf({rec});return what2==="co\
-py"?desktop.copy(bytes2,called2):desktop.share(bytes2,called2,x,y)},answer(id2,what2){what2==="share"?go({take:id2,as:"photo",moving:!1}):settle(id2,what2==="yes")},async inFrame(m,k,most){
-let f=m&&await film(m.id),c=f&&little_exports.framed(m,f.cuts[stillOf(m,f)],most);return c?(Object.assign(c.style,{width:`${c.width*k}px`,height:`${c.height*k}px`}),c):null},thanked:()=>view?.
-tab==="thanks"&&go({...view}),show:(tab,from2)=>{place3=from2,go({tab:tab||"cover"})},async put(m){let all={...m,id:newId(),fresh:!0,diary:!0};if(!await desktop.store({...all,cuts:m.
-cuts.map(c=>c.toDataURL())}))return!1;let{ms,still:still2,cuts,...plain3}=all;return edits++,book2={...book2,moments:[...book2.moments,plain3]},changed2(),!0},keep(only2,as="card"){
-let shots=[...moments.list],k=pick(shots,only2);return k?(go({shots,only:only2||k.on?.by,at:k.at,from:k.from,to:k.to,recs:{},now:new Date,as,moving:!1}),!0):!1}}}var JERSEY2={em:75,letters:{" ":[16.1,""],"!":[12.1,"m0-40l8 0l0 28l-8 0m0 4l8 0l0 8l-8 0"],'"':[24.1,"m0-40l8 0l0 12l-8 0m12-12l8 0l0 12l-8 0"],"#":[48.2,"m24-20l4 0l0-8l-8 0l0 8l\
+pxm-out",title:t("dragOut"),draggable:!0,style:{left:out.x*k,top:out.y*k,width:out.w*k,height:out.h*k},onPointerEnter:()=>hold(v),onPointerMove:()=>pulled||hold(v),onDragStart:pulls}),
+h("canvas",{ref:over4,className:"pxm-over","aria-hidden":!0,width:0,height:0}),p.spots.map((s,i)=>h("button",{key:`${JSON.stringify(s.does)}${i}`,type:"button","aria-label":s.label===
+"close"?t("book_close"):s.label,"data-fold":s.fold,"aria-pressed":"on"in s?!!s.on:void 0,title:s.does.take||s.does.paper||s.does.lead||s.does.who||s.does.piece||s.does.dress||s.does.
+visit||s.does.tip?s.label:void 0,style:at3(s),className:s.rise?"pxm-rises":void 0,...inside2(s)&&{draggable:!0,onPointerEnter:()=>hold(v),onDragStart:pulls},onClick:()=>s.does.turn?
+step2(s.does.turn):does(s.does)},s.rise&&h(Rises,{of:s.rise,k,fine:done.fine}))),p.strip&&h("div",{className:"pxm-strip",role:"slider",tabIndex:0,"aria-label":t("dragIt"),"aria-val\
+uemin":0,"aria-valuemax":v.to-v.from,"aria-valuenow":v.at-v.from,style:at3(p.strip),onPointerDown:drag,onPointerMove:drag}),p.name&&h("input",{key:`${v.take} ${v.rec?.name}`,className:"\
+pxm-name",defaultValue:v.rec?.name,maxLength:40,"aria-label":t("book_name_edit"),title:t("book_name_edit"),spellCheck:!1,style:{...at3(p.name),fontSize:18.7*k},onKeyDown:e=>{e.key===
+"Escape"?e.target.value=v.rec.name:e.stopPropagation(),(e.key==="Escape"||e.key==="Enter")&&(e.stopPropagation(),e.target.blur(),root.current?.focus({preventScroll:!0}))},onBlur:e=>{
+let name=e.target.value.trim();name&&name!==v.rec.name&&does({name})}}),p.note&&h("textarea",{key:v.day,defaultValue:v.note,maxLength:400,placeholder:t("book_note"),"aria-label":t(
+"book_note"),spellCheck:!1,style:{...at3(p.note),fontSize:p.note.size*k,lineHeight:`${p.note.step*k}px`},onKeyDown:e=>e.key!=="Escape"&&e.stopPropagation(),onChange:e=>writeDay(v.day,
+{note:e.target.value})})),book3&&shut({top:44*k-40,right:half?0:(BOOK.w-700)*k}))}let move=(v,at3)=>{let to=Math.max(v.from,Math.min(v.to,Math.round(at3)));to!==v.at&&(v.take&&choose(
+v.take,to),go({...v,at:to,kept:!1}))};return{View,flat:{async draw(v,b,first){await Promise.all([loaded,ready()]),pause=breaks(r=>setTimeout(r));let p=await drawAny(v);return await pause(),
+p&&drawnBy(printed(v,v.print=p,b,first))},does,move,see,turned:turned2,writeDay,get view(){return view},get says(){return says},hear:fn=>tell=fn,lost:v=>go(v.back||null)},close,get open(){
+return!!view},get days(){return book2.days},get kept(){return kept()},pictured:({kind,by,id:id2})=>book2.moments.some(m=>m.of===id2&&kind==="egg"==(m.kind==="egg")&&(kind!=="egg"||
+m.by===by)),get news(){return new Set(newIn().all.map(x=>x.id)).size},writeDay,fit:()=>view&&go({...view}),loaded,refresh,async shoot({by,shots,on,last,first}){await Promise.all([loaded,
+ready()]);let k=pick(shots,on?.by);if(!k)return null;let r=await filmed({list:shots,i:last?shots.length-1:k.at,only:on?.by,store,now:new Date,later:later2});if(!r)return null;let{span:_,
+...rest2}=r,{cuts,ms,still:still2,poses,dark,sound,...plain3}={...rest2,id:newId(),as:"photo",fresh:!0,diary:!0,waits:!0,...first&&{first},taker:by};if(!await desktop.store({...plain3,
+ms,still:still2,poses,dark,sound,cuts:cuts.map(c=>c.toDataURL())}))return null;edits++,book2={...book2,moments:[...book2.moments,plain3]},later2||films.set(plain3.id,Promise.resolve(
+{cuts,ms,still:still2,poses,dark,sound}));let waits2=book2.moments.filter(m=>m.waits&&!m.first);return waits2.length>WAITING&&settle(waits2[0].id,!1),changed2(),plain3},async card(m,by,k,does2,asked2){
+let f=await film(m.id),d=devicePixelRatio||1,name=takerOf(by,!0),word3=asked2?t("shot_now",{name}):t(m.who.includes(by)?m.of==="selfie"?"shot_self":"shot_us":"shot_took",{name}),p=asks(
+{laid:lay(m,"photo"),cut:f.cuts[stillOf(m,f)],word:word3,keys:asked2?[...shares?[[t("shot_share"),"send",.4,!0]]:[],[t("copy"),"copy",shares?.3:.5,!shares],[t("shot_keep"),"yes",shares?
+.3:.5]]:[[t("shot_share"),"share",.42,!0],[t("shot_keep"),"yes",.3],[t("shot_no"),"no",.28]]}),e=document.createElement("div"),c=whole3(printBook(p,Math.max(1,Math.round(k*d))));return e.
+className="pxm-asked",e.setAttribute("role","dialog"),e.setAttribute("aria-label",word3),Object.assign(e.style,{width:`${p.w*k}px`,height:`${p.h*k}px`}),Object.assign(c.style,{width:"\
+100%",height:"100%"}),e.append(c,...p.spots.map(s=>{let b=document.createElement("button");return b.type="button",b.setAttribute("aria-label",s.label),Object.assign(b.style,{left:`${s.
+x*k}px`,top:`${s.y*k}px`,width:`${s.w*k}px`,height:`${s.h*k}px`}),b.style.setProperty("--lit",lights(s,k)?.["--lit"]||""),b.onclick=()=>does2(s.does),b})),e},async out(id2,what2,x,y){
+let m=book2.moments.find(q=>q.id===id2),f=m&&await drawn3(id2);if(!f)return!1;let rec={...m,...f,still:stillOf(m,f)},bytes2=await made2({rec,moving:!1},m.as),called2=calledOf({rec});
+return what2==="copy"?desktop.copy(bytes2,called2):desktop.share(bytes2,called2,x,y)},answer(id2,what2){what2==="share"?go({take:id2,as:"photo",moving:!1}):settle(id2,what2==="yes")},
+async inFrame(m,k,most){let f=m&&await film(m.id),c=f&&little_exports.framed(m,f.cuts[stillOf(m,f)],most);return c?(Object.assign(c.style,{width:`${c.width*k}px`,height:`${c.height*
+k}px`}),c):null},thanked:()=>view?.tab==="thanks"&&go({...view}),show:(tab,from2)=>{place3=from2,go({tab:tab||"cover"})},async put(m){let all={...m,id:newId(),fresh:!0,diary:!0};if(!await desktop.
+store({...all,cuts:m.cuts.map(c=>c.toDataURL())}))return!1;let{ms,still:still2,cuts,...plain3}=all;return edits++,book2={...book2,moments:[...book2.moments,plain3]},changed2(),!0},
+keep(only2,as="card"){let shots=[...moments.list],k=pick(shots,only2);return k?(go({shots,only:only2||k.on?.by,at:k.at,from:k.from,to:k.to,recs:{},now:new Date,as,moving:!1}),!0):!1}}}var JERSEY2={em:75,letters:{" ":[16.1,""],"!":[12.1,"m0-40l8 0l0 28l-8 0m0 4l8 0l0 8l-8 0"],'"':[24.1,"m0-40l8 0l0 12l-8 0m12-12l8 0l0 12l-8 0"],"#":[48.2,"m24-20l4 0l0-8l-8 0l0 8l\
 -4 0l0 8l8 0m-24 0l8 0l0-8l4 0l0-8l-4 0l0-4l8 0l0-8l8 0l0 8l8 0l0-8l8 0l0 8l4 0l0 4l-8 0l0 8l-4 0l0 8l4 0l0 4l-8 0l0 8l-8 0l0-8l-8 0l0 8l-8 0l0-8l-4 0"],$:[32.1,"m20-16l-4 0l0 8l4 \
 0m-8 8l-8 0l0-4l-4 0l0-8l8 0l0 4l4 0l0-8l-8 0l0-4l-4 0l0-16l4 0l0-4l8 0l0-4l4 0l0 4l8 0l0 4l4 0l0 8l-8 0l0-4l-12 0l0 8l4 0l0-8l4 0l0 8l8 0l0 4l4 0l0 16l-4 0l0 4l-8 0l0 4l-4 0"],"%":[
 48.2,"m4-8l4 0l0-4l4 0l0-4l4 0l0-4l4 0l0-4l4 0l0-4l4 0l0-4l4 0l0-4l4 0l0-4l4 0l0 8l-4 0l0 4l-4 0l0 4l-4 0l0 4l-4 0l0 4l-4 0l0 4l-4 0l0 4l-4 0l0 4l-4 0l0 4l-4 0m-4-32l4 0l0-4l4 0l0-\

@@ -14,6 +14,7 @@ Pequeñas mascotas vivas, dibujadas con código. Sin imágenes, sin bibliotecas.
 <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="30" alt="Pi"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="30" alt="ComfyUI"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="30" alt="Windows"></a>&nbsp;&nbsp;&nbsp;
+<a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="30" alt="Mac"></a>&nbsp;&nbsp;&nbsp;
 <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="30" alt="Linux"></a>
 </p>
 
@@ -30,6 +31,7 @@ Mira a **[Salty](https://mascots.dumiflex.dev/salty.html)**, **[Rollo](https://m
 | <a href="guides/pi.md" title="Pi"><img src="../icons/pi.svg" height="22" alt="Pi"></a>                                                                                                                                   | **Pi**               | Sobre el cuadro de mensaje, en cualquier terminal. Siguen tus chats                                     | Listo, en npm                     | [Guía](guides/pi.md)               |
 | <a href="guides/comfyui.md" title="ComfyUI"><img src="../icons/comfyui.svg" height="22" alt="ComfyUI"></a>                                                                                                               | **ComfyUI**          | Sobre tus nodos y en los bordes del lienzo. Van al nodo que está trabajando                             | Lista, en el Manager              | [Guía](guides/comfyui.md)          |
 | <a href="guides/windows.md" title="Windows"><img src="../icons/windows.svg" height="22" alt="Windows"></a>                                                                                                               | **Windows**          | Por la barra de tareas y los bordes de tus ventanas, con cualquier programa                             | Versión de prueba, para descargar | [Guía](guides/windows.md)          |
+| <a href="guides/mac.md" title="Mac"><img src="../icons/mac.svg" height="22" alt="Mac"></a>                                                                                                                               | **Mac**              | Por el Dock y a su lado, y los bordes de tus ventanas                                                   | Versión de prueba, para descargar | [Guía](guides/mac.md)              |
 | <a href="guides/linux.md" title="Linux"><img src="../icons/linux.svg" height="22" alt="Linux"></a>                                                                                                                       | **Linux**            | Por la parte de abajo de la pantalla y, donde el escritorio lo permite, los bordes de tus ventanas      | Versión de prueba, para descargar | [Guía](guides/linux.md)            |
 
 <p><img src="../guides/images/deepseek-harness.gif" width="640" alt="Moby sobre el cuadro de mensaje de DeepSeek Harness: cae encima cuando se envía una pregunta, lanza un chorro mientras se escribe la respuesta y canta cuando está lista"></p>

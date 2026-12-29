@@ -92,7 +92,7 @@ try {
       !!(await until(() => page.run(() => !!document.querySelector('.pxm-book:not(.pxm-aside)')), 5000)),
     );
   }
-  /* Windows' own share window. What is in it belongs to Windows, so it is only looked at */
+  /* The share window of Windows, or the Mac's menu. What is in it belongs to the system, so it is only looked at */
   const shares = await page.run(async () => (await desktop.begin()).own.can.share);
   console.log(`     a share window: ${shares}`);
   if (shares) {
@@ -112,7 +112,7 @@ try {
     await wait(300);
     await until(() => page.run(() => document.querySelector('.pxm-said').textContent !== 'One moment …'), 30000);
     const said = await page.run(() => document.querySelector('.pxm-said').textContent);
-    check('it opens, and Windows has the picture', said === '', said);
+    check('it opens, and the system has the picture', said === '', said);
     await wait(4000);
     await tell(`shot ${path.join(out, 'share.png')}`);
     await tell('keys {ESC}');

@@ -509,7 +509,9 @@ export class World {
   /* how far down somebody can fall there: to the bottom of the lowest screen, or to its taskbar */
   bottom(x) {
     const l = (this.screens?.() || []).filter(s => x >= s.x0 && x <= s.x1);
-    return l.length ? Math.max(...l.map(s => s.work?.y1 ?? s.y1)) : this.layer.clientHeight;
+    /* a Mac's Dock doesn't go from side to side: beside it the screen goes on to its end */
+    const low = s => (s.bar && (x < s.bar.x0 || x > s.bar.x1) ? s.y1 : (s.work?.y1 ?? s.y1));
+    return l.length ? Math.max(...l.map(low)) : this.layer.clientHeight;
   }
   /* How much of something at x whose feet are at y is behind the taskbar: whoever jumps down there, or comes up from there, is
      never in front of it. A page has nothing like that, there the window itself is the end */

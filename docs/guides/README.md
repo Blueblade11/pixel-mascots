@@ -11,6 +11,7 @@ How to get the mascots, one guide for each place they can live in:
 - [Pi](pi.md), an extension for the terminal
 - [ComfyUI](comfyui.md), an extension for the canvas and app mode
 - [Windows](windows.md), an app for the desktop itself
+- [Mac](mac.md), an app for the desktop itself
 - [Linux](linux.md), an app for the desktop itself
 
 Every place keeps its own mascots. Levels, coins and clothes don't travel between them.

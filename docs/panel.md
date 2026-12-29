@@ -45,7 +45,7 @@ Always these six, in this order, and the rows in this order. A place leaves out 
 
 **Show mascots** is the first of all. Off means off: nobody is drawn or heard and no clock runs, also after a restart, and the last mascot you send out switches it off too. The panel then has this one switch and says how to get back to it, so there is no need to remove the plugin.
 
-Something new goes where its question is, also when only one place has it. **App** is not for leftovers: what a mascot does belongs under Behaviour, even if only Gus does it on Windows. What a Linux desktop doesn’t allow isn’t shown there at all: a switch that can do nothing is worse than none. In its tab it stands after what every place has, and what can't be undone stands last.
+Something new goes where its question is, also when only one place has it. **App** is not for leftovers: what a mascot does belongs under Behaviour, even if only Gus does it on Windows. What a Linux desktop or a Mac doesn’t allow isn’t shown there at all: a switch that can do nothing is worse than none. In its tab it stands after what every place has, and what can't be undone stands last.
 
 Where the settings have a page of their own, as on the plugin's page in DeepSeek Harness, they take the width that page gives them: from 780 px on they stand in two columns, so an answer stays near its words, and **Who is here** goes over both. Narrower than that, and in every panel, it is one column.
 

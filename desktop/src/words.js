@@ -443,6 +443,24 @@ export const LINUX = {
   asksWhy:
     'Animations are turned off in your system’s settings, so your mascots don’t move. Should they move all the same? It changes nothing else on your computer.',
 };
+/* and on a Mac */
+export const MAC = {
+  away: 'Nobody is out, and nothing runs. You get back here with the icon in the menu bar.',
+  place_floor: 'On the Dock and beside it',
+  map_floor: 'Dock',
+  place_ceiling: 'Under the menu bar (only those who can hang)',
+  map_ceiling: 'Menu bar',
+  throughHelp: 'Clicks go to the window behind them. You still get here with the icon in the menu bar',
+  startup: 'Open at login',
+  moveHelp: '“Reduce motion” is on in your Mac’s settings, so they hold still. Starts the app again',
+  asksWhy:
+    '“Reduce motion” is on in your Mac’s settings, so your mascots don’t move. Should they move all the same? It changes nothing else on your Mac.',
+  toolsHelp:
+    'One of them works while the tool works, calls you when it asks you something and tells you when it’s done. Everything stays on this Mac.',
+  toolsNone: 'Neither Claude Code, Codex nor OpenCode was found on this Mac.',
+  keysAsk: 'Control or Option together with a letter, a number or F1 to F12. Esc stops.',
+  shareNot: 'The share menu didn’t open. Try Copy.',
+};
 /* and where no program may know where the others have their windows */
 export const NO_WINDOWS = {
   placesHelp: 'Click where they may go. This desktop tells no program where your windows are, so they can’t stand on them.',

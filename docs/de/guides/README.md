@@ -11,6 +11,7 @@ So bekommst du die Maskottchen, eine Anleitung für jeden Ort, an dem sie leben 
 - [Pi](pi.md), eine Erweiterung für das Terminal
 - [ComfyUI](comfyui.md), eine Erweiterung für die Arbeitsfläche und den App-Modus
 - [Windows](windows.md), eine App für den Desktop selbst
+- [Mac](mac.md), eine App für den Desktop selbst
 - [Linux](linux.md), eine App für den Desktop selbst
 
 Jeder Ort hat seine eigenen Maskottchen. Level, Münzen und Kleidung wandern nicht mit.
