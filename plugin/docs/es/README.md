@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Las nueve mascotas en fila, tramando algo"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Las diez mascotas en fila, tramando algo"></a>
 
 # Mascotas de píxeles para DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · **Español** · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Nueve pequeñas mascotas que viven sobre tu cuadro de mensaje. Muestran lo que hacen tus chats, te avisan cuando uno te necesita, y entre tanto comen, crecen, juegan y se meten en líos.
+Diez pequeñas mascotas que viven sobre tu cuadro de mensaje. Muestran lo que hacen tus chats, te avisan cuando uno te necesita, y entre tanto comen, crecen, juegan y se meten en líos.
 
 ## Instalación
 
@@ -38,6 +38,7 @@ Necesitas DSH 0.2.2 o más reciente. Cuando hay una versión nueva, una mascota 
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | nuestra versión de ChatGPT: una nube con una cara en una pantalla                       |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | nuestra versión de OpenCode: una casita, y hay alguien en casa                          |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | un ánade real con modales, que devuelve lo que se llevó Gus                             |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/lump.svg" width="40" alt="">   | [**Lump**](https://dumiflex.github.io/pixel-mascots/lump.html)   | un gato que nunca ha dado un paso, y los tres ratones que llevan el cojín               |
 
 Tú eliges la primera. Las demás llegan cuando sube de nivel, o todas a la vez con un ajuste.
 

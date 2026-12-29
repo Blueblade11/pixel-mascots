@@ -11,6 +11,7 @@ Pequeñas mascotas de píxeles que viven en tu ventana. Están sobre el cuadro d
 - **Nimbo**, nuestra versión de ChatGPT: una nube con una cara en una pantalla, y un tiempo a juego con su humor
 - **Nook**, nuestra versión de OpenCode: una casita con dos piernas, y el que vive en ella
 - **Dunk**, un ánade real con muy buenos modales, que devuelve lo que se llevó Gus
+- **Lump**, un gato que nunca ha dado un paso, llevado por tres ratones
 
 Empieza con una y acaba con todas a la vez.
 

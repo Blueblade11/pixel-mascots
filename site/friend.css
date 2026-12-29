@@ -226,6 +226,16 @@
   --lava: #f2c14e;
   --on: #2a6e58;
 }
+.friend[data-mascot='lump'] {
+  --bg: #2a151d;
+  --s1: #391e29;
+  --s2: #512c3a;
+  --line: #74445a;
+  --ink: #fbf0dd;
+  --mut: #d8b9b2;
+  --lava: #f2c46d;
+  --on: #a8324a;
+}
 .surprise.brick span {
   top: 84px;
   text-shadow:
@@ -639,4 +649,12 @@
     0 3px #1b3336,
     -3px 0 #1b3336,
     0 -3px #1b3336;
+}
+.surprise.lump span {
+  top: 84px;
+  text-shadow:
+    3px 0 #391e29,
+    0 3px #391e29,
+    -3px 0 #391e29,
+    0 -3px #391e29;
 }

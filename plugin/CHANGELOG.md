@@ -3,6 +3,7 @@
 ## Unreleased
 
 - New: Dunk, a mallard with manners and the cousin of Gus. He bows, he knocks, he has tea, plays the violin, and gives back what Gus took. He has 32 secrets, 41 looks (one of them a real devil), a river and a parlour to stand in, and three scenes against Gus: a duel with a glove, a slice of bread that is to be shared fairly, and a shoe that finds its way home. Gus wins most of them. Dunk stays polite.
+- New: Lump, a fat cat who has never walked a step, and the three mice who carry the cushion. Lump lies on everything that was ever lost, pays the staff in cheese, plays the triangle when the time has come, and has 30 secrets and 43 looks, with something for each of the mice in most of them. Whoever has a warm back can be a lap: Lump is set down on it and falls asleep, and then nobody dares to move.
 - Fixed: switching to another mascot in the panel could stop the picture at the top, now and then.
 - Fixed: one button under **Everybody** had no proper name. It is **Visit the small house**, for a visit to Nook.
 

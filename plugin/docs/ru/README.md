@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Все девять маскотов в ряд, явно что-то замышляют"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Все десять маскотов в ряд, явно что-то замышляют"></a>
 
 # Пиксельные маскоты для DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · **Русский** · [Português](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/pt/README.md)
 
-Девять маленьких маскотов, которые живут на поле сообщения. Они показывают, чем заняты твои чаты, говорят, когда ты кому-то нужен, а в остальное время едят, растут, играют и хулиганят.
+Десять маленьких маскотов, которые живут на поле сообщения. Они показывают, чем заняты твои чаты, говорят, когда ты кому-то нужен, а в остальное время едят, растут, играют и хулиганят.
 
 ## Установка
 
@@ -27,17 +27,18 @@ dsh plugin --profile desktop add dsh-pixel-mascots  # в приложении д
 
 ## Кто вселяется
 
-|                                                                                        |                                                                  |                                                                             |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | маленький валун в большой шляпе                                             |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | хамелеон, который умеет висеть и на строке заголовка                        |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | капибара и птичка, которая делает всю работу                                |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | гусь, который берёт чужие вещи                                              |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)   | наша версия DeepSeek: маленький кит, проглотивший почти всё, что ты потерял |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html) | наша версия Claude: маленький глиняный кирпичик                             |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | наша версия ChatGPT: облако с лицом на экране                               |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | наша версия OpenCode: домик, и дома кто-то есть                             |
-| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | кряква с хорошими манерами, возвращает то, что взял Gus                     |
+|                                                                                        |                                                                  |                                                                              |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/cobble.svg" width="40" alt=""> | [**Salty**](https://dumiflex.github.io/pixel-mascots/salty.html) | маленький валун в большой шляпе                                              |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/rollo.svg" width="40" alt="">  | [**Rollo**](https://dumiflex.github.io/pixel-mascots/rollo.html) | хамелеон, который умеет висеть и на строке заголовка                         |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/bruno.svg" width="40" alt="">  | [**Bruno**](https://dumiflex.github.io/pixel-mascots/bruno.html) | капибара и птичка, которая делает всю работу                                 |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/gus.svg" width="40" alt="">    | [**Gus**](https://dumiflex.github.io/pixel-mascots/gus.html)     | гусь, который берёт чужие вещи                                               |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/moby.svg" width="40" alt="">   | [**Moby**](https://dumiflex.github.io/pixel-mascots/moby.html)   | наша версия DeepSeek: маленький кит, проглотивший почти всё, что ты потерял  |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/brick.svg" width="40" alt="">  | [**Brick**](https://dumiflex.github.io/pixel-mascots/brick.html) | наша версия Claude: маленький глиняный кирпичик                              |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | наша версия ChatGPT: облако с лицом на экране                                |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | наша версия OpenCode: домик, и дома кто-то есть                              |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | кряква с хорошими манерами, возвращает то, что взял Gus                      |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/lump.svg" width="40" alt="">   | [**Lump**](https://dumiflex.github.io/pixel-mascots/lump.html)   | кошка, которая ни разу не сделала ни шага, и три мыши, которые носят подушку |
 
 Первого выбираешь ты. Остальные приходят, когда он набирает уровни, или все сразу, если включить настройку.
 

@@ -1,10 +1,10 @@
-<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Os nove mascotes em fila, aprontando alguma"></a>
+<a href="https://dumiflex.github.io/pixel-mascots/together.html"><img src="https://dumiflex.github.io/pixel-mascots/site/banner.gif" width="100%" alt="Os dez mascotes em fila, aprontando alguma"></a>
 
 # Mascotes de pixel para o DeepSeek Harness
 
 [English](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/README.md) · [中文](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/zh/README.md) · [日本語](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ja/README.md) · [Español](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/es/README.md) · [Français](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/fr/README.md) · [Deutsch](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/de/README.md) · [Русский](https://github.com/DumiFlex/pixel-mascots/blob/main/plugin/docs/ru/README.md) · **Português**
 
-Nove pequenos mascotes que vivem na sua caixa de mensagem. Eles mostram o que seus chats estão fazendo, avisam quando um precisa de você, e nos intervalos comem, crescem, brincam e se metem em confusão.
+Dez pequenos mascotes que vivem na sua caixa de mensagem. Eles mostram o que seus chats estão fazendo, avisam quando um precisa de você, e nos intervalos comem, crescem, brincam e se metem em confusão.
 
 ## Instalação
 
@@ -38,6 +38,7 @@ Você precisa do DSH 0.2.2 ou mais recente. Quando há uma versão nova, um masc
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nimbo.svg" width="40" alt="">  | [**Nimbo**](https://dumiflex.github.io/pixel-mascots/nimbo.html) | a nossa versão do ChatGPT: uma nuvem com um rosto em uma tela                           |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/nook.svg" width="40" alt="">   | [**Nook**](https://dumiflex.github.io/pixel-mascots/nook.html)   | a nossa versão do OpenCode: uma casinha, e tem alguém em casa                           |
 | <img src="https://dumiflex.github.io/pixel-mascots/site/dunk.svg" width="40" alt="">   | [**Dunk**](https://dumiflex.github.io/pixel-mascots/dunk.html)   | um pato-real com bons modos, que devolve o que o Gus pegou                              |
+| <img src="https://dumiflex.github.io/pixel-mascots/site/lump.svg" width="40" alt="">   | [**Lump**](https://dumiflex.github.io/pixel-mascots/lump.html)   | um gato que nunca deu um passo, e os três ratos que carregam a almofada                 |
 
 Você escolhe o primeiro. Os outros chegam conforme ele sobe de nível, ou todos de uma vez com uma configuração.
 

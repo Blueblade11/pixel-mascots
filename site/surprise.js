@@ -214,7 +214,89 @@ const SURPRISES = (() => {
         box(cx - Math.cos(a) * r * 1.3, foot - 6 - Math.sin(a) * r * 0.9 + p.pop * p.pop * 0.12, 2, 2, ['#e6b06a', '#ffe0a8', '#c98f4e'][i % 3]);
       }
   };
-  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk };
+  /* Lump: a box was left open for a moment, and now it is taken. A click, and the staff looks out as well */
+  const lump = p => {
+    const { h, box } = p,
+      up = Math.round(15 * p.up),
+      push = p.wig > 0 ? Math.round(Math.sin(p.wig * 1.4)) : 0,
+      cx = 33,
+      rim = 22;
+    /* the back of the box, and its flaps */
+    box(9, rim - 3, 48, 6, INK);
+    box(10, rim - 2, 46, 5, '#7a5230');
+    if (up) {
+      const y = rim - up + 2;
+      /* two ears, a head that is wider than high, and eyes that are not impressed */
+      for (const s of [-1, 1])
+        for (let j = 0; j < 7; j++) {
+          const a = Math.max(1, j),
+            x = cx + s * 11;
+          box(x - (s < 0 ? 2 : a - 2) - 1, y - 6 + j, a + 2, 1, INK);
+          box(x - (s < 0 ? 2 : a - 2), y - 6 + j, a, 1, j > 2 && j < 6 ? '#f0a0a0' : '#f0c987');
+        }
+      for (let j = 0; j < rim - y + 2; j++) {
+        const a = Math.min(18, 13 + j * 1.6) | 0;
+        box(cx - a - 1, y + j, a * 2 + 2, 1, INK);
+        if (!j) continue;
+        box(cx - a, y + j, a * 2, 1, '#f0c987');
+        box(cx + a - 4, y + j, 4, 1, '#d39a58');
+      }
+      for (const x of [-4, 0, 4]) box(cx + x - 1, y + 1, 2, 3, '#d39a58');
+      for (const s of [-1, 1]) {
+        const e = cx + s * 8 - 3;
+        box(e, y + 6, 6, 1, INK);
+        if (p.f % 46 > 3) {
+          box(e, y + 7, 6, 2, '#8fd05a');
+          box(e + 2 + p.look, y + 7, 2, 2, INK);
+          box(e, y + 9, 6, 1, INK);
+        }
+      }
+      if (up > 9) {
+        box(cx - 1, y + 9, 3, 1, '#f08a9a');
+        box(cx - 3, y + 11, 7, 1, INK);
+      }
+    }
+    /* three of them, one after the other */
+    if (p.pop >= 0)
+      [12, 33, 53].forEach((x, i) => {
+        const t = p.pop - i,
+          high = Math.round(12 * Math.sin((Math.min(9, Math.max(0, t)) / 9) * Math.PI)),
+          y = rim + 3 - high;
+        if (high < 2) return;
+        for (const s of [-1, 1]) {
+          box(x + s * 4 - 2, y - 2, 5, 5, INK);
+          box(x + s * 4 - 1, y - 1, 3, 3, '#f0a0b0');
+        }
+        box(x - 4, y + 1, 9, high + 2, INK);
+        box(x - 3, y + 1, 7, high + 2, '#a9a3b8');
+        box(x - 2, y + 3, 1, 2, INK);
+        box(x + 2, y + 3, 1, 2, INK);
+        box(x, y + 5, 1, 1, '#f08a9a');
+      });
+    /* the front of the box */
+    const x = 7 + push;
+    box(x, rim + 2, 52, h - rim - 2, INK);
+    box(x + 1, rim + 3, 50, h - rim - 4, '#c8935a');
+    box(x + 1, rim + 3, 50, 1, '#e8bd88');
+    box(x + 1, h - 3, 50, 2, '#9c6a3c');
+    box(x + 44, rim + 4, 7, h - rim - 5, '#b07c48');
+    for (const [a, b] of [
+      [x - 6, 10],
+      [x + 48, 10],
+    ]) {
+      box(a, rim + 1, b, 5, INK);
+      box(a + 1, rim + 2, b - 2, 3, '#dca870');
+    }
+    box(x + 22, rim + 3, 7, h - rim - 4, '#e8d2a4');
+    for (let i = 0; i < 3; i++) box(x + 8 + i * 4, h - 9, 1, 4, '#7a5230');
+    if (p.pop >= 0)
+      for (let i = 0; i < 8; i++) {
+        const a = (Math.PI * (i + 0.5)) / 8,
+          r = 9 + p.pop * 2.6;
+        box(cx - Math.cos(a) * r * 1.4, rim - Math.sin(a) * r * 0.8 + p.pop * p.pop * 0.12, 2, 2, ['#c8935a', '#f0c987', '#ffd45e'][i % 3]);
+      }
+  };
+  const draw = { cobble, rollo, bruno, gus, moby, brick, nimbo, nook, dunk, lump };
   return { draw };
 })();
 /* press: what a click does. still: no movement for people who asked for none. who: whose page this is */

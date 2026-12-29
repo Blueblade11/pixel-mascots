@@ -11,6 +11,7 @@ De petites mascottes en pixels qui vivent dans ta fenêtre. Elles se tiennent su
 - **Nimbo**, notre version de ChatGPT : un nuage avec un visage sur un écran, et la météo de son humeur
 - **Nook**, notre version d'OpenCode : une petite maison sur deux jambes, et celui qui y habite
 - **Dunk**, un colvert très bien élevé, qui rapporte ce que Gus a pris
+- **Lump**, un chat qui n'a jamais fait un pas, porté par trois souris
 
 Commence avec une, tu finiras avec toutes à la fois.
 

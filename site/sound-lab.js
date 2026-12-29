@@ -24,6 +24,8 @@ const SAYS = {
     drums: 'Drums',
     microphone: 'Sings lead',
     voice: 'Hums along',
+    violin: 'Violin',
+    triangle: 'Triangle',
   },
   big = s => s[0].toUpperCase() + s.slice(1),
   wait = ms => new Promise(r => setTimeout(r, ms));

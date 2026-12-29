@@ -1,4 +1,4 @@
-/* The page with the emojis and GIFs of all nine */
+/* The page with the emojis and GIFs of all ten */
 .some { display: flex; align-items: end; padding-bottom: 6px !important; }
 .some img { width: 112px; height: 112px; margin-left: -10px; }
 .faces { padding-block: 26px 72px; }

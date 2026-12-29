@@ -112,6 +112,7 @@ const here = () => world.pets.filter(p => !p.gone),
         ['Slap with a glove', 'glove'],
         ['Share fairly with Gus', 'halves'],
         ['Return what Gus took', 'returns'],
+        ['Be a lap for Lump', 'lapcat'],
         ['Pull the plug', 'unplug'],
         ['Rain on somebody', 'soak'],
         ['Give a small shock', 'shock'],
@@ -218,6 +219,7 @@ const WHO = {
     nimbo: ['nimbo.html', 'Our take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
     nook: ['nook.html', 'Our take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
     dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
+    lump: ['lump.html', 'A cat who has never walked a step. Three mice do the carrying.'],
   },
   TIES = [
     ['Gus chases people', 'Rollo turns invisible, Salty stomps, and Bruno does not move at all.', 'chase'],
@@ -261,6 +263,7 @@ const WHO = {
     ['Dunk throws down his glove', 'He challenges Gus to a duel, with all the rules. Gus eats the glove.', 'glove'],
     ['Dunk shares fairly', 'Half for him, half for Gus. Gus has never heard of halves.', 'halves'],
     ['Dunk brings it back', 'What Gus took yesterday is at your door today, with a bow.', 'returns'],
+    ['Lump needs a lap', 'Somebody has a warm back, and Lump is set down on it. Nobody dares to move until the nap is over.', 'lapcat'],
     ['The boulder is loose', 'They run, jump over it, or get knocked flat.', 'boulder', true],
   ];
 const movers = [];

@@ -360,6 +360,67 @@ const dunk = p => {
     if (i % 3 === 0) p.box('#7a5038', a - 1, y - 1, 3, 6);
   }
 };
+/* the good room in the afternoon: a wall with paper on it, tall windows, and the sun where it should be */
+const lump = p => {
+  const floor = Math.round(p.base * 0.86);
+  p.box('#6e2f42', 0, 0, p.w, p.h);
+  for (let x = 0; x < p.w; x += 14) p.box('#7a384b', x, 0, 7, floor);
+  for (let j = 0; j * 18 < floor; j++)
+    for (let i = 0; i < p.w / 28 + 1; i++) {
+      const x = i * 28 + (j % 2) * 14 + 3,
+        y = j * 18 + 5;
+      p.box('#96526a', x, y, 1, 3);
+      p.box('#96526a', x - 1, y + 1, 3, 1);
+    }
+  /* a window every now and then, with the sun behind it and curtains beside it */
+  const step = 118;
+  for (let i = 0; i * step < p.w + step; i++) {
+    const x = 30 + i * step,
+      top = Math.round(p.base * 0.12),
+      high = Math.round(p.base * 0.5);
+    p.box('#2a151d', x - 4, top - 4, 48, high + 8);
+    p.box('#e8d2b0', x - 3, top - 3, 46, high + 6);
+    ['#8fc4e0', '#b4d8e4', '#e4e4d0', '#fbe0a4'].forEach((c, n) => p.box(c, x, top + Math.round((high * n) / 4), 40, high - Math.round((high * n) / 4)));
+    for (let k = 0; k < 40; k++) p.box('#7fa868', x + k, top + high - 7 - Math.round(3 * Math.sin((k + i * 17) / 7)), 1, 7 + Math.round(3 * Math.sin((k + i * 17) / 7)));
+    p.box('#e8d2b0', x + 19, top, 2, high);
+    p.box('#e8d2b0', x, top + Math.round(high * 0.42), 40, 2);
+    p.box('#2a151d', x - 7, top + high + 3, 54, 5);
+    p.box('#f6e6c8', x - 6, top + high + 4, 52, 3);
+    for (const s of [0, 1])
+      for (let j = -6; j < high + 12; j++) {
+        const wide = 13 - Math.round(5 * Math.sin((Math.max(0, j) / (high + 12)) * Math.PI)),
+          at = s ? x + 48 - wide : x - 8;
+        p.box('#d8a24a', at, top + j, wide, 1);
+        for (let k = 2; k < wide; k += 4) p.box('#f0c878', at + k, top + j, 1, 1);
+        p.box('#a8742c', s ? at : at + wide - 1, top + j, 1, 1);
+      }
+    p.box('#2a151d', x - 12, top - 9, 64, 4);
+    p.box('#b8864a', x - 11, top - 8, 62, 2);
+    /* the light on the wall below, and on the floor */
+    for (let j = 0; j < p.h; j++) {
+      const y = top + high + 10 + j;
+      if (y > p.h) break;
+      if (y < floor) p.box('#8e4c55', x - 2 - j * 0.35, y, 44, 1);
+    }
+  }
+  /* boards, a skirting board, and the doors of the staff in it */
+  p.box('#2a151d', 0, floor - 13, p.w, 1);
+  p.box('#f0dfc0', 0, floor - 12, p.w, 12);
+  p.box('#fffaf0', 0, floor - 12, p.w, 1);
+  p.box('#c8b08c', 0, floor - 3, p.w, 3);
+  p.box('#2a151d', 0, floor, p.w, 1);
+  p.box('#a8744c', 0, floor + 1, p.w, p.h);
+  for (let y = floor + 6, d = 5; y < p.h; y += d, d += 2) p.box('#7f5236', 0, y, p.w, 1);
+  for (let i = 0; i < p.w / 9; i++) p.box(i % 2 ? '#8f5f40' : '#bd8a5e', hash(i + 4) * p.w, floor + 2 + hash(i + 60) * (p.h - floor), 5 + Math.round(hash(i) * 9), 1);
+  for (let i = 0; i * step < p.w + step; i++) {
+    for (let y = floor + 1; y < p.h; y++) p.box((y & 3) === 3 ? '#d8a468' : '#e4b478', 4 + i * step - (y - floor) * 0.5, y, 46, 1);
+    const x = 96 + i * step;
+    p.box('#2a151d', x, floor - 10, 9, 10);
+    p.box('#2a151d', x + 1, floor - 11, 7, 1);
+    p.box(['#c0392f', '#4a7ab0', '#5f9a4a'][i % 3], x + 1, floor - 9, 7, 9);
+    p.box('#ffd45e', x + 6, floor - 5, 1, 1);
+  }
+};
 export const FRIENDS = {
   cobble: {
     scene: columns,
@@ -476,6 +537,18 @@ export const FRIENDS = {
       'All finished. I took the liberty of tidying up behind me.',
       'There you are. If it breaks again, it was my cousin.',
       'I beg your pardon, that took a while. There was a queue, and I let everybody go first.',
+    ],
+  },
+  lump: {
+    scene: lump,
+    hello: 'You may come closer. Bring the good tin.',
+    helpers: 'Ringing for the staff',
+    answers: [
+      'Done. I supervised.',
+      'It is finished. The mice send their regards, and a bill.',
+      'I had somebody look into it. They are lying down now, and so am I.',
+      'It works. I lay on it for a while, and that helped.',
+      'There. Three of us worked very hard, and I was the fourth.',
     ],
   },
 };

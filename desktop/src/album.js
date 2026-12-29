@@ -50,6 +50,7 @@ const COLOURS = {
   nimbo: '#6f7fe8',
   nook: '#8d8f99',
   dunk: '#2f8a5c',
+  lump: '#c9425a',
 };
 const MORE = ['#d98aa8', '#5fae9a', '#b08ad9', '#c9a24a'];
 const image = src =>
