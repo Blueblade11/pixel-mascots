@@ -181,7 +181,9 @@ test('Rollo turns his lamp off for bed, and Gus turns it on again', () => {
 });
 
 test('nothing that is noted down on a mascot has the name of something it can do', () => {
-  const files = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)].filter(f => f.endsWith('.js'));
+  const files = [...readdirSync('player'), ...readdirSync('player/spots').map(f => `spots/${f}`)].filter(
+    f => f.endsWith('.js') && f !== 'odds.js',
+  ); // p is a pace in there
   for (const f of files)
     for (const [all, name] of readFileSync(`player/${f}`, 'utf8').matchAll(/\bp\.(\w+) (?:\|\||\?\?)?= /g))
       assert.notEqual(typeof Object.getOwnPropertyDescriptor(Pet.prototype, name)?.value, 'function', `${f}: ${all}`);
