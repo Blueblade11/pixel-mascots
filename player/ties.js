@@ -130,8 +130,8 @@ export function remember(save, k, kind, who, today) {
 /* Something nice (n more than 0) or not so nice happened. who: whose idea it was.
    What comes of it: 'friends' or 'best' when they are that from now on, 'feud' when it was too much, or ''.
    temper: whether this is the kind of thing somebody can fall out over, and how the dice fell. small: nothing to remember, and it
-   makes nobody more than somebody you get on with */
-export function happen(save, k, n, { kind, who, today, here, temper = false, small = false }) {
+   makes nobody more than somebody you get on with. sorry: whoever it was can say sorry for it */
+export function happen(save, k, n, { kind, who, today, here, temper = false, small = false, sorry = false }) {
   if (!n) return '';
   const was = bondOf(save, k),
     ids = k.split('|');
@@ -141,7 +141,7 @@ export function happen(save, k, n, { kind, who, today, here, temper = false, sma
     pals = ids.map(id => friendsOf(save, id).length);
   if (kind) remember(save, k, kind, who, today);
   if (n < 0) {
-    if (temper && canFallOut(save, k, today, here)) {
+    if (temper && canFallOut(save, k, today, here, sorry ? FEUDS : FEUDS - 1)) {
       fallOut(save, k, who, today);
       return 'feud';
     }
@@ -162,13 +162,13 @@ export function happen(save, k, n, { kind, who, today, here, temper = false, sma
   if (is >= FRIENDS && was < FRIENDS) return 'friends';
   return !before && bestOf(save, ids[0]) === ids[1] ? 'best' : '';
 }
-/* Not friends, not two pairs too many, one a day, and not right after they made up */
-const canFallOut = (save, k, today, here) => {
+/* Not friends, not one pair too many (the last place is for whoever can say sorry for it), one a day, and not right after they made up */
+const canFallOut = (save, k, today, here, most) => {
   const l = feuds(save, here),
     made = tieOf(save, k)?.l.find(m => m[0] === 'sorry' || m[0] === 'over');
   return (
     bondOf(save, k) < FRIENDS &&
-    l.length < FEUDS &&
+    l.length < most &&
     !l.some(x => tieOf(save, x)?.f?.day === today && tieOf(save, x).f.by) &&
     !(made && since(made[2], today) < RESTS)
   );

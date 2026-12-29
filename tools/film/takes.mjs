@@ -14,13 +14,13 @@ export const TAKES = {
   sorry1: {
     cast: ['gus', 'rollo', 'brick'],
     before: 1,
-    seconds: 28,
+    seconds: 37,
     start: scene('sorry', 'gus', [['gus', 'rollo', -6]], sorry(0, '')),
   },
   sorry2: {
     cast: ['gus', 'rollo', 'brick'],
     before: 1,
-    seconds: 28,
+    seconds: 37,
     start: scene('sorry', 'gus', [['gus', 'rollo', -6]], sorry(1, since)),
   },
   sorry3: {
@@ -52,7 +52,7 @@ export const TAKES = {
   cycle: { cast: ['moby', 'nimbo', 'cobble'], before: 1, seconds: 22, start: scene('cycle', 'moby', [['moby', 'nimbo', 8]]) },
   repairs: { cast: ['brick', 'nook'], before: 1, seconds: 28, start: scene('repairs', 'brick', [['brick', 'nook', 8]]) },
   weathercock: { cast: ['rollo', 'nook'], before: 1, seconds: 30, start: scene('weathercock', 'rollo', [['nook', 'rollo', 8]]) },
-  wall: { cast: ['brick', 'nimbo', 'gus'], before: 1, seconds: 38, start: scene('wall', 'brick') },
+  wall: { cast: ['brick', 'nimbo', 'gus'], before: 1, seconds: 46, start: scene('wall', 'brick') },
 
   /* somebody cuts Rollo's wire (player/twists.js), and that somebody is Brick */
   wire: {

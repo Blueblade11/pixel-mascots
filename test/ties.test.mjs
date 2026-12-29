@@ -60,12 +60,16 @@ test('watching somebody is nice, and makes no friend', () => {
 });
 test('who robs somebody has fallen out with him, but not with everybody at once', () => {
   const s = fresh(),
-    rob = (k, n) => happen(s, k, -1, { kind: 'rob', who: 'gus', today: day(n), temper: true });
+    rob = (k, n) => happen(s, k, -1, { kind: 'rob', who: 'gus', today: day(n), temper: true, sorry: true });
   assert.equal(rob('gus|rollo', 0), 'feud');
   assert.deepEqual(feudOf(s, 'gus|rollo'), { by: 'gus', day: day(0), tries: 0, last: '' });
   assert.deepEqual(tieOf(s, 'gus|rollo').l, [['rob', 'gus', day(0)]]);
   assert.equal(rob('gus|moby', 0), '', 'one a day');
   assert.ok(feuds(s, ['gus', 'rollo', 'moby']).length <= FEUDS);
+  /* the last place is kept for whoever can say sorry */
+  const other = { kind: 'rob', who: 'moby', today: day(1), temper: true };
+  assert.equal(happen(fresh(), 'moby|rollo', -1, { ...other, here: ['moby', 'rollo'] }), 'feud');
+  assert.equal(happen(fresh(), 'moby|rollo', -1, other), '', 'Brick and Nimbo are here');
   /* friends don't fall out over a snack */
   for (let i = 0; i < 4; i++) nice(s, 'bruno|gus', i);
   assert.equal(rob('bruno|gus', 5), '');
@@ -76,7 +80,7 @@ test('who robs somebody has fallen out with him, but not with everybody at once'
 });
 test('three times, each on another day, and the third one is good enough', () => {
   const s = fresh();
-  happen(s, 'gus|rollo', -1, { kind: 'rob', who: 'gus', today: day(0), temper: true });
+  happen(s, 'gus|rollo', -1, { kind: 'rob', who: 'gus', today: day(0), temper: true, sorry: true });
   assert.equal(tryAt(s, 'gus', 'rollo', day(0)), 0, 'not on the same day');
   assert.equal(tryAt(s, 'rollo', 'gus', day(1)), 0, 'not the one who was robbed');
   for (const n of [1, 2, 3]) {
@@ -88,7 +92,7 @@ test('three times, each on another day, and the third one is good enough', () =>
   assert.equal(bondOf(s, 'gus|rollo'), 1);
   assert.equal(tieOf(s, 'gus|rollo').l.at(-1)[0], 'sorry');
   /* they leave each other in peace for a while */
-  assert.equal(happen(s, 'gus|rollo', -1, { kind: 'rob', who: 'gus', today: day(4), temper: true }), '');
+  assert.equal(happen(s, 'gus|rollo', -1, { kind: 'rob', who: 'gus', today: day(4), temper: true, sorry: true }), '');
 });
 test('it always ends', () => {
   const s = fresh();
@@ -101,7 +105,7 @@ test('it always ends', () => {
   assert.deepEqual(feuds(s), []);
   newDay(s, day(11));
   assert.deepEqual(feuds(s), [], 'and it stays that way');
-  happen(s, 'gus|rollo', -1, { kind: 'rob', who: 'gus', today: day(20), temper: true });
+  happen(s, 'gus|rollo', -1, { kind: 'rob', who: 'gus', today: day(20), temper: true, sorry: true });
   newDay(s, day(12)); // a clock that was wrong
   assert.equal(feudOf(s, 'gus|rollo').day, day(12));
   makeUp(s, 'gus|rollo', 'over', 'rollo', day(13));

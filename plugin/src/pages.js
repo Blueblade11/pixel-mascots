@@ -306,9 +306,9 @@ export function createPages(kit) {
               style: { left: p.x * k, top: p.y * k, width: PHOTO.w * k, height: PHOTO.h * k },
               onClick: () => {
                 setNow(p.id);
-                /* what the board says about it may be further down */
+                /* the first thing the board says about it may be further down */
                 const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-                requestAnimationFrame(() => why.current?.scrollIntoView({ block: 'nearest', behavior }));
+                requestAnimationFrame(() => why.current?.firstChild.scrollIntoView({ block: 'nearest', behavior }));
               },
             },
             s.nameOf(p.id),

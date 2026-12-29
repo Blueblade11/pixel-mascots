@@ -384,7 +384,10 @@ const MEMORY = {
   fish: 'rob',
   tongue: 'rob',
 };
-const TEMPER = 0.4; // how often somebody has had enough when something like this is done to him
+/* How often somebody has had enough when something like this is done to him. Whoever can say sorry for it gets into trouble
+   more often: that is a story with an ending, and the others only wait until it is over */
+const TEMPER = 0.1,
+  TEMPER_SORRY = 0.35;
 const LONGEST = 75000, // no scene goes on for longer, whatever happens in it
   NEAR = 380, // how far away somebody still notices, at normal size
   TRY = 0.4; // how often an easter egg takes another turn, where there is one for it
@@ -463,8 +466,9 @@ export class Together {
         who: p.id,
         today: this.today,
         here: w.pets.map(x => x.id),
-        temper: temper && Math.random() < TEMPER,
+        temper: temper && Math.random() < (p.pack.sorry ? TEMPER_SORRY : TEMPER),
         small,
+        sorry: !!p.pack.sorry,
       });
     if (came === 'friends') for (const x of [p, q]) w.count(x, 'friend');
     w.store();
@@ -479,6 +483,10 @@ export class Together {
   /* is it p who has to say sorry to q today? 1 to 3: which try */
   owes(p, q) {
     return p.pack.sorry ? tryAt(this.world.save, p.id, q.id, this.today) : 0;
+  }
+  /* and is that somebody here? */
+  owing(p) {
+    return this.others(p).some(q => this.owes(p, q));
   }
   /* one more try. true: that was good enough */
   sorry(p, q) {
@@ -529,13 +537,18 @@ export class Together {
      somebody else begin */
   any(lead) {
     if (newDay(this.world.save, this.today)) this.world.store();
-    const l = this.others(lead),
-      { odds } = this.world;
-    if (!l.length || odds.lead === lead.id) return false;
+    const { odds } = this.world,
+      sorry = this.world.pets.find(
+        p =>
+          p.pack.sorry && (p === lead || (!p.busy && !p.asleep && !p.held && !p.air)) && this.ready('sorry', p) && this.owing(p),
+      );
+    /* what is still to be settled comes before everything else, whoever's turn it was */
+    if (sorry) lead = sorry;
+    const l = this.others(lead);
+    if (!l.length || (odds.lead === lead.id && !sorry)) return false;
     const can = id => this.ready(id, lead),
       close = l.some(q => this.mood(lead, q) >= FRIENDS),
       sour = l.some(q => this.mood(lead, q) <= RIVALS),
-      owes = l.some(q => this.owes(lead, q)),
       tired = l.some(q => this.tired(lead, q)),
       fed = l.some(q => q === this.culprit() && (this.score.get(q.id) || 0) >= 2);
     const wish = [
@@ -545,14 +558,12 @@ export class Together {
       ['share', close ? 8 : 2],
       ['sit', close ? 6 : 0],
       ['huff', sour ? 4 : 0],
-      /* what is still to be settled comes before everything else */
-      ['sorry', owes ? 90 : 0],
       ['rub', tired ? 60 : 0],
       ...['line', 'tellhim'].map(id => [id, sour ? 7 : 0]),
-      ...['shake', 'finish'].map(id => [id, close ? 6 : 0]),
+      ...['shake', 'finish'].map(id => [id, close ? 9 : 0]),
       ['keep', absent(lead).length ? 6 : 0],
       ['standup', lead.pack.sorry ? 3 : 0],
-      ...Object.keys(PAIRS).map(id => [id, 10]),
+      ...Object.keys(PAIRS).map(id => [id, 16]),
       ...['hide', 'goal', 'copy', 'band', 'photo', 'yawn'].map(id => [id, 3]),
       ...['behind', 'shove'].map(id => [id, sour ? 6 : 2]),
       ['ice', 3],
@@ -562,10 +573,12 @@ export class Together {
       ...[...this.brought].map(([id, x]) => [id, x.lead(lead) ? x.often * 2 : 0]),
     ].filter(([id, k]) => k > 0 && can(id));
     wish.push(['', 5], ...this.choices.filter(id => !WHOLE.includes(id) || can(id)).map(id => [id, 2]));
-    const [id] = pickBy(
-      odds.fresh('scene:', wish, x => x[0]),
-      x => x[1],
-    );
+    const [id] = sorry
+      ? ['sorry']
+      : pickBy(
+          odds.fresh('scene:', wish, x => x[0]),
+          x => x[1],
+        );
     if (id) this.play(id, lead);
     else this.world.meet();
     if (!this.world.pets.some(p => p.busy && (p === lead || (!id && l.includes(p))))) return false;
