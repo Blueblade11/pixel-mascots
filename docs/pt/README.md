@@ -110,7 +110,7 @@ São 164 animações, cada uma também em GIF em [`mascots/noodle/gifs/`](../../
 
 <p><img src="../../starter/trampoline.gif" width="420" alt="Gus pulando em Morel, um cogumelo do arquivo inicial"></p>
 
-Desenhe pelo menos duas animações, escreva o que ele sabe fazer, e ele vive com os outros: **[faça o seu](https://dumiflex.github.io/pixel-mascots/make.html)**. Sem programar. O ponto de partida está em [`starter/`](../../starter), com [todos os campos](../../starter/FORMAT.md). Pets do Codex e folhas do Aseprite também funcionam.
+Desenhe pelo menos duas animações, escreva o que ele sabe fazer, e ele vive com os outros: **[faça o seu](https://dumiflex.github.io/pixel-mascots/make.html)**. Sem programar. O ponto de partida está em [`starter/`](../../starter), com [todos os campos](../../starter/FORMAT.md). Pets do Codex e folhas do Aseprite também funcionam. Mostre-o a todos no **[mural](https://dumiflex.github.io/pixel-mascots/board.html)**, ou leve para casa um que outra pessoa fez.
 
 ## Emojis
 
