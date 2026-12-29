@@ -4,9 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packs } from '../dist/pixel-mascots.mjs';
 
-const WHITE = '#ffffff';
 /* how many differently shaped whites of an eye there are in the whole animation */
-const shapes = (pack, id) => {
+const shapes = (pack, id, WHITE = '#ffffff') => {
   const all = new Set();
   for (let f = 0; f < pack.total(id); f++) {
     const px = pack.draw(id, f, { outfit: 'plain', shadow: false }),
@@ -42,7 +41,12 @@ const shapes = (pack, id) => {
 test('eyes keep their shape however the body is turned', () => {
   /* looking ahead and to the side, blinking and being partly behind something make a few shapes, no more. Turned along with
      the body it was twice as many or worse */
-  const most = { nook: { run: 5, flee: 4, roll: 64 }, brick: { shaken: 4, drag: 3 }, moby: { flee: 1, drag: 3 } };
+  const most = {
+    nook: { run: 5, flee: 4, roll: 64 },
+    brick: { shaken: 4, drag: 3 },
+    moby: { flee: 1, drag: 3 },
+    lump: { flee: 4, scared: 4 },
+  };
   for (const [name, l] of Object.entries(most))
     for (const [id, n] of Object.entries(l)) {
       const found = shapes(
@@ -51,4 +55,23 @@ test('eyes keep their shape however the body is turned', () => {
       );
       assert.ok(found > 0 && found <= n, `${name} has ${found} shapes of eyes in ${id}, ${n} at most`);
     }
+});
+
+/* Lump's eyes are crosses while they fly, so there it is the nose: one shape for each quarter turn */
+test("Lump's nose keeps its shape when they are bowled over", () => {
+  const found = shapes(
+    packs.find(p => p.id === 'lump'),
+    'ko',
+    '#f2a0ac',
+  );
+  assert.ok(found > 0 && found <= 4, `${found} shapes`);
+});
+test('Lump grows only as far as the hat still fits in the picture', () => {
+  const lump = packs.find(p => p.id === 'lump');
+  for (const hat of ['witch', 'party', 'chef', 'cheesehat'])
+    for (const id of ['longcat', 'liquid', 'cucumber'])
+      for (let f = 0; f < lump.total(id); f += 3) {
+        const px = lump.draw(id, f, { steady: true, outfit: hat });
+        assert.ok(!px.slice(0, lump.W).some(Boolean), `${hat} is cut off in ${id}, frame ${f}`);
+      }
 });

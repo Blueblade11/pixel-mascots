@@ -300,17 +300,6 @@ const V = (w, up, n, low = 0) => [
     [n, low],
   ],
 ];
-/* Lump lies on whatever hangs in front, so it hangs at the side, by a strap that goes over the back */
-const OVER = [
-  [
-    [-4, -11],
-    [-4, 1],
-  ],
-  [
-    [4, -10],
-    [4, 1],
-  ],
-];
 /* drawn by hand, in the colours of the beret */
 const own = (l, pin, more) => ({
   w: l[0].length,
@@ -475,7 +464,7 @@ const PIECES = {
     /* one that watches the street */
     nook: () => camera({ w: 11, h: 7, lens: 2, pin: [0, -1] }),
     dunk: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#ffd45e', '#d99526'] } }),
-    lump: () => camera({ w: 13, h: 8, strap: OVER, band: ['#35b5ac', '#1f7f7a'] }),
+    lump: () => ({ ...camera({ w: 13, h: 8 }), cord: { colours: ['#35b5ac', '#1f7f7a'] } }),
   },
   'hwmon:fan': {
     rollo: () =>
@@ -499,7 +488,7 @@ const PIECES = {
     /* air conditioning */
     nook: () => fan({ size: 11, pin: [-14, 7] }),
     dunk: () => ({ ...fan({ size: 11, pin: [0, 2] }), cord: { colours: ['#e2495b', '#a82c47'] } }),
-    lump: () => fan({ size: 11, strap: OVER, band: ['#4fa8e8', '#2f6fb0'] }),
+    lump: () => ({ ...fan({ size: 11 }), cord: { colours: ['#4fa8e8', '#2f6fb0'] } }),
   },
   'clean-paste:clip': {
     rollo: () =>
@@ -528,7 +517,7 @@ const PIECES = {
     nimbo: () => clip({ w: 12, h: 10, long: 7, strap: V(16, 2, 5, 1), pin: [0, 3] }),
     nook: () => clip({ w: 10, h: 8, long: 6, pin: [0, -2] }),
     dunk: () => ({ ...clip({ w: 9, h: 9, at: 2 }), cord: { colours: ['#6cb4f0', '#2f6fb0'] } }),
-    lump: () => clip({ w: 11, h: 9, long: 7, strap: OVER, band: ['#e2495b', '#a82c47'] }),
+    lump: () => ({ ...clip({ w: 11, h: 9, long: 7 }), cord: { colours: ['#e2495b', '#a82c47'] } }),
   },
 };
 
@@ -631,7 +620,7 @@ const SNACKS = {
     COOKIE,
   ],
 };
-const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, dunk: 1, lump: 1 };
+const MOUTH = { rollo: 0, gus: 1, cobble: 1, bruno: 2, moby: 2, brick: 2, nimbo: 2, nook: 1, dunk: 1, lump: 2 };
 
 /* how much a head slopes when it looks to the side */
 const SLOPE = { bruno: -0.14, rollo: 0.12 };
