@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { build } from 'esbuild';
 import { packs } from '../dist/pixel-mascots.mjs';
+import { HAT_NAME } from '../player/birthday.js';
 import { TREASURES } from '../player/treasures.js';
 import { WORDS, say } from '../plugin/src/words.js';
 
@@ -49,7 +50,7 @@ function spoken(s) {
   }
   return out;
 }
-const texts = new Set(TREASURES.map(x => x.name)),
+const texts = new Set([...TREASURES.map(x => x.name), HAT_NAME]),
   where = f => (existsSync(new URL(f, root)) ? [read(f)] : []);
 for (const p of packs) {
   for (const [at, k] of lang.readable(p)) if (at?.[k]) texts.add(at[k]);

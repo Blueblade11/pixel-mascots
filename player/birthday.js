@@ -5,6 +5,7 @@
 import { hat } from './cake-hat.js';
 import { sewn } from './sewing.js';
 
+export const HAT_NAME = 'Birthday cake';
 const HAT = 'birthday:cake',
   MOST = 3; // candles there is room for on a hat
 export const HATS = Array.from({ length: MOST }, (_, i) => HAT + (i + 1));
@@ -46,7 +47,7 @@ export function hats(pack) {
     if (pic.front) cut.front = sewn(pic.front, pic.front.pin);
     pack.tailor.head(id, cut);
     l.push(id);
-    pack.wear.push({ id, name: 'Birthday cake', reward: 'birthday', rarity: 'legendary', auto: false });
+    pack.wear.push({ id, name: HAT_NAME, reward: 'birthday', rarity: 'legendary', auto: false });
   });
 }
 

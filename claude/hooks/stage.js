@@ -153,13 +153,13 @@ oOkoOkoOkoOkoOkoOk","koOkoOkoOkoOkoOkoOkoOk","kkkkkkkkkkkkkkkkkkkkkk",".kwk.kwk.
 ..",".kkkk....","kyyyk....","kyyYk....",".kkk.....")],tap:[picture("r.r","rrr",".r."),picture("r.r","rrr","rrr",".r.")],done:[picture("..y..","..y..","yywyy","..y..","..y.."),picture(
 ".....","..y..",".ywy.","..y..",".....")]},mirrored=p=>({...p,px:p.px.map((_,i)=>p.px[i-i%p.w+p.w-1-i%p.w])});function sewn(pic2,pin,flip){let p=flip?mirrored(pic2):pic2,pal={},names=new Map,rows2=[];for(let y=0;y<p.h;y++)rows2.push(p.px.slice(y*p.w,(y+1)*p.w).map(c=>{if(!c)return".";if(!names.
 has(c)){let k=String.fromCharCode(57344+names.size);names.set(c,k),pal[k]=c.slice(0,7)}return names.get(c)}).join(""));let x=Math.round(pin[0]);return{...p,rows:rows2,pal,x:flip?p.
-w-1-x:x,y:Math.round(pin[1])}}var HAT="birthday:cake",MOST=3,HATS=Array.from({length:MOST},(_,i)=>HAT+(i+1)),isDay=d=>typeof d=="string"&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d),parts=d=>d.split(
-"-").map(Number),later2=(day2,n)=>{let[y,m,d]=parts(day2),all=y*12+m-1+n,[year,month]=[Math.floor(all/12),all%12],last=new Date(year,month+1,0).getDate();return`${year}-${String(month+
-1).padStart(2,"0")}-${String(Math.min(d,last)).padStart(2,"0")}`};function reached(since2,today){if(!isDay(since2)||today<later2(since2,1))return 0;let years=Math.max(0,parts(today)[0]-
-parts(since2)[0]);return years&&today<later2(since2,12*years)&&years--,1+years}function due2(own4,today){let step3=reached(own4.since,today);return step3>(own4.feted||0)?{step:step3,
-years:step3-1}:null}var yearsOf=own4=>Math.max(0,(own4.feted||0)-1),hatOf=own4=>yearsOf(own4)?HATS[Math.min(MOST,yearsOf(own4))-1]:"";function hats(pack){if(!pack.tailor?.head)return;
-let l=(pack.slots||={}).head||=[];HATS.forEach((id,i)=>{if(pack.wear.some(x=>x.id===id))return;let pic2=hat(pack,i+1),cut3=sewn(pic2,pic2.pin);pic2.front&&(cut3.front=sewn(pic2.front,
-pic2.front.pin)),pack.tailor.head(id,cut3),l.push(id),pack.wear.push({id,name:"Birthday cake",reward:"birthday",rarity:"legendary",auto:!1})})}function firstDay(own4,dayOf2){let l=Object.
+w-1-x:x,y:Math.round(pin[1])}}var HAT_NAME="Birthday cake",HAT="birthday:cake",MOST=3,HATS=Array.from({length:MOST},(_,i)=>HAT+(i+1)),isDay=d=>typeof d=="string"&&/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.
+test(d),parts=d=>d.split("-").map(Number),later2=(day2,n)=>{let[y,m,d]=parts(day2),all=y*12+m-1+n,[year,month]=[Math.floor(all/12),all%12],last=new Date(year,month+1,0).getDate();return`${year}\
+-${String(month+1).padStart(2,"0")}-${String(Math.min(d,last)).padStart(2,"0")}`};function reached(since2,today){if(!isDay(since2)||today<later2(since2,1))return 0;let years=Math.max(
+0,parts(today)[0]-parts(since2)[0]);return years&&today<later2(since2,12*years)&&years--,1+years}function due2(own4,today){let step3=reached(own4.since,today);return step3>(own4.feted||
+0)?{step:step3,years:step3-1}:null}var yearsOf=own4=>Math.max(0,(own4.feted||0)-1),hatOf=own4=>yearsOf(own4)?HATS[Math.min(MOST,yearsOf(own4))-1]:"";function hats(pack){if(!pack.tailor?.
+head)return;let l=(pack.slots||={}).head||=[];HATS.forEach((id,i)=>{if(pack.wear.some(x=>x.id===id))return;let pic2=hat(pack,i+1),cut3=sewn(pic2,pic2.pin);pic2.front&&(cut3.front=sewn(
+pic2.front,pic2.front.pin)),pack.tailor.head(id,cut3),l.push(id),pack.wear.push({id,name:HAT_NAME,reward:"birthday",rarity:"legendary",auto:!1})})}function firstDay(own4,dayOf2){let l=Object.
 values(own4.medals||{}).map(m=>m.at).filter(isDay);if(isDay(own4.day)&&own4.days>0){let[y,m,d]=parts(own4.day);l.push(dayOf2(new Date(y,m-1,d-own4.days+1)))}return l.sort()[0]||""}
 function tidyHat(own4){let mine=hatOf(own4);for(let id of HATS)delete own4.bought[`wear:${id}`];mine&&(own4.bought[`wear:${mine}`]=0),own4.wear&&(own4.wear=own4.wear.split("+").map(
 x=>HATS.includes(x)?mine:x).filter(Boolean).join("+"))}function mergeDays(x,y){return{since:[x.since,y.since].filter(isDay).sort()[0]||"",feted:Math.max(x.feted||0,y.feted||0)}}var METALS=["bronze","silver","gold"],STEPS={3:[3,10,25],5:[5,15,50],7:[7,14,30],10:[5,10,50],25:[5,25,100],50:[10,50,250],100:[25,100,500]},ONCE=[1,5,25],common=pack=>[{id:"first-\
