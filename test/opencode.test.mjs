@@ -1200,7 +1200,7 @@ test('pixels.under keeps its glyph-fg decisions by the visual signature too (#8)
   ])
     assert.notEqual(underKey({ ...base, ...over }), underKey(base), `${what} must drop stale glyph-fg decisions (#6, #8)`);
 });
-test('a mascot dragged above the band renders whole, and a throw stays clipped (#7)', () => {
+test('a mascot dragged or airborne above the band renders whole (#7, #9)', () => {
   const page = { x: 0, y: 1, w: 252, h: 60 },
     place = { x: 2, y: 54, w: 206 },
     grain = [2, 4],

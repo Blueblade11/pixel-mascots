@@ -232,11 +232,11 @@ export function visualSig(buf, page, band, top, wall = 0) {
   return (sum >>> 0).toString(36);
 }
 
-/* The top row the drawing reaches (#7). The band's own top, or — while somebody holds a mascot — the row the
-   held one reaches, whichever is higher, so a dragged mascot renders whole above the band instead of being
-   clipped away. tops: the drawn tops of the mascots under the pointer, in pixels of the page; ch: drawn pixels
-   in a row. Nobody held, or none above the band, leaves the band alone: automatic motion (a throw, a leap)
-   stays inside it, and the newest messages stay uncovered (#137). A top above the page is the page's edge, row 0. */
+/* The top row the drawing reaches (#7, #9). The band's own top, or — while somebody holds a mascot, or it is
+   airborne on its own (jump/leap/flap/fall/throw) — the row it reaches, whichever is higher, so it renders
+   whole above the band instead of being clipped away. tops: the drawn tops of the mascots, in pixels of the
+   page; ch: drawn pixels in a row. None above the band leaves the band alone: grounded pets stay inside it,
+   and the newest messages stay uncovered (#137). A top above the page is the page's edge, row 0. */
 export function dragTop(band, ch, tops = []) {
   if (!tops.length) return band.top;
   return Math.min(band.top, ...tops.map(y => Math.max(0, Math.floor(y / ch))));

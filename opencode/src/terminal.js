@@ -494,12 +494,12 @@ export default Plugin.define({
         stage.density(steps());
         const list = stage.beat({ width: Math.floor(page.w * cells[0]), height: Math.floor(page.h * cells[1]), focused });
         /* a mascot under the pointer may be above the band: the drawing reaches its top, and no further, so it
-           renders whole instead of being clipped away (#7). Automatic motion is not held, and stays inside the
+           renders whole instead of being clipped away (#7, #9). Airborne self-motion (jump/leap/flap/fall/throw) too; grounded pets stay
            band, so the newest messages stay uncovered (#137) */
         paintedTop = dragTop(
           band,
           cells[1],
-          (stage.store?.world?.pets || []).filter(p => p.held).map(p => p.canvas.getBoundingClientRect().top),
+          (stage.store?.world?.pets || []).filter(p => p.held || p.air).map(p => p.canvas.getBoundingClientRect().top),
         );
         /* pictures are baked against what lies behind them, so a change there — a hover that only lightens a box or a
            row, no geometry moved — has to rebuild and recut too, or the stale pieces are stamped over the new
