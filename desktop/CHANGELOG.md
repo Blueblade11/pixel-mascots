@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Put Gus's nest where you want it.** Drag it by its rim onto any other edge, on the other screen too: whoever sits in it goes along. Rest the pointer on it and a note says what you can do: with a click Gus gets in or out, or takes it back from somebody else, and with a right-click he packs it away. He does it now too when somebody sits in it or he is working, and when he is busy with something he does it right after.
+
 ## 0.3.0
 
 - The snail post is there much sooner. The snail used to crawl for as long as you had to work for its bundle, 15 minutes and more. Now it only comes when the bundle is ready, moves more than twice as fast and is there within seconds, however wide the screen is.
