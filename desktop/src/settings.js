@@ -11,10 +11,11 @@ export function shortcutOf(e) {
 /* as the keys are called there */
 const keysOf = (x, mac) => (mac ? x.replace('Ctrl', 'Control').replace('Alt', 'Option') : x).replaceAll('+', ' + ');
 export const extra =
-  ({ own, life, desktop, acted, pages, openBook, snap }) =>
+  ({ own, life, desktop, acted, pages, openBook, snap, menu }) =>
   kit => {
     const { React, h, t, useStore, Field, Switch, Portrait } = kit,
-      Stream = streamSettings(kit, { own, desktop });
+      { Row: Stream, Menu } = streamSettings(kit, { own, desktop, menu });
+    menu.View = Menu;
     function Programs({ off }) {
       const [l, set] = React.useState([]),
         asked = React.useRef(0);

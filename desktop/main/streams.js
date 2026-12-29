@@ -1,5 +1,7 @@
 /* The stream window, as numbers: what is kept of it, where it fits, and what a pull at its frame makes of it. The windows
    themselves are in stream.js */
+import { cleanCheers } from './cheers.js';
+
 export const SHAPES = {
   strip: [640, 180], // only them, one beside the other
   picture: [388, 208], // a place behind them, like a second webcam
@@ -40,6 +42,7 @@ export function cleanStream(raw) {
     at: Array.isArray(s.at) && s.at.length === 2 && s.at.every(Number.isFinite) ? s.at.map(Math.round) : null,
     sizes: Object.fromEntries(Object.entries(SHAPES).map(([k, usual]) => [k, size(s.sizes?.[k], usual)])),
     lines: (Array.isArray(s.lines) ? s.lines : []).map(line).filter(Boolean).slice(0, LINES),
+    cheers: cleanCheers(s.cheers), // what they do when something happens on your stream
   };
 }
 /* Where it goes: where it was, unless that screen isn't there any more. Then it is in the middle of the first one.

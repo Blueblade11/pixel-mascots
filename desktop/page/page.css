@@ -24,6 +24,7 @@ body {
 }
 #desk,
 #panel,
+#menu,
 #book {
   position: absolute;
   pointer-events: none;
@@ -36,6 +37,7 @@ body {
   inset: auto;
 }
 #panel > *,
+#menu > *,
 #book > * {
   pointer-events: auto;
 }
@@ -760,11 +762,239 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
     animation: none;
   }
 }
-/* ---- the stream window in the settings ---- */
-.pxm-stream {
-  margin: 0 0 12px;
-  padding-left: 12px;
-  border-left: 3px solid var(--pxm-accent);
+/* ---- the stream window's settings: a window like the book, a list on the left and a page on the right ---- */
+.pxm-menu {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  width: min(860px, 100% - 24px);
+  height: min(700px, 100% - 24px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--pxm-page);
+  box-shadow:
+    0 0 0 1px var(--pxm-line),
+    0 16px 48px rgb(0 0 0 / 0.32);
+  animation: come 0.18s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pxm-menu {
+    animation: none;
+  }
+}
+.pxm-menu > nav {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 208px;
+  padding: 18px 10px;
+  overflow: auto;
+  border-right: 1px solid var(--pxm-line);
+  background: var(--pxm-fill);
+}
+.pxm-menu > nav h3 {
+  padding: 0 10px 14px;
+}
+.pxm-ui.pxm-menu > nav button {
+  justify-content: flex-start;
+  gap: 10px;
+  flex: none;
+  min-height: 38px;
+  padding: 6px 10px;
+  background: none;
+  text-align: left;
+}
+.pxm-ui.pxm-menu > nav button:hover {
+  background: var(--pxm-over);
+}
+.pxm-ui.pxm-menu > nav button[aria-selected='true'] {
+  background: var(--pxm-tint);
+  box-shadow: inset 4px 0 var(--pxm-accent);
+}
+.pxm-menu > nav button i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--mark);
+}
+/* what happens on the stream is a group of its own */
+.pxm-menu > nav button:not(:has(i)) + button:has(i) {
+  margin-top: 15px;
+}
+.pxm-menu > nav .pxm-not {
+  color: var(--pxm-dim);
+}
+.pxm-menu > nav .pxm-not i {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--pxm-dim);
+}
+.pxm-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.pxm-page > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 4px 24px;
+}
+.pxm-page > .pxm-body {
+  padding: 4px 24px 20px;
+  scrollbar-gutter: stable;
+}
+.pxm-page > .pxm-body > div {
+  max-width: none;
+}
+.pxm-page .pxm-field > .pxm-text {
+  width: 300px;
+}
+.pxm-ui.pxm-menu section.pxm-event {
+  gap: 6px;
+}
+/* it plays here as it does on the stream */
+.pxm-shows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+.pxm-shows > div:last-child {
+  display: grid;
+  flex: 1 0 84px;
+  gap: 8px;
+  justify-items: start;
+}
+.pxm-preview {
+  flex: 0 1 484px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #262c55;
+}
+.pxm-preview canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+}
+.pxm-ui.pxm-menu .pxm-key {
+  background: none;
+  color: var(--pxm-text-soft);
+}
+.pxm-ui.pxm-menu .pxm-key:hover {
+  background: var(--pxm-over);
+}
+/* everything there is, to try */
+.pxm-plays {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  gap: 8px;
+}
+.pxm-ui .pxm-plays .pxm-thumb {
+  flex-direction: column;
+  gap: 0;
+  padding: 0 0 6px;
+  overflow: hidden;
+  font-size: 13px;
+}
+.pxm-plays .pxm-thumb canvas {
+  margin-bottom: 5px;
+}
+.pxm-ears > .pxm-step {
+  margin: 2px 0 12px;
+}
+.pxm-ears > .pxm-step + .pxm-field {
+  border-top: 1px solid color-mix(in srgb, var(--pxm-line) 60%, transparent);
+}
+.pxm-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pxm-event > .pxm-step {
+  padding: 4px;
+  border-radius: 6px;
+}
+.pxm-event > .pxm-now {
+  background: var(--pxm-fill);
+}
+.pxm-step > .pxm-when {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  width: 210px;
+}
+.pxm-ui .pxm-text,
+.pxm-ui .pxm-choice {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--pxm-text) 8%, transparent);
+  color: inherit;
+  font: inherit;
+}
+.pxm-ui .pxm-choice option {
+  background: var(--pxm-bg);
+  color: var(--pxm-text);
+}
+.pxm-ui :is(.pxm-text, .pxm-choice):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pxm-text) 14%, transparent);
+}
+.pxm-ui :is(.pxm-text, .pxm-choice):focus-visible {
+  outline: 2px solid var(--pxm-accent);
+  outline-offset: 1px;
+}
+.pxm-ui .pxm-text {
+  user-select: text;
+}
+.pxm-ui .pxm-number {
+  width: 62px;
+  text-align: right;
+}
+.pxm-ui .pxm-when .pxm-choice {
+  flex: 1;
+}
+.pxm-ui .pxm-step > .pxm-x {
+  width: 26px;
+  min-width: 0;
+  padding: 0;
+}
+.pxm-step > .pxm-choice {
+  flex: 1;
+}
+.pxm-ui .pxm-step > .pxm-thumb {
+  flex: none;
+  width: 64px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.pxm-thumb canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.pxm-ui .pxm-step > .pxm-thumb[aria-pressed='true'] {
+  outline: 2px solid var(--pxm-accent);
+}
+.pxm-ui .pxm-event > .pxm-more {
+  align-self: flex-start;
+  min-height: 26px;
+  padding: 0 6px;
+  margin-left: -6px;
+  background: none;
+  color: var(--pxm-accent);
 }
 .pxm-stream > .pxm-views,
 .pxm-swatches {

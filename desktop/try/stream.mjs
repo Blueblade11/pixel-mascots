@@ -58,9 +58,14 @@ try {
     );
   check('the first one of them is in the window', !!(await until(async () => (await there()) === 'cobble', 20000)));
   check('and has left the desktop', !!(await until(async () => (await here()) === 'bruno,rollo', 5000)), await here());
-  await page.run(() => document.querySelector('.pxm-stream').scrollIntoView());
+  await page.run(() =>
+    [...document.querySelectorAll('.pxm-panel .pxm-field button')].find(b => b.innerText === 'Open …').click(),
+  );
+  check('its settings open in the place of the panel', !!(await until(() => page.run(() => !!document.querySelector('.pxm-menu .pxm-stream') && !document.querySelector('.pxm-panel')), 5000))); // prettier-ignore
   await wait(1200);
   await shot(page, '1-settings');
+  await page.run(() => document.querySelector('.pxm-menu header button').click());
+  check('and close again', !!(await until(() => page.run(() => !document.querySelector('.pxm-menu')), 3000)));
   await set({ who: ['cobble', 'rollo'] });
   check('a second one goes there too', !!(await until(async () => (await there()) === 'cobble,rollo', 8000)));
   await wait(5000);
