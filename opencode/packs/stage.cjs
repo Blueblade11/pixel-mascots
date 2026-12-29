@@ -495,8 +495,8 @@ function wayTo(s,today){let n=s.day===today?s.n:0,need=PARCELS.each[n];return s.
 max(0,need-s.sec)}}function gather(s,sec,today){return!wayTo(s,today)||s.since||(s.sec+=sec,!wayTo(s,today).ready)?!1:(s.since=today,!0)}function used(s,today,found2){let day3=s.since||
 today,n=s.day===day3?s.n:0;return Object.assign(s,{sec:0,since:"",day:s.day>day3?s.day:day3,all:s.all+1,dry:found2===null?s.dry:found2?0:s.dry+1}),s.day===day3&&(s.n=n+1),!n}var owned=(save,{
 pack:pack3,kind:kind2,thing})=>{save.pets[pack3.id].bought[keyOf(kind2,thing.id)]=0};function topUp(save,coins){if(save.snail.topped)return 0;let more=Math.ceil(coins*PARCELS.topUp);
-return save.snail.topped=!0,save.purse.made+=more,more}var DAILY=[2,1],FEUDS=2,COOLS=7,FORGETS=10,RESTS=5,TRIES=3,pair2=(a,b)=>[a,b].sort().join("|"),BORN={"brick|nimbo":-6,"brick|nook":4,"mop|nook":4,"nimbo|nook":2},KINDS_OF_MEMORY=["\
-play","cosy","share","music","help","trick","rob","stage","sorry","over"],DAY3=864e5,isDay2=d=>typeof d=="string"&&/^\d{4}-\d\d-\d\d$/.test(d),isId=x=>typeof x=="string"&&/^[a-z][\w-]{0,40}$/i.
+return save.snail.topped=!0,save.purse.made+=more,more}var DAILY=[2,1],FEUDS=2,COOLS=7,FORGETS=10,RESTS=5,TRIES=3,pair2=(a,b)=>[a,b].sort().join("|"),BORN={"brick|nimbo":-6,"brick|nook":4,"nimbo|nook":2,"dunk|gus":-3,"mop|nook":4},KINDS_OF_MEMORY=[
+"play","cosy","share","music","help","trick","rob","stage","sorry","over"],DAY3=864e5,isDay2=d=>typeof d=="string"&&/^\d{4}-\d\d-\d\d$/.test(d),isId=x=>typeof x=="string"&&/^[a-z][\w-]{0,40}$/i.
 test(x),clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),whole2=(n,most2)=>Number.isFinite(n)?clamp(Math.floor(n),0,most2):0,since=(day3,today)=>Math.round((Date.parse(today)-Date.parse(day3))/
 DAY3),plain=raw=>raw&&typeof raw=="object"?raw:{},bondOf=(save,k)=>save.bonds[k]??BORN[k]??0,tieOf=(save,k)=>save.ties?.[k],feudOf=(save,k)=>bondOf(save,k)<=-5?tieOf(save,k)?.f||{by:"",
 day:"",tries:0,last:""}:null,has=(k,id4)=>k.split("|").includes(id4),all=save=>[...new Set([...Object.keys(save.bonds),...Object.keys(BORN)])],friendsOf=(save,id4)=>all(save).filter(
@@ -906,16 +906,16 @@ hill(t)}),spin:t=>({spin:TAU*t*t*(3-2*t),up:14*hill(t)}),duck:t=>({sy:1-.68*Math
 .015*Math.sin(t*TAU)}),munch:t=>({sy:1-.07*Math.abs(Math.sin(t*TAU*2)),sx:1+.04*Math.abs(Math.sin(t*TAU*2))})},mover=({W:W9,H:H9,fx:fx2,fy,faces,bw,bh})=>(src,{up=0,side:side2=0,sx=1,
 sy=1,turn:turn3=0,spin=0})=>{let out=new Array(W9*H9).fill(null),a=-(turn3+spin)*faces,c=Math.cos(a),s=Math.sin(a),cy=spin?bh/2:0,lift=up+Math.abs(Math.sin(turn3))*bw*.42;for(let y=0;y<
 H9;y++)for(let x=0;x<W9;x++){let p=x+.5-fx2-side2,q=y+.5-fy+lift+cy,u=Math.floor((p*c-q*s)/sx+fx2),v=Math.floor((p*s+q*c-cy)/sy+fy);u>=0&&v>=0&&u<W9&&v<H9&&(out[y*W9+x]=src[v*W9+u])}
-return out};var CLOTHES="clothes.json",SIZES2={head:[44,32],neck:[44,32]},HEADS={gus:11,rollo:13,bruno:18,mop:18,moby:21,nook:23,cobble:25,nimbo:25,brick:27},{bad:bad2,tip:tip2,text:text4,whole:whole4,
-colour:colour2,id:id2,list:list3,some:some2,map:map2,object:object2}=types,INK3="#17131f",KEYS2={check:(k,at5,c)=>[...k].length===1&&!". ".includes(k)?k:bad2(c,at5,"should be one l\
-etter")},one2=object2({rows:[list3(text4(SIZES2.head[0]),SIZES2.head[1],1),"The picture: a letter is a pixel, a dot is nothing",!0],pin:[some2(2,whole4(-20,60),"two whole numbers l\
-ike [8, 11]"),"The pixel that sits on top of the head, or at the throat",!0]},"a drawing");one2.fields.rows[0]={...one2.fields.rows[0],check:(v,at5,c)=>{if(!Array.isArray(v)||!v.length||
-v.length>SIZES2.head[1])return bad2(c,at5,`should be a list of 1 to ${SIZES2.head[1]} rows`);let n=v.findIndex(r=>typeof r!="string"||[...r].length>SIZES2.head[0]);return n<0?v:bad2(
-c,`${at5}[${n}]`,`should be a text of at most ${SIZES2.head[0]} letters`)}};var part3=object2({colours:[map2(colour2,64,KEYS2),"A colour for each letter",!0],fits:[map2(one2,40),"T\
-he drawing for each mascot",!0]},"a piece"),FIELDS=object2({format:[whole4(1,99),"The version of this format: 1",!0],id:[id2,"A name no other clothes have. What people wear is kept\
- under it, so don’t change it later",!0],name:[text4(30),"What it is called",!0],about:[text4(120),"One line about it"],by:[text4(60),"Who made it"],for:[list3(id2,40,1),"Only fo\
-r these mascots. Without it: for everybody, those who come later as well"],head:[part3,"What is on the head"],neck:[part3,"What is round the neck"],tones:[some2(3,colour2,"three co\
-lours, from dark to light"),"The colours of the body"]},"clothes"),LONGEST=24,partsOf=c=>[...["head","neck"].filter(on2=>c[on2]),...c.tones?["colour"]:[]],addonOf=x=>`made-${x}`;var drawn2=({rows:rows3,pin},key)=>{let l=rows3.map(r=>[...r]),w=Math.max(...l.map(r=>r.length));return{w,h:l.length,px:l.flatMap(r=>Array.from({length:w},(_,i)=>key[r[i]]||null)),
+return out};var CLOTHES="clothes.json",SIZES2={head:[44,32],neck:[44,32]},HEADS={gus:11,rollo:13,dunk:13,bruno:18,mop:18,moby:21,nook:23,cobble:25,nimbo:25,brick:27},{bad:bad2,tip:tip2,text:text4,
+whole:whole4,colour:colour2,id:id2,list:list3,some:some2,map:map2,object:object2}=types,INK3="#17131f",KEYS2={check:(k,at5,c)=>[...k].length===1&&!". ".includes(k)?k:bad2(c,at5,"sh\
+ould be one letter")},one2=object2({rows:[list3(text4(SIZES2.head[0]),SIZES2.head[1],1),"The picture: a letter is a pixel, a dot is nothing",!0],pin:[some2(2,whole4(-20,60),"two wh\
+ole numbers like [8, 11]"),"The pixel that sits on top of the head, or at the throat",!0]},"a drawing");one2.fields.rows[0]={...one2.fields.rows[0],check:(v,at5,c)=>{if(!Array.isArray(
+v)||!v.length||v.length>SIZES2.head[1])return bad2(c,at5,`should be a list of 1 to ${SIZES2.head[1]} rows`);let n=v.findIndex(r=>typeof r!="string"||[...r].length>SIZES2.head[0]);return n<
+0?v:bad2(c,`${at5}[${n}]`,`should be a text of at most ${SIZES2.head[0]} letters`)}};var part3=object2({colours:[map2(colour2,64,KEYS2),"A colour for each letter",!0],fits:[map2(one2,
+40),"The drawing for each mascot",!0]},"a piece"),FIELDS=object2({format:[whole4(1,99),"The version of this format: 1",!0],id:[id2,"A name no other clothes have. What people wear i\
+s kept under it, so don’t change it later",!0],name:[text4(30),"What it is called",!0],about:[text4(120),"One line about it"],by:[text4(60),"Who made it"],for:[list3(id2,40,1),"O\
+nly for these mascots. Without it: for everybody, those who come later as well"],head:[part3,"What is on the head"],neck:[part3,"What is round the neck"],tones:[some2(3,colour2,"th\
+ree colours, from dark to light"),"The colours of the body"]},"clothes"),LONGEST=24,partsOf=c=>[...["head","neck"].filter(on2=>c[on2]),...c.tones?["colour"]:[]],addonOf=x=>`made-${x}`;var drawn2=({rows:rows3,pin},key)=>{let l=rows3.map(r=>[...r]),w=Math.max(...l.map(r=>r.length));return{w,h:l.length,px:l.flatMap(r=>Array.from({length:w},(_,i)=>key[r[i]]||null)),
 pin}},light=c=>[.3,.59,.11].reduce((n,k,i)=>n+k*parseInt(c.slice(1+i*2,3+i*2),16),0),lined=({w,h,px})=>{let free3=(x,y)=>x<0||y<0||x>=w||y>=h||!px[y*w+x],rim=px.filter((c,i)=>{let x=i%
 w,y=Math.floor(i/w);return c&&(free3(x-1,y)||free3(x+1,y)||free3(x,y-1)||free3(x,y+1))});return rim.length>0&&px.filter(Boolean).length>rim.length&&rim.filter(c=>light(c)<50).length>
 rim.length*.85},outlined=({w,h,px,pin})=>{let at5=(x,y)=>x>=0&&y>=0&&x<w&&y<h?px[y*w+x]:null,W9=w+2,out=Array.from({length:W9*(h+2)},(_,i)=>{let x=i%W9-1,y=Math.floor(i/W9)-1;return at5(

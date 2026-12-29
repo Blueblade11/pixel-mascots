@@ -14,7 +14,7 @@ export const CLOTHES = 'clothes.json';
 export const SIZES = { head: [44, 32], neck: [44, 32] };
 /* How wide a head is, in pixels, so somebody a piece was never drawn for gets the one of whoever is closest.
    One that isn't here is asked how wide its body is */
-export const HEADS = { gus: 11, rollo: 13, bruno: 18, mop: 18, moby: 21, nook: 23, cobble: 25, nimbo: 25, brick: 27 };
+export const HEADS = { gus: 11, rollo: 13, dunk: 13, bruno: 18, mop: 18, moby: 21, nook: 23, cobble: 25, nimbo: 25, brick: 27 };
 
 const { bad, tip, text, whole, colour, id, list, some, map, object } = types,
   INK = '#17131f',
