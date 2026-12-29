@@ -108,32 +108,73 @@ try {
         (window.throwns = 0) ||
         (window.watching = setInterval(() => (window.throwns += pixelMascots.store.pet('cobble').busy === 'thrown'), 20)),
     );
-    await tell('slide one 420 0 6');
-    await wait(250);
-    await shot('5-pulled-away');
-    await wait(2500);
-    check('and falls off when it is pulled away', (await page.run(() => (clearInterval(watching), throwns))) > 0, await where());
-    await tell('slide one -420 0 20');
-    await wait(700);
+    /* The pull is over within 72 ms. A slow machine may look only once in that time, and then the window has jumped somewhere else for
+       the app and wasn't pulled at all: then back, slowly enough for him to hold on, and once more */
+    const back = async () => {
+      await tell('slide one -420 0 20');
+      await until(async () => Math.abs((await ask()).forms.find(f => f.name === 'one').x - one.x - 60) < 2);
+      await wait(700);
+    };
+    let fell = 0;
+    for (let i = 0; i < 4 && !fell; i++) {
+      if (i) {
+        await back();
+        await climb('cobble', one.id);
+        await page.run(() => (window.throwns = 0));
+      }
+      await tell('slide one 420 0 6');
+      await wait(250);
+      if (!i) await shot('5-pulled-away');
+      await wait(2500);
+      fell = await page.run(() => throwns);
+      if (!fell) console.log('that was no pull for the app:', JSON.stringify(await where()));
+    }
+    await page.run(() => clearInterval(watching));
+    check('and falls off when it is pulled away', fell > 0, await where());
+    await back();
   }
 
   /* the pointer */
   if (can.windows) await climb('cobble', one.id);
-  let stands = null;
-  await until(async () => {
-    const was = stands;
-    stands = (await where()).find(p => p.id === 'cobble').x;
-    return was === stands;
-  });
-  const px = await page.run(() => {
-    const p = pixelMascots.store.pet('cobble'),
-      [x, y] = pixelMascots.desk.now.at;
-    return { x: p.x, y: p.y - p.high * 0.4, at: [x, y], dpr: devicePixelRatio, taps: p.own.n.tap || 0 };
-  });
+  /* Clicks go through the app until it has heard that the pointer is on somebody, and a slow Mac takes its time over that. He may
+     have moved meanwhile, with the window or by himself: then the pointer goes after him, as yours would */
+  const point = async (x, y) => {
+    const t = await page.run(() => performance.now());
+    /* by way of the pixel beside it: a pointer that is there already sends nothing, and the app would have nothing to hear */
+    await tell(`mouse ${x + 2} ${y}`);
+    await tell(`mouse ${x} ${y}`);
+    await until(() => page.run(t => pixelMascots.store.world.moved > t, t), 3000);
+    await wait(500);
+  };
+  const aim = () =>
+      page.run(() => {
+        const p = pixelMascots.store.pet('cobble'),
+          { at } = pixelMascots.desk.now,
+          [x, y] = [p.x, p.y - p.high * 0.4];
+        return {
+          x,
+          y,
+          at,
+          dpr: devicePixelRatio,
+          taps: p.own.n.tap || 0,
+          busy: p.busy,
+          air: p.air,
+          on: pixelMascots.desk.under(p),
+          there: String(document.elementFromPoint(x, y)?.className),
+        };
+      }),
+    onHim = async () => {
+      const q = await aim();
+      if (q.air || q.busy) return null;
+      await point(Math.round(q.x * q.dpr), Math.round(q.y * q.dpr));
+      const r = await aim(),
+        still = !r.air && Math.abs(r.x - q.x) < 8 && Math.abs(r.y - q.y) < 8;
+      if (!still) console.log('he has moved:', JSON.stringify([q, r]));
+      return still && r;
+    };
   const was = await ask();
   await tell('front two');
-  await tell(`mouse ${Math.round(px.x * px.dpr)} ${Math.round(px.y * px.dpr)}`);
-  await wait(500);
+  const px = (await until(onHim, 30000)) || (await aim());
   const front = (await ask()).front;
   if (can.mac) console.log('in front:', (await ask()).who);
   await tell('down');
@@ -144,8 +185,7 @@ try {
   check('a click on him tickles him', taps === px.taps + 1, [px, taps]);
   if (can.mac) console.log('and then:', now.who, now.key);
   check('and doesn’t take the keyboard away from your window', now.front === front && front !== 0, [front, now.front]);
-  await tell(`mouse ${one.x + 120} ${one.y + 90 + 200}`);
-  await wait(500);
+  await point(one.x + 120, one.y + 90 + 200);
   await tell('down');
   await tell('up');
   await wait(400);
@@ -247,8 +287,7 @@ try {
         return { x: p.x, y: p.y - p.high * 0.4 };
       }),
     );
-    await tell(`mouse ${Math.round(px.x * px.dpr)} ${Math.round(px.y * px.dpr)}`);
-    await wait(500);
+    await point(Math.round(px.x * px.dpr), Math.round(px.y * px.dpr));
     await tell('down');
     for (let i = 1; i <= 12; i++)
       await tell(
@@ -459,8 +498,7 @@ try {
       [x, y] = pixelMascots.desk.now.at;
     return { x: (r.left + x + r.width / 2) * devicePixelRatio, y: (r.top + y + r.height / 2) * devicePixelRatio };
   });
-  await tell(`mouse ${Math.round(field.x)} ${Math.round(field.y)}`);
-  await wait(500);
+  await point(Math.round(field.x), Math.round(field.y));
   await tell('down');
   await tell('up');
   await wait(500);
@@ -498,9 +536,10 @@ try {
   page.close();
   await wait(1000);
   /* what still winds down on a slow computer is over the second time; what goes on isn't */
+  const idle = can.mac && process.arch === 'x64' ? 5 : 3; // the old Macs need 1 to 3 % for an app that rests, and 27 and more for one that runs
   let nothing = await cost(6);
-  if (nothing.processor >= 3) nothing = await cost(6);
-  check('and nothing runs meanwhile', nothing.processor < 3, nothing);
+  if (nothing.processor >= idle) nothing = await cost(6);
+  check('and nothing runs meanwhile', nothing.processor < idle, nothing);
   launch({ second: true });
   page = await connect();
   check('the panel still opens', !!(await until(() => page.run(() => !!document.querySelector('.pxm-panel')), 8000)));
