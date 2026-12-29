@@ -353,16 +353,25 @@ export class Party {
     const pushers = d =>
       [0, 1].map(i => {
         const k = s.little({ x: T });
-        k.sink = 0;
         k.behind = d * (40 + i * 13) * u;
+        k.x += k.behind;
         k.dir = -d;
         return k;
       });
+    /* they come to a trolley that is standing there already */
+    const help = async d => {
+      const l = pushers(d);
+      await s._(Promise.all(l.map(k => k.rise(d))));
+      for (const k of l) k.dir = -d;
+      return l;
+    };
     let there = false,
+      here = false, // on its way: nobody sees it before that
       crew = by ? [] : pushers(-way);
+    for (const k of crew) k.sink = 0;
     const stop = mid + way * cart;
     s.tick(() => {
-      if (low || !there) put();
+      if (here && (low || !there)) put();
       for (const k of crew) {
         k.x = T + k.behind;
         k.side = open ? -way : 0;
@@ -383,6 +392,7 @@ export class Party {
                   [a, b] = reach(q.player.id === m.id ? f : 0);
                 hand = [Math.round(Math.abs(a) - off / u), Math.round(b) + 1];
                 T = q.x + way * off;
+                here = true;
                 car.show(shape(hand).px);
                 put();
                 return true;
@@ -419,6 +429,9 @@ export class Party {
         )
       : (async () => {
           const from = open ? (way > 0 ? x0 : x1) - way * 46 * u : mid + way * (cart - 90 * u);
+          T = from;
+          low = open ? 0 : 90 * u;
+          here = true;
           for (const k of crew) k.set('walking');
           await s.carry(clamp((Math.abs(stop - from) / (60 * u)) * 1000, 1500, 6000), k => {
             T = lerp(from, stop, k);
@@ -475,7 +488,7 @@ export class Party {
     if (by && Math.abs(T - stop) > 3 * u) {
       there = false;
       low = 0;
-      crew = pushers(-way);
+      crew = await help(-way);
       for (const k of crew) k.set('walking');
       const from = T;
       await s.carry(clamp((Math.abs(stop - from) / (60 * u)) * 1000, 400, 6000), k => (T = lerp(from, stop, k)));
@@ -548,8 +561,14 @@ export class Party {
     s.endShot();
     /* the little ones take it away. The candle is out, nobody holds the handle any more */
     for (const q of [me, ...guests]) tell(q, async p => void (p.looks = null));
-    if (!crew.length) crew = pushers(way);
-    else for (const [i, k] of crew.entries()) k.behind = way * (40 + i * 13) * u;
+    if (!crew.length) crew = await help(way);
+    else {
+      /* round it to the other side */
+      const was = crew.map(k => k.behind);
+      for (const k of crew) k.dir = way;
+      for (const k of crew) k.set('walking');
+      await s.carry(1500, e => crew.forEach((k, i) => (k.behind = lerp(was[i], way * (40 + i * 13) * u, e))));
+    }
     for (const k of crew) {
       k.dir = -way;
       k.pushes = true;
@@ -590,12 +609,14 @@ export class Party {
       k = s.little({ x: to }),
       box = s.prop(pack, -999, -999),
       high = () => headOf(k) * k.cell;
-    let on = true;
+    let on = true,
+      out = 0;
     s.tick(() => {
       if (!on) return false;
       const low = k.sink * k.pack.h * k.cell;
       box.at(k.x, s.ground.y - high() + low - k.lift);
-      box.el.style.visibility = k.sink === 1 ? 'hidden' : '';
+      if (k.sink !== 1) out++;
+      box.el.style.visibility = out < 3 ? 'hidden' : ''; // not before the little one is where it comes from
       return true;
     });
     await s._(k.rise(way));
