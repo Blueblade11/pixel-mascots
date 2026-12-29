@@ -3231,7 +3231,7 @@ max(0,usual-12);y<usual;y++){let n=0;for(let x=a;x<=z;x++)px[y*W5+x]&&n++;if(n>5
 x=0;for(;x<p.feet.x&&!px.some((c,i)=>c&&i%p.W===x);)x++;return(p.feet.x-x)*this.cell}get reach(){return(this.pack.body.reach??this.pack.body.w*.625)*this.cell}get lays(){return this.
 pack.body.lays?this.pack.body.lays*this.cell:this.reach}get half(){return this.pack.body.w/2*this.cell}get ground(){return this.world.surface(this.on)||this.fallback()}get key(){return this.
 ground.key}get roof(){return!this.air&&!!this.ground.hang}fallback(){let l=this.world.reach(this).filter(s=>!s.hang),free2=l.filter(s=>this.world.roomy(this,s));for(let q of[free2,
-l]){let s=q.find(x=>x.place===this.own.place)||q.find(x=>!x.high);if(s)return s}return this.world.surface("floor")}shelf(){let s=this.ground;return s.hang||s.high?this.world.reach(
+l]){let s=q.find(x=>x.place===this.own?.place)||q.find(x=>!x.high);if(s)return s}return this.world.surface("floor")}shelf(){let s=this.ground;return s.hang||s.high?this.world.reach(
 this).find(q=>!q.hang&&!q.high)||this.world.surface("floor"):s}range(s=this.ground){let[l,r]=s.pad||[0,0],a=s.x0+this.half+l,b=s.x1-this.half-r;return a<b?[a,b]:[(s.x0+s.x1)/2,(s.x0+
 s.x1)/2]}homeX(s=this.ground){let[a,b]=this.range(s),mine=this.world.pets.indexOf(this),row3=this.world.pets.slice(0,Math.max(0,mine)),along4=row3.length?row3.reduce((sum2,p)=>sum2+
 p.half*2+14*this.world.unit,this.half-row3[0].half):0,side=this.world.settings.side,at4=this.own.at;return at4!==null&&s.place===this.own.place?a+(b-a)*at4:side==="middle"?clamp((a+

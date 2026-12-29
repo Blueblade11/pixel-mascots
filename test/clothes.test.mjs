@@ -1,7 +1,17 @@
 /* Clothes people made for the mascots that are here: what a file may hold, how it hangs on everybody, and that it leaves no trace. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createMascots, createShelf, lined, lookAtClothes as look, open, packs, unzip, wornAs, zip } from '../dist/pixel-mascots.mjs';
+import {
+  createMascots,
+  createShelf,
+  lined,
+  lookAtClothes as look,
+  open,
+  packs,
+  unzip,
+  wornAs,
+  zip,
+} from '../dist/pixel-mascots.mjs';
 import { HEADS, closestTo } from '../player/clothes.js';
 import { achievementsFor } from '../player/book.js';
 import { starter } from '../tools/starter.mjs';
@@ -21,9 +31,17 @@ const R = { r: '#e2495b', y: '#ffd45e' },
   bytes = o => new TextEncoder().encode(JSON.stringify(o)),
   file = (o, name = 'x.mascot') => ({ name, bytes: zip([{ name: 'clothes.json', bytes: bytes(o) }]) }),
   make = async () =>
-    createMascots({ packs: [...packs, (await starter()).pack], places: [{ id: 'box' }, { id: 'floor' }], defaults: { places: ['box'] }, t: k => k }),
+    createMascots({
+      packs: [...packs, (await starter()).pack],
+      places: [{ id: 'box' }, { id: 'floor' }],
+      defaults: { places: ['box'] },
+      t: k => k,
+    }),
   still = (p, wear, colour = p.colours[0].id) => JSON.stringify(p.draw(p.states.idle[0], 0, p.dress(wear, colour))),
-  wrong = o => look(o).problems.map(p => `${p.at} ${p.text}`).join('\n');
+  wrong = o =>
+    look(o)
+      .problems.map(p => `${p.at} ${p.text}`)
+      .join('\n');
 
 test('a file with clothes opens, as a zip and as the json alone', async () => {
   for (const f of [file(hat()), { name: 'clothes.json', bytes: bytes(hat()) }]) {
@@ -32,7 +50,10 @@ test('a file with clothes opens, as a zip and as the json alone', async () => {
     assert.equal(r.pack, null);
     assert.equal(r.from, 'clothes');
     assert.equal(r.clothes.name, 'Red hat');
-    assert.deepEqual((await unzip(r.file)).map(x => x.name), ['clothes.json']);
+    assert.deepEqual(
+      (await unzip(r.file)).map(x => x.name),
+      ['clothes.json'],
+    );
   }
 });
 
@@ -105,7 +126,10 @@ for (const [name, raw] of Object.entries(kinds))
       assert.notEqual(on, bare[s.packs.indexOf(p)], `${p.id} shows it`);
     }
     remove();
-    assert.deepEqual(s.packs.map(p => JSON.stringify([p.wear, p.colours, p.slots])), before);
+    assert.deepEqual(
+      s.packs.map(p => JSON.stringify([p.wear, p.colours, p.slots])),
+      before,
+    );
     s.packs.forEach((p, i) => assert.equal(still(p, p.wear[0].id), bare[i]));
   });
 
@@ -160,7 +184,14 @@ test('the shelf keeps clothes beside the mascots, and they are back after a rest
   assert.equal(newer.old.name, 'Red hat');
   await shelf.keep(newer);
   assert.equal(files.size, 1);
-  assert.equal(s.pack('gus').wear.filter(w => w.from?.made).map(w => w.name).join(), 'Redder hat');
+  assert.equal(
+    s
+      .pack('gus')
+      .wear.filter(w => w.from?.made)
+      .map(w => w.name)
+      .join(),
+    'Redder hat',
+  );
   assert.ok(s.isOn('gus', 'made-red-hat:it'));
   stop();
   const s2 = await make(),

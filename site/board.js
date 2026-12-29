@@ -1,8 +1,8 @@
-/* The pinboard: a photo of every mascot people sent in, and a page for each, board.html#name, where it lives and does
-   everything it can. What is on it comes from board-list.mjs. */
-import { createMascots, css, open, packs } from '../dist/pixel-mascots.mjs';
+/* The pinboard: a photo of every mascot and all clothes people sent in, and a page for each. board.html#name is a mascot, it
+   lives there and does everything it can. board.html#clothes/name are clothes, and ours wear them. What is on it comes from board-list.mjs. */
+import { createMascots, css, open, packs, wornAs } from '../dist/pixel-mascots.mjs';
 import { FEET, HIGH, SPEED, cut } from '../player/backgrounds/index.js?v=133';
-import { KINDS, REPO, bytes, list } from './board-list.mjs?v=133';
+import { KINDS, REPO, both, bytes } from './board-list.mjs?v=133';
 import { INK, Picture, hash, mix } from './pixels.mjs?v=133';
 import { sameLevel, sounds } from './sounds.js?v=133';
 import { portrait } from './wardrobe.js?v=133';
@@ -67,6 +67,14 @@ const onto = (c, p, by = 1, px = u) => {
 };
 const seen = new Set(),
   io = new IntersectionObserver(l => l.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))));
+/* the piece by itself, on a little tag at the corner. Large ones are drawn half as large there */
+const tag = x => {
+  const { w, h, src } = x.piece,
+    by = h > 34 || w > 46 ? 2 : 1,
+    img = make('img', { src, alt: '', width: w, height: h });
+  Object.assign(img.style, { width: `${(w * u) / by}px`, height: `${(h * u) / by}px` });
+  return make('i', { className: 'tag' }, img);
+};
 /* a large one is taken from further away, so all of it is in the picture */
 function photo(x) {
   const { w, h, frames, feet, ms } = x.picture,
@@ -75,7 +83,7 @@ function photo(x) {
     c = make('canvas', { ariaHidden: 'true' }),
     back = make('canvas'),
     img = new Image();
-  onto(back, cut(placeOf(x.id), W, H));
+  onto(back, cut(placeOf(x.key), W, H));
   Object.assign(c, { width: W, height: H });
   Object.assign(c.style, { width: `${PHOTO.w * u}px`, height: `${PHOTO.h * u}px` });
   const g = c.getContext('2d'),
@@ -110,37 +118,57 @@ const pin = i => {
   onto(c, p);
   return c;
 };
+/* who can wear it, in a few words */
+const fits = (x, id) => !x.for || x.for.includes(id),
+  forWhom = x => {
+    const yes = packs.filter(p => fits(x, p.id)),
+      no = packs.filter(p => !fits(x, p.id)),
+      names = l => l.map(p => p.name).join(', ');
+    if (!no.length) return 'Everybody';
+    return no.length < 3 ? `All but ${no.map(p => p.name).join(' and ')}` : names(yes);
+  };
 const card = (x, i) => {
   const c = photo(x);
-  c.late = (sum(x.id) % 40) * 90;
-  const a = make('a', { className: 'photo', href: `#${x.id}` }, pin(sum(x.id)), c, make('b', { textContent: x.name }), make('span', { textContent: x.by ? `by ${x.by}` : '\u00a0' })); // prettier-ignore
-  a.style.setProperty('--x', Math.round((hash(sum(x.id) % 997) - 0.5) * 5));
-  a.style.setProperty('--y', Math.round((hash((sum(x.id) % 997) + 40) - 0.5) * 7));
+  const n = sum(x.key);
+  c.late = (n % 40) * 90;
+  const a = make('a', { className: 'photo', href: `#${x.key}` }, pin(n), c, ...(x.parts ? [tag(x)] : []), make('b', { textContent: x.name }), make('span', { textContent: x.by ? `by ${x.by}` : '\u00a0' }), ...(x.parts ? [make('span', { textContent: forWhom(x) })] : [])); // prettier-ignore
+  a.style.setProperty('--x', Math.round((hash(n % 997) - 0.5) * 5));
+  a.style.setProperty('--y', Math.round((hash((n % 997) + 40) - 0.5) * 7));
   a.dataset.i = i;
   return a;
 };
 /* an empty one, to fill */
-const yours = () => make('a', { className: 'photo yours', href: 'make.html#home' }, pin(2), make('i', { textContent: '?', ariaHidden: 'true' }), make('b', { textContent: 'Yours' }), make('span', { textContent: 'Put it here' })); // prettier-ignore
+const yours = () => make('a', { className: 'photo yours', href: what === 'clothes' ? 'dress.html' : 'make.html#home' }, pin(2), make('i', { textContent: '?', ariaHidden: 'true' }), make('b', { textContent: 'Yours' }), make('span', { textContent: 'Put it here' })); // prettier-ignore
 
 /* ---- all of them ---- */
 let all = [],
-  kind = '',
+  what = '', // mascots, clothes or both
+  kind = '', // of the mascots
+  whose = '', // of the clothes: '' any, * for everybody, or who should wear them
   most = 60;
 const plain = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
 function fill() {
   const word = plain($('find').value.trim()),
-    l = all.filter(x => (!kind || x.kind === kind) && (!word || plain(`${x.name} ${x.by} ${x.about}`).includes(word)));
+    of = all.filter(x => !what || (what === 'clothes') === !!x.parts),
+    mine = x => (x.parts ? !whose || (whose === '*' ? !x.for : fits(x, whose)) : !kind || x.kind === kind),
+    l = of.filter(x => mine(x) && (!word || plain(`${x.name} ${x.by} ${x.about}`).includes(word)));
   seen.clear();
   io.disconnect();
   $('photos').replaceChildren(...l.slice(0, most).map(card), ...(word ? [] : [yours()]));
-  $('count').textContent = word || kind ? `${l.length} of ${all.length}` : `${all.length} ${all.length === 1 ? 'mascot' : 'mascots'}`; // prettier-ignore
-  $('none').hidden = !!l.length || !word;
+  const [one, many] = { mascots: ['mascot', 'mascots'], clothes: ['piece', 'pieces'], '': ['photo', 'photos'] }[what];
+  $('count').textContent = l.length < of.length ? `${l.length} of ${of.length}` : `${of.length} ${of.length === 1 ? one : many}`;
+  $('none').hidden = !!l.length || !(word || kind || whose);
+  $('none').textContent = word ? 'Nobody here is called that.' : 'There is none of these yet.';
   $('more').hidden = l.length <= most;
-  for (const b of $('kinds').children) b.ariaPressed = String(b.value === kind);
+  $('kinds').hidden = what !== 'mascots';
+  $('whose').hidden = what !== 'clothes';
+  for (const [at, v] of [['what', what], ['kinds', kind], ['whose', whose]]) for (const b of $(at).children) b.ariaPressed = String(b.value === v); // prettier-ignore
 }
-$('kinds').append(
-  ...Object.entries({ '': 'All', ...KINDS }).map(([value, textContent]) => make('button', { type: 'button', value, textContent, onclick: () => ((kind = value), (most = 60), fill()) })), // prettier-ignore
-);
+const choice = (at, l, fn) =>
+  $(at).append(...Object.entries(l).map(([value, textContent]) => make('button', { type: 'button', value, textContent, onclick: () => (fn(value), (most = 60), fill()) }))); // prettier-ignore
+choice('what', { '': 'All', mascots: 'Mascots', clothes: 'Clothes' }, v => (what = v));
+choice('kinds', { '': 'All kinds', ...KINDS }, v => (kind = v));
+choice('whose', { '': 'All clothes', '*': 'For everybody', ...Object.fromEntries(packs.map(p => [p.id, `For ${p.name}`])) }, v => (whose = v)); // prettier-ignore
 $('find').oninput = () => ((most = 60), fill());
 $('more').onclick = () => ((most += 60), fill());
 
@@ -155,7 +183,7 @@ const scene = () => {
   if (!now || $('one').hidden) return;
   const w = Math.ceil(stage.clientWidth / whole),
     h = Math.ceil(stage.clientHeight / whole);
-  if (w && h) onto($('scene'), cut(placeOf(now.id), w, h, { f }), 1, whole);
+  if (w && h) onto($('scene'), cut(placeOf(now.key), w, h, { f }), 1, whole);
 };
 new ResizeObserver(scene).observe(stage);
 if (!still) setInterval(() => !document.hidden && now && !$('one').hidden && (f++, scene()), 1000 / SPEED);
@@ -181,7 +209,36 @@ const save = (b, name) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 };
 const things = (n, one, many) => (n ? `${n} ${n === 1 ? one : many}` : '');
-function deck(pack) {
+/* the clothes that are being tried on: { kind, id, remove } */
+let worn = null;
+function undress() {
+  if (!worn) return;
+  for (const p of mascots.packs) {
+    if (mascots.isOn(p.id, worn.id)) mascots.wear(p.id, p.wear[0].id);
+    mascots.colour(p.id, p.colours[0].id);
+  }
+  worn.remove();
+  worn = null;
+  mascots.set({ pets: [] });
+}
+/* nobody is on the stage any more, at once and without a walk to the edge */
+function empty() {
+  undress();
+  for (const p of mascots.packs.filter(q => q.custom)) mascots.remove(p.id);
+  for (const p of [...mascots.world.parting]) p.remove();
+}
+/* one of ours comes out and wears it */
+function model(pack, l) {
+  mascots.set({ pets: [pack.id] });
+  mascots.wear(pack.id, worn.kind === 'wear' ? worn.id : pack.wear[0].id);
+  mascots.colour(pack.id, worn.kind === 'wear' ? pack.colours[0].id : worn.id);
+  const on = p => (worn.kind === 'wear' ? portrait(p, worn.id) : portrait(p, p.wear[0].id, worn.id)),
+    who = l.map(p => make('button', { type: 'button', ariaPressed: String(p === pack), onclick: () => (model(p, l), $('deck').querySelector('[aria-pressed=true]')?.focus()) }, on(p), p.name)); // prettier-ignore
+  deck(pack, who);
+  const p = mascots.pet(pack.id);
+  p?.go(() => p.play(p.pick('hello')));
+}
+function deck(pack, who) {
   const me = () => mascots.pet(pack.id),
     button = (label, fn, ...before) => make('button', { type: 'button', onclick: () => { mascots.world.touched = performance.now(); if (me() && !me().gone) fn(me()); } }, ...before, label), // prettier-ignore
     play = s => p => p.go(async () => p.play(p.pick(s), { cycles: p.pack.anims[p.pick(s)]?.once ? 1 : 2 })),
@@ -193,22 +250,23 @@ function deck(pack) {
     if (s?.wear && ![s.wear].flat().some(w => mascots.isOn(pack.id, w))) mascots.putOn(pack.id, [s.wear].flat()[0]);
     if (s) p.secret(s.id);
   };
-  const wear = pack.wear.filter(w => w.id !== 'plain' && !w.lent && w.id in (now.own || {})),
+  const wear = pack.wear.filter(w => !who && w.id !== 'plain' && !w.lent && w.id in (now.own || {})),
     clothes = wear.map(w => {
       const b = button(w.name, () => (mascots.isOn(pack.id, w.id) ? mascots.wear(pack.id, 'plain') : mascots.putOn(pack.id, w.id)), portrait(pack, w.id)); // prettier-ignore
       b.mark = () => (b.ariaPressed = String(mascots.isOn(pack.id, w.id)));
       return b;
     });
   $('deck').replaceChildren(
-    ...group('It can', [
+    ...group('Worn by', who || []),
+    ...group(who ? 'Try it' : 'It can', [
       button('Say hello', play('hello')),
       button('Walk', p => p.go(async () => { const [a, b] = p.range(); await p.walk(p.x < (a + b) / 2 ? b : a); })), // prettier-ignore
       button('Work', play('tool')),
       button('Be happy', play('done')),
       button('Be sad', play('failed')),
       button('Sleep', play('asleep')),
-      ...(pack.acts || []).map(a => button(a.name, p => p.special(a.id))),
-      ...(pack.secrets.some(s => !s.on) ? [button('Something secret', secret)] : []),
+      ...((!who && pack.acts) || []).map(a => button(a.name, p => p.special(a.id))),
+      ...(!who && pack.secrets.some(s => !s.on) ? [button('Something secret', secret)] : []),
     ]),
     ...group('It wears', clothes),
   );
@@ -219,7 +277,8 @@ async function show(x) {
   const mine = ++asked;
   $('all').hidden = true;
   $('one').hidden = false;
-  document.title = `${x.name}, a pixel mascot${x.by ? ` by ${x.by}` : ''}`;
+  const made = !!x.parts;
+  document.title = `${x.name}, ${made ? 'clothes for the pixel mascots' : 'a pixel mascot'}${x.by ? ` by ${x.by}` : ''}`;
   $('name').textContent = x.name;
   $('by').textContent = x.by ? `Made by ${x.by}` : 'Its maker didn’t leave a name';
   $('about').textContent = x.about;
@@ -227,11 +286,14 @@ async function show(x) {
   $('deck').replaceChildren();
   $('trouble').hidden = true;
   $('take').disabled = true;
-  $('open').href = `make.html?from=${x.id}${own}`;
+  $('open').href = `${made ? 'dress' : 'make'}.html?from=${x.id}${own}`;
+  $('open').textContent = made ? 'Change it' : 'Open in the workshop';
+  $('piece').replaceChildren(...(made ? [tag(x)] : []));
+  for (const e of document.querySelectorAll('[data-of]')) e.hidden = (e.dataset.of === 'clothes') !== made;
   $('wrong').href = `${REPO}/issues/new?template=report.yml&title=${encodeURIComponent(`About ${x.name} (${x.id})`)}`;
   stage.classList.add('waiting');
   live();
-  for (const p of mascots.packs.filter(p => p.custom)) mascots.remove(p.id);
+  empty();
   now = { ...x };
   scene();
   scrollTo({ top: 0, behavior: 'instant' });
@@ -239,10 +301,20 @@ async function show(x) {
     const b = await bytes(x),
       r = await open([{ name: `${x.id}.mascot`, bytes: b }], { taken: built, known: built });
     if (mine !== asked) return;
-    if (!r.pack || r.pack.id !== x.id) throw new Error(r.problems[0]?.text || 'it is somebody else');
-    now.own = Object.fromEntries((r.mascot.outfits || []).map(o => [o.id, true]));
+    const its = made ? r.clothes : r.pack;
+    if (!its || its.id !== x.id) throw new Error(r.problems[0]?.text || 'it is somebody else');
     $('take').disabled = false;
     $('take').onclick = () => save(b, `${x.id}.mascot`);
+    if (made) {
+      const has = { head: 'a piece for the head', neck: 'one for the neck', colour: 'its own body colours' };
+      $('has').textContent = `For ${forWhom(x).replace(/^[AE]/, c => c.toLowerCase())}. It has ${x.parts.map((k, i) => (i ? has[k] : has[k].replace('one', 'a piece'))).join(' and ')}.`;
+      worn = { ...wornAs(its), remove: mascots.dress(its).remove };
+      const l = mascots.packs.filter(p => p[worn.kind].some(y => y.id === worn.id));
+      if (!l.length) throw new Error('nobody here can wear it');
+      stage.classList.remove('waiting');
+      return model(l.find(p => p.id === x.on) || l[0], l);
+    }
+    now.own = Object.fromEntries((r.mascot.outfits || []).map(o => [o.id, true]));
     $('has').textContent = [things(r.mascot.outfits?.length, 'outfit', 'outfits'), things(r.mascot.tricks?.length, 'trick', 'tricks'), things(r.mascot.secrets?.length, 'secret', 'secrets')].filter(Boolean).join(', '); // prettier-ignore
     mascots.add(r.pack, true);
     deck(r.pack);
@@ -264,17 +336,17 @@ let place = 0,
   last = '';
 const TITLE = document.title;
 function route() {
-  const x = all.find(y => y.id === location.hash.slice(1));
+  const x = all.find(y => y.key === location.hash.slice(1));
   if (x) {
     if ($('one').hidden) place = scrollY;
-    last = x.id;
+    last = x.key;
     show(x).then(() => {});
     $('back').focus({ preventScroll: true });
     return;
   }
   asked++;
   now = null;
-  if (mascots) for (const p of mascots.packs.filter(q => q.custom)) mascots.remove(p.id);
+  if (mascots) empty();
   $('one').hidden = true;
   $('all').hidden = false;
   document.title = TITLE;
@@ -288,7 +360,9 @@ addEventListener('hashchange', route);
 $('one').addEventListener('click', () => requestAnimationFrame(() => $('deck').marks?.forEach(b => b.mark())));
 
 try {
-  all = await list();
+  const l = await both();
+  /* newest first, whatever it is */
+  all = [...l.mascots, ...l.clothes].sort((a, b) => b.issue - a.issue);
 } catch (e) {
   console.error(e);
   $('off').hidden = false;

@@ -18,6 +18,7 @@ const clean = x => {
   if (!whole(p.frames, 60) || !p.frames || !Array.isArray(p.feet) || !p.feet.every(v => whole(v, 200))) return null;
   return {
     id: x.id,
+    key: x.id, // its address on the page
     name: words(x.name, 24) || x.id,
     by: words(x.by, 60),
     about: words(x.about, 120),
@@ -40,12 +41,13 @@ const PARTS = ['head', 'neck', 'colour'],
     const y = clean(x),
       p = x?.piece,
       parts = Array.isArray(x?.parts) ? PARTS.filter(k => x.parts.includes(k)) : [];
-    if (!y || !parts.length || !p || ![p.w, p.h].every(v => whole(v, 60) && v)) return null;
+    if (!y || !parts.length || !p || ![p.w, p.h].every(v => whole(v, 120) && v)) return null;
     const { kind: _, ...rest } = y,
       file = end => `${at}clothes/${y.id}${end}?${encodeURIComponent(words(x.stamp, 20))}`;
     return {
       ...rest,
       name: words(x.name, 30) || y.id,
+      key: `clothes/${y.id}`,
       parts,
       on: words(x.on, 31),
       for: Array.isArray(x.for)
