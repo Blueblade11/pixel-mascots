@@ -1137,7 +1137,7 @@ test('the visual signature follows what is drawn behind the band, sampled at a f
   const last = buffer();
   last.bg[at(last, page.x + page.w - 1, band.top) * 4] = 99;
   assert.notEqual(sig(last), sig(base), 'the last column of the region is sampled too');
-  /* under a picture the background colour is still OpenCode\'s, but the letter there is ours: only the colour counts */
+  /* our own picture cells are ignored entirely: char, fg and bg must not feed back into the signature (#10) */
   const pict = marker => {
     const b = buffer();
     b.char[at(b, 0, band.top)] = 0x40000000 | marker;
@@ -1145,13 +1145,14 @@ test('the visual signature follows what is drawn behind the band, sampled at a f
     return b;
   };
   const pic = pict(12345),
-    pic2 = pict(999),
-    picFg = pict(12345);
-  picFg.fg[at(picFg, 0, band.top) * 4] = 1;
+    pic2 = pict(999);
   assert.equal(sig(pic2), sig(pic), 'which picture lies over a cell does not matter, only what is behind it');
+  const picFg = pict(12345);
+  picFg.fg[at(picFg, 0, band.top) * 4] = 1;
   assert.equal(sig(picFg), sig(pic), 'nor the foreground colour of a picture cell');
-  pic.bg[at(pic, 0, band.top) * 4] = 99;
-  assert.notEqual(sig(pic), sig(pict(12345)), 'the background colour under a picture still counts');
+  const picBg = pict(12345);
+  picBg.bg[at(picBg, 0, band.top) * 4] = 99;
+  assert.equal(sig(picBg), sig(pic), 'nor the background colour of a picture cell');
   /* the sidebar's taller rows past the wall are read to the bottom, and the main band stops at low */
   const wall = 12; // the sidebar begins at column 12
   assert.notEqual(sig(buffer(), {}, band.top, wall), sig(base), 'the wall changes which region is read');

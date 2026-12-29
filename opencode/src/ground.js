@@ -187,7 +187,7 @@ const PICTURE = 0x40000000,
    for the invalidation key (#8). A hover that changes only a highlight (composer, message row, a mascot's grip) moves
    nothing the geometry key sees, so without this the sheet stays built against the old colours and its baked pieces
    are stamped over the new highlight. Every row of the painted band is read, since a highlight may be one row high,
-   but only every STRIDE-th column and the last of each region. Under a picture the background colour is still
+   but only every STRIDE-th column and the last of each region. Our own picture cells are ignored entirely (#10):
    OpenCode's, but its letter is ours: that cell contributes its colour only. buf: OpenCode's render buffer
    ({ width, char, bg, fg }); page, band, top and wall in cells, wall the sidebar's first column (0 when none).
    '' when there is nothing to read */
@@ -218,10 +218,13 @@ export function visualSig(buf, page, band, top, wall = 0) {
         if (n < 0 || n >= cells) continue;
         const c = buf.char?.[n] ?? 0,
           picture = c >= PICTURE;
-        mix(picture ? 0 : c);
+        /* own picture cells are ignored entirely: their char, fg AND bg must not
+           feed back into the signature, or mascot coverage/animation flips it (#10) */
+        if (picture) continue;
+        mix(c);
         for (let k = 0; k < 4; k++) {
           mix(buf.bg?.[n * 4 + k] ?? 0);
-          mix(picture ? 0 : (buf.fg?.[n * 4 + k] ?? 0));
+          mix(buf.fg?.[n * 4 + k] ?? 0);
         }
       }
     }

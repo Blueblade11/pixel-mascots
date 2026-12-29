@@ -520,7 +520,7 @@ export default Plugin.define({
           side: bar(),
           visual,
         });
-        if (now !== seen || t0 - paintedAt > LOOK) {
+        if (now !== seen) {
           seen = now;
           paintedAt = t0;
           sheet.clear(page.w, page.h, cells, steps());
