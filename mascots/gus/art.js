@@ -251,7 +251,7 @@ const FRONT = {   // [rows, the column of its middle, how low]
   flatcap: [['....hhhht....', '..hhttmtttt..', '.httttmttttt.', 'httttmtmtttts', 'tttttttttttss', '.ppppppppppp.', '..PPPPPPPPP..'], 6, 1],
   rain: [['.....hyy.....', '....hyyyy....', '...hyyyyyd...', '..hyyyyyyyd..', '..ddddddddd..', 'hyyyyyyyyyyyd', '.yyyyyyyyyyd.'], 6, 1],
   sailor: [['..wwwwwwwww...', '.wwwwwwwwwww..', '.wwwwwwwwwwv..', '..vwwwwwwwv.rr', '..bbbbybbbbrrr', '..bbbyyybbbrr.', '..bbbbybbbbrrr', '..bbbbbbbbb.rr'], 6, 1],
-  postie: [['..hhhhhhh..', '.hbbbybbbs.', 'hbbyyyyybbs', '.bbbyyybbs.', '.bbybbbybs.', '.rrrrrrrqq.', '.kkkkkkkkk.'], 5, 1],
+  postie: [['..hhhhhhh..', '.hbbbybbbs.', 'hbbyyyyybbs', '.bbbyyybbs.', '.bbbybybbs.', '.rrrrrrrqq.', '.kkkkkkkkk.'], 5, 1],
 };
 const MID = { santa: 6, beanie: 6, tophat: 6, straw: 7, party: 6, crown: 5, bee: 5, glitter: 5, shell: 5, peacock: 3, berry: 5, hen: 4, flamingo: 5, tree: 4, fox: 5 };
 const hatArt = (d, id, x, y, flip) => { const [rows, c, pal, low] = hatRows(id, flip); inked(d, flip ? x - (rows[0].length - 1 - c) : x - c, y - rows.length + low, rows, pal, flip); };
@@ -442,8 +442,8 @@ const slung = (d, P, low, q) => { const [hx, hy] = hips(P, 25, 43), x = hx - P.v
   choker(d, P, [b, a, mix(a, WHITE, .4)], .46);
   hung(d, x, y, q, P.face < 0); };
 /* the vampire's collar stands up round his neck: the back of it first, the front over his neck */
-const collar = (d, P, front) => { const p = neck(P), [x, y] = along(p, .34), [u, v] = along(p, .8), s = -clamp(P.face, -1, 1), k = s < 0 ? -1 : 1, X = i => x + i * k, Y = Math.min(v + 2, y - 5), c = (u - x) * .8;
-  if (!front) { part(d, l => poly(l, [[X(7), y + 3], [X(12) + c, Y - 1], [X(4) + c, y - 5], [X(-4) + c, y - 5], [X(-10) + c, Y + 1], [X(-7), y + 3]]), VAMP); poly(d, [[X(6), y + 2], [X(10) + c, Y + 2], [X(4) + c, y - 3], [X(-4) + c, y - 3], [X(-8) + c, Y + 4], [X(-6), y + 2]], REDS[1]); return; }
+const collar = (d, P, front) => { const p = neck(P), [x, y] = along(p, .34), [u, v] = along(p, .8), s = -clamp(P.face, -1, 1), k = s < 0 ? -1 : 1, X = i => x + i * k, Y = Math.min(v + 2, y - 5), c = (u - x) * .8, w = 9.6 + 2.4 * Math.abs(s);      // from the front both points are as wide
+  if (!front) { part(d, l => poly(l, [[X(7), y + 3], [X(w) + c, Y - Math.abs(s)], [X(4) + c, y - 5], [X(-4) + c, y - 5], [X(-10) + c, Y + Math.abs(s)], [X(-7), y + 3]]), VAMP); poly(d, [[X(6), y + 2], [X(w - 2) + c, Y + 2], [X(4) + c, y - 3], [X(-4) + c, y - 3], [X(-8) + c, Y + 4], [X(-6), y + 2]], REDS[1]); return; }
   part(d, l => blob(l, [[X(-8), y - 1], [X(-1), y + 1.4], [X(7), y - 1.4], [X(7.4), y + 2], [X(0), y + 5], [X(-7.4), y + 2.6]]), VAMP, { n: 1 }); part(d, l => ell(l, X(-1), y + 3, 2.2, 2.2), REDS, { tidy: false }); put(d, X(-1.6), y + 2.4, WHITE); };
 /* his cape hangs down to his feet, red on the inside */
 const mantle = (d, P, up) => { const v = clamp(P.vx * -1.4, -2, 6), u = clamp(P.vy * -.8, -1, 1), y = P.by, w = Math.max(0, P.wing) * 5, k = fold(P), L = (a, b) => [a + v * clamp((b - 34) / 16) - 9 * k * clamp((a - 34) / 20), b + y + u - w - up * clamp((b - 38) / 8)];
@@ -1121,6 +1121,7 @@ add('joust', EGG, 'The other end of it', { len: 152, once: 1, keep: 1, pose: f =
 const ENGARDE = { hx: -1, hy: -1, wing: .12, eye: 'mad' }, AIM = .3;
 const pike = (d, P, up = AIM, k = 1) => { const [x, y] = tip(P); LANCE(d, x + 3 * P.face, y - 1, k, P.face < 0 ? -1 : 1, P.face < .5 ? 0 : up); };
 add('enguard', 'With the others', 'Takes up his lance', { reward: 'tip', len: 44, once: 1, keep: 1, pose: f => { const s = bump(f, 0, 7, 11, 20), h = go(f, 12, 22), n = bump(f, 26, 29, 33, 38); return s > .1 && f < 20 ? { ...pose(STASH, s) } : { ...pose(ENGARDE, h), hy: -h - 3 * n, by: 1.5 * n, l1x: 3 * go(f, 26, 30), l2x: -2 * go(f, 26, 30), eye: 'mad' }; }, held: (d, f, P) => { const k = go(f, 9, 19); if (k > 0) pike(d, P, 1.05 * go(f, 15, 23) - (1.05 - AIM) * go(f, 26, 31) - .14 * bump(f, 29, 31, 32, 36), k); } });
+add('sheathe', 'With the others', 'Puts his lance away', { reward: 'tip', len: 44, once: 1, keep: 1, pose: (f, o) => A.enguard.pose(43 - f, o), held: (d, f, P) => A.enguard.held(d, 43 - f, P) });
 add('guard', 'With the others', 'Defends everybody', { reward: 'tip', len: 48, pose: f => ({ ...ENGARDE, hy: -1 + Math.round(.5 + .5 * wave(f, 1)), l1x: 3, l2x: -2, eye: f > 38 && f < 41 ? 'shut' : 'mad' }), held: (d, f, P) => pike(d, P) });
 add('charge', 'With the others', 'Charges', { reward: 'tip', len: 48, speed: 2.6, pose: f => ({ ...step(f, 2.6, 6, 4), dy: f % 6 < 3 ? -1 : 0, hx: -5, hy: 5, lean: -7, wing: .4 + .16 * wave(f, 8), eye: 'mad' }), held: (d, f, P) => pike(d, P, -.1), fx: (d, f) => { for (let i = 0; i < 3; i++) { const q = (f + i * 4) % 12; ell(d, 60 + q * 1.6, 54 - q * .3, 1.8 - q * .12, 1.4 - q * .1, '#8f8a9a'); } } });
 add('robbed', 'With the others', 'Had a lance a moment ago', { reward: 'tip', len: 72, once: 1, keep: 1, pose: f => { const p = 1 - go(f, 2, 7), o = bump(f, 4, 9, 13, 20), l = bump(f, 20, 25, 36, 41), a = bump(f, 41, 46, 63, 69); return { hx: -8 * p + 7 * o - 1 * l + 2 * a, hy: 5 * p - 3 * o + 3 * l, ha: 12 * o - 16 * l, lean: -7 * p + 8 * o, face: 1 - .95 * a, wing: .4 * p + .5 * o, far: .4 * o, beak: .8 * o, lx: -l, ly: l, eye: o > .3 ? 'wide' : a > .5 && f > 54 && f < 57 ? 'shut' : 'open' }; } });

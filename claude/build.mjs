@@ -37,37 +37,58 @@ export async function claude(ids) {
       },
     });
   }
+  /* the birthday cakes too, or what everybody shares would be over that */
+  out['claude/hooks/cakes.js'] = await text({ bundle: true, entryPoints: [at('player/cakes.js').pathname] });
   const mascots = {
     name: 'mascots',
     setup(b) {
       b.onResolve({ filter: /^mascots$/ }, () => ({ path: 'mascots', namespace: 'mascots' }));
       b.onResolve({ filter: /^\.\/addons\.js$/ }, () => ({ path: at('claude/src/no-addons.js').pathname }));
+      b.onResolve({ filter: /^\.\/cakes\.js$/ }, () => ({ path: './cakes.js', external: true }));
       b.onResolve({ filter: /^\.\/pack-\w+\.js$/ }, a => ({ path: a.path, external: true }));
       b.onLoad({ filter: /.*/, namespace: 'mascots' }, () => ({
         resolveDir: at('player/').pathname,
         contents: `import { achievementsFor } from './book.js';
 import { badge } from './icons.js';
+import { staged } from './staged.js';
 ${ids.map(id => `import ${id}${waiting.includes(id) ? `, { clock as ${id}Clock }` : ''} from './pack-${id}.js';`).join('\n')}
 ${waiting.map(id => `${id}Clock(setTimeout);`).join('\n')}
 export const packs = [${ids}];
-for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); }`,
+for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); staged(p); }`,
       }));
     },
   };
-  out['claude/hooks/stage.js'] = await text({
+  /* The book of moments is a file of its own, and what it shares with the stage a third one */
+  const files = await build({
+    ...small,
+    banner: { js: banner },
     bundle: true,
-    entryPoints: [at('claude/src/stage.js').pathname],
+    splitting: true,
+    outdir: at('claude/hooks').pathname,
+    chunkNames: 'shared',
+    entryPoints: ['stage', 'album'].map(f => at(`claude/src/${f}.js`).pathname),
     /* the player's page is ours, never the window this runs in */
     inject: [at('claude/src/page.js').pathname],
     define: {
       'globalThis.devicePixelRatio': 'devicePixelRatio',
+      'window.devicePixelRatio': 'devicePixelRatio',
       'globalThis.requestIdleCallback': 'undefined',
     },
-    plugins: [mascots],
+    plugins: [
+      mascots,
+      {
+        name: 'book',
+        setup: b =>
+          b.onResolve({ filter: /^\.\/album\.js$/ }, a =>
+            /claude.src.stage\.js$/.test(a.importer) ? { path: './album.js', external: true } : undefined,
+          ),
+      },
+    ],
   });
+  for (const f of files.outputFiles) out[`claude/hooks/${f.path.split(/[\\/]/).at(-1)}`] = f.text;
   /* Claude Code reads this one to see what the mod does, so these stay as they were written, except for the version */
   const { version } = JSON.parse(read('claude/package.json'));
-  for (const f of ['register', 'panel', 'land', 'letters'])
+  for (const f of ['register', 'panel', 'land', 'letters', 'mail', 'open', 'shelf'])
     out[`claude/hooks/${f}.js`] = `${banner}\n${read(`claude/src/${f}.js`).replace("'0.0.0'", `'${version}'`)}`;
   return out;
 }

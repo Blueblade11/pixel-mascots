@@ -61,8 +61,9 @@ exports.clock = fn => { later = fn; };`,
             resolveDir: at('player/').pathname,
             contents: `import { achievementsFor } from './book.js';
 import { badge } from './icons.js';
+import { staged } from './staged.js';
 const all = [${ids.map(id => `require('./pack-${id}.cjs')`).join(', ')}];
-export const packs = all.map(({ pack: p, clock }) => { clock(setTimeout); p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); return p; });`,
+export const packs = all.map(({ pack: p, clock }) => { clock(setTimeout); p.colours ||= []; p.achievements = achievementsFor(p); p.badge = (a, got) => badge(p.id, a, got); return staged(p); });`,
           }));
         },
       },
