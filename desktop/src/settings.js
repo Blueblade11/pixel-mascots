@@ -1,4 +1,5 @@
 /* The app's own part of the settings: programs, screens and what they notice */
+import { TONGUES } from '../main/tongue.js';
 import { TOOLS } from './news.js';
 import { streamSettings } from './stream-settings.js';
 
@@ -13,7 +14,7 @@ const keysOf = (x, mac) => (mac ? x.replace('Ctrl', 'Control').replace('Alt', 'O
 export const extra =
   ({ own, life, desktop, acted, pages, openBook, snap, menu }) =>
   kit => {
-    const { React, h, t, useStore, Field, Switch, Portrait } = kit,
+    const { React, h, t, useStore, Field, Switch, Answer, Keeping, Portrait, Rare, Fold } = kit,
       { Row: Stream, Menu } = streamSettings(kit, { own, desktop, menu });
     menu.View = Menu;
     function Programs({ off }) {
@@ -40,33 +41,47 @@ export const extra =
           clearInterval(again);
         };
       }, []);
-      const pick = (id, away) => {
-        desktop.say('own', { app: id, off: away });
+      const pick = (id, change) => {
+        desktop.say('own', { app: id, ...change });
         asked.current++;
-        set(l.map(x => (x.id === id ? { ...x, off: away } : x)));
+        set(l.map(x => (x.id === id ? { ...x, ...change } : x)));
       };
+      const { over, mac, linux } = own().can,
+        flip = (p, label, checked, change) =>
+          h('input', {
+            type: 'checkbox',
+            role: 'switch',
+            className: 'pxm-switch',
+            'aria-label': t(label, { name: p.name }),
+            title: t(label, { name: p.name }),
+            disabled: off,
+            checked,
+            onChange: e => pick(p.id, change(e.target.checked)),
+          });
       return h(
         Field,
-        { label: t('sApps'), help: t('appsHelp'), tall: true },
+        {
+          label: t('sApps'),
+          help: [t('appsHelp'), over && t('overHelp'), over && !mac && !linux && t('overNot')].filter(Boolean).join(' '),
+          tall: true,
+        },
         h(
           'div',
           { className: 'pxm-programs' },
+          over &&
+            h('div', { className: 'pxm-heads', 'aria-hidden': true }, h('b', null, t('appEdges')), h('b', null, t('appFull'))),
           l.map(p =>
             h(
-              'label',
+              'div',
               { key: p.id, className: p.open ? '' : 'pxm-closed' },
               p.icon ? h('img', { src: p.icon, alt: '' }) : h('i', null, p.name[0]),
               h('span', { title: p.id }, p.name),
-              h('small', null, t(p.off ? 'appOff' : 'appOn')),
-              h('input', {
-                type: 'checkbox',
-                role: 'switch',
-                className: 'pxm-switch',
-                'aria-label': t('appOf', { name: p.name }),
-                disabled: off,
-                checked: !p.off,
-                onChange: e => pick(p.id, !e.target.checked),
-              }),
+              h(
+                'span',
+                { className: 'pxm-flips' },
+                flip(p, 'appOf', !p.off, on => ({ off: !on })),
+                over && flip(p, 'overOf', !!p.over, on => ({ over: on })),
+              ),
             ),
           ),
         ),
@@ -76,9 +91,8 @@ export const extra =
     function ShowMe({ off }) {
       const [no, set] = React.useState(false);
       return h(
-        'section',
-        null,
-        h('h3', null, t('showMe')),
+        Fold,
+        { id: 'showMe', glyph: 'windows', title: t('showMe'), sub: t('showMeSub') },
         h(
           'div',
           { className: 'pxm-row' },
@@ -101,9 +115,8 @@ export const extra =
     function Kept({ off }) {
       const [no, set] = React.useState(false);
       return h(
-        'section',
-        null,
-        h('h3', null, t('book')),
+        Fold,
+        { id: 'book', glyph: 'book', title: t('book'), sub: t('keepNow') },
         h(
           'div',
           { className: 'pxm-row' },
@@ -132,7 +145,8 @@ export const extra =
         Field,
         {
           label: t(`keys_${which}`),
-          help: t(asks ? 'keysAsk' : own().taken?.includes(which) ? 'keysTaken' : `keys_${which}Help`),
+          help: t(`keys_${which}Help`),
+          note: asks ? t('keysAsk') : own().taken?.includes(which) ? t('keysTaken') : undefined,
         },
         h(
           'span',
@@ -148,19 +162,42 @@ export const extra =
     }
     function Backup() {
       const [word, set] = React.useState(''),
-        ask = what => async () => {
-          const x = await desktop[what]();
+        ask = (what, name) => async () => {
+          const x = await desktop[what](name);
           set(x === false ? t(`${what}Not`) : typeof x === 'string' ? t('savedAs', { file: x }) : '');
         };
       return h(
         Field,
-        { label: t('backup'), help: word || t('backupHelp'), tall: true },
+        { label: t('backup'), help: t('backupHelp'), note: word || undefined, tall: true },
         h(
           'span',
           { className: 'pxm-keys' },
           h('button', { type: 'button', onClick: ask('backup') }, t('backupDo')),
           h('button', { type: 'button', onClick: ask('restore') }, t('restoreDo')),
         ),
+      );
+    }
+    /* once a week by itself, and the way back to one of those */
+    function Weekly({ off }) {
+      const [word, set] = React.useState(''),
+        l = own().backups;
+      const back = name => async () => set((await desktop.restore(name)) === false ? t('weeklyNot') : '');
+      return h(
+        React.Fragment,
+        null,
+        tick(off, 'weekly', 'weeklyHelp'),
+        l.length > 0 &&
+          h(
+            Field,
+            { label: t('weeklyBack'), note: word || undefined, tall: true },
+            h(
+              'span',
+              { className: 'pxm-keys' },
+              l.map(x =>
+                h('button', { key: x, type: 'button', disabled: off, onClick: back(x) }, x.split('-').reverse().join('/')),
+              ),
+            ),
+          ),
       );
     }
     const tick = (off, k, help) =>
@@ -181,7 +218,7 @@ export const extra =
               return h(Switch, {
                 key: m.id,
                 label: t('screenN', m),
-                help: last ? t('screenLast') : undefined,
+                note: last ? t('screenLast') : undefined,
                 off: off || last,
                 on,
                 set: x => desktop.say('own', { closed: x ? o.closed.filter(y => y !== m.id) : [...o.closed, m.id] }),
@@ -191,7 +228,7 @@ export const extra =
         )
       );
     }
-    const Where = p => h(React.Fragment, null, h(Screens, p), own().can.windows && h(Programs, p));
+    const Where = p => h(React.Fragment, null, h(Screens, p), own().can.windows && h(Rare, null, h(Programs, p)));
     /* The coding tools on this computer. Before a line is written you see which, and where */
     function Tool({ x, off, done }) {
       const s = useStore(),
@@ -216,7 +253,7 @@ export const extra =
         { className: 'pxm-tool' },
         h(Switch, {
           label: name,
-          help: t(asks ? 'toolLook' : failed ? 'toolNot' : x.on ? (x.heard ? 'toolOn' : `toolWait_${x.id}`) : 'toolOff'),
+          note: t(asks ? 'toolLook' : failed ? 'toolNot' : x.on ? (x.heard ? 'toolOn' : `toolWait_${x.id}`) : 'toolOff'),
           off,
           on: x.on || asks,
           set: on => (on ? (fail(false), set(true)) : asks ? set(false) : link(false)),
@@ -270,7 +307,7 @@ export const extra =
       const here = l?.filter(x => x.here || x.on);
       return h(
         Field,
-        { label: t('tools'), help: t(here && !here.length ? 'toolsNone' : 'toolsHelp'), tall: true },
+        { label: t('tools'), help: t('toolsHelp'), note: here && !here.length ? t('toolsNone') : undefined, tall: true },
         h(
           'div',
           { className: 'pxm-tools' },
@@ -283,34 +320,52 @@ export const extra =
       h(
         React.Fragment,
         null,
-        own().can.windows && tick(off, 'windows', 'windowsHelp'),
-        tick(off, 'music', 'musicHelp'),
-        life()?.goose && own().can.pointer && tick(off, 'pointer', 'pointerHelp'),
         tick(off, 'photos', 'photosHelp'),
-        tick(off || !own().photos, 'askMe', 'askMeHelp'),
-        tick(off, 'night'),
-        life()?.battery && tick(off, 'power'),
-        h(Tools, { off }),
+        h(Keeping, { off: off || !own().photos, now: own().keeping, set: x => desktop.say('own', { keeping: x }) }),
+        h(
+          Rare,
+          null,
+          own().can.windows && tick(off, 'windows', 'windowsHelp'),
+          tick(off, 'music', 'musicHelp'),
+          life()?.goose && own().can.pointer && tick(off, 'pointer', 'pointerHelp'),
+          tick(off, 'night'),
+          life()?.battery && tick(off, 'power'),
+          h(Tools, { off }),
+        ),
       );
     /* what is about the app and not about them */
     const Desk = ({ off }) =>
       h(
         React.Fragment,
         null,
+        h(Answer, {
+          label: t('language'),
+          help: t('languageHelp'),
+          off,
+          now: own().language,
+          list: [['', t('languageSystem', { name: TONGUES[own().systemTongue] })], ...Object.entries(TONGUES)],
+          set: x => desktop.say('own', { language: x }),
+        }),
         own().startup !== null && tick(off, 'startup'),
         (own().still || own().move) && tick(off, 'move', 'moveHelp'),
         tick(off, 'frame', 'frameHelp'),
-        h(Stream, { off }),
-        own().can.private && tick(off, 'private', 'privateHelp'),
-        own().can.keys && h(Shortcut, { which: 'away' }),
-        own().can.keys && h(Shortcut, { which: 'keep' }),
         h(Backup),
+        h(Weekly, { off }),
+        h(
+          Rare,
+          null,
+          h(Stream, { off }),
+          own().can.private && tick(off, 'private', 'privateHelp'),
+          own().can.keys && h(Shortcut, { which: 'away' }),
+          own().can.keys && h(Shortcut, { which: 'keep' }),
+        ),
       );
     return {
       extra: { care: p => h(React.Fragment, null, h(Kept, p), h(ShowMe, p)), where: Where, does: Does, app: Desk },
       acted,
       pages: Object.entries(pages).map(([id, page]) => ({ id, View: page(kit) })),
       alone: true,
+      more: { app: true },
       shakes: own().can.shake,
       types: own().can.types,
     };

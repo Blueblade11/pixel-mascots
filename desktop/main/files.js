@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { nameIn } from './codes.js';
 import { cleanStream } from './streams.js';
+import { placeIn } from './place.js';
+import { TONGUES } from './tongue.js';
 import { TOOLS } from './tools.js';
 
 export function files(dir) {
@@ -33,14 +35,20 @@ const text = x => typeof x === 'string' && x.length > 0 && x.length < 200;
 const KEYS = /^(?=.*(?:Ctrl|Alt)\+)(?:Ctrl\+)?(?:Alt\+)?(?:Shift\+)?(?:[A-Z0-9]|F(?:[1-9]|1[0-2]))$/;
 const key = x => (typeof x === 'string' && KEYS.test(x) ? x : '');
 const name = x => (typeof x === 'string' && x.length < 60 ? x : '');
-/* the app's own settings. off: programs they stay away from; closed: screens they stay away from; seen: names of programs */
+/* the app's own settings. off: programs they stay away from; over: programs they stay in front
+   of in full screen; closed: screens they stay away from; filled: programs that had a screen to themselves, { id, name } */
 export const cleanOwn = raw => {
   const s = raw && typeof raw === 'object' ? raw : {},
     yes = (k, usual) => (typeof s[k] === 'boolean' ? s[k] : usual);
   return {
     off: list(s.off, text, 200),
     on: list(s.on, text, 200),
+    over: list(s.over, text, 200),
     closed: list(s.closed, text, 20),
+    filled: (Array.isArray(s.filled) ? s.filled : [])
+      .filter((x, i, l) => text(x?.id) && text(x.name) && l.findIndex(y => y?.id === x.id) === i)
+      .slice(-20)
+      .map(({ id, name }) => ({ id, name })),
     music: yes('music', true),
     windows: yes('windows', true),
     power: yes('power', true),
@@ -49,7 +57,8 @@ export const cleanOwn = raw => {
     move: yes('move', false), // even when Windows has its animations turned off
     photos: yes('photos', true), // one of them may take a picture
     called: nameIn(s.called), // the name you go by: with friends, and on a card by airmail
-    askMe: yes('askMe', true), // and ask about it at once; otherwise it waits in the book
+    /* what becomes of it: they ask you at once, it stays by itself, or it waits in the book. It was a switch before */
+    keeping: ['ask', 'keep', 'wait'].includes(s.keeping) ? s.keeping : s.askMe === false ? 'wait' : 'ask',
     frame: yes('frame', false), // a picture frame on the desktop
     frameAt:
       Array.isArray(s.frameAt) && s.frameAt.length === 2 && s.frameAt.every(Number.isFinite) ? s.frameAt.map(Math.round) : null,
@@ -58,6 +67,9 @@ export const cleanOwn = raw => {
     pointer: yes('pointer', false), // Gus may fly off with it
     tools: Object.fromEntries(TOOLS.map(x => [x, name(s.tools?.[x])])), // who works for which coding tool, '' for the usual one
     stream: cleanStream(s.stream), // the window for streams, see stream.js
+    panelAt: placeIn(s.panelAt), // where in the screen the panel is
+    weekly: yes('weekly', true), // a backup once a week
+    language: Object.hasOwn(TONGUES, s.language) ? s.language : '', // '' for the system's, see tongue.js
     keys: { away: key(s.keys?.away), keep: key(s.keys?.keep) }, // shortcuts, none from the start
   };
 };
@@ -69,3 +81,4 @@ export const choose = (own, app, off) => ({
   off: off ? [...own.off.filter(x => x !== app), app] : own.off.filter(x => x !== app),
   on: off ? own.on.filter(x => x !== app) : [...own.on.filter(x => x !== app), app],
 });
+export const chooseOver = (own, app, on) => ({ ...own, over: [...own.over.filter(x => x !== app), ...(on ? [app] : [])] });

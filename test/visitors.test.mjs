@@ -65,6 +65,7 @@ function page(t, mine = ['bruno', 'gus']) {
     friends: new Map(),
     layer: { append() {} },
     still: false,
+    calm: () => false,
     mode: () => 'off',
     family: mine.map(id => pet(id, pack(id), saved(id))),
     guests: [],
@@ -91,17 +92,19 @@ function page(t, mine = ['bruno', 'gus']) {
       inRoom: p => !!world.together.room?.ids.includes(p.id),
       resting: p => !!world.together.room?.rests.includes(p.id),
       perform: (...x) => world.together.played.push(x),
+      remember() {},
+      propose: () => ['race', world.pets[0]],
+      shared: { settled: true, pets: () => world.pets.filter(p => world.together.inRoom(p) && !world.together.resting(p)) },
     },
   };
   const focus = { on: false, running: false },
-    is = { full: false, locked: false },
+    is = { locked: false },
     f = createFriendly({
       store: { world, settings: calm, tell() {}, show() {} },
       ours: packs,
       say: (k, o) => `${k} ${Object.values(o || {}).join(' ')}`.trim(),
       desktop: { say: (...x) => sent.push(x) },
       focus,
-      full: () => is.full,
       locked: () => is.locked,
     });
   t.after(() => f.stop());
@@ -175,8 +178,6 @@ test('whoever is in the room comes in, and goes again', t => {
   );
   const { ids, rests, host } = x.world.together.room;
   assert.deepEqual([ids.length, ids[0], rests, host], [3, 'bruno', [idOf(TOM, 'bruno')], true], 'your Gus only watches');
-  x.f.look();
-  assert.ok(x.world.guests[1].asleep, 'whoever is away takes a nap');
   x.room([{ code: MIA, me: { pack: 'nook' }, busy: '' }]);
   assert.deepEqual(
     x.world.guests.map(p => p.id),
@@ -187,24 +188,102 @@ test('whoever is in the room comes in, and goes again', t => {
   assert.deepEqual([x.world.guests, x.world.together.room], [[], null]);
 });
 
-test('when nobody can come: quiet, full screen, a locked computer, your own timer', t => {
-  const x = page(t);
+test('when nobody new comes in, and when whoever is here goes home', t => {
+  const x = page(t),
+    is = () => (({ shut, closed, busy }) => [shut, closed, busy])(x.me());
   x.room(null);
-  assert.deepEqual([x.me().shut, x.me().busy], [false, '']);
-  x.is.full = true;
-  assert.equal(x.me().shut, true);
-  x.is.full = false;
+  assert.deepEqual(is(), [false, false, '']);
   x.is.locked = true;
-  assert.deepEqual([x.me().shut, x.me().busy], [true, 'away']);
+  assert.deepEqual(is(), [false, true, 'away'], 'they stay, and yours naps');
   x.is.locked = false;
   x.world.mode = () => 'peek';
-  assert.equal(x.me().shut, true);
+  assert.deepEqual(is(), [false, true, '']);
   x.world.mode = () => 'off';
   x.f.idle(FAR);
-  assert.deepEqual([x.me().shut, x.me().busy], [false, 'away']);
+  assert.deepEqual(is(), [false, false, 'away']);
   x.f.idle(0);
   x.focus.on = x.focus.running = true;
-  assert.deepEqual([x.me().shut, x.me().busy], [true, 'focus']);
+  assert.deepEqual(is(), [true, false, 'focus'], 'only when you want to work alone they go');
+});
+
+test('somebody in the room thinks of something, and the next one only when nothing comes', t => {
+  const x = page(t),
+    mia = { code: MIA, me: { pack: 'gus' }, busy: '' },
+    { now } = Date,
+    scenes = () => x.on('friends', 'scene').length;
+  let time = 1.8e12;
+  Date.now = () => time;
+  globalThis.document ??= { hidden: false };
+  t.after(() => (Date.now = now));
+  const wait = s => {
+    for (let i = 0; i < s; i++) x.f.look((time += 1000));
+  };
+  x.room([mia]);
+  wait(20);
+  assert.equal(scenes(), 0, 'they say hello first');
+  wait(8);
+  assert.equal(scenes(), 1);
+  assert.deepEqual(x.on('friends', 'scene')[0], { id: 'race', cast: [ME, MIA] });
+  x.f.heard({ is: 'scene', id: 'race', cast: [ME, MIA], luck: 1 });
+  wait(59);
+  assert.equal(scenes(), 1);
+  wait(62);
+  assert.ok(scenes() > 1, 'two minutes later at the latest');
+  /* at a friend's place the friend comes first */
+  x.f.set({ ...x.f.state, room: { host: MIA, who: [mia, x.f.state.room.who[0]] } });
+  x.f.heard({ is: 'scene', id: 'race', cast: [ME, MIA], luck: 1 });
+  const n = scenes();
+  wait(127);
+  assert.ok(scenes() > n, 'nothing came from there');
+});
+
+test('the next scene waits until the one before is over on slower screens as well', t => {
+  const x = page(t),
+    { now } = Date,
+    scenes = () => x.on('friends', 'scene').length;
+  let time = 1.8e12;
+  Date.now = () => time;
+  globalThis.document ??= { hidden: false };
+  t.after(() => (Date.now = now));
+  const wait = s => {
+    for (let i = 0; i < s; i++) x.f.look((time += 1000));
+  };
+  x.room([{ code: MIA, me: { pack: 'gus' }, busy: '' }]);
+  x.f.heard({ is: 'scene', id: 'race', cast: [ME, MIA], luck: 0 });
+  const p = x.f.mine();
+  p.scene = { shared: {} };
+  wait(120);
+  assert.equal(scenes(), 0);
+  p.scene = null;
+  wait(7);
+  assert.equal(scenes(), 0, 'somebody else may still be at it');
+  wait(5);
+  assert.equal(scenes(), 1);
+});
+
+test('an emoji of somebody behind a bush waits until they come out', t => {
+  const x = page(t),
+    up = [];
+  let frames = [];
+  globalThis.requestAnimationFrame = f => frames.push(f);
+  x.world.layer.append = e => up.push(Object.assign(e, { offsetWidth: 40, remove: () => (e.off = true) }));
+  const frame = () => frames.splice(0).forEach(f => f()),
+    pass = ms => (x.pass(ms), frame());
+  x.room([{ code: MIA, me: { pack: 'gus' }, busy: '' }]);
+  const [p] = x.world.guests;
+  assert.ok(p, 'the visitor');
+  p.silent = true;
+  x.f.heard({ is: 'do', from: MIA, what: 'emoji:popcorn' });
+  const e = up.find(q => q.className === 'pxm-emoji');
+  pass(6000);
+  assert.ok(e.hidden && !e.off, 'it waits');
+  p.silent = false;
+  pass(100);
+  pass(4000);
+  assert.ok(!e.hidden && !e.off, 'and is up as long as any other');
+  pass(1000);
+  t.mock.timers.tick(200);
+  assert.ok(e.off, 'then it goes');
 });
 
 test('one hourglass for all of you: they stay, nobody else comes in, and nobody plays', t => {
@@ -218,13 +297,12 @@ test('one hourglass for all of you: they stay, nobody else comes in, and nobody 
   x.focus.on = x.focus.running = true;
   assert.deepEqual([x.me().shut, x.me().closed, x.me().busy], [false, true, 'focus']);
   assert.equal(x.world.together.room.rests.length, 2);
-  assert.ok(x.world.guests[0].asleep);
   x.f.heard({ is: 'scene', id: 'race', cast: [MIA, ME], luck: 1 });
   assert.deepEqual(x.world.together.played, []);
   x.pass(5000);
   x.focus.on = x.focus.running = false;
   assert.deepEqual([x.me().shut, x.me().closed, x.f.working], [false, false, false]);
-  assert.ok(!x.world.guests[0].asleep, 'and everybody is up again');
+  assert.equal(x.world.together.room.rests.length, 0, 'and everybody is up again');
   x.f.heard({ is: 'scene', id: 'race', cast: [MIA, ME], luck: 1 });
   assert.deepEqual(x.world.together.played, [['race', [idOf(MIA, 'gus'), 'bruno'], 1]]);
 });
@@ -232,7 +310,7 @@ test('one hourglass for all of you: they stay, nobody else comes in, and nobody 
 test('you are asked first, and come in where they are', t => {
   const x = page(t);
   x.room([{ code: MIA, me: { pack: 'gus' }, busy: '' }]);
-  x.f.heard({ is: 'focus', from: MIA, minutes: 77 });
+  x.f.heard({ is: 'focus', from: MIA, minutes: 400 });
   assert.deepEqual(x.world.family[0].said, [], 'only what the timer knows');
   x.f.heard({ is: 'focus', from: MIA, minutes: 50 });
   const { text, act } = x.world.family[0].said.at(-1);
@@ -250,7 +328,7 @@ test('the timer goes along once, and what you usually do stays', () => {
     x = timer(s, 'along', { minutes: 50, late: 8000 }, T);
   assert.deepEqual([x.run.minutes, x.run.rounds, leftOf(x.run, T)], [50, 1, 50 * 60000 - 8000]);
   assert.deepEqual(x.focus, s.focus);
-  assert.equal(timer(s, 'along', { minutes: 7 }, T).run, null);
+  assert.equal(timer(s, 'along', { minutes: 400 }, T).run, null);
   assert.equal(leftOf(timer(s, 'along', { minutes: 25, late: 1e9 }, T).run, T), 24 * 60000);
 });
 

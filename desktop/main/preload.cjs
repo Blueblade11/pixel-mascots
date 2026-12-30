@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 const HEARD = [
     'desk',
     'pointer',
+    'pressed',
     'idle',
     'front',
     'locked',
@@ -23,8 +24,10 @@ const HEARD = [
   ],
   SAID = [
     'ready',
+    'alive',
     'keep',
     'solid',
+    'presses',
     'riding',
     'panel',
     'type',
@@ -55,7 +58,7 @@ contextBridge.exposeInMainWorld('desktop', {
   drag: () => ipcRenderer.invoke('drag'),
   share: (bytes, name, x, y) => ipcRenderer.invoke('share', bytes, name, x, y),
   backup: () => ipcRenderer.invoke('backup'),
-  restore: () => ipcRenderer.invoke('restore'),
+  restore: name => ipcRenderer.invoke('restore', name),
   links: () => ipcRenderer.invoke('links'),
   link: (tool, on) => ipcRenderer.invoke('link', tool, on),
   say: (what, ...more) => SAID.includes(what) && ipcRenderer.send(what, ...more),

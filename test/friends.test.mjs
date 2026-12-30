@@ -157,6 +157,39 @@ test('in quiet hours nobody comes in, and whoever is visiting goes home', async 
   assert.equal(b.s.room, null);
 });
 
+test('you hear once when a friend is there, and not when only a line broke', async () => {
+  const w = world();
+  let t = 1e9;
+  const now = () => t,
+    a = await w.app('bruno', {}, { now }),
+    b = await w.app('gus', {}, { now }),
+    heard = () => a.heard.filter(m => m.is === 'back').length;
+  await befriend(a, b);
+  assert.equal(heard(), 0, 'who has just become a friend is told of already');
+  b.f.stop();
+  await flush();
+  b.f.woke();
+  b.say('on', true);
+  await flush();
+  assert.equal(heard(), 0, 'gone for a moment');
+  b.f.stop();
+  await flush();
+  t += 700_000;
+  b.say('on', true);
+  await flush();
+  assert.equal(heard(), 1);
+  b.say('me', { me: { pack: 'gus' }, busy: 'focus' });
+  await flush();
+  assert.equal(heard(), 1, 'something else about them is no news');
+  a.say('news', false);
+  b.f.stop();
+  await flush();
+  t += 700_000;
+  b.say('on', true);
+  await flush();
+  assert.deepEqual([heard(), a.s.news], [1, false]);
+});
+
 test('off the list means off the line: no more asking either', async () => {
   const w = world(),
     a = await w.app(),
@@ -177,31 +210,108 @@ test('off the list means off the line: no more asking either', async () => {
   assert.ok(b.s.list[0].here, 'until you add them yourself');
 });
 
-test('the relay goes away: everybody goes home, and it tries again later and later', async () => {
-  const w = world(),
-    a = await w.app(),
-    b = await w.app('gus');
+/* runs what waits for its time, the ones of so many ms */
+const pass = (a, ms) => a.waits.splice(0).forEach(x => (x.ms === ms ? x.fn() : a.waits.push(x)));
+async function together(w, a, b) {
   await befriend(a, b);
   a.say('visit', b.s.code);
   await flush();
+  assert.equal(a.s.room.who.length, 2);
+  a.heard.length = b.heard.length = 0;
+}
+const homes = (...l) => l.flatMap(a => a.heard.filter(m => m.is === 'home').map(m => m.why));
+
+test('a line that breaks: nobody goes home, and it is back at once', async () => {
+  const w = world(),
+    a = await w.app(),
+    b = await w.app('gus');
+  await together(w, a, b);
+  const n = w.dials.length;
+  [...w.lines][0].end();
+  await flush();
+  assert.equal(a.s.line, 'trying');
+  assert.equal(a.s.room.who.length, 2, 'who is here stays');
+  assert.equal(b.s.room.who.find(x => x.code === a.s.code).busy, 'away');
+  const next = a.waits.at(-1);
+  assert.ok(next.ms <= 1000, 'the first try comes at once');
+  next.fn();
+  await flush();
+  assert.equal(w.dials.length, n + 1);
+  assert.equal(a.s.line, 'on');
+  assert.equal(b.s.room.who.find(x => x.code === a.s.code).busy, '');
+  pass(a, 120_000);
+  pass(a, 15_000);
+  assert.deepEqual(homes(a, b), []);
+});
+
+test('the relay starts anew: they find each other again. When it stays away they go home in the end', async () => {
+  const w = world(),
+    a = await w.app(),
+    b = await w.app('gus');
+  await together(w, a, b);
   w.down();
   await flush();
-  for (const x of [a, b]) {
-    assert.equal(x.s.room, null);
-    assert.equal(x.s.line, 'trying');
-    assert.equal(x.heard.at(-1).is, 'home');
-  }
+  for (const x of [a, b]) assert.ok(x.s.room && x.s.line === 'trying');
   const first = a.waits.at(-1);
   first.fn();
   await flush();
   const second = a.waits.at(-1);
-  assert.ok(second.ms > first.ms / 2 && second !== first);
+  assert.ok(second.ms > first.ms / 2 && second !== first, 'later and later');
   w.back();
   second.fn();
   b.waits.at(-1).fn();
   await flush();
   assert.equal(a.s.line, 'on');
-  assert.ok(a.s.list[0].here);
+  pass(a, 15_000);
+  pass(b, 15_000);
+  assert.deepEqual(homes(a, b), []);
+  assert.equal(b.s.room.who.length, 2);
+  w.down();
+  await flush();
+  pass(a, 120_000);
+  assert.equal(a.s.room, null);
+  assert.deepEqual(homes(a), ['lost']);
+});
+
+test('one mascot for another, and a program that covers everything: nobody goes home for that', async () => {
+  const w = world(),
+    a = await w.app(),
+    b = await w.app('gus');
+  await together(w, a, b);
+  const n = w.dials.length;
+  a.say('me', { me: null });
+  a.say('me', { me: { pack: 'moby' } });
+  pass(a, 20_000);
+  await flush();
+  assert.equal(b.s.room.who.find(x => x.code === a.s.code).me.pack, 'moby');
+  assert.equal(w.dials.length, n, 'the same line');
+  a.f.seen(false);
+  await flush();
+  assert.equal(b.s.room.who.find(x => x.code === a.s.code).busy, 'away');
+  b.say('do', 'dance');
+  await flush();
+  assert.equal(a.heard.length, 0, 'nobody would see it');
+  a.f.seen(true);
+  await flush();
+  assert.equal(b.s.room.who.find(x => x.code === a.s.code).busy, '');
+  assert.deepEqual(homes(a, b), []);
+  /* and without any mascot for longer you are gone */
+  a.say('me', { me: null });
+  pass(a, 20_000);
+  await flush();
+  assert.equal(a.s.line, 'off');
+  assert.deepEqual(homes(b), ['alone']);
+});
+
+test('leaving works without a line too', async () => {
+  const w = world(),
+    a = await w.app(),
+    b = await w.app('gus');
+  await together(w, a, b);
+  w.down();
+  await flush();
+  a.say('leave');
+  assert.equal(a.s.room, null);
 });
 
 test('a line that no longer answers is given up', async () => {
@@ -255,7 +365,7 @@ test('what is kept is looked through', () => {
   assert.equal(x.list.length, 1);
   assert.ok(x.list[0].given.length <= 24 && !x.list[0].given.includes('\n'));
   assert.deepEqual(x.no, []);
-  assert.deepEqual(clean(null), { on: false, secret: '', pack: '', list: [], no: [] });
+  assert.deepEqual(clean(null), { on: false, news: true, secret: '', pack: '', list: [], no: [] });
 });
 
 test('what they call themselves shows until you call them something, also when they are gone', async () => {
@@ -280,6 +390,27 @@ test('what they call themselves shows until you call them something, also when t
   a.say('name', { code: a.s.list[0].code, name: ' ' });
   assert.deepEqual([a.s.list[0].here, a.s.list[0].name], [false, 'Mia Lou']);
   assert.equal(clean(a.kept).list[0].called, 'Mia Lou');
+});
+
+test('what changes while the line is still being answered is said once it is', async () => {
+  const w = world(),
+    a = await w.app(),
+    b = await w.app('noodle', { on: false });
+  a.say('add', { code: 'ABCD-EFGH-JKMN' }); // somebody else, so there is a list
+  b.say('on', true);
+  await null; // it has said hello, and no answer has come yet
+  assert.equal(b.s.line, 'trying');
+  b.say('me', { me: { pack: 'noodle', name: 'Mia' } });
+  b.say('add', { code: a.s.code });
+  await flush();
+  assert.deepEqual(
+    a.s.asks.map(x => x.me),
+    [{ pack: 'noodle', name: 'Mia' }],
+  );
+  a.say('add', { code: b.s.code });
+  await flush();
+  assert.equal(a.s.list.at(-1).name, 'Mia');
+  assert.ok(b.s.list[0].here);
 });
 
 test('whoever asks says their name, and it stays when you say yes without typing one', async () => {

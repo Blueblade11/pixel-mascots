@@ -79,6 +79,7 @@ const orders = {
     await front(id);
   },
   front: name => front(forms.get(name).id),
+  new: async (name, x, y) => void (await open(name, Number(x), Number(y), 300, 200, 0xffb6c1)),
   /* a program that keeps the pointer to itself */
   fence: () => ask('GrabPointer', root, 1, 0, 1, 1, 0, 0),
   unfence: () => X.UngrabPointer(0),
@@ -113,7 +114,7 @@ const orders = {
     );
   },
   idle: () => '0',
-  shot: f => void execFileSync('import', ['-window', 'root', f], there),
+  shot: f => void execFileSync('import', ['-window', 'root', '-depth', '8', `png32:${f}`], there),
   /* would a list of windows show the app? A panel is left out, everything else is offered */
   async picked() {
     const dock = await atom('_NET_WM_WINDOW_TYPE_DOCK');

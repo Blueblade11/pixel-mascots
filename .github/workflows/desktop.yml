@@ -18,7 +18,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -37,6 +37,7 @@ jobs:
           path: desktop/dist/Pixel-Mascots-*
           if-no-files-found: error
       - run: node desktop/try/try.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
+      - run: node desktop/try/over.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - run: node desktop/try/look.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try --now
       - run: node desktop/try/look.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try/gentle --gentle
       - run: node desktop/try/focus.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
@@ -50,6 +51,10 @@ jobs:
       - run: node desktop/try/mail.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - run: node desktop/try/drag.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
       - run: node desktop/try/tools.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try
+      - run: npm ci
+        working-directory: relay
+      - run: node desktop/try/friends.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe" desktop/dist/try/friends
+      - run: node desktop/try/back.mjs "desktop/dist/win-unpacked/Pixel Mascots.exe"
       - if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -98,7 +103,7 @@ jobs:
         # the newest with Apple's own processor, and one with Intel's
         os: [macos-26, macos-15-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 50
     env:
       APP: desktop/dist/${{ matrix.os == 'macos-15-intel' && 'mac' || 'mac-arm64' }}/Pixel Mascots.app/Contents/MacOS/Pixel Mascots
       OUT: desktop/dist/try
@@ -128,6 +133,7 @@ jobs:
       # a small Dock leaves room on either side of it, so they are tried there too
       - run: defaults write com.apple.dock tilesize -int 28 && defaults write com.apple.dock show-recents -bool false && killall Dock
       - run: node desktop/try/try.mjs "$APP" "$OUT"
+      - run: node desktop/try/over.mjs "$APP" "$OUT"
       - run: node desktop/try/screens.mjs "$APP" "$OUT"
       - run: node desktop/try/look.mjs "$APP" "$OUT" --now
       - run: node desktop/try/focus.mjs "$APP" "$OUT"
@@ -138,6 +144,7 @@ jobs:
       - run: node desktop/try/stream.mjs "$APP" "$OUT"
       - run: node desktop/try/quick.mjs "$APP" "$OUT" --keys
       - run: node desktop/try/mail.mjs "$APP" "$OUT"
+      - run: node desktop/try/back.mjs "$APP"
       - run: node desktop/try/games.mjs "$APP" "$OUT" --keys
       - run: npm --prefix relay ci && node desktop/try/friends.mjs "$APP" "$OUT"
       - run: node desktop/try/drag.mjs "$APP" "$OUT"

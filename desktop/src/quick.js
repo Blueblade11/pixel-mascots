@@ -194,7 +194,7 @@ export function seatOf({ w, h }, { x, half, y0, y1 }, work) {
 }
 
 /* does: { photo(p), book(), panel(id, tab) }   pointer(): where it is on the page, or null
-   photo: can there be a picture */
+   opened(on): it is there, or gone. From then on beside(at) has to be told of a press on another window */
 export function createQuick({
   root,
   desk,
@@ -203,6 +203,7 @@ export function createQuick({
   friends = null,
   cards = null,
   pointer,
+  opened = () => {},
   t,
   clock = () => performance.now(),
 }) {
@@ -211,6 +212,7 @@ export function createQuick({
     if (!now) return;
     const { card, keys, p } = now;
     now = null;
+    opened(false);
     card.classList.add('pxm-going');
     card.inert = true;
     setTimeout(() => card.remove(), 160);
@@ -261,7 +263,7 @@ export function createQuick({
       s = store.settings,
       food = snackFor(pack, p.own, s),
       left = pack.foods.reduce((n, f) => n + (p.own.snacks[f.id] || 0), 0),
-      calm = s.quiet !== 'off',
+      calm = store.hushed,
       e = document.createElement('div'),
       add = (to, tag, name, text = '') =>
         to.appendChild(Object.assign(document.createElement(tag), { className: name, textContent: text }));
@@ -359,9 +361,7 @@ export function createQuick({
       ).className = 'pxm-play';
     tile('quick_looks', iconOf('looks', ink), () => does.panel(p.id, 'looks'));
     tile('quick_book', iconOf('book', ink), () => does.book());
-    tile(calm ? 'quick_loud' : 'quick_quiet', iconOf(calm ? 'loud' : 'quiet', ink), () =>
-      store.set({ quiet: calm ? 'off' : 'peek' }),
-    );
+    tile(calm ? 'quick_loud' : 'quick_quiet', iconOf(calm ? 'loud' : 'quiet', ink), () => store.hush(!calm));
     if (friends) grid.classList.add('pxm-four');
     if (friends && store.emojis(p.id).length) tile('quick_emoji', iconOf('emoji', ink), () => show(p.id, false, true));
     if (friends) tile('quick_friends', iconOf('friends', ink), () => does.panel(p.id, 'friends'));
@@ -415,7 +415,10 @@ export function createQuick({
   addEventListener(
     'pointerdown',
     e => {
-      if (now && !now.card.contains(e.target) && !now.p.root.contains(e.target)) hide();
+      if (!now || now.card.contains(e.target)) return;
+      /* its dots and a right-click (on a Mac also one with Control) close it themselves, with the same press they open it with */
+      const { more, root: its } = now.p;
+      if (!more.contains(e.target) && !((e.button === 2 || e.ctrlKey) && its.contains(e.target))) hide();
     },
     true,
   );
@@ -433,6 +436,7 @@ export function createQuick({
       [x, y] = seatOf({ w: card.offsetWidth, h: card.offsetHeight }, { x: p.x, half: p.half, y0, y1 }, s.work);
     card.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
     now = { p, card, keys, seen: clock() };
+    opened(true);
     if (keys) card.querySelector('button').focus();
     /* it was only strolling by: it stops for that, and doesn't walk away from under its menu */
     if (!p.scene && !p.cast && !p.air && (!p.busy || (p.busy === 'act' && p.way && !p.item && !p.food))) {
@@ -448,6 +452,11 @@ export function createQuick({
   }
   return {
     hide,
+    /* a press on a window behind this page, which no event tells of. It may have been a moment ago */
+    beside({ x, y }) {
+      const e = now && document.elementFromPoint(x, y);
+      if (now && !now.card.contains(e) && !now.p.root.contains(e)) hide();
+    },
     flash(p) {
       const u = store.world.unit,
         c = drawn({ w: 7, h: 7, px: [...LIGHT].map(x => (x === 'w' ? '#fffdf0' : null)) }, u * 2);

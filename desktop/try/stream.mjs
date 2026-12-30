@@ -3,7 +3,7 @@
    It covers its window once with another, makes no sound and never touches the real pointer. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { begin, check, failed, linux, mac, until, wait } from './kit.mjs';
+import { begin, check, failed, linux, mac, until, wait, settings } from './kit.mjs';
 
 const [exe, out] = process.argv.slice(2, 4).map(p => path.resolve(p));
 fs.mkdirSync(out, { recursive: true });
@@ -41,12 +41,8 @@ try {
           .join(),
       );
   await wait(2500);
-  /* as you do it: the last tab of the settings, and the switch */
-  await page.run(() => {
-    const tabs = [...document.querySelectorAll('.pxm-top [role=tab]')];
-    tabs.at(-1).click();
-  });
-  await wait(300);
+  /* as you do it: the last page of the settings, and the switch */
+  await settings(page, 'cobble', 'app');
   await page.run(() => document.querySelector('.pxm-panel input[aria-label="Stream window"]').click());
   let live = await connect('stream');
   const there = () =>
@@ -62,7 +58,12 @@ try {
     [...document.querySelectorAll('.pxm-panel .pxm-field button')].find(b => b.innerText === 'Open …').click(),
   );
   check('its settings open in the place of the panel', !!(await until(() => page.run(() => !!document.querySelector('.pxm-menu .pxm-stream') && !document.querySelector('.pxm-panel')), 5000))); // prettier-ignore
-  await wait(1200);
+  await wait(3700);
+  check('a small stream shows how it looks', await page.run(async () => {
+    const c = document.querySelector('.pxm-preview canvas'), a = c.toDataURL();
+    await new Promise(ok => setTimeout(ok, 700));
+    return c.toDataURL() !== a;
+  })); // prettier-ignore
   await shot(page, '1-settings');
   await page.run(() => document.querySelector('.pxm-menu header button').click());
   check('and close again', !!(await until(() => page.run(() => !document.querySelector('.pxm-menu')), 3000)));

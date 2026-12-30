@@ -3,6 +3,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 export const linux = process.platform === 'linux',
@@ -27,6 +28,16 @@ const freed = (port, ms = 15000) =>
     };
     look();`,
   ]);
+/* the apps started for that port, without the helpers each of them has */
+const holding = port =>
+  fs.readdirSync('/proc').flatMap(pid => {
+    try {
+      const said = +pid ? fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8') : '';
+      return said.split(/[\0 ]/).includes(`--remote-debugging-port=${port}`) && !said.includes('--type=') ? [+pid] : [];
+    } catch {
+      return []; // gone by now
+    }
+  });
 export const failed = [];
 export const check = (what, ok, more = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${more === '' ? '' : `  ${JSON.stringify(more)}`}`);
@@ -54,7 +65,7 @@ export function begin({ exe, port, own, more = [], env = {} }) {
   fs.mkdirSync(path.join(data, 'mascots'), { recursive: true });
   const closed = process.env.MASCOTS_CLOSED?.split(' ') || [];
   if (closed.length) env = { ...env, PIXEL_MASCOTS_NO_KEYS: '1' };
-  fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify({ closed, ...own }));
+  fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify({ language: 'en', closed, ...own }));
   const ps = linux
     ? spawn('node', [fileURLToPath(new URL('windows.mjs', import.meta.url)), dir], { stdio: 'inherit' })
     : mac
@@ -86,7 +97,7 @@ export function begin({ exe, port, own, more = [], env = {} }) {
   /* second: beside the one that runs, which it finds there */
   const launch = ({ second } = {}) => {
     if (!second) freed(port);
-    return spawn(
+    const app = spawn(
       exe,
       [...(linux && !process.getuid() ? ['--no-sandbox'] : []), `--remote-debugging-port=${port}`, '--mute-audio'],
       {
@@ -101,6 +112,13 @@ export function begin({ exe, port, own, more = [], env = {} }) {
         stdio: 'inherit',
       },
     );
+    /* under Wayland the app starts itself once more and the first one ends, so stopping only that one would leave the other behind */
+    const stop = app.kill.bind(app);
+    app.kill = signal => {
+      if (linux && !second) holding(port).forEach(pid => pid !== app.pid && process.kill(pid, signal));
+      return stop(signal);
+    };
+    return app;
   };
   /* Taken hold of too early, before the app has loaded its page, the line can stay silent for good. A new one answers */
   /* which: 'index' is the page over the desktop, 'stream' and 'frame' are the window for streams */
@@ -277,4 +295,50 @@ export async function cost(seconds) {
   await wait(seconds * 1000);
   const [c1, m] = await ask();
   return { processor: Math.round(((c1 - c0) / ((Date.now() - t) / 1000)) * 100), memory: Math.round(m / 1048576) };
+}
+
+/* opens a page of the settings as you do it, with everything on it */
+export async function settings(page, who, id) {
+  const click = q => page.run(q => !!document.querySelector(q)?.click() || !!document.querySelector(q), q);
+  await page.run(who => pixelMascots.store.show(who, 'settings'), who);
+  await wait(300);
+  /* a page of them may still be open: then back to the list */
+  const list = () => page.run(q => !!document.querySelector(q), `.pxm-panel [data-group=${id}]`);
+  if (!(await list())) await click('.pxm-panel .pxm-head > .pxm-x:first-child');
+  await until(list, 5000);
+  await click(`.pxm-panel [data-group=${id}]`);
+  await wait(300);
+  await click('.pxm-settings .pxm-way[aria-expanded=false]');
+  await wait(300);
+}
+/* How many colours a picture of the screen has in this box: one in front of a plain window, more where somebody stands */
+export function colours(file, { x0, y0, x1, y1 }) {
+  const b = fs.readFileSync(file),
+    w = b.readUInt32BE(16),
+    h = b.readUInt32BE(20),
+    n = { 2: 3, 6: 4 }[b[25]],
+    data = [];
+  if (b[24] !== 8 || !n || b[28]) throw new Error(`not a picture this can read: ${b[24]} bits, kind ${b[25]}`);
+  for (let i = 8; i < b.length; i += 12 + b.readUInt32BE(i))
+    if (b.toString('latin1', i + 4, i + 8) === 'IDAT') data.push(b.subarray(i + 8, i + 8 + b.readUInt32BE(i)));
+  const raw = inflateSync(Buffer.concat(data)),
+    wide = w * n,
+    px = Buffer.alloc(wide * h),
+    out = new Map();
+  for (let y = 0; y < h; y++)
+    for (let i = 0, kind = raw[y * (wide + 1)]; i < wide; i++) {
+      const at = y * wide + i,
+        left = i < n ? 0 : px[at - n],
+        up = y ? px[at - wide] : 0,
+        both = y && i >= n ? px[at - wide - n] : 0,
+        p = left + up - both,
+        near = [left, up, both].reduce((a, v) => (Math.abs(p - v) < Math.abs(p - a) ? v : a), left);
+      px[at] = raw[y * (wide + 1) + 1 + i] + [0, left, up, (left + up) >> 1, near][kind];
+    }
+  for (let y = Math.max(0, Math.round(y0)); y < Math.min(h, y1); y++)
+    for (let x = Math.max(0, Math.round(x0)); x < Math.min(w, x1); x++) {
+      const c = px.toString('hex', (y * w + x) * n, (y * w + x) * n + 3);
+      out.set(c, (out.get(c) || 0) + 1);
+    }
+  return out;
 }

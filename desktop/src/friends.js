@@ -2,15 +2,23 @@
    over everybody while they are here, and hands on what they do together. Everybody in a room sees all of it on their own
    screen: each computer plays it by itself, only which scene and how it ends comes from outside. */
 import { nameIn } from '../main/codes.js';
-import { LENGTHS } from '../main/timer.js';
+import { lasts } from '../main/timer.js';
 import { emojisOf } from '../../player/emojis.js';
-import { clamp, coloured, wearing } from '../../player/rules.js';
+import { clamp, coloured, luckOf, wearing } from '../../player/rules.js';
+import { TURN } from '../../player/room.js';
 
-export const FAR = 300, // s without you: then you are away
+export const FAR = 900, // s without you: then you are away
+  FIRST = 25_000, // ms until they do something together, once everybody is there
+  REST = 8000, // ms between the end of one here and the next: on a slower screen it is still going on
+  NEXT = [40_000, 90_000], // ms from one thing they do together to the next
+  RANK = 7000, // ms the next one in the room waits longer, in case the one whose turn it is doesn't
   SHOWN = 4500, // ms an emoji is up
+  HIDDEN = 20_000, // ms it waits for somebody who can't be seen just now, behind a bush for example
   TALL = 25, // px a name takes up
   LOOK = 500, // ms from one look at everything to the next
   ASKS = 45000; // ms somebody waits for your answer
+/* the number everything in this room is drawn from */
+export const seedOf = host => Math.floor(luckOf(1, host) * 2 ** 31);
 const STAND_IN = 'bruno'; // comes for a mascot that isn't in this version, or that somebody made
 /* the name of a visitor in the world, which may have the same mascot already */
 export const idOf = (code, pack) => `${pack}@${code.toLowerCase()}`;
@@ -34,9 +42,9 @@ export const cardOf = (p, ours, settings, name = '') => {
   return o;
 };
 
-/* full(): something has the screen to itself   locked(): nobody is at the computer   ours: the mascots everybody has
+/* locked(): nobody is at the computer   ours: the mascots everybody has
    called(): the name you go by, '' when you gave none   mailed(): the ids of those who came with a card (cards.js), who get a name too */
-export function createFriendly({ store, ours, say, desktop, focus, full, locked, called = () => '', mailed = () => [] }) {
+export function createFriendly({ store, ours, say, desktop, focus, locked, called = () => '', mailed = () => [] }) {
   const world = () => store.world,
     ask = (what, value) => desktop.say('friends', what, value),
     guests = new Map(), // code: { id, card } of those who are here
@@ -44,6 +52,8 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
     held = new Map(); // pet: the emoji over its head
   let state = null,
     away = 0, // s since you last did something
+    due = 0, // when they do something together the next time, by the clock everybody shares
+    egg = '', // the last easter egg of yours the others were told of
     joint = 0, // since when you work with the others, 0 when you don't
     tick = 0;
 
@@ -67,8 +77,9 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
     ask('me', {
       me: p && cardOf(p, ours, store.settings, called()),
       busy: focus.on ? 'focus' : locked() || away >= FAR ? 'away' : '',
-      closed: !!joint,
-      shut: !p || (focus.on && !joint) || locked() || full() || w.still || w.mode() !== 'off',
+      /* nobody new comes in, but whoever is here stays: only when you want to work alone they go home */
+      closed: !!joint || locked() || !w || w.still || w.mode() !== 'off',
+      shut: focus.on && !joint,
     });
   }
   /* everybody who is in the room and not here comes in, and the other way round */
@@ -95,18 +106,49 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
       if (!g) setTimeout(() => !p.dead && tell(say('friendHere', { name })), 1500);
     }
     const p = mine(),
-      idsOf = l => l.map(x => guests.get(x.code)?.id).filter(Boolean),
-      ids = idsOf(who);
+      idsOf = l => l.map(x => (x.code === state.code ? p?.id : guests.get(x.code)?.id)).filter(Boolean),
+      ids = room ? idsOf(room.who) : [],
+      was = w.together.room;
     w.together.room =
-      p && ids.length
+      p && ids.length > 1
         ? {
-            ids: [p.id, ...ids],
-            rests: focus.on ? [p.id, ...ids] : idsOf(who.filter(x => x.busy)),
+            ids,
+            rests: focus.on ? ids : idsOf(room.who.filter(x => x.busy)),
             host: room.host === state.code,
+            seed: seedOf(room.host),
+            clock,
             start: (id, lead, cast) => ask('scene', { id, cast: cast.map(codeOf) }),
           }
         : null;
+    if (w.together.room && was?.ids.length !== ids.length) due = Math.max(due, clock() + FIRST);
     if (w.together.room && !tick) label();
+  }
+  const clock = () => Date.now() + (state?.room?.off || 0);
+  /* It is time that something happens. Whoever is first in the room thinks of it; when nothing comes from there, because that computer is
+     asleep or covered by a game, the next one does. The relay lets only one through */
+  function direct() {
+    const w = world(),
+      room = w?.together.room;
+    if (!room || w.still || document.hidden || focus.on || w.calm()) return;
+    const up = state.room.who.filter(x => !x.busy).map(x => x.code),
+      rank = up.indexOf(state.code),
+      on = w.pets.some(p => room.ids.includes(p.id) && (p.scene?.shared || p.scene?.secret));
+    if (on) due = Math.max(due, clock() + REST);
+    if (rank < 0 || up.length < 2 || on || clock() < due + rank * RANK) return;
+    if (!w.together.shared.settled && clock() < due + rank * RANK + TURN) return;
+    const x = w.together.propose();
+    if (x) ask('scene', { id: x[0], cast: [x[1], ...w.together.shared.pets().filter(q => q !== x[1])].map(codeOf) });
+    due = Math.max(due, clock() - rank * RANK + 5000); // in case nothing comes of it
+  }
+  /* An easter egg of yours shows on every screen, as far as it is known there */
+  function tells() {
+    const p = mine(),
+      s = world().together.room && p?.scene?.secret;
+    if (!s) egg = '';
+    else if (egg !== s.id) {
+      egg = s.id;
+      if (!s.on && !s.byHand) ask('do', `egg:${s.id}`);
+    }
   }
   const packOf = me => (ours.some(p => p.id === me?.pack) ? me.pack : STAND_IN);
 
@@ -179,11 +221,16 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
     world().layer.append(e);
     held.set(p, e);
     if (free(p) && !p.busy) p.wobble(0.1);
-    const over = performance.now() + SHOWN;
+    const heard = performance.now();
+    let over = 0; // it counts from the moment it can be seen
     const step = () => {
       if (held.get(p) !== e) return;
-      const left = over - performance.now();
-      if (left < 0 || p.dead || p.silent) {
+      const t = performance.now(),
+        waits = !over && p.silent && !p.dead && t < heard + HIDDEN;
+      e.hidden = waits;
+      if (waits) return void requestAnimationFrame(step);
+      over ||= t + SHOWN;
+      if (t > over || p.dead || p.silent) {
         held.delete(p);
         e.classList.add('pxm-going');
         return void setTimeout(() => e.remove(), 200);
@@ -231,13 +278,20 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
         20000,
       );
     else if (m.is === 'friend') tell(say('friendNew', { name: nameOf(m.code) }));
-    else if (m.is === 'no') tell(say(`friendNo_${m.why}`, { name: nameOf(m.to) }));
+    else if (m.is === 'back') {
+      if (!focus.on)
+        tell(
+          say('friendBack', { name: nameOf(m.code) }),
+          free(mine()) && [[say('friendVisit'), () => ask('visit', m.code)]],
+          10000,
+        );
+    } else if (m.is === 'no') tell(say(`friendNo_${m.why}`, { name: nameOf(m.to) }));
     else if (m.is === 'home') {
       if (m.why !== 'left') tell(say(`friendHome_${m.why}`));
     } else if (m.is === 'focus') {
       const at = performance.now(),
         { from, minutes: n } = m;
-      if (focus.running || !LENGTHS.includes(n)) return;
+      if (focus.running || !lasts(n)) return;
       const go = () => {
         if (!focus.running && state?.room) along(n, performance.now() - at);
       };
@@ -250,19 +304,31 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
         ASKS,
       );
     } else if (m.is === 'scene') {
-      if (focus.on) return;
+      const [a, b] = NEXT;
+      due = clock() + a + luckOf(m.luck, 'next') * (b - a);
       const cast = m.cast.map(petOf);
-      if (!cast.includes(null))
-        w.together.perform(
-          m.id,
-          cast.map(p => p.id),
-          m.luck,
-        );
+      if (cast[0]) w.together.remember(m.id, cast[0].id);
+      if (focus.on || document.hidden || cast.includes(null)) return;
+      /* at the same moment everywhere, however long it took to get here */
+      const wait = clamp((m.at || 0) - clock(), 0, 1500),
+        go = () =>
+          w.together.perform(
+            m.id,
+            cast.map(p => p.id),
+            m.luck,
+          );
+      if (wait > 20) setTimeout(go, wait);
+      else go();
     } else if (m.is === 'do') {
       const p = petOf(m.from),
         [what, which] = m.what.split(':');
-      if (what === 'emoji') p && !p.silent && hold(p, which);
-      else if (free(p) && Object.hasOwn(DO, what)) DO[what](p);
+      if (what === 'emoji') p && hold(p, which);
+      else if (what === 'egg') {
+        due = Math.max(due, clock() + 12_000); // whoever has it is busy with it over there
+        /* only one you have found yourself: the others you still have before you */
+        const s = free(p) && p.pack.secrets.find(x => x.id === which);
+        if (s && !p.muted(which) && store.save.pets[p.pack.id]?.secrets.includes(which)) p.secret(which);
+      } else if (free(p) && Object.hasOwn(DO, what)) DO[what](p);
     }
   }
 
@@ -280,15 +346,8 @@ export function createFriendly({ store, ours, say, desktop, focus, full, locked,
     sync();
     const p = mine(),
       { room } = world().together;
-    /* whoever is away for long takes a nap here, and wakes up when they are back */
-    for (const x of state.room?.who || []) {
-      const q = x.code !== state.code && petOf(x.code);
-      if (!q) continue;
-      const calm = !!x.busy || focus.on;
-      if (calm && free(q) && !q.busy && !q.asleep) q.sleep();
-      if (!calm && q.dozed) q.react('idle');
-      q.dozed = calm && q.asleep;
-    }
+    direct();
+    tells();
     /* you gave yours a snack */
     if (room && p && meals?.p === p && p.meals > meals.n) ask('do', 'snack');
     meals = p && { p, n: p.meals };

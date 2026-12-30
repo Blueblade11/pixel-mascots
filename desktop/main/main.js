@@ -5,6 +5,7 @@
 import {
   app,
   BrowserWindow,
+  crashReporter,
   Menu,
   Notification,
   Tray,
@@ -28,17 +29,20 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as backups from './backup.js';
-import { choose, cleanOwn, files, staysOff } from './files.js';
+import { choose, chooseOver, cleanOwn, files, staysOff } from './files.js';
+import { dayIn, saysIn, tongueOf } from './tongue.js';
 import { createFriends } from './friends.js';
 import { cleanEar, createEar } from './ear.js';
 import { createEars, createKeys, pretended } from './ears.js';
 import { createHooks } from './hooks.js';
 import { journal } from './journal.js';
+import { createLog } from './log.js';
 import { gallery } from './gallery.js';
 import { newest } from './newest.js';
 import { fileName, kindOf } from './pictures.js';
 import { around, name, survey } from './places.js';
 import { shaker } from './shaker.js';
+import { presses } from './press.js';
 import { thief } from './thief.js';
 import { createStream } from './stream.js';
 import * as clocks from './timer.js';
@@ -49,7 +53,9 @@ const TIP = /^https:\/\/(ko-fi\.com\/dumiflex|paypal\.me\/DumiFlex|wp\.dumiflex\
 const here = path.dirname(fileURLToPath(import.meta.url)),
   FAST = 16, // ms between two looks while a window moves
   SLOW = 60, // and while nothing does
-  ALL = 250; // ms between two looks at everything
+  ALL = 250, // ms between two looks at everything
+  STAYS = 4000, // ms something fills a screen before it counts: a program for screenshots does that for a moment too
+  QUIET = 30_000; // ms without a word from the page: then it hangs
 const icon = f => path.join(here, '../icons', f),
   linux = process.platform === 'linux',
   mac = process.platform === 'darwin',
@@ -76,13 +82,16 @@ const again = more => {
 const X11 = '--ozone-platform=x11',
   moves = linux && process.env.WAYLAND_DISPLAY && !process.argv.includes(X11);
 
+/* what is left of a crash stays in the folder of the app, and is sent to nobody */
+crashReporter.start({ uploadToServer: false });
 app.setAppUserModelId?.('io.github.dumiflex.pixel-mascots'); // Windows shows no notes of a program without a name
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 /* or Chromium stops drawing the stream window as soon as a game covers it, and it stands still in the stream */
 app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 if (process.env.PIXEL_MASCOTS_DATA) app.setPath('userData', process.env.PIXEL_MASCOTS_DATA); // for tests
 const data = path.join(app.getPath('userData'), 'mascots'),
-  store = files(data);
+  store = files(data),
+  log = createLog(data);
 /* With animations turned off in Windows they hold still. Whoever wants them to move all the same says so in the settings */
 if (cleanOwn(store.read('app')).move) app.commandLine.appendSwitch('force-prefers-no-reduced-motion');
 /* PIXEL_MASCOTS_HOME: for tests, a folder in which the settings of the coding tools are looked for instead of your own */
@@ -117,6 +126,9 @@ async function start() {
     dialog.showErrorBox('Pixel Mascots can’t start', `Your desktop doesn’t let them in: ${e.message}`);
     return app.exit(1); // better than running where nobody sees it
   }
+  /* what it speaks: what you chose, or the language of the system */
+  const tongue = () => tongueOf(own.language, app.getPreferredSystemLanguages()),
+    says = (k, v) => saysIn(tongue(), k, v);
   let own = cleanOwn(store.read('app')),
     overlay = null,
     hwnd = 0,
@@ -143,7 +155,8 @@ async function start() {
     time = clocks.clean(store.read('time'), Date.now()), // the focus timer and the reminders
     tray = null,
     done = false; // everything was just replaced by a backup: nothing old is written over it
-  const book = journal(data);
+  const book = journal(data),
+    everyWeek = backups.weekly(path.join(data, 'backups'));
   /* what the page is told while it is still being read waits for it: that you opened the panel, or want them back */
   const waiting = new Map();
   const send = (kind, value) => {
@@ -156,6 +169,7 @@ async function start() {
     idOf = w => ids.get(w) || (ids.set(w, win.handleOf(w)), ids.get(w)),
     onAir = createStream({
       own: () => own,
+      tongue: () => tongue(),
       keep: change => set({ stream: { ...own.stream, ...change } }),
       tell: (kind, value) => {
         if (kind === 'panel') sleep(false);
@@ -181,6 +195,8 @@ async function start() {
       changed: () => send('own', about()),
     }),
     hears = () => ears.turn(out && own.stream.on && own.stream.who.length > 0);
+
+  log.note(`${app.getVersion()} starts on ${process.platform} ${process.getSystemVersion()}, ${monitors.length} screens`);
 
   /* ---- the window ---- */
   /* everything is counted from the top left corner of all screens together, at the scale of the main one */
@@ -225,10 +241,13 @@ async function start() {
     });
     page.on('will-navigate', e => e.preventDefault());
     page.session.setPermissionRequestHandler((_, what, ok) => ok(false));
-    page.on('render-process-gone', () => {
-      ready = false;
-      setTimeout(() => app.quitting || page.isDestroyed() || page.reload(), 1000);
-    });
+    page.on(
+      'render-process-gone',
+      (_, x) => app.quitting || page.isDestroyed() || renew(`the page is gone, ${x.reason} ${x.exitCode}`),
+    );
+    page.on('did-fail-load', (_, nr, what) => log.note(`the page wasn't read: ${what} ${nr}`));
+    page.on('console-message', e => e.level === 'error' && log.note(`page: ${e.message}`));
+    alive = Date.now();
     if (process.env.PIXEL_MASCOTS_LOG) page.on('console-message', e => console.log('page:', e.message));
     overlay.on('close', e => {
       if (!app.quitting) e.preventDefault(); // Alt+F4 in the panel closes nothing but the panel
@@ -239,6 +258,46 @@ async function start() {
     overlay.on('blur', () => panel && !app.quitting && !sharing?.busy() && typing(false));
     overlay.loadFile(path.join(here, '../page/index.html'));
   }
+  /* The page has stopped, or can't be seen any more: another window with a new one. Your friends stay meanwhile. When that doesn't
+     help it is tried again, but not all the time */
+  let alive = 0, // when the page last said something
+    tries = 0,
+    fresh = 0, // when the last new window came: for a moment there was none, and that is no reason to close the app
+    renewing = null;
+  function renew(why) {
+    log.note(`${why}, so there is a new window`);
+    ready = false;
+    clearTimeout(renewing);
+    renewing = setTimeout(
+      () => {
+        renewing = null;
+        if (app.quitting || rest) return;
+        fresh = Date.now();
+        shut();
+        said = '';
+        lastAll = lastScreens = 0;
+        open();
+      },
+      Math.min(60_000, 1000 * 2 ** tries++),
+    );
+  }
+  /* what draws everything on the screen, for all windows. After it was gone a see-through window can stay empty for good */
+  app.on('child-process-gone', (_, x) => {
+    if (x.reason === 'clean-exit' || app.quitting) return;
+    if (x.type === 'GPU') renew(`what draws is gone, ${x.reason} ${x.exitCode}`);
+    else log.note(`${x.type} ${x.serviceName || ''} is gone, ${x.reason} ${x.exitCode}`);
+  });
+  let looked = Date.now();
+  setInterval(() => {
+    const t = Date.now(),
+      slept = t - looked > 15_000; // the whole computer did
+    looked = t;
+    if (slept || renewing || rest || !overlay || (ready && !shown)) alive = t;
+    else if (t - alive > QUIET) {
+      alive = t;
+      renew(ready ? 'the page hangs' : 'the page never got ready');
+    } else if (ready && t - began > 600_000) tries = 0;
+  }, 5000);
   /* Nobody is out: the page goes too, and gives back what it took. It is read again when you open the panel or call them */
   function shut() {
     ready = solid = false;
@@ -288,12 +347,26 @@ async function start() {
   }
 
   /* ---- what the page has to know ---- */
+  let despite = '', // the screen the panel comes up on although a program fills it, see settings()
+    hides = '', // why nobody can see them
+    filler = null; // the last program that had a screen to itself: { id, name, since, kept }
+  /* It stands in the settings from then on, and in the menu by the clock, so you can choose it when it no longer runs */
+  function filled(l) {
+    const w = l.find(q => q.file && q.app);
+    if (!w) return filler && !filler.kept && (filler = null);
+    if (filler?.id !== w.app) filler = { id: w.app, name: win.nameOf(w.file), since: Date.now(), kept: false };
+    if (filler.kept || Date.now() - filler.since < STAYS) return;
+    filler.kept = true;
+    const { id, name } = filler;
+    own = cleanOwn({ ...own, filled: [...own.filled.filter(x => x.id !== id), { id, name: name.slice(0, 190) }] });
+    store.write('app', own);
+    menu();
+  }
   function look(fresh) {
     if (!ready) return false;
     if (fresh) {
       cached = win.windows(ours()).map(shakes.still);
       playing = win.playing();
-      if (shown) win.above(hwnd);
     } else {
       /* only the ones that matter right now: what they stand on, and what you may be dragging */
       const front = win.front();
@@ -301,8 +374,21 @@ async function start() {
     }
     const s = scale(),
       o = all(),
-      map = survey({ windows: cached, screens: monitors, stayOff: x => staysOff(own, x), closed: own.closed, scale: s });
-    game = map.full || playing;
+      map = survey({
+        windows: cached,
+        screens: monitors,
+        stayOff: x => staysOff(own, x),
+        stayOver: x => win.can.over && own.over.includes(x),
+        closed: own.closed,
+        despite,
+        scale: s,
+      });
+    if (fresh) {
+      const tops = map.over.map(x => x.win);
+      if (shown) win.above(hwnd, tops);
+      if (win.can.over) filled(map.filled);
+    }
+    game = map.full || map.over.length > 0 || playing;
     edges = name(map.edges, edges, () => `w${++count}`);
     /* a floor belongs to its screen and keeps its name while other screens come and go, so nobody is moved along with it */
     const named = (l, was) =>
@@ -314,6 +400,16 @@ async function start() {
     floors = named(map.floors, floors);
     ceilings = named(map.ceilings, ceilings);
     place(map.free);
+    friends.seen(!!shown);
+    const none = shown || locked || asks ? '' : map.fills ? says('fills', { name: map.fills }) : says('noScreen');
+    if (none !== hides) {
+      if (!none || !hides)
+        log.note(
+          none ? `hidden: ${map.fills ? 'a program has the whole screen' : 'no screen is left for them'}` : 'to be seen again',
+        );
+      hides = none;
+      tell();
+    }
     if (shown && !map.free.length) return false; // only while the panel is open: they wait until there is room again
     const x = v => (v - o.x0) / s,
       y = v => (v - o.y0) / s,
@@ -324,6 +420,7 @@ async function start() {
       h: (o.y1 - o.y0) / s,
       at: shown ? [x(shown.x0), y(shown.y0)] : null,
       full: map.full,
+      over: map.over.map(x => x.screen),
       game,
       screens: map.free.map(m => ({
         id: m.id,
@@ -373,7 +470,16 @@ async function start() {
     point = `${p.x},${p.y}`;
     send('pointer', { x: (p.x - shown.x0) / s, y: (p.y - shown.y0) / s });
   };
-  setInterval(follow, 33);
+  /* and where you press meanwhile, while something is open that goes with a press beside it */
+  const button = presses(win.pressed);
+  ipcMain.on('presses', (e, on) => e.sender === overlay?.webContents && button.watch(!!on));
+  setInterval(() => {
+    follow();
+    if (!button.fresh() || !shown || solid) return;
+    const p = win.cursor(),
+      s = scale();
+    if (p) send('pressed', { x: (p.x - shown.x0) / s, y: (p.y - shown.y0) / s });
+  }, 33);
 
   const pointerBusy = () => {
     const why = game ? 'in a game' : win.pointerBusy();
@@ -429,6 +535,7 @@ async function start() {
       write: x => store.write('friends', x),
       tell: x => send('friends', x),
       hear: x => send('friend', x),
+      note: log.note,
     }),
     there = () => friends.out(out && !rest && ready);
   const lock = on => () => {
@@ -472,10 +579,12 @@ async function start() {
   let tip = '';
   const tell = () => {
     const { run } = time,
-      now = !run
-        ? 'Pixel Mascots'
-        : `Pixel Mascots: ${run.part === 'rest' ? 'break' : 'focus'}, ${minutes()} min left${run.left ? ', paused' : ''}`;
-    if (tip !== now) tray.setToolTip((tip = now));
+      now = hides
+        ? `Pixel Mascots: ${says('hidden', { why: hides })}`.slice(0, 120)
+        : !run
+          ? 'Pixel Mascots'
+          : `Pixel Mascots: ${says(run.part === 'rest' ? 'onRest' : 'onFocus', { n: minutes() })}${run.left ? `, ${says('paused')}` : ''}`;
+    if (tray && tip !== now) tray.setToolTip((tip = now));
   };
   const timed = next => {
     if (next === time || done) return;
@@ -572,11 +681,12 @@ async function start() {
     tell();
   };
 
+  let began = 0; // when the page was ready
   /* ---- what the page asks for ---- */
   const mine =
     fn =>
     (e, ...a) =>
-      e.sender === overlay?.webContents && fn(...a);
+      overlay && !overlay.isDestroyed() && e.sender === overlay.webContents && fn(...a);
   const about = () => ({
     ...own,
     can: { ...win.can, share: !!sharing?.can() },
@@ -584,6 +694,9 @@ async function start() {
     startup: !app.isPackaged ? null : win.startup ? win.startup.get() : app.getLoginItemSettings().openAtLogin,
     still: systemPreferences.getAnimationSettings().prefersReducedMotion,
     version: app.getVersion(),
+    tongue: tongue(),
+    systemTongue: tongueOf('', app.getPreferredSystemLanguages()),
+    backups: everyWeek.list(),
     taken, // shortcuts another program has already
     monitors: monitors.map((m, i) => ({ id: m.id, n: i + 1, main: m.main, w: m.x1 - m.x0, h: m.y1 - m.y0 })),
   });
@@ -594,6 +707,7 @@ async function start() {
     'ready',
     mine(() => {
       ready = true;
+      alive = began = Date.now();
       said = '';
       send('music', music);
       send('time', time);
@@ -604,6 +718,10 @@ async function start() {
       for (const [kind, value] of waiting) send(kind, value);
       waiting.clear();
     }),
+  );
+  ipcMain.on(
+    'alive',
+    mine(() => (alive = Date.now())),
   );
   ipcMain.on(
     'keep',
@@ -669,6 +787,7 @@ async function start() {
     mine(on => {
       if (panel === !!on) return;
       panel = !!on;
+      if (!panel) despite = '';
       if (panel) sleep(false);
       if (!panel && sharing?.busy()) return; // Windows' share window has it, or is about to
       typing(panel);
@@ -687,7 +806,8 @@ async function start() {
     mine(() => panel && !overlay.isFocused() && typing(true)),
   );
   const set = change => {
-    const { move } = own;
+    const { move } = own,
+      spoke = tongue();
     own = cleanOwn({ ...own, ...change });
     store.write('app', own);
     if (own.move !== move) {
@@ -701,16 +821,24 @@ async function start() {
     listen();
     shortcuts();
     said = '';
+    if (tongue() !== spoke) {
+      onAir.speaks();
+      if (mac) keysOf();
+      menu();
+      tell();
+    }
     send('own', about());
   };
   ipcMain.on(
     'own',
-    mine(({ startup, app: program, off, ...change }) => {
+    mine(({ startup, app: program, off, over, ...change }) => {
       if (typeof startup === 'boolean') {
         if (win.startup) win.startup.set(startup);
         else app.setLoginItemSettings({ openAtLogin: startup });
       }
-      set(typeof program === 'string' ? choose(own, program, !!off) : change);
+      if (typeof program !== 'string') set(change);
+      else set(typeof over === 'boolean' ? chooseOver(own, program, over) : choose(own, program, !!off));
+      menu();
     }),
   );
   ipcMain.on(
@@ -786,11 +914,19 @@ async function start() {
         name: win.nameOf(file),
         icon: icons.get(file),
         off: staysOff(own, id),
+        over: own.over.includes(id),
         open: true,
       })),
-      ...[...new Set([...own.off, ...own.on])]
+      ...[...new Set([...own.off, ...own.on, ...own.over, ...own.filled.map(x => x.id)])]
         .filter(id => !open.has(id))
-        .map(id => ({ id, name: id.replace(/\.(exe|app)$/, ''), icon: '', off: staysOff(own, id), open: false })),
+        .map(id => ({
+          id,
+          name: own.filled.find(x => x.id === id)?.name || id.replace(/\.(exe|app)$/, ''),
+          icon: '',
+          off: staysOff(own, id),
+          over: own.over.includes(id),
+          open: false,
+        })),
     ].sort((a, b) => a.name.localeCompare(b.name));
   });
 
@@ -960,18 +1096,34 @@ async function start() {
       return false;
     }
   });
-  const BACKUP = { id: 'mascots', name: 'Pixel Mascots backup' };
+  const backupKind = () => ({ id: 'mascots', name: says('backup') });
   answer('backup', () =>
-    saveAs(backups.packed(store, book, app.getVersion(), Date.now()), `Pixel Mascots ${dated()}`, BACKUP, 'documents'),
+    saveAs(backups.packed(store, book, app.getVersion(), Date.now()), `Pixel Mascots ${dated()}`, backupKind(), 'documents'),
   );
-  answer('restore', async () => {
-    const { filePaths } = INTO
-      ? { filePaths: [path.join(INTO, 'back.mascots')] }
-      : await question(dialog.showOpenDialog, {
-          defaultPath: app.getPath('documents'),
-          filters: [{ name: BACKUP.name, extensions: [BACKUP.id] }],
-          properties: ['openFile'],
-        });
+  /* once a week by itself, as soon as somebody lives here */
+  const save = () => {
+    if (!own.weekly || done || !everyWeek.due(Date.now()) || !Object.keys(store.read('save')?.pets || {}).length) return;
+    try {
+      everyWeek.keep(backups.packed(store, book, app.getVersion(), Date.now()), Date.now());
+      send('own', about());
+    } catch (e) {
+      log.note(`no backup this week, ${e.code || e.name}`);
+    }
+  };
+  setTimeout(save, INTO ? 3000 : 60_000);
+  setInterval(save, 36e5);
+  /* one of those from the list, or a file you choose */
+  answer('restore', async name => {
+    const kept = typeof name === 'string' ? everyWeek.at(name) : '';
+    const { filePaths } = kept
+      ? { filePaths: [kept] }
+      : INTO
+        ? { filePaths: [path.join(INTO, 'back.mascots')] }
+        : await question(dialog.showOpenDialog, {
+            defaultPath: app.getPath('documents'),
+            filters: [{ name: backupKind().name, extensions: ['mascots'] }],
+            properties: ['openFile'],
+          });
     if (!filePaths[0]) return null;
     let x = null;
     try {
@@ -985,10 +1137,9 @@ async function start() {
       : await question(dialog.showMessageBox, {
           type: 'question',
           title: 'Pixel Mascots',
-          message: `Go back to the backup of ${new Date(x.at).toLocaleDateString('en-GB')}?`,
-          detail:
-            'It takes the place of the settings, the progress, the reminders and the book you have now. What you have now is kept as “before the backup.mascots” in the folder of the app.',
-          buttons: ['Go back to it', 'Cancel'],
+          message: says('restore', { day: dayIn(tongue(), x.at) }),
+          detail: says('restoreMore'),
+          buttons: [says('restoreYes'), says('cancel')],
           defaultId: 1,
           cancelId: 1,
         });
@@ -1036,7 +1187,7 @@ async function start() {
       Menu.buildFromTemplate([
         { role: 'appMenu' },
         { role: 'editMenu' },
-        { label: 'Window', submenu: [{ label: 'Close', accelerator: 'Cmd+W', click: () => send('panel', false) }] },
+        { label: says('window'), submenu: [{ label: says('close'), accelerator: 'Cmd+W', click: () => send('panel', false) }] },
       ]),
     );
   /* Opened out of the downloads a Mac runs it from a place that is another one each time, and then it can't start by itself */
@@ -1044,9 +1195,9 @@ async function start() {
     if (!app.isPackaged || process.env.PIXEL_MASCOTS_DATA || own.stays || app.isInApplicationsFolder()) return;
     const { response } = await question(o => dialog.showMessageBox(o), {
       type: 'question',
-      message: 'Move Pixel Mascots to your Applications?',
-      detail: 'It belongs there, so it can start by itself and you find it again. It moves on its own and opens again.',
-      buttons: ['Move it', 'Leave it here'],
+      message: says('move'),
+      detail: says('moveMore'),
+      buttons: [says('moveYes'), says('moveNo')],
       defaultId: 0,
       cancelId: 1,
     });
@@ -1065,30 +1216,52 @@ async function start() {
   };
   const settings = tab => {
     sleep(false);
+    /* You have clicked, so you are there. And the panel comes up where you are, even when a program has all of that screen */
+    if (locked) lock(false)();
+    if (ready && !shown) {
+      const p = win.cursor?.();
+      despite = (monitors.find(m => p && p.x >= m.x0 && p.x < m.x1 && p.y >= m.y0 && p.y < m.y1) || monitors[0])?.id || '';
+      lastAll = 0;
+      turn();
+      setTimeout(() => panel || (despite = ''), 5000);
+    }
     if (!ready) return send('panel', tab || true);
     setTimeout(() => send('panel', tab || true), 120);
   };
   function menu() {
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: 'Open the panel', click: () => settings() },
-        { label: 'Keep this moment', enabled: out, click: () => shown && send('snap') },
-        { label: 'The book of moments', click: () => settings('book') },
-        { label: 'Settings', click: () => settings('settings') },
+        { label: says('open'), click: () => settings() },
+        { label: says('keep'), enabled: out, click: () => shown && send('snap') },
+        { label: says('book'), click: () => settings('book') },
+        { label: says('settings'), click: () => settings('settings') },
         { type: 'separator' },
-        { label: out ? 'Send them away' : 'Bring them back', click: () => show(!out) },
-        { label: 'Everybody back home', enabled: out, click: () => send('home') },
+        { label: says(out ? 'away' : 'back'), click: () => show(!out) },
+        { label: says('home'), enabled: out, click: () => send('home') },
+        ...(filler?.kept
+          ? [
+              {
+                label: says('over', { name: filler.name.replaceAll('&', '&&') }),
+                type: 'checkbox',
+                checked: own.over.includes(filler.id),
+                click: x => {
+                  set(chooseOver(own, filler.id, x.checked));
+                  menu();
+                },
+              },
+            ]
+          : []),
         { type: 'separator' },
         time.run
-          ? { label: time.run.part === 'rest' ? 'Stop the break' : 'Stop focusing', click: () => asked('stop') }
-          : { label: `Focus for ${time.focus.minutes} minutes`, enabled: out, click: () => asked('start') },
+          ? { label: says(time.run.part === 'rest' ? 'stopRest' : 'stopFocus'), click: () => asked('stop') }
+          : { label: says('focus', { n: time.focus.minutes }), enabled: out, click: () => asked('start') },
         { type: 'separator' },
-        { label: 'Quit', click: () => app.quit() },
+        { label: says('quit'), click: () => app.quit() },
       ]),
     );
   }
   tray = new Tray(nativeImage.createFromPath(icon(linux ? 'tray.png' : mac ? 'trayTemplate.png' : 'tray.ico')));
-  tray.setToolTip('Pixel Mascots');
+  tell();
   tray.on('click', () => settings());
   menu();
   app.on('second-instance', () => settings());
@@ -1106,7 +1279,7 @@ async function start() {
     ears.stop();
     win.end?.();
   });
-  app.on('window-all-closed', () => rest || app.quit());
+  app.on('window-all-closed', () => rest || Date.now() - fresh < 5000 || app.quit());
   shortcuts();
   open();
   onAir.turn(out);

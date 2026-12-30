@@ -10,14 +10,20 @@ import { codeIn, isCode, nameIn } from './codes.js';
 export const RELAY = process.env.PIXEL_MASCOTS_RELAY || 'wss://mascots.dumiflex.dev/v1',
   MOST = 60; // on the list
 const AGAIN = 300_000, // ms until somebody who hasn't said yes yet is asked once more
-  BEAT = 45_000, // ms between two looks whether the line is still there
-  LATE = 20_000; // and so long an answer may take
+  BEAT = 20_000, // ms between two looks whether the line is still there
+  LATE = 10_000, // and so long an answer may take
+  SLOWEST = 60_000, // ms between two tries, when the relay is gone for longer
+  KEPT = 120_000, // ms everybody stays while the line is broken: as long as the relay keeps your place
+  BACK = 15_000, // and once it is there again, so long until the others are back too
+  FRESH = 600_000, // somebody who was there less long ago than this only had a short break: nobody says that they are back
+  BARE = 20_000; // ms without a single mascot until you are taken for gone: one is only being swapped for another
 
 export function clean(raw) {
   const s = raw && typeof raw === 'object' ? raw : {},
     seen = new Set();
   return {
     on: s.on === true,
+    news: s.news !== false, // one of yours says when a friend is there
     secret: /^[A-Za-z0-9_-]{43}$/.test(s.secret) ? s.secret : '',
     pack: typeof s.pack === 'string' ? s.pack.slice(0, 40) : '', // who goes along, '' for whoever is first
     list: (Array.isArray(s.list) ? s.list : [])
@@ -29,8 +35,18 @@ export function clean(raw) {
   };
 }
 
-/* read and write: what is kept.   tell(state) and hear(message): to the page.   dial(url): a WebSocket */
-export function createFriends({ read, write, tell, hear, dial = url => new WebSocket(url), now = Date.now, later = setTimeout }) {
+/* read and write: what is kept.   tell(state) and hear(message): to the page.   dial(url): a WebSocket
+   note(text): what went wrong, for the log. Never a code or a name */
+export function createFriends({
+  read,
+  write,
+  tell,
+  hear,
+  note = () => {},
+  dial = url => new WebSocket(url),
+  now = Date.now,
+  later = setTimeout,
+}) {
   let kept = clean(read()),
     ws = null,
     wanted = false, // somebody is out, so there is a reason to be there
@@ -39,16 +55,23 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
     fails = 0,
     turn = 0, // each line has its number, so an old one can't say anything anymore
     card = { me: null, busy: '' },
+    greeted = '', // what they were told about you when the line came up
+    bare = 0, // since when there has been no mascot, by number, 0 when there is one
+    seen = true, // whether they can be seen on this computer
+    cut = 0, // the line broke while you were with somebody: by number, 0 when all is well
+    count = 0,
     shut = false, // nobody can come right now, and whoever is here goes home
     closed = false, // whoever is here may stay, but nobody else comes in
     room = null,
     door = ''; // where you have knocked
   const here = new Map(), // code: { me, busy }
     asks = new Map(), // code: { me }
-    asked = new Map(); // code: when
+    asked = new Map(), // code: when
+    left = new Map(); // code: when they were last there
 
   const state = () => ({
     on: kept.on,
+    news: kept.news,
     line,
     code,
     pack: kept.pack,
@@ -63,31 +86,60 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
     })),
     asks: [...asks].map(([c, x]) => ({ code: c, me: x.me })),
   });
-  const say = () => tell(state()),
+  const mine = () => ({ ...card, busy: card.busy || (seen ? '' : 'away') }),
+    say = () => tell(state()),
     send = (is, m) => ws?.readyState === 1 && line === 'on' && ws.send(JSON.stringify({ is, ...m })),
     keep = change => {
       kept = clean({ ...kept, ...change });
       write(kept);
     },
-    codes = () => kept.list.map(f => f.code);
+    codes = () => kept.list.map(f => f.code),
+    about = () => ({ ...mine(), friends: codes() });
 
-  function lost() {
-    here.clear();
+  /* they are no longer there, or nobody knows */
+  const lose = (l = [...here.keys()]) => {
+    for (const c of l) if (here.delete(c)) left.set(c, now());
+  };
+  /* everybody goes home */
+  function alone(why) {
+    cut = 0;
+    if (!room) return;
+    room = null;
+    note(`friends went home: ${why}`);
+    hear({ is: 'home', why });
+  }
+  /* The line is gone, and nobody wanted that. Who is here stays, and most of the time it is back before anybody notices */
+  function broke(ms = KEPT) {
     asks.clear();
     asked.clear();
     door = '';
-    if (room) hear({ is: 'home', why: 'lost' });
-    room = null;
+    if (!room) return void lose();
+    const nr = (cut = ++count);
+    later(() => {
+      if (cut !== nr) return;
+      alone('lost');
+      say();
+    }, ms);
   }
-  function hang() {
+  const drop = () => {
     turn++;
     const old = ws;
     ws = null;
     old?.close();
-    lost();
+  };
+  /* on purpose: you have switched it off, or the app closes */
+  function hang() {
+    send('bye');
+    drop();
+    asks.clear();
+    asked.clear();
+    lose();
+    door = '';
+    alone('lost');
   }
   /* everybody who hasn't said yes yet, now and then */
   function ask() {
+    if (line !== 'on') return; // it is done when the line is up
     for (const f of kept.list)
       if (!f.yes && now() - (asked.get(f.code) ?? -AGAIN) >= AGAIN) {
         asked.set(f.code, now());
@@ -95,16 +147,20 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
       }
   }
   function open() {
-    hang();
     if (!kept.on || !wanted || !card.me) {
+      hang();
       line = 'off';
       return say();
+    }
+    if (ws) {
+      drop();
+      broke();
     }
     if (!kept.secret) keep({ secret: randomBytes(32).toString('base64url') });
     line = 'trying';
     say();
-    const mine = ++turn,
-      is = () => mine === turn;
+    const nr = ++turn,
+      is = () => nr === turn;
     let beat = 0,
       late = 0;
     const gone = () => {
@@ -113,12 +169,19 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
       if (!is()) return;
       ws = null;
       turn++;
-      lost();
-      if (line === 'twice') return say();
+      if (line === 'twice') {
+        lose();
+        alone('lost');
+        return say();
+      }
+      if (line === 'on') {
+        note(`line broke${room ? `, ${room.who.length} together` : ''}`);
+        broke();
+      }
       line = 'trying';
       say();
-      /* sooner at first, and not all of them at the same moment when the relay comes back */
-      const wait = Math.min(120_000, 2000 * 2 ** fails++) * (0.5 + Math.random() / 2),
+      /* at once at first, and not all of them at the same moment when the relay comes back */
+      const wait = Math.min(SLOWEST, 1000 * 2 ** fails++) * (0.3 + Math.random() * 0.7),
         next = turn;
       later(() => next === turn && open(), wait);
     };
@@ -136,7 +199,11 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
       return gone();
     }
     const at = ws;
-    at.onopen = () => is() && at.send(JSON.stringify({ is: 'hello', secret: kept.secret, ...card, friends: codes() }));
+    at.onopen = () => {
+      if (!is()) return;
+      greeted = JSON.stringify(about());
+      at.send(JSON.stringify({ is: 'hello', secret: kept.secret, ...about(), ...(room && { at: room.host }) }));
+    };
     at.onclose = at.onerror = gone;
     at.onmessage = e => {
       if (!is()) return;
@@ -165,21 +232,34 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
     if (m.is === 'hello') {
       line = 'on';
       code = m.code;
+      if (fails) note('line is back');
       fails = 0;
+      lose();
+      /* the relay says at once who you are with, unless it was gone itself: then the others come back one by one */
+      if (room) broke(BACK);
       for (const p of m.here) {
         here.set(p.code, { me: p.me, busy: p.busy });
         yes(p.code, p.me);
       }
+      /* nothing goes out until they have answered, so what has changed since is said now */
+      if (greeted !== JSON.stringify(about())) {
+        send('me', mine());
+        send('friends', { friends: codes() });
+      }
       ask();
     } else if (m.is === 'here') {
-      if (codes().includes(m.code)) {
+      const f = kept.list.find(x => x.code === m.code);
+      if (f) {
+        /* somebody who has just said yes is told of anyway */
+        const back = !here.has(m.code) && f.yes && !m.fresh && now() - (left.get(m.code) ?? -Infinity) > FRESH;
+        if (back && kept.news && !room) hear({ is: 'back', code: m.code });
         here.set(m.code, { me: m.me, busy: m.busy });
         yes(m.code, m.me);
       }
       const x = room?.who.find(p => p.code === m.code);
       if (x) Object.assign(x, { me: m.me, busy: m.busy });
       if (m.fresh) hear({ is: 'friend', code: m.code });
-    } else if (m.is === 'gone') here.delete(m.code);
+    } else if (m.is === 'gone') lose([m.code]);
     else if (m.is === 'asked') {
       if (kept.no.includes(from) || codes().includes(from) || asks.size > 20) return;
       const fresh = !asks.has(from);
@@ -190,15 +270,21 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
       return void send('open', { to: from, ...((shut || closed) && { no: true }) });
     } else if (m.is === 'room') {
       door = '';
-      room = { host: m.host, who: m.who };
+      cut = 0;
+      if (room?.who.length !== m.who.length) note(`${m.who.length} together`);
+      /* how far your clock is from the one everybody goes by */
+      room = { host: m.host, who: m.who, off: Number.isFinite(m.now) ? m.now - now() : 0 };
     } else if (m.is === 'home') {
-      room = null;
-      hear({ is: 'home', why: m.why });
+      alone(m.why);
     } else if (m.is === 'no') {
       if (door === m.to) door = '';
       hear({ is: 'no', to: m.to, why: m.why });
     } else if (m.is === 'bye') line = 'twice';
-    else if (['do', 'scene', 'focus'].includes(m.is)) return hear(m);
+    else if (['do', 'scene', 'focus'].includes(m.is)) {
+      /* nobody sees it, and later it would come too late */
+      if (seen || m.is === 'focus') hear(m);
+      return;
+    }
     say();
   }
 
@@ -211,15 +297,31 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
     },
     /* { me, busy, shut, closed }: it changes a lot more often than anybody has to hear of it */
     me(x) {
-      const next = { me: x?.me || null, busy: x?.busy || '' },
-        had = !!card.me;
       shut = !!x?.shut;
       closed = !!x?.closed;
       if (shut && (room || door)) does.leave();
+      if (!x?.me) {
+        if (!card.me || bare) return;
+        const nr = (bare = ++count);
+        later(() => {
+          if (bare !== nr) return;
+          bare = 0;
+          card = { me: null, busy: '' };
+          open();
+        }, BARE);
+        return;
+      }
+      bare = 0;
+      const next = { me: x.me, busy: x.busy || '' },
+        had = !!card.me;
       if (JSON.stringify(next) === JSON.stringify(card)) return;
       card = next;
-      if (had !== !!card.me) open();
-      else send('me', card);
+      if (!had) open();
+      else send('me', mine());
+    },
+    news(x) {
+      keep({ news: x === true });
+      say();
     },
     pack(x) {
       keep({ pack: x });
@@ -251,6 +353,7 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
     },
     /* another code: nobody who has the old one finds you anymore, and your friends need the new one */
     fresh() {
+      hang();
       keep({ secret: randomBytes(32).toString('base64url'), list: kept.list.map(f => ({ ...f, yes: false })) });
       code = '';
       open();
@@ -263,7 +366,8 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
     },
     leave() {
       door = '';
-      send('leave');
+      if (line === 'on') send('leave');
+      else alone('left');
       say();
     },
     send: c => void send('send', { who: c }),
@@ -279,6 +383,12 @@ export function createFriends({ read, write, tell, hear, dial = url => new WebSo
       if (wanted === x) return;
       wanted = x;
       open();
+    },
+    /* Can they be seen at all? While a program has every screen to itself they are hidden, and nobody goes home for that */
+    seen(x) {
+      if (seen === x) return;
+      seen = x;
+      if (card.me) send('me', mine());
     },
     /* the computer was asleep: the line looks fine and isn't */
     woke() {

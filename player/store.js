@@ -40,6 +40,7 @@
      stories   { hush, told } where a story is told in small parts, see story.js: hush() is true while it has to wait, and told(part, scene) says that
                one has just been shown. store.story: how far it is, or null
      hush()    true while nobody is to begin a birthday by himself, during a focus timer for example. See birthday.js and party.js
+     hush(how), hushed    quiet for a while; look(id), putLook, keepLook, dropLook, dealLook   whole looks, see looks.js
      settings, set(change)   save, edit(fn)   open, show(id, tab)   subscribe(fn)   world */
 import {
   KINDS,
@@ -67,7 +68,9 @@ import {
   roomFor,
   wearing,
   quietMode,
+  hushedNow,
 } from './rules.js';
+import { LOOKS, dealt, hushUntil, nextLook, sameLook } from './looks.js';
 import { TRIPS, backsOf } from './backgrounds/list.js';
 import { createAddons } from './addons.js';
 import { due, hatOf, hats, tidyHat } from './birthday.js';
@@ -255,7 +258,7 @@ export function createMascots({
     /* a trip nobody paid for any more, and it is back at home */
     scene(id) {
       const l = s.backs(id);
-      return l.find(x => x.id === s.save.pets[id].back && x.open) || l[0];
+      return l.find(x => x.id === s.save.pets[id]?.back && x.open) || l[0];
     },
     back(id, back) {
       if (!s.writable || !s.backs(id).some(x => x.id === back && x.open)) return false;
@@ -434,8 +437,32 @@ export function createMascots({
       s.push();
     },
     reset() {
-      const { pets, rival, post } = s.settings;
-      s.set({ ...cleanSettings({}, rules), pets, rival, post });
+      /* unlocked stays with them: without it, those who never moved in would have to leave */
+      const { pets, unlocked, rival, post, looks, daily, groups, favs } = s.settings;
+      s.set({ ...cleanSettings({}, rules), pets, unlocked, rival, post, looks, daily, groups, favs });
+    },
+    /* quiet for so many minutes, until 'tomorrow', until you say so (true), or no longer (0) */
+    hush: how => s.set({ quiet: how === true ? 'peek' : 'off', hushTill: how && how !== true ? hushUntil(how) : 0 }),
+    get hushed() {
+      return hushedNow(s.settings);
+    },
+    /* a whole look: outfit, colour and background as one */
+    look: id => ({ wear: s.wears(s.pack(id)), colour: coloured(s.pack(id), s.save.pets[id], s.settings), back: s.scene(id).id }),
+    putLook(id, { wear, colour, back }) {
+      s.wear(id, wear);
+      if (colour) s.colour(id, colour);
+      if (back) s.back(id, back);
+    },
+    keepLook(id) {
+      const l = s.settings.looks[id] || [];
+      s.set({ looks: { ...s.settings.looks, [id]: [s.look(id), ...l].slice(0, LOOKS) } });
+    },
+    dropLook(id, look) {
+      s.set({ looks: { ...s.settings.looks, [id]: (s.settings.looks[id] || []).filter(x => !sameLook(x, look)) } });
+    },
+    dealLook(id) {
+      const open = s.backs(id).filter(x => x.open);
+      s.putLook(id, dealt(s.pack(id), s.save.pets[id], s.settings, open));
     },
     offer(news) {
       const x = news && { ...news, key: news.version || news.key };
@@ -479,9 +506,10 @@ export function createMascots({
     },
     pet: id => s.world?.pets.find(p => p.id === id),
     hand: id => s.pet(id) || elsewhere?.hand(id),
-    pack: id => packs.find(p => p.id === id),
+    /* also of a friend's mascot, whose id is `gus@…` */
+    pack: id => packs.find(p => p.id === id) || (id?.includes('@') ? packs.find(p => p.id === id.split('@')[0]) : undefined),
     wears: p => wearing(p, s.save.pets[p.id], s.settings),
-    nameOf: id => s.save.pets[id].name || s.pack(id).name,
+    nameOf: id => s.world?.friends.get(id)?.own.name || s.save.pets[id]?.name || s.pack(id)?.name || '',
     show(id, tab) {
       s.open = id;
       if (tab) s.tab = tab;
@@ -800,6 +828,16 @@ export function createMascots({
     settle();
     if (!w) return;
     for (const p of w.pets) if (greet(p.own)) w.check(p);
+    /* something else every day. The day you switch it on is one already */
+    const { daily } = s.settings,
+      others = w.family.filter(p => p.id in daily && daily[p.id] !== date);
+    if (others.length && s.writable) {
+      s.set({ daily: { ...daily, ...Object.fromEntries(others.map(p => [p.id, date])) } });
+      for (const { id } of others) {
+        const open = s.backs(id).filter(x => x.open);
+        s.putLook(id, nextLook(s.pack(id), s.save.pets[id], s.settings, open));
+      }
+    }
     if (s.settings.unlocked) return;
     for (const id of s.met) {
       const l = gifts(s.pack(id), s.save.pets[id]);

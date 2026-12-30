@@ -130,8 +130,8 @@ test('a race with friends has no dead heat, and whoever falls doesn’t win it',
   assert.equal(planRace(l, false)[1].pace, 70, 'at home everything stays possible');
 });
 
-for (const luck of [1, 2, 77, 4242])
-  test(`the race with luck ${luck} has the same cheat, the same fall and the same winner`, async t => {
+for (const [luck, slow] of [[1], [2], [77], [4242], [2, 0], [2, 1], [2, 2]])
+  test(`the race with luck ${luck} has the same cheat, the same fall and the same winner${slow === undefined ? '' : `, also where number ${slow} is held up`}`, async t => {
     const a = await screen(t, ['bruno', 'brick'], [['b', 'bruno'], ['c', 'gus']], 1800, true), // prettier-ignore
       b = await screen(t, ['bruno'], [['a', 'bruno'], ['c', 'gus']], 1000), // prettier-ignore
       c = await screen(t, ['gus'], [['b', 'bruno'], ['a', 'bruno']], 1300), // prettier-ignore
@@ -155,6 +155,15 @@ for (const luck of [1, 2, 77, 4242])
         });
       }),
     );
+    /* a computer that is busy gets behind with one of them */
+    if (slow !== undefined) {
+      const p = c.w.pets.find(q => q.id === c.cast[slow]),
+        { stride } = p;
+      p.stride = async (to, m, ...more) => {
+        if (m?.through) await p.wait(2500);
+        return stride.call(p, to, m, ...more);
+      };
+    }
     all.forEach((x, i) => {
       const { count } = x.w;
       x.w.count = (p, what, ...m) => {
@@ -202,7 +211,7 @@ test('nobody in the room begins anything here alone, and only the host by itself
   const a = await screen(t, ['bruno', 'brick'], [['g', 'gus']], 1500, true),
     T = a.w.together;
   await go(2000, [a]);
-  await go(60000, [a], () => idle([a]));
+  await go(300000, [a], () => idle([a])); // one sleeps, one flies about: that all three have a moment can take a while
   const [bruno, brick, gus] = ['bruno', 'brick', 'gus@g'].map(id => a.w.pets.find(p => p.id === id));
   assert.deepEqual(
     T.others(bruno, true).map(p => p.id),

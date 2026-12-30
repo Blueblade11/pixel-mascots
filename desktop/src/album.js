@@ -6,6 +6,7 @@ import * as pictures from './pictures/index.js';
 import {
   BOOK,
   FACE,
+  SLIP,
   TAB,
   alone,
   asks,
@@ -22,6 +23,7 @@ import {
   printBook,
   whole,
   shelves,
+  slip,
   wardrobe,
 } from './pictures/book.js';
 import { sidesOf } from './pictures/story.js';
@@ -37,8 +39,10 @@ import { dayKey, spelled } from './diary.js';
 import { issueOf } from './issue.js';
 import { PARTS, latest, maps } from '../../player/story.js';
 import { BIRD } from './reporter.js';
+import { theirs } from './pictures/facts.js';
 import { LINKS, signed } from '../../plugin/src/tips.js';
-import { cardsOf, daysOf, newsOf, wideAsPhoto } from './shelves.js';
+import { cardsOf, daysOf, leaving, newsOf, wideAsPhoto } from './shelves.js';
+import { MOST } from '../main/moment.js';
 
 const CACHED = 40, // moments whose pictures are at hand
   WAITING = 20, // pictures without an answer; the oldest makes room
@@ -82,7 +86,7 @@ const MAIL = ['postcard', 'airmail'];
 /* room(): { w, h } of the screen it is on   moments: the last seconds (moments.js)   stills: only those can be copied here
    Only the desktop app has all of these: ours: the mascots everybody has, and called(): your name, for airmail   thanks: who left
    a tip (thanks.js)   news: there is a newspaper for every month
-   copies: whether there is a way to the clipboard at all
+   copies: whether there is a way to the clipboard at all   keeping(): what becomes of a picture somebody took: 'ask', 'keep' or 'wait'
    Where there is no page there is no React either, and src/flat/book.js puts it on the screen: then a picture is only drawn when
    somebody looks at it (later), and only a few are at hand (cached) */
 export function createAlbum({
@@ -97,6 +101,7 @@ export function createAlbum({
   news = false,
   stills,
   copies = true,
+  keeping = () => store.settings.keeping,
   later,
   cached = CACHED,
   t,
@@ -157,7 +162,9 @@ export function createAlbum({
     book = { ...book, days: { ...book.days, [day]: { note: '', lines: [], minutes: 0, ...book.days[day], ...value } } };
     desktop.say('book', 'day', day, value);
   };
-  const change = (id, value) => {
+  /* one you have done something with is yours, however it came in */
+  const change = (id, x) => {
+    const value = Object.keys(x).every(k => ['fresh', 'diary'].includes(k)) ? x : { ...x, auto: false };
     edits++;
     book = { ...book, moments: book.moments.map(m => (m.id === id ? { ...m, ...value } : m)) };
     desktop.say('book', 'change', id, value);
@@ -437,7 +444,8 @@ export function createAlbum({
         const x = m === lead ? f : await film(m.id);
         if (canDress(x))
           for (const [id, [wear, colour]] of pictures.clothes.worn(x))
-            if (!seen.has(id) || pictures.wornBy(store.pack(id), wear)) seen.set(id, [id, m.clothes?.[id] || wear, colour]);
+            if (!theirs(id) && (!seen.has(id) || pictures.wornBy(store.pack(id), wear)))
+              seen.set(id, [id, m.clothes?.[id] || wear, colour]);
       }
     const looks = (is.wear.length ? is.wear : [...seen.values()]).filter(([id]) => store.pack(id)).slice(0, 3),
       wornBy = ([id, wear]) => pictures.wornBy(store.pack(id), wear),
@@ -493,7 +501,7 @@ export function createAlbum({
       rest: is.rest > 0 && is.short.length ? some('paper_rest', is.rest) : '',
       most: t('paper_most'),
       stars: stars
-        .filter(([id]) => store.pack(id))
+        .filter(([id]) => store.pack(id) && !theirs(id))
         .map(([id, n]) => ({ head: headOf(51, id, store.wears(store.pack(id))), word: some('paper_shots', n) })),
       ads: [adOf(), adOf()],
     };
@@ -641,7 +649,7 @@ export function createAlbum({
   /* only what is yours. Where it can have been: at home with anybody who is in it, on the meadow, and wherever a trip was paid for */
   const small = new Map();
   const placesOf = async r => {
-    const all = r.who.filter(id => store.pack(id)).flatMap(id => store.backs(id).filter(x => x.open)),
+    const all = r.who.filter(id => store.pack(id) && !theirs(id)).flatMap(id => store.backs(id).filter(x => x.open)),
       order = ['place', 'room', 'meadow', 'trip', 'reward'],
       scenes = [...all].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)).map(x => x.scene),
       { season, dark } = pictures.lookOf(r);
@@ -729,6 +737,7 @@ export function createAlbum({
       l = clothes.parts(f, at, m.clothes || {}, await loadedThings(f), store.pack);
     return clothes
       .places(l)
+      .filter(([id]) => !theirs(id)) // what a friend's mascot wears is up to them
       .map(([id, b]) => {
         const pack = store.pack(id),
           [first, colour] = was.get(id),
@@ -964,7 +973,7 @@ export function createAlbum({
   const newId = () => [...crypto.getRandomValues(new Uint8Array(6))].map(b => b.toString(16).padStart(2, '0')).join('');
   async function does(what) {
     const v = view;
-    if (!v) return;
+    if (!v && !what.take) return;
     if ('tab' in what) return go({ tab: what.tab });
     if (what.visit || what.tip) {
       /* the browser would open behind the book */
@@ -972,7 +981,7 @@ export function createAlbum({
       return leaves ? leaves() : close();
     }
     if ('who' in what) return go({ tab: 'cards', who: what.who });
-    if (v.dress) {
+    if (v?.dress) {
       if (what.close || what.dressed) return go({ ...v, dress: null, page: 0, moving: v.moved });
       if (what.turn) return go({ ...v, page: v.page + what.turn });
       if (what.kind) return go({ ...v, kind: what.kind, page: 0 });
@@ -1030,7 +1039,7 @@ export function createAlbum({
       if (what.keep) {
         const { cuts, span: _, ...rest } = await loud(v),
           m = { ...rest, id: newId(), as: v.as, fresh: true, diary: true },
-          ok = await desktop.store({ ...m, cuts: cuts.map(c => c.toDataURL()) });
+          ok = await stored({ ...m, cuts: cuts.map(c => c.toDataURL()) });
         if (ok) {
           const { ms, still, poses, dark, sound, ...plain } = m;
           edits++;
@@ -1041,6 +1050,7 @@ export function createAlbum({
       }
       const bytes = await made(v, v.as);
       const called = calledOf(v);
+      if (v.take) mine(v.take);
       if (what.copy) return word(t(!(await desktop.copy(bytes, called)) ? 'copiedNot' : v.moving ? 'copiedFile' : 'copied'));
       if (what.share) {
         const b = document.querySelector('.pxm-out')?.getBoundingClientRect(),
@@ -1087,6 +1097,14 @@ export function createAlbum({
     }
     changed();
   }
+
+  const mine = id => book.moments.some(m => m.id === id && m.auto) && change(id, { auto: false });
+  /* those that came in by themselves make room */
+  const tidy = not => leaving(book.moments, MOST, not).forEach(m => settle(m.id, false));
+  const stored = m => {
+    if (book.moments.length >= MOST) tidy();
+    return desktop.store(m);
+  };
 
   /* ---- on the screen ---- */
   /* It is as large as fits, in whole pixels of the screen, or halves where a whole one would be too small */
@@ -1553,8 +1571,11 @@ export function createAlbum({
       return kept();
     },
     /* is there one of this easter egg, or of what they do together? */
-    pictured: ({ kind, by, id }) =>
-      book.moments.some(m => m.of === id && (kind === 'egg') === (m.kind === 'egg') && (kind !== 'egg' || m.by === by)),
+    pictured: ({ kind, by, id, with: l = [] }) =>
+      /* with friends in it: is there one with friends in it? */
+      [by, ...l].some(theirs)
+        ? book.moments.some(m => m.of === id && m.who.some(theirs))
+        : book.moments.some(m => m.of === id && (kind === 'egg') === (m.kind === 'egg') && (kind !== 'egg' || m.by === by)),
     /* how many lie in it that you haven't seen */
     get news() {
       return new Set(newIn().all.map(x => x.id)).size;
@@ -1565,8 +1586,9 @@ export function createAlbum({
     refresh, // another window may have changed it
     /* Somebody took a picture: the best of the last seconds, or the last one. It is written down at once, so nothing is lost when you
        aren't looking. story: which part of it this is. That one stays, and lies only on the page of the story as something new.
-       yours: you wanted it, so it doesn't have to ask */
-    async shoot({ by, shots, on, last, first, story, yours }) {
+       yours: you wanted it, so it doesn't have to ask   asked: you did as well, but somebody of them took it */
+    async shoot({ by, shots, on, last, first, story, yours, asked }) {
+      const keeps = keeping() === 'keep';
       await Promise.all([loaded, pictures.ready()]);
       const calm = later ? breaks(r => setTimeout(r)) : null,
         k = await stepped(picks(shots, on?.by), calm);
@@ -1587,15 +1609,21 @@ export function createAlbum({
           as: 'photo',
           ...(story
             ? { story, name: titleOf(latest(store.story).id, story) }
-            : { fresh: true, diary: true, ...(first && { first }), ...(!yours && { waits: true, taker: by }) }),
+            : {
+                fresh: true,
+                diary: true,
+                ...(first && { first }),
+                ...(!yours && { taker: by, ...(!keeps ? { waits: true } : !asked && { auto: true }) }),
+              }),
         },
-        ok = await desktop.store({ ...plain, ms, still, poses, dark, sound, cuts: cuts.map(c => c.toDataURL()) });
+        ok = await stored({ ...plain, ms, still, poses, dark, sound, cuts: cuts.map(c => c.toDataURL()) });
       if (!ok) return null;
       edits++;
       book = { ...book, moments: [...book.moments, plain] };
       if (!later) films.set(plain.id, Promise.resolve({ cuts, ms, still, poses, dark, sound }));
       const waits = book.moments.filter(m => m.waits && !m.first);
       if (waits.length > WAITING) settle(waits[0].id, false);
+      if (plain.auto) tidy(plain.id);
       changed();
       return plain;
     },
@@ -1616,7 +1644,7 @@ export function createAlbum({
             ? [
                 ...(shares ? [[t('shot_share'), 'send', 0.4, true]] : []),
                 [t('copy'), 'copy', shares ? 0.3 : 0.5, !shares],
-                [t('shot_keep'), 'yes', shares ? 0.3 : 0.5],
+                m.waits ? [t('shot_keep'), 'yes', shares ? 0.3 : 0.5] : [t('shot_no'), 'no', shares ? 0.3 : 0.5],
               ]
             : [
                 [t('shot_share'), 'share', 0.42, true],
@@ -1645,18 +1673,47 @@ export function createAlbum({
       );
       return e;
     },
+    /* It stays by itself: the photo comes up over the book, and goes into it (book.css). k: how large a pixel is   open(): you pressed it.
+       `in` on it lets the photo go in */
+    async slip(m, k, open) {
+      const f = await film(m.id),
+        d = window.devicePixelRatio || 1,
+        fine = Math.max(1, Math.round(k * d)),
+        e = document.createElement('div'),
+        b = document.createElement('button'),
+        put = (c, name) => {
+          c.className = name;
+          Object.assign(c.style, { width: `${(c.width / fine) * k}px`, height: `${(c.height / fine) * k}px` });
+          b.append(c);
+        };
+      e.className = 'pxm-slip';
+      e.setAttribute('role', 'status');
+      b.type = 'button';
+      b.setAttribute('aria-label', `${m.name}. ${t('shot_in')}`);
+      b.onclick = open;
+      put(
+        whole(printBook(slip(pictures.paper.story(f.cuts[stillOf(m, f)], m, pictures.lookOf(m), SLIP), m.name), fine)),
+        'pxm-slip-photo',
+      );
+      put(pictures.little.tome(fine), 'pxm-slip-book');
+      b.style.setProperty('--k', `${k}px`);
+      e.append(b);
+      return e;
+    },
     /* Out of the app with it: into the clipboard, or to Windows' share window over x, y. Gives whether that worked */
     async out(id, what, x, y) {
       const m = book.moments.find(q => q.id === id),
         f = m && (await drawn(id));
       if (!f) return false;
+      mine(id);
       const rec = { ...m, ...f, still: stillOf(m, f) },
         bytes = await made({ rec, moving: false }, m.as),
         called = calledOf({ rec });
       return what === 'copy' ? desktop.copy(bytes, called) : desktop.share(bytes, called, x, y);
     },
     answer(id, what) {
-      if (what === 'share') go({ take: id, as: 'photo', moving: false });
+      if (what === 'open') does({ take: id });
+      else if (what === 'share') go({ take: id, as: 'photo', moving: false });
       else settle(id, what === 'yes');
     },
     /* a moment in a wooden frame, or an empty one */
@@ -1678,7 +1735,7 @@ export function createAlbum({
     /* a moment that is made already goes into the book */
     async put(m) {
       const all = { ...m, id: newId(), fresh: true, diary: true };
-      if (!(await desktop.store({ ...all, cuts: m.cuts.map(c => c.toDataURL()) }))) return false;
+      if (!(await stored({ ...all, cuts: m.cuts.map(c => c.toDataURL()) }))) return false;
       const { ms, still, cuts, ...plain } = all;
       edits++;
       book = { ...book, moments: [...book.moments, plain] };

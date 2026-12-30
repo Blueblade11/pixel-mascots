@@ -83,9 +83,13 @@ try {
   /* a window over there. The page counts from the corner of all screens, the pointer from the one of the first */
   const top = Number(two.id.split(',')[1]) - two.y0;
   await tell(`at two ${two.x0 + 300} ${top + 300}`);
-  await wait(1200);
-  const there = (await ask()).forms.find(f => f.name === 'two'),
+  /* a slow Mac takes its time to see where a window went */
+  let there, edge;
+  await until(async () => {
+    there = (await ask()).forms.find(f => f.name === 'two');
     edge = (await desk()).edges.find(e => e.win === there.id);
+    return !!edge && Math.abs(edge.x0 - there.x) < 2;
+  });
   check('its edge is where the window is', !!edge && Math.abs(edge.x0 - there.x) < 2, [edge, there]);
   await page.run(async id => {
     const { store, desk } = pixelMascots,
@@ -107,6 +111,8 @@ try {
     onHim = async () => {
       const q = await aim();
       if (!q) return null;
+      /* by way of the pixel beside it: a pointer that is there already sends nothing, and the app would have nothing to hear */
+      await tell(`mouse ${Math.round(q.x) + 2} ${Math.round(q.y + top)}`);
       await tell(`mouse ${Math.round(q.x)} ${Math.round(q.y + top)}`);
       const heard = await until(() => page.run(t => pixelMascots.store.world.moved > t, q.at), 3000);
       await wait(500);

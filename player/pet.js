@@ -264,6 +264,7 @@ export class Pet {
     const s = this.ground,
       [a, b] = this.range(s);
     this.stray = 0;
+    this.world.together.shared.moved(this);
     this.own.place = s.place;
     this.perched = now() + (s.high || s.hang ? 600000 : 0); // you put it there, so it stays a while
     this.own.at = b > a ? clamp((this.x - a) / (b - a), 0, 1) : 0;
@@ -400,6 +401,11 @@ export class Pet {
         this.world.wake?.();
       }),
     );
+  }
+  /* How many pictures' worth of way it makes in one go when the screen gets behind. A few, or it would jump across it; in a scene
+     with friends as many as were left out, or it would still be under way here when it is over everywhere else */
+  get catchUp() {
+    return (this.scene || this.part)?.shared ? 60 : 4;
   }
   /* frames(n) runs whenever the drawing moves on, so the legs keep time with the way. True ends it. On the screen it doesn't
      jump from one of these places to the next but glides there while the picture lasts, see `trail` */
@@ -629,7 +635,7 @@ export class Pet {
       slips = false;
       await this.each(n => {
         const left = goal() - this.x,
-          d = Math.min(Math.abs(left), m.speed * this.cell * Math.min(n, 4));
+          d = Math.min(Math.abs(left), m.speed * this.cell * Math.min(n, this.catchUp));
         this.x += Math.sign(left) * d;
         if (m.ice) ice.lay(this);
         else slips = ice.under(this);
@@ -1613,6 +1619,7 @@ export class Pet {
       });
       return;
     }
+    if (w.together.shared.think(this)) return;
     if (w.spots.thinks(this, t)) return;
     if (this.makeWay(t)) return;
     if (this.busy || this.status !== 'idle') return;

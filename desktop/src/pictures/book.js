@@ -232,7 +232,12 @@ export function* open(tab, t, half, news) {
     for (let q = 0; q < 5; q++) box(x, `rgba(20,10,20,${0.3 - q * 0.05})`, BX + BW + q, y + 1, 1, 38);
     dots(x, icon, { w: '#ffffff' }, BX + BW + (on ? 12 : 9) - at, y + 8);
     spot(p, { tab: k }, BX + BW, y, w, 40, told(t, t(`book_${k}`), news?.[k]), { on, lit: [0, 1, 1, 1] });
-    p.small(t(`book_${k}`), BX + BW + (on ? 16 : 13), y + 28, { colour: '#ffffff', align: 'center', size: 7.6 });
+    p.small(t(`book_${k}`), BX + BW + (on ? 16 : 13), y + 28, {
+      colour: '#ffffff',
+      align: 'center',
+      size: 7.6,
+      most: on ? 34 : 30,
+    });
     mark(p, BX + BW + w - 7, y + 3, news?.[k]);
   });
   yield;
@@ -1111,6 +1116,22 @@ export function asks({ laid, cut, word, keys }) {
     spot(p, does, k, y, m, 23, text, { lit: [1, 1, 1, 2] });
     k += m + 4;
   }
+  return p;
+}
+
+/* a small photo, for one that goes into the book by itself. picture: what is on it, SLIP large or a few times that */
+export const SLIP = { w: 76, h: 52 };
+export function slip(picture, name) {
+  const { w, h } = SLIP,
+    p = new Print(w + 12, h + 24),
+    { x } = p;
+  layers(p);
+  soft(x, DARK, 0, 0, p.w, p.h);
+  box(x, '#fffdf7', 1, 1, p.w - 2, p.h - 2);
+  box(x, '#e9e3d6', 1, p.h - 2, p.w - 2, 1);
+  box(x, '#c9c2b4', 5, 5, w + 1, h + 1);
+  p.lies.push({ picture, x: 6, y: 6, w, h });
+  p.small(name, p.w / 2, h + 17, { align: 'center', colour: '#3b3448', size: 8.4, most: p.w - 8 });
   return p;
 }
 

@@ -27,6 +27,7 @@ import { GENTLE } from './gentleman.js';
 import { BLIND } from './blind.js';
 import { TWISTS } from './twists.js';
 import { DROWSY } from './drowsy.js';
+import { Room } from './room.js';
 
 const COLOURS = ['#ff5f6d', '#ffd45e', '#5fd0c0', '#c39bff', '#7fd46a', '#6cc4ec'];
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -61,8 +62,10 @@ export function planRace(l, shared) {
   });
   return out;
 }
-const LINED_UP = 7000; // ms from hearing of a race with friends until everybody is at the line on every screen
+const LINED_UP = 9000; // ms from hearing of a race with friends until everybody is at the line on every screen
 const WHOLE = ['party', 'heroes', 'race'];
+/* these are about what happened between two of them before, or need one who sleeps: not with friends */
+const ALONE = ['wake', 'revenge', 'huff', 'rub', 'line', 'tellhim', 'keep', 'sorry', 'steal', 'court', 'kings', 'dragon'];
 const BUSY = ['held', 'drop', 'thrown', 'secret', 'moment', 'group', 'danger', 'play'];
 
 /* Somebody who takes part. It does what it is told, one thing after another, until it is let go. One you pick up or tap
@@ -189,9 +192,9 @@ export const GROUP = {
       /* seen a little from the side: both lines lean by the same, so whoever runs further back shows behind the others */
       lean = i => d * (n - 1 - i) * step * 0.9,
       goal = (left ? x0 : x1) - d * Math.min((x1 - x0) * 0.3, 60 * u + step * n);
-    const tell = (p, fn) => {
+    const tell = (p, fn, most = 15000) => {
       const g = l.find(q => q.pet === p);
-      return g ? g.do(fn, 15000) : s._(fn(p));
+      return g ? g.do(fn, most) : s._(fn(p));
     };
     const deep = step * (n - 1) + 3 * u,
       track = s.box(x0, s.ground.y - deep, x1 - x0, deep, 'z-index:0;overflow:hidden').el.appendChild(el('div', 'pxm-track'));
@@ -286,43 +289,55 @@ export const GROUP = {
           at: s.shared ? s.shared.cast.indexOf(q.id) : 0,
         })),
         !!s.shared,
-      );
+      ),
+      /* With friends it is settled who wins, also where a busy computer gets behind with one of them. Whoever has left wins nothing */
+      ahead = s.shared && field[plan.reduce((a, x, i) => (x.time < plan[a].time ? i : a), 0)],
+      still = q => !!q && (q === p0 || !!l.find(g => g.pet === q)?.here);
+    /* on a wide screen it is a long way */
+    const most = 10000 + (Math.max(...plan.map(x => x.time)) * 1000 * Math.abs(goal - from)) / (COURSE * u);
     await s.all(
       all
         .filter(q => q !== out)
         .map(p =>
-          tell(p, async q => {
-            const m = runs(q),
-              { pace: fast, late } = plan[field.indexOf(p)],
-              pace = { ...m, through: true, rate: ((m.rate || 1) * fast) / speed(q) },
-              end = goal + lean(all.indexOf(q)) - d * nose.get(q);
-            if (q === falls) {
-              const from = q.x,
-                began = now();
-              await q.stride(lerp(from, end, rnd(0.35, 0.65)), pace);
-              const ran = now() - began,
-                way = Math.abs(q.x - from),
-                fell = now();
-              await q.act('slip', { rate: 1.7 });
-              /* a fall costs as much of the race on a short course as on a long one, so the same one wins on every screen */
-              const left = (Math.abs(end - q.x) * ran) / Math.max(1, way),
-                long = Math.abs(end - from) / (COURSE * u),
-                more = (now() - fell) * (long - 1) + late * long * 1000;
-              pace.rate *= clamp(left / Math.max(1, left + more), 0.6, 2.2);
-            }
-            await q.stride(end, pace);
-            if (!first) s.burst(goal, q.y - q.high, COLOURS, 22, 80, s.u * 2);
-            first ||= q;
-            /* who comes in later stops behind the others, not in them */
-            if (last) behind += (last.half + q.half) * 0.85;
-            last = q;
-            const mine = clamp((left ? x0 : x1) - d * (first.half + behind), ...q.range());
-            const was = q.lane;
-            q.over(500, t => (q.lane = was * (1 - t))); // off the track
-            await q.stride(mine, runs(q));
-            q.dir = -d;
-            q.loop(q === first ? q.pick('party') : q.idle());
-          }),
+          tell(
+            p,
+            async q => {
+              const m = runs(q),
+                { pace: fast, late } = plan[field.indexOf(p)],
+                pace = { ...m, through: true, rate: ((m.rate || 1) * fast) / speed(q) },
+                end = goal + lean(all.indexOf(q)) - d * nose.get(q);
+              if (q === falls) {
+                const from = q.x,
+                  began = now();
+                await q.stride(lerp(from, end, rnd(0.35, 0.65)), pace);
+                const ran = now() - began,
+                  way = Math.abs(q.x - from),
+                  fell = now();
+                await q.act('slip', { rate: 1.7 });
+                /* a fall costs as much of the race on a short course as on a long one, so the same one wins on every screen */
+                const left = (Math.abs(end - q.x) * ran) / Math.max(1, way),
+                  long = Math.abs(end - from) / (COURSE * u),
+                  more = (now() - fell) * (long - 1) + late * long * 1000;
+                pace.rate *= clamp(left / Math.max(1, left + more), 0.6, 2.2);
+              }
+              await q.stride(end, pace);
+              const best = first || (still(ahead) ? ahead : q);
+              if (!first && q === best) {
+                s.burst(goal, q.y - q.high, COLOURS, 22, 80, s.u * 2);
+                first = q;
+              }
+              /* who comes in later stops behind the others, not in them */
+              if (last) behind += (last.half + q.half) * 0.85;
+              last = q;
+              const mine = clamp((left ? x0 : x1) - d * (best.half + behind), ...q.range());
+              const was = q.lane;
+              q.over(500, t => (q.lane = was * (1 - t))); // off the track
+              await q.stride(mine, runs(q));
+              q.dir = -d;
+              q.loop(q === best ? q.pick('party') : q.idle());
+            },
+            most,
+          ),
         ),
     );
     for (const q of all) q.clumsy = undefined;
@@ -490,6 +505,7 @@ export class Together {
     this.brought = brought(world.packs);
     this.score = new Map(); // who has been at the others lately, and how often
     this.spots = new WeakMap(); // where they were a moment ago
+    this.shared = new Room(this);
   }
   /* a mascot moved in or out */
   know() {
@@ -521,7 +537,8 @@ export class Together {
     );
   }
   /* ---- with friends ---- */
-  /* room: { ids, rests, host, start(id, lead, cast) } while friends' mascots are here. ids: those who are in it, one of them
+  /* room: { ids, rests, host, seed, clock(), start(id, lead, cast) } while friends' mascots are here, ids in the same order on every
+     screen. What they do between two scenes is in room.js. ids: those who are in it, one of them
      yours. rests: those of them who are let alone, since you or whoever they belong to is working or away.
      They play with each other, on every screen the same, so whoever begins something asks the room first */
   inRoom(p) {
@@ -535,8 +552,9 @@ export class Together {
     const x = p.shared;
     return x && (p.scene?.shared === x || now() < x.until) ? x : null;
   }
-  /* Everybody has been told: cast begins this, the first of them leads. Somebody may be in the air or in your hand here, so it
-     waits for them, ten seconds at most. True when it has begun; a newer one takes its place */
+  /* Everybody has been told: cast begins this, the first of them leads. Somebody may be in the air or in your hand here, or up on
+     a window, so they are called to the stage first. After six seconds it begins without whoever still isn't there, as long as
+     anybody is. True when it has begun; a newer one takes its place */
   async perform(id, cast, luck) {
     const mine = (this.next = {}),
       at = now(); // everybody hears of it at nearly the same moment
@@ -544,10 +562,13 @@ export class Together {
       const l = cast.map(id => this.world.pets.find(p => p.id === id)),
         [lead] = l;
       if (l.includes(undefined) || this.world.still || !(GROUP[id] || this.scene(id))) return false;
-      if (!lead.held && !lead.air && !lead.silent) {
+      const late = this.shared.now && now() - at > 6000,
+        up = this.shared.now ? this.call(l) : 0;
+      if (!lead.held && !lead.air && !lead.silent && up < (late ? 2 : 1)) {
         lead.shared = { cast, luck, at, until: now() + 15000 };
-        if (this.others(lead, true).length === l.length - 1 && this.ready(id, lead, true)) {
-          this.play(id, lead, true);
+        const n = this.others(lead, true).length;
+        if ((n === l.length - 1 || (late && n)) && this.ready(id, lead, true)) {
+          this.begin(id, lead, true);
           return true;
         }
         lead.shared = null;
@@ -556,6 +577,45 @@ export class Together {
     }
     return false;
   }
+  /* Whoever isn't on the stage comes there. What we wait for: 2 the first of them, 1 somebody else, 0 nobody */
+  call(l) {
+    const s = this.shared.stage(l[0]);
+    if (!s) return 0;
+    for (const p of l)
+      if (p.key !== s.key && !p.held && !p.air && !p.silent && !((this.called.get(p) || 0) > now())) {
+        this.called.set(p, now() + 4000);
+        p.go(async () => {
+          await this.shared.to(p, clamp(p.x, s.x0 + p.half, s.x1 - p.half), 'run');
+          p.loop(p.idle());
+        });
+      }
+    return l[0].key !== s.key ? 2 : +l.some(p => p.key !== s.key || p.air);
+  }
+  /* What could they all play now, for whoever's turn it is to think of something: [id, lead], or nothing. In a room more of it
+     is for everybody than at home */
+  propose() {
+    const all = this.shared.pets().filter(p => !p.held && !p.air && !p.silent && p.status === 'idle'),
+      leads = all.filter(p => p.id !== this.led).sort(() => Math.random() - 0.5);
+    if (all.length < 2) return null;
+    for (const lead of leads) {
+      const l = [...this.wishes(lead), ...this.choices.map(id => [id, 2])].filter(
+          ([id, k]) => k > 0 && !ALONE.includes(id) && !this.had.includes(id) && this.ready(id, lead, true),
+        ),
+        n = all.length,
+        weigh = ([id, k]) =>
+          WHOLE.includes(id) || this.scene(id)?.whole || this.scene(id)?.several ? 6 + n * 3 : Math.min(k, 9),
+        got = l.length && pickBy(l, weigh);
+      if (got) return [got[0], lead];
+    }
+    return null;
+  }
+  /* it has been played: not the same again for a while, nor always the same one who begins */
+  remember(id, lead) {
+    this.led = lead;
+    this.had = [...this.had.filter(x => x !== id), id].slice(-8);
+  }
+  had = [];
+  called = new WeakMap(); // who is on the way to the stage, and until when we wait before calling again
   /* the scenes that make sense right now */
   get choices() {
     const s = this.world.settings;
@@ -674,11 +734,29 @@ export class Together {
     const l = this.others(lead);
     if (!l.length || (odds.lead === lead.id && !sorry) || (this.inRoom(lead) && !this.room.host)) return false;
     const can = id => this.ready(id, lead),
+      wish = this.wishes(lead).filter(([id, k]) => k > 0 && can(id));
+    wish.push(['', 5], ...this.choices.filter(id => !WHOLE.includes(id) || can(id)).map(id => [id, 2]));
+    const [id] = sorry
+      ? ['sorry']
+      : pickBy(
+          odds.fresh('scene:', wish, x => x[0]),
+          x => x[1],
+        );
+    if (id) this.play(id, lead);
+    else this.world.meet();
+    if (!this.world.pets.some(p => p.busy && (p === lead || (!id && l.includes(p))))) return false;
+    odds.lead = lead.id;
+    odds.took('scene', 'scene:' + id);
+    return true;
+  }
+  /* what this one has in mind with the others, and how much */
+  wishes(lead) {
+    const l = this.others(lead),
       close = l.some(q => this.mood(lead, q) >= FRIENDS),
       sour = l.some(q => this.mood(lead, q) <= RIVALS),
       tired = l.some(q => this.tired(lead, q)),
       fed = l.some(q => q === this.culprit() && (this.score.get(q.id) || 0) >= 2);
-    const wish = [
+    return [
       /* what it is like: the one who has something in mind mostly does that */
       ...Object.entries(lead.pack.pranks || {}).map(([id, k]) => [id, id === 'wake' ? 0 : k * 4]),
       ['revenge', fed ? 30 : 0],
@@ -699,20 +777,7 @@ export class Together {
       ['dragon', 5],
       ['carol', isChristmas(new Date()) && this.world.settings.season ? 9 : 0],
       ...[...this.brought].map(([id, x]) => [id, x.lead(lead) ? x.often * 2 : 0]),
-    ].filter(([id, k]) => k > 0 && can(id));
-    wish.push(['', 5], ...this.choices.filter(id => !WHOLE.includes(id) || can(id)).map(id => [id, 2]));
-    const [id] = sorry
-      ? ['sorry']
-      : pickBy(
-          odds.fresh('scene:', wish, x => x[0]),
-          x => x[1],
-        );
-    if (id) this.play(id, lead);
-    else this.world.meet();
-    if (!this.world.pets.some(p => p.busy && (p === lead || (!id && l.includes(p))))) return false;
-    odds.lead = lead.id;
-    odds.took('scene', 'scene:' + id);
-    return true;
+    ];
   }
   /* Somebody dozed off next to one who can't leave that alone. Not all the time: a nap has to be possible */
   rouse(lead) {
@@ -758,13 +823,18 @@ export class Together {
   }
   /* who: the one it is about, where a scene is for two */
   play(id, lead, asked = false, who = null) {
-    if (lead && this.inRoom(lead) && !this.sharing(lead)) {
+    if (lead && this.inRoom(lead)) {
       if ((!asked && !this.room.host) || this.resting(lead)) return;
       if (id !== 'steal' && this.ready(id, lead, asked)) this.room.start(id, lead, [lead, ...this.others(lead, asked)]);
       return;
     }
+    this.begin(id, lead, asked, who);
+  }
+  /* here and now. In a room only `perform` may do that, also while they are in the middle of another one: or it would play on this
+     screen alone */
+  begin(id, lead, asked = false, who = null) {
     if (id === 'steal') return this.steal(lead, asked);
-    if (this.scene(id)) return this.prank(id, lead, asked, who);
+    if (this.scene(id)) return lead ? this.dare(id, lead, asked, who) : this.prank(id, null, asked, who);
     if (!GROUP[id] || this.world.still || !lead) return;
     lead.go(async () => {
       await lead.down();
@@ -792,7 +862,10 @@ export class Together {
   /* one of the scenes in pranks.js: somebody has something in mind with somebody else */
   prank(id, lead, asked = false, who = null) {
     lead ||= one(this.world.pets.filter(p => this.ready(id, p, asked)));
-    if (!lead || this.world.still || !this.ready(id, lead, asked) || (this.inRoom(lead) && !this.sharing(lead))) return;
+    if (lead && !this.inRoom(lead)) this.dare(id, lead, asked, who);
+  }
+  dare(id, lead, asked, who) {
+    if (this.world.still || !this.ready(id, lead, asked)) return;
     lead.go(async () => {
       await lead.down();
       lead.cast = lead;

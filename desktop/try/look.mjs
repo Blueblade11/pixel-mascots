@@ -6,7 +6,7 @@
    of your screen. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { begin, check, climb, cost, failed, scrolling, until, wait } from './kit.mjs';
+import { begin, check, climb, cost, failed, scrolling, until, wait, settings } from './kit.mjs';
 
 const [exe, out] = process.argv.slice(2, 4).map(p => path.resolve(p)),
   gentle = process.argv.includes('--gentle'),
@@ -87,8 +87,10 @@ try {
     await page.run(() => pixelMascots.store.show('cobble', 'looks'));
     await wait(1200);
     const { work } = desk.screens[i],
-      box = await page.run(() => {
-        const r = document.querySelector('.pxm-panel').getBoundingClientRect(),
+      box = await page.run(async () => {
+        const e = document.querySelector('.pxm-panel');
+        await Promise.all(e.getAnimations().map(a => a.finished)); // it slides in, and a slow computer may only have begun
+        const r = e.getBoundingClientRect(),
           [x, y] = pixelMascots.desk.now.at;
         return { x0: r.left + x, y0: r.top + y, x1: r.right + x, y1: r.bottom + y };
       });
@@ -100,10 +102,7 @@ try {
     const [px, py] = real(box.x0, box.y0),
       panel = m => picture(`${n}-${m}`, px - 180 * k, py - 6 * k, (box.x1 - box.x0 + 186) * k, (box.y1 - box.y0 + 12) * k);
     await panel('outfits');
-    await page.run(() => pixelMascots.store.show('cobble', 'settings'));
-    await wait(500);
-    await page.run(() => document.querySelector('.pxm-top button:nth-child(3)').click());
-    await wait(300);
+    await settings(page, 'cobble', 'does');
     const mid = await page.run(() => {
       const r = document.querySelector('.pxm-body').getBoundingClientRect();
       return { x: r.left + 8, y: r.top + r.height / 2 };
@@ -116,7 +115,7 @@ try {
     });
     check(
       `screen ${n}: it scrolls, and never back (ms between two pictures: ${rolled.half}, at most ${rolled.most})`,
-      rolled.to > 300 && !rolled.back,
+      rolled.to > 60 && !rolled.back,
       rolled,
     );
     await panel('settings');

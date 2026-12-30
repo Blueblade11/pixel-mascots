@@ -5,7 +5,7 @@ import koffi from 'koffi';
 import path from 'node:path';
 
 /* nothing to wait for, and nothing it can't do: Linux is more careful there (linux.js) */
-export const can = { windows: true, pointer: true, shake: true, private: true, keys: true, types: true },
+export const can = { windows: true, over: true, pointer: true, shake: true, private: true, keys: true, types: true },
   begin = () => {};
 
 const user = koffi.load('user32.dll'),
@@ -48,6 +48,7 @@ const EnumWindows = user.func('int32_t __stdcall EnumWindows(WindowProc *fn, int
   GetWindowThreadProcessId = user.func('uint32_t __stdcall GetWindowThreadProcessId(intptr_t hwnd, _Out_ uint32_t *pid)'),
   GetCursorPos = user.func('int32_t __stdcall GetCursorPos(_Out_ POINT *point)'),
   SetCursorPos = user.func('int32_t __stdcall SetCursorPos(int32_t x, int32_t y)'),
+  GetAsyncKeyState = user.func('int16_t __stdcall GetAsyncKeyState(int32_t key)'),
   GetClipCursor = user.func('int32_t __stdcall GetClipCursor(_Out_ RECT *rect)'),
   GetSystemMetrics = user.func('int32_t __stdcall GetSystemMetrics(int32_t index)'),
   GetCursorInfo = user.func('int32_t __stdcall GetCursorInfo(_Inout_ CURSORINFO *info)'),
@@ -215,6 +216,8 @@ export function cursor() {
   const p = {};
   return GetCursorPos(p) ? p : null;
 }
+/* Is one of the mouse's three buttons down, or was it since this was asked last? See press.js */
+export const pressed = () => [1, 2, 4].map(b => GetAsyncKeyState(b)).some(v => v !== 0);
 /* A program keeps the pointer to a part of the desktop, as games do so it can't slip over to the next screen */
 function fenced() {
   const r = {};
@@ -277,8 +280,9 @@ export function put(hwnd, { x0, y0, x1, y1 }) {
   return true;
 }
 /* You clicked on the taskbar, and it came to the front of everything that stays in front: it would lie over their feet. So
-   they go right in front of it again, and behind whatever else is there, an open Start menu for one */
-export function above(hwnd) {
+   they go right in front of it again, and behind whatever else is there, an open Start menu for one. over: windows that fill a
+   screen and that they are to be in front of. Many games put themselves in front of everything too */
+export function above(hwnd, over = []) {
   let to = 0;
   for (let q = GetWindow(hwnd, BEFORE), n = 0; q && n < 200; q = GetWindow(q, BEFORE), n++) {
     const cloaked = [0];
@@ -286,7 +290,7 @@ export function above(hwnd) {
     if (!IsWindowVisible(q) || cloaked[0]) continue;
     const c = classOf(q);
     if (MENU.test(c)) break;
-    if (/^Shell_(Secondary)?TrayWnd$/.test(c)) to = q;
+    if (over.includes(q) || /^Shell_(Secondary)?TrayWnd$/.test(c)) to = q;
   }
   if (!to) return false;
   return !!SetWindowPos(hwnd, GetWindow(to, BEFORE) || -1, 0, 0, 0, 0, 0x1 | 0x2 | 0x10 | 0x200 | 0x400); // place, size and focus as they are

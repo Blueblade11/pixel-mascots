@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { begin, check, failed, until, wait } from './kit.mjs';
+import { begin, check, failed, until, wait, settings } from './kit.mjs';
 
 const [exe, out] = process.argv.slice(2, 4).map(p => path.resolve(p)),
   PASSWORD = 'only for this try';
@@ -156,10 +156,7 @@ try {
   check('and leaves a crowd', (await live.run(() => pixelStream.cheers.guests.size)) > 5);
 
   /* the settings */
-  await page.run(() => pixelMascots.store.show('bruno', 'settings'));
-  await wait(400);
-  await page.run(() => [...document.querySelectorAll('.pxm-top [role=tab]')].at(-1).click());
-  await wait(400);
+  await settings(page, 'bruno', 'app');
   await page.run(() =>
     [...document.querySelectorAll('.pxm-panel .pxm-field button')].find(b => b.innerText === 'Open …').click(),
   );
@@ -173,6 +170,16 @@ try {
   })); // prettier-ignore
   await wait(600);
   await shot(page, '6-settings');
+  await page.run(() => document.querySelector('#pxm-menu-cheers').click());
+  await wait(400);
+  const plays = await page.run(async () => {
+    const b = [...document.querySelectorAll('.pxm-plays button')].find(b => b.innerText === 'Disco ball');
+    b.click();
+    await new Promise(ok => setTimeout(ok, 1800));
+    return b.getAttribute('aria-pressed') === 'true' && document.querySelector('.pxm-shows b').innerText;
+  });
+  check('a celebration plays right there when you press it', plays === 'Disco ball', plays);
+  await shot(page, '7-celebrations');
   await say('set', { cheers: { ...cheers, on: false, bot: true, port } });
   check('switched off, nobody listens any more', !!(await until(async () => !lines.size, 4000)));
   check('and the viewers go home', !!(await until(() => live.run(() => !pixelStream.cheers.guests.size), 6000)));

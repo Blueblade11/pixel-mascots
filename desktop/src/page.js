@@ -7,6 +7,7 @@ import look from '../../plugin/src/style.css';
 import bookLook from './book.css';
 import font from '../../plugin/src/jersey-10.woff2';
 import small from '../fonts/nunito-bold.woff2';
+import { createTongue } from '../../plugin/src/lang.js';
 import { createUi } from '../../plugin/src/ui.js';
 import { WORDS, say } from '../../plugin/src/words.js';
 import { createAlbum } from './album.js';
@@ -21,8 +22,10 @@ import { createFocus } from './focus.js';
 import { friendsPage } from './friends-page.js';
 import { createFriendly } from './friends.js';
 import { createHung } from './hung.js';
+import { english, langs } from './lang.js';
 import { createLife } from './life.js';
 import { Moments, going } from './moments.js';
+import { createMoving, wayOut } from './moving.js';
 import * as movie from './movie.js';
 import { Tape, begins } from './tape.js';
 import { createNews } from './news.js';
@@ -36,14 +39,12 @@ import { createQuick } from './quick.js';
 import { reach } from './reach.js';
 import { extra } from './settings.js';
 import { timePage } from './time.js';
-import { LINUX, MAC, NO_WINDOWS, WORDS as MINE } from './words.js';
 
 const OURS = '.pxm-panel, .pxm-book, .pxm-menu', // what wants the keyboard
   CORNER = 8, // px: the panel is round there
   PEEKS = 108; // and the book looks out here, see .pxm-peek
 const { desktop } = window,
   $ = id => document.getElementById(id);
-Object.assign(WORDS, MINE);
 /* nobody finishes answers here, they keep you company */
 for (const p of packs)
   for (const a of p.achievements)
@@ -58,9 +59,8 @@ async function begin() {
     layer = $('mascots'),
     desk = createDesk({ layer, marks: $('desk'), over: [$('shot'), $('quick'), $('hung')] }),
     { can } = kept.own;
-  if (can.linux) Object.assign(WORDS, LINUX);
-  if (can.mac) Object.assign(WORDS, MAC);
-  if (!can.windows) Object.assign(WORDS, NO_WINDOWS);
+  Object.assign(WORDS, english(can));
+  const tongue = createTongue(langs(can));
   let own = kept.own,
     life = null,
     hung = null, // the picture frame
@@ -78,20 +78,21 @@ async function begin() {
     packs,
     key: 'pixel-mascots-desktop',
     t: say,
+    line: tongue.line,
     onMenu: (id, keys) => !open && !!quick?.show(id, keys),
     starter: true,
     points: !can.blind, // nobody says where the pointer is there, so no games that follow it
-    invites: () => !open && !locked && !focus.on && !quick?.open && !desk.now?.full,
+    invites: () => !open && !locked && !focus.on && !quick?.open && !desk.quiet,
     places: desk.places.filter(p => can.windows || p.id !== 'windows'),
     screens: desk.screens,
     emojis: true,
     elsewhere: away,
     snail: { runsOn: 30, hush: () => focus.on },
     stories: { hush: () => focus.on },
-    hush: () => focus.on || locked || !!desk.now?.full, // no birthday over a film either
+    hush: () => focus.on || locked || desk.quiet, // no birthday over a film either
     naps: () => !open && LEAST, // every edge they stand on comes with a message, see 'desk'
     /* nothing to be heard over a film, or while you are away */
-    heard: () => !locked && !!desk.now?.at && !desk.now.full,
+    heard: () => !locked && !!desk.now?.at && !desk.quiet,
     /* the real window they came down on, and only when you want it: some scenes ask for it by themselves */
     quakes: ({ on, force }) => {
       const l = store.settings.shake && desk.lineOf(store.world.surface(on)?.el);
@@ -102,6 +103,13 @@ async function begin() {
     lands: ({ on, force }) => desk.lineOf(store.world.surface(on)?.el)?.key === 'frame' && hung?.rock(force),
     defaults: { places: ['floor', 'windows', 'things', 'ceiling'], sound: true, panel: 'window' },
   });
+  /* the letters are chosen by the language of the page, see the plugin's style.css */
+  const speaks = ({ tongue: id }) => {
+    document.documentElement.lang = id;
+    tongue.use(id, store);
+  };
+  speaks(kept.own);
+  store.subscribe(() => tongue.fresh(store)); // mascots that came in since
   if (kept.settings) store.receive('settings', kept.settings);
   if (kept.save) store.receive('save', kept.save);
   away.start(store);
@@ -124,7 +132,6 @@ async function begin() {
         return !!focus?.running;
       },
     },
-    full: () => !desk.now?.at || desk.now.full,
     locked: () => locked,
     mailed: () => cards?.ids || [],
   });
@@ -158,6 +165,7 @@ async function begin() {
       moments,
       ours: packs,
       called: () => own.called,
+      keeping: () => own.keeping,
       thanks,
       news: true,
       shares: !!can.share,
@@ -244,14 +252,25 @@ async function begin() {
       r = e.getBoundingClientRect(),
       gap = 16,
       at = { x0: r.left - b.left - gap, x1: r.right - b.left + gap, y0: r.top - b.top, y1: r.bottom - b.top };
+    const s = desk.screenAt((at.x0 + at.x1) / 2, (at.y0 + at.y1) / 2) || { x0: 0, x1: b.width };
     /* from the panel on, everybody makes room for the next one */
     const run = all => {
+      const pets = (store.world?.pets || []).filter(p => !(p.held || p.air || p.roof || Math.abs(p.y - at.y1) > 40)),
+        out = p => wayOut(p.x, at, s, 160);
       let x = at.x0;
-      for (const p of [...(store.world?.pets || [])].sort((a, b) => b.x - a.x)) {
-        if (p.held || p.air || p.roof || Math.abs(p.y - at.y1) > 40 || p.x - p.half > at.x1) continue;
+      for (const p of [...pets].sort((a, b) => b.x - a.x)) {
+        if (p.x - p.half > at.x1 || (p.x + p.half > at.x0 && out(p) !== -1)) continue;
         const to = Math.min(p.x, x - p.half);
         x = to - p.half * 0.9;
         if (to < p.x - 4 && (all || !p.busy)) p.go(() => p.walk(to, 'run'));
+      }
+      /* the same on the other side */
+      x = at.x1;
+      for (const p of [...pets].sort((a, b) => a.x - b.x)) {
+        if (p.x + p.half < at.x0 || (p.x - p.half < at.x1 && out(p) !== 1)) continue;
+        const to = Math.max(p.x, x + p.half);
+        x = to + p.half * 0.9;
+        if (to > p.x + 4 && (all || !p.busy)) p.go(() => p.walk(to, 'run'));
       }
     };
     run(false);
@@ -331,6 +350,28 @@ async function begin() {
       store.world?.wake();
     }
   };
+  /* it goes where you drag it, also over to another screen, and opens there the next time */
+  const moving = createMoving({
+    root: $('panel'),
+    to(x, y) {
+      const [dx, dy] = desk.now?.at || [0, 0],
+        s = desk.screenAt(x + dx, y + dy);
+      if (!s || s.id === spot?.id) return;
+      spot = { ...s, all: `${desk.now?.w} ${desk.now?.h}` };
+      seat(false);
+    },
+    moves() {
+      ledge();
+      peek.place();
+    },
+    end(panelAt) {
+      desktop.say('own', { panelAt });
+      ledge();
+      peek.place();
+      aside();
+    },
+  });
+  moving.show(own.panelAt);
   const watch = new MutationObserver(frame);
   for (const id of ['panel', 'book', 'menu']) watch.observe($(id), { childList: true });
   const show = tab => {
@@ -360,19 +401,26 @@ async function begin() {
   let solid = false,
     at = null,
     down = false;
-  const touch = () => {
-    if (down) return;
-    if (can.boxes) {
-      const l = reach(),
-        now = JSON.stringify(l);
-      if (now !== solid) desktop.say('solid', ((solid = now), l));
-      return;
-    }
-    if (!at) return;
-    const e = document.elementFromPoint(at.x, at.y),
-      on = !!e && e !== document.documentElement && e !== document.body;
-    if (on !== solid) desktop.say('solid', (solid = on));
-  };
+  /* In front of a program in full screen every click is for the program: only what you have opened yourself takes one */
+  const found = ({ x, y }) => {
+      const e = document.elementFromPoint(x, y),
+        [a, b] = desk.now?.at || [0, 0];
+      return e && desk.over(x + a, y + b) && !e.closest('#panel, #book, #menu') ? null : e;
+    },
+    touch = () => {
+      if (down) return;
+      if (can.boxes) {
+        /* nobody says there when you press somewhere else. So while the small card is open every press is ours, as with any menu */
+        const l = quick?.open ? [[0, 0, innerWidth, innerHeight]] : reach(),
+          now = JSON.stringify(l);
+        if (now !== solid) desktop.say('solid', ((solid = now), l));
+        return;
+      }
+      if (!at) return;
+      const e = found(at),
+        on = !!e && e !== document.documentElement && e !== document.body;
+      if (on !== solid) desktop.say('solid', (solid = on));
+    };
   addEventListener(
     'pointermove',
     e => {
@@ -415,11 +463,13 @@ async function begin() {
     if (down) return;
     at = p;
     /* on what it is over, so that things say what they are */
-    (document.elementFromPoint(p.x, p.y) || document.documentElement).dispatchEvent(
+    (found(p) || document.documentElement).dispatchEvent(
       new PointerEvent('pointermove', { clientX: p.x, clientY: p.y, pointerType: 'mouse', isPrimary: true, bubbles: true }),
     );
     touch();
   });
+
+  desktop.on('pressed', p => quick?.beside(p));
 
   /* ---- a newer version ---- */
   store.version = own.version;
@@ -516,6 +566,7 @@ async function begin() {
   desktop.on('own', o => {
     own = o;
     away.turn();
+    speaks(own);
     store.tell();
   });
   desktop.on('time', x => {
@@ -544,7 +595,7 @@ async function begin() {
     keep: m => album.put(m),
     back: p => album.keep(p.id, 'airmail'),
     named: () => friends.named(),
-    busy: () => !!focus?.on || store.world.mode() !== 'off' || desk.now?.full,
+    busy: () => !!focus?.on || store.world.mode() !== 'off' || desk.quiet,
   });
   /* A picture can be dropped on a mascot or on the panel */
   const carries = e => !!e.dataTransfer?.types.includes('Files');
@@ -561,7 +612,16 @@ async function begin() {
   });
   desktop.on('snap', () => album.open || snap());
   moments.start();
-  const asked = createAsked({ root: $('shot'), desk, store, album, closed: () => !open, asks: () => own.askMe, t: say });
+  const asked = createAsked({
+    root: $('shot'),
+    desk,
+    store,
+    album,
+    closed: () => !open && !desk.now?.over?.length,
+    asks: () => own.keeping === 'ask',
+    keeps: () => own.keeping === 'keep',
+    t: say,
+  });
   quick = createQuick({
     friends,
     cards,
@@ -570,6 +630,7 @@ async function begin() {
     store,
     t: say,
     pointer: () => at,
+    opened: on => desktop.say('presses', on),
     does: {
       photo: p => {
         store.world.sounds.effect('camera', { x: p.x, asked: true });
@@ -632,5 +693,6 @@ async function begin() {
     },
   }; // to look inside
   desktop.say('ready');
+  setInterval(() => desktop.say('alive'), 5000); // or the app takes this page for one that hangs
 }
 begin();

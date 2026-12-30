@@ -5,27 +5,27 @@ import { seasonOf } from '../../player/rules.js';
 import { unitOf } from '../../player/util.js';
 import look from '../../plugin/src/style.css';
 import font from '../../plugin/src/jersey-10.woff2';
+import { createTongue } from '../../plugin/src/lang.js';
 import { WORDS, say } from '../../plugin/src/words.js';
+import { sizeIn } from '../main/streams.js';
 import { newer } from './away.js';
 import { createCheers } from './cheers/index.js';
 import { letters } from './cheers/letters.js';
+import { english, langs } from './lang.js';
 import { LEAST, pace } from './pace.js';
-import { WORDS as MINE } from './words.js';
 
 const { stream } = window,
   $ = id => document.getElementById(id);
-Object.assign(WORDS, MINE);
+Object.assign(WORDS, english({ windows: true, over: true }));
 
 /* Your settings, as they are in a stream: they walk about more, nobody hides at night or sends for parcels there, and who, where and how large is
    chosen for this window alone */
-/* over the whole stream they are seen from afar, so they are larger the larger it is */
-const fits = high => (high < 480 ? 'medium' : high < 900 ? 'large' : 'huge');
 export const inStream = (settings, s, high = 0) => ({
   ...settings,
   on: true,
   pets: s.who,
   places: [s.shape === 'whole' && s.lines.length ? 'lines' : 'floor'],
-  size: s.size || (s.shape === 'whole' && high ? fits(high) : settings?.size) || 'medium',
+  size: sizeIn(s, settings?.size, high),
   side: 'middle',
   wander: 'lots', // the whole window is theirs
   quiet: 'off',
@@ -39,7 +39,7 @@ export const inStream = (settings, s, high = 0) => ({
 });
 
 async function begin() {
-  let { settings, save, stream: s } = await stream.begin(),
+  let { settings, save, stream: s, tongue: spoken } = await stream.begin(),
     draws = false,
     here = new Set(), // whose save has come along with them
     f = 0;
@@ -53,10 +53,12 @@ async function begin() {
   for (const k of ['settings', 'save']) localStorage.removeItem(`${key}.${k}`);
   const floor = $('floor'),
     lines = $('lines'),
+    tongue = createTongue(langs()),
     store = createMascots({
       packs,
       key,
       t: say,
+      line: tongue.line,
       starter: true,
       places: [
         { id: 'floor', elements: () => [floor] },
@@ -80,6 +82,9 @@ async function begin() {
         });
     },
     tune = () => store.receive('settings', inStream(settings, s, innerHeight));
+  document.documentElement.lang = spoken;
+  tongue.use(spoken, store);
+  store.subscribe(() => tongue.fresh(store));
   if (save) store.receive('save', save);
   store.link({ write: (kind, value) => kind === 'save' && stream.say('save', JSON.parse(JSON.stringify(value))) });
   const shelf = createShelf({ store, name: 'pixel-mascots-desktop' });

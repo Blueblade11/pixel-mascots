@@ -17,6 +17,7 @@ let x = null,
    types: whether we can tell that you are typing, from the pointer and from when you last did something */
 export const can = {
   windows: !wayland,
+  over: !wayland, // there a program in full screen lies over every panel
   pointer: !wayland,
   shake: !wayland,
   private: false,
@@ -66,6 +67,12 @@ export const cursor = () => {
   if (kde) return kde.pointer();
   if (!blind) x.look(); // the answer is there for the next time
   return blind ? null : x.pointer();
+};
+/* is a button of the mouse down? Under Wayland nobody says, and the page finds out by itself (boxes). See press.js */
+export const pressed = () => {
+  if (wayland) return false;
+  x.look();
+  return !!x.pointer()?.buttons;
 };
 export const fresh = () => x.look();
 export const taken = () => x.taken();
