@@ -2,8 +2,14 @@
 
 ## Unreleased
 
+## 0.6.0
+
+- **The book fills itself, if you like.** Under **Settings › Behaviour**, **When there is a picture** now has three choices. **Ask me** is the window with the buttons, as before. **Keep it** asks nothing: a small photo comes up over whoever took it and slips into the book, and a click on it opens the picture there, where you can share, change or discard it. **Let it wait** only shows a number on the book. So that it doesn't fill up with the same thing, the newest three of each kind stay, and never does one go that you changed, copied or shared, nor the first of anything.
 - **Friends stay.** A short drop of the line no longer sends anybody home: your place in the room is kept for two minutes, also when you swap your mascot, a game fills the screen or the server restarts. Lost lines are noticed sooner and are back in about a second.
 - **Everybody plays together.** While friends are here, all of them stand on the floor in the same order on every screen, move on together and answer each other. A scene waits until everybody has come over, also from up on a window, and begins on all screens at the same moment. There is a new one every minute or two. An emoji of somebody who is hiding just then goes up once they come out.
+- Fixed: a scene you picked while your mascot was already playing one with friends ran on your screen only. Now everybody plays it.
+- Fixed: on a slow or busy computer a scene with friends lagged behind everybody else's and could be cut off before its end. Now they keep up.
+- Fixed: a name you typed, or a friend you added, just while the line was coming up didn't reach the others until something else changed.
 - **Pictures with friends.** The little bird takes a picture of the first time your mascots do something with a friend's, also when you have one of it from home.
 - Fixed: when Windows or a graphics driver stops the window the mascots live in, it comes back by itself instead of leaving an empty screen.
 - Fixed: the panel opens from the icon by the clock also while a program fills every screen, and the icon says why nobody is to be seen.
@@ -11,9 +17,8 @@
 - **You see what you set up for your stream.** In the settings of the stream window, **The window** shows a small stream with your mascots in it: first all of it, then from near. The shape, the size, the place or the colour behind them, who is in it and the lines you drew change there as you press them. Under **Celebrations** each one plays right there when you press it, and so does everything a ready-made mix does, one after the other. **Try it** still plays it in the stream itself.
 - Fixed: when you chose another celebration, the preview now and then went on with the one before as well, and the two flickered over each other.
 - **Pick programs they stay in front of in full screen.** Under **Settings › Places › Programs** every program has a second switch, **Full screen**: with it they no longer leave when that game or film fills the screen. They stand at the very bottom there, make no sound, and every click goes to the program. Once a program has been in full screen, you can also tick it in the menu of the icon by the clock. It is off for every program from the start. If you can’t see them in a game, set it to borderless. On Linux this needs X11.
-
-## 0.5.1
-
+- Fixed: the small menu at the three dots closes as soon as you press anywhere outside it, also on another window or the desktop.
+- Fixed: **Reset settings** sends no mascots home anymore when **Open everything now** is on. It leaves that switch as it is.
 - Fixed: a race with friends has the same winner on every screen, also when one of the computers is busy.
 
 ## 0.5.0
