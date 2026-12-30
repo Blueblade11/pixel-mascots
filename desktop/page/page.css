@@ -63,15 +63,27 @@ body {
 }
 /* ---- the panel, like the windows that come up above the clock ---- */
 #panel .pxm-panel {
-  right: 12px;
-  bottom: 12px;
-  width: 420px;
-  max-width: calc(100% - 24px);
-  height: min(740px, calc(100% - 80px)); /* the book looks out above it */
+  --w: min(420px, calc(100% - 24px));
+  --h: min(740px, calc(100% - 80px)); /* the book looks out above it */
+  /* at-x and at-y: where in the room there is, see src/moving.js */
+  right: calc(12px + (1 - var(--at-x, 1)) * (100% - 24px - var(--w)));
+  bottom: calc(12px + (1 - var(--at-y, 1)) * (100% - 80px - var(--h)));
+  width: var(--w);
+  height: var(--h);
   overflow: hidden;
   animation: come 0.18s cubic-bezier(0.1, 0.9, 0.2, 1);
 }
+#panel .pxm-stage,
+#panel .pxm-stage .pxm-poke {
+  cursor: grab;
+}
+#panel.pxm-moves,
+#panel.pxm-moves * {
+  cursor: grabbing !important;
+}
 #panel .pxm-panel.pxm-first {
+  right: 12px;
+  bottom: 12px;
   height: min(580px, calc(100% - 24px));
 }
 @keyframes come {
@@ -85,7 +97,7 @@ body {
     animation: none;
   }
 }
-/* the tabs share the whole width. There is one more than elsewhere, for the time */
+/* the tabs share the whole width. */
 #panel .pxm-tabs button {
   flex: 1 1 auto;
   padding-inline: 5px;
@@ -101,15 +113,15 @@ body {
 #panel .pxm-offer.pxm-foot {
   padding: 12px 18px;
 }
+#panel .pxm-head {
+  padding-inline: 14px;
+}
 #panel .pxm-hud {
   inset: 12px 12px auto 18px;
 }
 #panel .pxm-body {
   padding: 16px 18px;
   scrollbar-width: auto;
-}
-#panel .pxm-top {
-  top: -16px;
 }
 #panel ::-webkit-scrollbar {
   width: 10px;
@@ -264,7 +276,76 @@ html:not(.keys) #panel :is(button, summary, a, input[type='checkbox'], input[typ
   text-decoration: underline wavy;
 }
 .pxm-add .pxm-seg {
-  grid-column: 1 / 3;
+  grid-column: 1 / -1;
+}
+.pxm-add button[type='submit'] {
+  grid-column: 3;
+}
+.pxm-add .pxm-seg + button:not([type='submit']) {
+  grid-column: 2;
+  justify-self: end;
+}
+.pxm-ui .pxm-soon button[aria-pressed='true'] {
+  background: var(--pxm-tint);
+  box-shadow: inset 0 0 0 2px var(--pxm-accent);
+}
+/* the words of a reminder are a button: they look like words until you point at them */
+.pxm-ui .pxm-reminders button.pxm-words {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  margin-inline: -6px 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 400;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pxm-ui .pxm-reminders button.pxm-words:hover:not(:disabled) {
+  background: var(--pxm-fill);
+}
+.pxm-ui .pxm-reminders button.pxm-words[aria-pressed='true'] {
+  background: var(--pxm-tint);
+}
+/* your own number, the last one in the bar of lengths */
+.pxm-ui .pxm-seg .pxm-length {
+  flex: 1 1 auto;
+  display: flex;
+  min-width: 58px;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 4px;
+  cursor: text;
+}
+.pxm-ui .pxm-seg .pxm-length:hover {
+  background: var(--pxm-fill);
+}
+.pxm-ui .pxm-seg .pxm-length:is([data-on], :focus-within) {
+  background: var(--pxm-tint);
+  box-shadow: inset 0 0 0 2px var(--pxm-accent);
+}
+.pxm-ui .pxm-length input {
+  flex: none;
+  width: auto;
+  field-sizing: content; /* its word is longer in some languages */
+  min-width: 3ch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pxm-ui .pxm-length:has(span) input {
+  width: 3ch;
+  field-sizing: fixed;
+  text-align: end;
 }
 /* ---- the one question the app asks by itself ---- */
 .pxm-asks {
@@ -535,14 +616,6 @@ html:not(.keys) .pxm-book :is(button, .pxm-strip, textarea):focus-visible {
   .pxm-quick {
     animation: none;
   }
-}
-/* seven tabs in one row */
-#panel .pxm-tabs {
-  padding-inline: 8px;
-}
-#panel .pxm-tabs button {
-  padding-inline: 7px;
-  font-size: 21px;
 }
 /* ---- friends ---- */
 .pxm-code {

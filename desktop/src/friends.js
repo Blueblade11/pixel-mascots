@@ -2,7 +2,7 @@
    over everybody while they are here, and hands on what they do together. Everybody in a room sees all of it on their own
    screen: each computer plays it by itself, only which scene and how it ends comes from outside. */
 import { nameIn } from '../main/codes.js';
-import { LENGTHS } from '../main/timer.js';
+import { lasts } from '../main/timer.js';
 import { emojisOf } from '../../player/emojis.js';
 import { clamp, coloured, luckOf, wearing } from '../../player/rules.js';
 import { TURN } from '../../player/room.js';
@@ -278,13 +278,20 @@ export function createFriendly({ store, ours, say, desktop, focus, locked, calle
         20000,
       );
     else if (m.is === 'friend') tell(say('friendNew', { name: nameOf(m.code) }));
-    else if (m.is === 'no') tell(say(`friendNo_${m.why}`, { name: nameOf(m.to) }));
+    else if (m.is === 'back') {
+      if (!focus.on)
+        tell(
+          say('friendBack', { name: nameOf(m.code) }),
+          free(mine()) && [[say('friendVisit'), () => ask('visit', m.code)]],
+          10000,
+        );
+    } else if (m.is === 'no') tell(say(`friendNo_${m.why}`, { name: nameOf(m.to) }));
     else if (m.is === 'home') {
       if (m.why !== 'left') tell(say(`friendHome_${m.why}`));
     } else if (m.is === 'focus') {
       const at = performance.now(),
         { from, minutes: n } = m;
-      if (focus.running || !LENGTHS.includes(n)) return;
+      if (focus.running || !lasts(n)) return;
       const go = () => {
         if (!focus.running && state?.room) along(n, performance.now() - at);
       };

@@ -3,7 +3,7 @@
    It uses the real pointer, so only where nobody is working. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { begin, check, colours, failed, until, wait } from './kit.mjs';
+import { begin, check, colours, failed, settings, until, wait } from './kit.mjs';
 
 const [exe, out] = process.argv.slice(2, 4).map(p => path.resolve(p));
 fs.mkdirSync(out, { recursive: true });
@@ -76,13 +76,7 @@ try {
     check('it is remembered as one that fills a screen', kept?.length === 1 && !!kept[0].name, kept);
 
     /* chosen in the panel, as you would */
-    await page.run(() => pixelMascots.store.show('cobble', 'settings'));
-    await wait(1200);
-    await page.run(() => {
-      [...document.querySelectorAll('.pxm-panel summary, .pxm-panel button')]
-        .find(b => b.textContent.trim().startsWith('Places'))
-        ?.click();
-    });
+    await settings(page, 'cobble', 'where');
     await wait(600);
     const { id, name } = await mine();
     const pressed = await page.run(name => {

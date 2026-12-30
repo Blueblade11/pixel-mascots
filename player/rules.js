@@ -8,6 +8,7 @@ import { cleanBonds, cleanTies, sortOut } from './ties.js';
 import { cleanStory, mergeStory } from './story.js';
 import { SLOTS, fits, pieces } from './wear.js';
 
+import { cleanKept } from './looks.js';
 export { SLOTS, fits, has, isOn, pieces, putOn } from './wear.js';
 
 export const MAX_THINGS = 8,
@@ -39,6 +40,11 @@ export const DEFAULTS = {
   stories: true, // a story in small parts, where the host has it, see story.js
   quietFrom: '',
   quietTo: '',
+  hushTill: 0, // quiet for a while, until this time
+  looks: {}, // what you keep of them, see looks.js: { mascot: [{ wear, colour, back }] }
+  daily: {}, // who puts on something else every day, and the day it last did
+  groups: [], // [{ name, pets }]
+  favs: [], // buttons of the panel, as `kind:id`
   bubbles: true,
   eyes: true,
   through: false,
@@ -133,6 +139,8 @@ export function cleanSettings(raw, { ids, places, defaults = {}, fresh = [] }) {
   if (Number.isFinite(s.volume)) out.volume = clamp(Math.round(s.volume), 0, MAX_VOLUME);
   if (typeof s.rival === 'string' && /^[a-z]{0,20}$/.test(s.rival)) out.rival = s.rival;
   for (const k of ['quietFrom', 'quietTo']) if (isTime(s[k])) out[k] = s[k];
+  if (Number.isFinite(s.hushTill) && s.hushTill > 0) out.hushTill = s.hushTill;
+  Object.assign(out, cleanKept(s));
   if (s.post && typeof s.post === 'object' && /^[\w.+-]{1,40}$/.test(s.post.v))
     out.post = {
       v: s.post.v,
@@ -240,6 +248,11 @@ export const priceOf = (thing, dear = false) => {
 export const byRarity = list =>
   [...list].sort((a, b) => !!a.rarity - !!b.rarity || TIERS.indexOf(rarityOf(a)) - TIERS.indexOf(rarityOf(b)));
 export const keyOf = (kind, id) => `${kind}:${id}`;
+/* the snack it has most of, for when everybody is fed at once */
+export const mostOf = (pack, own, settings) =>
+  pack.foods
+    .filter(f => bought('foods', f, own, settings) && own.snacks[f.id] > 0)
+    .sort((x, y) => own.snacks[y.id] - own.snacks[x.id])[0];
 export const bought = (kind, thing, own, settings) =>
   keyOf(kind, thing.id) in own.bought || (!thing.reward && (settings.unlocked || !priceOf(thing)));
 /* A reward (`reward: '<award>'`) is given for something you did on the page they live on, and can't be had any other way.
@@ -276,8 +289,11 @@ export function inQuietHours(s, d) {
     b = minutes(s.quietTo);
   return a < b ? n >= a && n < b : n >= a || n < b;
 }
+/* did you ask for quiet, for good or for a while? */
+export const hushedNow = (s, d = new Date()) => s.quiet !== 'off' || s.hushTill > d;
 /* how quiet they are right now, by hand or by the clock */
-export const quietMode = (s, d = new Date()) => (s.quiet !== 'off' ? s.quiet : inQuietHours(s, d) ? 'peek' : 'off');
+export const quietMode = (s, d = new Date()) =>
+  s.quiet !== 'off' ? s.quiet : s.hushTill > d || inQuietHours(s, d) ? 'peek' : 'off';
 export const isWinter = d => [11, 0, 1].includes(d.getMonth());
 export const seasonOf = d => (isWinter(d) ? 'winter' : ['spring', 'summer', 'autumn'][Math.floor((d.getMonth() - 2) / 3)]);
 /* the Sunday of Easter, by the usual sum */

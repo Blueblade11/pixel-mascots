@@ -65,7 +65,7 @@ export function begin({ exe, port, own, more = [], env = {} }) {
   fs.mkdirSync(path.join(data, 'mascots'), { recursive: true });
   const closed = process.env.MASCOTS_CLOSED?.split(' ') || [];
   if (closed.length) env = { ...env, PIXEL_MASCOTS_NO_KEYS: '1' };
-  fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify({ closed, ...own }));
+  fs.writeFileSync(path.join(data, 'mascots/app.json'), JSON.stringify({ language: 'en', closed, ...own }));
   const ps = linux
     ? spawn('node', [fileURLToPath(new URL('windows.mjs', import.meta.url)), dir], { stdio: 'inherit' })
     : mac
@@ -295,6 +295,21 @@ export async function cost(seconds) {
   await wait(seconds * 1000);
   const [c1, m] = await ask();
   return { processor: Math.round(((c1 - c0) / ((Date.now() - t) / 1000)) * 100), memory: Math.round(m / 1048576) };
+}
+
+/* opens a page of the settings as you do it, with everything on it */
+export async function settings(page, who, id) {
+  const click = q => page.run(q => !!document.querySelector(q)?.click() || !!document.querySelector(q), q);
+  await page.run(who => pixelMascots.store.show(who, 'settings'), who);
+  await wait(300);
+  /* a page of them may still be open: then back to the list */
+  const list = () => page.run(q => !!document.querySelector(q), `.pxm-panel [data-group=${id}]`);
+  if (!(await list())) await click('.pxm-panel .pxm-head > .pxm-x:first-child');
+  await until(list, 5000);
+  await click(`.pxm-panel [data-group=${id}]`);
+  await wait(300);
+  await click('.pxm-settings .pxm-way[aria-expanded=false]');
+  await wait(300);
 }
 /* How many colours a picture of the screen has in this box: one in front of a plain window, more where somebody stands */
 export function colours(file, { x0, y0, x1, y1 }) {
