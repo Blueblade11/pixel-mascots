@@ -152,7 +152,10 @@ export function createStage({ packs, key, kept = {}, letters, density = 2, place
       if (coming.length) calm = performance.now() + 2500;
       else walk(world);
       run();
-      if (coming.length) store.set({ pets: [...store.settings.pets, coming.shift()] });
+      if (coming.length) {
+        store.set({ pets: [...store.settings.pets, coming.shift()] });
+        world.measured = 0; // the new arrival is measured against the ground it will stand on (#17)
+      }
       return scene(performance.now());
     },
     stop() {

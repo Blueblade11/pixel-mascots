@@ -1556,10 +1556,20 @@ const loadBehindAt = async () => {
               loader: 'js',
             }));
             b.onLoad({ filter: /terminal\.js$/ }, a => ({
-              contents: readFileSync(a.path, 'utf8').replace(
-                '    /* theme identity for invalidation',
-                '    ctx.__behindAt = behindAt;\n    /* theme identity for invalidation',
-              ),
+              contents: readFileSync(a.path, 'utf8')
+                .replace(
+                  '    /* theme identity for invalidation',
+                  '    ctx.__behindAt = behindAt;\n    /* theme identity for invalidation',
+                )
+                .replace(
+                  '    /* a cheap sampled fingerprint',
+                  `    ctx.__headroom = headroom;
+                   ctx.__strip = strip;
+                   ctx.__screens = screens;
+                   ctx.__setBand = b => (paintedBand = b);
+                   ctx.__stage = () => stage;
+                   /* A cheap sampled fingerprint`,
+                ),
               loader: 'js',
             }));
           },
@@ -1657,6 +1667,138 @@ test('behindAt respects the sidebar width when the panel is narrower than the sc
     assert.equal(behindAt(35), TEAL, 'b.x + b.width - 1 is inside the sidebar');
     assert.equal(behindAt(36), LOG, 'b.x + b.width is outside it');
     assert.equal(behindAt(100), LOG, 'a column past the sidebar never hits the sidebar branch');
+  } finally {
+    close();
+  }
+});
+
+/* The composer host tree with a tall friend in world.pets, so strip()/screens()/dragTop() can be checked together (#17). */
+const tallFriendCtx = (plugin, tall = 80) => {
+  globalThis.__pxmBoxes.length = 0;
+  const slots = [],
+    log = { toInts: () => [10, 10, 10, 255] },
+    ctx = {
+      renderer: {
+        width: 252,
+        height: 60,
+        resolution: { width: 80, height: 240 },
+        terminalWidth: 252,
+        terminalHeight: 60,
+        capabilities: {},
+        on() {},
+        off() {},
+        keyInput: { on() {}, off() {} },
+      },
+      storage: { store: () => [{ blocks: 'plain' }, () => {}] },
+      ui: {
+        slot: s => (slots.push(s), () => {}),
+        toast: { show() {} },
+        router: { current: () => ({ type: 'session', sessionID: 's' }) },
+      },
+      data: {
+        listen: () => () => {},
+        session: { get: () => null, family: () => [], permission: { list: () => [] }, form: { list: () => [] } },
+      },
+      client: { plugin: { list: async () => ({ data: [] }), update: async () => {} } },
+      keymap: { layer: () => {}, mode: { current: () => '' } },
+      theme: { surface: () => ({ background: { base: log } }), background: { base: log } },
+      themeMode: 'dark',
+    },
+    dispose = plugin.setup(ctx),
+    host = slots.find(s => s.prepend === 'session.composer.top').render(),
+    Box = globalThis.__pxmBoxes[0].constructor,
+    rootBox = new Box(null, { x: 0, y: 0, width: 252, height: 60, visible: true }),
+    pageBox = new Box(null, { x: 0, y: 1, width: 252, height: 58, visible: true });
+  rootBox.add(pageBox);
+  pageBox.add(host);
+  Object.assign(host.children[0], { x: 2, y: 54, width: 206, height: 1 });
+  host.children[0].renderAfter({
+    setCellWithAlphaBlending() {},
+    drawText() {},
+  });
+  const stage = ctx.__stage();
+  stage.store = {
+    world: {
+      pets: [
+        {
+          tall,
+          cell: 1,
+          high: tall,
+          pack: { moves: {} },
+          canvas: { getBoundingClientRect: () => ({ top: (54 - 1) * 4 - tall }) },
+        },
+      ],
+      screens: ctx.__screens,
+      screen(x, y) {
+        const all = this.screens?.();
+        if (!all?.length) return { x0: 0, y0: 0, x1: 252, y1: 240 };
+        const off = s => Math.hypot(Math.max(s.x0 - x, x - s.x1, 0), Math.max(s.y0 - y, y - s.y1, 0));
+        return all.reduce((a, s) => (off(s) < off(a) ? s : a));
+      },
+      view(x, y, half = 0) {
+        const v = this.screen(x, y),
+          row = (this.screens?.() || []).filter(s => s.y0 < y - half && s.y1 >= y + half);
+        for (let n = 0; n < row.length; n++)
+          for (const s of row) {
+            if (Math.abs(s.x0 - v.x1) < 2) v.x1 = s.x1;
+            if (Math.abs(s.x1 - v.x0) < 2) v.x0 = s.x0;
+          }
+        return v;
+      },
+    },
+  };
+  return { ctx, stage, close: dispose };
+};
+
+test('a tall friend above the composer band is visible without dragging (#17)', async () => {
+  const plugin = await loadBehindAt(),
+    TALL = 80,
+    { ctx, stage, close } = tallFriendCtx(plugin, TALL);
+  try {
+    const HEAD = 54,
+      grain = blockGrain('small'), // [2, 4] in plain blocks
+      ch = grain[1],
+      ground = (54 - 1) * ch, // feet on the composer row, in drawn pixels
+      oldBand = bandOf({ x: 0, y: 1, w: 252, h: 58 }, { x: 2, y: 54, w: 206 }, grain, HEAD, 0),
+      band = ctx.__strip();
+    assert.equal(oldBand.top, 39, 'the old fixed HEAD=54 band starts at row 39');
+    assert.ok(ctx.__headroom() > TALL, 'the band reaches above the tallest friend');
+    assert.ok(band.top < oldBand.top, 'the derived band is taller than the old fixed one');
+
+    /* the band the sheet was built with drives screens(), and screens() drives reach() */
+    const room = () => {
+      const surface = ctx.__screens().find(s => s.y1 >= ground);
+      return ground - stage.store.world.view((surface.x0 + surface.x1) / 2, ground).y0;
+    };
+    ctx.__setBand(oldBand);
+    const oldRoom = room();
+    ctx.__setBand(band);
+    const newRoom = room();
+    const friend = stage.store.world.pets[0];
+    assert.ok(
+      newRoom > oldRoom,
+      'screens() opens up above the composer to the tall friend’s head',
+    );
+    assert.ok(oldRoom <= friend.tall * friend.cell * 0.9, 'the old band had no room for a tall friend');
+    assert.ok(newRoom > friend.tall * friend.cell * 0.9, 'the derived band has room for a tall friend, without drag');
+
+    /* no drag: the friend’s canvas top is above the old fixed band, inside the derived band, so dragTop changes nothing */
+    const top = dragTop(band, ch, [friend.canvas.getBoundingClientRect().top]);
+    assert.equal(top, band.top, 'drag no longer flips the drawn extent for a non-dragged friend');
+    const sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED });
+    const seen = (clipTop, clipLow) => {
+      sheet.clear(252, 60, grain);
+      sheet.stamp({ w: 2 * grain[0], px: Array(ch * grain[0]).fill(RED) }, 20 * grain[0], (ground - TALL) + ch / 2);
+      const rows = [];
+      sheet.show((x, y) => rows.push(y), () => {}, NIGHT, false, { top: clipTop * ch, low: clipLow * ch });
+      return rows;
+    };
+    assert.equal(seen(oldBand.top, oldBand.low).length, 0, 'the fixed band clipped the tall friend away');
+    assert.ok(seen(top, band.low).length > 0, 'the derived band draws the tall friend whole, with no drag');
+    assert.ok(
+      seen(dragTop(oldBand, ch, [friend.canvas.getBoundingClientRect().top]), oldBand.low).length > 0,
+      'dragging used to be the only way to reveal them',
+    );
   } finally {
     close();
   }
