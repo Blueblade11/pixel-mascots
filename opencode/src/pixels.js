@@ -16,6 +16,7 @@ export function createPixels(ctx) {
     images = new Map();
   let letters = { key: '', at: new Map() }; // those built out of blocks, by cell
   let clean = null; // clean background snapshot taken in draw() before pieces are stamped (#11)
+  let cleanAt = 0; // bumped when the snapshot changes, so a dark back cannot persist across beats (#14)
   let cached = { key: '', back: null }; // whole pixels.under() result, by key (#12)
   const cell = () => {
     const r = renderer.resolution;
@@ -46,17 +47,19 @@ export function createPixels(ctx) {
   return {
     cell,
     get clean() { return clean; },
-    set clean(v) { clean = v; },
+    set clean(v) { clean = v; cleanAt++; },
     /* whether this terminal can show pictures */
     get ready() {
       return !!cell() && ['kitty', 'sixel'].includes(core.resolveImageRenderProtocol?.('auto', renderer.capabilities, true));
     },
     /* What is behind a piece of the screen: (x, y, i, j) gives the colour of cell x, y at the spot i, j of it (0 to 1).
        It is read off the screen as it was drawn last. Under a picture the colour is still there, but no letter is, so those
-       are kept in mind for as long as `key` stays the same */
+       are kept in mind for as long as `key` stays the same. `base` may be a colour or a function of the absolute cell
+       column, so the log and the sidebar can each fall back to their own surface (#14). */
     under(x0, y0, w, h, base, key) {
-      if (cached.key === key && cached.back) return cached.back;
-      if (letters.key !== key) letters = { key, at: new Map() };
+      const memo = `${cleanAt} ${key}`;
+      if (cached.key === memo && cached.back) return cached.back;
+      if (letters.key !== memo) letters = { key: memo, at: new Map() };
       const { at: known } = letters,
         seen = new Map();
       let bg = null,
@@ -95,14 +98,15 @@ export function createPixels(ctx) {
         /* then it is the colour of the theme */
       }
       const back = (x, y, i = 0, j = 0) => {
-        const n = (y0 < 0 ? y + y0 : y) * wide + x + x0;
-        if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return base;
+        const n = (y0 < 0 ? y + y0 : y) * wide + x + x0,
+          fallback = typeof base === 'function' ? base(x + x0) : base;
+        if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return fallback;
         const block = known.get(n);
         if (block?.[1] && filled(block[0], i, j)) return block[1];
-        if (!seen.has(n)) seen.set(n, colour(bg, n) || base);
+        if (!seen.has(n)) seen.set(n, colour(bg, n) || fallback);
         return seen.get(n);
       };
-      cached = { key, back };
+      cached = { key: memo, back };
       return back;
     },
     /* Cuts a sheet into pictures. under: from above. What comes back goes to show() */

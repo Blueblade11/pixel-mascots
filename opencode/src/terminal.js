@@ -20,6 +20,7 @@ import {
   messagesOf,
   pageOf,
   sidebarOf,
+  surface,
   under,
   underKey,
   visualSig,
@@ -262,32 +263,34 @@ export default Plugin.define({
        then the theme base. Throw-safe so a missing theme object never breaks the beat (#13). */
     const behind = () => {
       try {
-        const pick = c => {
-          const it = c?.toInts?.();
-          if (!it || it.length < 3) return null;
-          const [r, g, b, a] = it;
-          if ((a ?? 255) <= 250) return null;
-          return (((a ?? 255) << 24) | (b << 16) | (g << 8) | r) >>> 0;
-        };
         // nearest opaque surface behind our hosts (like terminal-panel.js ground()), then theme base.
         for (const host of [...hosts].reverse()) {
           for (let up = host?.parent; up; up = up.parent) {
-            const v = pick(up.backgroundColor);
+            const v = surface(up);
             if (v !== null) return v;
           }
         }
         const theme = typeof ctx.theme?.surface === 'function' ? ctx.theme.surface('dialog') : ctx.theme;
-        const base = pick(theme?.background?.base) ?? pick(ctx.theme?.background?.base);
-        if (base !== null) return base;
+        return surface({ backgroundColor: theme?.background?.base }) ?? surface({ backgroundColor: ctx.theme?.background?.base });
       } catch {}
       return 0xff000000;
     };
+    /* A cell past the sidebar wall sits on the sidebar's own opaque panel, not the log's near-black `behind()`
+       (#14). Used per cell wherever a transparent sprite pixel falls back to its backdrop, so the log and the
+       sidebar each get their own colour, in pictures and in blocks alike. Throw-safe like behind(). */
+    const behindAt = col => {
+      try {
+        const b = bar();
+        if (b && col >= b.x) return surface(b) ?? behind();
+      } catch {}
+      return behind();
+    };
     /* theme identity for invalidation: a theme switch changes the default bg (and the palette behind the band)
        but nothing in the old geometry/visual key moves on picture-covered cells (#10 skips them), so include the
-       theme mode + base bg so the sheet and glyph-fg cache re-bake immediately on theme change (#13) */
+       theme mode + base bg (and the sidebar surface) so the sheet and glyph-fg cache re-bake on theme change (#13, #14) */
     const themeKey = () => {
       try {
-        return `${ctx.themeMode ?? ''}:${behind()}`;
+        return `${ctx.themeMode ?? ''}:${behind()}:${behindAt(Infinity)}`;
       } catch {
         return String(ctx.themeMode ?? '');
       }
@@ -323,16 +326,16 @@ export default Plugin.define({
       }
       return src && src.width ? src : null;
     };
-    let hostBuf = null;
+    let hostBufs = []; // renderAfter node-local buffers from both hosts, so neither can be baked (#13, #14)
     /* Capture the last completed (post-composite) frame between beats (#13). The renderAfter hook's
        buffer is node-local/pre-composite (dark/cleared) and must not be baked as the sprite backdrop.
-       A rejected/absent snapshot leaves pixels.clean unset so pixels.under() falls back to theme base. */
+       A rejected/absent snapshot leaves pixels.clean unset so pixels.under() falls back to region base. */
     const captureFrame = (band, top) => {
       try {
         const full = unwrap(renderer.currentRenderBuffer);
-        const host = hostBuf;
-        hostBuf = null;
-        const clean = mergeClean(full, host, {
+        const hookBufs = hostBufs;
+        hostBufs = [];
+        const clean = mergeClean(full, hookBufs, {
           width: renderer.width,
           height: renderer.height,
           band,
@@ -341,7 +344,7 @@ export default Plugin.define({
         if (clean) pixels.clean = clean;
         else pixels.clean = null;
       } catch {
-        hostBuf = null;
+        hostBufs = [];
         pixels.clean = null;
       }
     };
@@ -353,8 +356,9 @@ export default Plugin.define({
         band = paintedBand; // the band of the sheet as it was built, not of what lies there now, so its edges do not flicker (#3)
       if (!band) return;
       try {
-        // Keep a ref to the renderAfter node-local buffer so captureFrame() can reject it (#13).
-        hostBuf = unwrap(buf) || hostBuf;
+        // Keep refs to the renderAfter node-local buffers so captureFrame() can reject them (#13, #14).
+        const own = unwrap(buf);
+        if (own) hostBufs.push(own);
       } catch {}
       const [cw, ch] = grain().map(v => v * steps()),
         wall = band.wall ? x + band.wall / grain()[0] : 0,
@@ -370,7 +374,7 @@ export default Plugin.define({
         );
         if (!covered()) sheet.words(text);
       } else
-        sheet.show(cell, text, behind(), look() === 'fine', {
+        sheet.show(cell, text, (cx, cy) => behindAt(x + cx, y + cy), look() === 'fine', {
           top: top * ch,
           low: low * ch,
           from: from ? band.wall : 0,
@@ -501,7 +505,7 @@ export default Plugin.define({
         page.y,
         page.w,
         page.h,
-        behind(),
+        behindAt,
         /* what lies under them: the messages scrolled, the sidebar moved, a window opened over all of it, and what
            was drawn behind the band — a highlight that changed recuts from fresh glyph-fg decisions (#6, #8) */
         underKey({ page, place, scrollTop: list.list?.scrollTop, covered: covered(), side: bar(), visual, theme: themeKey() }),
@@ -541,7 +545,7 @@ export default Plugin.define({
       // Sample the last completed composed frame (post-composite) before building this beat (#13).
       if (band) captureFrame(band, band.top);
       else {
-        hostBuf = null;
+        hostBufs = [];
         pixels.clean = null;
       }
       if (!band) {

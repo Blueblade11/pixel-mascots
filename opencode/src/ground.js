@@ -5,6 +5,13 @@ const solid = b => {
   const c = b.backgroundColor?.toInts?.();
   return !!c && c[3] > 250;
 };
+/* opaque surface colour in ABGR ints, as a picture backdrop expects; null when there is none of its own (#14) */
+export const surface = b => {
+  const c = b?.backgroundColor?.toInts?.();
+  if (!c || c.length < 3 || (c[3] ?? 255) <= 250) return null;
+  const [r, g, blue, a = 255] = c;
+  return (((a << 24) | (blue << 16) | (g << 8) | r) >>> 0);
+};
 /* the first box in it that has a colour of its own: a message of yours, or what a tool shows */
 const card = (b, deep = 3) => {
   if (b.visible === false) return null;
@@ -258,6 +265,11 @@ export function mergeClean(full, host, opts = {}) {
   };
   const sameBuf = (a, b) =>
     !!(a && b && (a === b || (a.bg && b.bg && a.bg === b.bg) || (a.char && b.char && a.char === b.char)));
+  /* both the main and the sidebar host render their own node-local buffers; reject a snapshot
+     that is either of them, not just the last (#13, #14) */
+  const hooks = Array.isArray(host) ? host : [host];
+  const isHook = src => hooks.some(h => sameBuf(src, h));
+  const one = Array.isArray(host) ? host.at(-1) : host;
   const take = (src, fallback, width, height, band, pageY) => {
     if (!src || !src.width) return null;
     if (width && src.width !== width) return null;
@@ -283,17 +295,17 @@ export function mergeClean(full, host, opts = {}) {
   const strict = !!(width || height || band);
 
   if (strict) {
-    // Post-composite capture (#13): only accept a full-screen frame that is not the hook buffer.
-    if (sameBuf(full, host)) return null;
+    // Post-composite capture (#13, #14): only accept a full-screen frame that is none of the hook buffers.
+    if (isHook(full)) return null;
     const snap = take(full, null, width, height, band, pageY);
     if (snap) return snap;
-    // host is the renderAfter node-local buffer; never bake it as a "clean" backdrop.
+    // host is/are the renderAfter node-local buffers; never bake them as a "clean" backdrop.
     return null;
   }
 
   // Legacy/test merge: prefer full buffer, fall back to same-width host.
   if (full && full.width) {
-    const same = host && host.width === full.width ? host : null;
+    const same = one && one.width === full.width ? one : null;
     return {
       width: full.width,
       char: copy(full.char, same?.char),
@@ -301,12 +313,12 @@ export function mergeClean(full, host, opts = {}) {
       fg: copy(full.fg, same?.fg),
     };
   }
-  if (host && host.width) {
+  if (one && one.width) {
     return {
-      width: host.width,
-      char: host.char?.slice?.() ?? host.char,
-      bg: host.bg?.slice?.() ?? host.bg,
-      fg: host.fg?.slice?.() ?? host.fg,
+      width: one.width,
+      char: one.char?.slice?.() ?? one.char,
+      bg: one.bg?.slice?.() ?? one.bg,
+      fg: one.fg?.slice?.() ?? one.fg,
     };
   }
   return null;

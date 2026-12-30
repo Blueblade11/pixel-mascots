@@ -146,14 +146,16 @@ export function createSheet({ straight, turned, ink }) {
        every pixel of its cell, as it always has (#5) */
     show(cell, text, behind, fine, clip) {
       const { top = 0, low = H, from = 0, to = W } = clip || {};
+      const base = (x, y) => (typeof behind === 'function' ? behind(x, y) : behind);
       if (CW > 1)
         for (let y = Math.max(0, top); y < low; y += CH)
           for (let x = Math.max(0, from); x < to; x += CW) {
             const l = [];
             for (let i = 0; i < 8; i++)
               l.push(px[(y + Math.floor(((i >> 1) + 0.5) * CH / 4)) * W + x + Math.floor(((i & 1) + 0.5) * CW / 2)]);
-            const c = quarters(l, behind, fine);
-            if (c) cell(Math.floor(x / CW), Math.floor(y / CH), ...c);
+            const [cx, cy] = [Math.floor(x / CW), Math.floor(y / CH)],
+              c = quarters(l, base(cx, cy), fine);
+            if (c) cell(cx, cy, ...c);
           }
       else
         for (let y = Math.max(0, top); y < low; y += CH)

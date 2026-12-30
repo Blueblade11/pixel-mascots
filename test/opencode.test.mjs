@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import { beat } from '../opencode/server.mjs';
 import { SHARED } from '../player/sound.js';
@@ -18,6 +19,7 @@ import {
   messagesOf,
   pageOf,
   sidebarOf,
+  surface,
   under,
   underKey,
   visualSig,
@@ -1352,4 +1354,167 @@ test('an empty session with no message box has no ground and nobody falls (#137)
   stage.show();
   assert.ok(!classes.has('pxm-hidden'));
   assert.equal(woke, 1, 'they come back on the new ground');
+});
+
+/* Load pixels.js with @opentui/core stubbed, so its backdrop/memo logic is testable without a terminal (#14). */
+const loadPixels = async () => {
+  const { build } = await import('esbuild'),
+    out = await build({
+      entryPoints: [fileURLToPath(new URL('../opencode/src/pixels.js', import.meta.url))],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent',
+      plugins: [
+        {
+          name: 'core',
+          setup(b) {
+            b.onResolve({ filter: /^@opentui\/core$/ }, () => ({ path: 'core', namespace: 'stub' }));
+            b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+              contents: 'export const RGBA = { fromArray: a => ({ toInts: () => [...a] }) };',
+            }));
+          },
+        },
+      ],
+    });
+  return (await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'))).createPixels;
+};
+
+test('surface gives the sidebar panel its opaque colour for the region fallback (#14)', () => {
+  const teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    clear = { toInts: () => [0, 0, 0, 0] },
+    side = { x: 118, y: 1, width: 42, height: 43, backgroundColor: teal },
+    foot = { y: 42, height: 1, parent: side };
+  assert.equal(surface(side), 0xff909020);
+  assert.equal(surface(foot), null, 'a box without its own colour has no surface');
+  assert.equal(surface({ backgroundColor: clear }), null, 'transparent is not a surface');
+  assert.equal(sidebarOf(foot), side);
+  assert.equal(surface(sidebarOf(foot)), 0xff909020);
+});
+
+test('sidebar cells fall back to the sidebar surface, not the log near-black (#14)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({
+      renderer: {
+        resolution: { width: 80, height: 240 },
+        terminalWidth: 40,
+        terminalHeight: 12,
+        capabilities: {},
+      },
+    }),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    W = 40,
+    H = 12,
+    WALL = 24,
+    bgAt = c => (c >= WALL ? [0x20, 0x90, 0x90, 255] : [10, 10, 10, 255]),
+    composed = () => {
+      const buf = {
+        width: W,
+        char: new Uint32Array(W * H).fill(65),
+        bg: new Uint8Array(W * H * 4),
+        fg: new Uint8Array(W * H * 4).fill(200),
+      };
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) buf.bg.set(bgAt(x), (y * W + x) * 4);
+      /* one real sidebar cell with its own panel tint, so the snapshot path is distinct from the fallback */
+      buf.bg.set([0x40, 0, 0x40, 255], (3 * W + 33) * 4);
+      /* the previous frame's stamped mascot: sidebar PICTURE cells whose bg was zeroed (#11) */
+      for (let y = 2; y < 8; y++)
+        for (let x = WALL + 2; x < WALL + 8; x++) {
+          const n = y * W + x;
+          buf.char[n] = 0x40000000;
+          buf.bg.fill(0, n * 4, n * 4 + 4);
+        }
+      return buf;
+    };
+  const base = col => (col >= WALL ? TEAL : LOG);
+  pixels.clean = composed();
+  const back = pixels.under(0, 1, W, H, base, 'side-fallback');
+  assert.equal(back(5, 2), LOG, 'log cells keep the log surface');
+  assert.equal(back(33, 2), 0xff400040, 'sidebar cells read the sidebar surface from the snapshot');
+  assert.equal(back(WALL + 3, 2), TEAL, 'a picture-covered sidebar cell falls back to the sidebar surface');
+  /* no snapshot: the region fallback alone has to colour each cell by its own surface */
+  pixels.clean = null;
+  const bare = pixels.under(0, 1, W, H, base, 'side-bare');
+  assert.equal(bare(5, 2), LOG);
+  assert.equal(bare(WALL + 3, 2), TEAL, 'sidebar colour still comes from the region, not the log');
+  pixels.stop();
+});
+
+test('pixels.under drops its cached backdrop when the clean snapshot changes (#14)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({
+      renderer: { resolution: { width: 40, height: 120 }, terminalWidth: 20, terminalHeight: 6, capabilities: {} },
+    }),
+    W = 20,
+    H = 6,
+    WALL = 12,
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    base = col => (col >= WALL ? TEAL : LOG),
+    make = (fill, picture) => {
+      const buf = {
+        width: W,
+        char: new Uint32Array(W * H).fill(65),
+        bg: new Uint8Array(W * H * 4),
+        fg: new Uint8Array(W * H * 4).fill(200),
+      };
+      for (let i = 0; i < W * H; i++) {
+        if (picture && i % W >= WALL) buf.char[i] = 0x40000000;
+        buf.bg.set(fill, i * 4);
+      }
+      return buf;
+    };
+  pixels.clean = make([10, 10, 10, 255], true);
+  const first = pixels.under(0, 0, W, H, base, 'memo');
+  assert.equal(first(WALL + 1, 1), TEAL, 'region fallback is used when the snapshot has no colour there');
+  assert.equal(pixels.under(0, 0, W, H, base, 'memo'), first, 'the same snapshot keeps the memo (#12)');
+  pixels.clean = make([64, 0, 64, 255], false);
+  const second = pixels.under(0, 0, W, H, base, 'memo');
+  assert.notEqual(second, first, 'a new clean snapshot invalidates the memo');
+  assert.equal(second(WALL + 1, 1), 0xff400040, 'the new snapshot is read, not the stale backdrop');
+  pixels.stop();
+});
+
+test('blocks mode uses the sidebar surface for cells past the wall (#14)', () => {
+  const NIGHT = 0xff0a0a0a,
+    TEAL = 0xff909020,
+    BLACK = 0xff000000,
+    sheet = createSheet({ straight: () => true, turned: () => null, ink: () => BLACK });
+  sheet.clear(6, 2, [2, 4]);
+  /* a black spot and a spot the colour of the sidebar: over the log near-black it is noise,
+     over the sidebar it is the sidebar surface itself, so only the black spot is drawn */
+  sheet.stamp({ w: 2, px: [BLACK, 0, TEAL, 0] }, 0, 0);
+  sheet.stamp({ w: 2, px: [BLACK, 0, TEAL, 0] }, 10, 0);
+  const seen = new Map();
+  sheet.show(
+    (x, y, char, over, under) => seen.set(x, [char, over, under]),
+    () => {},
+    (cx, cy) => (cx >= 5 ? TEAL : NIGHT),
+    false,
+  );
+  assert.equal(seen.has(0), false, 'log cell uses the log surface');
+  assert.deepEqual(seen.get(5), ['▘', BLACK, 0], 'sidebar cell uses the sidebar surface');
+});
+
+test('mergeClean rejects both host hook buffers, not just the last (#14)', () => {
+  const buf = (w, h, fill, charFill = 65) => ({
+      width: w,
+      char: new Uint32Array(w * h).fill(charFill),
+      bg: new Uint8Array(w * h * 4).fill(fill),
+      fg: new Uint8Array(w * h * 4).fill(200),
+    }),
+    main = buf(40, 12, 0, 32), // main host's full-width node-local buffer
+    side = buf(40, 1, 0, 33), // sidebar host's partial node-local buffer
+    full = buf(40, 12, 46),
+    opts = { width: 40, height: 12, band: { top: 5, low: 9, bottom: 11 }, pageY: 0 },
+    hooks = [main, side];
+  assert.ok(mergeClean(full, hooks, opts), 'a post-composite frame is accepted');
+  assert.equal(mergeClean(main, hooks, opts), null, 'the main hook buffer is rejected');
+  assert.equal(mergeClean(side, hooks, opts), null, 'the sidebar hook buffer is rejected');
+  const alias = { width: 40, char: full.char.slice(), bg: main.bg, fg: full.fg.slice() };
+  assert.equal(mergeClean(alias, hooks, opts), null, 'a snapshot sharing the main hook bg is rejected');
+  assert.ok(mergeClean(main, [side], opts), 'checking only the last hook would let the main one through');
 });

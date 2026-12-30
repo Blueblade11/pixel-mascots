@@ -17,13 +17,14 @@ sheet={clear(w,h,size,k=1){[CW,CH]=size,K=k;let[a,b]=[Math.floor(w*CW*K),Math.fl
 []},stamp({w,px:l},x0,y0){l.forEach((v,i)=>v&&dot(x0+i%w,y0+(i/w|0),typeof v=="number"?v:ink(v)))},scene(list,round){for(let q of list)if(q.kind==="picture")picture(q);else if(q.kind===
 "box"){let v=ink(q.color),n=Math.max(1,Math.ceil(q.w)),k=Math.max(1,Math.round(q.h));for(let i=0;i<n;i++)for(let j=0;j<k;j++)dot(at(q.m[4])+Math.round(q.m[0]*i+q.m[2]*j),at(q.m[5])+
 Math.round(q.m[1]*i+q.m[3]*j),v,q.o)}else q.kind==="dots"&&round?button(q):q.kind!=="shade"&&words.push(q)},show(cell,text,behind,fine,clip){let{top:top2=0,low:low2=H,from=0,to=W}=clip||
-{};if(CW>1)for(let y=Math.max(0,top2);y<low2;y+=CH)for(let x=Math.max(0,from);x<to;x+=CW){let l=[];for(let i=0;i<8;i++)l.push(px[(y+Math.floor(((i>>1)+.5)*CH/4))*W+x+Math.floor(((i&
-1)+.5)*CW/2)]);let c=quarters(l,behind,fine);c&&cell(Math.floor(x/CW),Math.floor(y/CH),...c)}else for(let y=Math.max(0,top2);y<low2;y+=CH)for(let x=Math.max(0,from);x<to;x++){let a=px[y*
-W+x],b=px[(y+1)*W+x];a?cell(x,Math.floor(y/CH),"▀",a,b):b&&cell(x,Math.floor(y/CH),"▄",b,0)}sheet.words(text)},words(text){for(let q of words){let y=Math.round(q.y/CH),x=Math.round(
-q.x/CW);if(q.kind==="say"){let wide=Math.max(...q.lines.map(l=>l.length));x=Math.max(0,Math.min(W/CW-wide-2,x)),q.lines.forEach((l,i)=>text(x,y+i,` ${l.padEnd(wide)} `,INK2,PAPER,!!q.
-press))}else q.kind==="word"?text(x,y,q.text,ink(q.color),0,!0):text(...sheet.dots(q)," ··· ",INK2,PAPER,!0)}},dots:({x,y,size})=>[Math.round((x+size/2)/CW-2.5),Math.floor((y+size-
-1)/CH)],get painted(){return{w:W,h:H,px,rows:[Math.min(top,low),low]}},sum(){let a=2166136261;for(let i=top*W;i<low*W;i++)px[i]&&(a=Math.imul(a^px[i]^Math.imul(i,2654435761),16777619));
-return`${a} ${words.map(q=>[Math.round(q.x/CW),Math.round(q.y/CH),q.lines||q.text||""])}`}},INK2=ink("#2a2145"),PAPER=ink("#fffaf0");return sheet}function createGround({size,page,edge=0}){let kept=new WeakMap,element=rect=>({get pad(){let r=rect(),p=page();return r&&[r.x-p.x,p.x+p.w-r.x-r.w].map(free=>Math.max(0,edge-free)*size()[0])},
+{},base=(x,y)=>typeof behind=="function"?behind(x,y):behind;if(CW>1)for(let y=Math.max(0,top2);y<low2;y+=CH)for(let x=Math.max(0,from);x<to;x+=CW){let l=[];for(let i=0;i<8;i++)l.push(
+px[(y+Math.floor(((i>>1)+.5)*CH/4))*W+x+Math.floor(((i&1)+.5)*CW/2)]);let[cx,cy]=[Math.floor(x/CW),Math.floor(y/CH)],c=quarters(l,base(cx,cy),fine);c&&cell(cx,cy,...c)}else for(let y=Math.
+max(0,top2);y<low2;y+=CH)for(let x=Math.max(0,from);x<to;x++){let a=px[y*W+x],b=px[(y+1)*W+x];a?cell(x,Math.floor(y/CH),"▀",a,b):b&&cell(x,Math.floor(y/CH),"▄",b,0)}sheet.words(
+text)},words(text){for(let q of words){let y=Math.round(q.y/CH),x=Math.round(q.x/CW);if(q.kind==="say"){let wide=Math.max(...q.lines.map(l=>l.length));x=Math.max(0,Math.min(W/CW-wide-
+2,x)),q.lines.forEach((l,i)=>text(x,y+i,` ${l.padEnd(wide)} `,INK2,PAPER,!!q.press))}else q.kind==="word"?text(x,y,q.text,ink(q.color),0,!0):text(...sheet.dots(q)," ··· ",INK2,PAPER,
+!0)}},dots:({x,y,size})=>[Math.round((x+size/2)/CW-2.5),Math.floor((y+size-1)/CH)],get painted(){return{w:W,h:H,px,rows:[Math.min(top,low),low]}},sum(){let a=2166136261;for(let i=top*
+W;i<low*W;i++)px[i]&&(a=Math.imul(a^px[i]^Math.imul(i,2654435761),16777619));return`${a} ${words.map(q=>[Math.round(q.x/CW),Math.round(q.y/CH),q.lines||q.text||""])}`}},INK2=ink("#\
+2a2145"),PAPER=ink("#fffaf0");return sheet}function createGround({size,page,edge=0}){let kept=new WeakMap,element=rect=>({get pad(){let r=rect(),p=page();return r&&[r.x-p.x,p.x+p.w-r.x-r.w].map(free=>Math.max(0,edge-free)*size()[0])},
 get isConnected(){return!!rect()},contains:()=>!1,getBoundingClientRect(){let[cw,ch]=size(),r=rect(),p=page(),[left,top]=[(r.x-p.x)*cw,(r.y-p.y)*ch];return{left,top,right:left+r.w*
 cw,bottom:top+r.h*ch,width:r.w*cw,height:r.h*ch}}});return{element,of(b){return kept.has(b)||kept.set(b,element(()=>b.isDestroyed?null:{x:b.x,y:b.y,w:b.width,h:b.height})),kept.get(
 b)}}}function depths(page,box,foot,least){let end=foot?foot.x:page.x+page.w,low=page.y+page.h,[a,b]=[box.x-page.x<least?page.x:box.x,end-box.x-box.w<least?end:box.x+box.w];return[{
