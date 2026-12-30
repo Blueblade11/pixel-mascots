@@ -276,12 +276,17 @@ export default Plugin.define({
       return 0xff000000;
     };
     /* A cell past the sidebar wall sits on the sidebar's own opaque panel, not the log's near-black `behind()`
-       (#14). Used per cell wherever a transparent sprite pixel falls back to its backdrop, so the log and the
-       sidebar each get their own colour, in pictures and in blocks alike. Throw-safe like behind(). */
-    const behindAt = col => {
+       (#14). A cell in the log above the composer boundary sits on the log/theme background, not the composer's
+       dark surface — the composer is the nearest opaque ancestor but is visually below that row (#18). The bar()
+       x-range guard stays first so sidebar columns are unchanged. Throw-safe like behind(). */
+    const behindAt = (col, row) => {
       try {
         const b = bar();
         if (b && col >= b.x && col < b.x + b.width) return surface(b) ?? behind();
+        if (Number.isFinite(row)) {
+          const top = place?.y ?? (page && paintedBand ? page.y + paintedBand.top : undefined);
+          if (Number.isFinite(top) && row < top) return (surface({ backgroundColor: ctx.theme?.background?.base }) ?? behind());
+        }
       } catch {}
       return behind();
     };

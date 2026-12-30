@@ -99,7 +99,8 @@ export function createPixels(ctx) {
       }
       const back = (x, y, i = 0, j = 0) => {
         const n = (y0 < 0 ? y + y0 : y) * wide + x + x0,
-          fallback = typeof base === 'function' ? base(x + x0) : base;
+          row = y + y0,
+          fallback = typeof base === 'function' ? base(x + x0, row) : base;
         if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return fallback;
         const block = known.get(n);
         if (block?.[1] && filled(block[0], i, j)) return block[1];

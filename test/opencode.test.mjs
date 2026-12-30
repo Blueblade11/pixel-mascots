@@ -1558,7 +1558,9 @@ const loadBehindAt = async () => {
             b.onLoad({ filter: /terminal\.js$/ }, a => ({
               contents: readFileSync(a.path, 'utf8').replace(
                 '    /* theme identity for invalidation',
-                '    ctx.__behindAt = behindAt;\n    /* theme identity for invalidation',
+                `    ctx.__behindAt = behindAt;
+    ctx.__state = { setPlace(v) { place = v; }, setPaintedBand(v) { paintedBand = v; } };
+    /* theme identity for invalidation`,
               ),
               loader: 'js',
             }));
@@ -1577,7 +1579,7 @@ const loadBehindAt = async () => {
 
 /* Build enough of OpenCode's box tree for bar() and behind() to resolve: a log surface holding the message-box
    host, and an opaque sidebar panel holding the sidebar host. */
-const behindAtCtx = (plugin, [x, width], log, teal) => {
+const behindAtCtx = (plugin, [x, width], log, teal, opt = {}) => {
   globalThis.__pxmBoxes.length = 0;
   const slots = [],
     ctx = {
@@ -1604,7 +1606,7 @@ const behindAtCtx = (plugin, [x, width], log, teal) => {
       },
       client: { plugin: { list: async () => ({ data: [] }), update: async () => {} } },
       keymap: { layer: () => {}, mode: { current: () => '' } },
-      theme: { surface: () => ({ background: { base: log } }), background: { base: log } },
+      theme: { surface: () => ({ background: { base: opt.base ?? log } }), background: { base: opt.base ?? log } },
       themeMode: 'dark',
     },
     dispose = plugin.setup(ctx),
@@ -1613,11 +1615,12 @@ const behindAtCtx = (plugin, [x, width], log, teal) => {
     flat = find('sidebar.footer').render(),
     Box = globalThis.__pxmBoxes[0].constructor,
     barBox = new Box(null, { x, y: 1, width, height: 43, backgroundColor: teal, visible: true }),
-    logBox = new Box(null, { x: 0, y: 1, width: x, height: 43, backgroundColor: log, visible: true });
+    logBox = new Box(null, { x: 0, y: 1, width: x, height: 43, backgroundColor: opt.composer ?? log, visible: true });
   host.parent = logBox;
   flat.parent = barBox;
   return {
     behindAt: ctx.__behindAt,
+    state: ctx.__state,
     close() {
       dispose();
     },
@@ -1657,6 +1660,44 @@ test('behindAt respects the sidebar width when the panel is narrower than the sc
     assert.equal(behindAt(35), TEAL, 'b.x + b.width - 1 is inside the sidebar');
     assert.equal(behindAt(36), LOG, 'b.x + b.width is outside it');
     assert.equal(behindAt(100), LOG, 'a column past the sidebar never hits the sidebar branch');
+  } finally {
+    close();
+  }
+});
+
+test('behindAt uses the log background above the composer and the composer surface inside it (#18)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    COMPOSER = 0xff202020,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    composer = { toInts: () => [0x20, 0x20, 0x20, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer, base: log });
+  try {
+    state.setPlace({ x: 0, y: 50, w: 200, h: 5 });
+    assert.equal(behindAt(20, 40), LOG, 'log rows above the composer use the log/theme background');
+    assert.equal(behindAt(20, 49), LOG, 'the row just above the composer stays on the log background');
+    assert.equal(behindAt(20, 50), COMPOSER, 'the composer top row keeps the composer surface');
+    assert.equal(behindAt(20, 55), COMPOSER, 'rows inside the composer keep the composer surface');
+    assert.equal(behindAt(230, 40), TEAL, 'sidebar columns above the composer still use the sidebar surface');
+  } finally {
+    close();
+  }
+});
+
+test('behindAt falls back to the composer surface when row or composer boundary is unknown (#18)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    COMPOSER = 0xff202020,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    composer = { toInts: () => [0x20, 0x20, 0x20, 255] },
+    { behindAt, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer, base: log });
+  try {
+    assert.equal(behindAt(20), COMPOSER, 'no row keeps the existing composer fallback');
+    assert.equal(behindAt(20, Number.NaN), COMPOSER, 'non-finite rows keep the existing composer fallback');
   } finally {
     close();
   }
