@@ -281,7 +281,7 @@ export default Plugin.define({
     const behindAt = col => {
       try {
         const b = bar();
-        if (b && col >= b.x) return surface(b) ?? behind();
+        if (b && col >= b.x && col < b.x + b.width) return surface(b) ?? behind();
       } catch {}
       return behind();
     };

@@ -422,8 +422,8 @@ id)?.length)},onMoment:kind=>stage.moment(kind)}),ends=[ctx.data.listen(({detail
 off(name,fn))};on("focus",()=>focused=!0),on("blur",()=>focused=!1);let key=k=>{k.eventType!=="release"&&!panel.open&&stage.typing()};renderer.keyInput.on("keypress",key),ends.push(
 ()=>renderer.keyInput.off("keypress",key));let behind=()=>{try{for(let host2 of[...hosts].reverse())for(let up=host2?.parent;up;up=up.parent){let v=surface(up);if(v!==null)return v}
 let theme=typeof ctx.theme?.surface=="function"?ctx.theme.surface("dialog"):ctx.theme;return surface({backgroundColor:theme?.background?.base})??surface({backgroundColor:ctx.theme?.
-background?.base})}catch{}return 4278190080},behindAt=col=>{try{let b=bar();if(b&&col>=b.x)return surface(b)??behind()}catch{}return behind()},themeKey=()=>{try{return`${ctx.themeMode??
-""}:${behind()}:${behindAt(1/0)}`}catch{return String(ctx.themeMode??"")}},strip=()=>bandOf(page,place,grain(),HEAD*(size()==="tiny"?1:unitOf(size())),bar()?.x||0),sample=(band,top)=>{
+background?.base})}catch{}return 4278190080},behindAt=col=>{try{let b=bar();if(b&&col>=b.x&&col<b.x+b.width)return surface(b)??behind()}catch{}return behind()},themeKey=()=>{try{return`${ctx.
+themeMode??""}:${behind()}:${behindAt(1/0)}`}catch{return String(ctx.themeMode??"")}},strip=()=>bandOf(page,place,grain(),HEAD*(size()==="tiny"?1:unitOf(size())),bar()?.x||0),sample=(band,top)=>{
 try{let wall=band.wall?page.x+band.wall/grain()[0]:0,buf=pixels.clean;return buf?visualSig(buf,page,band,top,wall):""}catch{return""}},unwrap=target=>{let src=target;if(src&&typeof src.
 withBuffers=="function"){let inner=null;try{src.withBuffers(b=>{inner=b})}catch{}inner&&(src=inner)}return src&&src.width?src:null},hostBufs=[],captureFrame=(band,top)=>{try{let full=unwrap(
 renderer.currentRenderBuffer),hookBufs=hostBufs;hostBufs=[];let clean=mergeClean(full,hookBufs,{width:renderer.width,height:renderer.height,band,pageY:page?.y||0});clean?pixels.clean=

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import { beat } from '../opencode/server.mjs';
 import { SHARED } from '../player/sound.js';
@@ -1517,4 +1517,147 @@ test('mergeClean rejects both host hook buffers, not just the last (#14)', () =>
   const alias = { width: 40, char: full.char.slice(), bg: main.bg, fg: full.fg.slice() };
   assert.equal(mergeClean(alias, hooks, opts), null, 'a snapshot sharing the main hook bg is rejected');
   assert.ok(mergeClean(main, [side], opts), 'checking only the last hook would let the main one through');
+});
+
+/* Load terminal.js's setup with @opentui/core and @opencode/plugin/tui stubbed, so behindAt() can be exercised
+   against the real bar()/hosts it closes over (#15). */
+const loadBehindAt = async () => {
+  const { build } = await import('esbuild'),
+    out = await build({
+      entryPoints: [fileURLToPath(new URL('../opencode/src/terminal.js', import.meta.url))],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent',
+      plugins: [
+        {
+          name: 'stubs',
+          setup(b) {
+            b.onResolve({ filter: /^@opentui\/core$/ }, () => ({ path: 'core', namespace: 'stub' }));
+            b.onResolve({ filter: /^@opencode\/plugin\/tui$/ }, () => ({ path: 'tui', namespace: 'stub' }));
+            b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({
+              contents:
+                a.path === 'core'
+                  ? `export const RGBA={fromArray:a=>({toInts:()=>[...a]})};
+                     export const resolveImageRenderProtocol=()=>'';
+                     export class NativeImage { static fromRgba(){return {dispose(){}};} }
+                     export const boxes = globalThis.__pxmBoxes = [];
+                     export class BoxRenderable {
+                       constructor(r,o={}){Object.assign(this,o);this.parent=null;this.children=[];this.isDestroyed=false;boxes.push(this);}
+                       add(c){c.parent=this;this.children.push(c);}
+                       getChildren(){return this.children;}
+                       requestRender(){}
+                       destroy(){this.isDestroyed=true;}
+                     }
+                     export class TextRenderable extends BoxRenderable {}
+                     export class ScrollBoxRenderable extends BoxRenderable {}`
+                  : 'export const Plugin={define:x=>x};',
+              loader: 'js',
+            }));
+            b.onLoad({ filter: /terminal\.js$/ }, a => ({
+              contents: readFileSync(a.path, 'utf8').replace(
+                '    /* theme identity for invalidation',
+                '    ctx.__behindAt = behindAt;\n    /* theme identity for invalidation',
+              ),
+              loader: 'js',
+            }));
+          },
+        },
+      ],
+    }),
+    bundle = fileURLToPath(new URL('.t021-bundle.mjs', import.meta.url));
+  writeFileSync(bundle, out.outputFiles[0].text);
+  try {
+    return (await import(pathToFileURL(bundle).href)).default;
+  } finally {
+    unlinkSync(bundle);
+  }
+};
+
+/* Build enough of OpenCode's box tree for bar() and behind() to resolve: a log surface holding the message-box
+   host, and an opaque sidebar panel holding the sidebar host. */
+const behindAtCtx = (plugin, [x, width], log, teal) => {
+  globalThis.__pxmBoxes.length = 0;
+  const slots = [],
+    ctx = {
+      renderer: {
+        width: 252,
+        height: 60,
+        resolution: { width: 80, height: 240 },
+        terminalWidth: 252,
+        terminalHeight: 60,
+        capabilities: {},
+        on() {},
+        off() {},
+        keyInput: { on() {}, off() {} },
+      },
+      storage: { store: () => [{}, () => {}] },
+      ui: {
+        slot: s => (slots.push(s), () => {}),
+        toast: { show() {} },
+        router: { current: () => ({ type: 'session', sessionID: 's' }) },
+      },
+      data: {
+        listen: () => () => {},
+        session: { get: () => null, family: () => [], permission: { list: () => [] }, form: { list: () => [] } },
+      },
+      client: { plugin: { list: async () => ({ data: [] }), update: async () => {} } },
+      keymap: { layer: () => {}, mode: { current: () => '' } },
+      theme: { surface: () => ({ background: { base: log } }), background: { base: log } },
+      themeMode: 'dark',
+    },
+    dispose = plugin.setup(ctx),
+    find = name => slots.find(s => (s.prepend || s.append) === name);
+  const host = find('session.composer.top').render(),
+    flat = find('sidebar.footer').render(),
+    Box = globalThis.__pxmBoxes[0].constructor,
+    barBox = new Box(null, { x, y: 1, width, height: 43, backgroundColor: teal, visible: true }),
+    logBox = new Box(null, { x: 0, y: 1, width: x, height: 43, backgroundColor: log, visible: true });
+  host.parent = logBox;
+  flat.parent = barBox;
+  return {
+    behindAt: ctx.__behindAt,
+    close() {
+      dispose();
+    },
+  };
+};
+
+test('behindAt colours only the sidebar span and gives the rest back to the log (#15)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    { behindAt, close } = behindAtCtx(plugin, [210, 42], log, teal);
+  try {
+    assert.equal(behindAt(0), LOG, 'main-log columns keep the log surface');
+    assert.equal(behindAt(209), LOG, 'the column before the sidebar is still the log');
+    assert.equal(behindAt(210), TEAL, 'the sidebar starts at b.x');
+    assert.equal(behindAt(230), TEAL, 'columns inside the sidebar use the sidebar surface');
+    assert.equal(behindAt(251), TEAL, 'the last sidebar column is included');
+    assert.equal(behindAt(252), LOG, 'past b.x + b.width the sidebar surface cannot leak');
+    assert.equal(behindAt(300), LOG, 'further right stays on the log surface');
+  } finally {
+    close();
+  }
+});
+
+test('behindAt respects the sidebar width when the panel is narrower than the screen (#15)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    { behindAt, close } = behindAtCtx(plugin, [24, 12], log, teal);
+  try {
+    assert.equal(behindAt(23), LOG);
+    assert.equal(behindAt(24), TEAL);
+    assert.equal(behindAt(35), TEAL, 'b.x + b.width - 1 is inside the sidebar');
+    assert.equal(behindAt(36), LOG, 'b.x + b.width is outside it');
+    assert.equal(behindAt(100), LOG, 'a column past the sidebar never hits the sidebar branch');
+  } finally {
+    close();
+  }
 });
