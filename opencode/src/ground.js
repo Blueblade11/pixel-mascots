@@ -246,17 +246,52 @@ export function dragTop(band, ch, tops = []) {
 }
 
 /* The clean background snapshot pixels.under() bakes transparent sprite pixels from (#11/#13).
-   The full composed render buffer carries the real terminal theme background and the sidebar/log
-   cells; the renderAfter host box buffer is the pre-stamp / framed-box source (#11) but is partial -
-   its own bg misses the theme and sidebar content (dark/zero cells), so reading it alone stamped an
-   opaque dark rect and lost the text behind the sprites. Prefer the full buffer, falling back to the
-   host (same-width arrays only) and then the host snapshot alone. Returns a fresh
-   { width, char, bg, fg } copy, or null when neither buffer is readable. */
-export function mergeClean(full, host) {
+   The composed screen buffer carries the real terminal theme background and sidebar/log cells.
+   A snapshot is only usable when it is the full post-composite frame (not the renderAfter hook's
+   node-local/pre-composite buffer): full renderer width, arrays covering the painted band, and not
+   the same buffer/object as the host hook buffer. When rejected, return null so pixels.under()
+   falls back to the theme base instead of baking a dark/cleared rect. */
+export function mergeClean(full, host, opts = {}) {
   const copy = (primary, fallback) => {
     const data = primary && primary.length ? primary : fallback;
     return data && data.slice ? data.slice() : data;
   };
+  const sameBuf = (a, b) =>
+    !!(a && b && (a === b || (a.bg && b.bg && a.bg === b.bg) || (a.char && b.char && a.char === b.char)));
+  const take = (src, fallback, width, height, band, pageY) => {
+    if (!src || !src.width) return null;
+    if (width && src.width !== width) return null;
+    const needRow = Math.max(0, (pageY || 0) + (band?.bottom ?? band?.low ?? 0) + 1);
+    const need = needRow * src.width;
+    const char = src.char?.length ?? 0;
+    const bg = src.bg?.length ?? 0;
+    if (need > 0 && (char < need || bg < need * 4)) return null;
+    if (!need && height && (char < src.width * height || bg < src.width * height * 4)) return null;
+    const same = fallback && fallback.width === src.width ? fallback : null;
+    return {
+      width: src.width,
+      char: copy(src.char, same?.char),
+      bg: copy(src.bg, same?.bg),
+      fg: copy(src.fg, same?.fg),
+    };
+  };
+
+  const width = opts.width || 0;
+  const height = opts.height || 0;
+  const band = opts.band || null;
+  const pageY = opts.pageY || 0;
+  const strict = !!(width || height || band);
+
+  if (strict) {
+    // Post-composite capture (#13): only accept a full-screen frame that is not the hook buffer.
+    if (sameBuf(full, host)) return null;
+    const snap = take(full, null, width, height, band, pageY);
+    if (snap) return snap;
+    // host is the renderAfter node-local buffer; never bake it as a "clean" backdrop.
+    return null;
+  }
+
+  // Legacy/test merge: prefer full buffer, fall back to same-width host.
   if (full && full.width) {
     const same = host && host.width === full.width ? host : null;
     return {

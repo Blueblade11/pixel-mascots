@@ -89,7 +89,8 @@ export function createPixels(ctx) {
       };
       try {
         if (clean) read(clean);
-        else renderer.currentRenderBuffer.withBuffers(b => read(b));
+        // #13: do not read renderer.currentRenderBuffer live here - during render/beat it may be the
+        // node-local pre-composite buffer (dark). No validated snapshot => fall through to theme base.
       } catch {
         /* then it is the colour of the theme */
       }

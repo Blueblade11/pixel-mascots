@@ -1238,6 +1238,36 @@ test('the clean backdrop is read from the full composed screen, with the host bu
   /* nothing readable: null, so pixels.under falls back to the theme base colour */
   assert.equal(mergeClean(null, null), null);
 });
+test('mergeClean rejects hook-local/pre-composite snapshots and accepts only a post-composite full frame (#13)', () => {
+  const buf = (w, h, fill, charFill = 65) => ({
+    width: w,
+    char: new Uint32Array(w * h).fill(charFill),
+    bg: new Uint8Array(w * h * 4).fill(fill),
+    fg: new Uint8Array(w * h * 4).fill(200),
+  });
+  const host = buf(40, 1, 0, 32); // renderAfter node-local buffer: dark/cleared, partial
+  const full = buf(40, 12, 46); // composed screen: real theme bg + log/sidebar cells
+  const band = { top: 5, low: 9, bottom: 11 };
+  const opts = { width: 40, height: 12, band, pageY: 0 };
+
+  const ok = mergeClean(full, host, opts);
+  assert.ok(ok, 'a full composed frame is accepted');
+  assert.equal(ok.bg[0], 46, 'composed theme bg is kept');
+
+  // Same buffer object as the hook's own buffer => pre-composite; must be rejected.
+  assert.equal(mergeClean(host, host, opts), null, 'rejects snapshot that is the hook buffer object');
+  // Same underlying bg array identity also means the hook buffer.
+  const alias = { width: 40, char: full.char.slice(), bg: host.bg, fg: full.fg.slice() };
+  assert.equal(mergeClean(alias, host, opts), null, 'rejects snapshot sharing hook bg buffer');
+
+  // Wrong width / too-small coverage => cannot represent the composed band.
+  assert.equal(mergeClean(buf(30, 12, 46), host, opts), null, 'rejects wrong-width snapshot');
+  const short = { width: 40, char: new Uint32Array(40 * 2).fill(65), bg: new Uint8Array(40 * 2 * 4).fill(46), fg: new Uint8Array(40 * 2 * 4).fill(200) };
+  assert.equal(mergeClean(short, host, opts), null, 'rejects snapshot that does not cover the band');
+
+  // When rejected there is no fallback to the hook buffer (that would bake dark).
+  assert.equal(mergeClean(null, host, opts), null, 'no hook-buffer fallback in strict/post-composite mode');
+});
 test('a mascot dragged or airborne above the band renders whole (#7, #9)', () => {
   const page = { x: 0, y: 1, w: 252, h: 60 },
     place = { x: 2, y: 54, w: 206 },

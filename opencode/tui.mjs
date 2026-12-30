@@ -58,10 +58,14 @@ cells=Math.min(buf.char?.length??0,(buf.bg?.length??0)>>2),end=page.x+page.w,fir
 for(let x=x0;x<x1;x+=STRIDE)out.push(x);return x1>x0&&out[out.length-1]!==x1-1&&out.push(x1-1),out},part=(x0,x1,y1)=>{if(x0=Math.max(page.x,x0),x1=Math.max(x0,Math.min(end,x1)),x1<=
 x0)return;let cols=columns(x0,x1);for(let y=first;y<y1;y++){let row=(page.y+y)*width;if(!(row<0||row>=cells))for(let x of cols){let n=row+x;if(n<0||n>=cells)continue;let c=buf.char?.[n]??
 0;if(!(c>=PICTURE)){mix2(c);for(let k=0;k<4;k++)mix2(buf.bg?.[n*4+k]??0),mix2(buf.fg?.[n*4+k]??0)}}}};return part(page.x,wall>0?wall:end,band.low),wall>0&&part(wall,end,band.bottom),
-(sum>>>0).toString(36)}function dragTop(band,ch,tops=[]){return tops.length?Math.min(band.top,...tops.map(y=>Math.max(0,Math.floor(y/ch)))):band.top}function mergeClean(full,host){
-let copy=(primary,fallback)=>{let data=primary&&primary.length?primary:fallback;return data&&data.slice?data.slice():data};if(full&&full.width){let same=host&&host.width===full.width?
-host:null;return{width:full.width,char:copy(full.char,same?.char),bg:copy(full.bg,same?.bg),fg:copy(full.fg,same?.fg)}}return host&&host.width?{width:host.width,char:host.char?.slice?.()??
-host.char,bg:host.bg?.slice?.()??host.bg,fg:host.fg?.slice?.()??host.fg}:null}var NEVER=new Promise(()=>{});var known=1,density=()=>{let n=globalThis.devicePixelRatio;return n>0?known=n:known};var SIZES={small:1,medium:1.5,large:2,huge:3};function unitOf(size){if(size==="compact")return(unitOf("small")+unitOf("medium"))/2;let dpr=density(),n=0;for(let k in SIZES)if(n=Math.
+(sum>>>0).toString(36)}function dragTop(band,ch,tops=[]){return tops.length?Math.min(band.top,...tops.map(y=>Math.max(0,Math.floor(y/ch)))):band.top}function mergeClean(full,host,opts={}){
+let copy=(primary,fallback)=>{let data=primary&&primary.length?primary:fallback;return data&&data.slice?data.slice():data},sameBuf=(a,b)=>!!(a&&b&&(a===b||a.bg&&b.bg&&a.bg===b.bg||
+a.char&&b.char&&a.char===b.char)),take=(src,fallback,width2,height2,band2,pageY2)=>{if(!src||!src.width||width2&&src.width!==width2)return null;let need2=Math.max(0,(pageY2||0)+(band2?.
+bottom??band2?.low??0)+1)*src.width,char=src.char?.length??0,bg=src.bg?.length??0;if(need2>0&&(char<need2||bg<need2*4)||!need2&&height2&&(char<src.width*height2||bg<src.width*height2*
+4))return null;let same=fallback&&fallback.width===src.width?fallback:null;return{width:src.width,char:copy(src.char,same?.char),bg:copy(src.bg,same?.bg),fg:copy(src.fg,same?.fg)}},
+width=opts.width||0,height=opts.height||0,band=opts.band||null,pageY=opts.pageY||0;if(!!(width||height||band)){if(sameBuf(full,host))return null;let snap=take(full,null,width,height,
+band,pageY);return snap||null}if(full&&full.width){let same=host&&host.width===full.width?host:null;return{width:full.width,char:copy(full.char,same?.char),bg:copy(full.bg,same?.bg),
+fg:copy(full.fg,same?.fg)}}return host&&host.width?{width:host.width,char:host.char?.slice?.()??host.char,bg:host.bg?.slice?.()??host.bg,fg:host.fg?.slice?.()??host.fg}:null}var NEVER=new Promise(()=>{});var known=1,density=()=>{let n=globalThis.devicePixelRatio;return n>0?known=n:known};var SIZES={small:1,medium:1.5,large:2,huge:3};function unitOf(size){if(size==="compact")return(unitOf("small")+unitOf("medium"))/2;let dpr=density(),n=0;for(let k in SIZES)if(n=Math.
 max(n+1,Math.round(SIZES[k]*dpr)),k===size)break;return n/dpr}import{existsSync,readFileSync}from"node:fs";import{createRequire}from"node:module";import{fileURLToPath}from"node:url";import{compileFunction}from"node:vm";var need=createRequire(
 import.meta.url),packs=["./packs/","../opencode/packs/"].map(p=>new URL(p,import.meta.url)).find(p=>existsSync(p)),load=name=>{let filename=fileURLToPath(new URL(name,packs)),module={
 exports:{}};return compileFunction(readFileSync(filename,"utf8"),["module","exports","require"],{filename})(module,module.exports,x=>x.startsWith("./")?load(x.slice(2)):need(x)),module.
@@ -88,15 +92,15 @@ return!!cell()&&["kitty","sixel"].includes(core.resolveImageRenderProtocol?.("au
 back;letters.key!==key&&(letters={key,at:new Map});let{at:known2}=letters,seen=new Map,bg=null,wide=0,colour=(from,n)=>{let[r,g,b,a]=core.RGBA.fromArray(from.subarray(n*4,n*4+4)).toInts();
 return a>250?(255<<24|b<<16|g<<8|r)>>>0:0},read=b=>{wide=b.width;let[from,to]=[Math.max(0,y0)*wide,Math.min(b.char.length,Math.max(0,y0+h)*wide)];bg=b.bg.slice(from*4,to*4);for(let i=from;i<
 to;i++){let c=b.char[i],rel=i-from;if(c>=PICTURE2){known2.delete(rel);let off=rel*4;bg&&off+3<bg.length&&(bg[off]=0,bg[off+1]=0,bg[off+2]=0,bg[off+3]=0);continue}filled(c,0,0)===null?
-known2.delete(rel):known2.set(rel,[c,colour(b.fg,i)])}};try{clean?read(clean):renderer.currentRenderBuffer.withBuffers(b=>read(b))}catch{}let back=(x,y,i=0,j=0)=>{let n=(y0<0?y+y0:
-y)*wide+x+x0;if(!bg||n<0||n*4>=bg.length||x+x0<0||x+x0>=wide)return base;let block=known2.get(n);return block?.[1]&&filled(block[0],i,j)?block[1]:(seen.has(n)||seen.set(n,colour(bg,
-n)||base),seen.get(n))};return cached={key,back},back},cut(sheet,k,top,under2,wall){let[cw,ch]=cell();return held(sheet,k,[cw,ch],top,wall).map(([x,y,w,h])=>{let[x0,y0]=[Math.round(
-x*cw),Math.round(y*ch)],[wide,high]=[Math.round((x+w)*cw)-x0,Math.round((y+h)*ch)-y0],px=new Uint32Array(wide*high),behind=(i,j)=>{let[a,b]=[Math.min(x+w-1,Math.floor(i/cw)),Math.min(
-y+h-1,Math.floor(j/ch))];return under2(a,b,(i+.5)/cw-a,(j+.5)/ch-b)};for(let j=0;j<high;j++)for(let i=0;i<wide;i++){let a=Math.floor((x0+i)/k),b=Math.floor((y0+j-top)/k);px[j*wide+
-i]=a<sheet.w&&b>=0&&b<sheet.h&&sheet.px[b*sheet.w+a]||behind(x0+i,y0+j)}return piece(x,y,w,h,px,wide,high)})},tiles(px,w,h,tile=w){let[cw,ch]=cell(),full=Math.round(w*cw),high=Math.
-round(h*ch),out=[];for(let x=0;x<w;x+=tile){let x0=Math.round(x*cw),wide=Math.round(Math.min(w,x+tile)*cw)-x0,part=px;if(tile<w){part=new Uint32Array(wide*high);for(let y=0;y<high;y++)
-part.set(px.subarray(y*full+x0,y*full+x0+wide),y*wide)}out.push(piece(x,0,Math.min(tile,w-x),h,part,wide,high))}return out},show(buf,pieces,x,y){for(let q of pieces)fits(y+q.y,q.h,
-renderer.terminalHeight)&&buf.drawImage(image(q),x+q.x,y+q.y,q.w,q.h,q.wide,q.high)},stop(){for(let x of images.values())x.dispose();images.clear()}}}var NAMES={cave:"Lava cave",rainforest:"Rainforest",spring:"Hot spring",pond:"Village pond",harbour:"Harbour",site:"Building site",clouds:"Above the clouds",street:"Evening street",
+known2.delete(rel):known2.set(rel,[c,colour(b.fg,i)])}};try{clean&&read(clean)}catch{}let back=(x,y,i=0,j=0)=>{let n=(y0<0?y+y0:y)*wide+x+x0;if(!bg||n<0||n*4>=bg.length||x+x0<0||x+
+x0>=wide)return base;let block=known2.get(n);return block?.[1]&&filled(block[0],i,j)?block[1]:(seen.has(n)||seen.set(n,colour(bg,n)||base),seen.get(n))};return cached={key,back},back},
+cut(sheet,k,top,under2,wall){let[cw,ch]=cell();return held(sheet,k,[cw,ch],top,wall).map(([x,y,w,h])=>{let[x0,y0]=[Math.round(x*cw),Math.round(y*ch)],[wide,high]=[Math.round((x+w)*
+cw)-x0,Math.round((y+h)*ch)-y0],px=new Uint32Array(wide*high),behind=(i,j)=>{let[a,b]=[Math.min(x+w-1,Math.floor(i/cw)),Math.min(y+h-1,Math.floor(j/ch))];return under2(a,b,(i+.5)/cw-
+a,(j+.5)/ch-b)};for(let j=0;j<high;j++)for(let i=0;i<wide;i++){let a=Math.floor((x0+i)/k),b=Math.floor((y0+j-top)/k);px[j*wide+i]=a<sheet.w&&b>=0&&b<sheet.h&&sheet.px[b*sheet.w+a]||
+behind(x0+i,y0+j)}return piece(x,y,w,h,px,wide,high)})},tiles(px,w,h,tile=w){let[cw,ch]=cell(),full=Math.round(w*cw),high=Math.round(h*ch),out=[];for(let x=0;x<w;x+=tile){let x0=Math.
+round(x*cw),wide=Math.round(Math.min(w,x+tile)*cw)-x0,part=px;if(tile<w){part=new Uint32Array(wide*high);for(let y=0;y<high;y++)part.set(px.subarray(y*full+x0,y*full+x0+wide),y*wide)}
+out.push(piece(x,0,Math.min(tile,w-x),h,part,wide,high))}return out},show(buf,pieces,x,y){for(let q of pieces)fits(y+q.y,q.h,renderer.terminalHeight)&&buf.drawImage(image(q),x+q.x,
+y+q.y,q.w,q.h,q.wide,q.high)},stop(){for(let x of images.values())x.dispose();images.clear()}}}var NAMES={cave:"Lava cave",rainforest:"Rainforest",spring:"Hot spring",pond:"Village pond",harbour:"Harbour",site:"Building site",clouds:"Above the clouds",street:"Evening street",
 river:"Morning by the river",pasture:"Mountain pasture",sill:"Sunny windowsill",dunes:"Dunes at night",room:"Room",meadow:"Meadow",beach:"Beach",city:"City roof",desert:"Desert",woods:"\
 Magic forest",cabin:"Northern lights",seafloor:"Sea floor",moon:"Moon",throne:"Throne room"};var PLAIN={found:"You found a secret: {name}",badge:"Achievement: {name}",snack:"I got a snack: {name}",level:"Level {n}!",levelCoins:"Level {n}! Coins for you: {coins}",coin:"A co\
 in",coinTip:"Click to pick it up",coinToday:"Your coin for today",coinFound:"Look what I found!",wishThanks:"Thank you! This is for you.",wishTip:"Click and it happens. There is a \
@@ -413,23 +417,26 @@ e}`,toast(panel.told,"error")}panel.updating=!1}},{session}=ctx.data,current=()=
 parentOf:id=>session.get(id)?.parentID||null,waiting:()=>{let here=current();return(here?session.family(here):[]).filter(id=>session.permission.list(id)?.length||session.form.list(
 id)?.length)},onMoment:kind=>stage.moment(kind)}),ends=[ctx.data.listen(({details})=>signals.hear(details.type,details.data))],on=(name,fn)=>{renderer.on(name,fn),ends.push(()=>renderer.
 off(name,fn))};on("focus",()=>focused=!0),on("blur",()=>focused=!1);let key=k=>{k.eventType!=="release"&&!panel.open&&stage.typing()};renderer.keyInput.on("keypress",key),ends.push(
-()=>renderer.keyInput.off("keypress",key));let behind=()=>{let[r,g,b]=ctx.theme.background.base.toInts();return(b<<16|g<<8|r|4278190080)>>>0},themeKey=()=>`${ctx.themeMode??""}:${behind()}`,
-strip=()=>bandOf(page,place,grain(),HEAD*(size()==="tiny"?1:unitOf(size())),bar()?.x||0),sample=(band,top)=>{try{let wall=band.wall?page.x+band.wall/grain()[0]:0,sig="",buf=pixels.
-clean;return buf?sig=visualSig(buf,page,band,top,wall):renderer.currentRenderBuffer?.withBuffers?.(b=>{sig=visualSig(b,page,band,top,wall)}),sig}catch{return""}},draw=(buf,from=0)=>{
-let{x,y}=page,pictures=look()==="pictures",band=paintedBand;if(!band)return;try{let unwrap=target=>{let src=target;if(src&&typeof src.withBuffers=="function"){let inner=null;try{src.
-withBuffers(b=>{inner=b})}catch{}inner&&(src=inner)}return src&&src.width?src:null},clean=mergeClean(unwrap(renderer.currentRenderBuffer),unwrap(buf));clean&&(pixels.clean=clean)}catch{}
-let[cw,ch]=grain().map(v=>v*steps()),wall=band.wall?x+band.wall/grain()[0]:0,low2=from?band.bottom:band.low,top=paintedTop??band.top,[cell,text]=painter(buf,x,y,from?wall:0,{top,low:low2});
-pictures?(pixels.show(buf,pieces.filter(q=>from?q.x>=wall:!wall||q.x<wall),x,y),covered()||sheet.words(text)):sheet.show(cell,text,behind(),look()==="fine",{top:top*ch,low:low2*ch,
-from:from?band.wall:0,to:from?page.w*cw:band.wall||page.w*cw})},host=(id,find)=>()=>{let box2=new BoxRenderable4(renderer,{id:`pixel-mascots-${id}`,position:"absolute",left:0,top:0,
-width:id==="top"?"100%":1,height:1,renderAfter(buf){if(box2===hosts.at(-1)){if(place=find(box2),!place){page=null;return}page=pageOf(box2,renderer.width,renderer.height,look()==="p\
-ictures"?FREE:0),page&&draw(buf)}}});if(box2.grips=[],hosts.push(box2),id!=="top")return box2;let flat=new BoxRenderable4(renderer,{width:"100%",height:0});return flat.add(box2),flat};
-ends.push(ctx.ui.slot({prepend:"session.composer.top",render:host("top",b=>({x:b.x,y:b.y,w:b.width,h:b.height}))}),ctx.ui.slot({prepend:"prompt.footer",render:input=>input.sessionID?
-null:host("home",b=>{let up=b.parent;for(;up&&up.y>=b.y-1;)up=up.parent;return up&&{x:up.x,y:up.y,w:up.width,h:up.height}})()}),ctx.ui.slot({prepend:"sidebar.footer",render(){let box2=side=
-new BoxRenderable4(renderer,{id:"pixel-mascots-sidebar",position:"absolute",left:0,top:0,width:"100%",height:1,renderAfter(buf){box2===side&&page&&place&&bar()&&draw(buf,bar().x)}});
-box2.grips=[];let flat=new BoxRenderable4(renderer,{width:"100%",height:0});return flat.add(box2),flat}}),ctx.ui.slot({append:"sidebar.content",render:()=>care.render()}));let held2=null,
-point=(type,e,button=0)=>strip()&&stage.point(type,(e.x-page.x+.5)*grain()[0],(e.y-page.y+.5)*grain()[1],button),grip=box2=>{let g=new BoxRenderable4(renderer,{position:"absolute",
-left:0,top:0,width:1,height:1,onMouse(e){e.type!=="scroll"&&(e.type==="down"?(held2=g,point("down",e,e.button)):e.type==="up"||e.type==="drag-end"?(held2&&point("up",e,e.button),held2=
-null):e.type==="out"?held2||stage.point("out"):e.type!=="drop"&&point("move",e),e.preventDefault(),e.stopPropagation())}});return box2.add(g),box2.grips.push(g),g},lay=(box2,from=0)=>{
+()=>renderer.keyInput.off("keypress",key));let behind=()=>{try{let pick=c=>{let it=c?.toInts?.();if(!it||it.length<3)return null;let[r,g,b,a]=it;return(a??255)<=250?null:((a??255)<<
+24|b<<16|g<<8|r)>>>0};for(let host2 of[...hosts].reverse())for(let up=host2?.parent;up;up=up.parent){let v=pick(up.backgroundColor);if(v!==null)return v}let theme=typeof ctx.theme?.
+surface=="function"?ctx.theme.surface("dialog"):ctx.theme,base=pick(theme?.background?.base)??pick(ctx.theme?.background?.base);if(base!==null)return base}catch{}return 4278190080},
+themeKey=()=>{try{return`${ctx.themeMode??""}:${behind()}`}catch{return String(ctx.themeMode??"")}},strip=()=>bandOf(page,place,grain(),HEAD*(size()==="tiny"?1:unitOf(size())),bar()?.
+x||0),sample=(band,top)=>{try{let wall=band.wall?page.x+band.wall/grain()[0]:0,buf=pixels.clean;return buf?visualSig(buf,page,band,top,wall):""}catch{return""}},unwrap=target=>{let src=target;
+if(src&&typeof src.withBuffers=="function"){let inner=null;try{src.withBuffers(b=>{inner=b})}catch{}inner&&(src=inner)}return src&&src.width?src:null},hostBuf=null,captureFrame=(band,top)=>{
+try{let full=unwrap(renderer.currentRenderBuffer),host2=hostBuf;hostBuf=null;let clean=mergeClean(full,host2,{width:renderer.width,height:renderer.height,band,pageY:page?.y||0});clean?
+pixels.clean=clean:pixels.clean=null}catch{hostBuf=null,pixels.clean=null}},draw=(buf,from=0)=>{let{x,y}=page,pictures=look()==="pictures",band=paintedBand;if(!band)return;try{hostBuf=
+unwrap(buf)||hostBuf}catch{}let[cw,ch]=grain().map(v=>v*steps()),wall=band.wall?x+band.wall/grain()[0]:0,low2=from?band.bottom:band.low,top=paintedTop??band.top,[cell,text]=painter(
+buf,x,y,from?wall:0,{top,low:low2});pictures?(pixels.show(buf,pieces.filter(q=>from?q.x>=wall:!wall||q.x<wall),x,y),covered()||sheet.words(text)):sheet.show(cell,text,behind(),look()===
+"fine",{top:top*ch,low:low2*ch,from:from?band.wall:0,to:from?page.w*cw:band.wall||page.w*cw})},host=(id,find)=>()=>{let box2=new BoxRenderable4(renderer,{id:`pixel-mascots-${id}`,position:"\
+absolute",left:0,top:0,width:id==="top"?"100%":1,height:1,renderAfter(buf){if(box2===hosts.at(-1)){if(place=find(box2),!place){page=null;return}page=pageOf(box2,renderer.width,renderer.
+height,look()==="pictures"?FREE:0),page&&draw(buf)}}});if(box2.grips=[],hosts.push(box2),id!=="top")return box2;let flat=new BoxRenderable4(renderer,{width:"100%",height:0});return flat.
+add(box2),flat};ends.push(ctx.ui.slot({prepend:"session.composer.top",render:host("top",b=>({x:b.x,y:b.y,w:b.width,h:b.height}))}),ctx.ui.slot({prepend:"prompt.footer",render:input=>input.
+sessionID?null:host("home",b=>{let up=b.parent;for(;up&&up.y>=b.y-1;)up=up.parent;return up&&{x:up.x,y:up.y,w:up.width,h:up.height}})()}),ctx.ui.slot({prepend:"sidebar.footer",render(){
+let box2=side=new BoxRenderable4(renderer,{id:"pixel-mascots-sidebar",position:"absolute",left:0,top:0,width:"100%",height:1,renderAfter(buf){box2===side&&page&&place&&bar()&&draw(
+buf,bar().x)}});box2.grips=[];let flat=new BoxRenderable4(renderer,{width:"100%",height:0});return flat.add(box2),flat}}),ctx.ui.slot({append:"sidebar.content",render:()=>care.render()}));
+let held2=null,point=(type,e,button=0)=>strip()&&stage.point(type,(e.x-page.x+.5)*grain()[0],(e.y-page.y+.5)*grain()[1],button),grip=box2=>{let g=new BoxRenderable4(renderer,{position:"\
+absolute",left:0,top:0,width:1,height:1,onMouse(e){e.type!=="scroll"&&(e.type==="down"?(held2=g,point("down",e,e.button)):e.type==="up"||e.type==="drag-end"?(held2&&point("up",e,e.
+button),held2=null):e.type==="out"?held2||stage.point("out"):e.type!=="drop"&&point("move",e),e.preventDefault(),e.stopPropagation())}});return box2.add(g),box2.grips.push(g),g},lay=(box2,from=0)=>{
 let l=player2.hits().filter(q=>(q.x+q.w)/grain()[0]>from),[w,h]=grain(),now=`${l.map(q=>[q.x,q.y,q.w,q.h,q.dots].map(v=>v>0?Math.round(v):v))} ${page.x} ${page.y} ${box2.x} ${box2.
 y} ${[w,h]} ${look()}`;box2.laid!==now&&(box2.laid=now,l.forEach((q,i)=>{let g=box2.grips[i]||grip(box2),written=q.dots&&look()!=="pictures",[x,y]=written?sheet.dots({x:q.x+4,y:q.y+
 4,size:q.w-8}):[Math.floor(q.x/w),Math.floor(q.y/h)];g.visible=!0,g.left=page.x-box2.x+x,g.top=page.y-box2.y+y,g.width=written?5:Math.max(1,Math.ceil((q.x+q.w)/w)-x),g.height=written?
@@ -438,20 +445,20 @@ x,page.y,page.w,page.h,behind(),underKey({page,place,scrollTop:list.list?.scroll
 band.top,[,ch]=grain().map(v=>v*steps()),painted=sheet.painted,wall=band.wall?page.x+band.wall/grain()[0]:0,part=(low2,side2)=>pixels.cut({...painted,rows:[Math.max(painted.rows[0],
 top*ch),Math.min(painted.rows[1],low2*ch)]},scale()/steps(),0,back,wall).filter(q=>side2?!wall||q.x>=wall:!wall||q.x<wall);return wall?[...part(band.low,!1),...part(band.bottom,!0)]:
 part(band.low,!1)},beat=()=>{let t0=performance.now();hosts=hosts.filter(b=>!b.isDestroyed);let box2=hosts.at(-1),moves=!1;box2||(place=null),side?.isDestroyed&&(side=null),box2&&!place&&
-box2.requestRender(),box2&&t0-foundAt>FIND&&(foundAt=t0,list=messagesOf(box2));let msgs=list,band=box2?strip():null;if(!band)paintedBand=null,paintedTop=null,(page||place||pieces.length||
-seen||last)&&(page=null,place=null,pieces=[],seen=last="",moves=!0),hidden||(hidden=!0,stage.hide());else{hidden&&(hidden=!1,stage.show()),paintedBand=band,stage.state(signals.read());
-let cells=grain();stage.letters(letters()),stage.density(steps());let list2=stage.beat({width:Math.floor(page.w*cells[0]),height:Math.floor(page.h*cells[1]),focused});paintedTop=dragTop(
-band,cells[1],(stage.store?.world?.pets||[]).filter(p=>p.held||p.air).map(p=>p.canvas.getBoundingClientRect().top));let pictures=look()==="pictures",visual=pictures&&!covered()?sample(
-band,paintedTop):"",now=bandKey({sign:player2.sign(list2,steps()),page,place,look:look(),covered:covered(),cells,band:{...band,top:paintedTop},scrollTop:msgs.list?.scrollTop,side:bar(),
-visual,theme:themeKey()});if(now!==seen){seen=now,paintedAt=t0,sheet.clear(page.w,page.h,cells,steps()),sheet.scene(list2,look()==="pictures"),pieces=look()==="pictures"&&!covered()?
-cut(visual):[];let looks=`${sheet.sum()} ${page.y} ${place.x} ${place.y} ${look()} ${band.top} ${band.low} ${band.bottom} ${band.wall} ${pieces.map(q=>[q.x,q.y,q.key])}`;moves=looks!==
-last,last=looks}lay(box2),side&&lay(side,bar()?.x||0),(moves||pictures&&pieces.length)&&box2.requestRender(),!stored.greeted&&stage.store&&!stored.settings?.pets?.length&&(store(d=>d.
-greeted=!0),panel.show("care"))}!slides&&stage.store?.world&&(slides=player2.createSlides({store:stage.store,t:say,dir:folder(void 0,void 0,"terminal-book")})),news&&stage.store?.world&&
-(hearNews(stage.store,news),news=null),moves=panel.beat()||moves,care.beat(),saved&&t0-keptAt>1e3&&keep(),moves&&(movedAt=t0);let took=performance.now()-t0;gone||(timer=setTimeout(
-turn,Math.max(5,took,(t0-movedAt<CALM?BEAT:stage.store?.settings.on===!1?AWAY2:REST)-took)))},turn=()=>{try{beat()}catch(e){gone=!0,ctx.ui.toast.show({title:"Pixel mascots",message:`\
-They stopped: ${e?.message||e}`,variant:"warning"})}},keep=()=>{let now=saved;return saved=null,keptAt=performance.now(),store(d=>void Object.assign(d,now))};return timer=setTimeout(
-turn,BEAT),ctx.keymap.layer(()=>({mode:"global",commands:[{id:"pixel-mascots.panel",title:"Pixel mascots",description:"Feed them, dress them up, and their settings",group:"Pixel ma\
-scots",palette:!0,slash:{name:"mascots"},run:()=>panel.show()},{id:"pixel-mascots.feed",title:"Feed the mascots",description:"Everybody who is here gets a snack",group:"Pixel masco\
-ts",palette:!0,slash:{name:"feed"},run(){care.feed()||ctx.ui.toast.show({title:"Pixel mascots",message:stage.store?.settings.on===!1?"All of them are away. /mascots brings them bac\
-k.":"No snacks left. Finished answers earn more.",variant:"info"})}}]})),()=>{gone=!0,clearTimeout(timer),clearTimeout(newsTimer),saved&&keep();for(let end of ends)end?.();for(let b of hosts)
-b.isDestroyed||b.destroy();slides?.stop(),stage.stop(),pixels.stop()}}});export{terminal_default as default};
+box2.requestRender(),box2&&t0-foundAt>FIND&&(foundAt=t0,list=messagesOf(box2));let msgs=list,band=box2?strip():null;if(band?captureFrame(band,band.top):(hostBuf=null,pixels.clean=null),
+!band)paintedBand=null,paintedTop=null,(page||place||pieces.length||seen||last)&&(page=null,place=null,pieces=[],seen=last="",moves=!0),hidden||(hidden=!0,stage.hide());else{hidden&&
+(hidden=!1,stage.show()),paintedBand=band,stage.state(signals.read());let cells=grain();stage.letters(letters()),stage.density(steps());let list2=stage.beat({width:Math.floor(page.
+w*cells[0]),height:Math.floor(page.h*cells[1]),focused});paintedTop=dragTop(band,cells[1],(stage.store?.world?.pets||[]).filter(p=>p.held||p.air).map(p=>p.canvas.getBoundingClientRect().
+top));let pictures=look()==="pictures",visual=pictures&&!covered()?sample(band,paintedTop):"",now=bandKey({sign:player2.sign(list2,steps()),page,place,look:look(),covered:covered(),
+cells,band:{...band,top:paintedTop},scrollTop:msgs.list?.scrollTop,side:bar(),visual,theme:themeKey()});if(now!==seen){seen=now,paintedAt=t0,sheet.clear(page.w,page.h,cells,steps()),
+sheet.scene(list2,look()==="pictures"),pieces=look()==="pictures"&&!covered()?cut(visual):[];let looks=`${sheet.sum()} ${page.y} ${place.x} ${place.y} ${look()} ${band.top} ${band.
+low} ${band.bottom} ${band.wall} ${pieces.map(q=>[q.x,q.y,q.key])}`;moves=looks!==last,last=looks}lay(box2),side&&lay(side,bar()?.x||0),(moves||pictures&&pieces.length)&&box2.requestRender(),
+!stored.greeted&&stage.store&&!stored.settings?.pets?.length&&(store(d=>d.greeted=!0),panel.show("care"))}!slides&&stage.store?.world&&(slides=player2.createSlides({store:stage.store,
+t:say,dir:folder(void 0,void 0,"terminal-book")})),news&&stage.store?.world&&(hearNews(stage.store,news),news=null),moves=panel.beat()||moves,care.beat(),saved&&t0-keptAt>1e3&&keep(),
+moves&&(movedAt=t0);let took=performance.now()-t0;gone||(timer=setTimeout(turn,Math.max(5,took,(t0-movedAt<CALM?BEAT:stage.store?.settings.on===!1?AWAY2:REST)-took)))},turn=()=>{try{
+beat()}catch(e){gone=!0,ctx.ui.toast.show({title:"Pixel mascots",message:`They stopped: ${e?.message||e}`,variant:"warning"})}},keep=()=>{let now=saved;return saved=null,keptAt=performance.
+now(),store(d=>void Object.assign(d,now))};return timer=setTimeout(turn,BEAT),ctx.keymap.layer(()=>({mode:"global",commands:[{id:"pixel-mascots.panel",title:"Pixel mascots",description:"\
+Feed them, dress them up, and their settings",group:"Pixel mascots",palette:!0,slash:{name:"mascots"},run:()=>panel.show()},{id:"pixel-mascots.feed",title:"Feed the mascots",description:"\
+Everybody who is here gets a snack",group:"Pixel mascots",palette:!0,slash:{name:"feed"},run(){care.feed()||ctx.ui.toast.show({title:"Pixel mascots",message:stage.store?.settings.on===
+!1?"All of them are away. /mascots brings them back.":"No snacks left. Finished answers earn more.",variant:"info"})}}]})),()=>{gone=!0,clearTimeout(timer),clearTimeout(newsTimer),
+saved&&keep();for(let end of ends)end?.();for(let b of hosts)b.isDestroyed||b.destroy();slides?.stop(),stage.stop(),pixels.stop()}}});export{terminal_default as default};

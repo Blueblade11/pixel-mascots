@@ -258,32 +258,91 @@ export default Plugin.define({
     renderer.keyInput.on('keypress', key);
     ends.push(() => renderer.keyInput.off('keypress', key));
 
+    /* the colour the mascots sit on: prefer the nearest real background the terminal painted (surface/parent),
+       then the theme base. Throw-safe so a missing theme object never breaks the beat (#13). */
     const behind = () => {
-      const [r, g, b] = ctx.theme.background.base.toInts();
-      return ((b << 16) | (g << 8) | r | 0xff000000) >>> 0;
+      try {
+        const pick = c => {
+          const it = c?.toInts?.();
+          if (!it || it.length < 3) return null;
+          const [r, g, b, a] = it;
+          if ((a ?? 255) <= 250) return null;
+          return (((a ?? 255) << 24) | (b << 16) | (g << 8) | r) >>> 0;
+        };
+        // nearest opaque surface behind our hosts (like terminal-panel.js ground()), then theme base.
+        for (const host of [...hosts].reverse()) {
+          for (let up = host?.parent; up; up = up.parent) {
+            const v = pick(up.backgroundColor);
+            if (v !== null) return v;
+          }
+        }
+        const theme = typeof ctx.theme?.surface === 'function' ? ctx.theme.surface('dialog') : ctx.theme;
+        const base = pick(theme?.background?.base) ?? pick(ctx.theme?.background?.base);
+        if (base !== null) return base;
+      } catch {}
+      return 0xff000000;
     };
     /* theme identity for invalidation: a theme switch changes the default bg (and the palette behind the band)
        but nothing in the old geometry/visual key moves on picture-covered cells (#10 skips them), so include the
        theme mode + base bg so the sheet and glyph-fg cache re-bake immediately on theme change (#13) */
-    const themeKey = () => `${ctx.themeMode ?? ''}:${behind()}`;
+    const themeKey = () => {
+      try {
+        return `${ctx.themeMode ?? ''}:${behind()}`;
+      } catch {
+        return String(ctx.themeMode ?? '');
+      }
+    };
     /* the strip of the page that is theirs, from the top of the message box up to their height. unitOf knows no 'tiny' —
        it would fall through to huge — so tiny keeps small's unit and its band shrinks with its own grain (#4) */
     const strip = () => bandOf(page, place, grain(), HEAD * (size() === 'tiny' ? 1 : unitOf(size())), bar()?.x || 0);
-    /* a cheap sampled fingerprint of what OpenCode has drawn behind the band, as the screen holds it now (#8) */
+    /* a cheap sampled fingerprint of what OpenCode has drawn behind the band (#8).
+       Prefer the validated post-composite snapshot (pixels.clean). Never sample the renderAfter hook
+       buffer (node-local/pre-composite, #13) — if no clean snapshot exists, return '' so the key
+       degrades to geometry/theme only rather than fingerprinting a dark buffer. */
     const sample = (band, top) => {
       try {
         const wall = band.wall ? page.x + band.wall / grain()[0] : 0;
-        let sig = '';
         const buf = pixels.clean;
-        if (buf) sig = visualSig(buf, page, band, top, wall);
-        else
-          renderer.currentRenderBuffer?.withBuffers?.(b => {
-            sig = visualSig(b, page, band, top, wall);
-          });
-        return sig;
-      } catch {
-        /* nothing to read: the geometry key alone, as it was */
+        if (buf) return visualSig(buf, page, band, top, wall);
         return '';
+      } catch {
+        return '';
+      }
+    };
+
+    const unwrap = target => {
+      let src = target;
+      if (src && typeof src.withBuffers === 'function') {
+        let inner = null;
+        try {
+          src.withBuffers(b => {
+            inner = b;
+          });
+        } catch {}
+        if (inner) src = inner;
+      }
+      return src && src.width ? src : null;
+    };
+    let hostBuf = null;
+    /* Capture the last completed (post-composite) frame between beats (#13). The renderAfter hook's
+       buffer is node-local/pre-composite (dark/cleared) and must not be baked as the sprite backdrop.
+       A rejected/absent snapshot leaves pixels.clean unset so pixels.under() falls back to theme base. */
+    const captureFrame = (band, top) => {
+      try {
+        const full = unwrap(renderer.currentRenderBuffer);
+        const host = hostBuf;
+        hostBuf = null;
+        const clean = mergeClean(full, host, {
+          width: renderer.width,
+          height: renderer.height,
+          band,
+          pageY: page?.y || 0,
+        });
+        if (clean) pixels.clean = clean;
+        else pixels.clean = null;
+      } catch {
+        hostBuf = null;
+        pixels.clean = null;
       }
     };
 
@@ -294,29 +353,8 @@ export default Plugin.define({
         band = paintedBand; // the band of the sheet as it was built, not of what lies there now, so its edges do not flicker (#3)
       if (!band) return;
       try {
-        /* #13: the renderAfter host buffer is the host box's own partial buffer - its bg misses the
-           terminal theme background and the sidebar/log content (dark/zero cells, and no sidebar
-           glyphs), so baking transparent sprite pixels from it stamped an opaque dark rect and lost
-           the text behind them. Read the full composed screen from renderer.currentRenderBuffer for
-           bg + cells (real theme bg, sidebar and log text); the host buf stays as the pre-stamp /
-           framed-box source (#11) and the fallback. This runs before pixels.show() below, so any
-           PICTURE cells here are only stale from an earlier frame; pixels.under() zeroes/ignores
-           those instead of baking our own colours (#11 self-feedback). */
-        const unwrap = target => {
-          let src = target;
-          if (src && typeof src.withBuffers === 'function') {
-            let inner = null;
-            try {
-              src.withBuffers(b => {
-                inner = b;
-              });
-            } catch {}
-            if (inner) src = inner;
-          }
-          return src && src.width ? src : null;
-        };
-        const clean = mergeClean(unwrap(renderer.currentRenderBuffer), unwrap(buf));
-        if (clean) pixels.clean = clean;
+        // Keep a ref to the renderAfter node-local buffer so captureFrame() can reject it (#13).
+        hostBuf = unwrap(buf) || hostBuf;
       } catch {}
       const [cw, ch] = grain().map(v => v * steps()),
         wall = band.wall ? x + band.wall / grain()[0] : 0,
@@ -500,6 +538,12 @@ export default Plugin.define({
       }
       const msgs = list; // the messages, before the scene below takes the name
       const band = box ? strip() : null;
+      // Sample the last completed composed frame (post-composite) before building this beat (#13).
+      if (band) captureFrame(band, band.top);
+      else {
+        hostBuf = null;
+        pixels.clean = null;
+      }
       if (!band) {
         /* no message box host on this page: they paint and fall nowhere, rather than off a stale floor (#137) */
         paintedBand = null;
