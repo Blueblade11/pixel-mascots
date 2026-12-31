@@ -25,7 +25,7 @@ import {
   underKey,
   visualSig,
 } from './ground.js';
-import { unitOf } from '../../player/util.js';
+import { density, unitOf } from '../../player/util.js';
 import { player as load } from './load.js';
 import { createSignals } from './signals.js';
 import { NOTES, hearNews, ownEntry } from './news.js';
@@ -128,6 +128,19 @@ export default Plugin.define({
       ctx.ui.toast.show({ title: 'Pixel mascots', message: `Opened in your browser: ${url}`, variant: 'info' });
     };
     for (const p of player.packs) p.loose = true; // a scene behind somebody would hide the messages
+    /* the screens of the player: one rect per depth region, from the band's top down to what lies there (#3) */
+    const screens = () => {
+      const [w, h] = grain(),
+        band = paintedBand; // the ground they stand on is the band the sheet was built for, not what lies there now (#3)
+      return band
+        ? deep().map(q => ({
+            x0: (q.x - page.x) * w,
+            y0: band.top * h,
+            x1: (q.x - page.x + q.w) * w,
+            y1: Math.min(band.bottom, Math.max(0, q.y - page.y + 1)) * h,
+          }))
+        : [];
+    };
     const stage = player.createStage({
       packs: player.packs,
       key: 'opencode-pixel-mascots',
@@ -136,18 +149,7 @@ export default Plugin.define({
       density: 1,
       still: () => false,
       clouds: false,
-      screens: () => {
-        const [w, h] = grain(),
-          band = paintedBand; // the ground they stand on is the band the sheet was built for, not what lies there now (#3)
-        return band
-          ? deep().map(q => ({
-              x0: (q.x - page.x) * w,
-              y0: band.top * h,
-              x1: (q.x - page.x + q.w) * w,
-              y1: Math.min(band.bottom, Math.max(0, q.y - page.y + 1)) * h,
-            }))
-          : [];
-      },
+      screens,
       places: [
         { id: 'box', elements: () => (place ? [box] : []) },
         { id: 'sidebar', fresh: true, elements: () => (bar() ? [foot] : []), shut: () => [true, false] },
@@ -303,9 +305,21 @@ export default Plugin.define({
         return String(ctx.themeMode ?? '');
       }
     };
-    /* the strip of the page that is theirs, from the top of the message box up to their height. unitOf knows no 'tiny' —
-       it would fall through to huge — so tiny keeps small's unit and its band shrinks with its own grain (#4) */
-    const strip = () => bandOf(page, place, grain(), HEAD * (size() === 'tiny' ? 1 : unitOf(size())), bar()?.x || 0);
+    /* How high above the message box their band has to reach: the tallest one here, whether family or visiting, so
+       friends are not clipped out before somebody is dragged (#17). HEAD keeps the old minimum for an empty house,
+       and unitOf knows no 'tiny' — it would fall through to huge — so tiny keeps small's unit (#4). */
+    const headroom = () => {
+      let high = HEAD * (size() === 'tiny' ? 1 : unitOf(size()));
+      const scale = density(); // their heights are in CSS pixels, the band is in drawn pixels
+      for (const p of stage.store?.world?.pets || []) {
+        const crest = p.pack?.moves?.fly ? p.crest : 0;
+        if (Number.isFinite(p.high)) high = Math.max(high, p.high * scale);
+        if (Number.isFinite(crest)) high = Math.max(high, crest * scale);
+      }
+      return high + grain()[1]; // one row of room, for the strict height check in reach()
+    };
+    /* the strip of the page that is theirs, from the top of the message box up to the tallest of them */
+    const strip = () => bandOf(page, place, grain(), headroom(), bar()?.x || 0);
     /* a cheap sampled fingerprint of what OpenCode has drawn behind the band (#8).
        Prefer the validated post-composite snapshot (pixels.clean). Never sample the renderAfter hook
        buffer (node-local/pre-composite, #13) — if no clean snapshot exists, return '' so the key
@@ -549,7 +563,7 @@ export default Plugin.define({
         list = messagesOf(box);
       }
       const msgs = list; // the messages, before the scene below takes the name
-      const band = box ? strip() : null;
+      let band = box ? strip() : null;
       // Sample the last completed composed frame (post-composite) before building this beat (#13).
       if (band) captureFrame(band, band.top);
       else {
@@ -582,7 +596,16 @@ export default Plugin.define({
         const cells = grain();
         stage.letters(letters());
         stage.density(steps());
+        const before = stage.store?.world?.pets?.length || 0;
         const list = stage.beat({ width: Math.floor(page.w * cells[0]), height: Math.floor(page.h * cells[1]), focused });
+        /* somebody moved in during this beat: they were measured against the band from before they arrived.
+           Forget the surfaces and rebuild the band for the whole house, so a tall friend lands inside it (#17) */
+        const world = stage.store?.world;
+        if (world && world.pets.length !== before) {
+          world.measured = 0;
+          band = strip();
+          paintedBand = band;
+        }
         /* a mascot under the pointer may be above the band: the drawing reaches its top, and no further, so it
            renders whole instead of being clipped away (#7, #9). Airborne self-motion (jump/leap/flap/fall/throw) too; grounded pets stay
            band, so the newest messages stay uncovered (#137) */
