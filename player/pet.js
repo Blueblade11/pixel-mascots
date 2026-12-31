@@ -236,6 +236,11 @@ export class Pet {
     if (Math.abs(x - this.x) > 8) await this.walk(x);
   }
   arrive() {
+    const { called } = this.friend || {};
+    if (called) {
+      Object.assign(this, { on: called.surface.key, x: called.x, y: called.surface.y, heading: '', gone: true, sink: 1 });
+      return void this.loop(this.idle());
+    }
     const s = this.fallback();
     this.on = s.key;
     this.heading = '';
@@ -332,7 +337,11 @@ export class Pet {
   wobble(k) {
     const up = 2 + 22 * k;
     this.root.animate?.(
-      [0, -up, 0, -up * 0.4, 0].map((y, i) => ({ translate: `0 ${y}px`, rotate: `${[0, 1.6, -1.6, 0.8, 0][i]}deg` })),
+      [0, -up, 0, -up * 0.4, 0].map((y, i) => ({
+        translate: `0 ${y}px`,
+        rotate: `${[0, 1.6, -1.6, 0.8, 0][i]}deg`,
+        transformOrigin: `${this.x}px ${this.y}px`, // its feet, or it would swing round the corner of the page
+      })),
       { duration: 420, easing: 'ease-out' },
     );
   }
@@ -363,6 +372,7 @@ export class Pet {
   }
   /* back to normal after whatever was interrupted */
   async recover() {
+    if (this.friend?.called?.waits) return; // it is still out of sight, until a scene has it come in
     this.size = this.flat = 1;
     this.lane = this.row = 0;
     this.player.bare = null;
@@ -426,6 +436,15 @@ export class Pet {
        shut, belongs to quiet hours alone */
     if (state === 'quiet' && !this.quietly()) return ((this.roof && this.pack.hang?.states.idle) || this.pack.states.idle)[0];
     return one((this.roof && this.pack.hang?.states[state]) || this.pack.states[state] || this.pack.states.idle);
+  }
+  /* with others waiting: one that is short by itself, if it has any. A long one would have to be hurried, and looks like it */
+  brief(state) {
+    const { pack } = this,
+      long = id => pack.total(id) / pack.fps(id),
+      all = pack.states[state] || [],
+      least = Math.max(4.5, Math.min(...all.map(long)) + 0.5),
+      short = all.filter(id => long(id) <= least);
+    return short.length ? one(short) : this.pick(state);
   }
   idle() {
     return this.pick(this.world.calm() || this.world.together?.hush?.open ? 'quiet' : 'idle');
@@ -514,7 +533,7 @@ export class Pet {
     /* the nightcap it sleeps in is still on its head */
     const next = state === 'waking' && this.pack.wakes?.[this.player.id];
     if (next) return this.play(next, { skip: true, ...o });
-    const id = this.pick(state);
+    const id = this.cast && !this.roof && BRIEF.includes(state) ? this.brief(state) : this.pick(state);
     o = this.empty(['take', 'give'].includes(state), o);
     /* with others waiting for it nobody takes a bow for seven seconds */
     if (this.cast && BRIEF.includes(state)) o = { rate: clamp(this.pack.total(id) / this.pack.fps(id) / 3.2, 1, 1.8), ...o };
@@ -830,6 +849,7 @@ export class Pet {
   }
   /* comes in as far as it was going to, but never makes you wait for a long walk */
   async enter(side = 0) {
+    if (this.friend?.called) this.friend.called.waits = false;
     const [a, b] = this.range(),
       to = clamp(this.x, a, b),
       m = this.pack.moves;
@@ -1421,6 +1441,7 @@ export class Pet {
     this.turned = now() + Math.random() * 450; // not all of them at the same instant
     if (was === 'idle') this.alert = this === this.world.pets[0];
     if (this.held || ((this.busy === 'moment' || this.busy === 'secret') && status !== 'waiting')) return;
+    if (this.world.newyear?.on && this.busy === 'group' && status !== 'waiting') return; // midnight comes first, and then it works on
     if (this.busy === 'over' && status !== 'waiting') return; // quiet hours: only when a chat needs you it comes up
     if (status === 'idle') {
       if (this.busy === 'work')
