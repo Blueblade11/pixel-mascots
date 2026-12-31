@@ -292,10 +292,13 @@ export default Plugin.define({
     };
     /* theme identity for invalidation: a theme switch changes the default bg (and the palette behind the band)
        but nothing in the old geometry/visual key moves on picture-covered cells (#10 skips them), so include the
-       theme mode + base bg (and the sidebar surface) so the sheet and glyph-fg cache re-bake on theme change (#13, #14) */
+       theme mode + base bg (and the sidebar surface) so the sheet and glyph-fg cache re-bake on theme change (#13, #14).
+       Sample behindAt on a sidebar column and past it at a row above any composer boundary, so themeKey covers every
+       colour behindAt can return: sidebar surface, log/theme base, and the opaque host surface behind() (#15, #18). */
     const themeKey = () => {
       try {
-        return `${ctx.themeMode ?? ''}:${behind()}:${behindAt(Infinity)}`;
+        const high = -1e9; // above any finite composer boundary, so behindAt's `row < top` branch is exercised
+        return `${ctx.themeMode ?? ''}:${behind()}:${behindAt(bar()?.x ?? Infinity, high)}:${behindAt(Infinity, high)}`;
       } catch {
         return String(ctx.themeMode ?? '');
       }

@@ -1559,6 +1559,8 @@ const loadBehindAt = async () => {
               contents: readFileSync(a.path, 'utf8').replace(
                 '    /* theme identity for invalidation',
                 `    ctx.__behindAt = behindAt;
+    ctx.__themeKey = (...a) => themeKey(...a);
+    ctx.__createPixels = createPixels;
     ctx.__state = { setPlace(v) { place = v; }, setPaintedBand(v) { paintedBand = v; } };
     /* theme identity for invalidation`,
               ),
@@ -1619,7 +1621,11 @@ const behindAtCtx = (plugin, [x, width], log, teal, opt = {}) => {
   host.parent = logBox;
   flat.parent = barBox;
   return {
+    ctx,
+    barBox,
     behindAt: ctx.__behindAt,
+    themeKey: ctx.__themeKey,
+    createPixels: ctx.__createPixels,
     state: ctx.__state,
     close() {
       dispose();
@@ -1698,6 +1704,44 @@ test('behindAt falls back to the composer surface when row or composer boundary 
   try {
     assert.equal(behindAt(20), COMPOSER, 'no row keeps the existing composer fallback');
     assert.equal(behindAt(20, Number.NaN), COMPOSER, 'non-finite rows keep the existing composer fallback');
+  } finally {
+    close();
+  }
+});
+
+test('themeKey covers the theme base and sidebar surface so pixels.under does not cache stale backdrop colours (#18, T024)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    NEW_TEAL = 0xff636363,
+    LOG = 0xff0a0a0a,
+    NEW_LOG = 0xffc8c8c8,
+    COMPOSER = 0xff202020,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    newTeal = { toInts: () => [0x63, 0x63, 0x63, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    newLog = { toInts: () => [200, 200, 200, 255] },
+    composer = { toInts: () => [0x20, 0x20, 0x20, 255] },
+    { ctx, barBox, behindAt, themeKey, createPixels, state, close } = behindAtCtx(plugin, [210, 42], log, teal, {
+      composer,
+      base: log,
+    });
+  try {
+    state.setPlace({ x: 0, y: 50, w: 200, h: 5 });
+    const firstKey = themeKey(),
+      px = createPixels(ctx),
+      first = px.under(0, 0, 252, 60, behindAt, firstKey);
+    assert.equal(first(20, 40), LOG, 'log rows above the composer start on the theme base');
+    assert.equal(first(20, 55), COMPOSER, 'composer rows keep the host surface');
+    assert.equal(first(230, 40), TEAL, 'sidebar columns use the sidebar surface');
+
+    // No valid clean snapshot is taken, so cleanAt stays unchanged: only themeKey can invalidate pixels.under's memo.
+    ctx.theme.background.base = newLog;
+    barBox.backgroundColor = newTeal;
+    const secondKey = themeKey(),
+      second = px.under(0, 0, 252, 60, behindAt, secondKey);
+    assert.notEqual(secondKey, firstKey, 'themeKey changes when the theme base or sidebar surface changes');
+    assert.equal(second(20, 40), NEW_LOG, 'theme-base change updates the cached log backdrop');
+    assert.equal(second(230, 40), NEW_TEAL, 'sidebar-surface change updates the cached sidebar backdrop');
   } finally {
     close();
   }
