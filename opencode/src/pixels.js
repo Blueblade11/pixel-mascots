@@ -15,6 +15,9 @@ export function createPixels(ctx) {
   const { renderer } = ctx,
     images = new Map();
   let letters = { key: '', at: new Map() }; // those built out of blocks, by cell
+  let clean = null; // clean background snapshot taken in draw() before pieces are stamped (#11)
+  let cleanAt = 0; // bumped when the snapshot changes, so a dark back cannot persist across beats (#14)
+  let cached = { key: '', back: null }; // whole pixels.under() result, by key (#12)
   const cell = () => {
     const r = renderer.resolution;
     return r && r.width > 0 && r.height > 0 ? [r.width / renderer.terminalWidth, r.height / renderer.terminalHeight] : null;
@@ -43,15 +46,20 @@ export function createPixels(ctx) {
   };
   return {
     cell,
+    get clean() { return clean; },
+    set clean(v) { clean = v; cleanAt++; },
     /* whether this terminal can show pictures */
     get ready() {
       return !!cell() && ['kitty', 'sixel'].includes(core.resolveImageRenderProtocol?.('auto', renderer.capabilities, true));
     },
     /* What is behind a piece of the screen: (x, y, i, j) gives the colour of cell x, y at the spot i, j of it (0 to 1).
        It is read off the screen as it was drawn last. Under a picture the colour is still there, but no letter is, so those
-       are kept in mind for as long as `key` stays the same */
+       are kept in mind for as long as `key` stays the same. `base` may be a colour or a function of the absolute cell
+       column, so the log and the sidebar can each fall back to their own surface (#14). */
     under(x0, y0, w, h, base, key) {
-      if (letters.key !== key) letters = { key, at: new Map() };
+      const memo = `${cleanAt} ${key}`;
+      if (cached.key === memo && cached.back) return cached.back;
+      if (letters.key !== memo) letters = { key: memo, at: new Map() };
       const { at: known } = letters,
         seen = new Map();
       let bg = null,
@@ -60,29 +68,47 @@ export function createPixels(ctx) {
         const [r, g, b, a] = core.RGBA.fromArray(from.subarray(n * 4, n * 4 + 4)).toInts();
         return a > 250 ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : 0;
       };
-      try {
-        renderer.currentRenderBuffer.withBuffers(b => {
-          wide = b.width;
-          const [from, to] = [Math.max(0, y0) * wide, Math.min(b.char.length, Math.max(0, y0 + h) * wide)];
-          bg = b.bg.slice(from * 4, to * 4);
-          for (let i = from; i < to; i++) {
-            const c = b.char[i];
-            if (c >= PICTURE) continue;
-            if (filled(c, 0, 0) === null) known.delete(i - from);
-            else known.set(i - from, [c, colour(b.fg, i)]);
+      const read = b => {
+        wide = b.width;
+        const [from, to] = [Math.max(0, y0) * wide, Math.min(b.char.length, Math.max(0, y0 + h) * wide)];
+        bg = b.bg.slice(from * 4, to * 4);
+        for (let i = from; i < to; i++) {
+          const c = b.char[i];
+          const rel = i - from;
+          if (c >= PICTURE) {
+            known.delete(rel);
+            const off = rel * 4;
+            if (bg && off + 3 < bg.length) {
+              bg[off] = 0;
+              bg[off + 1] = 0;
+              bg[off + 2] = 0;
+              bg[off + 3] = 0;
+            }
+            continue;
           }
-        });
+          if (filled(c, 0, 0) === null) known.delete(rel);
+          else known.set(rel, [c, colour(b.fg, i)]);
+        }
+      };
+      try {
+        if (clean) read(clean);
+        // #13: do not read renderer.currentRenderBuffer live here - during render/beat it may be the
+        // node-local pre-composite buffer (dark). No validated snapshot => fall through to theme base.
       } catch {
         /* then it is the colour of the theme */
       }
-      return (x, y, i = 0, j = 0) => {
-        const n = (y0 < 0 ? y + y0 : y) * wide + x + x0;
-        if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return base;
+      const back = (x, y, i = 0, j = 0) => {
+        const n = (y0 < 0 ? y + y0 : y) * wide + x + x0,
+          row = y + y0,
+          fallback = typeof base === 'function' ? base(x + x0, row) : base;
+        if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return fallback;
         const block = known.get(n);
         if (block?.[1] && filled(block[0], i, j)) return block[1];
-        if (!seen.has(n)) seen.set(n, colour(bg, n) || base);
+        if (!seen.has(n)) seen.set(n, colour(bg, n) || fallback);
         return seen.get(n);
       };
+      cached = { key: memo, back };
+      return back;
     },
     /* Cuts a sheet into pictures. under: from above. What comes back goes to show() */
     cut(sheet, k, top, under, wall) {
