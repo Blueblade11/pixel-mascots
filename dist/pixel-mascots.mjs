@@ -4921,19 +4921,20 @@ ROPE[1]),r2(1,1,3,1,ROPE[0])});var STEP4=8,CRAWL=500,WAY=100,FAR4=150,FALL=2600,
 ms:620},{rays:0,sparks:10,ms:700},{rays:24,sparks:14,ms:850},{rays:32,sparks:20,ms:1150},{rays:38,sparks:34,ms:1600}],LIGHT=["#ffffff","#8fe8a8","#86c5ff","#d3a4ff","#ffd34d"],back3=t=>1+
 2.7*(t-1)**3+1.7*(t-1)**2,beams=(reach3,turn3,colour4)=>{let n=2*reach3+1,px=Array(n*n).fill(null),arc3=Math.PI/6;for(let y=0;y<n;y++)for(let x=0;x<n;x++){let dx=x-reach3,dy=y-reach3,
 d=Math.hypot(dx,dy)/reach3,a2=((Math.atan2(dy,dx)+turn3)%arc3+arc3)%arc3;d>1||a2>arc3*.5||(d>.72?(x+y)%2||d>.88&&x%2:d>.5&&(x+2*y)%5===0)||(px[y*n+x]=d<.36?"#fff6dc":colour4)}return{
-w:n,h:n,px}},TURNS=[9,7,3,1,3,7].map(w=>({w,h:COIN.h,px:Array.from({length:w*COIN.h},(_,i)=>COIN.px[Math.floor(i/w)*COIN.w+Math.floor((i%w+.5)/w*COIN.w)])})),Lying=class{constructor(world,{
-surface,x,look:look3={},pic:pic3,mid,press,carry:carry2,name,z=1}){Object.assign(this,{world,surface,x,look:look3,pic:pic3,mid,lift:0,side:0,sink:0,flip:!1,seen:"",moves:[]}),this.
-y=null,this.low=null,this.stood=0,this.el=el(press?"button":"div",press?"pxm-parcel pxm-press":"pxm-parcel",world.layer),this.c=el("canvas","pxm-art",this.el),this.el.style.zIndex=
-z,this.c.style.transformOrigin="50% 50%",press&&(this.el.ariaLabel=name,this.el.onclick=()=>{this.dragged||press()},carry2&&this.carried(carry2))}carried(carry2){let b=this.el,d=null;
-b.classList.add("pxm-carry"),b.onpointerdown=e2=>{e2.button||(this.dragged=!1,d={x:e2.clientX,y:e2.clientY},b.setPointerCapture(e2.pointerId))},b.onpointermove=e2=>{if(!d)return;let x=e2.
-clientX-d.x,y=e2.clientY-d.y;if(!d.go){if(Math.hypot(x,y)<=6||!this.ground||!carry2.can())return;Object.assign(d,{go:!0,ox:this.x,oy:this.y??this.ground.y}),this.dragged=!0,carry2.
-up()}carry2.move(d.ox+x,d.oy+y)},b.onpointerup=b.onpointercancel=()=>{let q=d;d=null,q?.go&&(carry2.down(),setTimeout(()=>this.dragged=!1))}}get ground(){return this.world.surface(
-this.surface)}over(ms,fn2){return new Promise(ok2=>{this.moves.push({t0:now(),ms:this.world.still?1:ms,fn:fn2,ok:ok2}),this.world.wake()})}step(t){let l=this.moves;this.moves=[];for(let m of l){
-let k=Math.min(1,(t-m.t0)/m.ms);m.fn(k),k<1?this.moves.push(m):m.ok()}let s=this.ground,u=this.world.unit,key=JSON.stringify(this.look);key!==this.seen&&(this.seen=key,this.at=this.
-pic(this.look),paint(this.c,this.at.w,this.at.h,this.at.px));let{w,h}=this.at,mid=this.flip?w-1-this.mid:this.mid,left=this.x-(mid+.5)*u,low=ease(this.sink)*h*u,y=this.y??s?.y??(t-
-this.stood<HANGS2?this.low??void 0:void 0);s&&Object.assign(this,{low:s.y,stood:t}),this.el.style.visibility=y!==void 0&&this.sink<1?"":"hidden",y!==void 0&&(this.c.style.width=w*u+
-"px",this.c.style.transform=this.flip?"scaleX(-1)":"",this.el.style.transform=`translate(${crisp(left)}px,${crisp(y-(h-1)*u-this.lift+low)}px)`,this.c.style.clipPath=cutAt({left,flip:this.
-flip,wide:w*u,side:this.side,edge:this.side>0?s?.x1:s?.x0,low:low&&low+u}))}remove(){this.el.remove();for(let m of this.moves)m.ok();this.moves=[]}},SnailPost=class _SnailPost{constructor(world,box){
+w:n,h:n,px}},fitsSnail=(w,s)=>{if(s.hang||s.high||s.x1-s.x0<=190*w.unit)return!1;let v=w.view((s.x0+s.x1)/2,s.y);return v.y0<=0||s.y-v.y0>(SNAIL.h+ON_BACK+BUNDLE.h)*w.unit},TURNS=[
+9,7,3,1,3,7].map(w=>({w,h:COIN.h,px:Array.from({length:w*COIN.h},(_,i)=>COIN.px[Math.floor(i/w)*COIN.w+Math.floor((i%w+.5)/w*COIN.w)])})),Lying=class{constructor(world,{surface,x,look:look3={},
+pic:pic3,mid,press,carry:carry2,name,z=1}){Object.assign(this,{world,surface,x,look:look3,pic:pic3,mid,lift:0,side:0,sink:0,flip:!1,seen:"",moves:[]}),this.y=null,this.low=null,this.
+stood=0,this.el=el(press?"button":"div",press?"pxm-parcel pxm-press":"pxm-parcel",world.layer),this.c=el("canvas","pxm-art",this.el),this.el.style.zIndex=z,this.c.style.transformOrigin=
+"50% 50%",press&&(this.el.ariaLabel=name,this.el.onclick=()=>{this.dragged||press()},carry2&&this.carried(carry2))}carried(carry2){let b=this.el,d=null;b.classList.add("pxm-carry"),
+b.onpointerdown=e2=>{e2.button||(this.dragged=!1,d={x:e2.clientX,y:e2.clientY},b.setPointerCapture(e2.pointerId))},b.onpointermove=e2=>{if(!d)return;let x=e2.clientX-d.x,y=e2.clientY-
+d.y;if(!d.go){if(Math.hypot(x,y)<=6||!this.ground||!carry2.can())return;Object.assign(d,{go:!0,ox:this.x,oy:this.y??this.ground.y}),this.dragged=!0,carry2.up()}carry2.move(d.ox+x,d.
+oy+y)},b.onpointerup=b.onpointercancel=()=>{let q=d;d=null,q?.go&&(carry2.down(),setTimeout(()=>this.dragged=!1))}}get ground(){return this.world.surface(this.surface)}over(ms,fn2){
+return new Promise(ok2=>{this.moves.push({t0:now(),ms:this.world.still?1:ms,fn:fn2,ok:ok2}),this.world.wake()})}step(t){let l=this.moves;this.moves=[];for(let m of l){let k=Math.min(
+1,(t-m.t0)/m.ms);m.fn(k),k<1?this.moves.push(m):m.ok()}let s=this.ground,u=this.world.unit,key=JSON.stringify(this.look);key!==this.seen&&(this.seen=key,this.at=this.pic(this.look),
+paint(this.c,this.at.w,this.at.h,this.at.px));let{w,h}=this.at,mid=this.flip?w-1-this.mid:this.mid,left=this.x-(mid+.5)*u,low=ease(this.sink)*h*u,y=this.y??s?.y??(t-this.stood<HANGS2?
+this.low??void 0:void 0);s&&Object.assign(this,{low:s.y,stood:t}),this.el.style.visibility=y!==void 0&&this.sink<1?"":"hidden",y!==void 0&&(this.c.style.width=w*u+"px",this.c.style.
+transform=this.flip?"scaleX(-1)":"",this.el.style.transform=`translate(${crisp(left)}px,${crisp(y-(h-1)*u-this.lift+low)}px)`,this.c.style.clipPath=cutAt({left,flip:this.flip,wide:w*
+u,side:this.side,edge:this.side>0?s?.x1:s?.x0,low:low&&low+u}))}remove(){this.el.remove();for(let m of this.moves)m.ok();this.moves=[]}},SnailPost=class _SnailPost{constructor(world,box){
 Object.assign(this,{world,box,snail:null,bundle:null,state:"",busy:!1,opens:null,blinks:0,round:1,had:0,waited:0,wish:0,held:!1,asked:!1,trial:null,way:-1,stays:0,folds:0,lay:0,opener:null,
 off:null})}get on(){return!!this.box&&this.world.settings.snail}active(t){let w=this.world,since2=(t-w.touched)/1e3,{state}=w.state;return since2<this.box.runsOn||!["idle","waiting"].
 includes(state)&&since2<PARCELS.working}count(t){let past=Math.min(2,(t-(this.last||t))/1e3);if(this.last=t,!this.active(t))return;this.state==="here"&&(this.waited+=past),this.had+=
@@ -4949,16 +4950,16 @@ hurry();if(this.acts||!w.family.length||t-w.born<FIRST3)return;let due3=this.box
 ground){if(!this.snail&&this.state==="here")return this.fall();this.lost||=t,t-this.lost>3e3&&this.empty();return}if(this.lost=0,this.state==="way")this.crawl(due3);else if(this.state===
 "cloth")this.tidy(t);else if(this.state==="here"){if(this.asked)return this.asked=!1,this.open(!0);if(this.wish&&(t>this.wish||w.family.some(p=>p.pack.hands&&w.free(p,!0))))return this.
 open(!0);due3?.ready?!w.calm()&&!this.box.hush()&&this.waited>PARCELS.alone?this.open():this.snail&&t>this.stays?this.leave():this.snail&&this.rest(t):this.run(()=>this.home())}}enter(){
-let w=this.world,l=w.standing(w.pets[0]).filter(s2=>!s2.hang&&!s2.high&&s2.x1-s2.x0>190*w.unit),s=l.find(q2=>q2.key===w.pets[0].key)||l[0];if(!s)return;let u=w.unit,out2=w.exits(s,
-1),from=out2?s.x1+26*u:s.x1-30*u,middle2=Math.max(s.x0+this.needs(),lerp(s.x0,s.x1,.52));this.route={key:s.key,to:Math.min(s.x1-40*u,Math.max(middle2,s.x1-WAY*u)),out:out2};let mine=()=>this.
-off?.snail===q?this.off:this,q=new Lying(w,{surface:s.key,x:from,look:{load:"bundle",q:0,eyes:"open",cap:0},pic:snail,mid:SNAIL.x,press:()=>mine().take(),carry:{can:()=>mine().loose,
-up:()=>mine().lift(),move:(x,y)=>mine().move(x,y),down:()=>mine().drop()},name:w.t("snailParcel"),z:3});this.snail=q,q.flip=!0,this.tucked=!1,this.state="way",this.edges(),!out2&&(this.
-snail.sink=1,this.run(()=>this._(this.snail.over(900,k=>this.snail.sink=1-k))))}needs(){let u=this.world.unit;return(THROW2+STRING_END)*u+Math.max(...this.world.pets.map(p=>this.far(
-p)+p.half))+4*u}far(p){let id4=p.pack.hands&&p.pack.states.take?.[0];return id4?(lend2(p.pack,ITEM,PULL2,!0),Math.abs(wayOf(p.pack,id4,0,ITEM,this.snail&&!this.bundle?this.snail.flip?
-1:-1:-this.way)?.[0]||p.lays/p.cell)*p.cell):p.lays}edges(){let q=this.snail,s=q.ground,far3=SNAIL.w*this.world.unit;q.side=!s||!this.route.out?0:q.x+far3>s.x1?1:q.x-far3<s.x0?-1:0}crawl(due3){
-let w=this.world,q=this.snail;if(!due3?.ready)return this.run(()=>this.home());if(this.asked)return this.run(()=>this.unload());if(q.x-this.route.to>4*w.unit)return this.run(()=>this.
-steps(Math.min(4,Math.ceil((q.x-this.route.to)/(STEP4*w.unit)))));this.run(()=>this.unload())}rest(t){let q=this.snail;if(t<this.blinks||this.world.still||(this.blinks=t+2600+Math.
-random()*3400,this.tucked))return;let look3=Math.random()<.4?one([-1,1]):0;q.look={...q.look,eyes:"shut"},q.over(130,k=>k===1&&this.snail===q&&(q.look={...q.look,eyes:"open",look:look3}))}async steps(n,pace2=1){
+let w=this.world,l=w.standing(w.pets[0]).filter(s2=>fitsSnail(w,s2)),s=l.find(q2=>q2.key===w.pets[0].key)||l[0];if(!s)return;let u=w.unit,out2=w.exits(s,1),from=out2?s.x1+26*u:s.x1-
+30*u,middle2=Math.max(s.x0+this.needs(),lerp(s.x0,s.x1,.52));this.route={key:s.key,to:Math.min(s.x1-40*u,Math.max(middle2,s.x1-WAY*u)),out:out2};let mine=()=>this.off?.snail===q?this.
+off:this,q=new Lying(w,{surface:s.key,x:from,look:{load:"bundle",q:0,eyes:"open",cap:0},pic:snail,mid:SNAIL.x,press:()=>mine().take(),carry:{can:()=>mine().loose,up:()=>mine().lift(),
+move:(x,y)=>mine().move(x,y),down:()=>mine().drop()},name:w.t("snailParcel"),z:3});this.snail=q,q.flip=!0,this.tucked=!1,this.state="way",this.edges(),!out2&&(this.snail.sink=1,this.
+run(()=>this._(this.snail.over(900,k=>this.snail.sink=1-k))))}needs(){let u=this.world.unit;return(THROW2+STRING_END)*u+Math.max(...this.world.pets.map(p=>this.far(p)+p.half))+4*u}far(p){
+let id4=p.pack.hands&&p.pack.states.take?.[0];return id4?(lend2(p.pack,ITEM,PULL2,!0),Math.abs(wayOf(p.pack,id4,0,ITEM,this.snail&&!this.bundle?this.snail.flip?1:-1:-this.way)?.[0]||
+p.lays/p.cell)*p.cell):p.lays}edges(){let q=this.snail,s=q.ground,far3=SNAIL.w*this.world.unit;q.side=!s||!this.route.out?0:q.x+far3>s.x1?1:q.x-far3<s.x0?-1:0}crawl(due3){let w=this.
+world,q=this.snail;if(!due3?.ready)return this.run(()=>this.home());if(this.asked)return this.run(()=>this.unload());if(q.x-this.route.to>4*w.unit)return this.run(()=>this.steps(Math.
+min(4,Math.ceil((q.x-this.route.to)/(STEP4*w.unit)))));this.run(()=>this.unload())}rest(t){let q=this.snail;if(t<this.blinks||this.world.still||(this.blinks=t+2600+Math.random()*3400,
+this.tucked))return;let look3=Math.random()<.4?one([-1,1]):0;q.look={...q.look,eyes:"shut"},q.over(130,k=>k===1&&this.snail===q&&(q.look={...q.look,eyes:"open",look:look3}))}async steps(n,pace2=1){
 let q=this.snail,way=q.flip?-1:1;for(let i=0;i<n;i++){let from=q.x,u=this.world.unit;await this._(q.over(CRAWL/pace2,k=>{let long=Math.round((1-Math.cos((k<.5?k*2:2-k*2)*Math.PI))*
 2);q.x=from+way*u*(k<.5?long:STEP4-long),q.look={...q.look,s:long/4,f:Math.floor(now()/80)%60,sway:k>.2&&k<.45?-1:k>.7&&k<.95?1:0},this.edges()}))}q.look={...q.look,s:0,sway:0}}async wakes(){
 this.tucked=!1,await this.pose({cap:0,peek:1,eyes:"open"},420),await this.pose({look:1},260);for(let[k,ms]of[[.65,130],[.35,130],[.2,110],[0,60]])await this.pose({q:k,look:0,peek:0},

@@ -1,6 +1,7 @@
 /* Builds the Claude Code plugin from claude/src, player/ and mascots/ into claude/hooks. tools/build.mjs calls it, and writes
    or checks what it gives: { file: text }. Each mascot is a file of its own, because a mod may not load one over 1 MB. */
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const root = new URL('..', import.meta.url),
@@ -41,11 +42,11 @@ export async function claude(ids) {
     name: 'mascots',
     setup(b) {
       b.onResolve({ filter: /^mascots$/ }, () => ({ path: 'mascots', namespace: 'mascots' }));
-      b.onResolve({ filter: /^\.\/addons\.js$/ }, () => ({ path: at('claude/src/no-addons.js').pathname }));
+      b.onResolve({ filter: /^\.\/addons\.js$/ }, () => ({ path: fileURLToPath(at('claude/src/no-addons.js')) }));
       b.onResolve({ filter: /^\.\/cakes\.js$/ }, () => ({ path: './cakes.js', external: true }));
       b.onResolve({ filter: /^\.\/pack-\w+\.js$/ }, a => ({ path: a.path, external: true }));
       b.onLoad({ filter: /.*/, namespace: 'mascots' }, () => ({
-        resolveDir: at('player/').pathname,
+        resolveDir: fileURLToPath(at('player/')),
         contents: `import { achievementsFor } from './book.js';
 import { badge } from './icons.js';
 import { staged } from './staged.js';
@@ -65,15 +66,15 @@ for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); 
     banner: { js: banner },
     bundle: true,
     splitting: true,
-    outdir: at('claude/hooks').pathname,
+    outdir: fileURLToPath(at('claude/hooks')),
     metafile: true,
     chunkNames: 'chunk-[hash]',
     entryPoints: {
-      ...Object.fromEntries(['stage', 'album'].map(f => [f, at(`claude/src/${f}.js`).pathname])),
-      ...Object.fromEntries(Object.entries(PARTS).map(([k, f]) => [k, at(f).pathname])),
+      ...Object.fromEntries(['stage', 'album'].map(f => [f, fileURLToPath(at(`claude/src/${f}.js`))])),
+      ...Object.fromEntries(Object.entries(PARTS).map(([k, f]) => [k, fileURLToPath(at(f))])),
     },
     /* the player's page is ours, never the window this runs in */
-    inject: [at('claude/src/page.js').pathname],
+    inject: [fileURLToPath(at('claude/src/page.js'))],
     define: {
       'globalThis.devicePixelRatio': 'devicePixelRatio',
       'window.devicePixelRatio': 'devicePixelRatio',
@@ -108,7 +109,7 @@ for (const p of packs) { p.colours ||= []; p.achievements = achievementsFor(p); 
   const many = files.outputFiles.length - Object.keys(PARTS).length;
   if (Object.keys(out).filter(f => !/pack-/.test(f)).length !== many) throw new Error('two chunks have the same name');
   /* the birthday cakes too, or what everybody shares would be over that */
-  out['claude/hooks/cakes.js'] = await text({ bundle: true, entryPoints: [at('player/cakes.js').pathname] });
+  out['claude/hooks/cakes.js'] = await text({ bundle: true, entryPoints: [fileURLToPath(at('player/cakes.js'))] });
   /* Claude Code reads this one to see what the mod does, so these stay as they were written, except for the version */
   const { version } = JSON.parse(read('claude/package.json'));
   for (const f of ['register', 'panel', 'land', 'letters', 'mail', 'open', 'shelf'])

@@ -5,6 +5,7 @@
      opencode/packs/stage.cjs    the player, for both
      opencode/packs/pack-*.cjs   the mascots, a file each */
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const root = new URL('..', import.meta.url),
@@ -24,7 +25,7 @@ const small = {
   banner: { js: '/* Built by opencode/build.mjs from opencode/src, player/ and mascots/. Change those, not this file. */' },
 };
 const text = async o => (await build({ ...small, ...o })).outputFiles[0].text,
-  src = f => [at(`opencode/src/${f}`).pathname];
+  src = f => [fileURLToPath(at(`opencode/src/${f}`))];
 
 export async function opencode(ids) {
   const out = {};
@@ -61,10 +62,10 @@ exports.clock = fn => { later = fn; };`,
         setup(b) {
           b.onResolve({ filter: /^mascots$/ }, () => ({ path: 'mascots', namespace: 'mascots' }));
           /* node presses together far quicker */
-          b.onResolve({ filter: /^\.\/zip\.js$/ }, () => ({ path: at('opencode/src/zip.js').pathname }));
+          b.onResolve({ filter: /^\.\/zip\.js$/ }, () => ({ path: fileURLToPath(at('opencode/src/zip.js')) }));
           b.onResolve({ filter: /^\.\/pack-\w+\.cjs$/ }, a => ({ path: a.path, external: true }));
           b.onLoad({ filter: /.*/, namespace: 'mascots' }, () => ({
-            resolveDir: at('player/').pathname,
+            resolveDir: fileURLToPath(at('player/')),
             contents: `import { achievementsFor } from './book.js';
 import { badge } from './icons.js';
 import { staged } from './staged.js';

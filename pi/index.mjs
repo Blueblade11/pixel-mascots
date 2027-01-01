@@ -16,13 +16,15 @@ wide&&[-away,0,away].some(m=>Math.abs(i-c-m)<=wide);for(let j=0;j<n;j++)for(let 
 sheet={clear(w,h,size,k=1){[CW,CH]=size,K=k;let[a,b]=[Math.floor(w*CW*K),Math.floor(h*CH*K)];a!==W||b!==H?px=new Uint32Array((W=a)*(H=b)):px.fill(0,top*W,low*W),[top,low]=[H,0],words=
 []},stamp({w,px:l},x0,y0){l.forEach((v,i)=>v&&dot(x0+i%w,y0+(i/w|0),typeof v=="number"?v:ink(v)))},scene(list,round){for(let q of list)if(q.kind==="picture")picture(q);else if(q.kind===
 "box"){let v=ink(q.color),n=Math.max(1,Math.ceil(q.w)),k=Math.max(1,Math.round(q.h));for(let i=0;i<n;i++)for(let j=0;j<k;j++)dot(at(q.m[4])+Math.round(q.m[0]*i+q.m[2]*j),at(q.m[5])+
-Math.round(q.m[1]*i+q.m[3]*j),v,q.o)}else q.kind==="dots"&&round?button(q):q.kind!=="shade"&&words.push(q)},show(cell,text,behind,fine){if(CW>1)for(let y=0;y<H;y+=4)for(let x=0;x<W;x+=
-2){let l=[];for(let i=0;i<8;i++)l.push(px[(y+(i>>1))*W+x+(i&1)]);let c=quarters(l,behind,fine);c&&cell(x>>1,y>>2,...c)}else for(let y=0;y<H;y+=2)for(let x=0;x<W;x++){let a=px[y*W+x],
-b=px[(y+1)*W+x];a?cell(x,y>>1,"▀",a,b):b&&cell(x,y>>1,"▄",b,0)}sheet.words(text)},words(text){for(let q of words){let y=Math.round(q.y/CH),x=Math.round(q.x/CW);if(q.kind==="say"){
-let wide=Math.max(...q.lines.map(l=>l.length));x=Math.max(0,Math.min(W/CW-wide-2,x)),q.lines.forEach((l,i)=>text(x,y+i,` ${l.padEnd(wide)} `,INK2,PAPER,!!q.press))}else q.kind==="w\
-ord"?text(x,y,q.text,ink(q.color),0,!0):text(...sheet.dots(q)," ··· ",INK2,PAPER,!0)}},dots:({x,y,size})=>[Math.round((x+size/2)/CW-2.5),Math.floor((y+size-1)/CH)],get painted(){
-return{w:W,h:H,px,rows:[Math.min(top,low),low]}},sum(){let a=2166136261;for(let i=top*W;i<low*W;i++)px[i]&&(a=Math.imul(a^px[i]^Math.imul(i,2654435761),16777619));return`${a} ${words.
-map(q=>[Math.round(q.x/CW),Math.round(q.y/CH),q.lines||q.text||""])}`}},INK2=ink("#2a2145"),PAPER=ink("#fffaf0");return sheet}function createGround({size,page,edge=0}){let kept=new WeakMap,element=rect=>({get pad(){let r=rect(),p=page();return r&&[r.x-p.x,p.x+p.w-r.x-r.w].map(free=>Math.max(0,edge-free)*size()[0])},
+Math.round(q.m[1]*i+q.m[3]*j),v,q.o)}else q.kind==="dots"&&round?button(q):q.kind!=="shade"&&words.push(q)},show(cell,text,behind,fine,clip){let{top:top2=0,low:low2=H,from=0,to=W}=clip||
+{},base=(x,y)=>typeof behind=="function"?behind(x,y):behind;if(CW>1)for(let y=Math.max(0,top2);y<low2;y+=CH)for(let x=Math.max(0,from);x<to;x+=CW){let l=[];for(let i=0;i<8;i++)l.push(
+px[(y+Math.floor(((i>>1)+.5)*CH/4))*W+x+Math.floor(((i&1)+.5)*CW/2)]);let[cx,cy]=[Math.floor(x/CW),Math.floor(y/CH)],c=quarters(l,base(cx,cy),fine);c&&cell(cx,cy,...c)}else for(let y=Math.
+max(0,top2);y<low2;y+=CH)for(let x=Math.max(0,from);x<to;x++){let a=px[y*W+x],b=px[(y+1)*W+x];a?cell(x,Math.floor(y/CH),"▀",a,b):b&&cell(x,Math.floor(y/CH),"▄",b,0)}sheet.words(
+text)},words(text){for(let q of words){let y=Math.round(q.y/CH),x=Math.round(q.x/CW);if(q.kind==="say"){let wide=Math.max(...q.lines.map(l=>l.length));x=Math.max(0,Math.min(W/CW-wide-
+2,x)),q.lines.forEach((l,i)=>text(x,y+i,` ${l.padEnd(wide)} `,INK2,PAPER,!!q.press))}else q.kind==="word"?text(x,y,q.text,ink(q.color),0,!0):text(...sheet.dots(q)," ··· ",INK2,PAPER,
+!0)}},dots:({x,y,size})=>[Math.round((x+size/2)/CW-2.5),Math.floor((y+size-1)/CH)],get painted(){return{w:W,h:H,px,rows:[Math.min(top,low),low]}},sum(){let a=2166136261;for(let i=top*
+W;i<low*W;i++)px[i]&&(a=Math.imul(a^px[i]^Math.imul(i,2654435761),16777619));return`${a} ${words.map(q=>[Math.round(q.x/CW),Math.round(q.y/CH),q.lines||q.text||""])}`}},INK2=ink("#\
+2a2145"),PAPER=ink("#fffaf0");return sheet}function createGround({size,page,edge=0}){let kept=new WeakMap,element=rect=>({get pad(){let r=rect(),p=page();return r&&[r.x-p.x,p.x+p.w-r.x-r.w].map(free=>Math.max(0,edge-free)*size()[0])},
 get isConnected(){return!!rect()},contains:()=>!1,getBoundingClientRect(){let[cw,ch]=size(),r=rect(),p=page(),[left,top]=[(r.x-p.x)*cw,(r.y-p.y)*ch];return{left,top,right:left+r.w*
 cw,bottom:top+r.h*ch,width:r.w*cw,height:r.h*ch}}});return{element,of(b){return kept.has(b)||kept.set(b,element(()=>b.isDestroyed?null:{x:b.x,y:b.y,w:b.width,h:b.height})),kept.get(
 b)}}}function depths(page,box,foot,least){let end=foot?foot.x:page.x+page.w,low=page.y+page.h,[a,b]=[box.x-page.x<least?page.x:box.x,end-box.x-box.w<least?end:box.x+box.w];return[{
@@ -110,9 +112,9 @@ add(this.content),this.top=0}add(b){this.content.add(b)}get most(){return Math.m
 max(0,Math.round(v)),changed()}arrange(w,h){return this.width=w,this.content.arrange(w-1),this.tall=h??this.content.height,this.top=Math.min(this.top,this.most),this.height}settle(x,y){
 this.x=x,this.y=y,this.content.settle(x,y-this.top)}paint(grid){if(grid.within(this,()=>this.content.paint(grid)),!this.most)return;let long=Math.max(1,Math.round(this.height*this.
 height/this.content.height)),at=Math.round((this.height-long)*this.top/this.most);for(let i=0;i<this.height;i++)grid.put(this.x+this.width-1,this.y+i,i>=at&&i<at+long?"┃":"│",this.
-bar?.[+(i>=at&&i<at+long)]||4286611584,0)}};var colours=new Map,rgba=v=>(colours.has(v)||colours.set(v,RGBA.fromInts(v&255,v>>>8&255,v>>>16&255,v>>>24)),colours.get(v)),painter=(buf,x0,y0,from=0)=>[(x,y,char,over,under)=>x0+
-x>=from&&y0+y>=0&&buf.setCellWithAlphaBlending(x0+x,y0+y,char,rgba(over),rgba(under)),(x,y,text,over,under,bold)=>{let off=Math.max(0,from-x0-x);y0+y>=0&&off<text.length&&buf.drawText(
-text.slice(off),x0+x+off,y0+y,rgba(over),under?rgba(under):void 0,bold?1:0)}];function stamp(on,{w,h,px},x0,y0,k,ink=v=>v){[x0,y0]=[Math.round(x0),Math.round(y0)];let wide=Math.round(w*k),high=Math.round(h*k),even=Number.isInteger(k),at=(x,y)=>{let v=px[Math.
+bar?.[+(i>=at&&i<at+long)]||4286611584,0)}};var colours=new Map,rgba=v=>(colours.has(v)||colours.set(v,RGBA.fromInts(v&255,v>>>8&255,v>>>16&255,v>>>24)),colours.get(v)),painter=(buf,x0,y0,from=0,clip=null)=>{let top=clip?y0+
+clip.top:0,low=clip?y0+clip.low:1/0;return[(x,y,char,over,under)=>x0+x>=from&&y0+y>=top&&y0+y<low&&buf.setCellWithAlphaBlending(x0+x,y0+y,char,rgba(over),rgba(under)),(x,y,text,over,under,bold)=>{
+let off=Math.max(0,from-x0-x);y0+y>=top&&y0+y<low&&off<text.length&&buf.drawText(text.slice(off),x0+x+off,y0+y,rgba(over),under?rgba(under):void 0,bold?1:0)}]};function stamp(on,{w,h,px},x0,y0,k,ink=v=>v){[x0,y0]=[Math.round(x0),Math.round(y0)];let wide=Math.round(w*k),high=Math.round(h*k),even=Number.isInteger(k),at=(x,y)=>{let v=px[Math.
 min(h-1,Math.floor(y/k))*w+Math.min(w-1,Math.floor(x/k))];return v?typeof v=="number"?v:ink(v):0};for(let y=Math.max(0,-y0);y<high&&y+y0<on.h;y++)for(let x=Math.max(0,-x0);x<wide&&
 x+x0<on.w;x++){let i=(y+y0)*on.w+x+x0;if(even){let v=at(x,y);v>>>24>=128&&(on.px[i]=(v|4278190080)>>>0);continue}let under=on.px[i],sum=[0,0,0],seen=0;for(let[a,b]of[[.25,.25],[.75,
 .25],[.25,.75],[.75,.75]]){let v=at(x+a,y+b),full=v>>>24>=128,c=full?v:under;full&&seen++;for(let j=0;j<3;j++)sum[j]+=c>>>8*j&255}seen&&(on.px[i]=(255<<24|sum[2]>>2<<16|sum[1]>>2<<
@@ -357,46 +359,46 @@ null?row2([say2(`${see.naming||say("groupName")}▏`,{dim:!see.naming}),press("g
 mark(say("sWho"),say("whoHelp"))],{rowGap:0,columnGap:0}),told(say("sWho"),say("whoHelp")),row2([],{height:1}),together(),row2([...menu.all.map(id=>{let here=menu.pets.find(x2=>x2.
 id===id),x=here||menu.others.find(q=>q.id===id),free=here||x.met||v.unlocked,cost=menu.roomPrice?coins(menu.roomPrice):"can move in",run=()=>{free?here?menu.pets.length<2?set("on",
 !1):set("pets",v.pets.filter(y=>y!==id)):set("pets",[...v.pets,id]):ask("choose",id)},more=here?{on:!0}:{dim:!0};return rich?card(`who-${id}`,x.name,run,{...more,image:looksOf(x),note:here?
-"Here":free?"Out":cost}):press(`who-${id}`,free?x.name:`${x.name}, ${cost}`,run,more)})]))),choose("size",say("size"),[drawnAs()==="pictures"&&["tiny","Tiny"],["small","Small"],["l\
-arge","Large"]].filter(Boolean),"",own().size,k=>setOwn({size:k,large:k==="large"})),tick("season",say("season"))],where:()=>[item(say("places"),host.places.map(x=>x[1]).join(" "),
-()=>section(row2([say2(say("places")),mark(say("places"),host.placesHelp)],{columnGap:0}),told(say("places"),host.placesHelp),col(host.places.map(([id,name])=>box2(`at-${id}`,v.places.
-includes(id),name,()=>{let l=v.places.includes(id)?v.places.filter(x=>x!==id):[...v.places,id];l.length&&set("places",l)}))))),pick("wander",say("wander")),rare(pick("side",say("si\
-de"),void 0,say("sideHelp"))),rare(item(say("forget"),say("forgetHelp"),()=>beside2(say("forget"),say("forgetHelp"),press("home",say("forgetDo"),()=>ask("home")))))],does:()=>[pick(
-"surprises",say("surprisesOften")),many("things",say("things"),say("thingsHelp")),pick("tidy",say("tidy"),minutes),pick("sleep",say("sleep"),minutes),tick("hunger",say("hunger")),tick(
-"wishes",say("wishes")),tick("bubbles",say("bubbles")),slides()&&tick("photos",say("photos")),slides()&&v.photos&&pick("keeping",say("keeping")),rare(tick("eyes",say("eyes"))),rare(
-tick("company",say("company"))),rare(many("helpers",say("helpers")))],sound:()=>[pick("quiet",say("quiet")),item(say("sound"),"",()=>say2("There is no sound in the terminal.",{dim:!0}))],
-progress:()=>[item(say("snail"),menu.snail,()=>section(box2("snail",v.snail,say("snail"),()=>set("snail",!v.snail),first2),say2(menu.snail,{dim:!0}))),tick("unlocked",say("unlocked"),
-say("unlockedHelp")),tick("snacks",say("earn")),item(say("sAgain"),say("againHelp"),()=>section(say2(say("sAgain"),{marginBottom:1}),...see.sure?[say2(sure?say("againSure",{name:sure.
-name}):say("againSureAll"),{marginBottom:1}),row2([press("no",say("againNo"),()=>look({sure:""})),press("yes",say("againYes"),()=>(ask("restart",sure?sure.id:void 0),look({sure:"",
-tab:"care"})),{main:!0})])]:[row2([...met.map(x=>press(`over-${x.id}`,x.name,()=>look({sure:x.id}))),press("over-all",say("againAll"),()=>look({sure:"all"}))]),note(say("againHelp"))]))],
-app:()=>[menu.looks&&tick("updates",say("updates"),host.updates),choose("blocks","Drawn as",BLOCKS,own().blocks==="auto"?`In this terminal that is ${WHAT[drawnAs()]}.`:own().blocks===
-"fine"?"Do you see empty boxes instead of a mascot? Then the font has no fine blocks yet.":"They look the same in every font.",own().blocks,k=>setOwn({blocks:k})),host.quick&&tick(
-"quick",host.quick,"",own().quick,()=>setOwn({quick:!own().quick})),item(say("reset"),say("resetHelp"),()=>section(row2([say2(say("reset")),press("reset",say("resetDo"),()=>ask("re\
-set"))]),say2(say("resetHelp"),{dim:!0})))]};if(see.group==="about")return about();if(see.group){let l=groups[see.group]().filter(Boolean),less=l.filter(x=>x.rare);return[...l.filter(
-x=>!x.rare).map(x=>x.draw()),less.length>0&&section(way("more-about",say("moreAbout",{name:titleOf(see.group)}),say(`more_${see.group}`),()=>look({more:!see.more}),see.more)),...see.
-more?less.map(x=>x.draw()):[]]}let want=see.want.trim().toLowerCase(),hits=want?Object.keys(groups).flatMap(k=>{let l=groups[k]().filter(x=>x&&x.text.includes(want));return l.length?
-[head(titleOf(k)),...l.map(x=>x.draw())]:[]}):GROUPS.map(k=>way(`row-${k}`,titleOf(k),say(`sub_${k}`),()=>look({...CLEAR,group:k})));return[section(row2([say2(see.want?`${see.want}\
-▏`:`${say("search")}: just type`,{dim:!see.want}),see.want&&press("want-none","×",()=>look({want:""}),{plain:!0})])),...hits.length?hits:[say2(say("searchNone"),{dim:!0})]]}},nameIt=()=>{
-let name=(see.naming||"").trim();name&&ask("group",name),look({naming:null})},about=()=>[section(head(say("letterTo")),say2(say("letter"),{marginTop:rich?0:1}),rich?row2(menu.crew.
-map(x=>col([pic(looksOf(x),CREW,3),say2(x.name)],{width:CREW,alignItems:"center"})),{marginTop:1,columnGap:1}):say2(menu.crew.map(x=>x.name).join(", "),{bold:!0,marginTop:1}),row2(
-TIPS.map(x=>press(`tip-${x.id}`,x.name,()=>visit(x.url),{main:!0})),{marginTop:1}),say2(say(menu.tipped?"tipThanks":"tipAsk"),{marginTop:1}),!menu.tipped&&press("left-a-tip",say("t\
-ipped"),()=>show("thank"))),menu.version&&line(say("version",{v:menu.version}),menu.newer?row2([say2(say("newerNew")),again("app-update")]):!panel.told&&say2(host.newest,{dim:!0}),
-panel.told&&say2(panel.told,{dim:!0})),line(say("sCredits"),say2("Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT, Nook on\
- the OpenCode logo, Mop on Llama and Ollama, and Noodle on ComfyUI. Not affiliated with any of them.",{dim:!0})),row2(LINKS.map(([k,url])=>press(`link-${k}`,say(k),()=>visit(url))))],
-keepNow=()=>section(row2([press("keep-now",say("keepNow"),()=>{look({tab:"album",sure:""}),slides().take().then(id=>{id&&(shot=id)})})]),note(say("keepNowHelp"))),printOf=(q,id,w,h)=>{
-if(rich){let[cw,ch]=pixels.cell(),fit=Math.min((w-2)*cw/q.w,h*ch/q.h),k=Math.max(1,Math.floor(fit)),size=Math.min(1,fit);return shows(`shot ${id} ${k}`,w,h,on=>{let print=q.print(k);
-stamp(on,print,(on.w-print.w*size)/2,(on.h-print.h*size)/2,size,player2.ink)})}let pic2=q.scene(w*2,h*4),wide2=Math.ceil(pic2.w/2),high2=Math.ceil(pic2.h/4),b=new BoxRenderable(renderer,
-{width:wide2,height:high2,flexShrink:0,renderAfter(buf){sheet.clear(wide2,high2,[2,4]),sheet.stamp(pic2,0,0),sheet.show(painter(buf,b.x,b.y)[0],()=>{},INK,drawnAs()==="fine")}});return b},
-first=()=>[section((!rich||beside())&&head("Who moves in first?"),say2("The others follow later, once you know each other better.",{dim:!0,marginTop:rich?1:0})),rich&&row2(menu.others.
-map(x=>card(`in-${x.id}`,x.name,()=>ask("choose",x.id),{image:looksOf(x),w:across(38),h:4,note:x.about}))),...(rich?[]:menu.others).map(x=>row2([press(`in-${x.id}`,x.name.padEnd(7),
-()=>ask("choose",x.id),{on:see.pet===x.id}),say2(x.about,{dim:!0,flexGrow:1,flexShrink:1,flexBasis:0})],{flexWrap:"no-wrap",marginBottom:1}))],offer=x=>row2([say2(`${x.name}. ${x.about}`,
-{bold:!0,flexShrink:1}),row2([press("not-now",STOPS[see.trying.type]||"Take off",()=>look({trying:null})),x.sealed?press("letter",say("sealedGo"),()=>toSettings("about"),{main:!0}):
-x.price>menu.coins?say2(`${coins(x.price-menu.coins)} short`,{dim:!0}):press("buy",`Buy for ${coins(x.price)}`,()=>{let{type}=see.trying;ask("buy",p.id,type,x.id),type!=="foods"&&ask(
-PUTS[type],p.id,x.id),look({trying:null}),type!=="foods"&&act("party")},{main:!0})],{flexShrink:0})],{marginTop:1}),beside=()=>rich&&renderer.width>=76&&renderer.height<40,left=()=>renderer.
-width<90?26:28,big=()=>rich&&renderer.width>=70,face=()=>Math.floor(left()/4),faces=()=>Math.ceil(((menu?.pets.length||0)+(menu?.others.length&&p?1:0))/4),high=()=>Math.max(12,Math.
-min(rich?38:26,renderer.height-6)),tall=()=>high()>24?10:7,wide=()=>renderer.width>=84,paged=()=>see.tab==="settings"&&!!p?.foods&&menu.settings.on,empty=b=>{for(let c of b.getChildren())
-c.destroyRecursively()},build=()=>{let now=`${rich} ${wide()} ${paged()} ${!rich&&see.tab==="album"} ${high()} ${renderer.width} ${beside()&&faces()}`,page=`${see.tab} ${see.tab===
-"settings"&&see.group} ${see.pet}`;now!==frame?(frame=now,empty(root),setUp()):[crowd,over,top,body.content,foot].forEach(b=>b&&empty(b)),see.page!==page&&(body.scrollTop=0),see.page=
+"Here":free?"Out":cost}):press(`who-${id}`,free?x.name:`${x.name}, ${cost}`,run,more)})]))),choose("size",say("size"),[["tiny","Tiny"],["small","Small"],["large","Large"]].filter(Boolean),
+"",own().size,k=>setOwn({size:k,large:k==="large"})),tick("season",say("season"))],where:()=>[item(say("places"),host.places.map(x=>x[1]).join(" "),()=>section(row2([say2(say("plac\
+es")),mark(say("places"),host.placesHelp)],{columnGap:0}),told(say("places"),host.placesHelp),col(host.places.map(([id,name])=>box2(`at-${id}`,v.places.includes(id),name,()=>{let l=v.
+places.includes(id)?v.places.filter(x=>x!==id):[...v.places,id];l.length&&set("places",l)}))))),pick("wander",say("wander")),rare(pick("side",say("side"),void 0,say("sideHelp"))),rare(
+item(say("forget"),say("forgetHelp"),()=>beside2(say("forget"),say("forgetHelp"),press("home",say("forgetDo"),()=>ask("home")))))],does:()=>[pick("surprises",say("surprisesOften")),
+many("things",say("things"),say("thingsHelp")),pick("tidy",say("tidy"),minutes),pick("sleep",say("sleep"),minutes),tick("hunger",say("hunger")),tick("wishes",say("wishes")),tick("b\
+ubbles",say("bubbles")),slides()&&tick("photos",say("photos")),slides()&&v.photos&&pick("keeping",say("keeping")),rare(tick("eyes",say("eyes"))),rare(tick("company",say("company"))),
+rare(many("helpers",say("helpers")))],sound:()=>[pick("quiet",say("quiet")),item(say("sound"),"",()=>say2("There is no sound in the terminal.",{dim:!0}))],progress:()=>[item(say("s\
+nail"),menu.snail,()=>section(box2("snail",v.snail,say("snail"),()=>set("snail",!v.snail),first2),say2(menu.snail,{dim:!0}))),tick("unlocked",say("unlocked"),say("unlockedHelp")),tick(
+"snacks",say("earn")),item(say("sAgain"),say("againHelp"),()=>section(say2(say("sAgain"),{marginBottom:1}),...see.sure?[say2(sure?say("againSure",{name:sure.name}):say("againSureAl\
+l"),{marginBottom:1}),row2([press("no",say("againNo"),()=>look({sure:""})),press("yes",say("againYes"),()=>(ask("restart",sure?sure.id:void 0),look({sure:"",tab:"care"})),{main:!0})])]:
+[row2([...met.map(x=>press(`over-${x.id}`,x.name,()=>look({sure:x.id}))),press("over-all",say("againAll"),()=>look({sure:"all"}))]),note(say("againHelp"))]))],app:()=>[menu.looks&&
+tick("updates",say("updates"),host.updates),choose("blocks","Drawn as",BLOCKS,own().blocks==="auto"?`In this terminal that is ${WHAT[drawnAs()]}.`:own().blocks==="fine"?"Do you see\
+ empty boxes instead of a mascot? Then the font has no fine blocks yet.":"They look the same in every font.",own().blocks,k=>setOwn({blocks:k})),host.quick&&tick("quick",host.quick,
+"",own().quick,()=>setOwn({quick:!own().quick})),item(say("reset"),say("resetHelp"),()=>section(row2([say2(say("reset")),press("reset",say("resetDo"),()=>ask("reset"))]),say2(say("\
+resetHelp"),{dim:!0})))]};if(see.group==="about")return about();if(see.group){let l=groups[see.group]().filter(Boolean),less=l.filter(x=>x.rare);return[...l.filter(x=>!x.rare).map(
+x=>x.draw()),less.length>0&&section(way("more-about",say("moreAbout",{name:titleOf(see.group)}),say(`more_${see.group}`),()=>look({more:!see.more}),see.more)),...see.more?less.map(
+x=>x.draw()):[]]}let want=see.want.trim().toLowerCase(),hits=want?Object.keys(groups).flatMap(k=>{let l=groups[k]().filter(x=>x&&x.text.includes(want));return l.length?[head(titleOf(
+k)),...l.map(x=>x.draw())]:[]}):GROUPS.map(k=>way(`row-${k}`,titleOf(k),say(`sub_${k}`),()=>look({...CLEAR,group:k})));return[section(row2([say2(see.want?`${see.want}▏`:`${say("s\
+earch")}: just type`,{dim:!see.want}),see.want&&press("want-none","×",()=>look({want:""}),{plain:!0})])),...hits.length?hits:[say2(say("searchNone"),{dim:!0})]]}},nameIt=()=>{let name=(see.
+naming||"").trim();name&&ask("group",name),look({naming:null})},about=()=>[section(head(say("letterTo")),say2(say("letter"),{marginTop:rich?0:1}),rich?row2(menu.crew.map(x=>col([pic(
+looksOf(x),CREW,3),say2(x.name)],{width:CREW,alignItems:"center"})),{marginTop:1,columnGap:1}):say2(menu.crew.map(x=>x.name).join(", "),{bold:!0,marginTop:1}),row2(TIPS.map(x=>press(
+`tip-${x.id}`,x.name,()=>visit(x.url),{main:!0})),{marginTop:1}),say2(say(menu.tipped?"tipThanks":"tipAsk"),{marginTop:1}),!menu.tipped&&press("left-a-tip",say("tipped"),()=>show("\
+thank"))),menu.version&&line(say("version",{v:menu.version}),menu.newer?row2([say2(say("newerNew")),again("app-update")]):!panel.told&&say2(host.newest,{dim:!0}),panel.told&&say2(panel.
+told,{dim:!0})),line(say("sCredits"),say2("Salty is a fan-made mascot based on Basalt, Moby on the DeepSeek whale, Brick on Claude, Nimbo on ChatGPT, Nook on the OpenCode logo, Mop\
+ on Llama and Ollama, and Noodle on ComfyUI. Not affiliated with any of them.",{dim:!0})),row2(LINKS.map(([k,url])=>press(`link-${k}`,say(k),()=>visit(url))))],keepNow=()=>section(
+row2([press("keep-now",say("keepNow"),()=>{look({tab:"album",sure:""}),slides().take().then(id=>{id&&(shot=id)})})]),note(say("keepNowHelp"))),printOf=(q,id,w,h)=>{if(rich){let[cw,
+ch]=pixels.cell(),fit=Math.min((w-2)*cw/q.w,h*ch/q.h),k=Math.max(1,Math.floor(fit)),size=Math.min(1,fit);return shows(`shot ${id} ${k}`,w,h,on=>{let print=q.print(k);stamp(on,print,
+(on.w-print.w*size)/2,(on.h-print.h*size)/2,size,player2.ink)})}let pic2=q.scene(w*2,h*4),wide2=Math.ceil(pic2.w/2),high2=Math.ceil(pic2.h/4),b=new BoxRenderable(renderer,{width:wide2,
+height:high2,flexShrink:0,renderAfter(buf){sheet.clear(wide2,high2,[2,4]),sheet.stamp(pic2,0,0),sheet.show(painter(buf,b.x,b.y)[0],()=>{},INK,drawnAs()==="fine")}});return b},first=()=>[
+section((!rich||beside())&&head("Who moves in first?"),say2("The others follow later, once you know each other better.",{dim:!0,marginTop:rich?1:0})),rich&&row2(menu.others.map(x=>card(
+`in-${x.id}`,x.name,()=>ask("choose",x.id),{image:looksOf(x),w:across(38),h:4,note:x.about}))),...(rich?[]:menu.others).map(x=>row2([press(`in-${x.id}`,x.name.padEnd(7),()=>ask("ch\
+oose",x.id),{on:see.pet===x.id}),say2(x.about,{dim:!0,flexGrow:1,flexShrink:1,flexBasis:0})],{flexWrap:"no-wrap",marginBottom:1}))],offer=x=>row2([say2(`${x.name}. ${x.about}`,{bold:!0,
+flexShrink:1}),row2([press("not-now",STOPS[see.trying.type]||"Take off",()=>look({trying:null})),x.sealed?press("letter",say("sealedGo"),()=>toSettings("about"),{main:!0}):x.price>
+menu.coins?say2(`${coins(x.price-menu.coins)} short`,{dim:!0}):press("buy",`Buy for ${coins(x.price)}`,()=>{let{type}=see.trying;ask("buy",p.id,type,x.id),type!=="foods"&&ask(PUTS[type],
+p.id,x.id),look({trying:null}),type!=="foods"&&act("party")},{main:!0})],{flexShrink:0})],{marginTop:1}),beside=()=>rich&&renderer.width>=76&&renderer.height<40,left=()=>renderer.width<
+90?26:28,big=()=>rich&&renderer.width>=70,face=()=>Math.floor(left()/4),faces=()=>Math.ceil(((menu?.pets.length||0)+(menu?.others.length&&p?1:0))/4),high=()=>Math.max(12,Math.min(rich?
+38:26,renderer.height-6)),tall=()=>high()>24?10:7,wide=()=>renderer.width>=84,paged=()=>see.tab==="settings"&&!!p?.foods&&menu.settings.on,empty=b=>{for(let c of b.getChildren())c.
+destroyRecursively()},build=()=>{let now=`${rich} ${wide()} ${paged()} ${!rich&&see.tab==="album"} ${high()} ${renderer.width} ${beside()&&faces()}`,page=`${see.tab} ${see.tab==="s\
+ettings"&&see.group} ${see.pet}`;now!==frame?(frame=now,empty(root),setUp()):[crowd,over,top,body.content,foot].forEach(b=>b&&empty(b)),see.page!==page&&(body.scrollTop=0),see.page=
 page,items=[];let x=trying(),room=Math.min(10,Math.floor((Math.min(88,renderer.width-2)-8)/(menu?.pets.length||1))-1),portraits=w=>[...menu.pets.map(q=>press(`pet-${q.id}`,q.name,()=>look(
 {pet:q.id,trying:null}),{on:q.id===p.id,plain:q.id!==p.id,w,h:3,children:()=>[pic(looksOf(q),w,3)]})),menu.others.length>0&&menu.settings.on&&press("more","+",()=>toSettings("who"),
 {plain:!0,w,h:3})];if(crowd&&p)for(let c of portraits(face()))c&&crowd.add(c);let tools=()=>menu.settings.on?[press("quiet","Quiet",()=>menu.hushed?ask("hush",0):look({hush:!see.hush}),

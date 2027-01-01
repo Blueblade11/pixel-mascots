@@ -139,23 +139,31 @@ export function createSheet({ straight, turned, ink }) {
         else if (q.kind !== 'shade') words.push(q);
       }
     },
-    /* cell(x, y, char, colour, the one under it or 0), text(x, y, text, colour, the one under it or 0, bold) */
-    show(cell, text, behind, fine) {
+    /* cell(x, y, char, colour, the one under it or 0), text(x, y, text, colour, the one under it or 0, bold).
+       clip: the rows and columns of the sheet that belong to the mascots, so nothing goes over OpenCode's own lines.
+       A cell holds CW by CH drawn pixels whatever the grain (#4), so blocks are read back a cell at a time, in the
+       cell they were drawn in: eight samples of it, row by row, as quarters or octants expect. A 2 by 4 grain samples
+       every pixel of its cell, as it always has (#5) */
+    show(cell, text, behind, fine, clip) {
+      const { top = 0, low = H, from = 0, to = W } = clip || {};
+      const base = (x, y) => (typeof behind === 'function' ? behind(x, y) : behind);
       if (CW > 1)
-        for (let y = 0; y < H; y += 4)
-          for (let x = 0; x < W; x += 2) {
+        for (let y = Math.max(0, top); y < low; y += CH)
+          for (let x = Math.max(0, from); x < to; x += CW) {
             const l = [];
-            for (let i = 0; i < 8; i++) l.push(px[(y + (i >> 1)) * W + x + (i & 1)]);
-            const c = quarters(l, behind, fine);
-            if (c) cell(x >> 1, y >> 2, ...c);
+            for (let i = 0; i < 8; i++)
+              l.push(px[(y + Math.floor(((i >> 1) + 0.5) * CH / 4)) * W + x + Math.floor(((i & 1) + 0.5) * CW / 2)]);
+            const [cx, cy] = [Math.floor(x / CW), Math.floor(y / CH)],
+              c = quarters(l, base(cx, cy), fine);
+            if (c) cell(cx, cy, ...c);
           }
       else
-        for (let y = 0; y < H; y += 2)
-          for (let x = 0; x < W; x++) {
+        for (let y = Math.max(0, top); y < low; y += CH)
+          for (let x = Math.max(0, from); x < to; x++) {
             const a = px[y * W + x],
               b = px[(y + 1) * W + x];
-            if (a) cell(x, y >> 1, '▀', a, b);
-            else if (b) cell(x, y >> 1, '▄', b, 0);
+            if (a) cell(x, Math.floor(y / CH), '▀', a, b);
+            else if (b) cell(x, Math.floor(y / CH), '▄', b, 0);
           }
       sheet.words(text);
     },

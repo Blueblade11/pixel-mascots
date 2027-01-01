@@ -54,6 +54,15 @@ const beams = (reach, turn, colour) => {
     }
   return { w: n, h: n, px };
 };
+/* Is there room above this surface for the snail and the parcel on its back? On a small screen, like the terminal's strip
+   above the message box, there isn't: it would cover the newest messages (#137). Only a screen set below the top of the layer
+   has anything above it to cover: one that starts at the top clips the snail at the edge instead, so there it always fits (#19) */
+export const fitsSnail = (w, s) => {
+  if (s.hang || s.high || s.x1 - s.x0 <= 190 * w.unit) return false;
+  const v = w.view((s.x0 + s.x1) / 2, s.y);
+  return v.y0 <= 0 || s.y - v.y0 > (SNAIL.h + ON_BACK + BUNDLE.h) * w.unit;
+};
+
 /* a coin that turns: narrower and narrower, and wide again */
 const TURNS = [9, 7, 3, 1, 3, 7].map(w => ({
   w,
@@ -326,7 +335,7 @@ export class SnailPost {
   /* where it goes: from the right, because one of them only takes things from the left, and no further than it has to */
   enter() {
     const w = this.world,
-      l = w.standing(w.pets[0]).filter(s => !s.hang && !s.high && s.x1 - s.x0 > 190 * w.unit),
+      l = w.standing(w.pets[0]).filter(s => fitsSnail(w, s)),
       s = l.find(q => q.key === w.pets[0].key) || l[0];
     if (!s) return;
     const u = w.unit,
