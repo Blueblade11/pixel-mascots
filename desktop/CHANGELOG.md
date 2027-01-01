@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.7.1
+
+- **Nothing out of nowhere.** Dunk's violin, Bruno's trumpet, Salty's guitar and the headphones of Noodle and Mop are taken out from behind them and put away again, and Brick's hat, Nimbo's charger, Nook's sandwich, Bruno's carpet and more come from somewhere instead of popping up. What Noodle and Mop put down or pick up keeps its size, Noodle's wires are pulled from one mascot to the next, and Mop's headphones sit on the ears.
+- Fixed: when a mascot sat in its nest as you started a focus timer, it stayed there and never brought the hourglass.
+
 ## 0.7.0
 
 - **Happy New Year!** Keep a mascot out when your clock strikes midnight on New Year's Eve. A minute before, whoever is out goes and changes into a New Year costume, and the others walk in, as many as there is room for. They gather round a big golden clock and count down the last ten seconds with you. Then the rockets that Moby, Rollo and Nook carry go up, and the new year is written in the sky. Afterwards the visitors go home and yours change back. It comes by itself, once a year. Got there late? Within the hour the fireworks still go up for you, and later that day somebody wishes you a happy new year. Quiet modes are left in peace. With friends in a room everybody celebrates together, and each other's midnight too when somebody lives in another time zone.

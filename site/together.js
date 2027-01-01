@@ -1,8 +1,8 @@
 /* The page where all of them are at once: the scenes they play with each other, on a button each. */
 import { createMascots, css, packs, paint, putOn } from '../dist/parts/all.mjs';
-import { portrait } from './wardrobe.js?v=139';
-import { tabs } from './tabs.js?v=139';
-import { sameLevel, sounds } from './sounds.js?v=139';
+import { portrait } from './wardrobe.js?v=140';
+import { tabs } from './tabs.js?v=140';
+import { sameLevel, sounds } from './sounds.js?v=140';
 
 const $ = id => document.getElementById(id),
   stage = $('stage'),
@@ -277,13 +277,13 @@ const WHO = {
     rollo: ['rollo.html', 'A chameleon with a long tongue. Turns invisible when somebody is after him.'],
     bruno: ['bruno.html', 'A capybara, and the bird that lives on him. Nothing upsets either of them.'],
     gus: ['gus.html', 'A goose. Most of the trouble below is his.'],
-    moby: ['moby.html', 'Our take on DeepSeek: a small whale who has swallowed most of what you lost. He sings.'],
-    brick: ['brick.html', 'Our take on Claude: a block of clay. He was here first.'],
-    nimbo: ['nimbo.html', 'Our take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
-    nook: ['nook.html', 'Our take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
+    moby: ['moby.html', 'Our fan-made take on DeepSeek: a small whale who has swallowed most of what you lost. He sings.'],
+    brick: ['brick.html', 'Our fan-made take on Claude: a block of clay. He was here first.'],
+    nimbo: ['nimbo.html', 'Our fan-made take on ChatGPT: a cloud with a face on a screen. He was here first, too.'],
+    nook: ['nook.html', 'Our fan-made take on OpenCode: a small house, and somebody is home. The others keep dropping in.'],
     dunk: ['dunk.html', 'A mallard with manners, and the cousin of Gus. He brings back what Gus took.'],
-    mop: ['mop.html', 'Our take on Llama and Ollama: a llama with wool in his eyes, who knows everybody.'],
-    noodle: ['noodle.html', 'Our take on ComfyUI: a fennec, and mostly ears. He hears everything, preferably lying down.'],
+    mop: ['mop.html', 'Our fan-made take on Llama and Ollama: a llama with wool in his eyes, who knows everybody.'],
+    noodle: ['noodle.html', 'Our fan-made take on ComfyUI: a fennec, and mostly ears. He hears everything, preferably lying down.'],
     lump: ['lump.html', 'A cat who has never walked a step. Three mice do the carrying, and most of the thinking.'],
   },
   TIES = [
@@ -349,7 +349,7 @@ $('faces').append(
   make(
     'a',
     { href: 'make.html' },
-    make('img', { src: 'site/morel.svg?v=139', alt: '' }),
+    make('img', { src: 'site/morel.svg?v=140', alt: '' }),
     make('h3', { textContent: 'Yours' }),
     make('p', { textContent: 'Draw a few pictures, and it lives here with the others.' }),
   ),

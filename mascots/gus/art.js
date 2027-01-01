@@ -1295,7 +1295,7 @@ const frame = (id, f, o = {}) => {
   try {
     const P = poseAt(id, f, o); if (k < 1) { const e = ease(k); for (const key in REST) { let v = was.P[key]; if (key === 'rot') v -= Math.round((v - P[key]) / TAU) * TAU; P[key] = lerp(v, P[key], e); } }
     if (k < 1) { if (was.P.shades && !P.shades) P.shades = was.P.shades * (1 - k); if (was.P.birdshades && k < .6) P.birdshades = 1; const w = was.P.wig; if (w && !P.wig) P.wig = (d, X, front) => { const [u, v] = at(X(26), 20); grow(d, 1 - k, u, v, l => w(l, X, front)); }; }
-    const last = was?.P?._.id, d = render(P, k < 1 && last !== id && !(HANDED.includes(last) && HANDED.includes(id)) ? { ...o, coming: k } : o); if (k < 1 && was.P._.left > 5 && was.P._.id !== id) { was.rest ??= around(was.P, was.o); pieces(d, was.rest[0], 1 - k, true); pieces(d, was.rest[1], 1 - k); }
+    const last = was?.P?._.id, d = render(P, k < 1 && last !== id && !(HANDED.includes(last) && HANDED.includes(id)) ? { ...o, coming: k } : o); if (k < 1 && last !== id && (was.P._.left > 5 || A[last].keep && !(HANDED.includes(last) && HANDED.includes(id)))) { was.rest ??= around(was.P, was.o); if (HANDED.includes(last)) { was.rest[1].forEach((c, i) => { if (c) was.rest[0][i] = c; }); was.rest[1] = layer(); } pieces(d, was.rest[0], 1 - k, true); pieces(d, was.rest[1], 1 - k); }
     d.P = P; d.o = o; return d;
   } finally { MIRROR = false; ROOM = null; }
 };
@@ -1308,7 +1308,7 @@ for (const k in ITEMS) { const fn = ITEMS[k]; ITEMS[k] = Object.assign((d, x, y,
 const HOLDS = { 'cobble mug': [.5, .35], radio: [.6, .3], umbrella: [.5, 1, -1], pinwheel: [.5, 1, -1], marsh: [.5, 1, -1], balloon: [.5, 1], bottle: [1, .5], usb: [1, .5], plug: [1, .5], paperplane: [1, .5], leaf: [1, .5], lily: [1, .7], cactus: [1, .75], plant: [1, .75], weight: [.5, .4], feather: [1, 0], camera: [.7, 0], level: [.7, 0] }, held = {};
 /* what they call a thing of somebody else is 'whose what'; one that says itself where its grip is (player/twists.js) is held there */
 /* kept for good, so it is drawn whole: also when he is just getting another one out, bit by bit, or turns his head */
-const holdOf = id => (held[id + MIRROR + (id === 'feather' ? coat(LOOK) : '')] ??= (() => { const was = [TURN, GROWN, AWAY]; [TURN, GROWN, AWAY] = [1, 1, 0]; const pic = crop(l => ITEMS[id](l, 30, 50)), own = ITEMS[id].grip, [x, y, turn = 0] = HOLDS[id] || HOLDS[id.split(' ').pop()] || [.5, 0]; [TURN, GROWN, AWAY] = was; return own ? { ...pic, turn: 0, x: 30 + OX + own[0] - pic.x0, y: 50 + OY + own[1] - pic.y0 } : { ...pic, turn, x: Math.round(x * (pic.w - 1)), y: Math.round(y * (pic.h - 1)) }; })());
+const holdOf = id => { const n = id + MIRROR + (id === 'feather' ? coat(LOOK) : ''), f = ITEMS[id]; return held[n]?.f === f ? held[n] : (held[n] = { ...(() => { const was = [TURN, GROWN, AWAY]; [TURN, GROWN, AWAY] = [1, 1, 0]; const pic = crop(l => ITEMS[id](l, 30, 50)), own = ITEMS[id].grip, [x, y, turn = 0] = HOLDS[id] || HOLDS[id.split(' ').pop()] || [.5, 0]; [TURN, GROWN, AWAY] = was; return own ? { ...pic, turn: 0, x: 30 + OX + own[0] - pic.x0, y: 50 + OY + own[1] - pic.y0 } : { ...pic, turn, x: Math.round(x * (pic.w - 1)), y: Math.round(y * (pic.h - 1)) }; })(), f }); }; // f: what is lent to him can be another thing under the same name
 /* k 1: at x, y in his mouth. k 0: on the floor with its bottom middle at fx, fy. In between it is on its way */
 const hold = (d, id, x, y, k = 1, fx = 0, fy = 55) => {
   if (!ITEMS[id]) return;
