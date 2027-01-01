@@ -286,7 +286,7 @@ export default Plugin.define({
         const b = bar();
         if (b && col >= b.x && col < b.x + b.width) return surface(b) ?? behind();
         if (Number.isFinite(row)) {
-          const top = place?.y ?? (page && paintedBand ? page.y + paintedBand.top : undefined);
+          const top = page && paintedBand ? page.y + paintedBand.top : place?.y;
           if (Number.isFinite(top) && row < top) return (surface({ backgroundColor: ctx.theme?.background?.base }) ?? behind());
         }
       } catch {}
