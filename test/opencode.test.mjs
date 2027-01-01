@@ -1905,3 +1905,58 @@ test('behindAt row-aware: painted band top wins over stale place.y (#21)', async
     close();
   }
 });
+test('behindAt under is theme-agnostic (#22)', async () => {
+  const darkPlugin = await loadBehindAt(),
+    lightPlugin = await loadBehindAt(),
+    darkLog = { toInts: () => [10, 10, 10, 255] },
+    darkTeal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    lightLog = { toInts: () => [240, 240, 240, 255] },
+    lightTeal = { toInts: () => [0x90, 0x90, 0x20, 255] },
+    dark = behindAtCtx(darkPlugin, [210, 42], darkLog, darkTeal),
+    light = behindAtCtx(lightPlugin, [210, 42], lightLog, lightTeal);
+  try {
+    for (const c of [dark, light]) {
+      c.state.setPaintedBand({ top: 10, bottom: 20, low: 10, wall: 0 });
+      c.state.setPlace({ x: 0, y: 5, w: 80 });
+    }
+    assert.equal(dark.behindAt(0, 8), 0xff0a0a0a, 'dark theme resolves its own log base above the painted band');
+    assert.equal(light.behindAt(0, 8), 0xfff0f0f0, 'light theme resolves its own log base for the same geometry');
+    assert.notEqual(dark.behindAt(0, 8), light.behindAt(0, 8), 'the under is theme-sourced, never a hardcoded blend like (5,23,31)');
+  } finally { dark.close(); light.close(); }
+});
+
+test('under() resolves opaque blended empty cells to fallback (#22)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({ renderer: { resolution: { width: 40, height: 120 }, terminalWidth: 20, terminalHeight: 6, capabilities: {} } }),
+    W = 20, H = 6, WALL = 12,
+    TEAL = 0xff909020, LOG = 0xff0a0a0a,
+    base = col => (col >= WALL ? TEAL : LOG),
+    make = fill => {
+      const buf = { width: W, char: new Uint32Array(W * H).fill(65), bg: new Uint8Array(W * H * 4), fg: new Uint8Array(W * H * 4).fill(200) };
+      for (let i = 0; i < W * H; i++) buf.bg.set(fill, i * 4);
+      return buf;
+    };
+  pixels.clean = make([5, 23, 31, 255]);
+  const under = pixels.under(0, 0, W, H, base, 'blend-fallback');
+  assert.equal(under(1, 1), LOG, 'log-side empty cell resolves to the log fallback, not the blend');
+  assert.equal(under(WALL + 1, 1), TEAL, 'sidebar-side empty cell resolves to the sidebar fallback, not the blend');
+  pixels.stop();
+});
+
+test('cut() transparent sprite pixels get fallback (#22)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({ renderer: { resolution: { width: 40, height: 120 }, terminalWidth: 20, terminalHeight: 6, capabilities: {} } }),
+    W = 20, H = 6, WALL = 12,
+    TEAL = 0xff909020, LOG = 0xff0a0a0a,
+    base = col => (col >= WALL ? TEAL : LOG),
+    buf = { width: W, char: new Uint32Array(W * H).fill(65), bg: new Uint8Array(W * H * 4), fg: new Uint8Array(W * H * 4).fill(200) };
+  for (let i = 0; i < W * H; i++) buf.bg.set([5, 23, 31, 255], i * 4);
+  pixels.clean = buf;
+  const sheet = { w: 2, h: 2, px: [0xff0000ff, 0, 0, 0] };
+  const under = pixels.under(0, 0, W, H, base, 'cut-fallback');
+  const [piece] = pixels.cut(sheet, 1, 0, under, 0);
+  const blend = 0xff05171f;
+  for (const v of piece.px) assert.notEqual(v, blend, 'the blended buffer never reaches a transparent pixel');
+  assert.ok(piece.px.every(v => v === 0xff0000ff || v === LOG || v === TEAL), 'transparent pixels receive region fallback colours');
+  pixels.stop();
+});
