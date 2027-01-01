@@ -1888,3 +1888,20 @@ test('a tall friend above the composer band is visible without dragging (#17)', 
     close();
   }
 });
+
+
+test('behindAt row-aware: painted band top wins over stale place.y (#21)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal);
+  try {
+    state.setPaintedBand({ top: 10, bottom: 20, low: 10, wall: 0 });
+    state.setPlace({ x: 0, y: 5, w: 80 });
+    assert.equal(behindAt(0, 8), LOG, 'row above painted band top resolves to log/theme base');
+  } finally {
+    close();
+  }
+});
