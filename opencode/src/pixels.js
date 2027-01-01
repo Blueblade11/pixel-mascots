@@ -104,7 +104,7 @@ export function createPixels(ctx) {
         if (!bg || n < 0 || n * 4 >= bg.length || x + x0 < 0 || x + x0 >= wide) return fallback;
         const block = known.get(n);
         if (block?.[1] && filled(block[0], i, j)) return block[1];
-        if (!seen.has(n)) seen.set(n, colour(bg, n) || fallback);
+        if (!seen.has(n)) seen.set(n, (block?.[1] ? colour(bg, n) : 0) || fallback);
         return seen.get(n);
       };
       cached = { key: memo, back };
