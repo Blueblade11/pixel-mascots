@@ -472,7 +472,7 @@ renderer.on(name,fn),ends.push(()=>renderer.off(name,fn))};on("focus",()=>focuse
 keyInput.on("keypress",key),ends.push(()=>renderer.keyInput.off("keypress",key));let behind=()=>{try{for(let host2 of[...hosts].reverse())for(let up=host2?.parent;up;up=up.parent){
 let v=surface(up);if(v!==null)return v}let theme=typeof ctx.theme?.surface=="function"?ctx.theme.surface("dialog"):ctx.theme;return surface({backgroundColor:theme?.background?.base})??
 surface({backgroundColor:ctx.theme?.background?.base})}catch{}return 4278190080},behindAt=(col,row)=>{try{let b=bar();if(b&&col>=b.x&&col<b.x+b.width)return surface(b)??behind();if(Number.
-isFinite(row)){let top=place?.y??(page&&paintedBand?page.y+paintedBand.top:void 0);if(Number.isFinite(top)&&row<top)return surface({backgroundColor:ctx.theme?.background?.base})??behind()}}catch{}
+isFinite(row)){let top=page&&paintedBand?page.y+paintedBand.top:place?.y;if(Number.isFinite(top)&&row<top)return surface({backgroundColor:ctx.theme?.background?.base})??behind()}}catch{}
 return behind()},themeKey=()=>{try{return`${ctx.themeMode??""}:${behind()}:${behindAt(bar()?.x??1/0,-1e9)}:${behindAt(1/0,-1e9)}`}catch{return String(ctx.themeMode??"")}},headroom=()=>{
 let high=HEAD*(size()==="tiny"?1:unitOf(size())),scale2=density();for(let p of stage.store?.world?.pets||[]){let crest=p.pack?.moves?.fly?p.crest:0;Number.isFinite(p.high)&&(high=Math.
 max(high,p.high*scale2)),Number.isFinite(crest)&&(high=Math.max(high,crest*scale2))}return high+grain()[1]},strip=()=>bandOf(page,place,grain(),headroom(),bar()?.x||0),sample=(band,top)=>{
