@@ -1433,7 +1433,7 @@ test('sidebar cells fall back to the sidebar surface, not the log near-black (#1
   pixels.clean = composed();
   const back = pixels.under(0, 1, W, H, base, 'side-fallback');
   assert.equal(back(5, 2), LOG, 'log cells keep the log surface');
-  assert.equal(back(33, 2), 0xff400040, 'sidebar cells read the sidebar surface from the snapshot');
+  assert.equal(back(33, 2), TEAL, 'sidebar cells resolve to region fallback (#22)');
   assert.equal(back(WALL + 3, 2), TEAL, 'a picture-covered sidebar cell falls back to the sidebar surface');
   /* no snapshot: the region fallback alone has to colour each cell by its own surface */
   pixels.clean = null;
@@ -1474,7 +1474,7 @@ test('pixels.under drops its cached backdrop when the clean snapshot changes (#1
   pixels.clean = make([64, 0, 64, 255], false);
   const second = pixels.under(0, 0, W, H, base, 'memo');
   assert.notEqual(second, first, 'a new clean snapshot invalidates the memo');
-  assert.equal(second(WALL + 1, 1), 0xff400040, 'the new snapshot is read, not the stale backdrop');
+  assert.equal(second(WALL + 1, 1), TEAL, 'empty cells resolve to region fallback, not blended backdrop (#22)');
   pixels.stop();
 });
 

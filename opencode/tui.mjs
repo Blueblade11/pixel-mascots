@@ -97,13 +97,14 @@ fromArray(from.subarray(n*4,n*4+4)).toInts();return a>250?(255<<24|b<<16|g<<8|r)
 h)*wide)];bg=b.bg.slice(from*4,to*4);for(let i=from;i<to;i++){let c=b.char[i],rel=i-from;if(c>=PICTURE2){known2.delete(rel);let off=rel*4;bg&&off+3<bg.length&&(bg[off]=0,bg[off+1]=
 0,bg[off+2]=0,bg[off+3]=0);continue}filled(c,0,0)===null?known2.delete(rel):known2.set(rel,[c,colour(b.fg,i)])}};try{clean&&read(clean)}catch{}let back=(x,y,i=0,j=0)=>{let n=(y0<0?
 y+y0:y)*wide+x+x0,row=y+y0,fallback=typeof base=="function"?base(x+x0,row):base;if(!bg||n<0||n*4>=bg.length||x+x0<0||x+x0>=wide)return fallback;let block=known2.get(n);return block?.[1]&&
-filled(block[0],i,j)?block[1]:(seen.has(n)||seen.set(n,colour(bg,n)||fallback),seen.get(n))};return cached={key:memo,back},back},cut(sheet,k,top,under2,wall){let[cw,ch]=cell();return held(
-sheet,k,[cw,ch],top,wall).map(([x,y,w,h])=>{let[x0,y0]=[Math.round(x*cw),Math.round(y*ch)],[wide,high]=[Math.round((x+w)*cw)-x0,Math.round((y+h)*ch)-y0],px=new Uint32Array(wide*high),
-behind=(i,j)=>{let[a,b]=[Math.min(x+w-1,Math.floor(i/cw)),Math.min(y+h-1,Math.floor(j/ch))];return under2(a,b,(i+.5)/cw-a,(j+.5)/ch-b)};for(let j=0;j<high;j++)for(let i=0;i<wide;i++){
-let a=Math.floor((x0+i)/k),b=Math.floor((y0+j-top)/k);px[j*wide+i]=a<sheet.w&&b>=0&&b<sheet.h&&sheet.px[b*sheet.w+a]||behind(x0+i,y0+j)}return piece(x,y,w,h,px,wide,high)})},tiles(px,w,h,tile=w){
-let[cw,ch]=cell(),full=Math.round(w*cw),high=Math.round(h*ch),out=[];for(let x=0;x<w;x+=tile){let x0=Math.round(x*cw),wide=Math.round(Math.min(w,x+tile)*cw)-x0,part=px;if(tile<w){part=
-new Uint32Array(wide*high);for(let y=0;y<high;y++)part.set(px.subarray(y*full+x0,y*full+x0+wide),y*wide)}out.push(piece(x,0,Math.min(tile,w-x),h,part,wide,high))}return out},show(buf,pieces,x,y){
-for(let q of pieces)fits(y+q.y,q.h,renderer.terminalHeight)&&buf.drawImage(image(q),x+q.x,y+q.y,q.w,q.h,q.wide,q.high)},stop(){for(let x of images.values())x.dispose();images.clear()}}}var NAMES={cave:"Lava cave",rainforest:"Rainforest",spring:"Hot spring",pond:"Village pond",harbour:"Harbour",site:"Building site",clouds:"Above the clouds",street:"Evening street",
+filled(block[0],i,j)?block[1]:(seen.has(n)||seen.set(n,(block?.[1]?colour(bg,n):0)||fallback),seen.get(n))};return cached={key:memo,back},back},cut(sheet,k,top,under2,wall){let[cw,
+ch]=cell();return held(sheet,k,[cw,ch],top,wall).map(([x,y,w,h])=>{let[x0,y0]=[Math.round(x*cw),Math.round(y*ch)],[wide,high]=[Math.round((x+w)*cw)-x0,Math.round((y+h)*ch)-y0],px=new Uint32Array(
+wide*high),behind=(i,j)=>{let[a,b]=[Math.min(x+w-1,Math.floor(i/cw)),Math.min(y+h-1,Math.floor(j/ch))];return under2(a,b,(i+.5)/cw-a,(j+.5)/ch-b)};for(let j=0;j<high;j++)for(let i=0;i<
+wide;i++){let a=Math.floor((x0+i)/k),b=Math.floor((y0+j-top)/k);px[j*wide+i]=a<sheet.w&&b>=0&&b<sheet.h&&sheet.px[b*sheet.w+a]||behind(x0+i,y0+j)}return piece(x,y,w,h,px,wide,high)})},
+tiles(px,w,h,tile=w){let[cw,ch]=cell(),full=Math.round(w*cw),high=Math.round(h*ch),out=[];for(let x=0;x<w;x+=tile){let x0=Math.round(x*cw),wide=Math.round(Math.min(w,x+tile)*cw)-x0,
+part=px;if(tile<w){part=new Uint32Array(wide*high);for(let y=0;y<high;y++)part.set(px.subarray(y*full+x0,y*full+x0+wide),y*wide)}out.push(piece(x,0,Math.min(tile,w-x),h,part,wide,high))}
+return out},show(buf,pieces,x,y){for(let q of pieces)fits(y+q.y,q.h,renderer.terminalHeight)&&buf.drawImage(image(q),x+q.x,y+q.y,q.w,q.h,q.wide,q.high)},stop(){for(let x of images.
+values())x.dispose();images.clear()}}}var NAMES={cave:"Lava cave",rainforest:"Rainforest",spring:"Hot spring",pond:"Village pond",harbour:"Harbour",site:"Building site",clouds:"Above the clouds",street:"Evening street",
 river:"Morning by the river",pasture:"Mountain pasture",sill:"Sunny windowsill",dunes:"Dunes at night",room:"Room",meadow:"Meadow",beach:"Beach",city:"City roof",desert:"Desert",woods:"\
 Magic forest",cabin:"Northern lights",seafloor:"Sea floor",moon:"Moon",throne:"Throne room"};var PLAIN={found:"You found a secret: {name}",badge:"Achievement: {name}",snack:"I got a snack: {name}",level:"Level {n}!",levelCoins:"Level {n}! Coins for you: {coins}",coin:"A co\
 in",coinTip:"Click to pick it up",coinToday:"Your coin for today",coinFound:"Look what I found!",wishThanks:"Thank you! This is for you.",wishTip:"Click and it happens. There is a \
