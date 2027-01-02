@@ -613,7 +613,7 @@ export default Plugin.define({
         paintedTop = dragTop(
           band,
           cells[1],
-          (stage.store?.world?.pets || []).filter(p => p.held || p.air).map(p => p.canvas.getBoundingClientRect().top),
+          (stage.store?.world?.pets || []).map(p => p.canvas.getBoundingClientRect().top),
         );
         /* pictures are baked against what lies behind them, so a change there — a hover that only lightens a box or a
            row, no geometry moved — has to rebuild and recut too, or the stale pieces are stamped over the new
