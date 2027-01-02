@@ -1562,7 +1562,7 @@ const loadBehindAt = async () => {
                   `    ctx.__behindAt = behindAt;
     ctx.__themeKey = (...a) => themeKey(...a);
     ctx.__createPixels = createPixels;
-    ctx.__state = { setPlace(v) { place = v; }, setPaintedBand(v) { paintedBand = v; } };
+    ctx.__state = { setPlace(v) { place = v; }, setPage(v) { page = v; }, setPaintedBand(v) { paintedBand = v; } };
     /* theme identity for invalidation`,
                 )
                 .replace(
