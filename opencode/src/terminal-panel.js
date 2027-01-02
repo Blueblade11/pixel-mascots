@@ -837,7 +837,11 @@ export function createPanel({
           choose(
             'size',
             t('size'),
-            [drawnAs() === 'pictures' && ['tiny', 'Tiny'], ['small', 'Small'], ['large', 'Large']].filter(Boolean),
+            [
+              ['tiny', 'Tiny'],
+              ['small', 'Small'],
+              ['large', 'Large'],
+            ].filter(Boolean),
             '',
             own().size,
             k => setOwn({ size: k, large: k === 'large' }),

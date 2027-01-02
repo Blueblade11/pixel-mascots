@@ -1,13 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import { beat } from '../opencode/server.mjs';
 import { SHARED } from '../player/sound.js';
 import { createSheet, quarters } from '../opencode/src/blocks.js';
 import { filled, fits, held, stamp } from '../opencode/src/cut.js';
-import { createGround, depths, messagesOf, pageOf, sidebarOf, under } from '../opencode/src/ground.js';
+import {
+  bandKey,
+  bandOf,
+  blockGrain,
+  createGround,
+  depths,
+  dragTop,
+  mergeClean,
+  messagesOf,
+  pageOf,
+  petTops,
+  sidebarOf,
+  surface,
+  under,
+  underKey,
+  visualSig,
+} from '../opencode/src/ground.js';
+import { createStage } from '../opencode/src/stage.js';
+import { fitsSnail } from '../player/snailpost.js';
 import { feedAll } from '../opencode/src/menu.js';
 import { png } from '../opencode/src/png.js';
 import { reuse, thrift } from '../opencode/src/reuse.js';
@@ -214,6 +233,8 @@ test('the places in the terminal are found in what OpenCode draws', () => {
   );
   assert.deepEqual(pageOf(host, 160, 44), { x: 0, y: 1, w: 160, h: 43 });
   assert.deepEqual(pageOf(host, 160, 44, 1), { x: 0, y: 1, w: 160, h: 42 }, 'the lowest row stays free');
+  /* when the screen cannot be found there is no page, so they paint nowhere rather than over the top of it (#137) */
+  assert.equal(pageOf(host, 999, 999), null);
   assert.equal(messagesOf(host).list, list);
   assert.deepEqual(messagesOf(host).cards, [asked], 'an answer has no edge to stand on');
   assert.equal(sidebarOf(foot), bar);
@@ -223,6 +244,29 @@ test('the places in the terminal are found in what OpenCode draws', () => {
   assert.equal(ground.of(asked).getBoundingClientRect().top, 5);
   asked.y = 12;
   assert.equal(ground.of(asked).getBoundingClientRect().top, 55, 'it scrolled');
+});
+test('the page is found when the screen box is a column off or the sidebar shifts everything (#137)', () => {
+  const box = (at, o = {}, ...kids) => {
+    const [x, y, width, height] = at,
+      b = { x, y, width, height, visible: true, getChildren: () => kids, ...o };
+    for (const k of kids) k.parent = b;
+    return b;
+  };
+  /* the owner's shape: sidebar open, the screen box laid out one column narrower than the renderer says */
+  const host = box([32, 55, 100, 1]),
+    pane = box([30, 1, 220, 60], {}, host),
+    body = box([0, 1, 250, 60], {}, pane),
+    root = box([0, 0, 250, 61], {}, box([0, 0, 250, 1]), body);
+  assert.deepEqual(pageOf(host, 251, 61), { x: 0, y: 1, w: 251, h: 60 }, 'under the tabs, the whole width');
+  /* a screen box a few rows short of the renderer still gives a page within what it holds */
+  root.height = 57;
+  assert.deepEqual(pageOf(host, 251, 61), { x: 0, y: 1, w: 251, h: 56 });
+  /* far off the screen, or the host nowhere near it: nowhere to paint */
+  assert.equal(pageOf(host, 999, 999), null);
+  host.x = 300;
+  assert.equal(pageOf(host, 251, 61), null, 'a host outside the screen box has no page');
+  /* nothing above at all: no page */
+  assert.equal(pageOf(box([0, 0, 10, 1]), 80, 24), null);
 });
 test('the three dots are in the middle of their button', () => {
   for (const size of [9, 14, 19, 24]) {
@@ -914,4 +958,1039 @@ test('the last in line has new pictures too, and whoever walks has one for every
   }
   assert.equal(seen.walk.size, 30);
   assert.ok(seen.last.size > 5, `${seen.last.size} pictures of 30`);
+});
+test('what is thrown below the message box paints nowhere over it or the footer (#137)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    grain = [2, 4],
+    band = bandOf(page, place, grain, 54, 210);
+  assert.deepEqual(band, { top: 39, low: 54, bottom: 59, wall: 420 }, 'the band stops at the box and above the footer');
+  const sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED });
+  sheet.clear(page.w, page.h, grain);
+  const tall = Array(22 * grain[1] * 4 * grain[0]).fill(RED); // from row 38 down past the footer
+  sheet.stamp({ w: 4 * grain[0], px: tall }, 20 * grain[0], 38 * grain[1]);
+  sheet.stamp({ w: 4 * grain[0], px: tall }, 215 * grain[0], 55 * grain[1]);
+  const seen = { main: [], side: [] };
+  sheet.show(
+    (x, y) => seen.main.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: band.top * grain[1], low: band.low * grain[1], from: 0, to: band.wall },
+  );
+  sheet.show(
+    (x, y) => seen.side.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: band.top * grain[1], low: band.bottom * grain[1], from: band.wall, to: page.w * grain[0] },
+  );
+  assert.ok(seen.main.length && seen.side.length);
+  assert.ok(
+    seen.main.every(y => y >= band.top && y < band.low),
+    'nothing over the box or below it',
+  );
+  assert.ok(
+    seen.side.every(y => y >= band.top && y < band.bottom),
+    'and nothing over the footer in the sidebar',
+  );
+  const { w, h, px, rows } = sheet.painted,
+    clipped = [Math.max(rows[0], band.top * grain[1]), Math.min(rows[1], band.low * grain[1])],
+    pieces = held({ w, h, px, rows: clipped }, 1, grain);
+  assert.ok(pieces.length);
+  assert.ok(
+    pieces.every(([, y, , qh]) => y >= band.top && y + qh <= band.low),
+    'pictures are cut to the same band',
+  );
+});
+test('the tall snail with its parcel does not come onto the newest messages (#137)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    grain = [2, 4],
+    band = bandOf(page, place, grain, 54, 210),
+    y = (place.y - page.y) * grain[1],
+    com = { x0: 0, x1: 206 * grain[0], y, hang: false, high: false },
+    desk = { x0: 0, x1: 600, y: 500, hang: false, high: false },
+    view = y0 => () => ({ x0: 0, y0, x1: 1000, y1: 600 });
+  assert.equal(fitsSnail({ unit: 1, view: view(band.top * grain[1]) }, com), false, 'no room above the composer');
+  assert.equal(fitsSnail({ unit: 1, view: view(0) }, desk), true, 'on a window it still comes');
+});
+test('tiny is genuinely smaller than small in blocks (#4)', () => {
+  assert.deepEqual(blockGrain('tiny'), [3, 6], 'tiny has a grain of its own');
+  assert.deepEqual(blockGrain('small'), [2, 4]);
+  assert.deepEqual(blockGrain('large'), [1, 2]);
+  assert.deepEqual(blockGrain(undefined), [2, 4], 'anything else keeps the grain of small');
+  assert.ok(
+    blockGrain('tiny')[0] > blockGrain('small')[0] && blockGrain('tiny')[1] > blockGrain('small')[1],
+    'more drawn pixels in a cell, so a smaller drawing',
+  );
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    small = bandOf(page, place, blockGrain('small'), 54, 0),
+    tiny = bandOf(page, place, blockGrain('tiny'), 54, 0);
+  assert.ok(tiny.low - tiny.top < small.low - small.top, 'the tiny band is shorter than the small one');
+  assert.ok(tiny.low - tiny.top >= Math.ceil(54 / blockGrain('tiny')[1]), 'and still tall enough for them');
+});
+test('the band leaves the whole head above the feet at every grain (#5)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 };
+  for (const grain of [blockGrain('tiny'), blockGrain('small'), blockGrain('large')]) {
+    const [cw, ch] = grain,
+      band = bandOf(page, place, grain, 54, 0);
+    /* they stand with their feet on the ground row, the band's last one, so the rows above it — low − 1 − top of them —
+       have to hold the whole 54px head, or its top is cut at rest and it vanishes when dragged up (#5) */
+    assert.ok(
+      (band.low - 1 - band.top) * ch >= 54,
+      `${cw}×${ch} leaves ${(band.low - 1 - band.top) * ch}px above the feet, short of the 54px head`,
+    );
+  }
+});
+test('a sheet reads back each cell whole, whatever its grain (#5)', () => {
+  for (const grain of [blockGrain('tiny'), blockGrain('small'), blockGrain('large')]) {
+    const [cw, ch] = grain,
+      sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED }),
+      cells = [];
+    sheet.clear(3, 2, grain);
+    /* paint the cell next to the first one, and only it */
+    sheet.stamp({ w: cw, px: Array(cw * ch).fill(BLUE) }, cw, 0);
+    sheet.show(
+      (...a) => cells.push(a),
+      () => {},
+      NIGHT,
+    );
+    assert.equal(cells.length, 1, `${cw}×${ch}: one cell painted, one cell read back`);
+    assert.deepEqual(cells[0].slice(0, 2), [1, 0], 'in the cell it was painted in, not a neighbour');
+    assert.equal(cells[0][3], BLUE);
+  }
+});
+test('the invalidation key covers the geometry that moves band and scene (#6)', () => {
+  const base = {
+    sign: 'picture 1 2 3',
+    page: { x: 0, y: 1, w: 252, h: 60 },
+    place: { x: 2, y: 54, w: 206, h: 3 },
+    look: 'plain',
+    covered: false,
+    cells: [2, 4],
+    band: { top: 39, low: 54, bottom: 59, wall: 420 },
+    scrollTop: 0,
+    side: { y: 1, scrollTop: 0 },
+    visual: 'sig-a',
+    theme: 'dark:4281294366',
+  };
+  /* a static scene keeps its key, so nothing is built anew for it */
+  assert.equal(bandKey(base), bandKey({ ...base, page: { ...base.page }, place: { ...base.place }, band: { ...base.band } }));
+  for (const [what, over] of [
+    ['the scene itself', { sign: 'picture 1 2 4' }],
+    ['the page', { page: { ...base.page, y: 2 } }],
+    ['the message box', { place: { ...base.place, y: 53 } }],
+    ['the box dragged wide', { place: { ...base.place, w: 200 } }],
+    ['the box grown tall, as it does on hover', { place: { ...base.place, h: 4 } }],
+    ['the look', { look: 'pictures' }],
+    ['a window over it', { covered: true }],
+    ['the grain', { cells: [3, 6] }],
+    ['the band', { band: { ...base.band, top: 38 } }],
+    ['the sidebar column', { band: { ...base.band, wall: 0 } }],
+    ['the messages scrolled', { scrollTop: 12 }],
+    ['the sidebar moved', { side: { ...base.side, y: 2 } }],
+    ['the sidebar scrolled', { side: { ...base.side, scrollTop: 8 } }],
+    ['the sidebar gone', { side: null }],
+    ['the background highlight changed, as on hover', { visual: 'sig-b' }],
+    ['the background gone', { visual: '' }],
+    ['the terminal theme switched (mode or base background)', { theme: 'light:4294967295' }],
+  ])
+    assert.notEqual(bandKey({ ...base, ...over }), bandKey(base), `${what} must invalidate the sheet (#6, #8, #13)`);
+});
+test('the visual signature follows what is drawn behind the band, sampled at a fixed stride (#8)', () => {
+  const page = { x: 0, y: 1, w: 32, h: 12 },
+    band = { top: 2, low: 9, bottom: 11, wall: 0 },
+    buffer = (w = 40, h = 16) => {
+      const n = w * h;
+      return {
+        width: w,
+        char: new Uint32Array(n).fill(65),
+        bg: new Uint8Array(n * 4).fill(10),
+        fg: new Uint8Array(n * 4).fill(200),
+      };
+    },
+    at = (buf, x, y) => (page.y + y) * buf.width + x,
+    sig = (buf, over = {}, top = band.top, wall = 0) => visualSig(buf, page, { ...band, ...over }, top, wall);
+  assert.equal(visualSig(null, page, band, band.top), '', 'nothing to read, no signature');
+  assert.equal(visualSig({}, page, band, band.top), '', 'a buffer without a width is nothing to read');
+  const base = buffer();
+  assert.ok(sig(base).length, 'a signature is a string');
+  assert.equal(sig(base), sig(buffer()), 'the same screen keeps the same signature, so nothing is rebuilt for it');
+  /* a change on a sampled cell flips it: its colours, or the letter and its colour */
+  const bg = buffer(),
+    fg = buffer(),
+    ch = buffer();
+  bg.bg[at(bg, 0, band.top) * 4] = 99;
+  fg.fg[at(fg, 8, 5) * 4] = 77;
+  ch.char[at(ch, 16, 4)] = 66;
+  for (const [what, buf] of [
+    ['the background colour', bg],
+    ['the letter colour', fg],
+    ['the letter', ch],
+  ])
+    assert.notEqual(sig(buf), sig(base), `${what} inside the band must invalidate the sheet (#8)`);
+  assert.notEqual(sig(base, {}, band.top + 2), sig(base), 'where the drawing reaches is part of what is read');
+  /* outside the painted band it is not read: below the band's low row, above its top, or between two sampled columns */
+  const out = buffer();
+  out.bg[at(out, 0, band.low) * 4] = 99;
+  out.bg[at(out, 0, band.top - 1) * 4] = 99;
+  out.bg[at(out, 1, band.top) * 4] = 99;
+  assert.equal(sig(out), sig(base), 'below the band, above it, or between samples leaves the signature alone');
+  /* the columns are sampled at a fixed stride, first and last of the region included, not every cell */
+  const last = buffer();
+  last.bg[at(last, page.x + page.w - 1, band.top) * 4] = 99;
+  assert.notEqual(sig(last), sig(base), 'the last column of the region is sampled too');
+  /* our own picture cells are ignored entirely: char, fg and bg must not feed back into the signature (#10) */
+  const pict = marker => {
+    const b = buffer();
+    b.char[at(b, 0, band.top)] = 0x40000000 | marker;
+    b.char[at(b, 8, 5)] = 0x40000000 | marker;
+    return b;
+  };
+  const pic = pict(12345),
+    pic2 = pict(999);
+  assert.equal(sig(pic2), sig(pic), 'which picture lies over a cell does not matter, only what is behind it');
+  const picFg = pict(12345);
+  picFg.fg[at(picFg, 0, band.top) * 4] = 1;
+  assert.equal(sig(picFg), sig(pic), 'nor the foreground colour of a picture cell');
+  const picBg = pict(12345);
+  picBg.bg[at(picBg, 0, band.top) * 4] = 99;
+  assert.equal(sig(picBg), sig(pic), 'nor the background colour of a picture cell');
+  /* the sidebar's taller rows past the wall are read to the bottom, and the main band stops at low */
+  const wall = 12; // the sidebar begins at column 12
+  assert.notEqual(sig(buffer(), {}, band.top, wall), sig(base), 'the wall changes which region is read');
+  const side = buffer(),
+    main = buffer();
+  side.bg[at(side, 12, band.bottom - 1) * 4] = 99;
+  assert.notEqual(sig(side, {}, band.top, wall), sig(base, {}, band.top, wall), 'the sidebar rows below low are read');
+  side.bg[at(side, 12, band.bottom - 1) * 4] = 10;
+  main.bg[at(main, 12, band.low) * 4] = 99;
+  assert.notEqual(
+    sig(main, {}, band.top, wall),
+    sig(base, {}, band.top, wall),
+    'the sidebar reads the rows past low from the wall on',
+  );
+  main.bg[at(main, 12, band.low) * 4] = 10;
+  main.bg[at(main, 0, band.low) * 4] = 99;
+  assert.equal(
+    sig(main, {}, band.top, wall),
+    sig(base, {}, band.top, wall),
+    'the main band still stops at the message box, past the wall',
+  );
+});
+test('pixels.under keeps its glyph-fg decisions by the visual signature too (#8)', () => {
+  const base = {
+    page: { w: 252, y: 1 },
+    place: { y: 54 },
+    scrollTop: 0,
+    covered: false,
+    side: { y: 1, scrollTop: 0 },
+    visual: 'sig-a',
+    theme: 'dark:4281294366',
+  };
+  assert.equal(
+    underKey(base),
+    underKey({ ...base, page: { ...base.page }, place: { ...base.place }, side: { ...base.side } }),
+    'the same screen keeps the cache',
+  );
+  for (const [what, over] of [
+    ['the page', { page: { ...base.page, y: 2 } }],
+    ['the message box', { place: { ...base.place, y: 53 } }],
+    ['the messages scrolled', { scrollTop: 12 }],
+    ['a window over it', { covered: true }],
+    ['the sidebar moved', { side: { ...base.side, y: 2 } }],
+    ['the sidebar scrolled', { side: { ...base.side, scrollTop: 8 } }],
+    ['the background changed, as on hover', { visual: 'sig-b' }],
+    ['the background gone', { visual: '' }],
+    ['the terminal theme switched (mode or base background)', { theme: 'light:4294967295' }],
+  ])
+    assert.notEqual(underKey({ ...base, ...over }), underKey(base), `${what} must drop stale glyph-fg decisions (#6, #8, #13)`);
+});
+test('the clean backdrop is read from the full composed screen, with the host buffer only as fallback (#11, #13)', () => {
+  const buf = (w, h, fill) => ({
+    width: w,
+    char: new Uint32Array(w * h).fill(65),
+    bg: new Uint8Array(w * h * 4).fill(fill),
+    fg: new Uint8Array(w * h * 4).fill(200),
+  });
+  /* the renderAfter host box buffer: partial (one row), dark/zero bg, no sidebar content */
+  const host = buf(40, 1, 0);
+  /* the full composed screen: real theme background bytes + sidebar/log cells */
+  const full = buf(40, 12, 46);
+  const clean = mergeClean(full, host);
+  assert.equal(clean.width, 40, 'the full screen width is used');
+  assert.equal(clean.bg.length, 40 * 12 * 4, 'full-screen bg length');
+  assert.equal(clean.bg[0], 46, 'bg comes from the full composed buffer (real theme), not the dark host');
+  assert.equal(clean.char.length, 40 * 12, 'full-screen char/fg cells are kept so sidebar/log text restores');
+  assert.ok(clean.bg !== full.bg, 'the snapshot is a copy, not the live buffer');
+  /* a width-mismatched (partial) host does not override the full-width snapshot */
+  const narrow = buf(1, 1, 9);
+  const wide = mergeClean(full, narrow);
+  assert.equal(wide.bg[0], 46, 'a width-mismatched host does not override full bg');
+  /* no full buffer: the host renderAfter buffer is the fallback (pre-#13 / #11 behaviour) */
+  const onlyHost = mergeClean(null, host);
+  assert.equal(onlyHost.width, 40);
+  assert.equal(onlyHost.bg[0], 0, 'host fallback used when the full buffer cannot be read');
+  /* a same-width host array backs an array the full buffer does not expose (#11 pre-stamp/framed-box) */
+  const missingBg = { width: 40, char: full.char, fg: full.fg };
+  const backed = mergeClean(missingBg, host);
+  assert.equal(backed.bg[0], 0, 'same-width host bg backs a missing full bg array');
+  /* nothing readable: null, so pixels.under falls back to the theme base colour */
+  assert.equal(mergeClean(null, null), null);
+});
+test('mergeClean rejects hook-local/pre-composite snapshots and accepts only a post-composite full frame (#13)', () => {
+  const buf = (w, h, fill, charFill = 65) => ({
+    width: w,
+    char: new Uint32Array(w * h).fill(charFill),
+    bg: new Uint8Array(w * h * 4).fill(fill),
+    fg: new Uint8Array(w * h * 4).fill(200),
+  });
+  const host = buf(40, 1, 0, 32); // renderAfter node-local buffer: dark/cleared, partial
+  const full = buf(40, 12, 46); // composed screen: real theme bg + log/sidebar cells
+  const band = { top: 5, low: 9, bottom: 11 };
+  const opts = { width: 40, height: 12, band, pageY: 0 };
+
+  const ok = mergeClean(full, host, opts);
+  assert.ok(ok, 'a full composed frame is accepted');
+  assert.equal(ok.bg[0], 46, 'composed theme bg is kept');
+
+  // Same buffer object as the hook's own buffer => pre-composite; must be rejected.
+  assert.equal(mergeClean(host, host, opts), null, 'rejects snapshot that is the hook buffer object');
+  // Same underlying bg array identity also means the hook buffer.
+  const alias = { width: 40, char: full.char.slice(), bg: host.bg, fg: full.fg.slice() };
+  assert.equal(mergeClean(alias, host, opts), null, 'rejects snapshot sharing hook bg buffer');
+
+  // Wrong width / too-small coverage => cannot represent the composed band.
+  assert.equal(mergeClean(buf(30, 12, 46), host, opts), null, 'rejects wrong-width snapshot');
+  const short = { width: 40, char: new Uint32Array(40 * 2).fill(65), bg: new Uint8Array(40 * 2 * 4).fill(46), fg: new Uint8Array(40 * 2 * 4).fill(200) };
+  assert.equal(mergeClean(short, host, opts), null, 'rejects snapshot that does not cover the band');
+
+  // When rejected there is no fallback to the hook buffer (that would bake dark).
+  assert.equal(mergeClean(null, host, opts), null, 'no hook-buffer fallback in strict/post-composite mode');
+});
+test('a mascot dragged or airborne above the band renders whole (#7, #9)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 },
+    grain = [2, 4],
+    band = bandOf(page, place, grain, 54, 210);
+  /* nobody held: the band alone, as it always was */
+  assert.equal(dragTop(band, grain[1]), band.top, 'no mascot held, no change');
+  assert.equal(dragTop(band, grain[1], []), band.top);
+  /* one held above the band: the drawing reaches its row */
+  assert.equal(dragTop(band, grain[1], [10 * grain[1]]), 10, 'the held mascot’s own row');
+  /* one held below the band’s top: the band does not grow down, the messages stay uncovered */
+  assert.equal(dragTop(band, grain[1], [band.top * grain[1] + 8]), band.top, 'nothing below the band’s top');
+  /* above the page is the page’s edge, and of several held it is the highest */
+  assert.equal(dragTop(band, grain[1], [-20]), 0, 'above the page is row 0');
+  assert.equal(dragTop(band, grain[1], [30 * grain[1], 12 * grain[1]]), 12, 'the highest of them');
+
+  /* the sheet: a mascot held at row 10, its whole height reaching down to just above the band’s 39 */
+  const sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED });
+  sheet.clear(page.w, page.h, grain);
+  sheet.stamp({ w: 4 * grain[0], px: Array((band.top - 10) * grain[1] * 4 * grain[0]).fill(RED) }, 20 * grain[0], 10 * grain[1]);
+  const top = dragTop(band, grain[1], [10 * grain[1]]),
+    seen = [],
+    thrown = [];
+  sheet.show(
+    (x, y) => seen.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: top * grain[1], low: band.low * grain[1] },
+  );
+  assert.ok(
+    seen.some(y => y >= 10 && y < band.top),
+    'the dragged mascot renders above the band, whole',
+  );
+  /* let go: automatic motion is not held, so the clip is the band’s own again and it stays out of the messages */
+  sheet.show(
+    (x, y) => thrown.push(y),
+    () => {},
+    NIGHT,
+    false,
+    { top: band.top * grain[1], low: band.low * grain[1] },
+  );
+  assert.equal(thrown.length, 0, 'let go above the band, it is clipped away until it falls back in (#137)');
+  /* and the pictures are cut to the dragged extent the same way */
+  const { w, h, px, rows } = sheet.painted,
+    clipped = [Math.max(rows[0], top * grain[1]), Math.min(rows[1], band.low * grain[1])],
+    pieces = held({ w, h, px, rows: clipped }, 1, grain);
+  assert.ok(
+    pieces.some(([, y]) => y < band.top),
+    'pictures are cut to the dragged extent too',
+  );
+  /* the key covers the dragged extent, so the sheet is built anew for it and the draws agree (#6, #7) */
+  const key = over =>
+    bandKey({ sign: 'picture', page, place, look: 'plain', covered: false, cells: grain, band: over, scrollTop: 0, side: null });
+  assert.notEqual(key({ ...band, top }), key(band), 'the dragged extent is in the key');
+});
+test('grounded mascot above band is included in painted extent (#25)', () => {
+  const band = { top: 10, low: 20, bottom: 30, wall: 0 },
+    ch = 4,
+    pet = { held: false, air: false, canvas: { getBoundingClientRect: () => ({ top: 2 * ch }) } };
+  assert.equal(dragTop(band, ch, petTops([pet])), 2, 'grounded above band lowers paintedTop');
+  const inBand = { held: false, air: false, canvas: { getBoundingClientRect: () => ({ top: 12 * ch }) } };
+  assert.equal(dragTop(band, ch, petTops([inBand])), band.top, 'in-band grounded pet leaves band top alone (#137)');
+  assert.deepEqual(petTops([]), []);
+  assert.deepEqual(petTops(), []);
+});
+test('an empty session with no message box has no ground and nobody falls (#137)', () => {
+  const page = { x: 0, y: 1, w: 252, h: 60 },
+    place = { x: 2, y: 54, w: 206 };
+  assert.equal(bandOf(page, null, [2, 4], 54, 210), null);
+  assert.equal(bandOf(null, place, [2, 4], 54, 210), null);
+  assert.equal(bandOf(page, { ...place, w: 0 }, [2, 4], 54, 210), null);
+  const stage = createStage({ packs: [], key: 'none', letters: { w: 7, h: 17, most: 30 } }),
+    classes = new Set();
+  let woke = 0,
+    rested = 0;
+  stage.store = {
+    world: {
+      measured: 9,
+      layer: { classList: { add: c => classes.add(c), remove: c => classes.delete(c) } },
+      rest: () => {
+        rested++;
+        classes.add('pxm-hidden');
+      },
+      wake: () => woke++,
+    },
+  };
+  stage.hide();
+  assert.equal(rested, 1, 'the clock stops while there is no box');
+  assert.ok(classes.has('pxm-hidden'), 'they are out of sight while there is no box');
+  assert.equal(stage.store.world.measured, 0, 'the old ground is forgotten');
+  stage.show();
+  assert.ok(!classes.has('pxm-hidden'));
+  assert.equal(woke, 1, 'they come back on the new ground');
+});
+
+/* Load pixels.js with @opentui/core stubbed, so its backdrop/memo logic is testable without a terminal (#14). */
+const loadPixels = async () => {
+  const { build } = await import('esbuild'),
+    out = await build({
+      entryPoints: [fileURLToPath(new URL('../opencode/src/pixels.js', import.meta.url))],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent',
+      plugins: [
+        {
+          name: 'core',
+          setup(b) {
+            b.onResolve({ filter: /^@opentui\/core$/ }, () => ({ path: 'core', namespace: 'stub' }));
+            b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+              contents: 'export const RGBA = { fromArray: a => ({ toInts: () => [...a] }) };',
+            }));
+          },
+        },
+      ],
+    });
+  return (await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'))).createPixels;
+};
+
+test('surface gives the sidebar panel its opaque colour for the region fallback (#14)', () => {
+  const teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    clear = { toInts: () => [0, 0, 0, 0] },
+    side = { x: 118, y: 1, width: 42, height: 43, backgroundColor: teal },
+    foot = { y: 42, height: 1, parent: side };
+  assert.equal(surface(side), 0xff909020);
+  assert.equal(surface(foot), null, 'a box without its own colour has no surface');
+  assert.equal(surface({ backgroundColor: clear }), null, 'transparent is not a surface');
+  assert.equal(sidebarOf(foot), side);
+  assert.equal(surface(sidebarOf(foot)), 0xff909020);
+});
+
+test('sidebar cells fall back to the sidebar surface, not the log near-black (#14)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({
+      renderer: {
+        resolution: { width: 80, height: 240 },
+        terminalWidth: 40,
+        terminalHeight: 12,
+        capabilities: {},
+      },
+    }),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    W = 40,
+    H = 12,
+    WALL = 24,
+    bgAt = c => (c >= WALL ? [0x20, 0x90, 0x90, 255] : [10, 10, 10, 255]),
+    composed = () => {
+      const buf = {
+        width: W,
+        char: new Uint32Array(W * H).fill(65),
+        bg: new Uint8Array(W * H * 4),
+        fg: new Uint8Array(W * H * 4).fill(200),
+      };
+      for (let y = 0; y < H; y++)
+        for (let x = 0; x < W; x++) buf.bg.set(bgAt(x), (y * W + x) * 4);
+      /* one real sidebar cell with its own panel tint, so the snapshot path is distinct from the fallback */
+      buf.bg.set([0x40, 0, 0x40, 255], (3 * W + 33) * 4);
+      /* the previous frame's stamped mascot: sidebar PICTURE cells whose bg was zeroed (#11) */
+      for (let y = 2; y < 8; y++)
+        for (let x = WALL + 2; x < WALL + 8; x++) {
+          const n = y * W + x;
+          buf.char[n] = 0x40000000;
+          buf.bg.fill(0, n * 4, n * 4 + 4);
+        }
+      return buf;
+    };
+  const base = col => (col >= WALL ? TEAL : LOG);
+  pixels.clean = composed();
+  const back = pixels.under(0, 1, W, H, base, 'side-fallback');
+  assert.equal(back(5, 2), LOG, 'log cells keep the log surface');
+  assert.equal(back(33, 2), TEAL, 'sidebar cells resolve to region fallback (#22)');
+  assert.equal(back(WALL + 3, 2), TEAL, 'a picture-covered sidebar cell falls back to the sidebar surface');
+  /* no snapshot: the region fallback alone has to colour each cell by its own surface */
+  pixels.clean = null;
+  const bare = pixels.under(0, 1, W, H, base, 'side-bare');
+  assert.equal(bare(5, 2), LOG);
+  assert.equal(bare(WALL + 3, 2), TEAL, 'sidebar colour still comes from the region, not the log');
+  pixels.stop();
+});
+
+test('pixels.under drops its cached backdrop when the clean snapshot changes (#14)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({
+      renderer: { resolution: { width: 40, height: 120 }, terminalWidth: 20, terminalHeight: 6, capabilities: {} },
+    }),
+    W = 20,
+    H = 6,
+    WALL = 12,
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    base = col => (col >= WALL ? TEAL : LOG),
+    make = (fill, picture) => {
+      const buf = {
+        width: W,
+        char: new Uint32Array(W * H).fill(65),
+        bg: new Uint8Array(W * H * 4),
+        fg: new Uint8Array(W * H * 4).fill(200),
+      };
+      for (let i = 0; i < W * H; i++) {
+        if (picture && i % W >= WALL) buf.char[i] = 0x40000000;
+        buf.bg.set(fill, i * 4);
+      }
+      return buf;
+    };
+  pixels.clean = make([10, 10, 10, 255], true);
+  const first = pixels.under(0, 0, W, H, base, 'memo');
+  assert.equal(first(WALL + 1, 1), TEAL, 'region fallback is used when the snapshot has no colour there');
+  assert.equal(pixels.under(0, 0, W, H, base, 'memo'), first, 'the same snapshot keeps the memo (#12)');
+  pixels.clean = make([64, 0, 64, 255], false);
+  const second = pixels.under(0, 0, W, H, base, 'memo');
+  assert.notEqual(second, first, 'a new clean snapshot invalidates the memo');
+  assert.equal(second(WALL + 1, 1), TEAL, 'empty cells resolve to region fallback, not blended backdrop (#22)');
+  pixels.stop();
+});
+
+test('blocks mode uses the sidebar surface for cells past the wall (#14)', () => {
+  const NIGHT = 0xff0a0a0a,
+    TEAL = 0xff909020,
+    BLACK = 0xff000000,
+    sheet = createSheet({ straight: () => true, turned: () => null, ink: () => BLACK });
+  sheet.clear(6, 2, [2, 4]);
+  /* a black spot and a spot the colour of the sidebar: over the log near-black it is noise,
+     over the sidebar it is the sidebar surface itself, so only the black spot is drawn */
+  sheet.stamp({ w: 2, px: [BLACK, 0, TEAL, 0] }, 0, 0);
+  sheet.stamp({ w: 2, px: [BLACK, 0, TEAL, 0] }, 10, 0);
+  const seen = new Map();
+  sheet.show(
+    (x, y, char, over, under) => seen.set(x, [char, over, under]),
+    () => {},
+    (cx, cy) => (cx >= 5 ? TEAL : NIGHT),
+    false,
+  );
+  assert.equal(seen.has(0), false, 'log cell uses the log surface');
+  assert.deepEqual(seen.get(5), ['▘', BLACK, 0], 'sidebar cell uses the sidebar surface');
+});
+
+test('mergeClean rejects both host hook buffers, not just the last (#14)', () => {
+  const buf = (w, h, fill, charFill = 65) => ({
+      width: w,
+      char: new Uint32Array(w * h).fill(charFill),
+      bg: new Uint8Array(w * h * 4).fill(fill),
+      fg: new Uint8Array(w * h * 4).fill(200),
+    }),
+    main = buf(40, 12, 0, 32), // main host's full-width node-local buffer
+    side = buf(40, 1, 0, 33), // sidebar host's partial node-local buffer
+    full = buf(40, 12, 46),
+    opts = { width: 40, height: 12, band: { top: 5, low: 9, bottom: 11 }, pageY: 0 },
+    hooks = [main, side];
+  assert.ok(mergeClean(full, hooks, opts), 'a post-composite frame is accepted');
+  assert.equal(mergeClean(main, hooks, opts), null, 'the main hook buffer is rejected');
+  assert.equal(mergeClean(side, hooks, opts), null, 'the sidebar hook buffer is rejected');
+  const alias = { width: 40, char: full.char.slice(), bg: main.bg, fg: full.fg.slice() };
+  assert.equal(mergeClean(alias, hooks, opts), null, 'a snapshot sharing the main hook bg is rejected');
+  assert.ok(mergeClean(main, [side], opts), 'checking only the last hook would let the main one through');
+});
+
+/* Load terminal.js's setup with @opentui/core and @opencode/plugin/tui stubbed, so behindAt() can be exercised
+   against the real bar()/hosts it closes over (#15). */
+const loadBehindAt = async () => {
+  const { build } = await import('esbuild'),
+    out = await build({
+      entryPoints: [fileURLToPath(new URL('../opencode/src/terminal.js', import.meta.url))],
+      bundle: true,
+      write: false,
+      format: 'esm',
+      platform: 'node',
+      logLevel: 'silent',
+      plugins: [
+        {
+          name: 'stubs',
+          setup(b) {
+            b.onResolve({ filter: /^@opentui\/core$/ }, () => ({ path: 'core', namespace: 'stub' }));
+            b.onResolve({ filter: /^@opencode\/plugin\/tui$/ }, () => ({ path: 'tui', namespace: 'stub' }));
+            b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({
+              contents:
+                a.path === 'core'
+                  ? `export const RGBA={fromArray:a=>({toInts:()=>[...a]})};
+                     export const resolveImageRenderProtocol=()=>'';
+                     export class NativeImage { static fromRgba(){return {dispose(){}};} }
+                     export const boxes = globalThis.__pxmBoxes = [];
+                     export class BoxRenderable {
+                       constructor(r,o={}){Object.assign(this,o);this.parent=null;this.children=[];this.isDestroyed=false;boxes.push(this);}
+                       add(c){c.parent=this;this.children.push(c);}
+                       getChildren(){return this.children;}
+                       requestRender(){}
+                       destroy(){this.isDestroyed=true;}
+                     }
+                     export class TextRenderable extends BoxRenderable {}
+                     export class ScrollBoxRenderable extends BoxRenderable {}`
+                  : 'export const Plugin={define:x=>x};',
+              loader: 'js',
+            }));
+            b.onLoad({ filter: /terminal\.js$/ }, a => ({
+              contents: readFileSync(a.path, 'utf8')
+                .replace(
+                  '    /* theme identity for invalidation',
+                  `    ctx.__behindAt = behindAt;
+    ctx.__themeKey = (...a) => themeKey(...a);
+    ctx.__createPixels = createPixels;
+    ctx.__state = { setPlace(v) { place = v; }, setPage(v) { page = v; }, setPaintedBand(v) { paintedBand = v; } };
+    /* theme identity for invalidation`,
+                )
+                .replace(
+                  '    /* a cheap sampled fingerprint',
+                  `    ctx.__headroom = headroom;
+                    ctx.__strip = strip;
+                    ctx.__screens = screens;
+                    ctx.__setBand = b => (paintedBand = b);
+                    ctx.__stage = () => stage;
+                    /* A cheap sampled fingerprint`,
+                ),
+              loader: 'js',
+            }));
+          },
+        },
+      ],
+    }),
+    bundle = fileURLToPath(new URL('.t021-bundle.mjs', import.meta.url));
+  writeFileSync(bundle, out.outputFiles[0].text);
+  try {
+    return (await import(pathToFileURL(bundle).href)).default;
+  } finally {
+    unlinkSync(bundle);
+  }
+};
+
+/* Build enough of OpenCode's box tree for bar() and behind() to resolve: a log surface holding the message-box
+   host, and an opaque sidebar panel holding the sidebar host. */
+const behindAtCtx = (plugin, [x, width], log, teal, opt = {}) => {
+  globalThis.__pxmBoxes.length = 0;
+  const slots = [],
+    ctx = {
+      renderer: {
+        width: 252,
+        height: 60,
+        resolution: { width: 80, height: 240 },
+        terminalWidth: 252,
+        terminalHeight: 60,
+        capabilities: {},
+        on() {},
+        off() {},
+        keyInput: { on() {}, off() {} },
+      },
+      storage: { store: () => [{}, () => {}] },
+      ui: {
+        slot: s => (slots.push(s), () => {}),
+        toast: { show() {} },
+        router: { current: () => ({ type: 'session', sessionID: 's' }) },
+      },
+      data: {
+        listen: () => () => {},
+        session: { get: () => null, family: () => [], permission: { list: () => [] }, form: { list: () => [] } },
+      },
+      client: { plugin: { list: async () => ({ data: [] }), update: async () => {} } },
+      keymap: { layer: () => {}, mode: { current: () => '' } },
+      theme: { surface: () => ({ background: { base: opt.composer ?? opt.base ?? log } }), background: { base: opt.base ?? log } },
+      themeMode: 'dark',
+    },
+    dispose = plugin.setup(ctx),
+    find = name => slots.find(s => (s.prepend || s.append) === name);
+  const host = find('session.composer.top').render(),
+    flat = find('sidebar.footer').render(),
+    Box = globalThis.__pxmBoxes[0].constructor,
+    barBox = new Box(null, { x, y: 1, width, height: 43, backgroundColor: teal, visible: true }),
+    logBox = new Box(null, { x: 0, y: 1, width: x, height: 43, backgroundColor: opt.composer ?? log, visible: true });
+  host.parent = logBox;
+  flat.parent = barBox;
+  return {
+    ctx,
+    barBox,
+    behindAt: ctx.__behindAt,
+    themeKey: ctx.__themeKey,
+    createPixels: ctx.__createPixels,
+    state: ctx.__state,
+    close() {
+      dispose();
+    },
+  };
+};
+
+test('behindAt colours only the sidebar span and gives the rest back to the log (#15)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    { behindAt, close } = behindAtCtx(plugin, [210, 42], log, teal);
+  try {
+    assert.equal(behindAt(0), LOG, 'main-log columns keep the log surface');
+    assert.equal(behindAt(209), LOG, 'the column before the sidebar is still the log');
+    assert.equal(behindAt(210), TEAL, 'the sidebar starts at b.x');
+    assert.equal(behindAt(230), TEAL, 'columns inside the sidebar use the sidebar surface');
+    assert.equal(behindAt(251), TEAL, 'the last sidebar column is included');
+    assert.equal(behindAt(252), LOG, 'past b.x + b.width the sidebar surface cannot leak');
+    assert.equal(behindAt(300), LOG, 'further right stays on the log surface');
+  } finally {
+    close();
+  }
+});
+
+test('behindAt respects the sidebar width when the panel is narrower than the screen (#15)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    { behindAt, close } = behindAtCtx(plugin, [24, 12], log, teal);
+  try {
+    assert.equal(behindAt(23), LOG);
+    assert.equal(behindAt(24), TEAL);
+    assert.equal(behindAt(35), TEAL, 'b.x + b.width - 1 is inside the sidebar');
+    assert.equal(behindAt(36), LOG, 'b.x + b.width is outside it');
+    assert.equal(behindAt(100), LOG, 'a column past the sidebar never hits the sidebar branch');
+  } finally {
+    close();
+  }
+});
+
+test('behindAt uses the log background above the composer and the composer surface inside it (#18)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    COMPOSER = 0xff202020,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    composer = { toInts: () => [0x20, 0x20, 0x20, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer, base: log });
+  try {
+    state.setPlace({ x: 0, y: 50, w: 200, h: 5 });
+    assert.equal(behindAt(20, 40), LOG, 'log rows above the composer use the log/theme background');
+    assert.equal(behindAt(20, 49), LOG, 'the row just above the composer stays on the log background');
+    assert.equal(behindAt(20, 50), COMPOSER, 'the composer top row keeps the composer surface');
+    assert.equal(behindAt(20, 55), COMPOSER, 'rows inside the composer keep the composer surface');
+    assert.equal(behindAt(230, 40), TEAL, 'sidebar columns above the composer still use the sidebar surface');
+  } finally {
+    close();
+  }
+});
+
+test('behindAt falls back to the composer surface when row or composer boundary is unknown (#18)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    LOG = 0xff0a0a0a,
+    COMPOSER = 0xff202020,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    composer = { toInts: () => [0x20, 0x20, 0x20, 255] },
+    { behindAt, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer, base: log });
+  try {
+    assert.equal(behindAt(20), COMPOSER, 'no row keeps the existing composer fallback');
+    assert.equal(behindAt(20, Number.NaN), COMPOSER, 'non-finite rows keep the existing composer fallback');
+  } finally {
+    close();
+  }
+});
+
+test('themeKey covers the theme base and sidebar surface so pixels.under does not cache stale backdrop colours (#18, T024)', async () => {
+  const plugin = await loadBehindAt(),
+    TEAL = 0xff909020,
+    NEW_TEAL = 0xff636363,
+    LOG = 0xff0a0a0a,
+    NEW_LOG = 0xffc8c8c8,
+    COMPOSER = 0xff202020,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    newTeal = { toInts: () => [0x63, 0x63, 0x63, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    newLog = { toInts: () => [200, 200, 200, 255] },
+    composer = { toInts: () => [0x20, 0x20, 0x20, 255] },
+    { ctx, barBox, behindAt, themeKey, createPixels, state, close } = behindAtCtx(plugin, [210, 42], log, teal, {
+      composer,
+      base: log,
+    });
+  try {
+    state.setPlace({ x: 0, y: 50, w: 200, h: 5 });
+    const firstKey = themeKey(),
+      px = createPixels(ctx),
+      first = px.under(0, 0, 252, 60, behindAt, firstKey);
+    assert.equal(first(20, 40), LOG, 'log rows above the composer start on the theme base');
+    assert.equal(first(20, 55), COMPOSER, 'composer rows keep the host surface');
+    assert.equal(first(230, 40), TEAL, 'sidebar columns use the sidebar surface');
+
+    // No valid clean snapshot is taken, so cleanAt stays unchanged: only themeKey can invalidate pixels.under's memo.
+    ctx.theme.background.base = newLog;
+    barBox.backgroundColor = newTeal;
+    const secondKey = themeKey(),
+      second = px.under(0, 0, 252, 60, behindAt, secondKey);
+    assert.notEqual(secondKey, firstKey, 'themeKey changes when the theme base or sidebar surface changes');
+    assert.equal(second(20, 40), NEW_LOG, 'theme-base change updates the cached log backdrop');
+    assert.equal(second(230, 40), NEW_TEAL, 'sidebar-surface change updates the cached sidebar backdrop');
+  } finally {
+    close();
+  }
+});
+
+/* The composer host tree with a tall friend in world.pets, so strip()/screens()/dragTop() can be checked together (#17). */
+const tallFriendCtx = (plugin, tall = 80) => {
+  globalThis.__pxmBoxes.length = 0;
+  const slots = [],
+    log = { toInts: () => [10, 10, 10, 255] },
+    ctx = {
+      renderer: {
+        width: 252,
+        height: 60,
+        resolution: { width: 80, height: 240 },
+        terminalWidth: 252,
+        terminalHeight: 60,
+        capabilities: {},
+        on() {},
+        off() {},
+        keyInput: { on() {}, off() {} },
+      },
+      storage: { store: () => [{ blocks: 'plain' }, () => {}] },
+      ui: {
+        slot: s => (slots.push(s), () => {}),
+        toast: { show() {} },
+        router: { current: () => ({ type: 'session', sessionID: 's' }) },
+      },
+      data: {
+        listen: () => () => {},
+        session: { get: () => null, family: () => [], permission: { list: () => [] }, form: { list: () => [] } },
+      },
+      client: { plugin: { list: async () => ({ data: [] }), update: async () => {} } },
+      keymap: { layer: () => {}, mode: { current: () => '' } },
+      theme: { surface: () => ({ background: { base: log } }), background: { base: log } },
+      themeMode: 'dark',
+    },
+    dispose = plugin.setup(ctx),
+    host = slots.find(s => s.prepend === 'session.composer.top').render(),
+    Box = globalThis.__pxmBoxes[0].constructor,
+    rootBox = new Box(null, { x: 0, y: 0, width: 252, height: 60, visible: true }),
+    pageBox = new Box(null, { x: 0, y: 1, width: 252, height: 58, visible: true });
+  rootBox.add(pageBox);
+  pageBox.add(host);
+  Object.assign(host.children[0], { x: 2, y: 54, width: 206, height: 1 });
+  host.children[0].renderAfter({
+    setCellWithAlphaBlending() {},
+    drawText() {},
+  });
+  const stage = ctx.__stage();
+  stage.store = {
+    world: {
+      pets: [
+        {
+          tall,
+          cell: 1,
+          high: tall,
+          pack: { moves: {} },
+          canvas: { getBoundingClientRect: () => ({ top: (54 - 1) * 4 - tall }) },
+        },
+      ],
+      screens: ctx.__screens,
+      screen(x, y) {
+        const all = this.screens?.();
+        if (!all?.length) return { x0: 0, y0: 0, x1: 252, y1: 240 };
+        const off = s => Math.hypot(Math.max(s.x0 - x, x - s.x1, 0), Math.max(s.y0 - y, y - s.y1, 0));
+        return all.reduce((a, s) => (off(s) < off(a) ? s : a));
+      },
+      view(x, y, half = 0) {
+        const v = this.screen(x, y),
+          row = (this.screens?.() || []).filter(s => s.y0 < y - half && s.y1 >= y + half);
+        for (let n = 0; n < row.length; n++)
+          for (const s of row) {
+            if (Math.abs(s.x0 - v.x1) < 2) v.x1 = s.x1;
+            if (Math.abs(s.x1 - v.x0) < 2) v.x0 = s.x0;
+          }
+        return v;
+      },
+    },
+  };
+  return { ctx, stage, close: dispose };
+};
+
+test('a tall friend above the composer band is visible without dragging (#17)', async () => {
+  const plugin = await loadBehindAt(),
+    TALL = 80,
+    { ctx, stage, close } = tallFriendCtx(plugin, TALL);
+  try {
+    const HEAD = 54,
+      grain = blockGrain('small'), // [2, 4] in plain blocks
+      ch = grain[1],
+      ground = (54 - 1) * ch, // feet on the composer row, in drawn pixels
+      oldBand = bandOf({ x: 0, y: 1, w: 252, h: 58 }, { x: 2, y: 54, w: 206 }, grain, HEAD, 0),
+      band = ctx.__strip();
+    assert.equal(oldBand.top, 39, 'the old fixed HEAD=54 band starts at row 39');
+    assert.ok(ctx.__headroom() > TALL, 'the band reaches above the tallest friend');
+    assert.ok(band.top < oldBand.top, 'the derived band is taller than the old fixed one');
+
+    /* the band the sheet was built with drives screens(), and screens() drives reach() */
+    const room = () => {
+      const surface = ctx.__screens().find(s => s.y1 >= ground);
+      return ground - stage.store.world.view((surface.x0 + surface.x1) / 2, ground).y0;
+    };
+    ctx.__setBand(oldBand);
+    const oldRoom = room();
+    ctx.__setBand(band);
+    const newRoom = room();
+    const friend = stage.store.world.pets[0];
+    assert.ok(
+      newRoom > oldRoom,
+      'screens() opens up above the composer to the tall friend’s head',
+    );
+    assert.ok(oldRoom <= friend.tall * friend.cell * 0.9, 'the old band had no room for a tall friend');
+    assert.ok(newRoom > friend.tall * friend.cell * 0.9, 'the derived band has room for a tall friend, without drag');
+
+    /* no drag: the friend’s canvas top is above the old fixed band, inside the derived band, so dragTop changes nothing */
+    const top = dragTop(band, ch, [friend.canvas.getBoundingClientRect().top]);
+    assert.equal(top, band.top, 'drag no longer flips the drawn extent for a non-dragged friend');
+    const sheet = createSheet({ straight: () => true, turned: () => null, ink: () => RED });
+    const seen = (clipTop, clipLow) => {
+      sheet.clear(252, 60, grain);
+      sheet.stamp({ w: 2 * grain[0], px: Array(ch * grain[0]).fill(RED) }, 20 * grain[0], (ground - TALL) + ch / 2);
+      const rows = [];
+      sheet.show((x, y) => rows.push(y), () => {}, NIGHT, false, { top: clipTop * ch, low: clipLow * ch });
+      return rows;
+    };
+    assert.equal(seen(oldBand.top, oldBand.low).length, 0, 'the fixed band clipped the tall friend away');
+    assert.ok(seen(top, band.low).length > 0, 'the derived band draws the tall friend whole, with no drag');
+    assert.ok(
+      seen(dragTop(oldBand, ch, [friend.canvas.getBoundingClientRect().top]), oldBand.low).length > 0,
+      'dragging used to be the only way to reveal them',
+    );
+  } finally {
+    close();
+  }
+});
+
+
+test('behindAt row-aware: painted band top wins over stale place.y (#21)', async () => {
+  const plugin = await loadBehindAt(),
+    LOG = 0xff0a0a0a,
+    DARK = 0xff1f1705,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    dark = { toInts: () => [5, 23, 31, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer: dark, base: log });
+  try {
+    state.setPage({ x: 0, y: 0, w: 252, h: 60 });
+    state.setPaintedBand({ top: 10, low: 30, bottom: 40, wall: 0 });
+    state.setPlace({ x: 0, y: 5, w: 80 }); // stale-small place.y
+    assert.equal(behindAt(0, 8), LOG, 'row above the band ceiling resolves to log/theme base');
+    assert.equal(behindAt(0, 15), LOG, 'inside band above band-encoded composer top 29 — paintedBand.low wins over stale place.y');
+    assert.equal(behindAt(0, 29), DARK, 'at composer top resolves to composer/behind()');
+  } finally {
+    close();
+  }
+});
+test('behindAt row-aware: band above composer resolves to theme base, not composer backdrop (#26)', async () => {
+  const plugin = await loadBehindAt(),
+    LOG = 0xff0a0a0a,
+    DARK = 0xff1f1705,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    dark = { toInts: () => [5, 23, 31, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer: dark, base: log });
+  try {
+    state.setPage({ x: 0, y: 0, w: 252, h: 60 });
+    state.setPaintedBand({ top: 36, low: 51, bottom: 59, wall: 0 });
+    state.setPlace({ x: 0, y: 50, w: 80 });
+    assert.equal(behindAt(0, 40), LOG, 'row in band above composer top resolves to log surface');
+    assert.equal(behindAt(0, 49), LOG, 'row just above composer top resolves to log surface');
+    assert.equal(behindAt(0, 50), DARK, 'composer top resolves to composer/behind()');
+  } finally {
+    close();
+  }
+});
+test('behindAt under is theme-agnostic (#22)', async () => {
+  const darkPlugin = await loadBehindAt(),
+    lightPlugin = await loadBehindAt(),
+    darkLog = { toInts: () => [10, 10, 10, 255] },
+    darkTeal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    lightLog = { toInts: () => [240, 240, 240, 255] },
+    lightTeal = { toInts: () => [0x90, 0x90, 0x20, 255] },
+    dark = behindAtCtx(darkPlugin, [210, 42], darkLog, darkTeal),
+    light = behindAtCtx(lightPlugin, [210, 42], lightLog, lightTeal);
+  try {
+    for (const c of [dark, light]) {
+      c.state.setPaintedBand({ top: 10, bottom: 20, low: 10, wall: 0 });
+      c.state.setPlace({ x: 0, y: 5, w: 80 });
+    }
+    assert.equal(dark.behindAt(0, 8), 0xff0a0a0a, 'dark theme resolves its own log base above the painted band');
+    assert.equal(light.behindAt(0, 8), 0xfff0f0f0, 'light theme resolves its own log base for the same geometry');
+    assert.notEqual(dark.behindAt(0, 8), light.behindAt(0, 8), 'the under is theme-sourced, never a hardcoded blend like (5,23,31)');
+  } finally { dark.close(); light.close(); }
+});
+
+test('under() resolves opaque blended empty cells to fallback (#22)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({ renderer: { resolution: { width: 40, height: 120 }, terminalWidth: 20, terminalHeight: 6, capabilities: {} } }),
+    W = 20, H = 6, WALL = 12,
+    TEAL = 0xff909020, LOG = 0xff0a0a0a,
+    base = col => (col >= WALL ? TEAL : LOG),
+    make = fill => {
+      const buf = { width: W, char: new Uint32Array(W * H).fill(65), bg: new Uint8Array(W * H * 4), fg: new Uint8Array(W * H * 4).fill(200) };
+      for (let i = 0; i < W * H; i++) buf.bg.set(fill, i * 4);
+      return buf;
+    };
+  pixels.clean = make([5, 23, 31, 255]);
+  const under = pixels.under(0, 0, W, H, base, 'blend-fallback');
+  assert.equal(under(1, 1), LOG, 'log-side empty cell resolves to the log fallback, not the blend');
+  assert.equal(under(WALL + 1, 1), TEAL, 'sidebar-side empty cell resolves to the sidebar fallback, not the blend');
+  pixels.stop();
+});
+
+test('cut() transparent sprite pixels get fallback (#22)', async () => {
+  const createPixels = await loadPixels(),
+    pixels = createPixels({ renderer: { resolution: { width: 40, height: 120 }, terminalWidth: 20, terminalHeight: 6, capabilities: {} } }),
+    W = 20, H = 6, WALL = 12,
+    TEAL = 0xff909020, LOG = 0xff0a0a0a,
+    base = col => (col >= WALL ? TEAL : LOG),
+    buf = { width: W, char: new Uint32Array(W * H).fill(65), bg: new Uint8Array(W * H * 4), fg: new Uint8Array(W * H * 4).fill(200) };
+  for (let i = 0; i < W * H; i++) buf.bg.set([5, 23, 31, 255], i * 4);
+  pixels.clean = buf;
+  const sheet = { w: 2, h: 2, px: [0xff0000ff, 0, 0, 0] };
+  const under = pixels.under(0, 0, W, H, base, 'cut-fallback');
+  const [piece] = pixels.cut(sheet, 1, 0, under, 0);
+  const blend = 0xff05171f;
+  for (const v of piece.px) assert.notEqual(v, blend, 'the blended buffer never reaches a transparent pixel');
+  assert.ok(piece.px.every(v => v === 0xff0000ff || v === LOG || v === TEAL), 'transparent pixels receive region fallback colours');
+  pixels.stop();
 });

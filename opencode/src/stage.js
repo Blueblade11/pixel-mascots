@@ -114,6 +114,20 @@ export function createStage({ packs, key, kept = {}, letters, density = 2, place
       stage.store?.world?.types('box');
     },
     density: setDensity,
+    /* no message box on the screen: they stay out of sight and the clock stops, so nobody falls through a stale floor */
+    hide() {
+      const { world } = stage.store || {};
+      if (!world) return;
+      world.measured = 0;
+      world.rest();
+    },
+    show() {
+      const { world } = stage.store || {};
+      if (!world) return;
+      world.measured = 0;
+      world.layer.classList.remove('pxm-hidden');
+      world.wake();
+    },
     point(type, x, y, button = 0) {
       if (type === 'out') emit('pointerout', { relatedTarget: null, pointerType: 'mouse' });
       else point(type, x, y, button);
@@ -138,7 +152,10 @@ export function createStage({ packs, key, kept = {}, letters, density = 2, place
       if (coming.length) calm = performance.now() + 2500;
       else walk(world);
       run();
-      if (coming.length) store.set({ pets: [...store.settings.pets, coming.shift()] });
+      if (coming.length) {
+        store.set({ pets: [...store.settings.pets, coming.shift()] });
+        world.measured = 0; // the new arrival is measured against the ground it will stand on (#17)
+      }
       return scene(performance.now());
     },
     stop() {
