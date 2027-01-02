@@ -242,14 +242,19 @@ export function visualSig(buf, page, band, top, wall = 0) {
   return (sum >>> 0).toString(36);
 }
 
-/* The top row the drawing reaches (#7, #9). The band's own top, or — while somebody holds a mascot, or it is
-   airborne on its own (jump/leap/flap/fall/throw) — the row it reaches, whichever is higher, so it renders
+/* The top row the drawing reaches (#7, #9). The band's own top, or - while somebody holds a mascot, or it is
+   airborne on its own (jump/leap/flap/fall/throw) - the row it reaches, whichever is higher, so it renders
    whole above the band instead of being clipped away. tops: the drawn tops of the mascots, in pixels of the
    page; ch: drawn pixels in a row. None above the band leaves the band alone: grounded pets stay inside it,
    and the newest messages stay uncovered (#137). A top above the page is the page's edge, row 0. */
 export function dragTop(band, ch, tops = []) {
   if (!tops.length) return band.top;
   return Math.min(band.top, ...tops.map(y => Math.max(0, Math.floor(y / ch))));
+}
+
+/* the drawn tops of every mascot, so a grounded one standing above the band is painted too (#25) */
+export function petTops(pets, px = p => p.canvas.getBoundingClientRect().top) {
+  return (pets || []).map(px);
 }
 
 /* The clean background snapshot pixels.under() bakes transparent sprite pixels from (#11/#13).

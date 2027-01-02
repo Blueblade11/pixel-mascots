@@ -19,6 +19,7 @@ import {
   mergeClean,
   messagesOf,
   pageOf,
+  petTops,
   sidebarOf,
   surface,
   under,
@@ -607,14 +608,10 @@ export default Plugin.define({
           band = strip();
           paintedBand = band;
         }
-        /* a mascot under the pointer may be above the band: the drawing reaches its top, and no further, so it
-           renders whole instead of being clipped away (#7, #9). Airborne self-motion (jump/leap/flap/fall/throw) too; grounded pets stay
-           band, so the newest messages stay uncovered (#137) */
-        paintedTop = dragTop(
-          band,
-          cells[1],
-          (stage.store?.world?.pets || []).map(p => p.canvas.getBoundingClientRect().top),
-        );
+        /* the drawing reaches every mascot's drawn top — held, airborne, or grounded above the band — so a grounded
+           mascot standing above the band (e.g. on a chat message card) is not clipped (#25); grounded mascots inside
+           the band leave the band top alone, so the newest messages stay uncovered (#137) */
+        paintedTop = dragTop(band, cells[1], petTops(stage.store?.world?.pets));
         /* pictures are baked against what lies behind them, so a change there — a hover that only lightens a box or a
            row, no geometry moved — has to rebuild and recut too, or the stale pieces are stamped over the new
            highlight (#8). Blocks read the live screen as they draw, so they need no signature */

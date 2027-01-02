@@ -18,6 +18,7 @@ import {
   mergeClean,
   messagesOf,
   pageOf,
+  petTops,
   sidebarOf,
   surface,
   under,
@@ -1326,6 +1327,16 @@ test('a mascot dragged or airborne above the band renders whole (#7, #9)', () =>
     bandKey({ sign: 'picture', page, place, look: 'plain', covered: false, cells: grain, band: over, scrollTop: 0, side: null });
   assert.notEqual(key({ ...band, top }), key(band), 'the dragged extent is in the key');
 });
+test('grounded mascot above band is included in painted extent (#25)', () => {
+  const band = { top: 10, low: 20, bottom: 30, wall: 0 },
+    ch = 4,
+    pet = { held: false, air: false, canvas: { getBoundingClientRect: () => ({ top: 2 * ch }) } };
+  assert.equal(dragTop(band, ch, petTops([pet])), 2, 'grounded above band lowers paintedTop');
+  const inBand = { held: false, air: false, canvas: { getBoundingClientRect: () => ({ top: 12 * ch }) } };
+  assert.equal(dragTop(band, ch, petTops([inBand])), band.top, 'in-band grounded pet leaves band top alone (#137)');
+  assert.deepEqual(petTops([]), []);
+  assert.deepEqual(petTops(), []);
+});
 test('an empty session with no message box has no ground and nobody falls (#137)', () => {
   const page = { x: 0, y: 1, w: 252, h: 60 },
     place = { x: 2, y: 54, w: 206 };
@@ -1618,7 +1629,7 @@ const behindAtCtx = (plugin, [x, width], log, teal, opt = {}) => {
       },
       client: { plugin: { list: async () => ({ data: [] }), update: async () => {} } },
       keymap: { layer: () => {}, mode: { current: () => '' } },
-      theme: { surface: () => ({ background: { base: opt.base ?? log } }), background: { base: opt.base ?? log } },
+      theme: { surface: () => ({ background: { base: opt.composer ?? opt.base ?? log } }), background: { base: opt.base ?? log } },
       themeMode: 'dark',
     },
     dispose = plugin.setup(ctx),
@@ -1892,15 +1903,38 @@ test('a tall friend above the composer band is visible without dragging (#17)', 
 
 test('behindAt row-aware: painted band top wins over stale place.y (#21)', async () => {
   const plugin = await loadBehindAt(),
-    TEAL = 0xff909020,
     LOG = 0xff0a0a0a,
+    DARK = 0xff1f1705,
     teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
     log = { toInts: () => [10, 10, 10, 255] },
-    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal);
+    dark = { toInts: () => [5, 23, 31, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer: dark, base: log });
   try {
-    state.setPaintedBand({ top: 10, bottom: 20, low: 10, wall: 0 });
-    state.setPlace({ x: 0, y: 5, w: 80 });
-    assert.equal(behindAt(0, 8), LOG, 'row above painted band top resolves to log/theme base');
+    state.setPage({ x: 0, y: 0, w: 252, h: 60 });
+    state.setPaintedBand({ top: 10, low: 30, bottom: 40, wall: 0 });
+    state.setPlace({ x: 0, y: 5, w: 80 }); // stale-small place.y
+    assert.equal(behindAt(0, 8), LOG, 'row above the band ceiling resolves to log/theme base');
+    assert.equal(behindAt(0, 15), LOG, 'inside band above band-encoded composer top 29 — paintedBand.low wins over stale place.y');
+    assert.equal(behindAt(0, 29), DARK, 'at composer top resolves to composer/behind()');
+  } finally {
+    close();
+  }
+});
+test('behindAt row-aware: band above composer resolves to theme base, not composer backdrop (#26)', async () => {
+  const plugin = await loadBehindAt(),
+    LOG = 0xff0a0a0a,
+    DARK = 0xff1f1705,
+    teal = { toInts: () => [0x20, 0x90, 0x90, 255] },
+    log = { toInts: () => [10, 10, 10, 255] },
+    dark = { toInts: () => [5, 23, 31, 255] },
+    { behindAt, state, close } = behindAtCtx(plugin, [210, 42], log, teal, { composer: dark, base: log });
+  try {
+    state.setPage({ x: 0, y: 0, w: 252, h: 60 });
+    state.setPaintedBand({ top: 36, low: 51, bottom: 59, wall: 0 });
+    state.setPlace({ x: 0, y: 50, w: 80 });
+    assert.equal(behindAt(0, 40), LOG, 'row in band above composer top resolves to log surface');
+    assert.equal(behindAt(0, 49), LOG, 'row just above composer top resolves to log surface');
+    assert.equal(behindAt(0, 50), DARK, 'composer top resolves to composer/behind()');
   } finally {
     close();
   }

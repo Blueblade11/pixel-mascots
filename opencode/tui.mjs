@@ -60,15 +60,15 @@ char?.length??0,(buf.bg?.length??0)>>2),end=page.x+page.w,first=Math.max(0,top),
 x1;x+=STRIDE)out.push(x);return x1>x0&&out[out.length-1]!==x1-1&&out.push(x1-1),out},part=(x0,x1,y1)=>{if(x0=Math.max(page.x,x0),x1=Math.max(x0,Math.min(end,x1)),x1<=x0)return;let cols=columns(
 x0,x1);for(let y=first;y<y1;y++){let row=(page.y+y)*width;if(!(row<0||row>=cells))for(let x of cols){let n=row+x;if(n<0||n>=cells)continue;let c=buf.char?.[n]??0;if(!(c>=PICTURE)){
 mix2(c);for(let k=0;k<4;k++)mix2(buf.bg?.[n*4+k]??0),mix2(buf.fg?.[n*4+k]??0)}}}};return part(page.x,wall>0?wall:end,band.low),wall>0&&part(wall,end,band.bottom),(sum>>>0).toString(
-36)}function dragTop(band,ch,tops=[]){return tops.length?Math.min(band.top,...tops.map(y=>Math.max(0,Math.floor(y/ch)))):band.top}function mergeClean(full,host,opts={}){let copy=(primary,fallback)=>{
-let data=primary&&primary.length?primary:fallback;return data&&data.slice?data.slice():data},sameBuf=(a,b)=>!!(a&&b&&(a===b||a.bg&&b.bg&&a.bg===b.bg||a.char&&b.char&&a.char===b.char)),
-hooks=Array.isArray(host)?host:[host],isHook=src=>hooks.some(h=>sameBuf(src,h)),one=Array.isArray(host)?host.at(-1):host,take=(src,fallback,width2,height2,band2,pageY2)=>{if(!src||
-!src.width||width2&&src.width!==width2)return null;let need2=Math.max(0,(pageY2||0)+(band2?.bottom??band2?.low??0)+1)*src.width,char=src.char?.length??0,bg=src.bg?.length??0;if(need2>
-0&&(char<need2||bg<need2*4)||!need2&&height2&&(char<src.width*height2||bg<src.width*height2*4))return null;let same=fallback&&fallback.width===src.width?fallback:null;return{width:src.
-width,char:copy(src.char,same?.char),bg:copy(src.bg,same?.bg),fg:copy(src.fg,same?.fg)}},width=opts.width||0,height=opts.height||0,band=opts.band||null,pageY=opts.pageY||0;if(!!(width||
-height||band)){if(isHook(full))return null;let snap=take(full,null,width,height,band,pageY);return snap||null}if(full&&full.width){let same=one&&one.width===full.width?one:null;return{
-width:full.width,char:copy(full.char,same?.char),bg:copy(full.bg,same?.bg),fg:copy(full.fg,same?.fg)}}return one&&one.width?{width:one.width,char:one.char?.slice?.()??one.char,bg:one.
-bg?.slice?.()??one.bg,fg:one.fg?.slice?.()??one.fg}:null}var NEVER=new Promise(()=>{});var known=1,density=()=>{let n=globalThis.devicePixelRatio;return n>0?known=n:known};var SIZES={small:1,medium:1.5,large:2,huge:3};function unitOf(size){if(size==="compact")return(unitOf("small")+unitOf("medium"))/2;let dpr=density(),n=0;for(let k in SIZES)if(n=Math.
+36)}function dragTop(band,ch,tops=[]){return tops.length?Math.min(band.top,...tops.map(y=>Math.max(0,Math.floor(y/ch)))):band.top}function petTops(pets,px=p=>p.canvas.getBoundingClientRect().
+top){return(pets||[]).map(px)}function mergeClean(full,host,opts={}){let copy=(primary,fallback)=>{let data=primary&&primary.length?primary:fallback;return data&&data.slice?data.slice():
+data},sameBuf=(a,b)=>!!(a&&b&&(a===b||a.bg&&b.bg&&a.bg===b.bg||a.char&&b.char&&a.char===b.char)),hooks=Array.isArray(host)?host:[host],isHook=src=>hooks.some(h=>sameBuf(src,h)),one=Array.
+isArray(host)?host.at(-1):host,take=(src,fallback,width2,height2,band2,pageY2)=>{if(!src||!src.width||width2&&src.width!==width2)return null;let need2=Math.max(0,(pageY2||0)+(band2?.
+bottom??band2?.low??0)+1)*src.width,char=src.char?.length??0,bg=src.bg?.length??0;if(need2>0&&(char<need2||bg<need2*4)||!need2&&height2&&(char<src.width*height2||bg<src.width*height2*
+4))return null;let same=fallback&&fallback.width===src.width?fallback:null;return{width:src.width,char:copy(src.char,same?.char),bg:copy(src.bg,same?.bg),fg:copy(src.fg,same?.fg)}},
+width=opts.width||0,height=opts.height||0,band=opts.band||null,pageY=opts.pageY||0;if(!!(width||height||band)){if(isHook(full))return null;let snap=take(full,null,width,height,band,
+pageY);return snap||null}if(full&&full.width){let same=one&&one.width===full.width?one:null;return{width:full.width,char:copy(full.char,same?.char),bg:copy(full.bg,same?.bg),fg:copy(
+full.fg,same?.fg)}}return one&&one.width?{width:one.width,char:one.char?.slice?.()??one.char,bg:one.bg?.slice?.()??one.bg,fg:one.fg?.slice?.()??one.fg}:null}var NEVER=new Promise(()=>{});var known=1,density=()=>{let n=globalThis.devicePixelRatio;return n>0?known=n:known};var SIZES={small:1,medium:1.5,large:2,huge:3};function unitOf(size){if(size==="compact")return(unitOf("small")+unitOf("medium"))/2;let dpr=density(),n=0;for(let k in SIZES)if(n=Math.
 max(n+1,Math.round(SIZES[k]*dpr)),k===size)break;return n/dpr}import{existsSync,readFileSync}from"node:fs";import{createRequire}from"node:module";import{fileURLToPath}from"node:url";import{compileFunction}from"node:vm";var need=createRequire(
 import.meta.url),packs=["./packs/","../opencode/packs/"].map(p=>new URL(p,import.meta.url)).find(p=>existsSync(p)),load=name=>{let filename=fileURLToPath(new URL(name,packs)),module={
 exports:{}};return compileFunction(readFileSync(filename,"utf8"),["module","exports","require"],{filename})(module,module.exports,x=>x.startsWith("./")?load(x.slice(2)):need(x)),module.
@@ -506,17 +506,16 @@ now();hosts=hosts.filter(b=>!b.isDestroyed);let box2=hosts.at(-1),moves=!1;box2|
 place||pieces.length||seen||last)&&(page=null,place=null,pieces=[],seen=last="",moves=!0),hidden||(hidden=!0,stage.hide());else{hidden&&(hidden=!1,stage.show()),paintedBand=band,stage.
 state(signals.read());let cells=grain();stage.letters(letters()),stage.density(steps());let before=stage.store?.world?.pets?.length||0,list2=stage.beat({width:Math.floor(page.w*cells[0]),
 height:Math.floor(page.h*cells[1]),focused}),world=stage.store?.world;world&&world.pets.length!==before&&(world.measured=0,band=strip(),paintedBand=band),paintedTop=dragTop(band,cells[1],
-(stage.store?.world?.pets||[]).filter(p=>p.held||p.air).map(p=>p.canvas.getBoundingClientRect().top));let pictures=look()==="pictures",visual=pictures&&!covered()?sample(band,paintedTop):
-"",now=bandKey({sign:player2.sign(list2,steps()),page,place,look:look(),covered:covered(),cells,band:{...band,top:paintedTop},scrollTop:msgs.list?.scrollTop,side:bar(),visual,theme:themeKey()});
-if(now!==seen){seen=now,paintedAt=t0,sheet.clear(page.w,page.h,cells,steps()),sheet.scene(list2,look()==="pictures"),pieces=look()==="pictures"&&!covered()?cut(visual):[];let looks=`${sheet.
-sum()} ${page.y} ${place.x} ${place.y} ${look()} ${band.top} ${band.low} ${band.bottom} ${band.wall} ${pieces.map(q=>[q.x,q.y,q.key])}`;moves=looks!==last,last=looks}lay(box2),side&&
-lay(side,bar()?.x||0),(moves||pictures&&pieces.length)&&box2.requestRender(),!stored.greeted&&stage.store&&!stored.settings?.pets?.length&&(store(d=>d.greeted=!0),panel.show("care"))}
-!slides&&stage.store?.world&&(slides=player2.createSlides({store:stage.store,t:say,dir:folder(void 0,void 0,"terminal-book")})),news&&stage.store?.world&&(hearNews(stage.store,news),
-news=null),moves=panel.beat()||moves,care.beat(),saved&&t0-keptAt>1e3&&keep(),moves&&(movedAt=t0);let took=performance.now()-t0;gone||(timer=setTimeout(turn,Math.max(5,took,(t0-movedAt<
-CALM?BEAT:stage.store?.settings.on===!1?AWAY2:REST)-took)))},turn=()=>{try{beat()}catch(e){gone=!0,ctx.ui.toast.show({title:"Pixel mascots",message:`They stopped: ${e?.message||e}`,
-variant:"warning"})}},keep=()=>{let now=saved;return saved=null,keptAt=performance.now(),store(d=>void Object.assign(d,now))};return timer=setTimeout(turn,BEAT),ctx.keymap.layer(()=>({
-mode:"global",commands:[{id:"pixel-mascots.panel",title:"Pixel mascots",description:"Feed them, dress them up, and their settings",group:"Pixel mascots",palette:!0,slash:{name:"mas\
-cots"},run:()=>panel.show()},{id:"pixel-mascots.feed",title:"Feed the mascots",description:"Everybody who is here gets a snack",group:"Pixel mascots",palette:!0,slash:{name:"feed"},
-run(){care.feed()||ctx.ui.toast.show({title:"Pixel mascots",message:stage.store?.settings.on===!1?"All of them are away. /mascots brings them back.":"No snacks left. Finished answe\
-rs earn more.",variant:"info"})}}]})),()=>{gone=!0,clearTimeout(timer),clearTimeout(newsTimer),saved&&keep();for(let end of ends)end?.();for(let b of hosts)b.isDestroyed||b.destroy();
-slides?.stop(),stage.stop(),pixels.stop()}}});export{terminal_default as default};
+petTops(stage.store?.world?.pets));let pictures=look()==="pictures",visual=pictures&&!covered()?sample(band,paintedTop):"",now=bandKey({sign:player2.sign(list2,steps()),page,place,
+look:look(),covered:covered(),cells,band:{...band,top:paintedTop},scrollTop:msgs.list?.scrollTop,side:bar(),visual,theme:themeKey()});if(now!==seen){seen=now,paintedAt=t0,sheet.clear(
+page.w,page.h,cells,steps()),sheet.scene(list2,look()==="pictures"),pieces=look()==="pictures"&&!covered()?cut(visual):[];let looks=`${sheet.sum()} ${page.y} ${place.x} ${place.y} ${look()}\
+ ${band.top} ${band.low} ${band.bottom} ${band.wall} ${pieces.map(q=>[q.x,q.y,q.key])}`;moves=looks!==last,last=looks}lay(box2),side&&lay(side,bar()?.x||0),(moves||pictures&&pieces.
+length)&&box2.requestRender(),!stored.greeted&&stage.store&&!stored.settings?.pets?.length&&(store(d=>d.greeted=!0),panel.show("care"))}!slides&&stage.store?.world&&(slides=player2.
+createSlides({store:stage.store,t:say,dir:folder(void 0,void 0,"terminal-book")})),news&&stage.store?.world&&(hearNews(stage.store,news),news=null),moves=panel.beat()||moves,care.beat(),
+saved&&t0-keptAt>1e3&&keep(),moves&&(movedAt=t0);let took=performance.now()-t0;gone||(timer=setTimeout(turn,Math.max(5,took,(t0-movedAt<CALM?BEAT:stage.store?.settings.on===!1?AWAY2:
+REST)-took)))},turn=()=>{try{beat()}catch(e){gone=!0,ctx.ui.toast.show({title:"Pixel mascots",message:`They stopped: ${e?.message||e}`,variant:"warning"})}},keep=()=>{let now=saved;
+return saved=null,keptAt=performance.now(),store(d=>void Object.assign(d,now))};return timer=setTimeout(turn,BEAT),ctx.keymap.layer(()=>({mode:"global",commands:[{id:"pixel-mascots\
+.panel",title:"Pixel mascots",description:"Feed them, dress them up, and their settings",group:"Pixel mascots",palette:!0,slash:{name:"mascots"},run:()=>panel.show()},{id:"pixel-ma\
+scots.feed",title:"Feed the mascots",description:"Everybody who is here gets a snack",group:"Pixel mascots",palette:!0,slash:{name:"feed"},run(){care.feed()||ctx.ui.toast.show({title:"\
+Pixel mascots",message:stage.store?.settings.on===!1?"All of them are away. /mascots brings them back.":"No snacks left. Finished answers earn more.",variant:"info"})}}]})),()=>{gone=
+!0,clearTimeout(timer),clearTimeout(newsTimer),saved&&keep();for(let end of ends)end?.();for(let b of hosts)b.isDestroyed||b.destroy();slides?.stop(),stage.stop(),pixels.stop()}}});export{terminal_default as default};
